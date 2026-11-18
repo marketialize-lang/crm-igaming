@@ -1,0 +1,192 @@
+/**
+ * Tipos compartilhados entre API (apps/api) e painel (apps/web).
+ * Endpoints descritos em docs/CONTRATOS-INTERNOS.md.
+ * Dinheiro trafega como string decimal + moeda; `amountBase` = convertido para a moeda base do dono.
+ */
+import type { Temperature, TemperatureRules } from "./temperature.js";
+
+export const LOCALES = ["pt-BR", "en", "zh-CN"] as const;
+export type Locale = (typeof LOCALES)[number];
+
+export const ROLES = ["owner", "admin", "manager", "agent", "influencer_manager", "viewer"] as const;
+export type Role = (typeof ROLES)[number];
+
+/** Permissoes granulares (papel -> permissoes no backend). */
+export const PERMISSIONS = [
+  "players.read",
+  "players.read_full_phone",
+  "players.write",
+  "players.export",
+  "brands.manage",
+  "apikeys.manage",
+  "users.manage",
+  "settings.manage",
+  "dashboard.read",
+  "audit.read",
+] as const;
+export type Permission = (typeof PERMISSIONS)[number];
+
+export interface Money {
+  amount: string;
+  currency: string;
+}
+
+export interface SessionUser {
+  id: string;
+  tenantId: string;
+  name: string;
+  email: string;
+  role: Role;
+  permissions: Permission[];
+  locale: Locale;
+  brandIds: string[] | "all";
+}
+
+export interface BrandSettings {
+  currency: string;
+  timezone: string; // IANA, ex.: "America/Sao_Paulo", "Asia/Manila"
+  defaultLocale: Locale;
+  countries: string[]; // informativo (A1): o operador pode marcar paises da licenca
+  licenseInfo?: string;
+  temperatureRules: TemperatureRules;
+  whiteLabel: { displayName: string; logoUrl?: string; primaryColor: string; accentColor: string };
+  chineseMetricsMode: boolean; // termos do setor, 万, vermelho = alta
+}
+
+export interface Brand {
+  id: string;
+  name: string;
+  slug: string;
+  createdAt: string;
+  settings: BrandSettings;
+}
+
+export interface ApiKeySummary {
+  id: string;
+  brandId: string;
+  name: string;
+  publicKey: string; // brk_live_xxx (vai no cabecalho X-Brand-Key)
+  createdAt: string;
+  lastUsedAt: string | null;
+  revokedAt: string | null;
+  allowedIps: string[];
+}
+/** Retornado UMA unica vez na criacao. O segredo nunca mais e mostrado. */
+export interface ApiKeyCreated extends ApiKeySummary {
+  secret: string;
+  webhookUrl: string;
+}
+
+export interface PlayerCard {
+  id: string; // id interno
+  brandId: string;
+  externalId: string; // player_id da casa
+  name: string | null;
+  phoneMasked: string | null; // ex.: +55 11 9****-8888
+  temperature: Temperature;
+  temperatureSince: string; // ISO — "tempo na coluna"
+  locked: boolean; // movido manualmente e travado
+  depositCount: number;
+  totalDeposited: Money; // moeda da casa
+  totalDepositedBase: string; // moeda base do dono
+  lastDepositAt: string | null;
+  firstDepositAt: string | null;
+  registeredAt: string | null;
+  timeToFirstDepositSec: number | null;
+  daysSinceLastDeposit: number | null;
+  avgIntervalDays: number | null; // ritmo pessoal
+  overdueDays: number | null; // quanto passou do ritmo pessoal (>0 = atrasado)
+  riskScore: number; // 0-100 (motor de risco unico)
+  revenueAtRiskBase: string; // estimativa em moeda base
+  valueTier: "bronze" | "prata" | "ouro" | "diamante" | null;
+  source: { type: "influencer" | "ad" | "organic" | "unknown"; label: string | null; influencerId: string | null };
+  assignee: { id: string; name: string } | null;
+  tags: string[];
+  incomplete: boolean; // chegou deposito antes do cadastro
+  selfExcluded: boolean;
+}
+
+export interface BoardColumn {
+  temperature: Temperature;
+  count: number;
+  deltaVsYesterday: number; // variacao de quantidade
+  sumDepositedBase: string; // soma em dinheiro (moeda base)
+  revenueAtRiskBase: string;
+  cards: PlayerCard[];
+  nextCursor: string | null;
+}
+
+export interface BoardResponse {
+  baseCurrency: string;
+  generatedAt: string;
+  columns: BoardColumn[];
+}
+
+export interface PlayerFilters {
+  brandId?: string; // omitido = todas as casas permitidas
+  temperature?: Temperature[];
+  source?: "influencer" | "ad" | "organic" | "unknown";
+  influencerId?: string;
+  assigneeId?: string;
+  country?: string;
+  q?: string; // busca por nome, id externo ou final do celular
+  minDeposited?: string;
+  registeredFrom?: string;
+  registeredTo?: string;
+  tags?: string[];
+}
+
+export type TimelineItem =
+  | { kind: "event"; at: string; type: string; summary: string; amount?: Money }
+  | { kind: "temperature"; at: string; from: Temperature | null; to: Temperature; manual: boolean }
+  | { kind: "note"; at: string; author: string; text: string };
+
+export interface PlayerDetail extends PlayerCard {
+  email: string | null;
+  country: string | null;
+  language: string | null;
+  totalWithdrawn: Money;
+  avgDeposit: Money | null;
+  deposits7d: number;
+  deposits30d: number;
+  pendingDeposits: number;
+  utm: Record<string, string>;
+  marketingConsent: { whatsapp?: boolean; email?: boolean; sms?: boolean };
+  timeline: TimelineItem[];
+  temperatureHistory: { at: string; temperature: Temperature }[];
+}
+
+export interface DashboardSummary {
+  baseCurrency: string;
+  period: { from: string; to: string };
+  depositsToday: { value: string; deltaPct: number | null };
+  ftdToday: { value: number; deltaPct: number | null };
+  registrationsToday: { value: number; deltaPct: number | null };
+  netDepositsToday: { value: string; deltaPct: number | null }; // depositos - saques
+  pendingDepositsToday: { count: number; valueBase: string };
+  revenueAtRiskBase: string;
+  depositsByDay: { date: string; valueBase: string; count: number }[];
+  temperatureDistribution: { temperature: Temperature; count: number }[];
+  funnel: { registered: number; ftd: number; second: number; thirdPlus: number };
+  avgTimeToFirstDepositSec: number | null;
+  secondDeposit: { rate: number | null; withinWindowRate: number | null; awaitingCount: number; alert: boolean };
+  topSources: { label: string; type: "influencer" | "ad" | "organic" | "unknown"; ftd: number; depositedBase: string }[];
+  byBrand: { brandId: string; name: string; depositsTodayBase: string; ftdToday: number }[];
+}
+
+/** Mensagens do WebSocket /ws (servidor -> painel). */
+export type WsServerMessage =
+  | { type: "player.updated"; card: PlayerCard; from: Temperature | null; to: Temperature }
+  | { type: "player.created"; card: PlayerCard }
+  | { type: "metrics.updated"; brandId: string }
+  | { type: "event.ingested"; brandId: string; eventType: string; status: "accepted" | "duplicate" | "rejected" };
+
+export interface Paginated<T> {
+  items: T[];
+  nextCursor: string | null;
+  total?: number;
+}
+
+export interface ApiError {
+  error: { code: string; message: string; details?: unknown };
+}
