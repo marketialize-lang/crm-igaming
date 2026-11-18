@@ -1,0 +1,141 @@
+import { Injectable, Logger, OnModuleDestroy, OnModuleInit } from "@nestjs/common";
+import { Queue, Worker, type Job } from "bullmq";
+import { Redis } from "ioredis";
+import { sql } from "drizzle-orm";
+import { ModuleRef } from "@nestjs/core";
+import { config } from "../config.js";
+import { DbService, rows } from "../db/db.service.js";
+import type { ProcessorService, ProcessOutcome } from "../engine/processor.service.js";
+import type { PlayersService } from "../players/players.service.js";
+
+const EVENTS_Q = "crm-events";
+const TEMP_Q = "crm-temperature";
+
+/**
+ * Filas BullMQ:
+ *  - crm-events: processa cada evento bruto (ordem de occurred_at no enfileiramento; lock por jogador no banco).
+ *  - crm-temperature: reavaliacao agendada (job atrasado no momento exato em que a temperatura muda) + varredura a cada 5 min.
+ * Com QUEUE_INLINE=1 (testes) tudo roda na hora, sem Redis.
+ */
+@Injectable()
+export class QueueService implements OnModuleInit, OnModuleDestroy {
+  private readonly log = new Logger("Queue");
+  private connection: Redis | null = null;
+  private eventsQ: Queue | null = null;
+  private tempQ: Queue | null = null;
+  private workers: Worker[] = [];
+  private processor!: ProcessorService;
+  private players!: PlayersService;
+
+  constructor(private readonly moduleRef: ModuleRef, private readonly db: DbService) {}
+
+  async onModuleInit() {
+    // Resolucao tardia para evitar dependencia circular (processor -> queue -> processor).
+    const { ProcessorService } = await import("../engine/processor.service.js");
+    const { PlayersService } = await import("../players/players.service.js");
+    this.processor = this.moduleRef.get(ProcessorService, { strict: false });
+    this.players = this.moduleRef.get(PlayersService, { strict: false });
+    if (config.inlineQueue) return;
+
+    this.connection = new Redis(config.redisUrl, { maxRetriesPerRequest: null });
+    this.eventsQ = new Queue(EVENTS_Q, { connection: this.connection });
+    this.tempQ = new Queue(TEMP_Q, { connection: this.connection });
+    if (!config.runWorkers) return;
+
+    this.workers.push(
+      new Worker(EVENTS_Q, (job: Job) => this.handleEvent(job.data.tenantId, job.data.rawId), {
+        connection: this.connection.duplicate(),
+        concurrency: Number(process.env.EVENT_WORKER_CONCURRENCY ?? 8),
+      }),
+      new Worker(
+        TEMP_Q,
+        async (job: Job) => {
+          if (job.name === "sweep") return this.sweep();
+          return this.reevaluate(job.data.tenantId, job.data.playerId);
+        },
+        { connection: this.connection.duplicate(), concurrency: 4 },
+      ),
+    );
+    for (const w of this.workers) {
+      w.on("failed", (job, err) => {
+        this.log.warn(`job ${job?.name}/${job?.id} falhou (tentativa ${job?.attemptsMade}): ${err.message}`);
+        if (job?.name === "event" && job.attemptsMade >= (job.opts.attempts ?? 1)) {
+          this.processor.markFailed(job.data.tenantId, job.data.rawId).catch(() => undefined);
+        }
+      });
+    }
+    await this.tempQ.upsertJobScheduler("sweep-5min", { every: 5 * 60_000 }, { name: "sweep" });
+  }
+
+  async onModuleDestroy() {
+    await Promise.allSettled(this.workers.map((w) => w.close()));
+    await Promise.allSettled([this.eventsQ?.close(), this.tempQ?.close()]);
+    await this.connection?.quit().catch(() => undefined);
+  }
+
+  async enqueueEvents(tenantId: string, rawIds: string[]) {
+    if (config.inlineQueue || !this.eventsQ) {
+      for (const id of rawIds) {
+        await this.handleEvent(tenantId, id).catch(() => this.processor.markFailed(tenantId, id).catch(() => undefined));
+      }
+      return;
+    }
+    await this.eventsQ.addBulk(
+      rawIds.map((rawId) => ({
+        name: "event",
+        data: { tenantId, rawId },
+        opts: { jobId: `ev-${rawId}`, attempts: 5, backoff: { type: "exponential", delay: 2000 }, removeOnComplete: 1000, removeOnFail: 5000 },
+      })),
+    );
+  }
+
+  async scheduleEval(tenantId: string, playerId: string, at: Date | null) {
+    if (!at || config.inlineQueue || !this.tempQ) return;
+    const delay = Math.max(at.getTime() - Date.now(), 0);
+    await this.tempQ.add(
+      "reeval",
+      { tenantId, playerId },
+      { jobId: `t-${playerId}-${at.getTime()}`, delay, removeOnComplete: true, removeOnFail: 1000 },
+    );
+  }
+
+  async handleEvent(tenantId: string, rawId: string): Promise<ProcessOutcome | null> {
+    const out = await this.processor.processRaw(tenantId, rawId);
+    if (out && !out.skipped) await this.afterProcess(out);
+    return out;
+  }
+
+  async afterProcess(out: ProcessOutcome) {
+    if (!out.playerId) return;
+    await this.players.publishPlayer(out.tenantId, out.playerId, out.created, out.recompute);
+    if (out.recompute?.nextEvalAt) await this.scheduleEval(out.tenantId, out.playerId, out.recompute.nextEvalAt);
+  }
+
+  async reevaluate(tenantId: string, playerId: string) {
+    const r = await this.players.reevaluate(tenantId, playerId);
+    if (r?.nextEvalAt) await this.scheduleEval(tenantId, playerId, r.nextEvalAt);
+    return r;
+  }
+
+  /** Varredura de seguranca: reavalia quem ja passou do horario (ex.: Redis reiniciou e perdeu jobs atrasados). */
+  async sweep(limitPerTenant = 2000): Promise<number> {
+    const tenants = await this.db.rawRows<{ id: string }>(sql`select id from scheduler_tenant_ids()`);
+    let n = 0;
+    for (const t of tenants) {
+      const due = await this.db.withTenant(t.id, (tx) =>
+        rows(tx, sql`select id from players where next_eval_at <= now() order by next_eval_at limit ${limitPerTenant}`),
+      );
+      for (const p of due) {
+        await this.reevaluate(t.id, p.id).catch((e) => this.log.warn(`reavaliacao ${p.id}: ${e.message}`));
+        n++;
+      }
+    }
+    if (n) this.log.log(`varredura: ${n} jogador(es) reavaliado(s)`);
+    return n;
+  }
+
+  async ping(): Promise<boolean> {
+    if (!this.connection) return config.inlineQueue;
+    return (await this.connection.ping().catch(() => "")) === "PONG";
+  }
+}

@@ -1,0 +1,68 @@
+"use client";
+import { useState } from "react";
+import { useRouter } from "next/navigation";
+import { useTranslations } from "next-intl";
+import { useQueryClient } from "@tanstack/react-query";
+import { ds, USE_MOCKS } from "@/lib/data";
+import { LocaleSwitcher } from "@/components/locale-switcher";
+import { Logo } from "@/components/logo";
+
+export default function LoginPage() {
+  const t = useTranslations("login");
+  const router = useRouter();
+  const qc = useQueryClient();
+  const [email, setEmail] = useState(USE_MOCKS ? "dono@demo.com" : "");
+  const [password, setPassword] = useState(USE_MOCKS ? "demo1234" : "");
+  const [error, setError] = useState<string | null>(null);
+  const [busy, setBusy] = useState(false);
+
+  async function submit(e: React.FormEvent) {
+    e.preventDefault();
+    setBusy(true);
+    setError(null);
+    try {
+      const user = await ds.login(email, password);
+      qc.setQueryData(["me"], user);
+      router.replace("/");
+    } catch {
+      setError(t("invalid"));
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  return (
+    <main className="relative flex min-h-screen items-center justify-center overflow-hidden bg-bg px-4">
+      <div className="pointer-events-none absolute -top-40 left-1/2 h-[520px] w-[820px] -translate-x-1/2 rounded-full bg-accent/20 blur-[140px]" />
+      <div className="absolute right-4 top-4">
+        <LocaleSwitcher />
+      </div>
+      <div className="relative w-full max-w-md">
+        <div className="mb-8 text-center">
+          <div className="mb-5 flex justify-center">
+            <Logo size={44} />
+          </div>
+          <h1 className="font-display text-5xl leading-none">
+            {t("titleA")} <span className="text-accent">{t("titleB")}</span>
+          </h1>
+          <p className="mt-3 text-sm text-muted">{t("subtitle")}</p>
+        </div>
+        <form onSubmit={submit} className="card space-y-4 p-6">
+          <div>
+            <label className="label" htmlFor="email">{t("email")}</label>
+            <input id="email" className="input" type="email" autoComplete="username" value={email} onChange={(e) => setEmail(e.target.value)} required />
+          </div>
+          <div>
+            <label className="label" htmlFor="password">{t("password")}</label>
+            <input id="password" className="input" type="password" autoComplete="current-password" value={password} onChange={(e) => setPassword(e.target.value)} required />
+          </div>
+          {error && <p className="rounded-lg border border-red-500/30 bg-red-500/10 px-3 py-2 text-sm text-red-300">{error}</p>}
+          <button className="btn-primary w-full py-2.5" disabled={busy}>
+            {busy ? "…" : t("submit")}
+          </button>
+          {USE_MOCKS && <p className="text-center text-xs text-muted">{t("demoHint")}</p>}
+        </form>
+      </div>
+    </main>
+  );
+}

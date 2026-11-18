@@ -1,0 +1,14 @@
+# Ignore especifico deste Dockerfile (BuildKit le <Dockerfile>.dockerignore).
+**/node_modules
+**/dist
+**/.next
+**/.turbo
+**/coverage
+**/*.log
+.git
+.env
+.env.*
+!.env.example
+infra/data
+apps/web/screenshots
+docs

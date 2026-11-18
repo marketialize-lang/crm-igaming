@@ -1,0 +1,157 @@
+import { Injectable } from "@nestjs/common";
+import { sql } from "drizzle-orm";
+import { z } from "zod";
+import {
+  DEFAULT_TEMPERATURE_RULES,
+  LOCALES,
+  validateRules,
+  type Brand,
+  type BrandSettings,
+  type SessionUser,
+} from "@crm/shared";
+import { DbService, one, rows, type Tx } from "../db/db.service.js";
+import { AuditService } from "../audit/audit.service.js";
+import { allowedBrand } from "../auth/permissions.js";
+import { badRequest, forbidden, notFound, iso } from "../common/http.js";
+
+/** Configuracoes extras guardadas junto (ainda nao estao no tipo BrandSettings do shared). */
+export interface BrandSettingsExt extends BrandSettings {
+  /** Limiares do selo de valor, em moeda base: prata, ouro, diamante. */
+  valueTiers?: { prata: number; ouro: number; diamante: number };
+}
+
+export const DEFAULT_VALUE_TIERS = { prata: 100, ouro: 1000, diamante: 10000 };
+
+export function defaultSettings(name: string, partial: Partial<BrandSettingsExt> = {}): BrandSettingsExt {
+  return {
+    currency: "USD",
+    timezone: "UTC",
+    defaultLocale: "pt-BR",
+    countries: [],
+    temperatureRules: { ...DEFAULT_TEMPERATURE_RULES },
+    whiteLabel: { displayName: name, primaryColor: "#0B0B0D", accentColor: "#FF6A00" },
+    chineseMetricsMode: false,
+    valueTiers: { ...DEFAULT_VALUE_TIERS },
+    ...partial,
+  };
+}
+
+const rulesSchema = z.object({
+  fireWindowHours: z.number().positive().max(24 * 7),
+  fireMinDeposits7d: z.number().int().min(1).max(100),
+  hotMaxDays: z.number().positive(),
+  warmMaxDays: z.number().positive(),
+  coldMaxDays: z.number().positive().max(3650),
+});
+
+export const settingsPatchSchema = z
+  .object({
+    currency: z.string().regex(/^[A-Z0-9]{3,10}$/),
+    timezone: z.string().min(1).max(64).refine((tz) => {
+      try { new Intl.DateTimeFormat("en", { timeZone: tz }); return true; } catch { return false; }
+    }, "fuso horario IANA invalido"),
+    defaultLocale: z.enum(LOCALES),
+    countries: z.array(z.string().length(2)).max(250),
+    licenseInfo: z.string().max(500),
+    temperatureRules: rulesSchema,
+    whiteLabel: z.object({
+      displayName: z.string().min(1).max(80),
+      logoUrl: z.string().url().max(500).optional(),
+      primaryColor: z.string().regex(/^#[0-9a-fA-F]{6}$/),
+      accentColor: z.string().regex(/^#[0-9a-fA-F]{6}$/),
+    }),
+    chineseMetricsMode: z.boolean(),
+    valueTiers: z.object({ prata: z.number().positive(), ouro: z.number().positive(), diamante: z.number().positive() }),
+  })
+  .partial();
+
+export function slugify(s: string): string {
+  return (
+    s.normalize("NFKD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 40) ||
+    "casa"
+  );
+}
+
+export function toBrand(r: Record<string, any>): Brand {
+  return { id: r.id, name: r.name, slug: r.slug, createdAt: iso(r.created_at)!, settings: r.settings };
+}
+
+@Injectable()
+export class BrandsService {
+  constructor(private readonly db: DbService, private readonly audit: AuditService) {}
+
+  /** Carrega a casa garantindo que o usuario tem acesso (ou sem usuario: uso interno). */
+  async getBrand(tx: Tx, brandId: string, user?: SessionUser): Promise<Brand & { settings: BrandSettingsExt }> {
+    if (!/^[0-9a-f-]{36}$/i.test(brandId)) throw notFound("casa");
+    if (user && !allowedBrand(user, brandId)) throw forbidden("sem acesso a esta casa");
+    const r = await one(tx, sql`select * from brands where id = ${brandId}`);
+    if (!r) throw notFound("casa");
+    return toBrand(r) as Brand & { settings: BrandSettingsExt };
+  }
+
+  async list(user: SessionUser): Promise<Brand[]> {
+    return this.db.withTenant(user.tenantId, async (tx) => {
+      const all = await rows(tx, sql`select * from brands order by created_at`);
+      return all.filter((b) => allowedBrand(user, b.id)).map(toBrand);
+    });
+  }
+
+  async create(user: SessionUser, name: string, settings: Partial<BrandSettingsExt> = {}): Promise<Brand> {
+    return this.db.withTenant(user.tenantId, (tx) => this.createTx(tx, user, name, settings));
+  }
+
+  async createTx(tx: Tx, user: SessionUser | null, name: string, settings: Partial<BrandSettingsExt>, tenantId?: string): Promise<Brand> {
+    const tid = tenantId ?? user!.tenantId;
+    const full = defaultSettings(name, settings);
+    const errs = validateRules(full.temperatureRules);
+    if (errs.length) throw badRequest("regras de temperatura invalidas", errs);
+    let slug = slugify(name);
+    const taken = await rows(tx, sql`select slug from brands where slug like ${slug + "%"}`);
+    if (taken.some((t) => t.slug === slug)) slug = `${slug}-${taken.length + 1}`;
+    const r = await one(tx, sql`
+      insert into brands (tenant_id, name, slug, settings) values (${tid}, ${name}, ${slug}, ${JSON.stringify(full)}::jsonb)
+      returning *`);
+    await tx.execute(sql`insert into field_mappings (brand_id, tenant_id) values (${r!.id}, ${tid})`);
+    await this.audit.log(tx, tid, user, "brand.create", { type: "brand", id: r!.id }, { name });
+    return toBrand(r!);
+  }
+
+  async update(user: SessionUser, brandId: string, patch: { name?: string; settings?: Partial<BrandSettingsExt> }): Promise<Brand> {
+    return this.db.withTenant(user.tenantId, async (tx) => {
+      const b = await this.getBrand(tx, brandId, user);
+      const settings: BrandSettingsExt = {
+        ...b.settings,
+        ...(patch.settings ?? {}),
+        whiteLabel: { ...b.settings.whiteLabel, ...(patch.settings?.whiteLabel ?? {}) },
+      };
+      const errs = validateRules(settings.temperatureRules);
+      if (errs.length) throw badRequest("regras de temperatura invalidas", errs);
+      const r = await one(tx, sql`
+        update brands set name = ${patch.name ?? b.name}, settings = ${JSON.stringify(settings)}::jsonb
+        where id = ${brandId} returning *`);
+      const rulesChanged = JSON.stringify(b.settings.temperatureRules) !== JSON.stringify(settings.temperatureRules);
+      await this.audit.log(tx, user.tenantId, user, "brand.update", { type: "brand", id: brandId }, {
+        fields: Object.keys(patch.settings ?? {}),
+        rulesChanged,
+      });
+      if (rulesChanged) {
+        // Regras novas: reavaliar todos os jogadores da casa na proxima varredura.
+        await tx.execute(sql`update players set next_eval_at = now() where brand_id = ${brandId} and deposit_count > 0`);
+      }
+      return toBrand(r!);
+    });
+  }
+
+  /** Clona configuracoes e regras. NUNCA copia jogadores, eventos, chaves ou segredos. */
+  async clone(user: SessionUser, brandId: string, name: string): Promise<Brand> {
+    return this.db.withTenant(user.tenantId, async (tx) => {
+      const src = await this.getBrand(tx, brandId, user);
+      const settings: BrandSettingsExt = { ...src.settings, whiteLabel: { ...src.settings.whiteLabel, displayName: name } };
+      const created = await this.createTx(tx, user, name, settings);
+      const fm = await one(tx, sql`select rules from field_mappings where brand_id = ${brandId}`);
+      if (fm) await tx.execute(sql`update field_mappings set rules = ${JSON.stringify(fm.rules)}::jsonb where brand_id = ${created.id}`);
+      await this.audit.log(tx, user.tenantId, user, "brand.clone", { type: "brand", id: created.id }, { from: brandId });
+      return created;
+    });
+  }
+}

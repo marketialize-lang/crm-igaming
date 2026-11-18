@@ -1,0 +1,291 @@
+import { Injectable, Logger } from "@nestjs/common";
+import { sql } from "drizzle-orm";
+import {
+  DEPOSIT_STATE_PRECEDENCE,
+  WITHDRAWAL_STATE_PRECEDENCE,
+  normalizePhone,
+  type CrmEvent,
+} from "@crm/shared";
+import { DbService, one, type Tx } from "../db/db.service.js";
+import { CryptoService } from "../common/crypto.service.js";
+import { StatsService, rateToBase, type RecomputeResult } from "./stats.service.js";
+import type { BrandSettingsExt } from "../brands/brands.service.js";
+
+type Ev = CrmEvent & Record<string, any>;
+
+export interface ProcessOutcome {
+  tenantId: string;
+  brandId: string;
+  playerId: string | null;
+  created: boolean;
+  recompute: RecomputeResult | null;
+  skipped?: boolean;
+}
+
+const DEPOSIT_STATUS: Record<string, string> = { deposito_iniciado: "iniciado", deposito_falhou: "falhou", deposito: "confirmado" };
+const WITHDRAW_STATUS: Record<string, string> = { saque_solicitado: "solicitado", saque_recusado: "recusado", saque_pago: "pago" };
+
+/** Aplica um evento bruto ao estado do jogador. Idempotente: evento ja processado e ignorado. */
+@Injectable()
+export class ProcessorService {
+  private readonly log = new Logger("Processor");
+
+  constructor(private readonly db: DbService, private readonly crypto: CryptoService, private readonly stats: StatsService) {}
+
+  async processRaw(tenantId: string, rawId: string): Promise<ProcessOutcome | null> {
+    try {
+      return await this.db.withTenant(tenantId, async (tx) => {
+        const raw = await one(tx, sql`select * from events_raw where id = ${rawId} for update`);
+        if (!raw) return null;
+        if (raw.status !== "pending") return { tenantId, brandId: raw.brand_id, playerId: null, created: false, recompute: null, skipped: true };
+        // Serializa eventos do mesmo jogador (varios workers em paralelo).
+        await tx.execute(sql`select pg_advisory_xact_lock(hashtext(${raw.brand_id + ":" + raw.player_ext_id}))`);
+        const brand = await one(tx, sql`select settings from brands where id = ${raw.brand_id}`);
+        const settings = brand!.settings as BrandSettingsExt;
+        const ev = raw.payload as Ev;
+        const { playerId, created } = await this.ensurePlayer(tx, tenantId, raw.brand_id, ev.player_id, ev.type === "cadastro");
+        await this.apply(tx, tenantId, raw.brand_id, playerId, ev, settings);
+        const recompute = await this.stats.recompute(tx, playerId, settings);
+        await tx.execute(sql`update events_raw set status = 'processed', processed_at = now(), error = null where id = ${rawId}`);
+        return { tenantId, brandId: raw.brand_id, playerId, created, recompute };
+      });
+    } catch (err) {
+      // Continua "pending" (a fila tenta de novo); vira "failed" apos a ultima tentativa (markFailed).
+      this.log.error(`falha ao processar evento ${rawId}: ${(err as Error).message}`);
+      await this.db
+        .withTenant(tenantId, (tx) =>
+          tx.execute(sql`update events_raw set error = ${String((err as Error).message).slice(0, 500)} where id = ${rawId} and status = 'pending'`),
+        )
+        .catch(() => undefined);
+      throw err;
+    }
+  }
+
+  async markFailed(tenantId: string, rawId: string): Promise<void> {
+    await this.db.withTenant(tenantId, (tx) =>
+      tx.execute(sql`update events_raw set status = 'failed' where id = ${rawId} and status = 'pending'`),
+    );
+  }
+
+  private async ensurePlayer(tx: Tx, tenantId: string, brandId: string, extId: string, isRegistration: boolean): Promise<{ playerId: string; created: boolean }> {
+    const found = await one(tx, sql`select id from players where brand_id = ${brandId} and external_id = ${extId}`);
+    if (found) return { playerId: found.id, created: false };
+    // Evento antes do cadastro: cria jogador "esqueleto" (incompleto), completado quando o cadastro chegar.
+    const r = await one(tx, sql`
+      insert into players (tenant_id, brand_id, external_id, incomplete, temperature, temperature_since)
+      values (${tenantId}, ${brandId}, ${extId}, ${!isRegistration}, 'novo', now())
+      returning id`);
+    await tx.execute(sql`
+      insert into temperature_history (tenant_id, brand_id, player_id, from_temp, to_temp) values (${tenantId}, ${brandId}, ${r!.id}, null, 'novo')`);
+    return { playerId: r!.id, created: true };
+  }
+
+  private async apply(tx: Tx, tenantId: string, brandId: string, playerId: string, ev: Ev, settings: BrandSettingsExt): Promise<void> {
+    const at = new Date(ev.occurred_at);
+    switch (ev.type) {
+      case "cadastro":
+      case "atualizacao_jogador":
+        return this.applyProfile(tx, playerId, ev, settings, ev.type === "cadastro");
+      case "deposito_iniciado":
+      case "deposito":
+      case "deposito_falhou":
+        return this.upsertTx(tx, tenantId, brandId, playerId, "deposit", DEPOSIT_STATUS[ev.type]!, DEPOSIT_STATE_PRECEDENCE[ev.type]!, ev, at);
+      case "saque_solicitado":
+      case "saque_pago":
+      case "saque_recusado":
+        return this.upsertTx(tx, tenantId, brandId, playerId, "withdrawal", WITHDRAW_STATUS[ev.type]!, WITHDRAWAL_STATE_PRECEDENCE[ev.type]!, ev, at);
+      case "chargeback":
+        return this.upsertTx(tx, tenantId, brandId, playerId, "chargeback", "registrado", 1, ev, at);
+      case "bonus_concedido":
+      case "bonus_cumprido":
+      case "bonus_cancelado":
+        return this.applyBonus(tx, tenantId, brandId, playerId, ev, at);
+      case "resumo_apostas":
+        return this.applyBetSummary(tx, tenantId, brandId, playerId, ev);
+      case "aposta":
+        return this.applyBet(tx, tenantId, brandId, playerId, ev, settings);
+      case "login":
+        await tx.execute(sql`
+          update players set last_login_at = greatest(coalesce(last_login_at, ${at}), ${at}),
+                 ip = coalesce(${ev.ip ?? null}, ip), device_id = coalesce(${ev.device_id ?? null}, device_id),
+                 user_agent = coalesce(${ev.user_agent ?? null}, user_agent)
+          where id = ${playerId}`);
+        return;
+      case "autoexclusao":
+        await tx.execute(sql`update players set self_excluded = ${ev.active}, self_excluded_until = ${ev.until ?? null} where id = ${playerId}`);
+        return;
+      case "kyc":
+        await tx.execute(sql`update players set kyc_status = ${ev.status} where id = ${playerId}`);
+        return;
+      case "ticket_aberto":
+        await tx.execute(sql`update players set open_tickets = open_tickets + 1 where id = ${playerId}`);
+        return;
+      case "ticket_resolvido":
+        await tx.execute(sql`update players set open_tickets = greatest(open_tickets - 1, 0) where id = ${playerId}`);
+        return;
+    }
+  }
+
+  private async applyProfile(tx: Tx, playerId: string, ev: Ev, settings: BrandSettingsExt, isRegistration: boolean) {
+    const country: string | null = ev.country ?? null;
+    let phoneEnc: string | null = null, phoneHash: string | null = null, last4: string | null = null, cc: string | null = null;
+    if (ev.phone) {
+      const e164 = normalizePhone(ev.phone, country ?? settings.countries?.[0] ?? null);
+      if (e164) {
+        phoneEnc = this.crypto.encrypt(e164);
+        phoneHash = this.crypto.lookupHash(e164);
+        last4 = e164.slice(-4);
+        cc = guessDialCode(e164);
+      }
+    }
+    const emailEnc = ev.email ? this.crypto.encrypt(String(ev.email).toLowerCase()) : null;
+    const utm: Record<string, string> = {};
+    for (const k of ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term"]) if (ev[k]) utm[k.replace("utm_", "")] = ev[k];
+    const ad: Record<string, string> = {};
+    for (const k of ["ad_id", "adset_id", "campaign_id", "fbp", "fbc", "fbclid"]) if (ev[k]) ad[k] = ev[k];
+
+    let sourceType: string | null = null;
+    let sourceLabel: string | null = null;
+    if (ev.ref_id) {
+      sourceType = "influencer";
+      sourceLabel = ev.ref_id;
+    } else if (ev.ad_id || ev.fbclid || ev.utm_source) {
+      sourceType = "ad";
+      sourceLabel = ev.utm_campaign ?? ev.utm_source ?? ev.ad_id ?? "anuncio";
+    } else if (isRegistration) {
+      sourceType = "organic";
+    }
+
+    await tx.execute(sql`
+      update players set
+        name = coalesce(${ev.name ?? null}, name),
+        phone_enc = coalesce(${phoneEnc}, phone_enc),
+        phone_hash = coalesce(${phoneHash}, phone_hash),
+        phone_last4 = coalesce(${last4}, phone_last4),
+        phone_cc = coalesce(${cc}, phone_cc),
+        email_enc = coalesce(${emailEnc}, email_enc),
+        country = coalesce(${country}, country),
+        language = coalesce(${ev.language ?? null}, language),
+        currency = coalesce(${ev.currency ?? null}, currency),
+        ref_id = coalesce(${ev.ref_id ?? null}, ref_id),
+        coupon = coalesce(${ev.coupon ?? null}, coupon),
+        utm = utm || ${JSON.stringify(utm)}::jsonb,
+        ad = ad || ${JSON.stringify(ad)}::jsonb,
+        ip = coalesce(${ev.ip ?? null}, ip),
+        user_agent = coalesce(${ev.user_agent ?? null}, user_agent),
+        device_id = coalesce(${ev.device_id ?? null}, device_id),
+        document_hash = coalesce(${ev.document_hash ?? null}, document_hash),
+        birth_year = coalesce(${ev.birth_year ?? null}, birth_year),
+        marketing_consent = marketing_consent || ${JSON.stringify(ev.marketing_consent ?? {})}::jsonb,
+        source_type = case when ${sourceType}::text is not null and (source_type in ('unknown','organic') or ${sourceType} = 'influencer')
+                           then ${sourceType} else source_type end,
+        source_label = case when ${sourceType}::text is not null and (source_type in ('unknown','organic') or ${sourceType} = 'influencer')
+                           then ${sourceLabel} else source_label end,
+        registered_at = case when ${isRegistration} then coalesce(least(registered_at, ${ev.occurred_at}::timestamptz), ${ev.occurred_at}::timestamptz) else registered_at end,
+        incomplete = case when ${isRegistration} then false else incomplete end,
+        updated_at = now()
+      where id = ${playerId}`);
+  }
+
+  private async upsertTx(tx: Tx, tenantId: string, brandId: string, playerId: string, kind: string, status: string, rank: number, ev: Ev, at: Date) {
+    const amount: string | null = ev.amount ?? null;
+    const currency: string | null = ev.currency ?? null;
+    let amountBase: string | null = null;
+    if (amount && currency) {
+      const rate = await rateToBase(tx, tenantId, currency, at);
+      if (rate !== null) amountBase = (Number(amount) * rate).toFixed(8);
+      else this.log.warn(`sem taxa de cambio para ${currency}; valor convertido ficara 0`);
+    }
+    const reason: string | null = ev.reason ?? ev.detail ?? null;
+    await tx.execute(sql`
+      insert into transactions (tenant_id, brand_id, player_id, kind, transaction_id, status, state_rank, last_event_id,
+                                amount, currency, amount_base, method, gateway, reason, occurred_at, first_seen_at)
+      values (${tenantId}, ${brandId}, ${playerId}, ${kind}, ${ev.transaction_id}, ${status}, ${rank}, ${ev.event_id},
+              ${amount}::numeric, ${currency}, ${amountBase}::numeric, ${ev.method ?? null}, ${ev.gateway ?? null}, ${reason},
+              ${at}, ${at})
+      on conflict (brand_id, kind, transaction_id) do update set
+        status = excluded.status, state_rank = excluded.state_rank, last_event_id = excluded.last_event_id,
+        amount = coalesce(excluded.amount, transactions.amount),
+        currency = coalesce(excluded.currency, transactions.currency),
+        amount_base = coalesce(excluded.amount_base, transactions.amount_base),
+        method = coalesce(excluded.method, transactions.method),
+        gateway = coalesce(excluded.gateway, transactions.gateway),
+        reason = coalesce(excluded.reason, transactions.reason),
+        occurred_at = excluded.occurred_at, updated_at = now()
+      where excluded.state_rank > transactions.state_rank
+         or (excluded.state_rank = transactions.state_rank and excluded.occurred_at >= transactions.occurred_at)`);
+    // Evento de estado "menor" que chegou atrasado: nao muda o estado, mas completa dados e o primeiro horario visto.
+    await tx.execute(sql`
+      update transactions set first_seen_at = least(first_seen_at, ${at}),
+             amount = coalesce(amount, ${amount}::numeric), currency = coalesce(currency, ${currency}),
+             amount_base = coalesce(amount_base, ${amountBase}::numeric)
+      where brand_id = ${brandId} and kind = ${kind} and transaction_id = ${ev.transaction_id}`);
+  }
+
+  private async applyBonus(tx: Tx, tenantId: string, brandId: string, playerId: string, ev: Ev, at: Date) {
+    const status = ev.type === "bonus_concedido" ? "concedido" : ev.type === "bonus_cumprido" ? "cumprido" : "cancelado";
+    let amountBase: string | null = null;
+    if (ev.amount && ev.currency) {
+      const rate = await rateToBase(tx, tenantId, ev.currency, at);
+      if (rate !== null) amountBase = (Number(ev.amount) * rate).toFixed(8);
+    }
+    await tx.execute(sql`
+      insert into bonus_grants (tenant_id, brand_id, player_id, bonus_grant_id, bonus_id, bonus_type, amount, currency, amount_base,
+                                status, converted_amount, reason, granted_at)
+      values (${tenantId}, ${brandId}, ${playerId}, ${ev.bonus_grant_id}, ${ev.bonus_id ?? null}, ${ev.bonus_type ?? ev.type_bonus ?? null},
+              ${ev.amount ?? null}::numeric, ${ev.currency ?? null}, ${amountBase}::numeric, ${status},
+              ${ev.converted_amount ?? null}::numeric, ${ev.reason ?? null}, ${status === "concedido" ? at : null})
+      on conflict (brand_id, bonus_grant_id) do update set
+        status = case when excluded.status = 'concedido' then bonus_grants.status else excluded.status end,
+        bonus_id = coalesce(excluded.bonus_id, bonus_grants.bonus_id),
+        amount = coalesce(excluded.amount, bonus_grants.amount),
+        currency = coalesce(excluded.currency, bonus_grants.currency),
+        amount_base = coalesce(excluded.amount_base, bonus_grants.amount_base),
+        converted_amount = coalesce(excluded.converted_amount, bonus_grants.converted_amount),
+        reason = coalesce(excluded.reason, bonus_grants.reason),
+        granted_at = coalesce(bonus_grants.granted_at, excluded.granted_at),
+        updated_at = now()`);
+  }
+
+  /** Resumo diario reenviado para o mesmo dia SUBSTITUI o anterior. */
+  private async applyBetSummary(tx: Tx, tenantId: string, brandId: string, playerId: string, ev: Ev) {
+    await tx.execute(sql`
+      insert into bet_daily (tenant_id, brand_id, player_id, date, bets_count, stake, payout, currency, bonus_stake, valid_stake, by_category, source)
+      values (${tenantId}, ${brandId}, ${playerId}, ${ev.date}::date, ${ev.bets_count}, ${ev.stake}::numeric, ${ev.payout}::numeric,
+              ${ev.currency}, ${ev.bonus_stake ?? null}::numeric, ${ev.valid_stake ?? null}::numeric,
+              ${JSON.stringify(ev.by_category ?? [])}::jsonb, 'resumo')
+      on conflict (brand_id, player_id, date) do update set
+        bets_count = excluded.bets_count, stake = excluded.stake, payout = excluded.payout, currency = excluded.currency,
+        bonus_stake = excluded.bonus_stake, valid_stake = excluded.valid_stake, by_category = excluded.by_category,
+        source = 'resumo', updated_at = now()`);
+  }
+
+  /** Aposta individual: soma no dia (no fuso da casa). */
+  private async applyBet(tx: Tx, tenantId: string, brandId: string, playerId: string, ev: Ev, settings: BrandSettingsExt) {
+    const date = new Intl.DateTimeFormat("en-CA", { timeZone: settings.timezone || "UTC" }).format(new Date(ev.occurred_at));
+    const cur = await one(tx, sql`select by_category from bet_daily where brand_id = ${brandId} and player_id = ${playerId} and date = ${date}::date`);
+    const cats: { category: string; stake: string; payout: string; bets_count: number }[] = cur?.by_category ?? [];
+    const c = cats.find((x) => x.category === ev.category);
+    const payout = ev.payout ?? "0";
+    if (c) {
+      c.stake = (Number(c.stake) + Number(ev.stake)).toFixed(2);
+      c.payout = (Number(c.payout) + Number(payout)).toFixed(2);
+      c.bets_count += 1;
+    } else cats.push({ category: ev.category, stake: ev.stake, payout, bets_count: 1 });
+    await tx.execute(sql`
+      insert into bet_daily (tenant_id, brand_id, player_id, date, bets_count, stake, payout, currency, by_category, source)
+      values (${tenantId}, ${brandId}, ${playerId}, ${date}::date, 1, ${ev.stake}::numeric, ${payout}::numeric, ${ev.currency},
+              ${JSON.stringify(cats)}::jsonb, 'apostas')
+      on conflict (brand_id, player_id, date) do update set
+        bets_count = bet_daily.bets_count + 1, stake = bet_daily.stake + excluded.stake, payout = bet_daily.payout + excluded.payout,
+        by_category = ${JSON.stringify(cats)}::jsonb, updated_at = now()`);
+  }
+}
+
+/** Codigo do pais pelo maior prefixo conhecido. */
+import { DIAL_CODES } from "@crm/shared";
+const CODES = [...new Set(Object.values(DIAL_CODES))].sort((a, b) => b.length - a.length);
+export function guessDialCode(e164: string): string | null {
+  const digits = e164.replace(/\D/g, "");
+  return CODES.find((c) => digits.startsWith(c) && digits.length - c.length >= 6) ?? null;
+}

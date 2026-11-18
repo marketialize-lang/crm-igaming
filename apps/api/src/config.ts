@@ -1,0 +1,29 @@
+/** Configuracao lida do ambiente (.env na raiz do monorepo). */
+function req(name: string, fallback?: string): string {
+  const v = process.env[name] ?? fallback;
+  if (v === undefined || v === "") throw new Error(`Variavel de ambiente obrigatoria ausente: ${name}`);
+  return v;
+}
+
+const isProd = process.env.NODE_ENV === "production";
+
+export const config = {
+  isProd,
+  port: Number(process.env.API_PORT ?? 4000),
+  databaseUrl: req("DATABASE_URL", isProd ? undefined : "postgres://crm_app:crm_app_dev@localhost:5432/crm"),
+  databaseOwnerUrl: req("DATABASE_OWNER_URL", isProd ? undefined : "postgres://crm_owner:crm_owner_dev@localhost:5432/crm"),
+  redisUrl: req("REDIS_URL", "redis://localhost:6379"),
+  // Em dev existe um padrao para facilitar; em producao e obrigatorio.
+  encryptionKey: req("APP_ENCRYPTION_KEY", isProd ? undefined : "ZGV2LW9ubHktZW5jcnlwdGlvbi1rZXktMzItYnl0ZXM="),
+  sessionSecret: req("SESSION_SECRET", isProd ? undefined : "dev-only-session-secret"),
+  publicBaseUrl: req("PUBLIC_BASE_URL", "http://localhost:3000"),
+  baseCurrency: process.env.BASE_CURRENCY ?? "USD",
+  /** Processa eventos na propria requisicao (testes) em vez de usar a fila BullMQ. */
+  inlineQueue: process.env.QUEUE_INLINE === "1",
+  /** Liga workers BullMQ neste processo (padrao: sim). */
+  runWorkers: process.env.RUN_WORKERS !== "0",
+  sessionTtlHours: Number(process.env.SESSION_TTL_HOURS ?? 12),
+  /** Janela (min) de "evento fresco" para automacao (regua/Pixel). */
+  freshMinutes: Number(process.env.FRESH_EVENT_MINUTES ?? 120),
+  trustProxy: process.env.TRUST_PROXY ?? "loopback, linklocal, uniquelocal",
+};

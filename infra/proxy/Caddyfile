@@ -1,0 +1,23 @@
+# Proxy interno: um unico endereco (porta 80) para o Cloudflare Tunnel ou para a porta publica.
+# /api e /ws (socket.io) vao direto para a API; o resto vai para o painel.
+{
+	admin off
+	auto_https off
+}
+
+:80 {
+	encode zstd gzip
+	header {
+		-Server
+		X-Content-Type-Options nosniff
+		Referrer-Policy strict-origin-when-cross-origin
+		X-Frame-Options DENY
+	}
+	@api path /api/* /ws /ws/*
+	handle @api {
+		reverse_proxy api:4000
+	}
+	handle {
+		reverse_proxy web:3000
+	}
+}

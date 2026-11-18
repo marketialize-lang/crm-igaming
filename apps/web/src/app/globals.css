@@ -1,0 +1,76 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-display: "Bebas Neue", "Anton", Impact, sans-serif;
+  --accent: #ff6a00;
+  --up-color: #22c55e;
+  --down-color: #ef4444;
+  color-scheme: dark;
+}
+
+html,
+body {
+  @apply bg-bg text-[#ECECEF] antialiased;
+  font-family: Inter, "Noto Sans SC", system-ui, sans-serif;
+}
+html[lang="zh-CN"] body {
+  font-family: Inter, "Noto Sans SC", system-ui, sans-serif;
+}
+
+/* Titulos: condensada em caixa alta (ref. 2). No 中文: Noto Sans SC 900, sem caixa alta. */
+.font-display {
+  font-family: var(--font-display);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  font-weight: 400;
+}
+html[lang="zh-CN"] .font-display {
+  font-family: "Noto Sans SC", sans-serif;
+  font-weight: 900;
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+@layer components {
+  .card {
+    @apply rounded-card border border-line/60 bg-panel;
+  }
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-3.5 py-2 text-sm font-medium transition disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .btn-primary {
+    @apply btn bg-accent text-black hover:brightness-110;
+  }
+  .btn-ghost {
+    @apply btn border border-line bg-panel2 text-[#ECECEF] hover:border-[#3a3a44] hover:bg-[#25252c];
+  }
+  .btn-danger {
+    @apply btn border border-red-500/40 bg-red-500/10 text-red-300 hover:bg-red-500/20;
+  }
+  .input {
+    @apply w-full rounded-xl border border-line bg-[#101013] px-3 py-2 text-sm text-[#ECECEF] outline-none placeholder:text-muted focus:border-accent;
+  }
+  .label {
+    @apply mb-1 block text-xs font-medium uppercase tracking-wide text-muted;
+  }
+  .chip {
+    @apply inline-flex items-center gap-1 rounded-full border border-line bg-panel2 px-2.5 py-1 text-xs text-[#d4d4da];
+  }
+  .pill {
+    @apply inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[11px] font-semibold;
+  }
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-thumb {
+  background: #2a2a31;
+  border-radius: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}

@@ -1,0 +1,66 @@
+import { Module } from "@nestjs/common";
+import { APP_FILTER, APP_GUARD } from "@nestjs/core";
+import { ThrottlerGuard, ThrottlerModule } from "@nestjs/throttler";
+import { DbService } from "./db/db.service.js";
+import { CryptoService } from "./common/crypto.service.js";
+import { AllExceptionsFilter } from "./common/exception.filter.js";
+import { AuditService } from "./audit/audit.service.js";
+import { AuthService } from "./auth/auth.service.js";
+import { AuthGuard } from "./auth/auth.guard.js";
+import { AuthController } from "./auth/auth.controller.js";
+import { BrandsService } from "./brands/brands.service.js";
+import { BrandsController } from "./brands/brands.controller.js";
+import { IntegrationsService } from "./integrations/integrations.service.js";
+import { IntegrationsController } from "./integrations/integrations.controller.js";
+import { IngestService } from "./ingest/ingest.service.js";
+import { IngestController } from "./ingest/ingest.controller.js";
+import { StatsService } from "./engine/stats.service.js";
+import { ProcessorService } from "./engine/processor.service.js";
+import { QueueService } from "./queue/queue.service.js";
+import { RealtimeService } from "./realtime/realtime.service.js";
+import { RealtimeGateway } from "./realtime/realtime.gateway.js";
+import { PlayersService } from "./players/players.service.js";
+import { ExportService } from "./players/export.service.js";
+import { PlayersController } from "./players/players.controller.js";
+import { DashboardService } from "./dashboard/dashboard.service.js";
+import { DashboardController } from "./dashboard/dashboard.controller.js";
+import { UsersController, UsersService } from "./users/users.controller.js";
+import { FxController } from "./fx/fx.controller.js";
+import { HealthController } from "./health/health.controller.js";
+
+@Module({
+  imports: [ThrottlerModule.forRoot([{ name: "default", ttl: 60_000, limit: Number(process.env.API_RATE_PER_MINUTE ?? 1200) }])],
+  controllers: [
+    AuthController,
+    BrandsController,
+    IntegrationsController,
+    IngestController,
+    PlayersController,
+    DashboardController,
+    UsersController,
+    FxController,
+    HealthController,
+  ],
+  providers: [
+    DbService,
+    CryptoService,
+    AuditService,
+    AuthService,
+    BrandsService,
+    IntegrationsService,
+    IngestService,
+    StatsService,
+    ProcessorService,
+    QueueService,
+    RealtimeService,
+    RealtimeGateway,
+    PlayersService,
+    ExportService,
+    DashboardService,
+    UsersService,
+    { provide: APP_GUARD, useClass: ThrottlerGuard },
+    { provide: APP_GUARD, useClass: AuthGuard },
+    { provide: APP_FILTER, useClass: AllExceptionsFilter },
+  ],
+})
+export class AppModule {}
