@@ -39,6 +39,7 @@ export const EVENT_TYPES = [
   "saque_solicitado",
   "saque_pago",
   "saque_recusado",
+  "saque_cancelado",
   "bonus_concedido",
   "bonus_cumprido",
   "bonus_cancelado",
@@ -118,6 +119,10 @@ export const saquePagoSchema = z
 export const saqueRecusadoSchema = z
   .object({ ...envelope, type: z.literal("saque_recusado"), transaction_id: z.string().min(1).max(128), reason: z.string().max(500).optional() })
   .passthrough();
+/** Jogador cancelou o proprio saque (A1 rodada 2: sinal de risco de jogo; nunca gatilho de oferta). */
+export const saqueCanceladoSchema = z
+  .object({ ...envelope, type: z.literal("saque_cancelado"), transaction_id: z.string().min(1).max(128), reason: z.string().max(500).optional() })
+  .passthrough();
 export const bonusConcedidoSchema = z
   .object({ ...envelope, type: z.literal("bonus_concedido"), bonus_grant_id: z.string().min(1).max(128), ...money, bonus_id: z.string().max(128).optional(), bonus_type: z.string().max(64).optional() })
   .passthrough();
@@ -174,6 +179,7 @@ export const crmEventSchema = z.discriminatedUnion("type", [
   saqueSolicitadoSchema,
   saquePagoSchema,
   saqueRecusadoSchema,
+  saqueCanceladoSchema,
   bonusConcedidoSchema,
   bonusCumpridoSchema,
   bonusCanceladoSchema,
@@ -213,6 +219,7 @@ export const DEPOSIT_STATE_PRECEDENCE: Record<string, number> = {
 export const WITHDRAWAL_STATE_PRECEDENCE: Record<string, number> = {
   saque_solicitado: 1,
   saque_recusado: 2,
+  saque_cancelado: 2,
   saque_pago: 2,
 };
 

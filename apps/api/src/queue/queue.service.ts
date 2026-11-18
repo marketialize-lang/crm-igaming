@@ -1,4 +1,5 @@
 import { Injectable, Logger, OnModuleDestroy, OnModuleInit } from "@nestjs/common";
+import { now as clockNow, nowMs, toRealDelay, isAccelerated } from "../common/clock.js";
 import { Queue, Worker, type Job } from "bullmq";
 import { Redis } from "ioredis";
 import { sql } from "drizzle-orm";
@@ -64,7 +65,8 @@ export class QueueService implements OnModuleInit, OnModuleDestroy {
         }
       });
     }
-    await this.tempQ.upsertJobScheduler("sweep-5min", { every: 5 * 60_000 }, { name: "sweep" });
+    // Demonstracao acelerada: varre a cada 1 min real (o tempo simulado anda rapido).
+    await this.tempQ.upsertJobScheduler("sweep-5min", { every: isAccelerated() ? 60_000 : 5 * 60_000 }, { name: "sweep" });
   }
 
   async onModuleDestroy() {
@@ -91,7 +93,8 @@ export class QueueService implements OnModuleInit, OnModuleDestroy {
 
   async scheduleEval(tenantId: string, playerId: string, at: Date | null) {
     if (!at || config.inlineQueue || !this.tempQ) return;
-    const delay = Math.max(at.getTime() - Date.now(), 0);
+    // `at` esta no relogio do motor; o atraso do job e em tempo real (difere so no modo demonstracao).
+    const delay = toRealDelay(at.getTime() - nowMs());
     await this.tempQ.add(
       "reeval",
       { tenantId, playerId },
@@ -123,7 +126,7 @@ export class QueueService implements OnModuleInit, OnModuleDestroy {
     let n = 0;
     for (const t of tenants) {
       const due = await this.db.withTenant(t.id, (tx) =>
-        rows(tx, sql`select id from players where next_eval_at <= now() order by next_eval_at limit ${limitPerTenant}`),
+        rows(tx, sql`select id from players where next_eval_at <= ${clockNow()} order by next_eval_at limit ${limitPerTenant}`),
       );
       for (const p of due) {
         await this.reevaluate(t.id, p.id).catch((e) => this.log.warn(`reavaliacao ${p.id}: ${e.message}`));

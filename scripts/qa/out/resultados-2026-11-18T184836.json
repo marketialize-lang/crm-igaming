@@ -1,0 +1,107 @@
+[
+  {
+    "id": "RES-reenvio",
+    "area": "resumo_apostas",
+    "ok": true,
+    "detail": "reenvio do mesmo dia -> linhas=[[\"12\",\"120.00000000\"]]",
+    "severity": null
+  },
+  {
+    "id": "RES-chargeback",
+    "area": "chargeback",
+    "ok": true,
+    "detail": "chargeback -> chargebacks=1, depositos=1, total=200.00000000 (observacao: total depositado NAO ajustado)",
+    "severity": null
+  },
+  {
+    "id": "RES-autoexclusao",
+    "area": "autoexclusao",
+    "ok": true,
+    "detail": "autoexclusao -> selfExcluded=true",
+    "severity": null
+  },
+  {
+    "id": "RES-autoexclusao-fim",
+    "area": "autoexclusao",
+    "ok": true,
+    "detail": "autoexclusao active=false -> selfExcluded=false",
+    "severity": null
+  },
+  {
+    "id": "RES-autoexclusao-ordem",
+    "area": "autoexclusao",
+    "ok": false,
+    "detail": "autoexclusao(active=true) ATRASADA de 5h chegando depois de active=false -> selfExcluded=true (esperado false: vale o occurred_at mais recente)",
+    "severity": "alta"
+  },
+  {
+    "id": "MAP-teste-conexao",
+    "area": "mapeamento",
+    "ok": true,
+    "detail": "connection-test -> {\"ok\":true,\"rulesApplied\":6,\"results\":[{\"ok\":true,\"mapped\":{\"event_id\":\"s1\",\"transaction_id\":\"t9\",\"user\":{\"mobile\":\"9171234567\"},\"player_id\":\"u9\",\"type\":\"deposito\",\"occurred_at\":\"2026-11-18T18:38:22.000Z\",\"amount\":\"1234.56\",\"phone\":\"9171234567\",\"currency\":\"PHP\"},\"type\":\"deposito\",\"historical\":false,",
+    "severity": null
+  },
+  {
+    "id": "MAP-teste-nao-grava",
+    "area": "mapeamento",
+    "ok": true,
+    "detail": "teste de conexao gravou 0 eventos",
+    "severity": null
+  },
+  {
+    "id": "MAP-ingestao",
+    "area": "mapeamento",
+    "ok": true,
+    "detail": "ingestao mapeada -> HTTP 202 [\"accepted\",\"accepted\"]; total=2500.50; celular=+63 ••••••4567",
+    "severity": null
+  },
+  {
+    "id": "MAP-valor-ruim",
+    "area": "mapeamento",
+    "ok": true,
+    "detail": "amount_cents=\"abc\" -> {\"event_id\":\"m-mwmh5bn1-e\",\"status\":\"rejected\",\"reason\":\"invalid_payload: amount: valor deve ser string decimal, ex.: \\\"150.00\\\"\"}",
+    "severity": null
+  },
+  {
+    "id": "TRA-travado",
+    "area": "card travado",
+    "ok": true,
+    "detail": "antes=frio; travado em pegando_fogo, novo deposito -> pegando_fogo, locked=true, depositos=2",
+    "severity": null
+  },
+  {
+    "id": "TRA-destravado",
+    "area": "card travado",
+    "ok": true,
+    "detail": "destravado -> quente (esperado quente: 1 deposito nos ultimos 7 dias)",
+    "severity": null
+  },
+  {
+    "id": "TRA-historico",
+    "area": "card travado",
+    "ok": true,
+    "detail": "historico de temperatura com 4 itens",
+    "severity": null
+  },
+  {
+    "id": "REG-editar",
+    "area": "regras",
+    "ok": false,
+    "detail": "deposito ha 5 dias: padrao=morno; hotMaxDays=6 -> morno",
+    "severity": "alta"
+  },
+  {
+    "id": "REG-invalida",
+    "area": "regras",
+    "ok": true,
+    "detail": "regras incoerentes -> HTTP 400",
+    "severity": null
+  },
+  {
+    "id": "REG-board",
+    "area": "regras",
+    "ok": false,
+    "detail": "Kanban: jogador na coluna quente = false",
+    "severity": "media"
+  }
+]

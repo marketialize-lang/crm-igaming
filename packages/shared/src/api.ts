@@ -40,6 +40,8 @@ export interface SessionUser {
   permissions: Permission[];
   locale: Locale;
   brandIds: string[] | "all";
+  /** Moeda base do dono (painel consolidado). */
+  baseCurrency: string;
 }
 
 export interface BrandSettings {
@@ -51,6 +53,8 @@ export interface BrandSettings {
   temperatureRules: TemperatureRules;
   whiteLabel: { displayName: string; logoUrl?: string; primaryColor: string; accentColor: string };
   chineseMetricsMode: boolean; // termos do setor, 万, vermelho = alta
+  /** Limiares do selo de valor (total depositado em moeda base). Padrao: 100 / 1000 / 10000. */
+  valueTiers?: { prata: number; ouro: number; diamante: number };
 }
 
 export interface Brand {
@@ -179,7 +183,8 @@ export type WsServerMessage =
   | { type: "player.updated"; card: PlayerCard; from: Temperature | null; to: Temperature }
   | { type: "player.created"; card: PlayerCard }
   | { type: "metrics.updated"; brandId: string }
-  | { type: "event.ingested"; brandId: string; eventType: string; status: "accepted" | "duplicate" | "rejected" };
+  | { type: "event.ingested"; brandId: string; eventType: string; status: "accepted" | "duplicate" | "rejected" }
+  | { type: "audit.alert"; action: string; by: string; at: string };
 
 export interface Paginated<T> {
   items: T[];

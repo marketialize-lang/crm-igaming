@@ -1,4 +1,5 @@
 import { Injectable } from "@nestjs/common";
+import { now as clockNow } from "../common/clock.js";
 import { sql } from "drizzle-orm";
 import { z } from "zod";
 import {
@@ -136,7 +137,7 @@ export class BrandsService {
       });
       if (rulesChanged) {
         // Regras novas: reavaliar todos os jogadores da casa na proxima varredura.
-        await tx.execute(sql`update players set next_eval_at = now() where brand_id = ${brandId} and deposit_count > 0`);
+        await tx.execute(sql`update players set next_eval_at = ${clockNow()} where brand_id = ${brandId} and deposit_count > 0`);
       }
       return toBrand(r!);
     });

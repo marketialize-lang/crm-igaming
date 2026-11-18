@@ -1,0 +1,184 @@
+[
+  {
+    "id": "CLO-config",
+    "area": "clonar",
+    "ok": true,
+    "detail": "clone: moeda=BRL, regras iguais=true, displayName=QA Clone mwmh7l2h",
+    "severity": null
+  },
+  {
+    "id": "CLO-sem-dados",
+    "area": "clonar",
+    "ok": true,
+    "detail": "clone: chaves=0, jogadores=0",
+    "severity": null
+  },
+  {
+    "id": "CLO-mapeamento",
+    "area": "clonar",
+    "ok": true,
+    "detail": "mapeamento no clone: {\"rules\":[],\"version\":1,\"updatedAt\":\"2026-11-18T18:50:08.125Z\"} (informativo)",
+    "severity": null
+  },
+  {
+    "id": "RST-brands",
+    "area": "restrito",
+    "ok": true,
+    "detail": "GET /brands -> Casa Brasil",
+    "severity": null
+  },
+  {
+    "id": "RST-outra-casa",
+    "area": "restrito",
+    "ok": true,
+    "detail": "GET /players?brandId=<outra casa> -> HTTP 403, itens=undefined",
+    "severity": null
+  },
+  {
+    "id": "RST-board",
+    "area": "restrito",
+    "ok": true,
+    "detail": "/board (todas) -> casas presentes: 1",
+    "severity": null
+  },
+  {
+    "id": "RST-dash-outra",
+    "area": "restrito",
+    "ok": true,
+    "detail": "dashboard da outra casa -> HTTP 403",
+    "severity": null
+  },
+  {
+    "id": "RST-celular",
+    "area": "restrito",
+    "ok": true,
+    "detail": "atendente: celular=+55 ••••••1924, revelar -> HTTP 403",
+    "severity": null
+  },
+  {
+    "id": "RST-export",
+    "area": "restrito",
+    "ok": true,
+    "detail": "atendente exportar -> HTTP 403",
+    "severity": null
+  },
+  {
+    "id": "RST-chave",
+    "area": "restrito",
+    "ok": true,
+    "detail": "atendente criar chave -> HTTP 403",
+    "severity": null
+  },
+  {
+    "id": "CSV-bom",
+    "area": "csv",
+    "ok": true,
+    "detail": "HTTP 200, BOM=true, content-type=text/csv; charset=utf-8, disposition=attachment; filename=\"jogadores-2026-11-18.csv\"",
+    "severity": null
+  },
+  {
+    "id": "CSV-acentos",
+    "area": "csv",
+    "ok": true,
+    "detail": "acentos e 中文 presentes: true/true",
+    "severity": null
+  },
+  {
+    "id": "CSV-formula",
+    "area": "csv",
+    "ok": true,
+    "detail": "linha com formula: QA CSV mwmh7l2h,csv2-mwmh7l2h,\"'=HYPERLINK(\"\"http://x\"\")\",+5511987654312,,,quent",
+    "severity": null
+  },
+  {
+    "id": "CSV-aspas",
+    "area": "csv",
+    "ok": true,
+    "detail": "nome com virgula e aspas escapado corretamente",
+    "severity": null
+  },
+  {
+    "id": "CSV-marca",
+    "area": "csv",
+    "ok": true,
+    "detail": "1a linha (marca d'agua): ﻿\"# Exportado por Dono Demo <owner@demo.local> em 2026-11-18T18:50:08.612Z — dados confidenciais, uso interno\"",
+    "severity": null
+  },
+  {
+    "id": "CSV-cabecalho",
+    "area": "csv",
+    "ok": true,
+    "detail": "6 linhas; separador ','; cabecalho: casa,id_jogador,nome,celular,email,pais,temperatura,depositos,total_depositado,moeda,total_moeda_base,primeiro_deposito,ultimo_deposito,dias_sem_depositar,minut",
+    "severity": null
+  },
+  {
+    "id": "CSV-celular",
+    "area": "csv",
+    "ok": true,
+    "detail": "CSV do dono traz celular completo: true (informativo)",
+    "severity": null
+  },
+  {
+    "id": "CSV-auditoria",
+    "area": "csv",
+    "ok": true,
+    "detail": "registros de exportacao na auditoria (5 min): 2",
+    "severity": null
+  },
+  {
+    "id": "NUM-funil",
+    "area": "dashboard",
+    "ok": true,
+    "detail": "funil={\"registered\":10,\"ftd\":7,\"second\":3,\"thirdPlus\":1} (esperado 10/7/3/1)",
+    "severity": null
+  },
+  {
+    "id": "NUM-2dep",
+    "area": "dashboard",
+    "ok": true,
+    "detail": "2º deposito: {\"rate\":0.429,\"withinWindowRate\":0.286,\"awaitingCount\":0,\"alert\":false} (esperado taxa 3/7 = 0.429; dentro de 48h: 1/7 [jogador 8])",
+    "severity": null
+  },
+  {
+    "id": "NUM-ttfd",
+    "area": "dashboard",
+    "ok": true,
+    "detail": "tempo medio ate 1º deposito=26229s (esperado 26229s)",
+    "severity": null
+  },
+  {
+    "id": "NUM-risco",
+    "area": "dashboard",
+    "ok": true,
+    "detail": "receita em risco: dashboard=7020.00 banco=7020.00",
+    "severity": null
+  },
+  {
+    "id": "NUM-temperatura",
+    "area": "dashboard",
+    "ok": true,
+    "detail": "distribuicao: dashboard={\"novo\":3,\"pegando_fogo\":0,\"quente\":1,\"morno\":0,\"frio\":6,\"congelado\":0} banco={\"frio\":6,\"novo\":3,\"quente\":1}",
+    "severity": null
+  },
+  {
+    "id": "NUM-board",
+    "area": "kanban",
+    "ok": true,
+    "detail": "colunas: api={\"novo\":[3,\"0.00\"],\"pegando_fogo\":[0,\"0.00\"],\"quente\":[1,\"300.00\"],\"morno\":[0,\"0.00\"],\"frio\":[6,\"800.00\"],\"congelado\":[0,\"0.00\"]} banco={\"frio\":[6,800],\"novo\":[3,0],\"quente\":[1,300]}",
+    "severity": null
+  },
+  {
+    "id": "NUM-ritmo",
+    "area": "ficha",
+    "ok": true,
+    "detail": "jogador 3 depositos: ritmo=4.4 (esperado ~4.35), atraso=-3.4, risco=0",
+    "severity": null
+  },
+  {
+    "id": "NUM-hoje",
+    "area": "dashboard",
+    "ok": true,
+    "detail": "hoje: ftd=0, cadastros=0, depositos=0.00",
+    "severity": null
+  }
+]

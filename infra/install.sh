@@ -3,6 +3,8 @@
 #   ./infra/install.sh                 instala (ou atualiza) e sobe tudo
 #   ./infra/install.sh --seed-demo     tambem cria a conta e casas de demonstracao
 #   ./infra/install.sh --tunnel TOKEN  liga o Cloudflare Tunnel com o token informado
+#   ./infra/install.sh --scale         processador de filas em conteiner separado (API com RUN_WORKERS=0)
+#   ./infra/install.sh --demo          SO DEMONSTRACAO: relogio acelerado (DEMO_MODE=1) + simulador
 #
 # Seguro para rodar de novo: nao sobrescreve o .env existente (os segredos sao gerados uma unica vez).
 set -euo pipefail
@@ -14,11 +16,15 @@ COMPOSE=(docker compose -f "$ROOT/infra/docker-compose.yml" --env-file "$ENV_FIL
 
 SEED_DEMO=0
 TUNNEL=""
+SCALE=""
+DEMO=""
 while [ $# -gt 0 ]; do
   case "$1" in
     --seed-demo) SEED_DEMO=1 ;;
+    --scale) SCALE=1 ;;
+    --demo) DEMO=1; SEED_DEMO=1 ;;
     --tunnel) TUNNEL="${2:?informe o token}"; shift ;;
-    -h|--help) sed -n '2,7p' "$0"; exit 0 ;;
+    -h|--help) sed -n '2,9p' "$0"; exit 0 ;;
     *) echo "opcao desconhecida: $1"; exit 2 ;;
   esac
   shift
@@ -68,6 +74,11 @@ BACKUP_HOUR=3
 BACKUP_RETENTION_DAYS=30
 
 RUN_WORKERS=1
+# Processador de filas separado (--scale): SCALE=1 e RUN_WORKERS=0
+SCALE=0
+# SO DEMONSTRACAO (--demo): relogio acelerado. 1440 = 1 dia simulado por minuto real.
+DEMO_MODE=0
+DEMO_CLOCK_SPEED=1440
 ENV
   ok ".env criado"
 else
@@ -79,7 +90,19 @@ if [ -n "$TUNNEL" ]; then
   ok "Token do Cloudflare Tunnel gravado"
 fi
 
+setenv() { # setenv CHAVE VALOR  (cria ou substitui no .env)
+  if grep -q "^$1=" "$ENV_FILE"; then sed -i.bak "s|^$1=.*|$1=$2|" "$ENV_FILE" && rm -f "$ENV_FILE.bak"; else echo "$1=$2" >> "$ENV_FILE"; fi
+}
+[ "$SCALE" = 1 ] && { setenv SCALE 1; setenv RUN_WORKERS 0; ok "Processador de filas separado ligado"; }
+if [ "$DEMO" = 1 ]; then
+  setenv DEMO_MODE 1
+  grep -q '^DEMO_CLOCK_SPEED=' "$ENV_FILE" || setenv DEMO_CLOCK_SPEED 1440
+  printf '\033[1;31m! MODO DEMONSTRACAO: o relogio do sistema fica acelerado. Nao use com dados reais.\033[0m\n'
+fi
+
 PROFILES=()
+grep -q '^SCALE=1' "$ENV_FILE" && PROFILES+=(--profile scale)
+grep -q '^DEMO_MODE=1' "$ENV_FILE" && PROFILES+=(--profile demo)
 grep -q '^TUNNEL_TOKEN=.\+' "$ENV_FILE" && PROFILES+=(--profile tunnel)
 grep -q '^R2_BUCKET=.\+' "$ENV_FILE" && PROFILES+=(--profile backup)
 

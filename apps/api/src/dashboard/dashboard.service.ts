@@ -1,4 +1,5 @@
 import { Injectable } from "@nestjs/common";
+import { now as clockNow } from "../common/clock.js";
 import { arr } from "../db/db.service.js";
 import { sql, type SQL } from "drizzle-orm";
 import { BOARD_ORDER, type DashboardSummary, type SessionUser, type Temperature } from "@crm/shared";
@@ -32,7 +33,8 @@ export class DashboardService {
       const tb: SQL = brandId
         ? sql`t.brand_id = ${brandId}`
         : user.brandIds === "all" ? sql`true` : sql`t.brand_id = any(${arr(user.brandIds as string[])}::uuid[])`;
-      const today = sql`(now() at time zone ${tz})::date`;
+      const nowTs = sql`${clockNow().toISOString()}::timestamptz`;
+      const today = sql`(${nowTs} at time zone ${tz})::date`;
       const day = (col: SQL) => sql`(${col} at time zone ${tz})::date`;
 
       const base = (await one(tx, sql`select base_currency from tenants where id = ${user.tenantId}`))?.base_currency ?? "USD";
@@ -60,10 +62,10 @@ export class DashboardService {
           count(*) filter (where p.deposit_count >= 3)::int as third,
           avg(extract(epoch from (p.first_deposit_at - p.registered_at)))
             filter (where p.first_deposit_at is not null and p.registered_at is not null and p.first_deposit_at >= p.registered_at) as avg_ttfd,
-          count(*) filter (where p.first_deposit_at < now() - interval '48 hours')::int as ftd_old,
-          count(*) filter (where p.first_deposit_at < now() - interval '48 hours'
+          count(*) filter (where p.first_deposit_at < ${nowTs} - interval '48 hours')::int as ftd_old,
+          count(*) filter (where p.first_deposit_at < ${nowTs} - interval '48 hours'
                              and p.second_deposit_at is not null and p.second_deposit_at - p.first_deposit_at <= interval '48 hours')::int as second_in_window,
-          count(*) filter (where p.deposit_count = 1 and p.first_deposit_at >= now() - interval '48 hours')::int as awaiting
+          count(*) filter (where p.deposit_count = 1 and p.first_deposit_at >= ${nowTs} - interval '48 hours')::int as awaiting
         from players p where ${pb}`);
 
       const fromD = from ? from.slice(0, 10) : null;
@@ -88,9 +90,9 @@ export class DashboardService {
       const byBrand = await rows(tx, sql`
         select b.id, b.name,
                coalesce((select sum(t.amount_base) from transactions t where t.brand_id = b.id and t.kind='deposit' and t.status='confirmado'
-                          and (t.occurred_at at time zone (b.settings->>'timezone'))::date = (now() at time zone (b.settings->>'timezone'))::date),0)::text as dep,
+                          and (t.occurred_at at time zone (b.settings->>'timezone'))::date = (${nowTs} at time zone (b.settings->>'timezone'))::date),0)::text as dep,
                (select count(*) from players p where p.brand_id = b.id
-                  and (p.first_deposit_at at time zone (b.settings->>'timezone'))::date = (now() at time zone (b.settings->>'timezone'))::date)::int as ftd
+                  and (p.first_deposit_at at time zone (b.settings->>'timezone'))::date = (${nowTs} at time zone (b.settings->>'timezone'))::date)::int as ftd
         from brands b order by b.created_at`);
 
       const depToday = Number(dep!.dep_today), depY = Number(dep!.dep_yday);
@@ -98,7 +100,7 @@ export class DashboardService {
       const ftd = pl!.ftd as number;
       const secondRate = ftd ? Math.round(((pl!.second as number) / ftd) * 1000) / 1000 : null;
       const windowRate = pl!.ftd_old ? Math.round(((pl!.second_in_window as number) / pl!.ftd_old) * 1000) / 1000 : null;
-      const end = toD ?? new Date().toISOString().slice(0, 10);
+      const end = toD ?? clockNow().toISOString().slice(0, 10);
       return {
         baseCurrency: base,
         period: { from: byDay[0]?.date ?? end, to: byDay[byDay.length - 1]?.date ?? end },

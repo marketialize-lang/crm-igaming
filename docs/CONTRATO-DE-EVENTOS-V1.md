@@ -137,6 +137,7 @@ Depósito **confirmado** (dinheiro caiu).
 | `saque_solicitado` | `transaction_id`, `amount`, `currency` | `method` |
 | `saque_pago` | `transaction_id` | `amount`, `currency` |
 | `saque_recusado` | `transaction_id` | `reason` |
+| `saque_cancelado` | `transaction_id` | `reason` (ex.: cancelado pelo jogador) |
 | `bonus_concedido` | `bonus_grant_id`, `amount`, `currency` | `bonus_id`, `bonus_type` |
 | `bonus_cumprido` | `bonus_grant_id` | `converted_amount` |
 | `bonus_cancelado` | `bonus_grant_id` | `reason` |
@@ -221,7 +222,7 @@ Depósito **confirmado** (dinheiro caiu).
 **Ordem e atrasos**
 - O CRM ordena por `occurred_at`, não pela ordem de chegada.
 - Chegou depósito antes do cadastro? O jogador é criado como "incompleto" e completado quando o cadastro chegar.
-- Um `deposito_iniciado` atrasado não desfaz um `deposito` já confirmado.
+- Um `deposito_iniciado` atrasado não desfaz um `deposito` já confirmado. Nos saques, `saque_pago`, `saque_recusado` e `saque_cancelado` são finais e valem sobre um `saque_solicitado` atrasado.
 - Evento com `occurred_at` **mais de 10 minutos no futuro** é recusado (relógio errado).
 - Evento com **mais de 90 dias** é aceito como histórico, mas não dispara mensagens nem Pixel. Use isso para importar o passado.
 - Mensagens automáticas e Pixel só disparam para eventos com até **2 horas** de atraso (configurável), para ninguém receber "seu depósito ficou pendente" três dias depois.

@@ -1,4 +1,5 @@
 import { Injectable } from "@nestjs/common";
+import { now as clockNow } from "../common/clock.js";
 import { sql } from "drizzle-orm";
 import { computeTemperature, nextTemperatureChangeAt, type Temperature } from "@crm/shared";
 import { one, type Tx } from "../db/db.service.js";
@@ -37,7 +38,7 @@ export async function rateToBase(tx: Tx, tenantId: string, currency: string | nu
  */
 @Injectable()
 export class StatsService {
-  async recompute(tx: Tx, playerId: string, settings: BrandSettingsExt, now = new Date(), opts: { manualUserId?: string } = {}): Promise<RecomputeResult | null> {
+  async recompute(tx: Tx, playerId: string, settings: BrandSettingsExt, now: Date = clockNow(), opts: { manualUserId?: string } = {}): Promise<RecomputeResult | null> {
     const p = await one(tx, sql`select id, tenant_id, brand_id, temperature, locked from players where id = ${playerId} for update`);
     if (!p) return null;
     const brandRate = (await rateToBase(tx, p.tenant_id, settings.currency, now)) ?? 0;

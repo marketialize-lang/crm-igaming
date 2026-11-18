@@ -72,10 +72,10 @@ export default function DashboardPage() {
               </div>
               <div className="h-56">
                 <ResponsiveContainer>
-                  <BarChart data={d.depositsByDay.map((x) => ({ ...x, v: Number(x.valueBase), label: dateShort(x.date, locale) }))} margin={{ left: -12, right: 4 }}>
+                  <BarChart data={d.depositsByDay.map((x) => ({ ...x, v: Number(x.valueBase), label: dateShort(x.date, locale) }))} margin={{ left: 0, right: 4 }}>
                     <CartesianGrid vertical={false} stroke="#2A2A31" strokeDasharray="3 3" />
                     <XAxis dataKey="label" tick={{ fill: "#8A8F98", fontSize: 11 }} axisLine={false} tickLine={false} />
-                    <YAxis tick={{ fill: "#8A8F98", fontSize: 11 }} axisLine={false} tickLine={false} tickFormatter={(v) => money(v, cur, locale, { compact: true, chinese })} width={64} />
+                    <YAxis tick={{ fill: "#8A8F98", fontSize: 11 }} axisLine={false} tickLine={false} tickFormatter={(v) => money(v, cur, locale, { compact: true, chinese })} width={84} />
                     <Tooltip cursor={{ fill: "#ffffff08" }} contentStyle={{ background: "#1E1E24", border: "1px solid #2A2A31", borderRadius: 12 }} labelStyle={{ color: "#ECECEF" }} formatter={(v: number) => [m(v), t("deposits")]} />
                     <Bar dataKey="v" radius={[6, 6, 0, 0]} fill="#5B8CFF" maxBarSize={28} />
                   </BarChart>
@@ -116,10 +116,10 @@ export default function DashboardPage() {
             <div className="card p-5">
               <h2 className="font-display text-2xl leading-none">{t("temperature")}</h2>
               <div className="flex items-center gap-2">
-                <div className="h-40 w-40 shrink-0">
+                <div className="h-32 w-32 shrink-0">
                   <ResponsiveContainer>
                     <PieChart>
-                      <Pie data={d.temperatureDistribution} dataKey="count" nameKey="temperature" innerRadius={42} outerRadius={70} paddingAngle={2} stroke="none" onClick={(x: { temperature?: string }) => x.temperature && router.push(`/board?temp=${x.temperature}`)}>
+                      <Pie data={d.temperatureDistribution} dataKey="count" nameKey="temperature" innerRadius={34} outerRadius={60} paddingAngle={2} stroke="none" onClick={(x: { temperature?: string }) => x.temperature && router.push(`/board?temp=${x.temperature}`)}>
                         {d.temperatureDistribution.map((x) => (
                           <Cell key={x.temperature} fill={TEMPERATURE_COLORS[x.temperature]} className="cursor-pointer" />
                         ))}
@@ -133,7 +133,7 @@ export default function DashboardPage() {
                     <li key={x.temperature}>
                       <Link href={`/board?temp=${x.temperature}`} className="flex items-center gap-1.5 rounded-md px-1 py-0.5 hover:bg-panel2">
                         <span className="h-2 w-2 shrink-0 rounded-full" style={{ background: TEMPERATURE_COLORS[x.temperature] }} />
-                        <span className="truncate">{TEMPERATURE_ICONS[x.temperature]} {tt(x.temperature)}</span>
+                        <span className="whitespace-nowrap">{TEMPERATURE_ICONS[x.temperature]} {tt(x.temperature)}</span>
                         <span className="ml-auto font-semibold">{num(x.count, locale, chinese)}</span>
                       </Link>
                     </li>
@@ -156,7 +156,7 @@ export default function DashboardPage() {
                     <div key={s.label + i} className="rounded-xl bg-panel2 px-3 py-2">
                       <div className="flex items-center gap-2 text-sm">
                         <span className="w-4 text-xs text-muted">{i + 1}</span>
-                        <span className="min-w-0 flex-1 truncate font-medium">{s.label === "—" ? ts("unknown") : s.label}</span>
+                        <span className="min-w-0 flex-1 truncate font-medium">{s.label || ts(s.type)}</span>
                         <span className="text-[10px] uppercase text-muted">{ts(s.type)}</span>
                       </div>
                       <div className="mt-1.5 flex items-center gap-2">

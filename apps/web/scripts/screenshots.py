@@ -29,7 +29,7 @@ def run(p, locale, device):
     # ficha do jogador aberta a partir do Kanban
     page.goto(BASE + "/board")
     page.wait_for_timeout(2500)
-    page.locator("section [role=button]").first.click()
+    page.locator("section").nth(3).locator("[role=button]").first.click()
     page.wait_for_timeout(1500)
     page.screenshot(path=f"{OUT}/{device}-{locale}-ficha.png")
     browser.close()

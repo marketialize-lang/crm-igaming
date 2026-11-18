@@ -129,26 +129,35 @@ Sem o Tunnel, o painel fica em `http://<ip-do-servidor>:8080`, **sem HTTPS**. Us
 
 ## Muito volume
 
-Para separar o processamento das filas da API:
-
-1. No `.env`, defina `RUN_WORKERS=0`.
-2. Suba com o perfil `scale`:
+Para separar o processamento das filas da API (um contêiner `worker` dedicado):
 
 ```bash
-docker compose -f infra/docker-compose.yml --env-file .env --profile scale up -d
+./infra/install.sh --scale
 ```
+
+Isso grava `SCALE=1` e `RUN_WORKERS=0` no `.env` (a API passa a só atender o painel e os webhooks) e sobe o perfil `scale`.
 
 ## Demonstração com o simulador
 
-O simulador é uma casa de apostas falsa que manda cadastros e depósitos para o CRM. Crie uma chave de API para uma casa de teste, coloque `SIM_BRAND_KEY` e `SIM_SECRET` no `.env` e rode:
+**Só para demonstração, nunca com dados reais.** O modo demonstração acelera o relógio do sistema (padrão: 1 dia por minuto), para os cards esfriarem ao vivo na frente do cliente.
+
+```bash
+./infra/install.sh --demo
+```
+
+Isso grava `DEMO_MODE=1` e `DEMO_CLOCK_SPEED=1440` no `.env`, cria a conta de demonstração e liga o perfil `demo`. Crie uma chave de API para uma casa de teste, coloque `SIM_BRAND_KEY` e `SIM_SECRET` no `.env` e rode:
 
 ```bash
 # 300 jogadores com 60 dias de histórico
 docker compose -f infra/docker-compose.yml --env-file .env --profile demo run --rm simulator --players 300 --seed-days 60
 
-# Ao vivo: novos cadastros e depósitos chegando (1 dia simulado por minuto) durante 30 minutos
-docker compose -f infra/docker-compose.yml --env-file .env --profile demo run --rm simulator --live --players 120 --speed 60 --duration 1800
+# Ao vivo: novos cadastros e depósitos chegando, seguindo o relógio acelerado, por 30 minutos
+docker compose -f infra/docker-compose.yml --env-file .env --profile demo run --rm simulator --live --players 120 --duration 1800
 ```
+
+O simulador lê o "agora" do sistema em `/api/v1/clock`, então as datas dos eventos acompanham o relógio acelerado.
+
+Para voltar ao normal: `DEMO_MODE=0` no `.env` e `./infra/install.sh`.
 
 ## Segurança — o que já vem configurado
 

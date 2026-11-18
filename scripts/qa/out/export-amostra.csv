@@ -1,0 +1,6 @@
+﻿"# Exportado por Dono Demo <owner@demo.local> em 2026-11-18T18:50:08.612Z — dados confidenciais, uso interno"
+casa,id_jogador,nome,celular,email,pais,temperatura,depositos,total_depositado,moeda,total_moeda_base,primeiro_deposito,ultimo_deposito,dias_sem_depositar,minutos_ate_1o_deposito,origem,influenciador,cadastro,autoexcluido
+QA CSV mwmh7l2h,csv0-mwmh7l2h,José Ação Ñandú,+5511987654310,,,quente,1,12.34,BRL,2.22,2026-11-18T18:20:08.486Z,2026-11-18T18:20:08.486Z,0,30,organic,,2026-11-18T17:50:08.486Z,nao
+QA CSV mwmh7l2h,csv3-mwmh7l2h,"Ana, ""a"" Souza",+5511987654313,,,quente,1,12.34,BRL,2.22,2026-11-18T18:20:08.486Z,2026-11-18T18:20:08.486Z,0,30,organic,,2026-11-18T17:50:08.486Z,nao
+QA CSV mwmh7l2h,csv2-mwmh7l2h,"'=HYPERLINK(""http://x"")",+5511987654312,,,quente,1,12.34,BRL,2.22,2026-11-18T18:20:08.486Z,2026-11-18T18:20:08.486Z,0,30,organic,,2026-11-18T17:50:08.486Z,nao
+QA CSV mwmh7l2h,csv1-mwmh7l2h,王小明,+5511987654311,,,quente,1,12.34,BRL,2.22,2026-11-18T18:20:08.486Z,2026-11-18T18:20:08.486Z,0,30,organic,,2026-11-18T17:50:08.486Z,nao

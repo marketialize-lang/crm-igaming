@@ -22,6 +22,7 @@ import { sendAll, sendBatch, emptyStats, type SenderOptions } from "./sender.js"
 import { withDuplicates, withOutOfOrder } from "./chaos.js";
 import { SUPPORTED_COUNTRIES } from "./countries.js";
 import { toZonedIso, localDate, DAY } from "./time.js";
+import { fetchClock, localClock, clockNow, type ApiClock } from "./clock.js";
 
 const HELP = `
 Simulador de casa de apostas (contrato de eventos v1)
@@ -43,8 +44,10 @@ Geracao:
   --prefix P           Prefixo dos IDs (padrao: s<seed>)
 
 Ao vivo (demo):
-  --live               Modo ao vivo: eventos chegam com o horario real, em ritmo acelerado
-  --speed S            Segundos reais por dia simulado (padrao 60)
+  --live               Modo ao vivo: eventos chegando continuamente.
+                       Se a API estiver em modo demonstracao (DEMO_MODE=1), segue o relogio acelerado dela
+                       (GET /api/v1/clock) e os cards tambem esfriam ao vivo. Senao, comprime o ritmo com --speed.
+  --speed S            Segundos reais por dia simulado, so quando a API NAO esta em modo demonstracao (padrao 60)
   --live-days N        Dias simulados cobertos pelo modo ao vivo (padrao 7)
   --duration S         Para depois de S segundos reais (padrao: ate cobrir --live-days)
 
@@ -111,10 +114,21 @@ async function main() {
   if (!Number.isFinite(players) || players < 1) die("--players invalido");
   if (!dryRun && (!sender.brandKey || !sender.secret)) die("informe --brand-key e --secret (ou use --out para simulacao a seco)");
 
-  if (values.live) return runLive({ players, seed, country, values, sender, dryRun });
+  // Relogio: o "agora" da API (no modo demonstracao ele e acelerado). A seco: relogio local.
+  let clock: ApiClock = localClock();
+  if (!dryRun) {
+    try {
+      clock = await fetchClock(sender.apiBase);
+    } catch (e) {
+      console.log(`! nao consegui ler ${sender.apiBase}/api/v1/clock (${(e as Error).message}); usando o relogio local`);
+    }
+  }
+  if (clock.demoMode && clock.speed !== 1) console.log(`● API em MODO DEMONSTRACAO: relogio ${clock.speed}x (agora da API: ${new Date(clockNow(clock)).toISOString()})`);
+
+  if (values.live) return runLive({ players, seed, country, values, sender, dryRun, clock });
 
   // ---------- Modo historico ----------
-  const end = new Date();
+  const end = new Date(clockNow(clock));
   const start = new Date(end.getTime() - seedDays * DAY);
   const sim = generate({
     seed,
@@ -162,7 +176,8 @@ async function main() {
   }
 
   if (values.check) {
-    const expected = buildExpected(sim, end);
+    // Gabarito no "agora" da API depois do envio (os jogadores envelheceram enquanto enviavamos).
+    const expected = buildExpected(sim, new Date(Math.max(end.getTime(), clockNow(clock))));
     writeFileSync(values.check, JSON.stringify({ influencers: sim.influencers, ...expected }, null, 2));
     console.log(`✔ gabarito gravado em ${values.check}`);
     console.log(`  cadastros ${expected.totals.registrations} · FTD ${expected.totals.ftd} · 2º depósito ${expected.totals.secondDepositors} · depósitos ${expected.totals.deposits} · soma ${expected.totals.depositedSum} ${expected.currency}`);
@@ -186,47 +201,61 @@ async function runLive(ctx: {
   values: Record<string, string | boolean | undefined>;
   sender: SenderOptions;
   dryRun: boolean;
+  clock: ApiClock;
 }) {
   const { values, sender } = ctx;
-  const speed = Number(values.speed ?? 60); // segundos reais por dia simulado
+  let clock = ctx.clock;
+  const followApi = clock.speed > 1; // API em modo demonstracao: seguimos o relogio dela
+  const speed = Number(values.speed ?? 60); // so sem modo demonstracao
   const liveDays = Number(values["live-days"] ?? 7);
-  const duration = values.duration ? Number(values.duration) : liveDays * speed;
   const realStart = Date.now();
-  const simStart = new Date(realStart);
-  const simEnd = new Date(realStart + liveDays * DAY);
+  const simStartMs = clockNow(clock);
+  const ratio = followApi ? clock.speed : DAY / (speed * 1000); // ms simulados por ms real
+  const duration = values.duration ? Number(values.duration) : Math.ceil((liveDays * DAY) / ratio / 1000);
   const sim = generate({
     seed: ctx.seed,
     players: ctx.players,
     country: ctx.country,
     currency: values.currency as string | undefined,
     timezone: values.timezone as string | undefined,
-    start: simStart,
-    end: simEnd,
+    start: new Date(simStartMs),
+    end: new Date(simStartMs + liveDays * DAY),
     influencers: Number(values.influencers ?? 4),
     betsDetail: Boolean(values["bets-detail"]),
     idPrefix: (values.prefix as string | undefined) ?? `live${ctx.seed}`,
   });
   printProfileSummary(sim.players.map((p) => p.profile), sim);
   const tz = sim.options.timezone;
-  const ratio = DAY / (speed * 1000); // ms simulados por ms real
-  console.log(`▶ ao vivo: 1 dia simulado = ${speed}s · ${sim.events.length} eventos em ${liveDays} dias simulados · parando em ${duration}s`);
-  console.log("  (os eventos saem com o horario REAL; o CRM envelhece os jogadores pelo relogio dele)");
+  if (followApi) {
+    console.log(`▶ ao vivo seguindo o relogio da API (${clock.speed}x = ${((clock.speed * 60_000) / DAY).toFixed(2)} dia(s) por minuto) · ${sim.events.length} eventos · parando em ${duration}s`);
+  } else {
+    console.log(`▶ ao vivo: 1 dia simulado = ${speed}s · ${sim.events.length} eventos em ${liveDays} dias simulados · parando em ${duration}s`);
+    console.log("  (API sem modo demonstracao: os eventos saem com o horario atual da API; os cards nao esfriam ao vivo)");
+  }
 
+  const simNowFn = followApi ? () => clockNow(clock) : () => simStartMs + (Date.now() - realStart) * ratio;
   const stats = emptyStats();
   let idx = 0;
   const stopAt = realStart + duration * 1000;
+  let lastClockRefresh = Date.now();
   let stopping = false;
   process.on("SIGINT", () => {
     stopping = true;
   });
   while (!stopping && idx < sim.events.length && Date.now() < stopAt) {
-    const simNow = simStart.getTime() + (Date.now() - realStart) * ratio;
+    if (followApi && !ctx.dryRun && Date.now() - lastClockRefresh > 60_000) {
+      clock = await fetchClock(sender.apiBase).catch(() => clock);
+      lastClockRefresh = Date.now();
+    }
+    const simNow = simNowFn();
     const batch: Record<string, unknown>[] = [];
-    const realNow = new Date();
     while (idx < sim.events.length && sim.events[idx]!._t <= simNow && batch.length < 500) {
       const e = { ...toWire(sim.events[idx]!) };
-      e.occurred_at = toZonedIso(realNow, tz);
-      if (e.type === "resumo_apostas") e.date = localDate(realNow, tz);
+      if (!followApi) {
+        const apiNow = new Date(clockNow(clock));
+        e.occurred_at = toZonedIso(apiNow, tz);
+        if (e.type === "resumo_apostas") e.date = localDate(apiNow, tz);
+      }
       batch.push(e);
       idx++;
     }

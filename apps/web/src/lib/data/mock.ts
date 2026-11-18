@@ -273,6 +273,16 @@ function pickProfile(): string {
   return "self_excluded";
 }
 
+function seedEvents() {
+  // historico recente do log de eventos para a tela de Integracoes
+  for (const p of players.slice(-120)) {
+    logEvent(p.brandId, p.deposits.length ? "deposito" : "cadastro", p.externalId);
+  }
+  logEvent("b_dragon", "deposito", "u_10422", "rejected", "amount: valor deve ser string decimal, ex.: \"150.00\"");
+  logEvent("b_dragon", "cadastro", "u_10422", "duplicate");
+  logEvent("b_manila", "deposito", "u_55120", "rejected", "currency: obrigatório");
+}
+
 function seed() {
   const now = Date.now();
   const counts: Record<string, number> = { b_dragon: 260, b_manila: 150, b_panda: 90 };
@@ -646,11 +656,12 @@ function summary(brandId?: string): DashboardSummary {
     const c = card(p);
     dist.set(c.temperature, (dist.get(c.temperature) ?? 0) + 1);
     atRisk += Number(c.revenueAtRiskBase);
-    const label = p.source.label ?? (p.source.type === "organic" ? "Orgânico" : "—");
-    const s = sources.get(label) ?? { label, type: p.source.type, ftd: 0, dep: 0 };
+    const label = p.source.label ?? "";
+    const key = label || p.source.type;
+    const s = sources.get(key) ?? { label, type: p.source.type, ftd: 0, dep: 0 };
     if (f) s.ftd++;
     s.dep += Number(c.totalDepositedBase);
-    sources.set(label, s);
+    sources.set(key, s);
   }
   const rate = ftd ? second / ftd : null;
   return {
@@ -691,6 +702,7 @@ let seeded = false;
 function ensureSeed() {
   if (!seeded) {
     seed();
+    seedEvents();
     seeded = true;
   }
 }

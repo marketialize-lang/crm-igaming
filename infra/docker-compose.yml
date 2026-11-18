@@ -7,8 +7,9 @@
 # Perfis opcionais:
 #   --profile tunnel  -> Cloudflare Tunnel (dominio com HTTPS e protecao DDoS, sem abrir portas)
 #   --profile backup  -> backup diario criptografado no Cloudflare R2
-#   --profile scale   -> processador de filas separado (para muito volume)
-#   --profile demo    -> simulador de casa de apostas (so para demonstracao/testes)
+#   --profile scale   -> processador de filas separado (para muito volume; exige RUN_WORKERS=0 no .env)
+#   --profile demo    -> simulador de casa de apostas (so para demonstracao; use com DEMO_MODE=1 no .env)
+#   Mais facil: ./infra/install.sh --scale / --demo (grava o .env e liga os perfis certos)
 #
 # Postgres e Redis NAO publicam portas: so a rede interna enxerga.
 
@@ -26,6 +27,9 @@ x-api-env: &api-env
   BASE_CURRENCY: ${BASE_CURRENCY:-USD}
   TRUST_PROXY: "loopback, linklocal, uniquelocal"
   TZ: UTC
+  # Relogio acelerado SO para demonstracao (install.sh --demo liga). Nunca use em producao.
+  DEMO_MODE: ${DEMO_MODE:-0}
+  DEMO_CLOCK_SPEED: ${DEMO_CLOCK_SPEED:-1}
 
 services:
   postgres:
@@ -93,8 +97,8 @@ services:
         condition: service_healthy
     networks: [data, app]
 
-  # Opcional: processador de filas separado (eventos, temperatura). Com ele ligado,
-  # defina RUN_WORKERS=0 no .env para a API so atender HTTP.
+  # Opcional (--profile scale): processador de filas separado (eventos, temperatura, agendador).
+  # Com ele ligado, a API deve rodar com RUN_WORKERS=0 (install.sh --scale ja grava isso no .env).
   worker:
     image: crm-api:${CRM_VERSION:-latest}
     build:
@@ -102,10 +106,11 @@ services:
       dockerfile: infra/docker/api.Dockerfile
     profiles: [scale]
     restart: unless-stopped
+    command: ["node", "dist/src/worker.js"]
     environment:
       <<: *api-env
       RUN_WORKERS: "1"
-      API_PORT: "4001"
+      WORKER_HEALTH_PORT: "4001"
     depends_on:
       migrate:
         condition: service_completed_successfully
@@ -114,6 +119,9 @@ services:
     networks: [data, app]
     healthcheck:
       test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:4001/api/v1/health >/dev/null || exit 1"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
 
   web:
     image: crm-web:${CRM_VERSION:-latest}

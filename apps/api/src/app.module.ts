@@ -26,7 +26,7 @@ import { DashboardService } from "./dashboard/dashboard.service.js";
 import { DashboardController } from "./dashboard/dashboard.controller.js";
 import { UsersController, UsersService } from "./users/users.controller.js";
 import { FxController } from "./fx/fx.controller.js";
-import { HealthController } from "./health/health.controller.js";
+import { ClockController, HealthController } from "./health/health.controller.js";
 
 @Module({
   imports: [ThrottlerModule.forRoot([{ name: "default", ttl: 60_000, limit: Number(process.env.API_RATE_PER_MINUTE ?? 1200) }])],
@@ -40,6 +40,7 @@ import { HealthController } from "./health/health.controller.js";
     UsersController,
     FxController,
     HealthController,
+    ClockController,
   ],
   providers: [
     DbService,

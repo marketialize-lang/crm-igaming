@@ -5,6 +5,7 @@ import type { PlayerFilters, SessionUser } from "@crm/shared";
 import { DbService, rows } from "../db/db.service.js";
 import { CryptoService } from "../common/crypto.service.js";
 import { AuditService } from "../audit/audit.service.js";
+import { RealtimeService } from "../realtime/realtime.service.js";
 import { can } from "../auth/permissions.js";
 import { forbidden } from "../common/http.js";
 import { buildWhere, CARD_COLUMNS, CARD_FROM, rowToCard } from "./players.service.js";
@@ -27,7 +28,12 @@ function csv(v: unknown): string {
  */
 @Injectable()
 export class ExportService {
-  constructor(private readonly db: DbService, private readonly crypto: CryptoService, private readonly audit: AuditService) {}
+  constructor(
+    private readonly db: DbService,
+    private readonly crypto: CryptoService,
+    private readonly audit: AuditService,
+    private readonly realtime: RealtimeService,
+  ) {}
 
   async exportCsv(user: SessionUser, f: PlayerFilters, res: Response, ip?: string): Promise<void> {
     if (!can(user, "players.export")) throw forbidden("permissao necessaria: players.export");
@@ -39,6 +45,8 @@ export class ExportService {
       return list;
     });
     const stamp = new Date().toISOString();
+    // Alerta ao dono/admin em tempo real (alem da auditoria).
+    this.realtime.emitTenant(user.tenantId, { type: "audit.alert", action: "players.export", by: user.name, at: stamp });
     const header = [
       "casa", "id_jogador", "nome", "celular", "email", "pais", "temperatura", "depositos", "total_depositado", "moeda",
       "total_moeda_base", "primeiro_deposito", "ultimo_deposito", "dias_sem_depositar", "minutos_ate_1o_deposito",

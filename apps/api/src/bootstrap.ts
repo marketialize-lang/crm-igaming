@@ -4,6 +4,7 @@ import type { NestExpressApplication } from "@nestjs/platform-express";
 import cookieParser from "cookie-parser";
 import { AppModule } from "./app.module.js";
 import { config } from "./config.js";
+import { RedisIoAdapter } from "./realtime/redis-io.adapter.js";
 
 /** Cria a aplicacao (usado pelo main e pelos testes). */
 export async function createApp(opts: { logger?: boolean } = {}): Promise<NestExpressApplication> {
@@ -23,6 +24,12 @@ export async function createApp(opts: { logger?: boolean } = {}): Promise<NestEx
     next();
   });
   app.setGlobalPrefix("api/v1");
+  if (!config.inlineQueue) {
+    // Adaptador Redis: o worker separado (ou outra instancia) publica, esta API entrega aos navegadores.
+    const adapter = new RedisIoAdapter(app);
+    adapter.connect();
+    app.useWebSocketAdapter(adapter);
+  }
   app.enableShutdownHooks();
   return app;
 }

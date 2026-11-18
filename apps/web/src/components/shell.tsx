@@ -79,22 +79,20 @@ export function Shell({ children }: { children: ReactNode }) {
         </aside>
 
         <div className="flex min-w-0 flex-1 flex-col">
-          <header className="sticky top-0 z-30 flex items-center gap-3 border-b border-line/60 bg-bg/85 px-4 py-3 backdrop-blur md:px-6">
+          <header className="sticky top-0 z-30 flex items-center gap-2 md:gap-3 border-b border-line/60 bg-bg/85 px-4 py-3 backdrop-blur md:px-6">
             <div className="md:hidden">
               <Logo size={32} />
             </div>
-            <button onClick={() => setPaletteOpen(true)} className="flex min-w-0 flex-1 items-center gap-2 rounded-xl border border-line bg-panel px-3 py-2 text-left text-sm text-muted hover:border-[#3a3a44] md:max-w-sm">
-              <Search size={16} />
-              <span className="truncate">{t("common.searchPlayers")}</span>
+            <button onClick={() => setPaletteOpen(true)} aria-label={t("common.searchPlayers")} className="flex items-center gap-2 rounded-xl border border-line bg-panel px-3 py-2 text-left text-sm text-muted hover:border-[#3a3a44] md:min-w-0 md:max-w-sm md:flex-1">
+              <Search size={16} className="shrink-0" />
+              <span className="hidden truncate md:inline">{t("common.searchPlayers")}</span>
               <kbd className="ml-auto hidden rounded-md border border-line px-1.5 text-[10px] md:inline">Ctrl K</kbd>
             </button>
             <div className="ml-auto flex items-center gap-2">
               <BrandSelector />
               {USE_MOCKS && <span className="hidden rounded-full border border-yellow-500/30 bg-yellow-500/10 px-2 py-1 text-[10px] font-semibold text-yellow-300 lg:inline">{t("common.demoMode")}</span>}
-              <div className="hidden sm:block">
-                <LocaleSwitcher onChange={setLocale} />
-              </div>
-              <div className="flex h-9 w-9 items-center justify-center rounded-full bg-gradient-to-br from-accent to-[#ff2d55] text-sm font-bold text-black" title={`${user.name} · ${user.email}`}>
+              <LocaleSwitcher onChange={setLocale} />
+              <div className="hidden h-9 w-9 shrink-0 items-center justify-center rounded-full bg-gradient-to-br sm:flex from-accent to-[#ff2d55] text-sm font-bold text-black" title={`${user.name} · ${user.email}`}>
                 {user.name.slice(0, 1).toUpperCase()}
               </div>
             </div>
@@ -129,7 +127,7 @@ function BrandSelector() {
     <div className="relative">
       <button onClick={() => setOpen((o) => !o)} className="flex items-center gap-2 rounded-xl border border-line bg-panel px-3 py-2 text-sm hover:border-[#3a3a44]">
         <Building2 size={15} className="text-accent" />
-        <span className="max-w-[9rem] truncate">{brand?.name ?? t("allBrands")}</span>
+        <span className="max-w-[6.5rem] truncate sm:max-w-[9rem]">{brand?.name ?? t("allBrands")}</span>
         <ChevronDown size={14} className="text-muted" />
       </button>
       {open && (

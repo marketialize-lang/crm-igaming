@@ -1,4 +1,5 @@
 import { HttpStatus, Injectable, Logger } from "@nestjs/common";
+import { now as clockNow } from "../common/clock.js";
 import { sql } from "drizzle-orm";
 import {
   HEADERS,
@@ -40,7 +41,7 @@ export interface InvalidEvent {
 }
 
 /** Valida 1 evento ja mapeado contra o contrato v1 + regras de tempo. Puro (exceto `now`). */
-export function validateEvent(mapped: Record<string, unknown>, now = new Date()): ValidatedEvent | InvalidEvent {
+export function validateEvent(mapped: Record<string, unknown>, now: Date = clockNow()): ValidatedEvent | InvalidEvent {
   const eventId = typeof mapped.event_id === "string" ? mapped.event_id : null;
   const r = crmEventSchema.safeParse(mapped);
   if (!r.success) {

@@ -30,7 +30,7 @@ test("todo evento gerado passa no contrato v1 (zod do @crm/shared)", () => {
 test("cobre todos os tipos de evento do contrato e todos os perfis", () => {
   const sim = generate({ ...base, players: 1500, betsDetail: true });
   const types = new Set(sim.events.map((e) => e.type));
-  for (const t of ["cadastro", "atualizacao_jogador", "deposito_iniciado", "deposito", "deposito_falhou", "saque_solicitado", "saque_pago", "saque_recusado", "bonus_concedido", "bonus_cumprido", "bonus_cancelado", "resumo_apostas", "aposta", "login", "autoexclusao", "kyc", "chargeback", "ticket_aberto", "ticket_resolvido"]) {
+  for (const t of ["cadastro", "atualizacao_jogador", "deposito_iniciado", "deposito", "deposito_falhou", "saque_solicitado", "saque_pago", "saque_recusado", "saque_cancelado", "bonus_concedido", "bonus_cumprido", "bonus_cancelado", "resumo_apostas", "aposta", "login", "autoexclusao", "kyc", "chargeback", "ticket_aberto", "ticket_resolvido"]) {
     assert.ok(types.has(t), `faltou o tipo ${t}`);
   }
   const profiles = new Set(sim.players.map((p) => p.profile));
@@ -135,4 +135,22 @@ test("envio: assina corretamente, respeita lote e reenvia em 503", async () => {
   assert.equal(stats.retries, 1);
   assert.ok(maxBatch <= 100 && maxBatch <= MAX_BATCH_SIZE);
   assert.ok(signPayload(secret, 1, "x").startsWith("sha256="));
+});
+
+test("relogio: segue o /api/v1/clock acelerado do modo demonstracao", async () => {
+  const { fetchClock, clockNow } = await import("./clock.js");
+  const apiNow = "2030-01-01T00:00:00.000Z";
+  const server = createServer((req, res) => {
+    res.writeHead(200, { "content-type": "application/json" }).end(JSON.stringify({ demoMode: true, speed: 1440, now: apiNow }));
+  });
+  await new Promise<void>((r) => server.listen(0, r));
+  const port = (server.address() as { port: number }).port;
+  const c = await fetchClock(`http://127.0.0.1:${port}`);
+  server.close();
+  assert.equal(c.speed, 1440);
+  assert.ok(c.demoMode);
+  await new Promise((r) => setTimeout(r, 100));
+  const advanced = clockNow(c) - Date.parse(apiNow);
+  // 100 ms reais * 1440 ≈ 144 s simulados
+  assert.ok(advanced > 100_000 && advanced < 400_000, `avancou ${advanced} ms`);
 });

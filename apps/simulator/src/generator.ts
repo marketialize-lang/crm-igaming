@@ -331,8 +331,10 @@ export function generate(opts: SimOptions): SimResult {
         const tW = t + rng.float(2, 30) * HOUR;
         const wAmount = usdToLocal(amountUsd * rng.float(1.2, 3), country, currency);
         push(tW, playerId, "saque_solicitado", { transaction_id: txW, amount: wAmount, currency, method });
-        if (rng.chance(0.9)) push(tW + rng.float(0.2, 24) * HOUR, playerId, "saque_pago", { transaction_id: txW, amount: wAmount, currency });
-        else push(tW + rng.float(1, 24) * HOUR, playerId, "saque_recusado", { transaction_id: txW, reason: "Dados bancários divergentes" });
+        const outcome = rng.weighted([["pago", 85], ["recusado", 7], ["cancelado", 8]] as const);
+        if (outcome === "pago") push(tW + rng.float(0.2, 24) * HOUR, playerId, "saque_pago", { transaction_id: txW, amount: wAmount, currency });
+        else if (outcome === "recusado") push(tW + rng.float(1, 24) * HOUR, playerId, "saque_recusado", { transaction_id: txW, reason: "Dados bancários divergentes" });
+        else push(tW + rng.float(0.1, 6) * HOUR, playerId, "saque_cancelado", { transaction_id: txW, reason: "Cancelado pelo jogador" });
       }
 
       // Chargeback raro (1%)

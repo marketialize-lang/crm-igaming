@@ -110,8 +110,12 @@ export async function seed(
       users: users.map((u) => ({ email: u.email, password: u.password, role: u.role })),
       brands,
     };
-    if (opts.writeFile !== false) {
-      await writeFile(fileURLToPath(new URL("../../../.demo-credentials.json", import.meta.url)), JSON.stringify(out, null, 2), { mode: 0o600 });
+    // Em producao (container) so grava o arquivo se SEED_WRITE_FILE=1; as credenciais saem no console.
+    const shouldWrite = opts.writeFile ?? (!config.isProd || process.env.SEED_WRITE_FILE === "1");
+    if (shouldWrite) {
+      await writeFile(fileURLToPath(new URL("../../../.demo-credentials.json", import.meta.url)), JSON.stringify(out, null, 2), { mode: 0o600 }).catch(
+        (e) => console.warn(`aviso: nao gravei .demo-credentials.json (${e.message})`),
+      );
     }
     if (!opts.quiet) {
       console.log("\n=== Seed de demonstracao criado (tenant 'Demo Group') ===");

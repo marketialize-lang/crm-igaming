@@ -1,0 +1,156 @@
+[
+  {
+    "id": "MOE-INR",
+    "area": "moeda/fuso",
+    "ok": true,
+    "detail": "HTTP 202; total=5000.00 INR; base=60.00 (taxa ?); temp=quente",
+    "severity": null
+  },
+  {
+    "id": "MOE-INR-dash",
+    "area": "moeda/fuso",
+    "ok": false,
+    "detail": "dashboard: ftdHoje=0 depositosHoje=0.00 USD",
+    "severity": "media"
+  },
+  {
+    "id": "MOE-PHP",
+    "area": "moeda/fuso",
+    "ok": true,
+    "detail": "HTTP 202; total=2500.00 PHP; base=42.50 (taxa ?); temp=quente",
+    "severity": null
+  },
+  {
+    "id": "MOE-PHP-dash",
+    "area": "moeda/fuso",
+    "ok": true,
+    "detail": "dashboard: ftdHoje=1 depositosHoje=42.50 USD",
+    "severity": null
+  },
+  {
+    "id": "MOE-BRL",
+    "area": "moeda/fuso",
+    "ok": true,
+    "detail": "HTTP 202; total=150.00 BRL; base=27.00 (taxa ?); temp=quente",
+    "severity": null
+  },
+  {
+    "id": "MOE-BRL-dash",
+    "area": "moeda/fuso",
+    "ok": true,
+    "detail": "dashboard: ftdHoje=1 depositosHoje=27.00 USD",
+    "severity": null
+  },
+  {
+    "id": "MOE-USD",
+    "area": "moeda/fuso",
+    "ok": true,
+    "detail": "HTTP 202; total=100.00 USD; base=100.00 (taxa ?); temp=quente",
+    "severity": null
+  },
+  {
+    "id": "MOE-USD-dash",
+    "area": "moeda/fuso",
+    "ok": true,
+    "detail": "dashboard: ftdHoje=1 depositosHoje=100.00 USD",
+    "severity": null
+  },
+  {
+    "id": "MOE-USDT",
+    "area": "moeda/fuso",
+    "ok": true,
+    "detail": "HTTP 202; total=250.50 USDT; base=250.50 (taxa ?); temp=quente",
+    "severity": null
+  },
+  {
+    "id": "MOE-USDT-dash",
+    "area": "moeda/fuso",
+    "ok": true,
+    "detail": "dashboard: ftdHoje=1 depositosHoje=250.50 USD",
+    "severity": null
+  },
+  {
+    "id": "MOE-fuso-invalido",
+    "area": "moeda/fuso",
+    "ok": true,
+    "detail": "fuso invalido -> HTTP 400",
+    "severity": null
+  },
+  {
+    "id": "TEM-90d",
+    "area": "tempo",
+    "ok": true,
+    "detail": ">90 dias: [[\"processed\",\"t\",\"f\"],[\"processed\",\"t\",\"f\"]]",
+    "severity": null
+  },
+  {
+    "id": "TEM-90d-temp",
+    "area": "tempo",
+    "ok": true,
+    "detail": "jogador com deposito ha 119 dias -> congelado",
+    "severity": null
+  },
+  {
+    "id": "TEM-futuro-15m",
+    "area": "tempo",
+    "ok": true,
+    "detail": "+15 min -> {\"event_id\":\"reg-mwmh53hp-p\",\"status\":\"rejected\",\"reason\":\"occurred_at_in_future\"}",
+    "severity": null
+  },
+  {
+    "id": "TEM-futuro-5m",
+    "area": "tempo",
+    "ok": true,
+    "detail": "+5 min (tolerancia 10) -> {\"event_id\":\"reg-mwmh53hx-r\",\"status\":\"accepted\"}",
+    "severity": null
+  },
+  {
+    "id": "TEM-fresh",
+    "area": "tempo",
+    "ok": true,
+    "detail": "atraso de 3h -> fresh=f",
+    "severity": null
+  },
+  {
+    "id": "TEM-ts-velho",
+    "area": "tempo",
+    "ok": true,
+    "detail": "X-Timestamp 400s atras -> HTTP 401",
+    "severity": null
+  },
+  {
+    "id": "LOT-500",
+    "area": "lote",
+    "ok": true,
+    "detail": "500 eventos: HTTP 202, aceitos=500, resposta 447ms, processados em 4014ms",
+    "severity": null
+  },
+  {
+    "id": "LOT-501",
+    "area": "lote",
+    "ok": true,
+    "detail": "501 eventos -> HTTP 413",
+    "severity": null
+  },
+  {
+    "id": "LOT-misto",
+    "area": "lote",
+    "ok": true,
+    "detail": "misto -> [[\"accepted\",null],[\"rejected\",\"invalid_payload: amount: Expected string, received\"],[\"rejected\",\"invalid_payload: type: Invalid discriminator value\"],[\"rejected\",\"invalid_payload: event_id: Required\"],[\"accepted\",null]]",
+    "severity": null
+  },
+  {
+    "id": "LOT-solto",
+    "area": "lote",
+    "ok": true,
+    "detail": "evento unico sem {events} -> HTTP 202 {\"event_id\":\"reg-mwmh5748-1kp\",\"status\":\"accepted\"}",
+    "severity": null
+  },
+  {
+    "id": "LOT-json-quebrado",
+    "area": "lote",
+    "ok": true,
+    "detail": "JSON invalido -> HTTP 400",
+    "severity": null
+  }
+]

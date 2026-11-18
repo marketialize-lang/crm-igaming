@@ -1,0 +1,80 @@
+# FAQ — 15 objeções de dono chinês (中文 / English / Português)
+
+> Respostas curtas para conversa no WhatsApp/Telegram ou na reunião. Nunca prometer recurso de fase futura como pronto.
+
+---
+
+### 1. 我们已经有后台报表了。/ We already have back-office reports. / Já temos relatório no back-office.
+- **中文：** 后台告诉您昨天发生了什么；我们告诉您今天谁在流失、值多少钱，并自动去召回。
+- **EN:** Your back-office tells you what happened yesterday. We show who is slipping away today, what they're worth — and act on it automatically.
+- **PT:** O back-office conta o que aconteceu ontem. Nós mostramos quem está indo embora hoje, quanto vale — e agimos sozinhos.
+
+### 2. 太贵了。/ Too expensive. / Está caro.
+- **中文：** 国外CRM每月1,500到15,000美元，年年付。我们是一次买断，不到它们一年的费用，永久是您的。
+- **EN:** Specialist CRMs charge US$1,500–15,000 a month, every month. Ours is one payment — less than one year of theirs — and yours forever.
+- **PT:** CRM especializado cobra US$ 1.500 a 15.000 por mês, todo mês. O nosso é um pagamento só — menos que um ano deles — e é seu para sempre.
+
+### 3. 我们的平台是自己开发的，接不上。/ Our platform is in-house, it won't connect. / Nossa plataforma é própria, não vai conectar.
+- **中文：** 正是为自研平台设计的。您的技术生成API密钥，按文档推送事件，有五种语言的示例代码，当天接通。
+- **EN:** It's built for in-house platforms. Your dev generates an API key and pushes events following the docs — sample code in five languages. Connected the same day.
+- **PT:** Foi feito para plataforma própria. Seu dev gera a chave de API e envia os eventos pela documentação — com código pronto em cinco linguagens. Conecta no mesmo dia.
+
+### 4. 数据安全吗？你们能看到我们的会员吗？/ Is our data safe? Can you see our players? / Os dados estão seguros? Vocês veem nossos jogadores?
+- **中文：** 系统装在您自己的服务器上，数据从不经过我们。手机号加密，客服只看到后四位。
+- **EN:** It runs on your own server; data never passes through us. Phone numbers are encrypted and staff only see the last four digits.
+- **PT:** Roda no seu servidor; os dados nunca passam por nós. Celular criptografado, e a equipe só vê os 4 últimos dígitos.
+
+### 5. 客服会把会员资料带走。/ Staff will steal the player list. / O atendente vai levar a base.
+- **中文：** 客服看不到完整手机号；导出需要权限、带水印、会通知老板。
+- **EN:** Staff never see full numbers; exports need permission, carry a watermark and alert the owner.
+- **PT:** O atendente não vê o número completo; exportar exige permissão, sai com marca d'água e avisa o dono.
+
+### 6. 我们有很多站点，每周都开新站。/ We run many brands and open new ones every week. / Temos várias casas e abrimos casa nova toda semana.
+- **中文：** 一键复制站点，几分钟上线；所有站点汇总在一屏。
+- **EN:** Clone a brand in one click, live in minutes; all brands on one screen.
+- **PT:** Clona a casa em um clique, no ar em minutos; todas as casas numa tela.
+
+### 7. 主播和代理的佣金总是有争议。/ Influencer and agent commissions are always disputed. / Comissão de influenciador e agente sempre dá briga.
+- **中文：** 每个主播有专属ID和链接，会员自动归属，佣金自动计算，双方看到同一个数字。
+- **EN:** Each influencer has an ID and link; players are attributed automatically and commission is calculated — both sides see the same number.
+- **PT:** Cada influenciador tem ID e link; o jogador é vinculado sozinho e a comissão é calculada — os dois lados veem o mesmo número.
+
+### 8. 有人刷假首充骗佣金。/ People farm fake FTDs for commission. / Tem gente inventando FTD falso para ganhar comissão.
+- **中文：** 系统标记同设备、同IP、首充后马上消失的会员，在付佣金前提醒您。（高级主播模块）
+- **EN:** The system flags same-device, same-IP and "deposit once then vanish" players before you pay. (Advanced influencer module)
+- **PT:** O sistema marca jogadores com o mesmo aparelho e IP, ou que depositam uma vez e somem, antes de você pagar. (Módulo avançado de influenciadores)
+
+### 9. WhatsApp号会被封。/ Our WhatsApp numbers will get banned. / Os números de WhatsApp vão ser banidos.
+- **中文：** 核心使用WhatsApp官方API。系统自带退订、静默时段和每人每日上限，减少投诉。扫码连接是可选插件，风险由您确认。
+- **EN:** The core uses the official WhatsApp API, with built-in opt-out, quiet hours and per-person daily caps to reduce complaints. QR connection is an optional plugin with a signed risk acceptance.
+- **PT:** O núcleo usa a API oficial do WhatsApp, com opt-out, horário de silêncio e limite diário por pessoa para reduzir denúncias. A conexão por QR é um plugin opcional, com aceite de risco.
+
+### 10. 我们的客服用很多语言。/ Our support team speaks many languages. / Nossa equipe fala vários idiomas.
+- **中文：** 系统界面中英葡三语，每个用户自己选。消息模板可以用任何语言写。（翻译模块可把对话翻成中文）
+- **EN:** The interface is in Chinese, English and Portuguese, chosen per user. Templates can be written in any language. (Translation module turns conversations into Chinese.)
+- **PT:** A interface é em chinês, inglês e português, cada usuário escolhe. Os modelos de mensagem podem ser em qualquer idioma. (O módulo de tradução passa as conversas para chinês.)
+
+### 11. 如果你们公司不在了怎么办？/ What if your company disappears? / E se a sua empresa sumir?
+- **中文：** 您拿到的是完整源码和安装文档，不依赖我们也能运行和修改。
+- **EN:** You get the full source code and install docs. It runs and can be changed without us.
+- **PT:** Você recebe o código-fonte completo e a documentação. Funciona e pode ser alterado sem nós.
+
+### 12. 你们有客户案例吗？/ Do you have references? / Vocês têm referência de cliente?
+- **中文：** 我们正在招募前5家创始客户：七折、免费安装，用案例和反馈交换。演示里您可以直接操作。
+- **EN:** We're signing our first 5 founding clients: 30% off and free installation in exchange for a case study and feedback. In the demo you can drive it yourself.
+- **PT:** Estamos fechando os 5 primeiros clientes fundadores: 30% de desconto e instalação grátis em troca de estudo de caso e feedback. Na demo você mesmo pode mexer.
+
+### 13. 实施要多久？/ How long to implement? / Quanto tempo para implantar?
+- **中文：** 安装一天；您的技术推送事件当天就能看到数据。历史数据可以导入。
+- **EN:** Installation in a day; once your dev pushes events, you see data the same day. History can be imported.
+- **PT:** Instalação em um dia; quando seu dev envia os eventos, os dados aparecem no mesmo dia. O histórico pode ser importado.
+
+### 14. 能和Meta广告配合吗？/ Does it work with our Meta ads? / Funciona com nossos anúncios da Meta?
+- **中文：** 能。首充和每笔充值带金额回传到像素，广告去找会充值的人。广告账户的审批由您负责。
+- **EN:** Yes. FTDs and every deposit are sent to your Pixel with value so ads find depositors. Ad-account approvals remain yours.
+- **PT:** Sim. O 1º depósito e cada depósito vão para o Pixel com valor, e o anúncio busca quem deposita. A aprovação da conta de anúncio é sua.
+
+### 15. 我们想加自己的功能。/ We want to add our own features. / Queremos adicionar recursos nossos.
+- **中文：** 源码是您的，可以随意修改；也可以请我们按小时定制。
+- **EN:** The source code is yours to change; or hire us for custom work by the hour.
+- **PT:** O código é seu para alterar; ou contrate customização por hora com a gente.

@@ -22,6 +22,6 @@ node apps/simulator/dist/cli.js --help
 
 **Gabarito** (`--check`): totais (cadastros, FTD, 2º depósito, depósitos, soma, pendentes, autoexcluídos), contagem por temperatura, números por influenciador e, para cada jogador, nº de depósitos, total, temperatura esperada e se está perto de uma fronteira de temperatura (`borderline`).
 
-**Modo ao vivo**: os eventos saem com o horário **real** (o contrato recusa datas no futuro). O ritmo é acelerado, mas o CRM envelhece os jogadores pelo relógio dele — então no ao vivo os cards entram em Novo/Quente/Pegando fogo; Morno/Frio/Congelado vêm do histórico.
+**Relógio**: o simulador gera as datas a partir do "agora" da API (`GET /api/v1/clock`). Com a API em **modo demonstração** (`DEMO_MODE=1`, `DEMO_CLOCK_SPEED=1440`), o modo `--live` segue o relógio acelerado dela e os cards entram, esquentam **e esfriam** ao vivo. Sem modo demonstração, o `--live` comprime só o ritmo de chegada (`--speed`) e os eventos saem com o horário atual; Morno/Frio/Congelado vêm do histórico. O gabarito (`--check`) vale para a API em relógio normal.
 
 Os celulares gerados são fictícios (EUA usam a faixa 555-01xx reservada para ficção) e não devem ser usados para envio real.

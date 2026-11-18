@@ -1,4 +1,5 @@
 import { Injectable, Logger } from "@nestjs/common";
+import { now as clockNow } from "../common/clock.js";
 import { sql } from "drizzle-orm";
 import {
   DEPOSIT_STATE_PRECEDENCE,
@@ -73,10 +74,11 @@ export class ProcessorService {
     // Evento antes do cadastro: cria jogador "esqueleto" (incompleto), completado quando o cadastro chegar.
     const r = await one(tx, sql`
       insert into players (tenant_id, brand_id, external_id, incomplete, temperature, temperature_since)
-      values (${tenantId}, ${brandId}, ${extId}, ${!isRegistration}, 'novo', now())
+      values (${tenantId}, ${brandId}, ${extId}, ${!isRegistration}, 'novo', ${clockNow()})
       returning id`);
     await tx.execute(sql`
-      insert into temperature_history (tenant_id, brand_id, player_id, from_temp, to_temp) values (${tenantId}, ${brandId}, ${r!.id}, null, 'novo')`);
+      insert into temperature_history (tenant_id, brand_id, player_id, from_temp, to_temp, at)
+      values (${tenantId}, ${brandId}, ${r!.id}, null, 'novo', ${clockNow()})`);
     return { playerId: r!.id, created: true };
   }
 

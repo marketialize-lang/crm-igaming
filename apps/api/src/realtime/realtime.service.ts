@@ -1,25 +1,50 @@
-import { Injectable } from "@nestjs/common";
+import { Injectable, Logger } from "@nestjs/common";
 import type { Server } from "socket.io";
+import { Redis } from "ioredis";
+import { Emitter } from "@socket.io/redis-emitter";
 import type { WsServerMessage } from "@crm/shared";
+import { config } from "../config.js";
 
 export const WS_EVENT = "crm";
 
 /**
  * Emite mensagens em tempo real para o painel.
  * Salas: `tenant:<id>` (usuarios com acesso a todas as casas) e `brand:<id>` (usuarios restritos).
- * Fase 1: workers no mesmo processo da API. Para workers separados, trocar por @socket.io/redis-adapter.
+ *
+ * - Processo da API: tem o servidor socket.io (com adaptador Redis), emite direto e o adaptador replica para outras instancias.
+ * - Processo worker (sem servidor): publica pelo Redis (@socket.io/redis-emitter) e as APIs entregam aos navegadores.
+ * - Testes (QUEUE_INLINE=1, sem Redis): so local.
  */
 @Injectable()
 export class RealtimeService {
+  private readonly log = new Logger("Realtime");
   private server: Server | null = null;
+  private emitter: Emitter | null = null;
+  private emitterRedis: Redis | null = null;
   private metricsTimers = new Map<string, NodeJS.Timeout>();
 
   attach(server: Server) {
     this.server = server;
   }
 
+  private target(): Pick<Server, "to"> | Emitter | null {
+    if (this.server) return this.server;
+    if (config.inlineQueue) return null;
+    if (!this.emitter) {
+      this.emitterRedis = new Redis(config.redisUrl, { maxRetriesPerRequest: 3, lazyConnect: false });
+      this.emitterRedis.on("error", (e) => this.log.warn(`redis (emitter): ${e.message}`));
+      this.emitter = new Emitter(this.emitterRedis);
+    }
+    return this.emitter;
+  }
+
   emit(tenantId: string, brandId: string, msg: WsServerMessage) {
-    this.server?.to([`tenant:${tenantId}`, `brand:${brandId}`]).emit(WS_EVENT, msg);
+    this.target()?.to([`tenant:${tenantId}`, `brand:${brandId}`]).emit(WS_EVENT, msg);
+  }
+
+  /** So para quem ve todas as casas do tenant (dono/admin), ex.: alerta de exportacao. */
+  emitTenant(tenantId: string, msg: WsServerMessage) {
+    this.target()?.to(`tenant:${tenantId}`).emit(WS_EVENT, msg);
   }
 
   /** metrics.updated com no maximo 1 envio a cada 2s por casa. */
@@ -34,8 +59,9 @@ export class RealtimeService {
     );
   }
 
-  shutdown() {
+  async shutdown() {
     for (const t of this.metricsTimers.values()) clearTimeout(t);
     this.metricsTimers.clear();
+    await this.emitterRedis?.quit().catch(() => undefined);
   }
 }

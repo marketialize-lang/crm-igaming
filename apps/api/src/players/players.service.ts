@@ -1,4 +1,5 @@
 import { Injectable } from "@nestjs/common";
+import { now as clockNow } from "../common/clock.js";
 import { arr } from "../db/db.service.js";
 import { sql, type SQL } from "drizzle-orm";
 import {
@@ -29,7 +30,7 @@ export const CARD_COLUMNS = sql`p.*, u.name as assignee_name, b.settings->>'curr
 export const CARD_FROM = sql`players p join brands b on b.id = p.brand_id left join users u on u.id = p.assignee_id`;
 
 /** Linha do banco -> PlayerCard (celular sempre mascarado). */
-export function rowToCard(r: Row, now = new Date()): PlayerCard {
+export function rowToCard(r: Row, now: Date = clockNow()): PlayerCard {
   const last: Date | null = r.last_deposit_at;
   const daysSince = last ? Math.floor((now.getTime() - last.getTime()) / DAY) : null;
   const avg = r.avg_interval_days === null || r.avg_interval_days === undefined ? null : Math.round(Number(r.avg_interval_days) * 10) / 10;
@@ -122,7 +123,7 @@ export class PlayersService {
     const limit = Math.min(Math.max(perColumn, 1), 200);
     return this.db.withTenant(user.tenantId, async (tx) => {
       const where = buildWhere(user, f);
-      const now = new Date();
+      const now = clockNow();
       const agg = await rows(tx, sql`
         select p.temperature, count(*)::int as count, coalesce(sum(p.total_deposited_base),0)::text as sum,
                coalesce(sum(p.revenue_at_risk_base),0)::text as risk
@@ -130,9 +131,9 @@ export class PlayersService {
       const brandCond = f.brandId ? sql`and h.brand_id = ${f.brandId}` : user.brandIds === "all" ? sql`` : sql`and h.brand_id = any(${arr(user.brandIds as string[])}::uuid[])`;
       const deltas = await rows(tx, sql`
         select t, sum(n)::int as delta from (
-          select to_temp as t, 1 as n from temperature_history h where h.at > now() - interval '24 hours' ${brandCond}
+          select to_temp as t, 1 as n from temperature_history h where h.at > ${now}::timestamptz - interval '24 hours' ${brandCond}
           union all
-          select from_temp as t, -1 as n from temperature_history h where h.at > now() - interval '24 hours' and from_temp is not null ${brandCond}
+          select from_temp as t, -1 as n from temperature_history h where h.at > ${now}::timestamptz - interval '24 hours' and from_temp is not null ${brandCond}
         ) x group by t`);
       const temps = f.temperature?.length ? BOARD_ORDER.filter((t) => f.temperature!.includes(t)) : BOARD_ORDER;
       const columns: BoardColumn[] = [];
@@ -171,7 +172,7 @@ export class PlayersService {
         order by ${order ?? sql`p.last_deposit_at desc nulls last, p.created_at desc`}
         limit ${lim + 1} offset ${offset}`);
       const total = await one(tx, sql`select count(*)::int as n from players p ${where}`);
-      const now = new Date();
+      const now = clockNow();
       return {
         items: r.slice(0, lim).map((x) => rowToCard(x, now)),
         nextCursor: r.length > lim ? encodeCursor(offset + lim) : null,
@@ -190,7 +191,7 @@ export class PlayersService {
   async detail(user: SessionUser, id: string): Promise<PlayerDetail> {
     return this.db.withTenant(user.tenantId, async (tx) => {
       const r = await this.loadAllowed(tx, user, id);
-      const now = new Date();
+      const now = clockNow();
       const card = rowToCard(r, now);
       const events = await rows(tx, sql`
         select type, occurred_at, payload from events_raw
@@ -293,16 +294,16 @@ export class PlayersService {
       if (lock) {
         await tx.execute(sql`
           update players set temperature = ${temperature}, locked = true, next_eval_at = null,
-                 temperature_since = case when temperature <> ${temperature} then now() else temperature_since end, updated_at = now()
+                 temperature_since = case when temperature <> ${temperature} then ${clockNow()}::timestamptz else temperature_since end, updated_at = now()
           where id = ${id}`);
         if (from !== temperature) {
           await tx.execute(sql`
-            insert into temperature_history (tenant_id, brand_id, player_id, from_temp, to_temp, manual, user_id)
-            values (${user.tenantId}, ${r.brand_id}, ${id}, ${from}, ${temperature}, true, ${user.id})`);
+            insert into temperature_history (tenant_id, brand_id, player_id, from_temp, to_temp, manual, user_id, at)
+            values (${user.tenantId}, ${r.brand_id}, ${id}, ${from}, ${temperature}, true, ${user.id}, ${clockNow()})`);
         }
       } else {
         await tx.execute(sql`update players set locked = false where id = ${id}`);
-        recompute = await this.stats.recompute(tx, id, settings, new Date(), { manualUserId: user.id });
+        recompute = await this.stats.recompute(tx, id, settings, clockNow(), { manualUserId: user.id });
       }
       await this.audit.log(tx, user.tenantId, user, "player.move", { type: "player", id }, { from, to: lock ? temperature : recompute?.to, lock });
       const card = rowToCard(await this.loadAllowed(tx, user, id));
