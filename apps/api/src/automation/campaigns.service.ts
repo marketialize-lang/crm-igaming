@@ -57,7 +57,7 @@ const view = (r: Row) => ({
 });
 
 function systemUser(tenantId: string): SessionUser {
-  return { id: "00000000-0000-0000-0000-000000000000", tenantId, name: "sistema", email: "", role: "owner", permissions: ROLE_PERMISSIONS.owner, locale: "pt-BR", brandIds: "all", baseCurrency: "USD" };
+  return { id: "00000000-0000-0000-0000-000000000000", tenantId, name: "sistema", email: "", role: "owner", permissions: ROLE_PERMISSIONS.owner as SessionUser["permissions"], locale: "pt-BR", brandIds: "all", baseCurrency: "USD" };
 }
 
 /**

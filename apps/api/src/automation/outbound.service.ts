@@ -85,6 +85,14 @@ export function endOfLocalDay(d: Date, tz: string): Date {
   return new Date(d.getTime() + (24 - h) * HOUR - m * 60_000 - d.getUTCSeconds() * 1000 - d.getUTCMilliseconds());
 }
 
+/** Texto da mensagem de saida (criptografado no banco; linhas antigas podem ter o claro em `body`). */
+export function messageText(crypto: CryptoService, m: Row): string {
+  return m.body_enc ? crypto.decrypt(m.body_enc) : String(m.body ?? "");
+}
+export function messageVariables(crypto: CryptoService, m: Row): Record<string, string> {
+  return m.variables_enc ? JSON.parse(crypto.decrypt(m.variables_enc)) : ((m.variables ?? {}) as Record<string, string>);
+}
+
 function pickLocale(body: Record<string, string>, playerLang: string | null, fallback: string): string {
   const keys = Object.keys(body).filter((k) => body[k]?.trim());
   if (!keys.length) return fallback;
@@ -218,12 +226,13 @@ export class OutboundService {
     await tx.execute(sql`
       insert into outbound_messages (id, tenant_id, brand_id, player_id, locale, body, variables, source_type, source_id, run_id,
                                      bonus_id, is_offer, status, suppression_reason, scheduled_for, created_at, phone_hash,
-                                     category, template_id, sent_by, account_id, conversation_id, campaign_id, expires_at)
-      values (${msgId}, ${input.tenantId}, ${input.brandId}, ${p.id}, ${locale}, ${text}, ${JSON.stringify(vars)}::jsonb,
+                                     category, template_id, sent_by, account_id, conversation_id, campaign_id, expires_at,
+                                     body_enc, variables_enc)
+      values (${msgId}, ${input.tenantId}, ${input.brandId}, ${p.id}, ${locale}, null, '{}'::jsonb,
               ${input.sourceType}, ${input.sourceId ?? input.campaignId ?? null}, ${input.runId ?? null}, ${input.bonusId ?? null},
               ${!input.informational && category === "marketing"}, ${status}, ${sup.reason}, ${scheduledFor}, ${now}, ${p.phone_hash},
               ${category}, ${input.templateId ?? null}, ${input.sentBy ?? null}, ${input.accountId ?? null}, ${input.conversationId ?? null},
-              ${input.campaignId ?? null}, ${expiresAt})`);
+              ${input.campaignId ?? null}, ${expiresAt}, ${this.crypto.encrypt(text)}, ${this.crypto.encrypt(JSON.stringify(vars))})`);
     if (!sup.reason && input.bonusId && input.sourceType !== "system") {
       await tx.execute(sql`
         insert into bonus_offers (tenant_id, brand_id, bonus_id, player_id, source_type, source_id, message_id, offered_at)
@@ -260,12 +269,13 @@ export class OutboundService {
       const a = await one(tx, sql`select id from wa_accounts where brand_id = ${m.brand_id} and removed_at is null and enabled and ${p.assignee_id}::uuid = any(agent_ids) limit 1`);
       assignedAccountId = a?.id ?? null;
     }
-    let message: OutboundMessage = { kind: "text", text: m.body, previewUrl: false };
+    const bodyText = messageText(this.crypto, m);
+    let message: OutboundMessage = { kind: "text", text: bodyText, previewUrl: false };
     if (m.template_id && m.category !== "service") {
       const t = await one(tx, sql`select meta, media from message_templates where id = ${m.template_id}`);
       const meta = t?.meta?.[m.locale ?? ""] as { name?: string; language?: string; params?: string[]; urlButtonVar?: string } | undefined;
       if (meta?.name && meta.language) {
-        const vars = (m.variables ?? {}) as Record<string, string>;
+        const vars = messageVariables(this.crypto, m);
         message = {
           kind: "template", name: meta.name, language: meta.language,
           bodyParams: (meta.params ?? []).map((k) => ({ type: "text" as const, text: (vars[k] ?? "").slice(0, 1024) })),
@@ -292,7 +302,7 @@ export class OutboundService {
         assignedAccountId,
       },
       message,
-      ...(message.kind === "template" ? { fallbackText: String(m.body).slice(0, 4096) } : {}),
+      ...(message.kind === "template" ? { fallbackText: bodyText.slice(0, 4096) } : {}),
       ...(m.account_id ? { accountId: m.account_id } : {}),
       ...(m.campaign_id ? { campaignId: m.campaign_id } : {}),
       ...(m.run_id ? { journeyRunId: m.run_id } : {}),

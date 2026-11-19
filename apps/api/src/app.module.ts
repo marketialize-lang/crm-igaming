@@ -45,6 +45,7 @@ import { WaController } from "./whatsapp/wa.controller.js";
 import { JourneysController, JourneysService } from "./automation/journeys.service.js";
 import { TeamsController, TeamsService } from "./automation/teams.service.js";
 import { CampaignsController, CampaignsService } from "./automation/campaigns.service.js";
+import { TenantSettingsController } from "./security/tenant-settings.controller.js";
 
 @Module({
   imports: [ThrottlerModule.forRoot([{ name: "default", ttl: 60_000, limit: Number(process.env.API_RATE_PER_MINUTE ?? 1200) }])],
@@ -70,6 +71,7 @@ import { CampaignsController, CampaignsService } from "./automation/campaigns.se
     JourneysController,
     TeamsController,
     CampaignsController,
+    TenantSettingsController,
   ],
   providers: [
     DbService,

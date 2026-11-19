@@ -12,7 +12,7 @@ import { Field, Pill, QueryError, ReadOnlyNote, Stat, previewText, useBrandFilte
 import { dateTime, money, num } from "@/lib/format";
 import { cn } from "@/lib/cn";
 
-const statusTone: Record<Campaign["status"], Tone> = { draft: "gray", scheduled: "blue", running: "orange", done: "green" };
+const statusTone: Record<Campaign["status"], Tone> = { draft: "gray", scheduled: "blue", running: "orange", done: "green", cancelled: "gray" };
 const SOURCES = ["", "influencer", "ad", "organic"] as const;
 
 export default function CampaignsPage() {
@@ -33,7 +33,7 @@ export default function CampaignsPage() {
 
   const withReport = list.filter((c) => c.report);
   const revenue = withReport.reduce((s, c) => s + Number(c.report!.revenueBase), 0);
-  const cost = withReport.reduce((s, c) => s + Number(c.report!.bonusCostBase), 0);
+  const incremental = withReport.reduce((s, c) => s + Number(c.report!.incrementalBase ?? 0), 0);
   const deposited = withReport.reduce((s, c) => s + c.report!.deposited, 0);
 
   return (
@@ -53,7 +53,7 @@ export default function CampaignsPage() {
         <Stat label={t("kpi.campaigns")} value={list.length} sub={t("kpi.running", { n: list.filter((c) => c.status === "running" || c.status === "scheduled").length })} />
         <Stat label={t("kpi.deposited")} value={num(deposited, locale, chinese)} sub={t("kpi.depositedSub")} />
         <Stat label={t("kpi.revenue")} value={money(revenue, baseCurrency, locale, { chinese, compact: true })} accent sub={t("kpi.revenueSub")} />
-        <Stat label={t("kpi.roi")} value={cost ? `${((revenue - cost) / cost).toFixed(1)}×` : "—"} sub={t("kpi.roiSub", { cost: money(cost, baseCurrency, locale, { chinese, compact: true }) })} />
+        <Stat label={t("kpi.incremental")} value={<span className={incremental >= 0 ? "text-up" : "text-down"}>{money(incremental, baseCurrency, locale, { chinese, compact: true })}</span>} sub={t("kpi.incrementalSub")} />
       </div>
 
       {q.isLoading && <Skeleton className="h-60" />}
@@ -92,13 +92,14 @@ export default function CampaignsPage() {
                         ))}
                       </div>
                       <div className="mt-1 text-[11px] text-muted">
-                        {num(c.audience.size, locale, chinese)} · {t("controlShort", { pct: c.controlPct })}
+                        {c.audience.size !== null ? `${num(c.audience.size, locale, chinese)} · ` : ""}
+                        {t("controlShort", { pct: c.controlPct })}
                       </div>
                     </td>
                     <td className="px-2 py-3 text-right tabular-nums">{c.report ? num(c.report.sent, locale, chinese) : "—"}</td>
                     <td className="px-2 py-3 text-right tabular-nums">{c.report ? num(c.report.deposited, locale, chinese) : "—"}</td>
                     <td className="px-2 py-3 text-right tabular-nums">{c.report ? money(c.report.revenueBase, baseCurrency, locale, { chinese, compact: true }) : "—"}</td>
-                    <td className="px-5 py-3 text-right">{c.report?.upliftPct != null ? <span className="pill bg-up/15 text-up">+{c.report.upliftPct}%</span> : "—"}</td>
+                    <td className="px-5 py-3 text-right">{c.report?.upliftPp != null ? <span className={cn("pill", c.report.upliftPp >= 0 ? "bg-up/15 text-up" : "bg-down/15 text-down")}>{t("pp", { v: (c.report.upliftPp >= 0 ? "+" : "") + c.report.upliftPp })}</span> : "—"}</td>
                   </tr>
                 ))}
               </tbody>
@@ -133,13 +134,7 @@ function Report({ c }: { c: Campaign }) {
     { k: "clicked", v: r.clicked },
     { k: "deposited", v: r.deposited },
   ].map((x) => ({ ...x, name: t(`funnel.${x.k}`) }));
-  const treatedPct = r.targeted ? (r.deposited / r.targeted) * 100 : 0;
   const revenue = Number(r.revenueBase);
-  const cost = Number(r.bonusCostBase);
-  const extraDeposits = Math.max(0, Math.round(r.targeted * ((treatedPct - r.depositedControlPct) / 100)));
-  const perDepositor = r.deposited ? revenue / r.deposited : 0;
-  const incremental = extraDeposits * perDepositor;
-
   return (
     <div className="card space-y-5 p-5">
       <div>
@@ -166,27 +161,27 @@ function Report({ c }: { c: Campaign }) {
           <div className="flex items-center gap-1.5 text-[11px] uppercase tracking-wide text-muted">
             <Send size={12} /> {t("treated")}
           </div>
-          <div className="font-display text-4xl leading-none text-accent">{treatedPct.toFixed(1)}%</div>
+          <div className="font-display text-4xl leading-none text-accent">{r.depositedTestPct !== null ? `${r.depositedTestPct.toFixed(1)}%` : "—"}</div>
           <div className="text-[11px] text-muted">{t("depositedOf", { n: num(r.targeted, locale, chinese) })}</div>
         </div>
         <div className="rounded-2xl border border-line p-4">
           <div className="flex items-center gap-1.5 text-[11px] uppercase tracking-wide text-muted">
             <FlaskConical size={12} /> {t("control")}
           </div>
-          <div className="font-display text-4xl leading-none">{r.depositedControlPct.toFixed(1)}%</div>
+          <div className="font-display text-4xl leading-none">{r.depositedControlPct !== null ? `${r.depositedControlPct.toFixed(1)}%` : "—"}</div>
           <div className="text-[11px] text-muted">{t("controlOf", { n: num(r.control, locale, chinese) })}</div>
         </div>
       </div>
 
       <div className="grid grid-cols-2 gap-x-4 gap-y-2 rounded-2xl border border-line bg-panel2/40 p-4 text-sm">
         <Row k={t("revenue")} v={money(revenue, baseCurrency, locale, { chinese })} />
-        <Row k={t("bonusCost")} v={money(cost, baseCurrency, locale, { chinese })} />
-        <Row k={t("extraDeposits")} v={num(extraDeposits, locale, chinese)} />
-        <Row k={t("incremental")} v={<b className="text-up">{money(incremental, baseCurrency, locale, { chinese })}</b>} />
+        <Row k={t("uplift")} v={r.upliftPp !== null ? t("pp", { v: (r.upliftPp >= 0 ? "+" : "") + r.upliftPp }) : "—"} />
+        <Row k={t("window")} v={t("days", { n: r.windowDays })} />
+        <Row k={t("incremental")} v={r.incrementalBase !== null ? <b className={Number(r.incrementalBase) >= 0 ? "text-up" : "text-down"}>{money(r.incrementalBase, baseCurrency, locale, { chinese })}</b> : "—"} />
       </div>
       <p className="flex items-start gap-2 text-[11px] text-muted">
         <TrendingUp size={14} className="mt-0.5 shrink-0 text-accent" />
-        {t("explain", { uplift: r.upliftPct ?? 0 })}
+        {t("explain")}
       </p>
     </div>
   );
@@ -217,6 +212,7 @@ function CampaignWizard({ initialTemps, defaultBrand, onClose }: { initialTemps:
   const [source, setSource] = useState<string>("");
   const [templateId, setTemplateId] = useState("");
   const [bonusId, setBonusId] = useState("");
+  const [linkUrl, setLinkUrl] = useState("");
   const [controlPct, setControlPct] = useState(10);
   const [when, setWhen] = useState<"now" | "later">("now");
   const [at, setAt] = useState("");
@@ -244,7 +240,7 @@ function CampaignWizard({ initialTemps, defaultBrand, onClose }: { initialTemps:
     if (when === "later" && (!at || Date.parse(at) < Date.now())) return setError(t("errors.when"));
     setBusy(true);
     try {
-      await ds.createCampaign({ brandId, name: name.trim(), temperatures: temps, source: source || null, templateId, bonusId: bonusId || null, controlPct, scheduledAt: when === "later" ? new Date(at).toISOString() : null });
+      await ds.createCampaign({ brandId, name: name.trim(), temperatures: temps, source: source || null, templateId, bonusId: bonusId || null, linkUrl: linkUrl.trim() || null, controlPct, scheduledAt: when === "later" ? new Date(at).toISOString() : null });
       qc.invalidateQueries({ queryKey: ["campaigns"] });
       onClose();
     } catch (e) {
@@ -332,6 +328,9 @@ function CampaignWizard({ initialTemps, defaultBrand, onClose }: { initialTemps:
             </Field>
           </div>
 
+          <Field label={t("link")} hint={t("linkHint")}>
+            <input className="input" type="url" value={linkUrl} onChange={(e) => setLinkUrl(e.target.value)} placeholder="https://…" />
+          </Field>
           <div>
             <span className="label">{t("when")}</span>
             <div className="flex flex-wrap items-center gap-2">
@@ -357,7 +356,7 @@ function CampaignWizard({ initialTemps, defaultBrand, onClose }: { initialTemps:
                 <img src={tpl.media.url} alt="" className="h-24 w-full object-cover" />
               )}
               <p className="whitespace-pre-line px-3 py-2">{tpl ? previewText(tpl.bodies[locale as keyof typeof tpl.bodies] ?? tpl.bodies["pt-BR"] ?? Object.values(tpl.bodies)[0] ?? "", sample) : "…"}</p>
-              {tpl?.buttons[0] && <div className="border-t border-white/15 py-2 text-center text-sky-300">↗ {tpl.buttons[0].text}</div>}
+
             </div>
           </div>
           <p className="mt-2 text-[11px] text-muted">{t("previewNote")}</p>

@@ -59,7 +59,7 @@ export interface CreatedUser extends UserItem {
 export interface DataSource {
   readonly mode: "api" | "mock";
   // autenticacao
-  login(email: string, password: string): Promise<SessionUser>;
+  login(email: string, password: string, totp?: string): Promise<SessionUser>;
   logout(): Promise<void>;
   me(): Promise<SessionUser>;
   updateMe(patch: { locale?: Locale; name?: string }): Promise<SessionUser>;
@@ -108,22 +108,22 @@ export interface DataSource {
   createWaAccount(input: WaAccountInput): Promise<WaAccount>;
   updateWaAccount(id: string, patch: Partial<Pick<WaAccount, "label" | "enabled" | "dailyLimit" | "agentIds">>): Promise<WaAccount>;
   /** Plugin QR: gerar novo QR / desconectar e apagar a sessao (comandos account.connect / account.logout). */
-  waAccountAction(id: string, action: "connect" | "logout"): Promise<WaAccount>;
-  /** QR atual (so settings.manage; expira em ~60 s; nunca gravado). image = data:image/png;base64,... */
-  waQr(id: string): Promise<{ image: string | null; expiresAt: string | null }>;
+  waAccountAction(id: string, action: "connect" | "logout"): Promise<void>;
+  /** QR atual (so settings.manage; expira em ~60 s; nunca gravado). text = conteudo do QR (o painel desenha); image = pronto (mock). */
+  waQr(id: string): Promise<WaQr>;
   listTemplates(brandId?: string): Promise<MessageTemplate[]>;
   saveTemplate(t: Omit<MessageTemplate, "id" | "updatedAt" | "status"> & { id?: string }): Promise<MessageTemplate>;
   listBonuses(brandId?: string): Promise<Bonus[]>;
   saveBonus(b: Omit<Bonus, "id" | "stats"> & { id?: string }): Promise<Bonus>;
   listJourneys(brandId?: string): Promise<Journey[]>;
   journeyLibrary(): Promise<JourneyTemplate[]>;
-  saveJourney(j: Pick<Journey, "brandId" | "name" | "trigger" | "steps"> & { id?: string; libraryKey?: string | null }): Promise<Journey>;
+  saveJourney(j: { id?: string; brandId: string; name: string; definition: JourneyDefinition; libraryKey?: string | null }): Promise<Journey>;
   setJourneyStatus(id: string, status: Journey["status"]): Promise<Journey>;
   automationState(brandId?: string): Promise<AutomationState[]>;
   setPauseAll(brandId: string, paused: boolean): Promise<AutomationState>;
   listCampaigns(brandId?: string): Promise<Campaign[]>;
   estimateAudience(input: { brandId: string; temperatures: Temperature[]; source?: string | null }): Promise<{ size: number }>;
-  createCampaign(input: { brandId: string; name: string; temperatures: Temperature[]; source?: string | null; templateId: string; bonusId: string | null; controlPct: number; scheduledAt: string | null }): Promise<Campaign>;
+  createCampaign(input: CampaignInput): Promise<Campaign>;
   listConversations(params: { brandId?: string; team?: TeamKind; mine?: boolean; status?: "open" | "closed" }): Promise<Conversation[]>;
   conversationMessages(id: string): Promise<ConversationMessage[]>;
   playerConversation(playerId: string): Promise<{ conversation: Conversation | null; messages: ConversationMessage[] }>;
@@ -132,6 +132,19 @@ export interface DataSource {
   listTeams(brandId?: string): Promise<Team[]>;
   updateTeam(id: string, patch: Partial<Pick<Team, "routing" | "name">>): Promise<Team>;
   transferPortfolio(input: { fromUserId: string; toUserId: string; team?: TeamKind }): Promise<{ moved: number }>;
+  createTeam(input: { name: string; kind: TeamKind; languages: string[] }): Promise<Team>;
+  setTeamMembers(id: string, userIds: string[]): Promise<Team>;
+  listAgents(): Promise<UserLite[]>;
+  markConversationRead(id: string): Promise<void>;
+  // seguranca (2FA TOTP)
+  twoFactorSetup(): Promise<TwoFactorSetup>;
+  twoFactorEnable(code: string): Promise<{ recoveryCodes: string[] }>;
+  twoFactorDisable(password: string, code: string): Promise<void>;
+  // vendedor: testes gratis da instancia hospedada
+  vendorTrials(): Promise<VendorTrial[]>;
+  vendorExtendTrial(tenantId: string, days: number): Promise<{ trialEndsAt: string }>;
+  vendorPurgeTrial(tenantId: string): Promise<void>;
+  vendorLeadsCsv(): Promise<void>;
 }
 
 // ---------------------------------------------------------------------------
@@ -197,7 +210,8 @@ export interface LicenseStatus {
 
 // ---------------------------------------------------------------------------
 // Fase 2 — WhatsApp, modelos, bonus, reguas, campanhas, conversas, equipes
-// (formatos propostos pelo painel; alinhar com docs/CONTRATO-WHATSAPP.md e a API do B1)
+// Formatos do painel; o adaptador em api.ts converte de/para a API (apps/api/README.md).
+// Reguas usam a MESMA definicao da API (journey-def.ts): gatilho + passos em portugues.
 // ---------------------------------------------------------------------------
 export type WaProvider = "cloud" | "simulated" | `plugin:${string}`;
 export interface WaAccount {
@@ -214,6 +228,11 @@ export interface WaAccount {
   riskAcceptedAt: string | null;
   createdAt: string;
 }
+export interface WaQr {
+  image: string | null;
+  text?: string | null;
+  expiresAt: string | null;
+}
 export interface WaAccountInput {
   brandId: string;
   provider: WaProvider;
@@ -226,15 +245,16 @@ export interface WaAccountInput {
 }
 export const TEMPLATE_LANGS = ["pt-BR", "en", "zh-CN"] as const;
 export type TemplateLang = (typeof TEMPLATE_LANGS)[number];
+export type LangText = Partial<Record<TemplateLang, string>>;
 export interface MessageTemplate {
   id: string;
-  brandId: string | null; // null = todas as casas
+  brandId: string | null; // null = todas as casas (so no mock; na API cada modelo e de uma casa)
   name: string;
   category: "marketing" | "utility" | "service";
+  /** approved = ligado a um modelo aprovado da Meta; local = texto interno (simulado/QR e atendimento). */
   status: "approved" | "pending" | "rejected" | "local";
-  bodies: Partial<Record<TemplateLang, string>>;
+  bodies: LangText;
   media: { type: "image" | "video" | "document"; url: string } | null;
-  buttons: { type: "url" | "quick_reply"; text: string; url?: string }[];
   updatedAt: string;
 }
 export const TEMPLATE_VARS = ["nome", "bonus", "codigo_bonus", "valor_ultimo_deposito", "dias_sem_depositar", "link", "casa", "atendente"] as const;
@@ -250,33 +270,44 @@ export interface Bonus {
   active: boolean;
   stats: { offered: number; depositedAfter: number; revenueBase: string };
 }
-export type JourneyTrigger = "temperature_changed" | "registered_no_deposit" | "deposit_pending" | "first_deposit" | "rhythm_overdue" | "birthday" | "withdrawal_paid";
+
+// ---------- reguas (definicao igual a da API) ----------
+export const JOURNEY_TRIGGERS = ["cadastro", "primeiro_deposito", "deposito", "deposito_iniciado", "temperatura", "saque_pago", "ritmo_atrasado"] as const;
+export type JourneyTriggerType = (typeof JOURNEY_TRIGGERS)[number];
+export type JourneyCondition =
+  | { type: "sem_deposito_desde_entrada" }
+  | { type: "deposito_pendente" }
+  | { type: "temperatura_em"; values: Temperature[] }
+  | { type: "depositos_no_maximo"; n: number }
+  | { type: "sem_contato_ha_horas"; hours: number };
 export type JourneyStep =
-  | { id: string; kind: "wait"; minutes: number }
-  | { id: string; kind: "condition"; check: "deposited" | "clicked" | "replied" | "still_temperature"; value?: string }
-  | { id: string; kind: "send"; templateId: string; bonusId?: string | null }
-  | { id: string; kind: "task"; text: string }
-  | { id: string; kind: "assign"; team: TeamKind }
-  | { id: string; kind: "tag"; tag: string };
+  | { type: "esperar"; minutes: number }
+  | { type: "condicao"; check: JourneyCondition }
+  | { type: "mensagem"; body: LangText; templateId?: string | null; bonusId?: string | null; linkUrl?: string | null; informational?: boolean }
+  | { type: "tarefa"; title: string; dueMinutes?: number }
+  | { type: "atribuir"; mode: "roleta" | "usuario"; userId?: string; queue?: "conversao" | "manutencao" }
+  | { type: "tag"; add?: string[]; remove?: string[] };
+export interface JourneyDefinition {
+  trigger: { type: JourneyTriggerType; to?: Temperature[] };
+  steps: JourneyStep[];
+}
 export interface Journey {
   id: string;
   brandId: string;
   name: string;
-  status: "active" | "paused" | "draft";
-  trigger: { type: JourneyTrigger; value?: string };
-  steps: JourneyStep[];
+  status: "active" | "paused" | "draft" | "archived";
+  definition: JourneyDefinition | null;
   version: number;
-  versions: { version: number; at: string; by: string }[];
-  stats: { entered: number; converted: number; revenueBase: string };
+  versions: { version: number; at: string; by: string | null }[];
+  stats: { entered: number; running: number; completed: number; converted: number; revenueBase: string } | null;
   libraryKey: string | null;
   updatedAt: string;
 }
-/** Passo sem id (distribui o Omit pela uniao). */
-export type JourneyStepDraft = JourneyStep extends infer S ? (S extends { id: string } ? Omit<S, "id"> : never) : never;
 export interface JourneyTemplate {
   key: string;
-  trigger: Journey["trigger"];
-  steps: JourneyStepDraft[];
+  name: Record<string, string>;
+  description: Record<string, string>;
+  definition: JourneyDefinition;
 }
 export interface AutomationState {
   brandId: string;
@@ -284,18 +315,21 @@ export interface AutomationState {
   pausedAt: string | null;
   pausedBy: string | null;
 }
+
+// ---------- campanhas ----------
 export interface Campaign {
   id: string;
   brandId: string;
   name: string;
-  status: "draft" | "scheduled" | "running" | "done";
-  audience: { temperatures: Temperature[]; source?: string | null; size: number };
-  templateId: string;
+  status: "draft" | "scheduled" | "running" | "done" | "cancelled";
+  audience: { temperatures: Temperature[]; source?: string | null; size: number | null };
+  templateId: string | null;
   bonusId: string | null;
   controlPct: number;
   scheduledAt: string | null;
   createdAt: string;
   report: {
+    /** Grupo de teste (intencao de tratar) e grupo de controle. */
     targeted: number;
     control: number;
     sent: number;
@@ -303,54 +337,105 @@ export interface Campaign {
     read: number;
     clicked: number;
     deposited: number;
-    depositedControlPct: number;
+    depositedTestPct: number | null;
+    depositedControlPct: number | null;
     revenueBase: string;
-    bonusCostBase: string;
-    upliftPct: number | null;
+    /** Diferenca de conversao teste - controle, em pontos percentuais. */
+    upliftPp: number | null;
+    /** Dinheiro a mais por causa da campanha (por jogador teste - controle x tamanho do teste). */
+    incrementalBase: string | null;
+    windowDays: number;
   } | null;
 }
+export interface CampaignInput {
+  brandId: string;
+  name: string;
+  temperatures: Temperature[];
+  source?: string | null;
+  templateId: string;
+  bonusId: string | null;
+  linkUrl?: string | null;
+  controlPct: number;
+  scheduledAt: string | null;
+}
+
+// ---------- conversas e equipes ----------
 export type TeamKind = "conversion" | "retention";
 export interface Conversation {
   id: string;
   brandId: string;
-  playerId: string;
+  playerId: string | null;
   playerName: string | null;
   phoneMasked: string | null;
-  temperature: Temperature;
+  temperature: Temperature | null;
   team: TeamKind;
   assignee: { id: string; name: string } | null;
-  accountLabel: string;
+  accountLabel: string | null;
   lastMessageAt: string;
-  lastText: string;
+  lastText: string | null;
   unread: number;
   status: "open" | "closed";
-  windowOpenUntil: string | null; // janela de atendimento de 24h
+  /** Janela de atendimento de 24h (desde a ultima mensagem do jogador). */
+  windowOpenUntil: string | null;
+  optOut: boolean;
 }
 export interface ConversationMessage {
   id: string;
   direction: "in" | "out";
   text: string;
   at: string;
-  status: "queued" | "sent" | "delivered" | "read" | "failed" | null;
+  status: "queued" | "sent" | "delivered" | "read" | "failed" | "suppressed" | null;
   author: string | null;
   auto: boolean;
+  optOut?: boolean;
 }
 export interface TeamMember {
   id: string;
   name: string;
   languages: string[];
   active: boolean;
-  portfolio: number;
-  contactedToday: number;
+  /** Jogadores na carteira (null = nao informado). */
+  portfolio: number | null;
+  contactedToday: number | null;
+  lastAssignedAt?: string | null;
 }
 export interface Team {
   id: string;
   kind: TeamKind;
   name: string;
+  /** A API distribui pela roleta (quem recebeu ha mais tempo), filtrando pelos idiomas/paises da equipe. */
   routing: "round_robin" | "by_language" | "by_load";
+  languages: string[];
   members: TeamMember[];
-  queue: number;
-  convertedToday: number;
+  queue: number | null;
+  convertedToday: number | null;
+}
+export interface UserLite {
+  id: string;
+  name: string;
+}
+
+// ---------- seguranca (2FA) e vendedor ----------
+export interface TwoFactorSetup {
+  secret: string;
+  otpauthUrl: string;
+}
+export interface VendorTrial {
+  tenantId: string;
+  company: string;
+  contactName: string | null;
+  email: string | null;
+  country: string | null;
+  locale: string | null;
+  starter: "sample" | "connect" | null;
+  createdAt: string;
+  trialEndsAt: string;
+  purgeAfter: string;
+  status: "active" | "expired";
+  daysLeft: number;
+  extendedDays: number;
+  realBrandConnected: boolean;
+  players: number;
 }
 
 export class ApiRequestError extends Error {

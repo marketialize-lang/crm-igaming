@@ -8,7 +8,7 @@ import { AuditService } from "../audit/audit.service.js";
 import { BrandsService, type BrandSettingsExt } from "../brands/brands.service.js";
 import { LicenseService } from "../license/license.service.js";
 import { RealtimeService } from "../realtime/realtime.service.js";
-import { OutboundService } from "../automation/outbound.service.js";
+import { OutboundService, messageText } from "../automation/outbound.service.js";
 import { ApiException, badRequest, decodeCursor, encodeCursor, forbidden, iso, notFound } from "../common/http.js";
 import { allowedBrand } from "../auth/permissions.js";
 import { now as clockNow } from "../common/clock.js";
@@ -456,11 +456,11 @@ export class WaService implements OnApplicationBootstrap, OnModuleDestroy {
       const c = await this.loadConv(tx, user, id);
       const inb = await rows(tx, sql`select id, text_enc, media_type, is_opt_out, is_opt_in, at, read_at from inbound_messages where conversation_id = ${id} order by at desc limit 200`);
       const outb = await rows(tx, sql`
-        select id, body, category, status, suppression_reason, block_reason, source_type, sent_by, created_at, status_at from outbound_messages
+        select id, body, body_enc, category, status, suppression_reason, block_reason, source_type, sent_by, created_at, status_at from outbound_messages
         where brand_id = ${c.brand_id} and phone_hash = ${c.phone_hash} order by created_at desc limit 200`);
       const items = [
         ...inb.map((m) => ({ id: String(m.id), direction: "in" as const, text: m.text_enc ? this.crypto.decrypt(m.text_enc) : null, mediaType: m.media_type, isOptOut: m.is_opt_out, isOptIn: m.is_opt_in, at: iso(m.at)!, readAt: iso(m.read_at) })),
-        ...outb.map((m) => ({ id: m.id, direction: "out" as const, text: m.body, category: m.category, status: m.status, reason: m.suppression_reason ?? m.block_reason ?? null, source: m.source_type, sentBy: m.sent_by, at: iso(m.created_at)! })),
+        ...outb.map((m) => ({ id: m.id, direction: "out" as const, text: messageText(this.crypto, m), category: m.category, status: m.status, reason: m.suppression_reason ?? m.block_reason ?? null, source: m.source_type, sentBy: m.sent_by, at: iso(m.created_at)! })),
       ].sort((a, b) => a.at.localeCompare(b.at));
       return { conversationId: id, items };
     });

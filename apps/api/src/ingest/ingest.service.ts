@@ -147,7 +147,8 @@ export class IngestService {
     await this.onKeyUsed(key, ipKey);
     // 4) Plano: teste/licenca vencidos = somente leitura (nada novo entra).
     const ent = await this.license.assertWritable(key.tenant_id);
-    const trialCap = ent.mode === "hosted_trial" && ent.plan === "trial" ? config.trialMaxPlayers : null;
+    const isTrial = ent.mode === "hosted_trial" && ent.plan === "trial";
+    const trialCap = isTrial ? config.trialMaxPlayers : null;
 
     let body: unknown;
     try {
@@ -177,6 +178,14 @@ export class IngestService {
           : await one(tx, sql`select count(*)::int as n from players`);
         demoRoom = Math.max(0, cap - (c?.n ?? 0));
       }
+      // Teste gratis: ate TRIAL_MAX_EVENTS_PER_DAY eventos aceitos por tenant e dia UTC (contador com lock da linha do dia).
+      let eventRoom = Number.POSITIVE_INFINITY;
+      if (isTrial) {
+        await tx.execute(sql`insert into tenant_event_usage (tenant_id, day) values (${key.tenant_id}, (now() at time zone 'utc')::date) on conflict do nothing`);
+        const u = await one(tx, sql`select events from tenant_event_usage where tenant_id = ${key.tenant_id} and day = (now() at time zone 'utc')::date for update`);
+        eventRoom = Math.max(0, config.trialMaxEventsPerDay - (u?.events ?? 0));
+      }
+      let acceptedHere = 0;
       const knownPlayers = new Set<string>();
       const out: IngestResult[] = [];
       for (const item of list) {
@@ -191,6 +200,11 @@ export class IngestService {
           await this.storeRejected(tx, key, mapped, original, country, v);
           out.push({ event_id: v.eventId, status: "rejected", reason: v.reason });
           emits.push({ eventType: typeof mapped.type === "string" ? mapped.type : "", status: "rejected" });
+          continue;
+        }
+        if (acceptedHere >= eventRoom) {
+          out.push({ event_id: v.event.event_id, status: "rejected", reason: `trial_daily_limit: o teste gratis aceita ate ${config.trialMaxEventsPerDay} eventos por dia (UTC)` });
+          emits.push({ eventType: v.event.type, status: "rejected" });
           continue;
         }
         if (demoRoom !== Number.POSITIVE_INFINITY && !knownPlayers.has(v.event.player_id)) {
@@ -221,8 +235,12 @@ export class IngestService {
           continue;
         }
         accepted.push({ id: String(ins.id), occurredAt: new Date(v.event.occurred_at).getTime(), type: v.event.type, player: v.event.player_id });
+        acceptedHere++;
         out.push({ event_id: v.event.event_id, status: "accepted" });
         emits.push({ eventType: v.event.type, status: "accepted" });
+      }
+      if (isTrial && acceptedHere) {
+        await tx.execute(sql`update tenant_event_usage set events = events + ${acceptedHere} where tenant_id = ${key.tenant_id} and day = (now() at time zone 'utc')::date`);
       }
       await tx.execute(sql`update api_keys set last_used_at = now() where id = ${key.id}
                            and (last_used_at is null or last_used_at < now() - interval '30 seconds')`);

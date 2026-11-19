@@ -3,44 +3,8 @@ import { io, type Socket } from "socket.io-client";
 import type { PlayerFilters, SessionUser, Temperature, WsServerMessage } from "@crm/shared/browser";
 import { ApiRequestError, PREMIUM_MODULES, type Bonus, type DataSource, type LicenseStatus, type SignupInput } from "./types";
 
-const BASE = "/api/v1";
-
-function qs(params: Record<string, unknown>): string {
-  const sp = new URLSearchParams();
-  for (const [k, v] of Object.entries(params)) {
-    if (v === undefined || v === null || v === "") continue;
-    if (Array.isArray(v)) {
-      if (v.length) sp.set(k, v.join(","));
-    } else sp.set(k, String(v));
-  }
-  const s = sp.toString();
-  return s ? `?${s}` : "";
-}
-
-async function req<T>(method: string, path: string, body?: unknown): Promise<T> {
-  const mutation = method !== "GET" && method !== "HEAD";
-  const headers: Record<string, string> = { accept: "application/json" };
-  // Protecao CSRF (A1 W-2): toda mutacao vai como JSON + cabecalho proprio que um formulario de outro site nao consegue enviar.
-  if (mutation) {
-    headers["content-type"] = "application/json";
-    headers["x-crm-request"] = "1";
-  }
-  const res = await fetch(BASE + path, {
-    method,
-    credentials: "same-origin",
-    headers,
-    body: mutation ? JSON.stringify(body ?? {}) : undefined,
-  });
-  if (res.status === 204) return undefined as T;
-  const text = await res.text();
-  const data = text ? JSON.parse(text) : undefined;
-  if (!res.ok) {
-    const err = data?.error ?? {};
-    throw new ApiRequestError(res.status, err.code ?? "http_" + res.status, err.message ?? res.statusText, err.details);
-  }
-  return data as T;
-}
-
+import { BASE, qs, req, reqAlt } from "./http";
+import { fase2Api } from "./api-fase2";
 
 /** Contato de vendas exibido no teste (configurado no build do painel). */
 const SALES = {
@@ -49,21 +13,8 @@ const SALES = {
   url: process.env.NEXT_PUBLIC_SALES_URL || undefined,
 };
 
-/** Tenta o caminho atual da API e, se ainda nao existir (404), o caminho alternativo combinado com o B1. */
-async function reqAlt<T>(method: string, paths: string[], body?: unknown): Promise<T> {
-  let last: unknown;
-  for (const p of paths) {
-    try {
-      return await req<T>(method, p, body);
-    } catch (e) {
-      last = e;
-      if (!(e instanceof ApiRequestError && e.status === 404)) throw e;
-    }
-  }
-  throw last;
-}
-
 const signupBody = (i: SignupInput) => ({
+  company: i.company,
   companyName: i.company,
   name: i.name,
   email: i.email,
@@ -151,7 +102,8 @@ function ensureSocket() {
 
 export const apiSource: DataSource = {
   mode: "api",
-  login: (email, password) => req("POST", "/auth/login", { email, password }),
+  // 2FA: sem `totp` a API responde totp_required (o login pede o codigo); codigo errado = invalid_totp.
+  login: (email, password, totp) => req("POST", "/auth/login", totp ? { email, password, totp } : { email, password }),
   logout: () => req("POST", "/auth/logout"),
   me: () => req("GET", "/auth/me"),
   updateMe: (patch) => req("PATCH", "/auth/me", patch),
@@ -198,56 +150,25 @@ export const apiSource: DataSource = {
 
   // teste gratis e licenca
   async signup(input) {
-    const r = await reqAlt<{ expiresInMinutes?: number }>("POST", ["/signup", "/trial/signup"], signupBody(input));
+    const r = await reqAlt<{ expiresInMinutes?: number }>("POST", ["/trial/signup", "/signup"], signupBody(input));
     return { email: input.email, resendInSec: 60, expiresInMinutes: r?.expiresInMinutes };
   },
   async verifySignup(input, code) {
-    const r = await reqAlt<{ apiKey?: { publicKey: string; secret: string; webhookUrl: string }; sampleEvents?: number }>("POST", ["/signup/verify", "/trial/verify"], { email: input.email, code });
-    // A verificacao cria a empresa; a sessao vem do login normal (cookie httpOnly definido pela API).
-    const user = await req<SessionUser>("POST", "/auth/login", { email: input.email, password: input.password });
+    const r = await reqAlt<{ apiKey?: { publicKey: string; secret: string; webhookUrl: string }; sampleEvents?: number }>("POST", ["/trial/verify", "/signup/verify"], { email: input.email, code });
+    // /trial/verify ja devolve o cookie de sessao; a rota antiga (/signup/verify) nao, entao cai no login normal.
+    const user = await req<SessionUser>("GET", "/auth/me").catch(() => req<SessionUser>("POST", "/auth/login", { email: input.email, password: input.password }));
     return { user, apiKey: r?.apiKey, sampleEvents: r?.sampleEvents };
   },
   // Reenviar = pedir o cadastro de novo (a API gera outro codigo e limita a 3 por e-mail/dia).
   resendSignupCode: (input) => apiSource.signup(input),
-  license: async () => toLicense(await reqAlt<Entitlement>("GET", ["/plan/status", "/trial/status"])),
+  license: async () => toLicense(await req<Entitlement>("GET", "/plan/status")),
   async uploadLicense(content) {
     await req("POST", "/license", { key: content.trim() });
     return toLicense(await req<Entitlement>("GET", "/plan/status"));
   },
 
-  // fase 2
-  listWaAccounts: (brandId) => req("GET", `/whatsapp/accounts${qs({ brandId })}`),
-  createWaAccount: (input) => req("POST", "/whatsapp/accounts", input),
-  updateWaAccount: (id, patch) => req("PATCH", `/whatsapp/accounts/${id}`, patch),
-  waAccountAction: (id, action) => req("POST", `/whatsapp/accounts/${id}/${action}`),
-  waQr: (id) => req("GET", `/whatsapp/accounts/${id}/qr`),
-  listTemplates: (brandId) => req("GET", `/templates${qs({ brandId })}`),
-  saveTemplate: (t) => (t.id ? req("PUT", `/templates/${t.id}`, t) : req("POST", "/templates", t)),
-  async listBonuses(brandId) {
-    const ids = brandId ? [brandId] : (await req<{ id: string }[]>("GET", "/brands")).map((b) => b.id);
-    return (await Promise.all(ids.map(brandBonuses))).flat();
-  },
-  async saveBonus(b) {
-    const v = b.id ? await req<BonusView>("PATCH", `/bonuses/${b.id}`, bonusBody(b)) : await req<BonusView>("POST", `/brands/${b.brandId}/bonuses`, bonusBody(b));
-    return (await brandBonuses(v.brandId)).find((x) => x.id === v.id)!;
-  },
-  listJourneys: (brandId) => req("GET", `/journeys${qs({ brandId })}`),
-  journeyLibrary: () => req("GET", "/journeys/library"),
-  saveJourney: (j) => (j.id ? req("PUT", `/journeys/${j.id}`, j) : req("POST", "/journeys", j)),
-  setJourneyStatus: (id, status) => req("POST", `/journeys/${id}/status`, { status }),
-  automationState: (brandId) => req("GET", `/automation/state${qs({ brandId })}`),
-  setPauseAll: (brandId, paused) => req("POST", `/automation/pause`, { brandId, paused }),
-  listCampaigns: (brandId) => req("GET", `/campaigns${qs({ brandId })}`),
-  estimateAudience: (input) => req("POST", "/campaigns/estimate", input),
-  createCampaign: (input) => req("POST", "/campaigns", input),
-  listConversations: (p) => req("GET", `/conversations${qs(p)}`),
-  conversationMessages: (id) => req("GET", `/conversations/${id}/messages`),
-  playerConversation: (playerId) => req("GET", `/players/${playerId}/conversation`),
-  sendMessage: (id, text) => req("POST", `/conversations/${id}/messages`, { text }),
-  assignConversation: (id, userId) => req("POST", `/conversations/${id}/assign`, { userId }),
-  listTeams: (brandId) => req("GET", `/teams${qs({ brandId })}`),
-  updateTeam: (id, patch) => req("PATCH", `/teams/${id}`, patch),
-  transferPortfolio: (input) => req("POST", "/teams/transfer", input),
+  // fase 2, 2FA e vendedor (adaptador em api-fase2.ts)
+  ...fase2Api,
 
   subscribe(handler) {
     ensureSocket();

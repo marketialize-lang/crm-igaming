@@ -40,6 +40,27 @@ const DATA_MIGRATIONS: { name: string; run: (c: pg.Client) => Promise<number> }[
       return n;
     },
   },
+  {
+    // Pendencia da Fase 2: texto (e variaveis, que tem o nome do jogador) das mensagens de saida so criptografado.
+    name: "0010b_criptografa_mensagens.js",
+    run: async (c) => {
+      const { CryptoService } = await import("../common/crypto.service.js");
+      const crypto = new CryptoService();
+      let n = 0;
+      const tenants = (await c.query(`select id from tenants`)).rows;
+      for (const t of tenants) {
+        await c.query(`select set_config('app.tenant_id', $1, true)`, [t.id]);
+        const r = await c.query(`select id, body, variables from outbound_messages where body is not null`);
+        for (const m of r.rows) {
+          await c.query(`update outbound_messages set body_enc = $2, variables_enc = $3, body = null, variables = '{}'::jsonb where id = $1`, [
+            m.id, crypto.encrypt(m.body), crypto.encrypt(JSON.stringify(m.variables ?? {})),
+          ]);
+          n++;
+        }
+      }
+      return n;
+    },
+  },
 ];
 
 export const MIGRATIONS_DIR = fileURLToPath(new URL("../../../drizzle/", import.meta.url));

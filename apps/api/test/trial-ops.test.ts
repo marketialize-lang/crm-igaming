@@ -82,6 +82,28 @@ describe("operacao do teste gratis", () => {
     assert.equal(again.brands.find((x: any) => x.brandId === trialA.brandId).seeded, true);
   });
 
+  test("limite diario de eventos do teste gratis (200 mil/dia por tenant, UTC)", async () => {
+    const { config } = await import("../src/config.js");
+    assert.equal(config.trialMaxEventsPerDay, 200_000);
+    const r = await fetch(`${ctx.url}/internal/trial/brands`, { headers: FEED });
+    const b = ((await r.json()) as any).brands.find((x: any) => x.brandId === trialA.brandId);
+    // Uso de hoje ja perto do teto: do lote de 3, so 1 entra.
+    await ownerQuery(trialA.tenantId, `update tenant_event_usage set events = $1 where tenant_id = $2 and day = (now() at time zone 'utc')::date`, [config.trialMaxEventsPerDay - 1, trialA.tenantId]);
+    const before = await ownerQuery(trialA.tenantId, `select events from tenant_event_usage where tenant_id = $1`, [trialA.tenantId]);
+    assert.equal(before.length, 1, "o evento do teste anterior ja abriu o contador do dia");
+    const p = uid("p");
+    const ev = await sendEvents(ctx.url, b.ingest, { events: [0, 1, 2].map((i) => ({ event_id: uid(), type: "login", occurred_at: ago(3 - i), player_id: p })) });
+    assert.deepEqual(ev.body.results.map((x: any) => x.status), ["accepted", "rejected", "rejected"]);
+    assert.match(ev.body.results[1].reason, /^trial_daily_limit/);
+    const [u] = await ownerQuery(trialA.tenantId, `select events from tenant_event_usage where tenant_id = $1`, [trialA.tenantId]);
+    assert.equal(u.events, config.trialMaxEventsPerDay);
+    // Tenant fora do teste (licenca propria / vendedor) nao tem contador.
+    const vb = ctx.a.brands[0]!;
+    assert.equal((await sendEvents(ctx.url, vb, { event_id: uid(), type: "login", occurred_at: ago(1), player_id: uid("v") })).body.results[0].status, "accepted");
+    assert.equal((await ownerQuery(ctx.a.tenantId, `select * from tenant_event_usage`)).length, 0);
+    await ownerQuery(trialA.tenantId, `update tenant_event_usage set events = 0 where tenant_id = $1`, [trialA.tenantId]);
+  });
+
   test("limite de usuarios do teste", async () => {
     for (let i = 0; i < 2; i++) {
       const r = await api(ctx.url, trialA.cookie, `/users`, { method: "POST", body: JSON.stringify({ name: `U${i}`, email: `u${i}@luckystar.example`, role: "agent", brandIds: "all" }) });

@@ -12,6 +12,9 @@ import { SecurityService } from "../security/security.service.js";
 import { RealtimeService } from "../realtime/realtime.service.js";
 import { newRecoveryCodes, newTotpSecret, otpauthUrl, verifyTotp } from "./totp.js";
 
+/** Usuario da sessao + estados que limitam o acesso (senha temporaria, 2FA exigido pela politica do tenant). */
+export type AuthUser = SessionUser & { mustChangePassword: boolean; twoFactorSetupRequired: boolean };
+
 const DUMMY_HASH = "$argon2id$v=19$m=19456,t=2,p=1$c29tZXNhbHRzb21lc2FsdA$5bP0b0V0w7m7l2C3vS2Y8bZrJ8m6m1oK9b7y4h3n2qQ";
 
 export async function hashPassword(pw: string): Promise<string> {
@@ -28,7 +31,7 @@ export class AuthService {
     private readonly crypto: CryptoService,
   ) {}
 
-  async login(email: string, password: string, ip?: string, userAgent?: string, country?: string, totp?: string): Promise<{ token: string; user: SessionUser & { mustChangePassword: boolean } }> {
+  async login(email: string, password: string, ip?: string, userAgent?: string, country?: string, totp?: string): Promise<{ token: string; user: AuthUser }> {
     // Bloqueio por conta (falhas de qualquer IP), alem do limite por IP do controller (A1 / M-6).
     await this.security.assertNotLocked(email);
     const [u] = await this.db.rawRows<{ id: string; tenant_id: string; password_hash: string; active: boolean }>(
@@ -140,6 +143,11 @@ export class AuthService {
 
   /** Desligar exige senha + codigo atual (ou de recuperacao). */
   async disable2fa(user: SessionUser, password: string, code: string, ip?: string): Promise<void> {
+    if (user.role === "owner" || user.role === "admin") {
+      const t = await this.db.withTenant(user.tenantId, (tx) =>
+        one(tx, sql`select coalesce((settings->'security'->>'require2faForAdmins')::boolean, false) as req from tenants where id = ${user.tenantId}`));
+      if (t?.req) throw new ApiException(HttpStatus.FORBIDDEN, "2fa_required_by_policy", "a politica da empresa exige 2FA para dono e admin");
+    }
     const [u] = await this.db.rawRows<{ password_hash: string }>(sql`select * from auth_user_by_email(${user.email})`);
     const ok = u ? await verify(u.password_hash, password).catch(() => false) : false;
     if (!ok) {
@@ -153,7 +161,7 @@ export class AuthService {
     });
   }
 
-  async resolveSession(token: string): Promise<{ user: SessionUser & { mustChangePassword: boolean }; sessionId: string } | null> {
+  async resolveSession(token: string): Promise<{ user: AuthUser; sessionId: string } | null> {
     const [s] = await this.db.rawRows<{ session_id: string; user_id: string; tenant_id: string }>(
       sql`select * from auth_session(${CryptoService.sha256(token)})`,
     );
@@ -179,9 +187,10 @@ export class AuthService {
     });
   }
 
-  async loadUser(tx: Tx, userId: string): Promise<SessionUser & { mustChangePassword: boolean }> {
+  async loadUser(tx: Tx, userId: string): Promise<AuthUser> {
     const r = await one(tx, sql`
-      select u.id, u.tenant_id, u.name, u.email, u.role, u.brand_ids, u.locale, u.must_change_password, u.totp_enabled_at, t.base_currency
+      select u.id, u.tenant_id, u.name, u.email, u.role, u.brand_ids, u.locale, u.must_change_password, u.totp_enabled_at, t.base_currency,
+             coalesce((t.settings->'security'->>'require2faForAdmins')::boolean, false) as require_2fa
       from users u join tenants t on t.id = u.tenant_id where u.id = ${userId} and u.active`);
     if (!r) throw new ApiException(HttpStatus.UNAUTHORIZED, "unauthorized", "sessao invalida");
     return {
@@ -190,12 +199,13 @@ export class AuthService {
       name: r.name,
       email: r.email,
       role: r.role as Role,
-      permissions: ROLE_PERMISSIONS[r.role as Role] ?? [],
+      permissions: (ROLE_PERMISSIONS[r.role as Role] ?? []) as SessionUser["permissions"],
       locale: r.locale as Locale,
       brandIds: r.brand_ids === null ? "all" : (r.brand_ids as string[]),
       baseCurrency: r.base_currency ?? "USD",
       mustChangePassword: !!r.must_change_password,
       twoFactorEnabled: !!r.totp_enabled_at,
-    } as SessionUser & { mustChangePassword: boolean };
+      twoFactorSetupRequired: !r.totp_enabled_at && !!r.require_2fa && (r.role === "owner" || r.role === "admin"),
+    } as AuthUser;
   }
 }

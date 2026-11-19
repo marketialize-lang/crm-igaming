@@ -16,6 +16,7 @@
     "dev:split": "tsc -p tsconfig.json && concurrently -k -n tsc,api,worker \"tsc -p tsconfig.json -w --preserveWatchOutput\" \"RUN_WORKERS=0 node --env-file-if-exists=../../.env --watch dist/src/main.js\" \"node --env-file-if-exists=../../.env --watch dist/src/worker.js\""
   },
   "dependencies": {
+    "@crm/commission": "workspace:*",
     "@crm/shared": "workspace:*",
     "@nestjs/common": "^11.0.0",
     "@nestjs/core": "^11.0.0",

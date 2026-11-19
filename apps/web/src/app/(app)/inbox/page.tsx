@@ -78,9 +78,9 @@ export default function InboxPage() {
                     {c.unread > 0 && <span className="ml-auto flex h-5 min-w-5 shrink-0 items-center justify-center rounded-full bg-accent px-1.5 text-[10px] font-bold text-black">{c.unread}</span>}
                   </div>
                   <div className="mt-1 flex flex-wrap items-center gap-1">
-                    <TempBadge t={c.temperature} />
+                    {c.temperature && <TempBadge t={c.temperature} />}
                     <span className="text-[10px] text-muted">{c.assignee?.name ?? t("noAssignee")}</span>
-                    {looksLikeOptOut(c.lastText) && (
+                    {(c.optOut || looksLikeOptOut(c.lastText ?? "")) && (
                       <Pill tone="red">
                         <LogOut size={10} /> {t("optOut")}
                       </Pill>
@@ -103,7 +103,7 @@ export default function InboxPage() {
               <div className="min-w-0">
                 <div className="truncate font-semibold">{current.playerName ?? current.phoneMasked}</div>
                 <div className="text-[11px] text-muted">
-                  {current.phoneMasked} · {current.accountLabel} · {t(`team.${current.team}`)}
+                  {[current.phoneMasked, current.accountLabel, t(`team.${current.team}`)].filter(Boolean).join(" · ")}
                 </div>
               </div>
               <Pill tone={windowOpen(current) ? "green" : "yellow"}>{windowOpen(current) ? t("window.open") : t("window.closed")}</Pill>
@@ -130,13 +130,13 @@ function PlayerSide({ c }: { c: Conversation }) {
   const { locale, chinese, user, can } = useApp();
   const { openPlayer } = usePlayerDrawer();
   const qc = useQueryClient();
-  const p = useQuery({ queryKey: ["player", c.playerId], queryFn: () => ds.getPlayer(c.playerId) });
-  const teams = useQuery({ queryKey: ["teams"], queryFn: () => ds.listTeams() });
+  const p = useQuery({ queryKey: ["player", c.playerId], queryFn: () => ds.getPlayer(c.playerId!), enabled: !!c.playerId });
+  const agentsQ = useQuery({ queryKey: ["agents"], queryFn: () => ds.listAgents() });
   const agents = useMemo(() => {
     const m = new Map<string, string>([[user.id, user.name]]);
-    teams.data?.forEach((tm) => tm.members.forEach((x) => m.set(x.id, x.name)));
+    agentsQ.data?.forEach((x) => m.set(x.id, x.name));
     return [...m.entries()];
-  }, [teams.data, user]);
+  }, [agentsQ.data, user]);
 
   async function assign(id: string) {
     await ds.assignConversation(c.id, id || null);
@@ -146,7 +146,7 @@ function PlayerSide({ c }: { c: Conversation }) {
   return (
     <div className="space-y-4 p-4">
       <div>
-        <TempBadge t={c.temperature} size="md" />
+        {c.temperature && <TempBadge t={c.temperature} size="md" />}
         <div className="mt-2 font-display text-2xl leading-none">{c.playerName ?? "—"}</div>
       </div>
       {p.data && (
@@ -178,7 +178,7 @@ function PlayerSide({ c }: { c: Conversation }) {
           ))}
         </select>
       </div>
-      <button className="btn-ghost w-full" onClick={() => openPlayer(c.playerId)}>
+      <button className="btn-ghost w-full" onClick={() => c.playerId && openPlayer(c.playerId)} disabled={!c.playerId}>
         <ExternalLink size={14} /> {t("openPlayer")}
       </button>
       <p className="text-[11px] text-muted">{t("privacy")}</p>

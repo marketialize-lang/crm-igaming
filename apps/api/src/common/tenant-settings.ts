@@ -15,12 +15,14 @@ export interface TenantSettings {
     decoyPhones: string[];
     /** Dominio de e-mail-isca (ex.: "minhacasa.com"): gera isca+<codigo>@dominio. */
     decoyEmailDomain?: string;
+    /** Politica: dono e admin so usam o painel com 2FA (TOTP) ligado. */
+    require2faForAdmins: boolean;
   };
 }
 
 export const DEFAULT_TENANT_SETTINGS: TenantSettings = {
   messaging: { dailyLimitPerPerson: 2 },
-  security: { phoneRevealPerHour: 30, phoneRevealPerDay: 150, decoyPhones: [] },
+  security: { phoneRevealPerHour: 30, phoneRevealPerDay: 150, decoyPhones: [], require2faForAdmins: false },
 };
 
 export function mergeTenantSettings(raw: any): TenantSettings {

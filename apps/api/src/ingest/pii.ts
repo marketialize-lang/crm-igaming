@@ -6,7 +6,7 @@ import type { CryptoService } from "../common/crypto.service.js";
  * Antes de gravar em events_raw:
  *  - phone  -> phone_enc (AES-256-GCM) + phone_masked
  *  - email  -> email_enc + email_masked
- *  - ip     -> ip_hash (HMAC) ; device_id -> device_hash (HMAC) ; document_hash -> document_hmac (HMAC)
+ *  - ip     -> ip_hash (HMAC) + ip_enc (para a Conversions API) ; device_id -> device_hash (HMAC) ; document_hash -> document_hmac (HMAC)
  *  - campos fora do contrato ("extra") e o payload original do mapeamento -> criptografados em bloco
  * O log de eventos devolve so a versao redigida; o payload completo exige permissao + auditoria.
  */
@@ -63,7 +63,10 @@ export function protectPayload(
         }
         break;
       case "ip":
-        if (typeof v === "string" && v) out.ip_hash = crypto.lookupHash("ip:" + v).slice(0, 32);
+        if (typeof v === "string" && v) {
+          out.ip_hash = crypto.lookupHash("ip:" + v).slice(0, 32);
+          out.ip_enc = crypto.encrypt(v); // client_ip_address da Conversions API (Fase 3)
+        }
         break;
       case "device_id":
         if (typeof v === "string" && v) out.device_hash = crypto.lookupHash("dev:" + v).slice(0, 32);
@@ -103,6 +106,7 @@ export function revealPayload(crypto: CryptoService, p: Record<string, unknown>)
   for (const [k, v] of Object.entries(p)) {
     if (k === "phone_enc" && typeof v === "string") out.phone = crypto.decrypt(v);
     else if (k === "email_enc" && typeof v === "string") out.email = crypto.decrypt(v);
+    else if (k === "ip_enc" && typeof v === "string") out.ip = crypto.decrypt(v);
     else if (k === "_extra_enc" && typeof v === "string") Object.assign(out, { extra_fields: JSON.parse(crypto.decrypt(v)) });
     else if (k === "_original_enc" && typeof v === "string") out._original = JSON.parse(crypto.decrypt(v));
     else out[k] = v;

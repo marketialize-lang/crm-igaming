@@ -43,6 +43,9 @@ test("celular: normaliza e mascara", () => {
   assert.equal(normalizePhone("+63 917 123 4567"), "+639171234567");
   assert.equal(normalizePhone("9171234567", "PH"), "+639171234567");
   assert.equal(normalizePhone("12345"), null);
+  // DDD 55 (RS) sem +55: continua nacional
+  assert.equal(normalizePhone("(55) 99999-8888", "BR"), "+5555999998888");
+  assert.equal(normalizePhone("5555999998888", "BR"), "+5555999998888");
   assert.equal(maskPhone("+5511999998888"), "+55 ••••••8888");
 });
 test("contrato: aceita cadastro e deposito, rejeita valor float", () => {

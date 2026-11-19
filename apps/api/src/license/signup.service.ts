@@ -189,7 +189,7 @@ export class SignupService {
         values (${tenantId}, ${data.name}, ${data.email}, ${data.passwordHash}, 'owner', null, ${data.locale})
         returning id`);
       const owner: SessionUser = {
-        id: u!.id, tenantId, name: data.name, email: data.email, role: "owner", permissions: ROLE_PERMISSIONS.owner,
+        id: u!.id, tenantId, name: data.name, email: data.email, role: "owner", permissions: ROLE_PERMISSIONS.owner as SessionUser["permissions"],
         locale: data.locale, brandIds: "all", baseCurrency: data.currency,
       };
       const brand = await this.brands.createTx(tx, owner, data.companyName, {

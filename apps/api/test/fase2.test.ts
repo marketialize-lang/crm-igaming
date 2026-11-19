@@ -32,7 +32,10 @@ async function newPlayer(over: Record<string, unknown> = {}, at = ago(1)) {
   return p;
 }
 const runsOf = (playerId: string) => ownerQuery(ctx.a.tenantId, `select r.*, j.library_key from journey_runs r join journeys j on j.id = r.journey_id where r.player_id = $1 order by r.started_at`, [playerId]);
-const msgsOf = (playerId: string) => ownerQuery(ctx.a.tenantId, `select * from outbound_messages where player_id = $1 order by created_at`, [playerId]);
+/** Texto das mensagens de saida fica so criptografado no banco (body_enc): o teste descriptografa para conferir. */
+let cryptoSvc: import("../src/common/crypto.service.js").CryptoService;
+const clear = (m: any) => (m && m.body_enc ? { ...m, body: cryptoSvc.decrypt(m.body_enc) } : m);
+const msgsOf = async (playerId: string) => (await ownerQuery(ctx.a.tenantId, `select * from outbound_messages where player_id = $1 order by created_at`, [playerId])).map(clear);
 const later = (minutes: number) => new Date(Date.now() + minutes * MIN);
 
 async function fromLibrary(key: string, extra: Record<string, unknown> = {}) {
@@ -52,6 +55,7 @@ before(async () => {
   journeys = ctx.app.get((await import("../src/automation/journeys.service.js")).JourneysService);
   outbound = ctx.app.get((await import("../src/automation/outbound.service.js")).OutboundService);
   db = ctx.app.get((await import("../src/db/db.service.js")).DbService);
+  cryptoSvc = ctx.app.get((await import("../src/common/crypto.service.js")).CryptoService);
   const r = await api(ctx.url, owner, `/brands/${brand.id}`, { method: "PATCH", body: JSON.stringify({ settings: { timezone: noonZone() } }) });
   assert.equal(r.status, 200);
 });
@@ -250,7 +254,8 @@ describe("fase 2", () => {
     assert.equal(s.status, 200);
     assert.equal(s.body.status, "concluida");
     assert.equal(s.body.recipients, 12);
-    const rec = await ownerQuery(ctx.a.tenantId, `select r.grp, r.player_id, m.body, m.status from campaign_recipients r left join outbound_messages m on m.id = r.message_id where r.campaign_id = $1`, [c.body.id]);
+    const rec = (await ownerQuery(ctx.a.tenantId, `select r.grp, r.player_id, m.body, m.body_enc, m.status from campaign_recipients r left join outbound_messages m on m.id = r.message_id where r.campaign_id = $1`, [c.body.id])).map(clear);
+    assert.ok(rec.filter((r) => r.grp === "teste").every((r) => r.body_enc), "texto so criptografado no banco");
     const testers = rec.filter((r) => r.grp === "teste");
     const controls = rec.filter((r) => r.grp === "controle");
     assert.ok(testers.length > 0 && controls.length > 0);

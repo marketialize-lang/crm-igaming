@@ -12,6 +12,11 @@ export const DIAL_CODES: Record<string, string> = {
   GB: "44", PT: "351", ES: "34", DE: "49", FR: "33", IT: "39", TR: "90", RU: "7", UA: "380",
 };
 
+/** Maior quantidade de digitos de um numero NACIONAL (sem codigo do pais). Padrao: 10. */
+export const NATIONAL_MAX_DIGITS: Record<string, number> = {
+  BR: 11, CN: 11, ID: 12, VN: 10, IN: 10, PH: 10, MX: 10, AR: 11, CO: 10, KR: 11, JP: 11, NG: 11, DE: 11, IT: 11, AT: 13,
+};
+
 export function normalizePhone(raw: string | undefined | null, countryIso2?: string | null): string | null {
   if (!raw) return null;
   const trimmed = raw.trim();
@@ -22,7 +27,10 @@ export function normalizePhone(raw: string | undefined | null, countryIso2?: str
   const cc = countryIso2 ? DIAL_CODES[countryIso2.toUpperCase()] : undefined;
   if (!cc) return null;
   const local = digits.replace(/^0+/, "");
-  return local.startsWith(cc) && local.length > 10 ? "+" + local : "+" + cc + local;
+  // So considera que o numero ja traz o codigo do pais se for MAIS LONGO que o maior numero nacional daquele pais.
+  // Ex.: BR celular nacional tem ate 11 digitos (DDD 55 + 9 digitos = "55999998888" e nacional, nao "+55").
+  const nationalMax = NATIONAL_MAX_DIGITS[countryIso2!.toUpperCase()] ?? 10;
+  return local.startsWith(cc) && local.length > nationalMax ? "+" + local : "+" + cc + local;
 }
 
 /** "+5511999998888" -> "+55 ••••••8888" (mostra so os 4 ultimos digitos). */

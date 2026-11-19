@@ -410,7 +410,6 @@ function TemplateEditor({ tpl, onClose }: { tpl: MessageTemplate | null; onClose
   const [lang, setLang] = useState<TemplateLang>("pt-BR");
   const [mediaUrl, setMediaUrl] = useState(tpl?.media?.url ?? "");
   const [mediaType, setMediaType] = useState<"image" | "video" | "document">(tpl?.media?.type ?? "image");
-  const [button, setButton] = useState(tpl?.buttons[0]?.text ?? "");
   const [error, setError] = useState<string | null>(null);
   const sample = useMemo(
     () => ({ nome: "Ana", bonus: "100%", codigo_bonus: "BEMVINDO", valor_ultimo_deposito: "R$ 150", dias_sem_depositar: "6", link: "https://go.example/x7", casa: brands.find((b) => b.id === scope)?.name ?? "Casa", atendente: "Wei" }),
@@ -433,7 +432,6 @@ function TemplateEditor({ tpl, onClose }: { tpl: MessageTemplate | null; onClose
         category,
         bodies,
         media: mediaUrl ? { type: mediaType, url: mediaUrl } : null,
-        buttons: button ? [{ type: "url", text: button, url: "{link}" }] : [],
       });
       qc.invalidateQueries({ queryKey: ["templates"] });
       onClose();
@@ -498,9 +496,7 @@ function TemplateEditor({ tpl, onClose }: { tpl: MessageTemplate | null; onClose
               <input className="input" value={mediaUrl} onChange={(e) => setMediaUrl(e.target.value)} placeholder="https://…" />
             </Field>
           </div>
-          <Field label={t("button")} hint={t("buttonHint")}>
-            <input className="input" value={button} onChange={(e) => setButton(e.target.value)} maxLength={25} placeholder={t("buttonPh")} />
-          </Field>
+          <p className="text-[11px] text-muted">{t("buttonHint")}</p>
           {category !== "service" && <p className="text-[11px] text-muted">{t("approvalNote")}</p>}
         </div>
 
@@ -519,7 +515,6 @@ function TemplateEditor({ tpl, onClose }: { tpl: MessageTemplate | null; onClose
               {mediaUrl && mediaType !== "image" && <div className="bg-black/30 px-3 py-2 text-xs">📎 {t(`mediaType.${mediaType}`)}</div>}
               <p className="whitespace-pre-line px-3 py-2">{previewText(body, sample) || "…"}</p>
               <div className="px-3 pb-1 text-right text-[10px] text-white/60">12:30 ✓✓</div>
-              {button && <div className="border-t border-white/15 py-2 text-center text-[13px] text-sky-300">↗ {button}</div>}
             </div>
           </div>
         </div>

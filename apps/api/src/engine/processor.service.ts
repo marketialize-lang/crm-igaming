@@ -11,6 +11,7 @@ import { DbService, arr, one, rows, type Tx } from "../db/db.service.js";
 import { CryptoService } from "../common/crypto.service.js";
 import { StatsService, rateToBase, type RecomputeResult } from "./stats.service.js";
 import { rgOf, type BrandSettingsExt } from "../brands/brands.service.js";
+import { applyAttribution } from "../influencers/linking.js";
 import { payloadDeviceHash, payloadDocumentHmac, payloadEmail, payloadIpHash, payloadPhone } from "../ingest/pii.js";
 
 type Ev = CrmEvent & Record<string, any>;
@@ -139,7 +140,8 @@ export class ProcessorService {
     switch (ev.type) {
       case "cadastro":
       case "atualizacao_jogador":
-        return this.applyProfile(tx, playerId, ev, settings, ev.type === "cadastro");
+        await this.applyProfile(tx, playerId, ev, settings, ev.type === "cadastro");
+        return applyAttribution(tx, { tenantId, brandId, playerId, ev, settings, isRegistration: ev.type === "cadastro" });
       case "deposito_iniciado":
       case "deposito":
       case "deposito_falhou":
@@ -173,7 +175,8 @@ export class ProcessorService {
       case "login":
         await tx.execute(sql`
           update players set last_login_at = greatest(coalesce(last_login_at, ${at}), ${at}),
-                 ip = coalesce(${payloadIpHash(this.crypto, ev)}, ip), device_id = coalesce(${payloadDeviceHash(this.crypto, ev)}, device_id),
+                 ip = coalesce(${payloadIpHash(this.crypto, ev)}, ip), ip_enc = coalesce(${ev.ip_enc ?? null}, ip_enc),
+                 device_id = coalesce(${payloadDeviceHash(this.crypto, ev)}, device_id),
                  user_agent = coalesce(${ev.user_agent ?? null}, user_agent)
           where id = ${playerId}`);
         return;
@@ -244,11 +247,11 @@ export class ProcessorService {
     const ad: Record<string, string> = {};
     for (const k of ["ad_id", "adset_id", "campaign_id", "fbp", "fbc", "fbclid"]) if (ev[k]) ad[k] = ev[k];
 
+    // Indicacao (ref_id/cupom) e tratada em applyAttribution (primeiro vinculo vale); aqui so anuncio/organico.
     let sourceType: string | null = null;
     let sourceLabel: string | null = null;
     if (ev.ref_id) {
-      sourceType = "influencer";
-      sourceLabel = ev.ref_id;
+      sourceType = null;
     } else if (ev.ad_id || ev.fbclid || ev.utm_source) {
       sourceType = "ad";
       sourceLabel = ev.utm_campaign ?? ev.utm_source ?? ev.ad_id ?? "anuncio";
@@ -267,22 +270,19 @@ export class ProcessorService {
         country = coalesce(${country}, country),
         language = coalesce(${ev.language ?? null}, language),
         currency = coalesce(${ev.currency ?? null}, currency),
-        ref_id = coalesce(${ev.ref_id ?? null}, ref_id),
-        ref_sub = coalesce(${ev.ref_sub ?? null}, ref_sub),
         coupon = coalesce(${ev.coupon ?? null}, coupon),
         utm = utm || ${JSON.stringify(utm)}::jsonb,
         ad = ad || ${JSON.stringify(ad)}::jsonb,
         ip = coalesce(${payloadIpHash(this.crypto, ev)}, ip),
+        ip_enc = coalesce(${ev.ip_enc ?? null}, ip_enc),
         user_agent = coalesce(${ev.user_agent ?? null}, user_agent),
         device_id = coalesce(${payloadDeviceHash(this.crypto, ev)}, device_id),
         document_hash = coalesce(${payloadDocumentHmac(this.crypto, ev)}, document_hash),
         birth_year = coalesce(${ev.birth_year ?? null}, birth_year),
         birth_date = coalesce(${validBirthDate(ev.birth_date)}::date, birth_date),
         marketing_consent = marketing_consent || ${JSON.stringify(ev.marketing_consent ?? {})}::jsonb,
-        source_type = case when ${sourceType}::text is not null and (source_type in ('unknown','organic') or ${sourceType} = 'influencer')
-                           then ${sourceType} else source_type end,
-        source_label = case when ${sourceType}::text is not null and (source_type in ('unknown','organic') or ${sourceType} = 'influencer')
-                           then ${sourceLabel} else source_label end,
+        source_type = case when ${sourceType}::text is not null and source_type in ('unknown','organic') then ${sourceType} else source_type end,
+        source_label = case when ${sourceType}::text is not null and source_type in ('unknown','organic') then ${sourceLabel} else source_label end,
         registered_at = case when ${isRegistration} then coalesce(least(registered_at, ${ev.occurred_at}::timestamptz), ${ev.occurred_at}::timestamptz) else registered_at end,
         incomplete = case when ${isRegistration} then false else incomplete end,
         updated_at = now()

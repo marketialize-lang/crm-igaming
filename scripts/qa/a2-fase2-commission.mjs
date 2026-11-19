@@ -256,6 +256,20 @@ function cpaPlayer(id, ftd, cbs = []) {
   check("N8d", "ajustesRef do extrato de abril inclui 2026-03", r.get("2026-04").statement.ajustesRef.join(","), "2026-03");
 }
 
+// ---------------------------------------------------------------- N9 minimo garantido x estorno (decisao do autor)
+{
+  // Minimo 500. Marco: CPA 50 -> pago 500 (complemento 450). Abril: so o estorno de -50 -> 500 - 50 = 450 (o minimo nao absorve).
+  // Maio: RevShare 30% de 3.000 = 900 e estorno de outro CPA -50 -> 850 (sem complemento).
+  const deal = [{ desde: "2026-01", moeda: "USD", minimo: "500", revshare: { pct: "0.3", carry: true }, cpa: { valor: "50", minDepositosValor: "30" } }];
+  const pa = cpaPlayer("A", "2026-03-04", [{ at: "2026-04-20T15:00:00Z" }]);
+  const pb = cpaPlayer("B", "2026-04-02", [{ at: "2026-05-20T15:00:00Z" }]);
+  const r = run(["2026-03", "2026-04", "2026-05"], { influencerId: "N9", deals: deal, players: [pa, pb], money: [ggr("x", "2026-05-10", 3000)], pagamentosCpa: [{ playerId: "A", pagoEm: "2026-04-05" }, { playerId: "B", pagoEm: "2026-05-05" }] });
+  check("N9a", "marco: 50 + complemento 450", `${S(r, "2026-03").complemento}|${S(r, "2026-03").total}`, "450.00|500.00");
+  // abril: CPA do B (aprovavel 16/04) = 50, estorno do A = -50 -> calculada 50, complemento 450, total 450
+  check("N9b", "abril: CPA 50 + complemento 450 - estorno 50", `${S(r, "2026-04").complemento}|${S(r, "2026-04").estornos}|${S(r, "2026-04").total}`, "450.00|-50.00|450.00");
+  check("N9c", "maio: 900 - 50 = 850, sem complemento", `${S(r, "2026-05").complemento}|${S(r, "2026-05").total}`, "0.00|850.00");
+}
+
 mkdirSync(new URL("./out/", import.meta.url), { recursive: true });
 writeFileSync(new URL("./out/a2-fase2-commission.json", import.meta.url), JSON.stringify(out, null, 2));
 const f = out.filter((x) => x.ok === false).length;

@@ -46,6 +46,8 @@ export const config = {
   trialMaxSignupsPerDay: Number(process.env.TRIAL_MAX_SIGNUPS_PER_DAY ?? 50),
   trialMaxUsers: Number(process.env.TRIAL_MAX_USERS ?? 5),
   trialMaxPlayers: Number(process.env.TRIAL_MAX_PLAYERS ?? 20_000),
+  /** Teste gratis: eventos aceitos por tenant e dia (UTC). */
+  trialMaxEventsPerDay: Number(process.env.TRIAL_MAX_EVENTS_PER_DAY ?? 200_000),
   /** Hora UTC da tarefa diaria do janitor (modo --daemon). */
   trialJanitorHour: Number(process.env.TRIAL_JANITOR_HOUR ?? 4),
   /** Opcional: so este tenant ve o painel "Testes gratis" (senao, qualquer dono de tenant nao-teste da instancia hospedada). */
