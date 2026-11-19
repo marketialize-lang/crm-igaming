@@ -11,3 +11,5 @@ coverage/
 infra/data/
 dump.rdb
 scripts/qa/out/
+.next-dev/
+*.tsbuildinfo
