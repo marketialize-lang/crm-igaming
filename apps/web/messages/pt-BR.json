@@ -206,7 +206,13 @@
     "notes": "Notas",
     "notePlaceholder": "Escreva uma nota para a equipe…",
     "addNote": "Salvar",
-    "timeline": "Linha do tempo"
+    "timeline": "Linha do tempo",
+    "tabs": {
+      "profile": "Ficha",
+      "chat": "Conversa"
+    },
+    "noConversation": "Ainda não há conversa de WhatsApp com este jogador.",
+    "openInbox": "Abrir em Conversas →"
   },
   "timeline": {
     "cadastro": "Cadastro",
@@ -380,7 +386,9 @@
     "expiredText": "o painel está em somente leitura. Seus dados continuam aqui e você pode exportá-los.",
     "seeOptions": "Ver opções",
     "talkToSales": "Falar com vendas",
-    "buy": "Comprar licença"
+    "buy": "Comprar licença",
+    "demoTitle": "Sem licença",
+    "demoText": "esta instalação mostra só dados de demonstração. Carregue a licença para usar com a sua casa."
   },
   "signup": {
     "badge": "7 dias grátis · sem cartão",
@@ -435,8 +443,20 @@
       "invalid_code": "Código inválido ou expirado.",
       "email_taken": "Já existe uma conta com esse e-mail. Faça login.",
       "rate_limited": "Muitas tentativas. Aguarde um pouco e tente de novo.",
-      "no_signup": "Cadastro não encontrado. Preencha os dados de novo."
-    }
+      "no_signup": "Cadastro não encontrado. Preencha os dados de novo.",
+      "disposable_email": "Use um e-mail permanente da empresa.",
+      "signup_ip_limit": "Muitos cadastros deste endereço hoje. Tente amanhã.",
+      "signup_email_limit": "Muitos códigos para este e-mail. Tente mais tarde.",
+      "signup_domain_limit": "Muitos testes para esta empresa hoje. Fale com vendas."
+    },
+    "hostedAck": "Estou ciente de que, no teste hospedado, os dados ficam no servidor do fornecedor. Para dados reais de jogadores, posso fazer o teste no meu próprio servidor. Depois de 7 dias o acesso fica somente leitura por mais 7 dias e então tudo é apagado.",
+    "keyTitle": "Sua chave de API",
+    "keyText": "Use estes dados para ligar a sua plataforma. O guia completo está em Integrações.",
+    "keyPublic": "Chave pública",
+    "keySecret": "Segredo",
+    "keyWebhook": "Endereço para enviar os eventos",
+    "keyOnce": "O segredo aparece só agora. Copie e guarde num lugar seguro — se perder, gere uma chave nova em Integrações.",
+    "keyContinue": "Já copiei, ir para Integrações"
   },
   "license": {
     "unavailable": "As informações de licença não estão disponíveis agora.",
@@ -444,7 +464,8 @@
     "planName": {
       "trial": "Teste grátis",
       "licensed": "Licença vitalícia",
-      "expired": "Teste encerrado"
+      "expired": "Teste encerrado",
+      "demo": "Demonstração"
     },
     "daysLeftShort": "dias restantes",
     "brands": "Casas usadas",
@@ -457,16 +478,6 @@
     "modulesTitle": "Módulos",
     "active": "ativo",
     "notIncluded": "não incluso",
-    "modules": {
-      "core": "Kanban, métricas e integrações",
-      "whatsapp": "WhatsApp multicontas",
-      "journeys": "Réguas e campanhas",
-      "influencers": "Influenciadores e comissões",
-      "money_layer": "Camada de dinheiro (risco, previsão)",
-      "teams_commission": "Equipes e comissão de atendentes",
-      "ai_translation": "IA: tradução e resumos",
-      "quality": "Qualidade das conversas"
-    },
     "buyTitleA": "Tenha o sistema",
     "buyTitleB": "para sempre",
     "buyText": "Pague uma vez e use para sempre, no seu servidor, com a sua marca. Sem mensalidade.",
@@ -482,7 +493,23 @@
     "chooseFile": "Escolher arquivo .lic",
     "ownerOnly": "Só o dono ou um administrador pode carregar a licença.",
     "tooBig": "Arquivo grande demais para ser uma licença.",
-    "uploaded": "Licença ativada. Obrigado!"
+    "uploaded": "Licença ativada. Obrigado!",
+    "licenseError": "A licença carregada não vale",
+    "purgeAt": "Os dados deste teste serão apagados em {date}. Exporte antes ou ative a licença.",
+    "included": "incluso",
+    "pastePh": "…ou cole aqui a chave da licença",
+    "activate": "Ativar licença",
+    "installationId": "ID desta instalação",
+    "installationHint": "Envie este código ao fornecedor: a licença é emitida para este servidor.",
+    "modules": {
+      "core": "Núcleo: Kanban, métricas, integrações, WhatsApp, réguas e campanhas",
+      "influencers_advanced": "Influenciadores: comissão avançada e portal",
+      "money_layer": "Camada de dinheiro: previsão, fila do dia e saúde do bônus",
+      "team_commission": "Comissão por atendente",
+      "ai_assist": "IA: tradução e resumo das conversas",
+      "quality": "Qualidade do atendimento",
+      "cross_brand": "Visão entre casas (mesmo jogador em várias casas)"
+    }
   },
   "expired": {
     "titleA": "Seu teste",
@@ -500,6 +527,458 @@
     "talkToSales": "Falar com vendas",
     "export": "Exportar meus dados",
     "exportOwnerOnly": "A exportação é liberada para o dono e administradores.",
-    "continueReadOnly": "Continuar em somente leitura"
+    "continueReadOnly": "Continuar em somente leitura",
+    "purgeAt": "Seus dados ficam disponíveis para exportação até {date}. Depois disso, são apagados automaticamente."
+  },
+  "p2": {
+    "unavailable": "Este recurso ainda não está disponível no servidor. Atualize o sistema ou fale com o suporte.",
+    "readOnly": "Painel em somente leitura: o teste terminou. Você pode consultar e exportar, mas não alterar nem disparar mensagens."
+  },
+  "wa": {
+    "titleA": "Contas de",
+    "titleB": "WhatsApp",
+    "subtitle": "Números da casa, modelos de mensagem e a saúde de cada número",
+    "tabs": {
+      "accounts": "Números",
+      "templates": "Modelos de mensagem"
+    },
+    "accountsIntro": "Conecte os números de cada casa. As regras de proteção (opt-out, horário de silêncio e limite por pessoa) valem para todos e não podem ser desligadas.",
+    "connect": "Conectar número",
+    "status": {
+      "connected": "Conectado",
+      "pending": "Aguardando",
+      "disconnected": "Desconectado",
+      "restricted": "Restringido"
+    },
+    "provider": {
+      "cloud": "API oficial",
+      "simulated": "Simulado",
+      "plugin": "QR Code"
+    },
+    "sentToday": "Enviadas hoje",
+    "delivered": "Entregues",
+    "read": "Lidas",
+    "replied": "Respondidas",
+    "quality": "Qualidade",
+    "qualityLevel": {
+      "green": "Alta",
+      "yellow": "Média",
+      "red": "Baixa"
+    },
+    "enabled": "Ativo",
+    "riskAcceptedAt": "Termo de risco aceito em",
+    "noAccounts": "Nenhum número conectado ainda.",
+    "rulesNote": "Número restringido ou banido não é trocado por outro: o envio para e o marketing da casa fica pausado até alguém da equipe retomar. Não há rodízio de números nem truques para evitar bloqueio.",
+    "health": {
+      "numbers": "Números ativos",
+      "numbersSub": "ativos / total",
+      "capacity": "Capacidade usada hoje",
+      "delivery": "Entrega média",
+      "alerts": "Alertas",
+      "alertsSub": "números restringidos ou com qualidade baixa",
+      "allGood": "tudo certo"
+    },
+    "kind": {
+      "cloud": {
+        "title": "API oficial (Cloud)",
+        "text": "Recomendado. Número verificado pela Meta, modelos aprovados e menor risco de bloqueio."
+      },
+      "simulated": {
+        "title": "Simulado",
+        "text": "Para testes e treinamento: nada sai de verdade."
+      },
+      "qr": {
+        "title": "QR Code (plugin)",
+        "text": "Conecta um WhatsApp comum. Não oficial: risco de banimento do número."
+      }
+    },
+    "brand": "Casa",
+    "label": "Nome do número",
+    "labelPh": "Ex.: Atendimento VIP",
+    "phone": "Número (com DDI)",
+    "phoneHint": "Formato internacional, ex.: +5511999990000",
+    "dailyLimit": "Limite por dia",
+    "dailyLimitHint": "Máximo de mensagens que este número envia por dia.",
+    "accessToken": "Token de acesso",
+    "accessTokenHint": "Guardado criptografado; nunca aparece de novo na tela.",
+    "cloudPolicy": "Depois de conectar, cadastre no app da Meta o webhook informado no guia de instalação.",
+    "qr": {
+      "title": "Antes de conectar por QR Code",
+      "r1": "Não é uma integração oficial da Meta: o número pode ser banido a qualquer momento.",
+      "r2": "Use um número dedicado à casa, nunca um número pessoal.",
+      "r3": "O sistema não faz rodízio de números nem disfarça envios para evitar bloqueio.",
+      "r4": "Os limites e o opt-out continuam valendo; o limite máximo por dia é menor.",
+      "accept": "Li e aceito os riscos do conector por QR Code (termo {v}).",
+      "mustAccept": "Aceite o termo de risco para conectar por QR Code.",
+      "newQr": "Gerar novo QR",
+      "logout": "Desconectar",
+      "scanAlt": "QR Code para conectar o WhatsApp",
+      "scanTitle": "Escaneie com o celular do número",
+      "scanText": "WhatsApp → Aparelhos conectados → Conectar aparelho.",
+      "expiresIn": "Expira em {s}s"
+    },
+    "connectSubmit": "Conectar",
+    "templatesIntro": "Modelos usados pelas réguas e campanhas, em até 3 idiomas. O jogador recebe no idioma dele.",
+    "newTemplate": "Novo modelo",
+    "category": {
+      "marketing": "Marketing",
+      "utility": "Aviso",
+      "service": "Atendimento"
+    },
+    "tplStatus": {
+      "approved": "Aprovado",
+      "pending": "Em análise",
+      "rejected": "Recusado",
+      "local": "Só interno"
+    },
+    "edit": "Editar",
+    "nameRule": "Nome: 3 a 60 letras minúsculas, números ou _ (ex.: boas_vindas).",
+    "bodyRequired": "Escreva o texto em pelo menos um idioma.",
+    "editTemplate": "Editar modelo",
+    "tplName": "Nome",
+    "tplCategory": "Tipo",
+    "allBrands": "Todas as casas",
+    "bodyPh": "Oi '{nome}'! …",
+    "media": "Mídia",
+    "mediaType": {
+      "image": "Imagem",
+      "video": "Vídeo",
+      "document": "Documento"
+    },
+    "mediaUrl": "Endereço da mídia",
+    "button": "Botão",
+    "buttonHint": "Abre o link do jogador ('{link}').",
+    "buttonPh": "Ex.: Depositar",
+    "approvalNote": "Modelos de marketing e aviso passam pela aprovação da Meta antes de serem usados na API oficial.",
+    "preview": "Prévia"
+  },
+  "bonus": {
+    "titleA": "Catálogo de",
+    "titleB": "bônus",
+    "subtitle": "Ofertas que as réguas e campanhas podem usar — e quanto cada uma trouxe de volta",
+    "new": "Novo bônus",
+    "editTitle": "Editar bônus",
+    "activeCount": "Bônus ativos",
+    "offered": "Oferecidos",
+    "offeredSub": "jogadores que receberam",
+    "depositedAfter": "Depositaram depois",
+    "revenue": "Depósitos gerados",
+    "revenueSub": "em até 72h após a oferta",
+    "conversion": "Conversão",
+    "creditNote": "O crédito do bônus na conta do jogador é feito pela própria casa. Aqui fica o catálogo, o código e o resultado de cada oferta.",
+    "showInactive": "Mostrar inativos",
+    "noExpiry": "sem validade",
+    "edit": "Editar",
+    "empty": "Nenhum bônus cadastrado.",
+    "brand": "Casa",
+    "typeLabel": "Tipo",
+    "type": {
+      "deposit": "Depósito",
+      "cashback": "Cashback",
+      "free_spins": "Rodadas grátis",
+      "free_bet": "Aposta grátis",
+      "other": "Outro"
+    },
+    "name": "Nome",
+    "namePh": "Ex.: 1º depósito 100%",
+    "value": "Valor",
+    "valueHint": "Aparece na mensagem em '{bonus}'.",
+    "code": "Código",
+    "codeHint": "Aparece na mensagem em '{codigo_bonus}'.",
+    "validUntil": "Válido até",
+    "active": "Ativo",
+    "rules": "Regras",
+    "rulesPh": "Depósito mínimo, rollover, jogos válidos…"
+  },
+  "journeys": {
+    "titleA": "Réguas",
+    "titleB": "automáticas",
+    "subtitle": "Gatilho → espera → condição → ação. A régua age sozinha quando o jogador muda de situação.",
+    "new": "Nova régua",
+    "editTitle": "Editar régua",
+    "tabs": {
+      "mine": "Minhas réguas",
+      "library": "Biblioteca"
+    },
+    "status": {
+      "active": "Ativa",
+      "paused": "Pausada",
+      "draft": "Rascunho"
+    },
+    "entered": "Entraram",
+    "converted": "Converteram",
+    "revenue": "Depósitos",
+    "edit": "Editar",
+    "pauseOne": "Pausar",
+    "activate": "Ativar",
+    "empty": "Nenhuma régua ainda. Comece pela biblioteca.",
+    "useTemplate": "Usar este modelo",
+    "name": "Nome da régua",
+    "namePh": "Ex.: Resgate de frios",
+    "triggerLabel": "Quando",
+    "trigger": {
+      "registered_no_deposit": "Cadastrou e não depositou",
+      "deposit_pending": "Depósito pendente",
+      "first_deposit": "Fez o 1º depósito",
+      "temperature_changed": "Mudou de temperatura",
+      "temperature_changed_to": "Ficou {temp}",
+      "rhythm_overdue": "Atrasou o ritmo de depósito",
+      "withdrawal_paid": "Saque pago",
+      "birthday": "Aniversário"
+    },
+    "kind": {
+      "wait": "Esperar",
+      "condition": "Condição",
+      "send": "Enviar mensagem",
+      "task": "Tarefa",
+      "assign": "Passar para equipe",
+      "tag": "Etiqueta"
+    },
+    "step": {
+      "waitFor": "Esperar {d}",
+      "send": "Mensagem",
+      "task": "Tarefa"
+    },
+    "check": {
+      "deposited": "Depositou?",
+      "clicked": "Clicou no link?",
+      "replied": "Respondeu?",
+      "still_temperature": "Continua na temperatura?",
+      "still_temperature_v": "Continua {temp}?"
+    },
+    "branch": {
+      "yes": "Sim: sai da régua (deu certo)",
+      "no": "Não: segue para o próximo passo"
+    },
+    "team": {
+      "conversion": "Equipe de conversão",
+      "retention": "Equipe de manutenção"
+    },
+    "unit": {
+      "min": "minutos",
+      "h": "horas",
+      "d": "dias"
+    },
+    "pickTemplate": "Escolha o modelo…",
+    "notApproved": "em análise",
+    "noBonus": "Sem bônus",
+    "taskPh": "Ex.: Ligar para o jogador",
+    "addStep": "Adicionar passo",
+    "removeStep": "Remover passo",
+    "end": "Fim da régua",
+    "versions": "Versões",
+    "firstVersion": "Ao salvar, esta será a versão 1.",
+    "versionNote": "Cada vez que você salva, uma nova versão é criada. Quem já está na régua termina na versão em que entrou.",
+    "rulesNote": "Opt-out, horário de silêncio e limite de mensagens por pessoa valem para todas as réguas.",
+    "saveVersion": "Salvar nova versão",
+    "errors": {
+      "name": "Dê um nome para a régua.",
+      "noSteps": "Adicione pelo menos um passo.",
+      "template": "Escolha o modelo de cada passo de mensagem."
+    },
+    "pause": {
+      "button": "Pausar tudo · {brand}",
+      "pausedTitle": "{brand}: tudo pausado",
+      "pausedText": "réguas e campanhas paradas desde {at} por {by}. O atendimento humano continua.",
+      "resume": "Retomar",
+      "confirmTitle": "Pausar tudo?",
+      "confirmText": "Todas as réguas e campanhas de {brand} param na hora (mensagens na fila não saem). O atendimento pela caixa de conversas continua.",
+      "cancel": "Cancelar",
+      "confirm": "Pausar tudo agora"
+    },
+    "library": {
+      "pending_deposit": {
+        "name": "Depósito pendente",
+        "text": "10 minutos depois de um depósito que não foi pago, oferece ajuda para concluir."
+      },
+      "welcome": {
+        "name": "Boas-vindas sem depósito",
+        "text": "Mensagem com o bônus de 1º depósito e, se não depositar em 24h, passa para a equipe de conversão."
+      },
+      "second_deposit": {
+        "name": "Segundo depósito",
+        "text": "Dois dias após o 1º depósito, incentiva o 2º — o momento em que mais jogadores se perdem."
+      },
+      "warm": {
+        "name": "Esfriando (morno)",
+        "text": "Quando o jogador fica morno, manda a oferta de volta e cria tarefa de ligação se nada mudar."
+      },
+      "cold": {
+        "name": "Resgate de frios",
+        "text": "Oferta de retorno para quem ficou frio e etiqueta para acompanhar."
+      },
+      "on_fire": {
+        "name": "Pegando fogo → VIP",
+        "text": "Jogador em alta vai para a manutenção com atendimento VIP."
+      },
+      "overdue": {
+        "name": "Fora do ritmo",
+        "text": "Quando passa do intervalo de sempre entre depósitos, lembra com uma oferta."
+      },
+      "withdrawal_paid": {
+        "name": "Saque pago",
+        "text": "Avisa que o saque caiu: aumenta a confiança e o redepósito."
+      }
+    }
+  },
+  "campaigns": {
+    "titleA": "Campanhas",
+    "titleB": "e resultados",
+    "subtitle": "Disparos para uma coluna do Kanban, com grupo de controle para medir o dinheiro que a campanha realmente trouxe",
+    "new": "Nova campanha",
+    "empty": "Nenhuma campanha ainda.",
+    "controlShort": "controle {pct}%",
+    "status": {
+      "draft": "Rascunho",
+      "scheduled": "Agendada",
+      "running": "Enviando",
+      "done": "Concluída"
+    },
+    "kpi": {
+      "campaigns": "Campanhas",
+      "running": "{n} em andamento",
+      "deposited": "Depositaram",
+      "depositedSub": "após receber a campanha",
+      "revenue": "Dinheiro gerado",
+      "revenueSub": "depósitos atribuídos às campanhas",
+      "roi": "Retorno",
+      "roiSub": "sobre {cost} em bônus"
+    },
+    "col": {
+      "name": "Campanha",
+      "audience": "Público",
+      "sent": "Enviadas",
+      "deposited": "Depositaram",
+      "revenue": "Dinheiro",
+      "uplift": "Efeito real"
+    },
+    "report": {
+      "title": "Relatório campanha → dinheiro",
+      "noData": "Agendada para {at}. O relatório aparece quando os envios começarem.",
+      "funnel": {
+        "targeted": "Público",
+        "delivered": "Entregues",
+        "read": "Lidas",
+        "clicked": "Clicaram",
+        "deposited": "Depositaram"
+      },
+      "treated": "Quem recebeu",
+      "depositedOf": "depositaram (de {n})",
+      "control": "Grupo de controle",
+      "controlOf": "depositaram sem receber (de {n})",
+      "revenue": "Depósitos",
+      "bonusCost": "Custo em bônus",
+      "extraDeposits": "Depósitos a mais",
+      "incremental": "Dinheiro a mais",
+      "explain": "O grupo de controle não recebe nada. A diferença entre os dois grupos ({uplift}% a mais) é o efeito real da campanha — não conta quem ia depositar de qualquer jeito."
+    },
+    "wizard": {
+      "title": "Nova campanha",
+      "name": "Nome",
+      "namePh": "Ex.: Resgate frios · fim de semana",
+      "brand": "Casa",
+      "audience": "Público (colunas do Kanban)",
+      "anySource": "Qualquer origem",
+      "estimate": "≈ {n} jogadores com consentimento",
+      "control": "Grupo de controle",
+      "controlHint": "{send} recebem · {hold} ficam sem receber para comparar",
+      "template": "Modelo de mensagem",
+      "pickTemplate": "Escolha o modelo…",
+      "bonus": "Bônus",
+      "noBonus": "Sem bônus",
+      "when": "Quando enviar",
+      "whenOpt": {
+        "now": "Agora",
+        "later": "Agendar"
+      },
+      "rules": "Só recebe quem deu consentimento. Autoexcluídos e quem pediu para sair nunca recebem. Horário de silêncio e limite diário por pessoa valem para todos — envios fora do horário saem na manhã seguinte.",
+      "preview": "Prévia",
+      "previewNote": "Cada jogador recebe no próprio idioma, com o nome e o código dele.",
+      "sendNow": "Enviar agora",
+      "schedule": "Agendar",
+      "errors": {
+        "name": "Dê um nome para a campanha.",
+        "audience": "Escolha pelo menos uma coluna.",
+        "template": "Escolha o modelo de mensagem.",
+        "when": "Escolha uma data futura."
+      }
+    }
+  },
+  "inbox": {
+    "titleA": "Caixa de",
+    "titleB": "conversas",
+    "subtitle": "{n, plural, =0 {Tudo respondido} =1 {1 mensagem não lida} other {# mensagens não lidas}} · WhatsApp de todas as casas, para toda a equipe",
+    "scope": {
+      "all": "Todas",
+      "mine": "Minhas",
+      "unassigned": "Sem atendente"
+    },
+    "allTeams": "Todas as equipes",
+    "team": {
+      "conversion": "Conversão",
+      "retention": "Manutenção"
+    },
+    "status": {
+      "open": "Abertas",
+      "closed": "Encerradas"
+    },
+    "noAssignee": "sem atendente",
+    "empty": "Nenhuma conversa aqui.",
+    "pick": "Escolha uma conversa à esquerda.",
+    "window": {
+      "open": "Janela aberta",
+      "closed": "Janela fechada"
+    },
+    "windowClosed": "Passaram 24h desde a última mensagem do jogador: só é possível enviar um modelo aprovado (pelas réguas ou campanhas).",
+    "windowUntil": "Pode responder livremente até {at}",
+    "composerPh": "Escreva a resposta…",
+    "composerClosed": "Janela de 24h fechada",
+    "send": "Enviar",
+    "auto": "automática",
+    "optOut": "pediu para sair",
+    "assignee": "Atendente",
+    "openPlayer": "Abrir ficha do jogador",
+    "privacy": "O número completo só aparece para quem tem permissão, e cada consulta fica registrada."
+  },
+  "teams": {
+    "titleA": "Equipes",
+    "titleB": "e filas",
+    "subtitle": "Conversão cuida de quem ainda não depositou; manutenção cuida de quem já deposita",
+    "transfer": "Transferir carteira",
+    "kind": {
+      "conversion": "Conversão",
+      "retention": "Manutenção"
+    },
+    "kindText": {
+      "conversion": "Cadastrados sem depósito e 1º depósito: o objetivo é o 1º e o 2º depósito.",
+      "retention": "Jogadores que já depositam: manter o ritmo, resgatar quem esfria e cuidar dos VIP."
+    },
+    "queue": "Na fila",
+    "convertedToday": "Convertidos hoje",
+    "activeAgents": "Atendentes ativos",
+    "routing": "Distribuição dos novos jogadores",
+    "routingOpt": {
+      "round_robin": "Roleta",
+      "by_language": "Por idioma",
+      "by_load": "Por carga"
+    },
+    "routingText": {
+      "round_robin": "Um para cada atendente, em ordem.",
+      "by_language": "Vai para quem fala o idioma do jogador.",
+      "by_load": "Vai para quem tem a menor carteira."
+    },
+    "agent": "Atendente",
+    "languages": "Idiomas",
+    "portfolio": "Carteira",
+    "contactedToday": "Contatos hoje",
+    "away": "ausente",
+    "transferText": "Use quando um atendente sai de férias ou da empresa: os jogadores dele passam para outro, com o histórico das conversas.",
+    "from": "De",
+    "to": "Para",
+    "whichQueue": "Fila",
+    "bothQueues": "As duas filas",
+    "transferSubmit": "Transferir",
+    "transferSame": "Escolha dois atendentes diferentes.",
+    "transferDone": "{n} jogadores transferidos."
   }
 }

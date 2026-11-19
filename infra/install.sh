@@ -139,6 +139,7 @@ fi
 ensure_secret() { [ -n "$(getenv "$1")" ] || setenv "$1" "$2"; }
 ensure_secret META_VERIFY_TOKEN "$(randpw 24)"
 ensure_secret GATEWAY_INTERNAL_TOKEN "$(randpw 32)"
+ensure_secret CAPI_INTERNAL_TOKEN "$(randpw 32)"
 ensure_secret WA_PLUGIN_QR_SECRET "$(randpw 32)"
 ensure_secret PLUGIN_SESSION_KEY "$(rand 32)"
 ensure_secret TRIAL_FEEDER_TOKEN "$(randpw 32)"

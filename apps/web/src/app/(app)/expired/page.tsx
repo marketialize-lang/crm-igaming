@@ -6,11 +6,12 @@ import { ArrowRight, Download, Eye, Lock, MessageCircle, ShieldCheck, ShoppingCa
 import { ds } from "@/lib/data";
 import { useApp } from "@/components/providers";
 import { salesHref } from "@/components/trial-banner";
+import { dateTime } from "@/lib/format";
 
 /** Teste expirado: somente leitura + exportar meus dados + comprar. */
 export default function ExpiredPage() {
   const t = useTranslations("expired");
-  const { license, user, brandId } = useApp();
+  const { license, user, brandId, locale } = useApp();
   const [exporting, setExporting] = useState(false);
   const contact = salesHref(license?.sales);
   const canExport = user.permissions.includes("players.export");
@@ -36,6 +37,7 @@ export default function ExpiredPage() {
           {expired ? t("titleA") : t("notExpiredTitle")} {expired && <span className="text-accent">{t("titleB")}</span>}
         </h1>
         <p className="mt-3 max-w-xl text-muted">{expired ? t("text") : t("notExpiredText")}</p>
+        {expired && license?.purgeAt && <p className="mt-3 max-w-xl rounded-xl border border-yellow-500/30 bg-yellow-500/10 px-3 py-2 text-sm text-yellow-100">{t("purgeAt", { date: dateTime(license.purgeAt, locale) })}</p>}
 
         <div className="mt-7 grid gap-3 sm:grid-cols-3">
           <Option icon={Eye} title={t("o1Title")} text={t("o1Text")} />

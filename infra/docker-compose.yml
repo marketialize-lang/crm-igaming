@@ -49,6 +49,9 @@ x-api-env: &api-env
   # Gateway de WhatsApp (filas no mesmo Redis; saude interna)
   WA_GATEWAY_INTERNAL_URL: http://whatsapp-gateway:4100
   GATEWAY_INTERNAL_TOKEN: ${GATEWAY_INTERNAL_TOKEN:-}
+  # Pixel da Meta (filas capi-* no mesmo Redis; saude interna). Ver docs/CONTRATO-META-CAPI.md
+  META_CAPI_INTERNAL_URL: http://meta-capi:4300
+  CAPI_INTERNAL_TOKEN: ${CAPI_INTERNAL_TOKEN:-}
 
 services:
   postgres:
@@ -169,6 +172,33 @@ services:
       WA_PLUGINS: ${WA_PLUGINS:-}
       WA_PLUGIN_QR_URL: http://whatsapp-qr:4200
       WA_PLUGIN_QR_SECRET: ${WA_PLUGIN_QR_SECRET:-}
+    depends_on:
+      redis:
+        condition: service_healthy
+    networks: [data, app]
+
+  # Pixel da Meta (Conversions API) por casa: consome capi-send/capi-control e devolve o log em capi-events.
+  # Rede "app" porque fala com graph.facebook.com (host fixo no codigo). Sem porta publicada.
+  meta-capi:
+    image: crm-meta-capi:${CRM_VERSION:-latest}
+    build:
+      context: ..
+      dockerfile: infra/docker/meta-capi.Dockerfile
+    restart: unless-stopped
+    environment:
+      NODE_ENV: production
+      TZ: UTC
+      CAPI_PORT: "4300"
+      REDIS_URL: redis://:${REDIS_PASSWORD:?}@redis:6379
+      APP_ENCRYPTION_KEY: ${APP_ENCRYPTION_KEY:?}
+      CAPI_INTERNAL_TOKEN: ${CAPI_INTERNAL_TOKEN:-}
+      META_GRAPH_VERSION: ${META_GRAPH_VERSION:-v23.0}
+      CAPI_BATCH_MAX: ${CAPI_BATCH_MAX:-1000}
+      CAPI_BATCH_LINGER_MS: ${CAPI_BATCH_LINGER_MS:-2000}
+      DEMO_MODE: ${DEMO_MODE:-0}
+      CAPI_ENABLE_SIMULATED: ${CAPI_ENABLE_SIMULATED:-0}
+      # No teste gratis so o provedor SIMULADO: nenhum evento sai para a Meta pela instancia do vendedor.
+      TRIAL_MODE: ${TRIAL_MODE:-0}
     depends_on:
       redis:
         condition: service_healthy

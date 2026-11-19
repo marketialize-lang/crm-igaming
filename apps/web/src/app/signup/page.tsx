@@ -6,7 +6,8 @@ import { useQueryClient } from "@tanstack/react-query";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { CheckCircle2, Database, MailCheck, Plug, Server, ShieldCheck, Sparkles } from "lucide-react";
 import type { Locale } from "@crm/shared/browser";
-import { ds, ApiRequestError, type SignupInput } from "@/lib/data";
+import { ds, ApiRequestError, type SignupInput, type SignupVerified } from "@/lib/data";
+import { CopyButton } from "@/components/ui";
 import { Logo } from "@/components/logo";
 import { LocaleSwitcher } from "@/components/locale-switcher";
 import { LOCALE_OPTIONS } from "@/i18n/config";
@@ -56,7 +57,7 @@ export default function SignupPage() {
     }
   }, []);
 
-  const [step, setStep] = useState<"form" | "code">("form");
+  const [step, setStep] = useState<"form" | "code" | "key">("form");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [form, setForm] = useState<SignupInput>({
@@ -70,7 +71,9 @@ export default function SignupPage() {
     locale,
     dataMode: "sample",
     acceptTerms: false,
+    acknowledgeHostedData: false,
   });
+  const [created, setCreated] = useState<SignupVerified | null>(null);
   const [code, setCode] = useState("");
   const [devCode, setDevCode] = useState<string | undefined>();
   const [resendIn, setResendIn] = useState(0);
@@ -98,7 +101,7 @@ export default function SignupPage() {
     e.preventDefault();
     setError(null);
     if (form.password.length < 10) return setError(t("errors.weak_password"));
-    if (!form.acceptTerms) return setError(t("errors.terms"));
+    if (!form.acceptTerms || !form.acknowledgeHostedData) return setError(t("errors.terms"));
     setBusy(true);
     try {
       const r = await ds.signup(form);
@@ -116,9 +119,13 @@ export default function SignupPage() {
     setError(null);
     setBusy(true);
     try {
-      const user = await ds.verifySignup(form.email, code);
-      qc.setQueryData(["me"], user);
-      router.replace(form.dataMode === "connect" ? "/integrations" : "/");
+      const r = await ds.verifySignup(form, code);
+      qc.setQueryData(["me"], r.user);
+      // "Conectar minha casa": o segredo da chave aparece uma unica vez, antes de entrar no painel.
+      if (r.apiKey) {
+        setCreated(r);
+        setStep("key");
+      } else router.replace("/");
     } catch (err) {
       setError(errText(err));
     } finally {
@@ -128,7 +135,7 @@ export default function SignupPage() {
   async function resend() {
     setError(null);
     try {
-      const r = await ds.resendSignupCode(form.email);
+      const r = await ds.resendSignupCode(form);
       setDevCode(r.devCode);
       setResendIn(r.resendInSec);
     } catch (err) {
@@ -253,6 +260,10 @@ export default function SignupPage() {
               <input type="checkbox" className="mt-0.5 accent-[var(--accent,#FF6A00)]" checked={form.acceptTerms} onChange={(e) => set("acceptTerms", e.target.checked)} />
               <span>{t("terms")}</span>
             </label>
+            <label className="flex items-start gap-2 text-xs text-muted">
+              <input type="checkbox" className="mt-0.5 accent-[var(--accent,#FF6A00)]" checked={form.acknowledgeHostedData} onChange={(e) => set("acknowledgeHostedData", e.target.checked)} />
+              <span>{t("hostedAck")}</span>
+            </label>
 
             {error && <p className="rounded-lg border border-red-500/30 bg-red-500/10 px-3 py-2 text-sm text-red-300">{error}</p>}
             <button type="submit" className="btn-primary w-full py-3 text-base" disabled={busy}>
@@ -265,6 +276,35 @@ export default function SignupPage() {
               </Link>
             </p>
           </form>
+        ) : step === "key" && created?.apiKey ? (
+          <div className="card space-y-5 p-6">
+            <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-accent/15 text-accent">
+              <Plug size={24} />
+            </div>
+            <div>
+              <h2 className="font-display text-3xl leading-none">{t("keyTitle")}</h2>
+              <p className="mt-2 text-sm text-muted">{t("keyText")}</p>
+            </div>
+            {(
+              [
+                ["keyPublic", created.apiKey.publicKey],
+                ["keySecret", created.apiKey.secret],
+                ["keyWebhook", created.apiKey.webhookUrl],
+              ] as const
+            ).map(([k, v]) => (
+              <div key={k}>
+                <span className="label">{t(k)}</span>
+                <div className="flex items-center gap-2">
+                  <code className="input truncate font-mono text-xs">{v}</code>
+                  <CopyButton text={v} />
+                </div>
+              </div>
+            ))}
+            <p className="rounded-lg border border-yellow-500/30 bg-yellow-500/10 px-3 py-2 text-xs text-yellow-200">{t("keyOnce")}</p>
+            <button type="button" className="btn-primary w-full py-3 text-base" onClick={() => router.replace("/integrations")}>
+              {t("keyContinue")}
+            </button>
+          </div>
         ) : (
           <form onSubmit={verify} className="card space-y-5 p-6">
             <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-accent/15 text-accent">

@@ -23,6 +23,8 @@ const nextConfig = {
   reactStrictMode: true,
   output: "standalone",
   poweredByHeader: false,
+  // Sempre definida no build ("0"/"1") para o Next embutir a constante e remover o codigo de demonstracao do bundle.
+  env: { NEXT_PUBLIC_USE_MOCKS: USE_MOCKS ? "1" : "0" },
   // Permite rodar um segundo servidor (ex.: mock e API real ao mesmo tempo) sem disputar a pasta .next
   distDir: process.env.NEXT_DIST_DIR || ".next",
   // socket.io usa /ws/ com barra final; sem isso o Next redireciona e o upgrade do WebSocket falha

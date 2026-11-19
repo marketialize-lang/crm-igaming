@@ -12,9 +12,15 @@ import { SecurityService } from "./security/security.service.js";
 import { LinksService } from "./links/links.service.js";
 import { OutboundService } from "./automation/outbound.service.js";
 import { LicenseService } from "./license/license.service.js";
+import { WaBusService } from "./whatsapp/wa-bus.service.js";
+import { WaEventsService } from "./whatsapp/wa-events.service.js";
+import { WaService } from "./whatsapp/wa.service.js";
+import { JourneysService } from "./automation/journeys.service.js";
+import { TeamsService } from "./automation/teams.service.js";
+import { CampaignsService } from "./automation/campaigns.service.js";
 
 /** Modulo do processo worker: so filas e agendador (sem HTTP nem WebSocket). */
 @Module({
-  providers: [DbService, CryptoService, AuditService, BrandsService, StatsService, ProcessorService, QueueService, RealtimeService, PlayersService, SecurityService, LinksService, OutboundService, LicenseService],
+  providers: [DbService, CryptoService, AuditService, BrandsService, StatsService, ProcessorService, QueueService, RealtimeService, PlayersService, SecurityService, LinksService, OutboundService, LicenseService, WaBusService, WaEventsService, WaService, JourneysService, TeamsService, CampaignsService],
 })
 export class WorkerModule {}

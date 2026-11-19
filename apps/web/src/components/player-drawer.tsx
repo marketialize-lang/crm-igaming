@@ -2,7 +2,9 @@
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useTranslations } from "next-intl";
 import { useEffect, useState } from "react";
-import { X, Eye, Plus, StickyNote, ArrowRightLeft, Wallet, UserPlus, Hourglass, MessageSquare } from "lucide-react";
+import { X, Eye, Plus, StickyNote, ArrowRightLeft, Wallet, UserPlus, Hourglass, MessagesSquare } from "lucide-react";
+import Link from "next/link";
+import { ChatThread } from "./chat-thread";
 import { TEMPERATURE_COLORS, TEMPERATURE_ICONS, type PlayerDetail, type TimelineItem } from "@crm/shared/browser";
 import { ds } from "@/lib/data";
 import { useApp } from "./providers";
@@ -60,6 +62,7 @@ function Detail({ p, onClose }: { p: PlayerDetail; onClose: () => void }) {
   const [phone, setPhone] = useState<string | null>(null);
   const [note, setNote] = useState("");
   const [tag, setTag] = useState("");
+  const [tab, setTab] = useState<"profile" | "chat">("profile");
   const cur = p.totalDeposited.currency;
   const brand = brands.find((b) => b.id === p.brandId);
   const color = TEMPERATURE_COLORS[p.temperature];
@@ -123,6 +126,17 @@ function Detail({ p, onClose }: { p: PlayerDetail; onClose: () => void }) {
         </div>
       </div>
 
+      <div className="flex gap-1 border-b border-line/60 px-5 pt-3" role="tablist">
+        {(["profile", "chat"] as const).map((k) => (
+          <button key={k} role="tab" aria-selected={tab === k} onClick={() => setTab(k)} className={cn("-mb-px flex items-center gap-1.5 border-b-2 px-3 pb-2 text-sm", tab === k ? "border-accent text-white" : "border-transparent text-muted hover:text-white")}>
+            {k === "chat" && <MessagesSquare size={14} />}
+            {t(`tabs.${k}`)}
+          </button>
+        ))}
+      </div>
+      {tab === "chat" ? (
+        <PlayerChat playerId={p.id} />
+      ) : (
       <div className="space-y-5 p-5">
         {/* 4 numeros grandes */}
         <div className="grid grid-cols-2 gap-3">
@@ -219,8 +233,30 @@ function Detail({ p, onClose }: { p: PlayerDetail; onClose: () => void }) {
           <h3 className="mb-3 font-display text-xl leading-none">{t("timeline")}</h3>
           <Timeline items={p.timeline} currency={cur} />
         </div>
-
       </div>
+      )}
+    </div>
+  );
+}
+
+/** Aba Conversa da ficha: o mesmo historico da caixa de entrada (WhatsApp). */
+function PlayerChat({ playerId }: { playerId: string }) {
+  const t = useTranslations("player");
+  const q = useQuery({ queryKey: ["player-conversation", playerId], queryFn: () => ds.playerConversation(playerId) });
+  if (q.isLoading) return <Skeleton className="m-5 h-60" />;
+  if (!q.data?.conversation)
+    return (
+      <div className="m-5 flex flex-col items-center gap-2 rounded-2xl border border-dashed border-line px-4 py-10 text-center text-sm text-muted">
+        <MessagesSquare size={22} />
+        {t("noConversation")}
+      </div>
+    );
+  return (
+    <div className="flex h-[calc(100vh-230px)] flex-col">
+      <ChatThread conversation={q.data.conversation} className="min-h-0 flex-1" />
+      <Link href="/inbox" className="border-t border-line/60 px-5 py-2.5 text-center text-xs text-accent hover:underline">
+        {t("openInbox")}
+      </Link>
     </div>
   );
 }

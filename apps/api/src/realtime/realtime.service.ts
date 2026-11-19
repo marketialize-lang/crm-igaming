@@ -47,6 +47,20 @@ export class RealtimeService {
     this.target()?.to(`admins:${tenantId}`).emit(WS_EVENT, msg);
   }
 
+  /**
+   * So para quem tem `settings.manage` da casa (QR Code do WhatsApp, estado dos numeros — contrato WhatsApp §5).
+   * Salas: `manage:tenant:<id>` (todas as casas) e `manage:brand:<id>` (restritos).
+   * Tipos novos (wa.*, automation.*) ainda nao estao em WsServerMessage do shared — pedido ao diretor.
+   */
+  emitManagers(tenantId: string, brandId: string, msg: Record<string, unknown> & { type: string }) {
+    this.target()?.to([`manage:tenant:${tenantId}`, `manage:brand:${brandId}`]).emit(WS_EVENT, msg as unknown as WsServerMessage);
+  }
+
+  /** Mensagem de tipo novo (ainda fora do WsServerMessage do shared) para quem ve a casa. */
+  emitRaw(tenantId: string, brandId: string, msg: Record<string, unknown> & { type: string }) {
+    this.target()?.to([`tenant:${tenantId}`, `brand:${brandId}`]).emit(WS_EVENT, msg as unknown as WsServerMessage);
+  }
+
   /** Derruba os sockets da sessao (logout) ou de todas as sessoes do usuario exceto uma (troca de senha/desativacao). */
   disconnectSession(sessionId: string) {
     const t = this.target() as any;

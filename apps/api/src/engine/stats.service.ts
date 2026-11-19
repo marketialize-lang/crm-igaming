@@ -83,7 +83,9 @@ export class StatsService {
     const changed = from !== to;
 
     const daysSince = lastAt ? (now.getTime() - lastAt.getTime()) / DAY : null;
-    const totalBase = Number(agg!.total_base);
+    // QA D3: total bruto continua igual; ticket medio, selo de valor e receita em risco usam o valor que de fato ficou
+    // (depositos - chargebacks). Saques nao entram aqui (sao dinheiro do jogador, nao estorno).
+    const totalBase = Math.max(0, Number(agg!.total_base) - Number(other!.chargeback_base));
     const risk = computeRisk({
       temperature: to,
       depositCount: cnt,

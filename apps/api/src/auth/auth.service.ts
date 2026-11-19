@@ -10,6 +10,7 @@ import { ROLE_PERMISSIONS } from "./permissions.js";
 import { config } from "../config.js";
 import { SecurityService } from "../security/security.service.js";
 import { RealtimeService } from "../realtime/realtime.service.js";
+import { newRecoveryCodes, newTotpSecret, otpauthUrl, verifyTotp } from "./totp.js";
 
 const DUMMY_HASH = "$argon2id$v=19$m=19456,t=2,p=1$c29tZXNhbHRzb21lc2FsdA$5bP0b0V0w7m7l2C3vS2Y8bZrJ8m6m1oK9b7y4h3n2qQ";
 
@@ -24,9 +25,10 @@ export class AuthService {
     private readonly audit: AuditService,
     private readonly security: SecurityService,
     private readonly realtime: RealtimeService,
+    private readonly crypto: CryptoService,
   ) {}
 
-  async login(email: string, password: string, ip?: string, userAgent?: string, country?: string): Promise<{ token: string; user: SessionUser & { mustChangePassword: boolean } }> {
+  async login(email: string, password: string, ip?: string, userAgent?: string, country?: string, totp?: string): Promise<{ token: string; user: SessionUser & { mustChangePassword: boolean } }> {
     // Bloqueio por conta (falhas de qualquer IP), alem do limite por IP do controller (A1 / M-6).
     await this.security.assertNotLocked(email);
     const [u] = await this.db.rawRows<{ id: string; tenant_id: string; password_hash: string; active: boolean }>(
@@ -38,6 +40,8 @@ export class AuthService {
       await this.security.loginFailed(email, u ?? null, ip);
       throw new ApiException(HttpStatus.UNAUTHORIZED, "invalid_credentials", "e-mail ou senha invalidos");
     }
+    // Duas etapas (A1 / M-5): com TOTP ligado, a senha sozinha nao basta.
+    await this.checkSecondFactor(u.tenant_id, u.id, email, totp, ip);
     await this.security.loginSucceeded(email);
     const token = CryptoService.randomToken(32);
     const expires = new Date(Date.now() + config.sessionTtlHours * 3_600_000);
@@ -50,6 +54,19 @@ export class AuthService {
       await this.security.recordLogin(tx, user, ip, country, userAgent);
       return { token, user };
     });
+  }
+
+  /** Sessao nova sem senha (so apos verificacao por e-mail no cadastro do teste gratis). */
+  async createSession(tenantId: string, userId: string, ip?: string, userAgent?: string): Promise<string> {
+    const token = CryptoService.randomToken(32);
+    const expires = new Date(Date.now() + config.sessionTtlHours * 3_600_000);
+    await this.db.withTenant(tenantId, async (tx) => {
+      await tx.execute(sql`
+        insert into sessions (tenant_id, user_id, token_hash, expires_at, ip, user_agent)
+        values (${tenantId}, ${userId}, ${CryptoService.sha256(token)}, ${expires}, ${ip ?? null}, ${userAgent?.slice(0, 500) ?? null})`);
+      await this.audit.log(tx, tenantId, { id: userId, name: "" }, "auth.login", { type: "user", id: userId }, { via: "trial_verify" }, ip);
+    });
+    return token;
   }
 
   /** Troca de senha: exige a atual, derruba as outras sessoes, audita (A1 / M-5). */
@@ -69,6 +86,71 @@ export class AuthService {
       await this.audit.log(tx, user.tenantId, user, "auth.password_changed", { type: "user", id: user.id }, {}, ip);
     });
     this.realtime.disconnectUser(user.id, sessionId);
+  }
+
+  private async checkSecondFactor(tenantId: string, userId: string, email: string, code: string | undefined, ip?: string): Promise<void> {
+    const r = await this.db.withTenant(tenantId, (tx) =>
+      one(tx, sql`select totp_secret_enc, totp_enabled_at, totp_last_step, totp_recovery from users where id = ${userId}`));
+    if (!r?.totp_enabled_at) return;
+    if (!code) throw new ApiException(HttpStatus.UNAUTHORIZED, "totp_required", "informe o codigo do aplicativo autenticador");
+    const c = code.trim().toLowerCase();
+    if (/^[a-z0-9]{4}-[a-z0-9]{4}$/.test(c)) {
+      const h = CryptoService.sha256(c);
+      if ((r.totp_recovery as string[]).includes(h)) {
+        await this.db.withTenant(tenantId, (tx) => tx.execute(sql`update users set totp_recovery = array_remove(totp_recovery, ${h}) where id = ${userId}`));
+        await this.db.withTenant(tenantId, (tx) => this.audit.log(tx, tenantId, null, "auth.2fa_recovery_used", { type: "user", id: userId }, {}, ip));
+        return;
+      }
+    } else {
+      const step = verifyTotp(this.crypto.decrypt(r.totp_secret_enc), c, { lastStep: r.totp_last_step === null ? null : Number(r.totp_last_step) });
+      if (step !== null) {
+        await this.db.withTenant(tenantId, (tx) => tx.execute(sql`update users set totp_last_step = ${step} where id = ${userId}`));
+        return;
+      }
+    }
+    await this.security.loginFailed(email, { id: userId, tenant_id: tenantId }, ip);
+    throw new ApiException(HttpStatus.UNAUTHORIZED, "invalid_totp", "codigo de verificacao invalido");
+  }
+
+  /** Passo 1 do 2FA: gera o segredo (pendente ate confirmar com um codigo). */
+  async setup2fa(user: SessionUser): Promise<{ secret: string; otpauthUrl: string }> {
+    const secret = newTotpSecret();
+    await this.db.withTenant(user.tenantId, (tx) =>
+      tx.execute(sql`update users set totp_pending_enc = ${this.crypto.encrypt(secret)} where id = ${user.id}`));
+    return { secret, otpauthUrl: otpauthUrl(secret, user.email) };
+  }
+
+  /** Passo 2: confirma com o codigo do aplicativo, liga e devolve os codigos de recuperacao (mostrados uma vez). */
+  async enable2fa(user: SessionUser, code: string, ip?: string): Promise<{ recoveryCodes: string[] }> {
+    return this.db.withTenant(user.tenantId, async (tx) => {
+      const r = await one(tx, sql`select totp_pending_enc from users where id = ${user.id}`);
+      if (!r?.totp_pending_enc) throw new ApiException(HttpStatus.BAD_REQUEST, "totp_setup_required", "comece pelo /auth/2fa/setup");
+      const secret = this.crypto.decrypt(r.totp_pending_enc);
+      const step = verifyTotp(secret, code.trim());
+      if (step === null) throw new ApiException(HttpStatus.BAD_REQUEST, "invalid_totp", "codigo de verificacao invalido");
+      const codes = newRecoveryCodes();
+      await tx.execute(sql`
+        update users set totp_secret_enc = ${r.totp_pending_enc}, totp_pending_enc = null, totp_enabled_at = now(), totp_last_step = ${step},
+               totp_recovery = ${sql.param(codes.map((c) => CryptoService.sha256(c)))}::text[]
+        where id = ${user.id}`);
+      await this.audit.log(tx, user.tenantId, user, "auth.2fa_enabled", { type: "user", id: user.id }, {}, ip);
+      return { recoveryCodes: codes };
+    });
+  }
+
+  /** Desligar exige senha + codigo atual (ou de recuperacao). */
+  async disable2fa(user: SessionUser, password: string, code: string, ip?: string): Promise<void> {
+    const [u] = await this.db.rawRows<{ password_hash: string }>(sql`select * from auth_user_by_email(${user.email})`);
+    const ok = u ? await verify(u.password_hash, password).catch(() => false) : false;
+    if (!ok) {
+      await this.security.loginFailed(user.email, { id: user.id, tenant_id: user.tenantId }, ip);
+      throw new ApiException(HttpStatus.UNAUTHORIZED, "invalid_credentials", "senha atual incorreta");
+    }
+    await this.checkSecondFactor(user.tenantId, user.id, user.email, code, ip);
+    await this.db.withTenant(user.tenantId, async (tx) => {
+      await tx.execute(sql`update users set totp_secret_enc = null, totp_pending_enc = null, totp_enabled_at = null, totp_recovery = '{}' where id = ${user.id}`);
+      await this.audit.log(tx, user.tenantId, user, "auth.2fa_disabled", { type: "user", id: user.id }, {}, ip);
+    });
   }
 
   async resolveSession(token: string): Promise<{ user: SessionUser & { mustChangePassword: boolean }; sessionId: string } | null> {
@@ -99,7 +181,7 @@ export class AuthService {
 
   async loadUser(tx: Tx, userId: string): Promise<SessionUser & { mustChangePassword: boolean }> {
     const r = await one(tx, sql`
-      select u.id, u.tenant_id, u.name, u.email, u.role, u.brand_ids, u.locale, u.must_change_password, t.base_currency
+      select u.id, u.tenant_id, u.name, u.email, u.role, u.brand_ids, u.locale, u.must_change_password, u.totp_enabled_at, t.base_currency
       from users u join tenants t on t.id = u.tenant_id where u.id = ${userId} and u.active`);
     if (!r) throw new ApiException(HttpStatus.UNAUTHORIZED, "unauthorized", "sessao invalida");
     return {
@@ -113,6 +195,7 @@ export class AuthService {
       brandIds: r.brand_ids === null ? "all" : (r.brand_ids as string[]),
       baseCurrency: r.base_currency ?? "USD",
       mustChangePassword: !!r.must_change_password,
-    };
+      twoFactorEnabled: !!r.totp_enabled_at,
+    } as SessionUser & { mustChangePassword: boolean };
   }
 }

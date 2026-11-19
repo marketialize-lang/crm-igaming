@@ -12,8 +12,9 @@ export default function LoginPage() {
   const t = useTranslations("login");
   const router = useRouter();
   const qc = useQueryClient();
-  const [email, setEmail] = useState(USE_MOCKS ? "dono@demo.com" : "");
-  const [password, setPassword] = useState(USE_MOCKS ? "demo1234" : "");
+  // Constante do build (inlinada pelo Next): sem NEXT_PUBLIC_USE_MOCKS=1 o login de demonstracao nem entra no bundle (A1 W-4).
+  const [email, setEmail] = useState(process.env.NEXT_PUBLIC_USE_MOCKS === "1" ? "dono@demo.com" : "");
+  const [password, setPassword] = useState(process.env.NEXT_PUBLIC_USE_MOCKS === "1" ? "demo1234" : "");
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
 

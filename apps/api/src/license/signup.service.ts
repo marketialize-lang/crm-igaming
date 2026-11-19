@@ -16,6 +16,10 @@ import { IngestService } from "../ingest/ingest.service.js";
 import { config } from "../config.js";
 import { now as clockNow } from "../common/clock.js";
 import { buildSampleEvents } from "./sample-data.js";
+import { trialMail } from "./trial-mail.js";
+import { SAMPLE_KEY_NAME } from "./trial.service.js";
+
+import { COUNTRY_DEFAULTS } from "../common/countries.js";
 
 export const signupSchema = z.object({
   companyName: z.string().trim().min(2).max(120),
@@ -34,6 +38,40 @@ export const signupSchema = z.object({
   /** Ciente de que, no teste hospedado, os dados ficam no servidor do fornecedor. */
   acknowledgeHostedData: z.literal(true),
 });
+/**
+ * Formato de docs/OPERACAO-TRIAL.md §8 para POST /trial/signup: `{ name, email, company, country, locale, acceptTerms, password }`.
+ * Moeda/fuso saem do pais quando nao vierem; inicio padrao "sample"; o aceite dos termos inclui o aviso de dados hospedados.
+ */
+export const trialSignupSchema = z
+  .object({
+    company: z.string().trim().min(2).max(120).optional(),
+    companyName: z.string().trim().min(2).max(120).optional(),
+    name: z.string().trim().min(2).max(120),
+    email: z.string().trim().toLowerCase().email().max(254),
+    password: z.string().min(10).max(200),
+    country: z.string().length(2).transform((c) => c.toUpperCase()),
+    currency: z.string().regex(/^[A-Z0-9]{3,10}$/).optional(),
+    timezone: z.string().min(1).max(64).optional(),
+    locale: z.enum(LOCALES),
+    starter: z.enum(["sample", "connect"]).default("sample"),
+    acceptTerms: z.literal(true),
+    acknowledgeHostedData: z.literal(true).optional(),
+  })
+  .transform((b, ctx) => {
+    const companyName = b.companyName ?? b.company;
+    if (!companyName) {
+      ctx.addIssue({ code: z.ZodIssueCode.custom, path: ["company"], message: "informe a empresa" });
+      return z.NEVER;
+    }
+    const d = COUNTRY_DEFAULTS[b.country] ?? { currency: "USD", timezone: "UTC" };
+    return {
+      companyName, name: b.name, email: b.email, password: b.password, country: b.country,
+      currency: b.currency ?? d.currency, timezone: b.timezone ?? d.timezone, locale: b.locale, starter: b.starter,
+      acceptTerms: true as const, acknowledgeHostedData: true as const,
+    };
+  })
+  .pipe(signupSchema);
+
 export const verifySchema = z.object({ email: z.string().trim().toLowerCase().email().max(254), code: z.string().regex(/^\d{6}$/) });
 
 /** Avisos exibidos no cadastro (o painel mostra; a API devolve para ficar registrado no aceite). */
@@ -52,11 +90,6 @@ const CODE_TTL_MIN = 15;
 const MAX_ATTEMPTS = 5;
 const sha = (s: string) => createHash("sha256").update(s).digest("hex");
 
-const SUBJECT: Record<string, string> = {
-  "pt-BR": "Seu codigo de verificacao",
-  en: "Your verification code",
-  "zh-CN": "您的验证码",
-};
 
 /** Cadastro publico do teste gratis de 7 dias (somente DEPLOYMENT_MODE=hosted_trial). */
 @Injectable()
@@ -92,25 +125,29 @@ export class SignupService {
     if (!FREE_MAIL.has(domain) && (c?.domain_n ?? 0) >= config.signupPerDomainPerDay) {
       throw new ApiException(HttpStatus.TOO_MANY_REQUESTS, "signup_domain_limit", "muitos testes para esta empresa hoje; fale com o fornecedor");
     }
+    // Teto da instancia: testes novos (verificados) nas ultimas 24h.
+    const [g] = await this.db.rawRows<{ n: number }>(sql`select count(*)::int as n from signups where verified_at > now() - interval '24 hours'`);
+    if ((g?.n ?? 0) >= config.trialMaxSignupsPerDay) throw new ApiException(HttpStatus.TOO_MANY_REQUESTS, "signup_daily_limit", "limite de testes gratis de hoje atingido; tente amanha");
     const [exists] = await this.db.rawRows(sql`select 1 from auth_user_by_email(${body.email})`);
+    // 1 teste por e-mail (inclusive depois de apagado): mesma resposta, o e-mail explica.
+    const [used] = exists ? [] : await this.db.rawRows(sql`select 1 from signups where email = ${body.email} and verified_at is not null limit 1`);
     const code = String(randomInt(0, 1_000_000)).padStart(6, "0");
     const data = { ...body, password: undefined, passwordHash: await hashPassword(body.password), ip: ip ?? null };
     const [row] = await this.db.rawRows<{ id: string }>(sql`
-      insert into signups (email, email_domain, ip, data_enc, code_hash, expires_at)
+      insert into signups (email, email_domain, ip, data_enc, code_hash, expires_at, company, contact_name, country, locale, starter)
       values (${body.email}, ${domain}, ${ip ?? null}, ${this.crypto.encrypt(JSON.stringify(data))}, 'pendente',
-              now() + make_interval(mins => ${CODE_TTL_MIN}))
+              now() + make_interval(mins => ${CODE_TTL_MIN}), ${body.companyName}, ${body.name}, ${body.country}, ${body.locale}, ${body.starter})
       returning id`);
     await this.db.db.execute(sql`update signups set code_hash = ${sha(row!.id + ":" + code)} where id = ${row!.id}`);
     const lang = body.locale;
     if (exists) {
       // Ja existe conta: nao revela na resposta; avisa o dono por e-mail.
-      await this.mail.send({ to: body.email, subject: SUBJECT[lang]!, text: lang === "zh-CN" ? "此邮箱已有账户，请直接登录。" : lang === "en" ? "This e-mail already has an account. Please sign in." : "Este e-mail ja tem uma conta. Faca login." });
+      await this.mail.send(trialMail("account_exists", body.email, lang));
+    } else if (used) {
+      await this.db.db.execute(sql`update signups set expires_at = now() where id = ${row!.id}`);
+      await this.mail.send(trialMail("already_used", body.email, lang));
     } else {
-      await this.mail.send({
-        to: body.email,
-        subject: SUBJECT[lang]!,
-        text: lang === "zh-CN" ? `验证码：${code}（${CODE_TTL_MIN} 分钟内有效）` : lang === "en" ? `Code: ${code} (valid for ${CODE_TTL_MIN} minutes)` : `Codigo: ${code} (vale por ${CODE_TTL_MIN} minutos)`,
-      });
+      await this.mail.send(trialMail("code", body.email, lang, { code, minutes: CODE_TTL_MIN }));
     }
     return { status: "code_sent", expiresInMinutes: CODE_TTL_MIN, notice: HOSTED_TRIAL_NOTICE[lang] };
   }
@@ -118,6 +155,7 @@ export class SignupService {
   /** Passo 2: confere o codigo e cria o tenant de teste (7 dias), o dono e a casa inicial. */
   async verify(b: z.infer<typeof verifySchema>): Promise<{
     tenantId: string;
+    userId: string;
     brandId: string;
     trialEndsAt: string;
     starter: "sample" | "connect";
@@ -138,6 +176,8 @@ export class SignupService {
     }
     const data = JSON.parse(this.crypto.decrypt(s.data_enc)) as Omit<z.infer<typeof signupSchema>, "password"> & { passwordHash: string; ip: string | null };
     const [exists] = await this.db.rawRows(sql`select 1 from auth_user_by_email(${data.email})`);
+    const [g] = await this.db.rawRows<{ n: number }>(sql`select count(*)::int as n from signups where verified_at > now() - interval '24 hours'`);
+    if ((g?.n ?? 0) >= config.trialMaxSignupsPerDay) throw new ApiException(HttpStatus.TOO_MANY_REQUESTS, "signup_daily_limit", "limite de testes gratis de hoje atingido; tente amanha");
     if (exists) throw new ApiException(HttpStatus.CONFLICT, "email_taken", "este e-mail ja tem uma conta; faca login");
 
     const [t] = await this.db.rawRows<{ id: string }>(sql`
@@ -164,10 +204,17 @@ export class SignupService {
     });
     await this.db.db.execute(sql`update signups set verified_at = now(), tenant_id = ${tenantId} where id = ${s.id}`);
 
-    const out: Awaited<ReturnType<SignupService["verify"]>> = { tenantId, brandId: created.brandId, trialEndsAt: created.trialEndsAt, starter: data.starter };
+    const out: Awaited<ReturnType<SignupService["verify"]>> = { tenantId, userId: created.owner.id, brandId: created.brandId, trialEndsAt: created.trialEndsAt, starter: data.starter };
     if (data.starter === "sample") {
-      const events = buildSampleEvents({ players: 150, currency: data.currency, country: data.country, now: clockNow() });
-      out.sampleEvents = await this.ingest.ingestInternal(tenantId, created.brandId, events);
+      // Chave de ingestao dedicada: o trial-feeder (se configurado) carrega o historico e mantem o fluxo ao vivo.
+      await this.integrations.createKey(created.owner, created.brandId, SAMPLE_KEY_NAME);
+      const feeder = !!config.trialFeederToken;
+      await this.db.withTenant(tenantId, (tx) => tx.execute(sql`update brands set sample_data = true, sample_seeded = ${!feeder} where id = ${created.brandId}`));
+      if (!feeder) {
+        // Sem alimentador: historico de exemplo gerado aqui mesmo (o Kanban ja abre com jogadores).
+        const events = buildSampleEvents({ players: 150, currency: data.currency, country: data.country, now: clockNow() });
+        out.sampleEvents = await this.ingest.ingestInternal(tenantId, created.brandId, events);
+      }
     } else {
       const k = await this.integrations.createKey(created.owner, created.brandId, "Minha plataforma");
       out.apiKey = { publicKey: k.publicKey, secret: k.secret, webhookUrl: k.webhookUrl };

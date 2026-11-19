@@ -2,7 +2,8 @@
 import { useQueryClient } from "@tanstack/react-query";
 import { useTranslations } from "next-intl";
 import { useRef, useState } from "react";
-import { BadgeCheck, Building2, CalendarClock, Clock, FileKey2, MessageCircle, Package, RefreshCw, Upload } from "lucide-react";
+import { AlertTriangle, BadgeCheck, Building2, CalendarClock, Clock, FileKey2, Fingerprint, MessageCircle, Package, RefreshCw, Trash2, Upload } from "lucide-react";
+import { CopyButton } from "./ui";
 import { ds } from "@/lib/data";
 import { useApp } from "./providers";
 import { salesHref } from "./trial-banner";
@@ -18,6 +19,7 @@ export function LicensePanel() {
   const fileRef = useRef<HTMLInputElement>(null);
   const [msg, setMsg] = useState<{ ok: boolean; text: string } | null>(null);
   const [busy, setBusy] = useState(false);
+  const [pasted, setPasted] = useState("");
   const canUpload = user.role === "owner" || user.role === "admin";
 
   if (!license) return <div className="card p-6 text-sm text-muted">{t("unavailable")}</div>;
@@ -28,10 +30,15 @@ export function LicensePanel() {
     if (!f) return;
     setMsg(null);
     if (f.size > 64 * 1024) return setMsg({ ok: false, text: t("tooBig") });
+    await install(await f.text());
+  }
+  async function install(content: string) {
+    setMsg(null);
+    if (!content.trim()) return;
     setBusy(true);
     try {
-      const content = await f.text();
       await ds.uploadLicense(content);
+      setPasted("");
       await qc.invalidateQueries({ queryKey: ["license"] });
       setMsg({ ok: true, text: t("uploaded") });
     } catch (e) {
@@ -59,6 +66,16 @@ export function LicensePanel() {
             </div>
           )}
         </div>
+        {license.licenseError && (
+          <p className="flex items-start gap-2 rounded-xl border border-red-500/30 bg-red-500/10 px-3 py-2 text-xs text-red-200">
+            <AlertTriangle size={14} className="mt-0.5 shrink-0" /> {t("licenseError")}: {license.licenseError}
+          </p>
+        )}
+        {license.purgeAt && (
+          <p className="flex items-start gap-2 rounded-xl border border-yellow-500/30 bg-yellow-500/10 px-3 py-2 text-xs text-yellow-100">
+            <Trash2 size={14} className="mt-0.5 shrink-0" /> {t("purgeAt", { date: dateTime(license.purgeAt, locale) })}
+          </p>
+        )}
 
         <div className="grid gap-3 sm:grid-cols-2">
           <Info icon={Building2} label={t("brands")}>
@@ -89,6 +106,11 @@ export function LicensePanel() {
             <Package size={16} className="text-accent" /> {t("modulesTitle")}
           </div>
           <div className="grid gap-2 sm:grid-cols-2">
+            <div className="flex items-center gap-2 rounded-xl border border-accent/40 bg-accent/5 px-3 py-2 text-sm sm:col-span-2">
+              <BadgeCheck size={15} className="text-accent" />
+              <span className="flex-1">{tm("core")}</span>
+              <span className="text-[10px] uppercase tracking-wide text-muted">{t("included")}</span>
+            </div>
             {license.modules.map((m) => (
               <div key={m.key} className={cn("flex items-center gap-2 rounded-xl border px-3 py-2 text-sm", m.active ? "border-line" : "border-dashed border-line/70 text-muted")}>
                 {m.active ? <BadgeCheck size={15} className="text-emerald-400" /> : <Clock size={15} />}
@@ -136,7 +158,23 @@ export function LicensePanel() {
           <button className="btn-ghost w-full justify-center py-3" onClick={() => fileRef.current?.click()} disabled={!canUpload || busy}>
             <FileKey2 size={16} /> {busy ? "…" : t("chooseFile")}
           </button>
+          <textarea className="input min-h-[70px] font-mono text-[11px]" placeholder={t("pastePh")} value={pasted} onChange={(e) => setPasted(e.target.value)} disabled={!canUpload || busy} />
+          <button className="btn-primary w-full" onClick={() => install(pasted)} disabled={!canUpload || busy || pasted.trim().length < 20}>
+            {t("activate")}
+          </button>
           {!canUpload && <p className="text-[11px] text-muted">{t("ownerOnly")}</p>}
+          {license.installationId && (
+            <div className="rounded-xl border border-line p-3">
+              <div className="mb-1 flex items-center gap-1.5 text-[11px] uppercase tracking-wide text-muted">
+                <Fingerprint size={13} /> {t("installationId")}
+              </div>
+              <div className="flex items-center gap-2">
+                <code className="flex-1 truncate font-mono text-xs">{license.installationId}</code>
+                <CopyButton text={license.installationId} />
+              </div>
+              <p className="mt-1 text-[11px] text-muted">{t("installationHint")}</p>
+            </div>
+          )}
           {msg && <p className={cn("rounded-lg border px-3 py-2 text-sm", msg.ok ? "border-emerald-500/40 bg-emerald-500/10 text-emerald-300" : "border-red-500/30 bg-red-500/10 text-red-300")}>{msg.text}</p>}
         </div>
       </section>

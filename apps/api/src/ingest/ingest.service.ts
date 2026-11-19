@@ -146,7 +146,8 @@ export class IngestService {
     if (!this.limiter.allow(key.id)) throw new ApiException(HttpStatus.TOO_MANY_REQUESTS, "rate_limited", "limite de requisicoes por segundo excedido");
     await this.onKeyUsed(key, ipKey);
     // 4) Plano: teste/licenca vencidos = somente leitura (nada novo entra).
-    await this.license.assertWritable(key.tenant_id);
+    const ent = await this.license.assertWritable(key.tenant_id);
+    const trialCap = ent.mode === "hosted_trial" && ent.plan === "trial" ? config.trialMaxPlayers : null;
 
     let body: unknown;
     try {
@@ -167,11 +168,14 @@ export class IngestService {
       const rules = await this.loadRules(tx, key.brand_id);
       const brandRow = await one(tx, sql`select settings->'countries'->>0 as country, is_demo from brands where id = ${key.brand_id}`);
       const country: string | null = brandRow?.country ?? null;
-      // Casa de demonstracao (sem licenca): limite de jogadores novos.
+      // Casa de demonstracao (sem licenca) ou teste gratis hospedado: limite de jogadores novos.
       let demoRoom = Number.POSITIVE_INFINITY;
-      if (brandRow?.is_demo) {
-        const c = await one(tx, sql`select count(*)::int as n from players where brand_id = ${key.brand_id}`);
-        demoRoom = Math.max(0, config.demoMaxPlayers - (c?.n ?? 0));
+      const cap = brandRow?.is_demo ? config.demoMaxPlayers : trialCap;
+      if (cap !== null) {
+        const c = brandRow?.is_demo
+          ? await one(tx, sql`select count(*)::int as n from players where brand_id = ${key.brand_id}`)
+          : await one(tx, sql`select count(*)::int as n from players`);
+        demoRoom = Math.max(0, cap - (c?.n ?? 0));
       }
       const knownPlayers = new Set<string>();
       const out: IngestResult[] = [];
@@ -193,7 +197,9 @@ export class IngestService {
           const exists = await one(tx, sql`select 1 from players where brand_id = ${key.brand_id} and external_id = ${v.event.player_id}`);
           if (!exists) {
             if (demoRoom <= 0) {
-              out.push({ event_id: v.event.event_id, status: "rejected", reason: `demo_limit: casa de demonstracao aceita ate ${config.demoMaxPlayers} jogadores; instale uma licenca` });
+              out.push({ event_id: v.event.event_id, status: "rejected", reason: brandRow?.is_demo
+                ? `demo_limit: casa de demonstracao aceita ate ${config.demoMaxPlayers} jogadores; instale uma licenca`
+                : `trial_limit: o teste gratis aceita ate ${config.trialMaxPlayers} jogadores` });
               emits.push({ eventType: v.event.type, status: "rejected" });
               continue;
             }

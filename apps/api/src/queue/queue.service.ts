@@ -36,6 +36,10 @@ export class QueueService implements OnModuleInit, OnModuleDestroy {
     const { PlayersService } = await import("../players/players.service.js");
     this.processor = this.moduleRef.get(ProcessorService, { strict: false });
     this.players = this.moduleRef.get(PlayersService, { strict: false });
+    const { JourneysService } = await import("../automation/journeys.service.js");
+    const { TeamsService } = await import("../automation/teams.service.js");
+    this.journeysSvc = this.moduleRef.get(JourneysService, { strict: false });
+    this.teamsSvc = this.moduleRef.get(TeamsService, { strict: false });
     if (config.inlineQueue) return;
 
     this.connection = new Redis(config.redisUrl, { maxRetriesPerRequest: null });
@@ -53,6 +57,8 @@ export class QueueService implements OnModuleInit, OnModuleDestroy {
         TEMP_Q,
         async (job: Job) => {
           if (job.name === "sweep") return this.sweep();
+          if (job.name === "wa-dispatch") return this.dispatchMessages();
+          if (job.name === "automation") return this.runAutomation();
           if (job.name === "brand-reeval") return this.reevaluateBrandNow(job.data.tenantId, job.data.brandId);
           return this.reevaluate(job.data.tenantId, job.data.playerId);
         },
@@ -72,6 +78,9 @@ export class QueueService implements OnModuleInit, OnModuleDestroy {
     }
     // Demonstracao acelerada: varre a cada 1 min real (o tempo simulado anda rapido).
     await this.tempQ.upsertJobScheduler("sweep-5min", { every: isAccelerated() ? 60_000 : 5 * 60_000 }, { name: "sweep" });
+    // Despacho das mensagens na fila (regua, campanha, adiadas pelo silencio) para o gateway (wa-send).
+    await this.tempQ.upsertJobScheduler("automation-1min", { every: isAccelerated() ? 10_000 : 60_000 }, { name: "automation" });
+    await this.tempQ.upsertJobScheduler("wa-dispatch", { every: Number(process.env.WA_DISPATCH_EVERY_MS ?? 30_000) }, { name: "wa-dispatch" });
   }
 
   async onModuleDestroy() {
@@ -149,12 +158,34 @@ export class QueueService implements OnModuleInit, OnModuleDestroy {
     if (!out.playerId) return;
     await this.players.publishPlayer(out.tenantId, out.playerId, out.created, out.recompute);
     if (out.recompute?.nextEvalAt) await this.scheduleEval(out.tenantId, out.playerId, out.recompute.nextEvalAt);
+    // Equipes (roleta no cadastro, passagem no 1o deposito) e reguas: falha aqui nunca desfaz o evento ja processado.
+    const firstDeposit = !!out.recompute && out.recompute.depositCountBefore === 0 && out.recompute.depositCount >= 1;
+    const created = out.created && (out.events ?? []).some((e) => e.type === "cadastro");
+    await this.teams().autoAssign(out.tenantId, out.playerId, { created, firstDeposit }).catch((e) => this.log.warn(`equipes: ${e.message}`));
+    await this.journeys().onProcessed(out).catch((e) => this.log.warn(`reguas: ${e.message}`));
   }
 
   async reevaluate(tenantId: string, playerId: string) {
     const r = await this.players.reevaluate(tenantId, playerId);
     if (r?.nextEvalAt) await this.scheduleEval(tenantId, playerId, r.nextEvalAt);
+    await this.journeys().onReevaluated(tenantId, playerId, r).catch((e) => this.log.warn(`reguas: ${e.message}`));
     return r;
+  }
+
+  private journeysSvc: import("../automation/journeys.service.js").JourneysService | null = null;
+  private teamsSvc: import("../automation/teams.service.js").TeamsService | null = null;
+  private journeys() {
+    return this.journeysSvc!;
+  }
+  private teams() {
+    return this.teamsSvc!;
+  }
+
+  /** Reguas: execucoes cujo "esperar" venceu + campanhas agendadas. */
+  async runAutomation(): Promise<void> {
+    await this.journeys().runDueAll();
+    const { CampaignsService } = await import("../automation/campaigns.service.js");
+    await this.moduleRef.get(CampaignsService, { strict: false }).runScheduled();
   }
 
   /** Regras da casa mudaram: reavalia todos os jogadores dela agora (job imediato; inline nos testes). */
@@ -203,6 +234,11 @@ export class QueueService implements OnModuleInit, OnModuleDestroy {
       if (purged.length) this.log.log(`teste gratis: ${purged.length} tenant(s) vencido(s) apagado(s)`);
     }
     return n;
+  }
+
+  async dispatchMessages(): Promise<number> {
+    const { OutboundService } = await import("../automation/outbound.service.js");
+    return this.moduleRef.get(OutboundService, { strict: false }).dispatchAll();
   }
 
   async ping(): Promise<boolean> {

@@ -1,12 +1,13 @@
 "use client";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useTranslations } from "next-intl";
-import { useMemo, useState } from "react";
-import { AlertTriangle, CheckCircle2, Cloud, FlaskConical, Image as ImageIcon, MessageSquareText, Pencil, Plug, Plus, QrCode, ShieldAlert } from "lucide-react";
+import { useEffect, useMemo, useState } from "react";
+import { Activity, AlertTriangle, CheckCircle2, Cloud, FlaskConical, Image as ImageIcon, LogOut, MessageSquareText, Pencil, Plug, Plus, QrCode, RefreshCw, ShieldAlert } from "lucide-react";
+import { DAILY_LIMIT_CAP } from "@crm/shared/browser";
 import { ds, TEMPLATE_LANGS, TEMPLATE_VARS, type MessageTemplate, type TemplateLang, type WaAccount, type WaProvider } from "@/lib/data";
 import { useApp } from "@/components/providers";
 import { Modal, PageTitle, Skeleton, Toggle } from "@/components/ui";
-import { Field, Pill, QueryError, ReadOnlyNote, previewText, useBrandFilter, type Tone } from "@/components/p2";
+import { Field, Pill, QueryError, ReadOnlyNote, Stat, previewText, useBrandFilter, type Tone } from "@/components/p2";
 import { dateTime, num, percent } from "@/lib/format";
 import { cn } from "@/lib/cn";
 
@@ -51,6 +52,21 @@ function Accounts() {
     await ds.updateWaAccount(a.id, { enabled });
     qc.invalidateQueries({ queryKey: ["wa-accounts"] });
   }
+  async function action(a: WaAccount, act: "connect" | "logout") {
+    await ds.waAccountAction(a.id, act);
+    qc.invalidateQueries({ queryKey: ["wa-accounts"] });
+  }
+
+  // Saude geral dos numeros: capacidade usada hoje, entrega/leitura medias e alertas.
+  const list = q.data ?? [];
+  const active = list.filter((a) => a.enabled);
+  const sent = active.reduce((s, a) => s + a.health.sentToday, 0);
+  const cap = active.reduce((s, a) => s + a.dailyLimit, 0);
+  const avg = (k: "deliveredRate" | "readRate") => {
+    const v = active.map((a) => a.health[k]).filter((x): x is number => x !== null);
+    return v.length ? v.reduce((s, x) => s + x, 0) / v.length : null;
+  };
+  const alerts = list.filter((a) => a.status === "restricted" || a.health.quality === "red").length;
 
   return (
     <div className="space-y-4">
@@ -62,6 +78,14 @@ function Accounts() {
       </div>
       {q.isLoading && <Skeleton className="h-40" />}
       {q.error && <QueryError error={q.error} />}
+      {list.length > 0 && (
+        <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+          <Stat label={t("health.numbers")} value={`${active.length}/${list.length}`} sub={t("health.numbersSub")} />
+          <Stat label={t("health.capacity")} value={cap ? percent(sent / cap, locale, 0) : "—"} sub={`${num(sent, locale, chinese)} / ${num(cap, locale, chinese)}`} accent />
+          <Stat label={t("health.delivery")} value={percent(avg("deliveredRate"), locale, 0)} sub={`${t("read")} ${percent(avg("readRate"), locale, 0)}`} />
+          <Stat label={t("health.alerts")} value={<span className={alerts ? "text-red-300" : "text-emerald-400"}>{alerts}</span>} sub={alerts ? t("health.alertsSub") : t("health.allGood")} />
+        </div>
+      )}
       <div className="grid gap-4 md:grid-cols-2 2xl:grid-cols-3">
         {q.data?.map((a) => {
           const usage = a.dailyLimit ? Math.min(100, Math.round((a.health.sentToday / a.dailyLimit) * 100)) : 0;
@@ -113,6 +137,17 @@ function Accounts() {
                 </span>
                 <Toggle checked={a.enabled} onChange={(v) => toggle(a, v)} label={<span className="text-xs text-muted">{t("enabled")}</span>} />
               </div>
+              {a.provider.startsWith("plugin:") && a.status === "pending" && manage && <QrBox accountId={a.id} />}
+              {a.provider.startsWith("plugin:") && manage && (
+                <div className="flex gap-2">
+                  <button className="btn-ghost flex-1 px-2 py-1.5 text-xs" onClick={() => action(a, "connect")}>
+                    <RefreshCw size={13} /> {t("qr.newQr")}
+                  </button>
+                  <button className="btn-ghost flex-1 px-2 py-1.5 text-xs" onClick={() => action(a, "logout")}>
+                    <LogOut size={13} /> {t("qr.logout")}
+                  </button>
+                </div>
+              )}
               {a.riskAcceptedAt && (
                 <p className="text-[11px] text-muted">
                   {t("riskAcceptedAt")} {dateTime(a.riskAcceptedAt, locale)}
@@ -130,6 +165,37 @@ function Accounts() {
       </div>
 
       <ConnectModal open={open} onClose={() => setOpen(false)} defaultBrand={brandId ?? brands[0]?.id ?? ""} />
+    </div>
+  );
+}
+
+/** QR do conector: chega so para quem tem settings.manage, expira em ~60 s e nunca e gravado. */
+function QrBox({ accountId }: { accountId: string }) {
+  const t = useTranslations("wa.qr");
+  const q = useQuery({ queryKey: ["wa-qr", accountId], queryFn: () => ds.waQr(accountId), refetchInterval: 5000, staleTime: 0 });
+  const [now, setNow] = useState(() => Date.now());
+  useEffect(() => {
+    const i = setInterval(() => setNow(Date.now()), 1000);
+    return () => clearInterval(i);
+  }, []);
+  const left = q.data?.expiresAt ? Math.max(0, Math.round((Date.parse(q.data.expiresAt) - now) / 1000)) : null;
+  return (
+    <div className="flex items-center gap-4 rounded-2xl border border-yellow-500/30 bg-yellow-500/5 p-3">
+      <div className="flex h-28 w-28 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-white">
+        {q.data?.image ? (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img src={q.data.image} alt={t("scanAlt")} className="h-full w-full" />
+        ) : (
+          <QrCode size={36} className="text-black/30" />
+        )}
+      </div>
+      <div className="min-w-0 text-xs">
+        <div className="flex items-center gap-1.5 font-semibold text-yellow-200">
+          <Activity size={13} /> {t("scanTitle")}
+        </div>
+        <p className="mt-1 text-muted">{t("scanText")}</p>
+        {left !== null && <p className="mt-1 font-mono text-[11px] text-yellow-200">{t("expiresIn", { s: left })}</p>}
+      </div>
     </div>
   );
 }
@@ -221,7 +287,7 @@ function ConnectModal({ open, onClose, defaultBrand }: { open: boolean; onClose:
             <input className="input font-mono" value={form.phoneNumber} onChange={(e) => setForm({ ...form, phoneNumber: e.target.value })} required pattern="^\+\d{6,15}$" placeholder="+5511999990000" />
           </Field>
           <Field label={t("dailyLimit")} hint={t("dailyLimitHint")}>
-            <input className="input" type="number" min={1} max={100000} value={form.dailyLimit} onChange={(e) => setForm({ ...form, dailyLimit: Number(e.target.value) })} />
+            <input className="input" type="number" min={1} max={kind === "qr" ? DAILY_LIMIT_CAP.plugin : DAILY_LIMIT_CAP.cloud} value={form.dailyLimit} onChange={(e) => setForm({ ...form, dailyLimit: Number(e.target.value) })} />
           </Field>
         </div>
 

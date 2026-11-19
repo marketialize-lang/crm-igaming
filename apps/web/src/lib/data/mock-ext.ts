@@ -20,6 +20,7 @@ import {
   type Team,
   type TeamKind,
   type WaAccount,
+  PREMIUM_MODULES,
 } from "./types";
 
 type Ext = Pick<
@@ -33,6 +34,8 @@ type Ext = Pick<
   | "listWaAccounts"
   | "createWaAccount"
   | "updateWaAccount"
+  | "waAccountAction"
+  | "waQr"
   | "listTemplates"
   | "saveTemplate"
   | "listBonuses"
@@ -85,7 +88,7 @@ function planState(): { plan: LicenseStatus["plan"]; start: number } {
   const start = Number(localStorage.getItem(TRIAL_START_KEY) ?? Date.now() - 2 * DAY);
   return { plan, start };
 }
-const ALL_MODULES = ["core", "whatsapp", "journeys", "influencers", "money_layer", "teams_commission", "ai_translation", "quality"];
+const ALL_MODULES = [...PREMIUM_MODULES];
 
 function licenseStatus(brandsUsed: number): LicenseStatus {
   const { plan, start } = planState();
@@ -96,10 +99,35 @@ function licenseStatus(brandsUsed: number): LicenseStatus {
     sales: { email: "vendas@crm.example", whatsapp: "+5511999990000", url: "https://crm.example/comprar" },
   };
   if (plan === "licensed")
-    return { ...base, plan, trialEndsAt: null, daysLeft: null, readOnly: false, brandsLimit: 5, modules: ALL_MODULES.map((k, i) => ({ key: k, active: i < 5 })), validUntil: null, updatesUntil: iso(Date.now() + 340 * DAY), licensee: "Golden Group Ltd.", licenseId: "LIC-2026-00017" };
+    return { ...base, plan, trialEndsAt: null, daysLeft: null, readOnly: false, brandsLimit: 5, modules: ALL_MODULES.map((k, i) => ({ key: k, active: i < 3 })), validUntil: null, updatesUntil: iso(Date.now() + 340 * DAY), licensee: "Golden Group Ltd.", licenseId: "LIC-2026-00017" };
   if (plan === "expired")
-    return { ...base, plan, trialEndsAt: iso(Date.now() - DAY), daysLeft: 0, readOnly: true, brandsLimit: 3, modules: ALL_MODULES.map((k) => ({ key: k, active: true })), validUntil: iso(Date.now() - DAY), updatesUntil: null, licensee: null, licenseId: null };
-  return { ...base, plan, trialEndsAt: iso(ends), daysLeft: Math.max(1, daysLeft), readOnly: false, brandsLimit: 3, modules: ALL_MODULES.map((k) => ({ key: k, active: true })), validUntil: iso(ends), updatesUntil: null, licensee: null, licenseId: null };
+    return { ...base, plan, trialEndsAt: iso(Date.now() - DAY), daysLeft: 0, readOnly: true, brandsLimit: 3, modules: ALL_MODULES.map((k) => ({ key: k, active: true })), validUntil: iso(Date.now() - DAY), updatesUntil: null, licensee: null, licenseId: null, purgeAt: iso(Date.now() + 6 * DAY) };
+  return { ...base, plan, trialEndsAt: iso(ends), daysLeft: Math.max(1, daysLeft), readOnly: false, brandsLimit: 3, modules: ALL_MODULES.map((k) => ({ key: k, active: true })), validUntil: iso(ends), updatesUntil: null, licensee: null, licenseId: null, purgeAt: null };
+}
+
+// QR ficticio (so demonstracao): padrao em SVG, nao e um QR valido.
+let qrSeed = Date.now();
+function fakeQr(seed: string): string {
+  let h = 2166136261;
+  for (const ch of seed) h = Math.imul(h ^ ch.charCodeAt(0), 16777619);
+  const N = 29;
+  let cells = "";
+  for (let y = 0; y < N; y++)
+    for (let x = 0; x < N; x++) {
+      const finder = (x < 7 && y < 7) || (x >= N - 7 && y < 7) || (x < 7 && y >= N - 7);
+      let on: boolean;
+      if (finder) {
+        const fx = x >= N - 7 ? x - (N - 7) : x;
+        const fy = y >= N - 7 ? y - (N - 7) : y;
+        on = fx === 0 || fx === 6 || fy === 0 || fy === 6 || (fx >= 2 && fx <= 4 && fy >= 2 && fy <= 4);
+      } else {
+        h = Math.imul(h ^ (x * 31 + y), 16777619);
+        on = (h >>> 7) % 2 === 0;
+      }
+      if (on) cells += `<rect x="${x}" y="${y}" width="1" height="1"/>`;
+    }
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-2 -2 ${N + 4} ${N + 4}" shape-rendering="crispEdges"><rect x="-2" y="-2" width="${N + 4}" height="${N + 4}" fill="#fff"/><g fill="#000">${cells}</g></svg>`;
+  return `data:image/svg+xml;base64,${btoa(svg)}`;
 }
 
 let pendingSignup: (SignupInput & { code: string }) | null = null;
@@ -119,6 +147,11 @@ function seedWa(brands: Brand[], agents: { id: string }[]): WaAccount[] {
       status: i === 1 ? "restricted" : "connected", health: { sentToday: 96 + i * 12, deliveredRate: 0.95, readRate: 0.66, replyRate: 0.21, quality: i === 1 ? "red" : "green", tier: null, lastError: i === 1 ? "Número restringido pela Meta — marketing da casa pausado" : null }, riskAcceptedAt: null, createdAt: iso(Date.now() - 20 * DAY),
     });
   });
+  if (brands[0])
+    out.push({
+      id: id("wa"), brandId: brands[0].id, provider: "plugin:whatsapp-qr", label: `${brands[0].name} · VIP (QR)`, phoneNumber: "+5511400030" + "0", enabled: true, dailyLimit: 200, agentIds: [agents[0]!.id],
+      status: "pending", health: { sentToday: 0, deliveredRate: null, readRate: null, replyRate: null, quality: null, tier: null, lastError: null }, riskAcceptedAt: iso(Date.now() - 3 * HOUR), createdAt: iso(Date.now() - 3 * HOUR),
+    });
   return out;
 }
 
@@ -277,12 +310,13 @@ export function mockExtensions(ctx: MockCtx): Ext {
 
     async signup(input) {
       await wait(500);
-      if (!input.acceptTerms) throw new ApiRequestError(400, "terms", "Aceite os termos");
+      if (!input.acceptTerms || !input.acknowledgeHostedData) throw new ApiRequestError(400, "terms", "Aceite os termos");
       if (input.password.length < 10) throw new ApiRequestError(400, "weak_password", "A senha precisa ter pelo menos 10 caracteres");
       pendingSignup = { ...input, code: String(Math.floor(100000 + Math.random() * 900000)) };
-      return { email: input.email, resendInSec: 60, devCode: pendingSignup.code };
+      return { email: input.email, resendInSec: 60, devCode: pendingSignup.code, expiresInMinutes: 15 };
     },
-    async verifySignup(email, code) {
+    async verifySignup(input, code) {
+      const email = input.email;
       await wait(400);
       if (!pendingSignup || pendingSignup.email !== email || pendingSignup.code !== code.trim()) throw new ApiRequestError(400, "invalid_code", "Código inválido ou expirado");
       const base = ctx.getMe();
@@ -290,10 +324,15 @@ export function mockExtensions(ctx: MockCtx): Ext {
       localStorage.setItem(PLAN_KEY, "trial");
       localStorage.setItem(TRIAL_START_KEY, String(Date.now()));
       ctx.setSession(u);
+      const connect = pendingSignup.dataMode === "connect";
       pendingSignup = null;
-      return u;
+      const key = () => Array.from(crypto.getRandomValues(new Uint8Array(18)), (b) => "abcdefghijklmnopqrstuvwxyz0123456789"[b % 36]).join("");
+      return connect
+        ? { user: u, apiKey: { publicKey: `brk_live_${key().slice(0, 24)}`, secret: key() + key(), webhookUrl: `${window.location.origin}/api/v1/events` } }
+        : { user: u, sampleEvents: 1240 };
     },
-    async resendSignupCode(email) {
+    async resendSignupCode(input) {
+      const email = input.email;
       await wait(300);
       if (!pendingSignup || pendingSignup.email !== email) throw new ApiRequestError(400, "no_signup", "Cadastro não encontrado");
       pendingSignup.code = String(Math.floor(100000 + Math.random() * 900000));
@@ -305,7 +344,7 @@ export function mockExtensions(ctx: MockCtx): Ext {
     },
     async uploadLicense(content) {
       await wait(500);
-      if (!content.includes("LICENSE") && !content.trim().startsWith("{")) throw new ApiRequestError(400, "invalid_license", "Arquivo de licença inválido ou assinatura não confere");
+      if (content.trim().length < 20 || !content.includes(".")) throw new ApiRequestError(400, "invalid_license", "Arquivo de licença inválido ou assinatura não confere");
       localStorage.setItem(PLAN_KEY, "licensed");
       return licenseStatus(ctx.brands.length);
     },
@@ -337,6 +376,24 @@ export function mockExtensions(ctx: MockCtx): Ext {
       return structuredClone(a);
     },
 
+    async waAccountAction(aid, action) {
+      init();
+      ro();
+      await wait(250);
+      const a = wa!.find((x) => x.id === aid);
+      if (!a) throw new ApiRequestError(404, "not_found", "Conta não encontrada");
+      a.status = action === "connect" ? "pending" : "disconnected";
+      qrSeed = Date.now();
+      return structuredClone(a);
+    },
+    async waQr(aid) {
+      init();
+      await wait(120);
+      const a = wa!.find((x) => x.id === aid);
+      if (!a || a.status !== "pending" || !a.provider.startsWith("plugin:")) return { image: null, expiresAt: null };
+      const slot = Math.floor((Date.now() - qrSeed) / 60_000);
+      return { image: fakeQr(aid + slot), expiresAt: iso(qrSeed + (slot + 1) * 60_000) };
+    },
     async listTemplates(brandId) {
       await wait();
       return structuredClone(byBrand(templates, brandId));
@@ -425,6 +482,7 @@ export function mockExtensions(ctx: MockCtx): Ext {
       return structuredClone(byBrand(campaigns!, brandId));
     },
     async estimateAudience({ brandId, temperatures, source }) {
+      ctx.ensureSeed();
       await wait(150);
       const size = ctx
         .cards()
@@ -461,7 +519,15 @@ export function mockExtensions(ctx: MockCtx): Ext {
     async playerConversation(playerId) {
       init();
       await wait(80);
-      const c = conv!.convs.find((x) => x.playerId === playerId) ?? null;
+      let c = conv!.convs.find((x) => x.playerId === playerId) ?? null;
+      // Demonstracao: todo jogador com consentimento recebeu a mensagem automatica de boas-vindas (janela de 24h fechada).
+      const card = c ? null : ctx.cards().find((x) => x.id === playerId);
+      if (card) {
+        const at = Date.parse(card.registeredAt ?? new Date().toISOString()) + 10 * 60_000;
+        c = { id: id("cv"), brandId: card.brandId, playerId: card.id, playerName: card.name, phoneMasked: card.phoneMasked, temperature: card.temperature, team: card.depositCount > 0 ? "retention" : "conversion", assignee: null, accountLabel: "Oficial", lastMessageAt: iso(at), lastText: "Oi! Bem-vindo, separamos um bônus para o seu 1º depósito 🎁", unread: 0, status: "open", windowOpenUntil: null };
+        conv!.convs.push(c);
+        conv!.msgs.set(c.id, [{ id: id("m"), direction: "out", text: c.lastText, at: c.lastMessageAt, status: "read", author: null, auto: true }]);
+      }
       return { conversation: c ? structuredClone(c) : null, messages: c ? structuredClone(conv!.msgs.get(c.id) ?? []) : [] };
     },
     async sendMessage(cid, text) {

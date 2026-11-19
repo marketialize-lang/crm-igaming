@@ -1,6 +1,9 @@
 // Confere: (1) os 3 idiomas tem as mesmas chaves; (2) toda chave usada no codigo existe.
 import { readFileSync, readdirSync, statSync } from "node:fs";
-import { join } from "node:path";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
+// Funciona de qualquer pasta (raiz do monorepo ou apps/web).
+process.chdir(join(dirname(fileURLToPath(import.meta.url)), ".."));
 const langs = ["pt-BR", "en", "zh-CN"];
 const flat = (o, p = "") => Object.entries(o).flatMap(([k, v]) => (v && typeof v === "object" ? flat(v, p + k + ".") : [p + k]));
 const keys = Object.fromEntries(langs.map((l) => [l, new Set(flat(JSON.parse(readFileSync(`messages/${l}.json`, "utf8"))))]));
@@ -17,6 +20,11 @@ for (const file of walk("src")) {
     for (const m of src.matchAll(new RegExp(`\\b${v}\\(\\s*"([\\w.]+)"`, "g"))) {
       const full = ns ? `${ns}.${m[1]}` : m[1];
       if (!keys["pt-BR"].has(full) && ![...keys["pt-BR"]].some((k) => k.startsWith(full + "."))) (errors++, console.log(`${file}: chave inexistente ${full}`));
+    }
+    // chaves dinamicas t(`grupo.${x}`): o grupo precisa existir
+    for (const m of src.matchAll(new RegExp(`\\b${v}\\(\\s*\x60([\\w.]+)\\.\\$\\{`, "g"))) {
+      const full = ns ? `${ns}.${m[1]}` : m[1];
+      if (![...keys["pt-BR"]].some((k) => k.startsWith(full + "."))) (errors++, console.log(`${file}: grupo de chaves inexistente ${full}`));
     }
   }
   }

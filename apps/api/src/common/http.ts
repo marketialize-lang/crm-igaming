@@ -1,5 +1,5 @@
 import { HttpException, HttpStatus } from "@nestjs/common";
-import type { ZodSchema } from "zod";
+import type { ZodTypeAny, output } from "zod";
 
 /** Erro no formato ApiError: { error: { code, message, details? } } */
 export class ApiException extends HttpException {
@@ -12,7 +12,7 @@ export const notFound = (what = "recurso") => new ApiException(HttpStatus.NOT_FO
 export const forbidden = (msg = "sem permissao") => new ApiException(HttpStatus.FORBIDDEN, "forbidden", msg);
 export const badRequest = (msg: string, details?: unknown) => new ApiException(HttpStatus.BAD_REQUEST, "bad_request", msg, details);
 
-export function parseBody<T>(schema: ZodSchema<T>, body: unknown): T {
+export function parseBody<S extends ZodTypeAny>(schema: S, body: unknown): output<S> {
   const r = schema.safeParse(body);
   if (!r.success) throw badRequest("dados invalidos", r.error.flatten());
   return r.data;

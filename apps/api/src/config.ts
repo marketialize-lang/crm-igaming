@@ -39,7 +39,17 @@ export const config = {
   licensePublicKeyOverride: isProd ? "" : (process.env.LICENSE_PUBLIC_KEY ?? ""),
   trialDays: Number(process.env.TRIAL_DAYS ?? 7),
   /** Dias de somente leitura + exportacao depois do fim do teste, antes da exclusao automatica. */
-  trialGraceDays: Number(process.env.TRIAL_GRACE_DAYS ?? 7),
+  trialGraceDays: Number(process.env.TRIAL_GRACE_DAYS ?? process.env.TRIAL_RETENTION_DAYS ?? 7),
+  /** Segredo entre a API e o trial-feeder (rotas /internal/trial/*). Vazio = rotas desligadas. */
+  trialFeederToken: process.env.TRIAL_FEEDER_TOKEN ?? "",
+  /** Teto de testes novos (verificados) por dia na instancia. */
+  trialMaxSignupsPerDay: Number(process.env.TRIAL_MAX_SIGNUPS_PER_DAY ?? 50),
+  trialMaxUsers: Number(process.env.TRIAL_MAX_USERS ?? 5),
+  trialMaxPlayers: Number(process.env.TRIAL_MAX_PLAYERS ?? 20_000),
+  /** Hora UTC da tarefa diaria do janitor (modo --daemon). */
+  trialJanitorHour: Number(process.env.TRIAL_JANITOR_HOUR ?? 4),
+  /** Opcional: so este tenant ve o painel "Testes gratis" (senao, qualquer dono de tenant nao-teste da instancia hospedada). */
+  trialVendorTenantId: process.env.TRIAL_VENDOR_TENANT_ID ?? "",
   /** Casa de demonstracao (sem licenca): maximo de jogadores. */
   demoMaxPlayers: Number(process.env.DEMO_MAX_PLAYERS ?? 2000),
   /** Envio de e-mail: smtp | log (so mostra no log; dev) | memory (testes). */

@@ -47,6 +47,10 @@ export class RealtimeGateway implements OnGatewayInit, OnGatewayConnection, OnMo
       if (s.user.brandIds === "all") await client.join(`tenant:${s.user.tenantId}`);
       else await client.join(s.user.brandIds.map((b) => `brand:${b}`));
       if (s.user.permissions.includes("audit.read")) await client.join(`admins:${s.user.tenantId}`);
+      if (s.user.permissions.includes("settings.manage")) {
+        if (s.user.brandIds === "all") await client.join(`manage:tenant:${s.user.tenantId}`);
+        else await client.join(s.user.brandIds.map((b) => `manage:brand:${b}`));
+      }
       await client.join([`session:${s.sessionId}`, `user:${s.user.id}`]);
     } catch (e) {
       this.log.warn(`conexao ws recusada: ${(e as Error).message}`);

@@ -34,8 +34,17 @@ import { OutboundService } from "./automation/outbound.service.js";
 import { LicenseService } from "./license/license.service.js";
 import { PlanGuard } from "./license/plan.guard.js";
 import { SignupService } from "./license/signup.service.js";
-import { LicenseController, SignupController } from "./license/license.controller.js";
+import { InternalTrialController, LicenseController, SignupController, TrialController, VendorTrialsController } from "./license/license.controller.js";
+import { TrialService } from "./license/trial.service.js";
 import { MailService } from "./common/mail.service.js";
+import { BonusController, BonusService } from "./automation/bonus.service.js";
+import { WaBusService } from "./whatsapp/wa-bus.service.js";
+import { WaEventsService } from "./whatsapp/wa-events.service.js";
+import { WaService } from "./whatsapp/wa.service.js";
+import { WaController } from "./whatsapp/wa.controller.js";
+import { JourneysController, JourneysService } from "./automation/journeys.service.js";
+import { TeamsController, TeamsService } from "./automation/teams.service.js";
+import { CampaignsController, CampaignsService } from "./automation/campaigns.service.js";
 
 @Module({
   imports: [ThrottlerModule.forRoot([{ name: "default", ttl: 60_000, limit: Number(process.env.API_RATE_PER_MINUTE ?? 1200) }])],
@@ -53,6 +62,14 @@ import { MailService } from "./common/mail.service.js";
     RedirectController,
     LicenseController,
     SignupController,
+    TrialController,
+    InternalTrialController,
+    VendorTrialsController,
+    BonusController,
+    WaController,
+    JourneysController,
+    TeamsController,
+    CampaignsController,
   ],
   providers: [
     DbService,
@@ -76,7 +93,15 @@ import { MailService } from "./common/mail.service.js";
     OutboundService,
     LicenseService,
     SignupService,
+    TrialService,
     MailService,
+    BonusService,
+    WaBusService,
+    WaEventsService,
+    WaService,
+    JourneysService,
+    TeamsService,
+    CampaignsService,
     { provide: APP_GUARD, useClass: ThrottlerGuard },
     { provide: APP_GUARD, useClass: AuthGuard },
     { provide: APP_GUARD, useClass: PlanGuard },

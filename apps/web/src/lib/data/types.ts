@@ -99,14 +99,18 @@ export interface DataSource {
   changePassword(currentPassword: string, newPassword: string): Promise<void>;
   // teste gratis e licenca
   signup(input: SignupInput): Promise<SignupStarted>;
-  verifySignup(email: string, code: string): Promise<SessionUser>;
-  resendSignupCode(email: string): Promise<SignupStarted>;
+  verifySignup(input: SignupInput, code: string): Promise<SignupVerified>;
+  resendSignupCode(input: SignupInput): Promise<SignupStarted>;
   license(): Promise<LicenseStatus>;
   uploadLicense(content: string): Promise<LicenseStatus>;
   // fase 2
   listWaAccounts(brandId?: string): Promise<WaAccount[]>;
   createWaAccount(input: WaAccountInput): Promise<WaAccount>;
   updateWaAccount(id: string, patch: Partial<Pick<WaAccount, "label" | "enabled" | "dailyLimit" | "agentIds">>): Promise<WaAccount>;
+  /** Plugin QR: gerar novo QR / desconectar e apagar a sessao (comandos account.connect / account.logout). */
+  waAccountAction(id: string, action: "connect" | "logout"): Promise<WaAccount>;
+  /** QR atual (so settings.manage; expira em ~60 s; nunca gravado). image = data:image/png;base64,... */
+  waQr(id: string): Promise<{ image: string | null; expiresAt: string | null }>;
   listTemplates(brandId?: string): Promise<MessageTemplate[]>;
   saveTemplate(t: Omit<MessageTemplate, "id" | "updatedAt" | "status"> & { id?: string }): Promise<MessageTemplate>;
   listBonuses(brandId?: string): Promise<Bonus[]>;
@@ -131,7 +135,8 @@ export interface DataSource {
 }
 
 // ---------------------------------------------------------------------------
-// Teste gratis de 7 dias e licenca (endpoints do B1: POST /signup, /signup/verify, /signup/resend; GET /license; POST /license/file)
+// Teste gratis de 7 dias e licenca (endpoints do B1: POST /signup, POST /signup/verify, GET /signup/notice,
+// GET /plan/status, POST /license { key }). O adaptador em api.ts converte para os formatos abaixo.
 // ---------------------------------------------------------------------------
 export interface SignupInput {
   company: string;
@@ -144,6 +149,14 @@ export interface SignupInput {
   locale: Locale;
   dataMode: "sample" | "connect"; // "dados de exemplo" ou "conectar minha casa"
   acceptTerms: boolean;
+  /** Ciente de que, no teste hospedado, os dados ficam no servidor do fornecedor (exigido pela API). */
+  acknowledgeHostedData: boolean;
+}
+export interface SignupVerified {
+  user: SessionUser;
+  /** "Conectar minha casa": chave criada no cadastro (segredo mostrado uma unica vez). */
+  apiKey?: { publicKey: string; secret: string; webhookUrl: string };
+  sampleEvents?: number;
 }
 export interface SignupStarted {
   email: string;
@@ -151,13 +164,18 @@ export interface SignupStarted {
   resendInSec: number;
   /** So no modo demonstracao: o codigo aparece na tela (nunca em producao). */
   devCode?: string;
+  /** Validade do codigo em minutos. */
+  expiresInMinutes?: number;
 }
 export interface LicenseModule {
   key: string;
   active: boolean;
 }
+/** Modulos premium (mesma lista da API: license-format.ts PREMIUM_MODULES). O nucleo (Kanban, WhatsApp, reguas, campanhas) vem sempre. */
+export const PREMIUM_MODULES = ["influencers_advanced", "money_layer", "team_commission", "ai_assist", "quality", "cross_brand"] as const;
 export interface LicenseStatus {
-  plan: "trial" | "licensed" | "expired";
+  /** demo = instalacao sem licenca (so casas de demonstracao). */
+  plan: "trial" | "licensed" | "expired" | "demo";
   trialEndsAt: string | null;
   daysLeft: number | null;
   readOnly: boolean;
@@ -169,6 +187,12 @@ export interface LicenseStatus {
   licensee: string | null;
   licenseId: string | null;
   sales: { email?: string; whatsapp?: string; url?: string };
+  /** Teste hospedado: quando os dados serao apagados (fim da carencia de somente leitura). */
+  purgeAt?: string | null;
+  /** Servidor proprio: ID desta instalacao (o dono envia ao fornecedor para receber a licenca). */
+  installationId?: string;
+  /** Licenca carregada mas invalida (assinatura, outra instalacao...). */
+  licenseError?: string | null;
 }
 
 // ---------------------------------------------------------------------------

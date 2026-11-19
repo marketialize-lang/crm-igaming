@@ -9,7 +9,9 @@ import { AuditService } from "../audit/audit.service.js";
 import { hashPassword } from "../auth/auth.service.js";
 import { RealtimeService } from "../realtime/realtime.service.js";
 import { CurrentUser, RequirePermission, type AuthedRequest } from "../auth/permissions.js";
-import { badRequest, forbidden, iso, notFound, parseBody } from "../common/http.js";
+import { ApiException, badRequest, forbidden, iso, notFound, parseBody } from "../common/http.js";
+import { HttpStatus } from "@nestjs/common";
+import { config } from "../config.js";
 
 export interface UserView {
   id: string;
@@ -84,6 +86,14 @@ export class UsersService {
     return this.db.withTenant(user.tenantId, async (tx) => {
       const exists = await this.db.rawRows(sql`select 1 from auth_user_by_email(${b.email})`);
       if (exists.length) throw badRequest("e-mail ja cadastrado");
+      // Teste gratis hospedado: limite de usuarios por tenant (docs/OPERACAO-TRIAL.md §4).
+      if (config.deploymentMode === "hosted_trial") {
+        const [p] = await this.db.rawRows<{ plan: string }>(sql`select plan from tenant_plan(${user.tenantId})`);
+        const c = await one(tx, sql`select count(*)::int as n from users where active`);
+        if (p?.plan === "trial" && (c?.n ?? 0) >= config.trialMaxUsers) {
+          throw new ApiException(HttpStatus.FORBIDDEN, "plan_user_limit", `o teste gratis permite ate ${config.trialMaxUsers} usuarios`, { maxUsers: config.trialMaxUsers });
+        }
+      }
       const r = await one(tx, sql`
         insert into users (tenant_id, name, email, password_hash, role, brand_ids, locale, must_change_password)
         values (${user.tenantId}, ${b.name}, ${b.email.toLowerCase()}, ${hash}, ${b.role},

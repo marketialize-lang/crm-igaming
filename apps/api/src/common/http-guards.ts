@@ -37,7 +37,8 @@ function err(res: Response, status: number, code: string, message: string) {
  */
 export function csrfGuard() {
   return (req: Request, res: Response, next: NextFunction) => {
-    if (!MUTATING.has(req.method) || req.path === INGEST_PATH || !req.path.startsWith("/api/")) return next();
+    // /api/v1/internal/*: servico-a-servico (Bearer), nunca publicado pelo proxy e sem cookie — fora do CSRF.
+    if (!MUTATING.has(req.method) || req.path === INGEST_PATH || !req.path.startsWith("/api/") || req.path.startsWith("/api/v1/internal/")) return next();
     const len = Number(req.headers["content-length"] ?? 0);
     const hasBody = len > 0 || !!req.headers["transfer-encoding"];
     if (hasBody && !req.is("application/json")) return err(res, 415, "unsupported_media_type", "envie o corpo como application/json");

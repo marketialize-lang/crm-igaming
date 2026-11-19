@@ -20,6 +20,7 @@ export function TrialBanner() {
   if (!license || license.plan === "licensed") return null;
   const contact = salesHref(license.sales);
   const expired = license.plan === "expired";
+  const demo = license.plan === "demo";
   const days = license.daysLeft ?? 0;
   const urgent = !expired && days <= 2;
 
@@ -37,13 +38,17 @@ export function TrialBanner() {
           <span className="text-red-200">
             <b>{t("expiredTitle")}</b> · {t("expiredText")}
           </span>
+        ) : demo ? (
+          <span>
+            <b className="text-accent">{t("demoTitle")}</b> · <span className="text-muted">{t("demoText")}</span>
+          </span>
         ) : (
           <span>
             <b className="font-display text-lg leading-none tracking-wide text-accent">{t("daysLeft", { days })}</b> <span className="text-muted">{t("trialText")}</span>
           </span>
         )}
       </div>
-      {!expired && (
+      {!expired && !demo && (
         <div className="hidden h-1.5 w-32 overflow-hidden rounded-full bg-white/10 sm:block" aria-hidden>
           <div className="h-full rounded-full bg-accent" style={{ width: `${Math.max(6, Math.min(100, (days / 7) * 100))}%` }} />
         </div>

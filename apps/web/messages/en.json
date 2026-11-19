@@ -206,7 +206,13 @@
     "notes": "Notes",
     "notePlaceholder": "Write a note for the team…",
     "addNote": "Save",
-    "timeline": "Timeline"
+    "timeline": "Timeline",
+    "tabs": {
+      "profile": "Profile",
+      "chat": "Conversation"
+    },
+    "noConversation": "No WhatsApp conversation with this player yet.",
+    "openInbox": "Open in Inbox →"
   },
   "timeline": {
     "cadastro": "Registration",
@@ -380,7 +386,9 @@
     "expiredText": "the dashboard is read-only. Your data is still here and you can export it.",
     "seeOptions": "See options",
     "talkToSales": "Talk to sales",
-    "buy": "Buy license"
+    "buy": "Buy license",
+    "demoTitle": "No license",
+    "demoText": "this installation only shows demo data. Upload your license to use it with your brand."
   },
   "signup": {
     "badge": "7 days free · no card",
@@ -435,8 +443,20 @@
       "invalid_code": "Invalid or expired code.",
       "email_taken": "An account with this email already exists. Please sign in.",
       "rate_limited": "Too many attempts. Please wait a moment and try again.",
-      "no_signup": "Sign-up not found. Please fill in your details again."
-    }
+      "no_signup": "Sign-up not found. Please fill in your details again.",
+      "disposable_email": "Please use a permanent company e-mail.",
+      "signup_ip_limit": "Too many sign-ups from this address today. Try again tomorrow.",
+      "signup_email_limit": "Too many codes for this e-mail. Try again later.",
+      "signup_domain_limit": "Too many trials for this company today. Please contact sales."
+    },
+    "hostedAck": "I understand that in the hosted trial the data is stored on the vendor's server. For real player data I can run the trial on my own server. After 7 days access becomes read-only for 7 more days, then everything is deleted.",
+    "keyTitle": "Your API key",
+    "keyText": "Use these details to connect your platform. The full guide is under Integrations.",
+    "keyPublic": "Public key",
+    "keySecret": "Secret",
+    "keyWebhook": "Event endpoint",
+    "keyOnce": "The secret is shown only now. Copy it and keep it safe — if you lose it, create a new key under Integrations.",
+    "keyContinue": "Copied, go to Integrations"
   },
   "license": {
     "unavailable": "License information is not available right now.",
@@ -444,7 +464,8 @@
     "planName": {
       "trial": "Free trial",
       "licensed": "Lifetime license",
-      "expired": "Trial ended"
+      "expired": "Trial ended",
+      "demo": "Demo"
     },
     "daysLeftShort": "days left",
     "brands": "Brands used",
@@ -457,16 +478,6 @@
     "modulesTitle": "Modules",
     "active": "active",
     "notIncluded": "not included",
-    "modules": {
-      "core": "Board, metrics and integrations",
-      "whatsapp": "Multi-account WhatsApp",
-      "journeys": "Journeys and campaigns",
-      "influencers": "Influencers and commissions",
-      "money_layer": "Money layer (risk, forecast)",
-      "teams_commission": "Teams and agent commission",
-      "ai_translation": "AI: translation and summaries",
-      "quality": "Conversation quality"
-    },
     "buyTitleA": "Own the system",
     "buyTitleB": "for good",
     "buyText": "Pay once and use it forever, on your server, under your brand. No monthly fees.",
@@ -482,7 +493,23 @@
     "chooseFile": "Choose .lic file",
     "ownerOnly": "Only the owner or an admin can upload the license.",
     "tooBig": "File too large to be a license.",
-    "uploaded": "License activated. Thank you!"
+    "uploaded": "License activated. Thank you!",
+    "licenseError": "The uploaded license is not valid",
+    "purgeAt": "This trial's data will be deleted on {date}. Export it first or activate your license.",
+    "included": "included",
+    "pastePh": "…or paste the license key here",
+    "activate": "Activate license",
+    "installationId": "Installation ID",
+    "installationHint": "Send this code to the vendor: the license is issued for this server.",
+    "modules": {
+      "core": "Core: board, metrics, integrations, WhatsApp, automation flows and campaigns",
+      "influencers_advanced": "Influencers: advanced commission and portal",
+      "money_layer": "Money layer: forecast, daily queue and bonus health",
+      "team_commission": "Commission per support agent",
+      "ai_assist": "AI: conversation translation and summaries",
+      "quality": "Support quality review",
+      "cross_brand": "Cross-brand view (same player across brands)"
+    }
   },
   "expired": {
     "titleA": "Your trial",
@@ -500,6 +527,458 @@
     "talkToSales": "Talk to sales",
     "export": "Export my data",
     "exportOwnerOnly": "Export is available to the owner and admins.",
-    "continueReadOnly": "Continue read-only"
+    "continueReadOnly": "Continue read-only",
+    "purgeAt": "Your data can be exported until {date}. After that it is deleted automatically."
+  },
+  "p2": {
+    "unavailable": "This feature is not available on the server yet. Update the system or contact support.",
+    "readOnly": "Read-only: your trial has ended. You can view and export, but not change anything or send messages."
+  },
+  "wa": {
+    "titleA": "WhatsApp",
+    "titleB": "accounts",
+    "subtitle": "Each brand's numbers, message templates and number health",
+    "tabs": {
+      "accounts": "Numbers",
+      "templates": "Message templates"
+    },
+    "accountsIntro": "Connect each brand's numbers. Protection rules (opt-out, quiet hours and per-person limit) apply to all of them and cannot be turned off.",
+    "connect": "Connect number",
+    "status": {
+      "connected": "Connected",
+      "pending": "Waiting",
+      "disconnected": "Disconnected",
+      "restricted": "Restricted"
+    },
+    "provider": {
+      "cloud": "Official API",
+      "simulated": "Simulated",
+      "plugin": "QR code"
+    },
+    "sentToday": "Sent today",
+    "delivered": "Delivered",
+    "read": "Read",
+    "replied": "Replied",
+    "quality": "Quality",
+    "qualityLevel": {
+      "green": "High",
+      "yellow": "Medium",
+      "red": "Low"
+    },
+    "enabled": "Active",
+    "riskAcceptedAt": "Risk terms accepted on",
+    "noAccounts": "No numbers connected yet.",
+    "rulesNote": "A restricted or banned number is never swapped for another: sending stops and the brand's marketing is paused until someone on the team resumes it. No number rotation and no tricks to avoid blocking.",
+    "health": {
+      "numbers": "Active numbers",
+      "numbersSub": "active / total",
+      "capacity": "Capacity used today",
+      "delivery": "Average delivery",
+      "alerts": "Alerts",
+      "alertsSub": "restricted or low-quality numbers",
+      "allGood": "all good"
+    },
+    "kind": {
+      "cloud": {
+        "title": "Official API (Cloud)",
+        "text": "Recommended. Meta-verified number, approved templates and the lowest blocking risk."
+      },
+      "simulated": {
+        "title": "Simulated",
+        "text": "For testing and training: nothing is actually sent."
+      },
+      "qr": {
+        "title": "QR code (plugin)",
+        "text": "Connects a regular WhatsApp. Unofficial: the number may be banned."
+      }
+    },
+    "brand": "Brand",
+    "label": "Number name",
+    "labelPh": "e.g. VIP support",
+    "phone": "Number (with country code)",
+    "phoneHint": "International format, e.g. +5511999990000",
+    "dailyLimit": "Daily limit",
+    "dailyLimitHint": "Maximum messages this number sends per day.",
+    "accessToken": "Access token",
+    "accessTokenHint": "Stored encrypted; never shown again.",
+    "cloudPolicy": "After connecting, register the webhook from the installation guide in your Meta app.",
+    "qr": {
+      "title": "Before connecting by QR code",
+      "r1": "This is not an official Meta integration: the number can be banned at any time.",
+      "r2": "Use a number dedicated to the brand, never a personal number.",
+      "r3": "The system does not rotate numbers or disguise messages to avoid blocking.",
+      "r4": "Limits and opt-out still apply; the maximum daily limit is lower.",
+      "accept": "I have read and accept the risks of the QR code connector (terms {v}).",
+      "mustAccept": "Accept the risk terms to connect by QR code.",
+      "newQr": "New QR code",
+      "logout": "Disconnect",
+      "scanAlt": "QR code to connect WhatsApp",
+      "scanTitle": "Scan with the number's phone",
+      "scanText": "WhatsApp → Linked devices → Link a device.",
+      "expiresIn": "Expires in {s}s"
+    },
+    "connectSubmit": "Connect",
+    "templatesIntro": "Templates used by automation flows and campaigns, in up to 3 languages. Each player gets their own language.",
+    "newTemplate": "New template",
+    "category": {
+      "marketing": "Marketing",
+      "utility": "Notice",
+      "service": "Support"
+    },
+    "tplStatus": {
+      "approved": "Approved",
+      "pending": "In review",
+      "rejected": "Rejected",
+      "local": "Internal only"
+    },
+    "edit": "Edit",
+    "nameRule": "Name: 3 to 60 lowercase letters, numbers or _ (e.g. welcome_bonus).",
+    "bodyRequired": "Write the text in at least one language.",
+    "editTemplate": "Edit template",
+    "tplName": "Name",
+    "tplCategory": "Type",
+    "allBrands": "All brands",
+    "bodyPh": "Hi '{nome}'! …",
+    "media": "Media",
+    "mediaType": {
+      "image": "Image",
+      "video": "Video",
+      "document": "Document"
+    },
+    "mediaUrl": "Media URL",
+    "button": "Button",
+    "buttonHint": "Opens the player's link ('{link}').",
+    "buttonPh": "e.g. Deposit",
+    "approvalNote": "Marketing and notice templates go through Meta approval before they can be used on the official API.",
+    "preview": "Preview"
+  },
+  "bonus": {
+    "titleA": "Bonus",
+    "titleB": "catalog",
+    "subtitle": "Offers that flows and campaigns can use — and how much each one brought back",
+    "new": "New bonus",
+    "editTitle": "Edit bonus",
+    "activeCount": "Active bonuses",
+    "offered": "Offered",
+    "offeredSub": "players who received it",
+    "depositedAfter": "Deposited after",
+    "revenue": "Deposits generated",
+    "revenueSub": "within 72h of the offer",
+    "conversion": "Conversion",
+    "creditNote": "The bonus is credited to the player's account by your own platform. This is the catalog, the code and the result of each offer.",
+    "showInactive": "Show inactive",
+    "noExpiry": "no expiry",
+    "edit": "Edit",
+    "empty": "No bonuses yet.",
+    "brand": "Brand",
+    "typeLabel": "Type",
+    "type": {
+      "deposit": "Deposit",
+      "cashback": "Cashback",
+      "free_spins": "Free spins",
+      "free_bet": "Free bet",
+      "other": "Other"
+    },
+    "name": "Name",
+    "namePh": "e.g. 100% first deposit",
+    "value": "Value",
+    "valueHint": "Shown in the message as '{bonus}'.",
+    "code": "Code",
+    "codeHint": "Shown in the message as '{codigo_bonus}'.",
+    "validUntil": "Valid until",
+    "active": "Active",
+    "rules": "Rules",
+    "rulesPh": "Minimum deposit, wagering, eligible games…"
+  },
+  "journeys": {
+    "titleA": "Automation",
+    "titleB": "flows",
+    "subtitle": "Trigger → wait → condition → action. Flows act on their own when a player's situation changes.",
+    "new": "New flow",
+    "editTitle": "Edit flow",
+    "tabs": {
+      "mine": "My flows",
+      "library": "Library"
+    },
+    "status": {
+      "active": "Active",
+      "paused": "Paused",
+      "draft": "Draft"
+    },
+    "entered": "Entered",
+    "converted": "Converted",
+    "revenue": "Deposits",
+    "edit": "Edit",
+    "pauseOne": "Pause",
+    "activate": "Activate",
+    "empty": "No flows yet. Start from the library.",
+    "useTemplate": "Use this template",
+    "name": "Flow name",
+    "namePh": "e.g. Win back cold players",
+    "triggerLabel": "When",
+    "trigger": {
+      "registered_no_deposit": "Registered, no deposit",
+      "deposit_pending": "Pending deposit",
+      "first_deposit": "Made the first deposit",
+      "temperature_changed": "Temperature changed",
+      "temperature_changed_to": "Became {temp}",
+      "rhythm_overdue": "Late for usual deposit",
+      "withdrawal_paid": "Withdrawal paid",
+      "birthday": "Birthday"
+    },
+    "kind": {
+      "wait": "Wait",
+      "condition": "Condition",
+      "send": "Send message",
+      "task": "Task",
+      "assign": "Hand to team",
+      "tag": "Tag"
+    },
+    "step": {
+      "waitFor": "Wait {d}",
+      "send": "Message",
+      "task": "Task"
+    },
+    "check": {
+      "deposited": "Deposited?",
+      "clicked": "Clicked the link?",
+      "replied": "Replied?",
+      "still_temperature": "Still at this temperature?",
+      "still_temperature_v": "Still {temp}?"
+    },
+    "branch": {
+      "yes": "Yes: leaves the flow (success)",
+      "no": "No: goes to the next step"
+    },
+    "team": {
+      "conversion": "Conversion team",
+      "retention": "Retention team"
+    },
+    "unit": {
+      "min": "minutes",
+      "h": "hours",
+      "d": "days"
+    },
+    "pickTemplate": "Choose a template…",
+    "notApproved": "in review",
+    "noBonus": "No bonus",
+    "taskPh": "e.g. Call the player",
+    "addStep": "Add step",
+    "removeStep": "Remove step",
+    "end": "End of flow",
+    "versions": "Versions",
+    "firstVersion": "When you save, this becomes version 1.",
+    "versionNote": "Each save creates a new version. Players already in the flow finish on the version they entered.",
+    "rulesNote": "Opt-out, quiet hours and the per-person message limit apply to every flow.",
+    "saveVersion": "Save new version",
+    "errors": {
+      "name": "Give the flow a name.",
+      "noSteps": "Add at least one step.",
+      "template": "Choose a template for each message step."
+    },
+    "pause": {
+      "button": "Pause all · {brand}",
+      "pausedTitle": "{brand}: everything paused",
+      "pausedText": "flows and campaigns stopped since {at} by {by}. Human support continues.",
+      "resume": "Resume",
+      "confirmTitle": "Pause everything?",
+      "confirmText": "All flows and campaigns of {brand} stop immediately (queued messages are not sent). Support through the inbox continues.",
+      "cancel": "Cancel",
+      "confirm": "Pause everything now"
+    },
+    "library": {
+      "pending_deposit": {
+        "name": "Pending deposit",
+        "text": "10 minutes after an unpaid deposit, offers help to complete it."
+      },
+      "welcome": {
+        "name": "Welcome, no deposit",
+        "text": "Sends the first-deposit bonus and, without a deposit in 24h, hands the player to the conversion team."
+      },
+      "second_deposit": {
+        "name": "Second deposit",
+        "text": "Two days after the first deposit, encourages the second — where most players are lost."
+      },
+      "warm": {
+        "name": "Cooling down (warm)",
+        "text": "When a player turns warm, sends a comeback offer and creates a call task if nothing changes."
+      },
+      "cold": {
+        "name": "Win back cold players",
+        "text": "Comeback offer for cold players and a tag to follow up."
+      },
+      "on_fire": {
+        "name": "On fire → VIP",
+        "text": "Hot players go to the retention team with VIP care."
+      },
+      "overdue": {
+        "name": "Off rhythm",
+        "text": "When the player passes their usual time between deposits, a reminder with an offer."
+      },
+      "withdrawal_paid": {
+        "name": "Withdrawal paid",
+        "text": "Confirms the withdrawal landed: builds trust and redeposits."
+      }
+    }
+  },
+  "campaigns": {
+    "titleA": "Campaigns",
+    "titleB": "and results",
+    "subtitle": "Broadcasts to a board column, with a control group to measure the money the campaign really brought in",
+    "new": "New campaign",
+    "empty": "No campaigns yet.",
+    "controlShort": "control {pct}%",
+    "status": {
+      "draft": "Draft",
+      "scheduled": "Scheduled",
+      "running": "Sending",
+      "done": "Done"
+    },
+    "kpi": {
+      "campaigns": "Campaigns",
+      "running": "{n} in progress",
+      "deposited": "Deposited",
+      "depositedSub": "after receiving a campaign",
+      "revenue": "Money generated",
+      "revenueSub": "deposits attributed to campaigns",
+      "roi": "Return",
+      "roiSub": "on {cost} in bonuses"
+    },
+    "col": {
+      "name": "Campaign",
+      "audience": "Audience",
+      "sent": "Sent",
+      "deposited": "Deposited",
+      "revenue": "Money",
+      "uplift": "Real effect"
+    },
+    "report": {
+      "title": "Campaign → money report",
+      "noData": "Scheduled for {at}. The report appears once sending starts.",
+      "funnel": {
+        "targeted": "Audience",
+        "delivered": "Delivered",
+        "read": "Read",
+        "clicked": "Clicked",
+        "deposited": "Deposited"
+      },
+      "treated": "Received it",
+      "depositedOf": "deposited (of {n})",
+      "control": "Control group",
+      "controlOf": "deposited without it (of {n})",
+      "revenue": "Deposits",
+      "bonusCost": "Bonus cost",
+      "extraDeposits": "Extra depositors",
+      "incremental": "Extra money",
+      "explain": "The control group receives nothing. The difference between the two groups ({uplift}% more) is the campaign's real effect — it does not count players who would have deposited anyway."
+    },
+    "wizard": {
+      "title": "New campaign",
+      "name": "Name",
+      "namePh": "e.g. Cold players · weekend",
+      "brand": "Brand",
+      "audience": "Audience (board columns)",
+      "anySource": "Any source",
+      "estimate": "≈ {n} players with consent",
+      "control": "Control group",
+      "controlHint": "{send} receive it · {hold} are held out for comparison",
+      "template": "Message template",
+      "pickTemplate": "Choose a template…",
+      "bonus": "Bonus",
+      "noBonus": "No bonus",
+      "when": "When to send",
+      "whenOpt": {
+        "now": "Now",
+        "later": "Schedule"
+      },
+      "rules": "Only players who gave consent receive it. Self-excluded players and anyone who opted out never do. Quiet hours and the daily per-person limit apply — messages outside allowed hours go out the next morning.",
+      "preview": "Preview",
+      "previewNote": "Each player gets it in their own language, with their name and code.",
+      "sendNow": "Send now",
+      "schedule": "Schedule",
+      "errors": {
+        "name": "Give the campaign a name.",
+        "audience": "Choose at least one column.",
+        "template": "Choose a message template.",
+        "when": "Choose a future date."
+      }
+    }
+  },
+  "inbox": {
+    "titleA": "Shared",
+    "titleB": "inbox",
+    "subtitle": "{n, plural, =0 {All caught up} =1 {1 unread message} other {# unread messages}} · WhatsApp from every brand, for the whole team",
+    "scope": {
+      "all": "All",
+      "mine": "Mine",
+      "unassigned": "Unassigned"
+    },
+    "allTeams": "All teams",
+    "team": {
+      "conversion": "Conversion",
+      "retention": "Retention"
+    },
+    "status": {
+      "open": "Open",
+      "closed": "Closed"
+    },
+    "noAssignee": "unassigned",
+    "empty": "No conversations here.",
+    "pick": "Choose a conversation on the left.",
+    "window": {
+      "open": "Window open",
+      "closed": "Window closed"
+    },
+    "windowClosed": "More than 24h since the player's last message: only an approved template can be sent (through flows or campaigns).",
+    "windowUntil": "Free replies allowed until {at}",
+    "composerPh": "Type your reply…",
+    "composerClosed": "24h window closed",
+    "send": "Send",
+    "auto": "automatic",
+    "optOut": "asked to stop",
+    "assignee": "Agent",
+    "openPlayer": "Open player profile",
+    "privacy": "The full number is only shown to users with permission, and every lookup is logged."
+  },
+  "teams": {
+    "titleA": "Teams",
+    "titleB": "and queues",
+    "subtitle": "Conversion handles players who have not deposited yet; retention handles players who already deposit",
+    "transfer": "Transfer portfolio",
+    "kind": {
+      "conversion": "Conversion",
+      "retention": "Retention"
+    },
+    "kindText": {
+      "conversion": "Registered without deposit and first-time depositors: the goal is the 1st and 2nd deposit.",
+      "retention": "Depositing players: keep their rhythm, win back those cooling down and look after VIPs."
+    },
+    "queue": "In queue",
+    "convertedToday": "Converted today",
+    "activeAgents": "Active agents",
+    "routing": "How new players are assigned",
+    "routingOpt": {
+      "round_robin": "Round robin",
+      "by_language": "By language",
+      "by_load": "By load"
+    },
+    "routingText": {
+      "round_robin": "One per agent, in turn.",
+      "by_language": "Goes to an agent who speaks the player's language.",
+      "by_load": "Goes to the agent with the smallest portfolio."
+    },
+    "agent": "Agent",
+    "languages": "Languages",
+    "portfolio": "Portfolio",
+    "contactedToday": "Contacts today",
+    "away": "away",
+    "transferText": "Use it when an agent goes on leave or leaves the company: their players move to another agent, with conversation history.",
+    "from": "From",
+    "to": "To",
+    "whichQueue": "Queue",
+    "bothQueues": "Both queues",
+    "transferSubmit": "Transfer",
+    "transferSame": "Choose two different agents.",
+    "transferDone": "{n} players transferred."
   }
 }

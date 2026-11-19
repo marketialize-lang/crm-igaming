@@ -1,0 +1,178 @@
+/**
+ * Operacao do teste gratis (docs/OPERACAO-TRIAL.md §8): /trial/signup + /trial/verify (sessao), rotas internas do
+ * trial-feeder, janitor (lembretes, expiracao, exclusao), painel do vendedor, limites e 1 teste por e-mail.
+ */
+import { after, before, describe, test } from "node:test";
+import assert from "node:assert/strict";
+import { setup, login, api, sendEvents, ago, uid, ownerQuery, type TestCtx } from "./helpers.js";
+
+process.env.DEPLOYMENT_MODE = "hosted_trial";
+process.env.MAIL_TRANSPORT = "memory";
+process.env.SIGNUP_PER_IP_PER_DAY = "50";
+process.env.SIGNUP_RATE_PER_MINUTE = "100";
+process.env.TRIAL_MAX_SIGNUPS_PER_DAY = "2";
+process.env.TRIAL_FEEDER_TOKEN = "token-do-alimentador-123456";
+process.env.TRIAL_MAX_USERS = "3";
+
+let ctx: TestCtx;
+let Mail: typeof import("../src/common/mail.service.js").MailService;
+let vendor: string;
+const FEED = { authorization: `Bearer ${process.env.TRIAL_FEEDER_TOKEN}` };
+
+async function post(path: string, body: unknown, headers: Record<string, string> = {}) {
+  const r = await fetch(`${ctx.url}${path}`, { method: "POST", headers: { "content-type": "application/json", "x-crm-request": "1", ...headers }, body: JSON.stringify(body) });
+  const t = await r.text();
+  return { status: r.status, body: t ? JSON.parse(t) : null, cookie: r.headers.get("set-cookie")?.split(";")[0] ?? null };
+}
+const lastMail = (to: string) => [...Mail.outbox].reverse().find((m) => m.to === to);
+const code = (to: string) => lastMail(to)!.text.match(/\d{6}/)![0];
+const form = (email: string, over: Record<string, unknown> = {}) => ({
+  name: "Maria Reyes", email, company: "Lucky Star PH", country: "PH", locale: "en", password: "senha-forte-12345", acceptTerms: true, ...over,
+});
+
+let trialA: { tenantId: string; brandId: string; cookie: string };
+
+before(async () => {
+  ctx = await setup();
+  Mail = (await import("../src/common/mail.service.js")).MailService;
+  const o = ctx.a.users.find((u) => u.role === "owner")!;
+  vendor = await login(ctx.url, o.email, o.password);
+});
+after(async () => ctx?.close());
+
+describe("operacao do teste gratis", () => {
+  test("/trial/signup (formato curto) + /trial/verify: casa com moeda/fuso do pais e sessao iniciada", async () => {
+    const email = "maria@luckystar.example";
+    const s = await post(`/trial/signup`, form(email));
+    assert.equal(s.status, 202);
+    const v = await post(`/trial/verify`, { email, code: code(email) });
+    assert.equal(v.status, 201);
+    assert.ok(v.cookie, "verify inicia a sessao");
+    const me = await api(ctx.url, v.cookie!, `/auth/me`);
+    assert.equal(me.body.email, email);
+    const brands = (await api(ctx.url, v.cookie!, `/brands`)).body;
+    assert.equal(brands[0].settings.currency, "PHP");
+    assert.equal(brands[0].settings.timezone, "Asia/Manila");
+    const st = (await api(ctx.url, v.cookie!, `/plan/status`)).body;
+    assert.equal(st.plan, "trial");
+    assert.equal(st.trialStatus, "active");
+    assert.equal(st.daysLeft, 7);
+    // Com o alimentador configurado, o historico fica com ele (sem dados gerados aqui).
+    const [b] = await ownerQuery(v.body.tenantId, `select sample_data, sample_seeded from brands where id = $1`, [v.body.brandId]);
+    assert.deepEqual(b, { sample_data: true, sample_seeded: false });
+    trialA = { tenantId: v.body.tenantId, brandId: v.body.brandId, cookie: v.cookie! };
+  });
+
+  test("rotas internas do alimentador: token obrigatorio; lista a casa com a chave de ingestao; marca seeded", async () => {
+    assert.equal((await fetch(`${ctx.url}/internal/trial/brands`)).status, 401);
+    assert.equal((await fetch(`${ctx.url}/internal/trial/brands`, { headers: { authorization: "Bearer errado-errado-errado" } })).status, 401);
+    const r = await fetch(`${ctx.url}/internal/trial/brands`, { headers: FEED });
+    assert.equal(r.status, 200);
+    const { brands } = (await r.json()) as any;
+    const b = brands.find((x: any) => x.brandId === trialA.brandId);
+    assert.equal(b.currency, "PHP");
+    assert.equal(b.seeded, false);
+    assert.ok(b.ingest.publicKey.startsWith("brk_live_"));
+    const ev = await sendEvents(ctx.url, b.ingest, { event_id: uid(), type: "cadastro", occurred_at: ago(5), player_id: uid("p"), name: "Exemplo" });
+    assert.equal(ev.body.results[0].status, "accepted");
+    // Sem X-CRM-Request (servico interno): aceito
+    const s = await fetch(`${ctx.url}/internal/trial/brands/${trialA.brandId}/seeded`, { method: "POST", headers: { ...FEED, "content-type": "application/json" }, body: "{}" });
+    assert.equal(s.status, 200);
+    const again = (await (await fetch(`${ctx.url}/internal/trial/brands`, { headers: FEED })).json()) as any;
+    assert.equal(again.brands.find((x: any) => x.brandId === trialA.brandId).seeded, true);
+  });
+
+  test("limite de usuarios do teste", async () => {
+    for (let i = 0; i < 2; i++) {
+      const r = await api(ctx.url, trialA.cookie, `/users`, { method: "POST", body: JSON.stringify({ name: `U${i}`, email: `u${i}@luckystar.example`, role: "agent", brandIds: "all" }) });
+      assert.equal(r.status, 201);
+    }
+    const r = await api(ctx.url, trialA.cookie, `/users`, { method: "POST", body: JSON.stringify({ name: "U9", email: "u9@luckystar.example", role: "agent", brandIds: "all" }) });
+    assert.equal(r.status, 403);
+    assert.equal(r.body.error.code, "plan_user_limit");
+  });
+
+  test("teto diario de testes novos na instancia", async () => {
+    const email = "b@segundo.example";
+    await post(`/trial/signup`, form(email, { country: "BR", locale: "pt-BR", company: "Segunda" }));
+    assert.equal((await post(`/trial/verify`, { email, code: code(email) })).status, 201);
+    const r = await post(`/trial/signup`, form("c@terceiro.example", { company: "Terceira" }));
+    assert.equal(r.status, 429);
+    assert.equal(r.body.error.code, "signup_daily_limit");
+    // libera o teto para os proximos testes
+    await ownerQuery(trialA.tenantId, `update signups set verified_at = verified_at - interval '2 days'`);
+  });
+
+  test("janitor: lembretes D5/D6 uma vez cada, expira (chaves e regua param), +7 dias reativa", async () => {
+    const { TrialService } = await import("../src/license/trial.service.js");
+    const trial = ctx.app.get(TrialService);
+    const key = (await (await fetch(`${ctx.url}/internal/trial/brands`, { headers: FEED })).json() as any).brands.find((x: any) => x.brandId === trialA.brandId).ingest;
+    const setEnd = (sqlInterval: string) => ownerQuery(trialA.tenantId, `update tenants set trial_ends_at = now() + interval '${sqlInterval}', purge_after = now() + interval '${sqlInterval}' + interval '7 days' where id = $1`, [trialA.tenantId]);
+    const email = "maria@luckystar.example";
+
+    await setEnd("36 hours");
+    assert.equal((await trial.runJanitor()).reminders5, 1);
+    assert.match(lastMail(email)!.subject, /2 days/);
+    assert.equal((await trial.runJanitor()).reminders5, 0, "idempotente");
+    await setEnd("12 hours");
+    assert.equal((await trial.runJanitor()).reminders6, 1);
+    assert.equal((await trial.runJanitor()).reminders6, 0);
+
+    await setEnd("-1 hour");
+    const s = await trial.runJanitor();
+    assert.equal(s.expired, 1);
+    assert.match(lastMail(email)!.subject, /ended/);
+    assert.equal((await trial.runJanitor()).expired, 0);
+    assert.equal((await sendEvents(ctx.url, key, { event_id: uid(), type: "cadastro", occurred_at: ago(1), player_id: uid("p") })).status, 401);
+    const [b] = await ownerQuery(trialA.tenantId, `select settings->'automation'->>'paused' as paused from brands where id = $1`, [trialA.brandId]);
+    assert.equal(b.paused, "true");
+    assert.equal((await api(ctx.url, trialA.cookie, `/plan/status`)).body.trialStatus, "expired");
+    // Fora da lista do alimentador
+    const feed = (await (await fetch(`${ctx.url}/internal/trial/brands`, { headers: FEED })).json()) as any;
+    assert.ok(!feed.brands.some((x: any) => x.brandId === trialA.brandId));
+
+    // Vendedor: so o dono do tenant licenciado
+    assert.equal((await api(ctx.url, trialA.cookie, `/vendor/trials`)).status, 403);
+    const list = (await api(ctx.url, vendor, `/vendor/trials`)).body;
+    const row = list.find((x: any) => x.tenantId === trialA.tenantId);
+    assert.equal(row.status, "expired");
+    assert.equal(row.email, email);
+    assert.equal(row.realBrandConnected, false);
+    const ext = await api(ctx.url, vendor, `/vendor/trials/${trialA.tenantId}/extend`, { method: "POST", body: JSON.stringify({ days: 7 }) });
+    assert.equal(ext.status, 200);
+    assert.equal((await api(ctx.url, trialA.cookie, `/plan/status`)).body.trialStatus, "active");
+    assert.equal((await sendEvents(ctx.url, key, { event_id: uid(), type: "cadastro", occurred_at: ago(1), player_id: uid("p") })).status, 202);
+    const [b2] = await ownerQuery(trialA.tenantId, `select settings->'automation'->>'paused' as paused from brands where id = $1`, [trialA.brandId]);
+    assert.equal(b2.paused, "false");
+  });
+
+  test("apagar agora + leads CSV + 1 teste por e-mail (mesmo depois de apagado)", async () => {
+    assert.equal((await api(ctx.url, vendor, `/vendor/trials/${trialA.tenantId}`, { method: "DELETE" })).status, 204);
+    const [n] = await ownerQuery(trialA.tenantId, `select count(*)::int as n from tenants where id = $1`, [trialA.tenantId]);
+    assert.equal(n.n, 0);
+    const csv = await api(ctx.url, vendor, `/vendor/trials/leads.csv`);
+    assert.equal(csv.status, 200);
+    assert.match(csv.body, /maria@luckystar\.example/);
+    assert.match(csv.body, /Lucky Star PH/);
+    const email = "maria@luckystar.example";
+    const before = Mail.outbox.length;
+    const r = await post(`/trial/signup`, form(email));
+    assert.equal(r.status, 202, "mesma resposta (sem enumeracao)");
+    assert.equal(Mail.outbox.length, before + 1);
+    assert.ok(!/\d{6}/.test(lastMail(email)!.text));
+    assert.match(lastMail(email)!.text, /already used/);
+  });
+
+  test("exclusao automatica pelo janitor apos a carencia", async () => {
+    const email = "d@quarto.example";
+    await post(`/trial/signup`, form(email, { company: "Quarta" }));
+    const v = await post(`/trial/verify`, { email, code: code(email) });
+    assert.equal(v.status, 201);
+    await ownerQuery(v.body.tenantId, `update tenants set trial_ends_at = now() - interval '8 days', purge_after = now() - interval '1 hour' where id = $1`, [v.body.tenantId]);
+    const { TrialService } = await import("../src/license/trial.service.js");
+    const s = await ctx.app.get(TrialService).runJanitor();
+    assert.ok(s.purged >= 1);
+    const [lead] = await ownerQuery(v.body.tenantId, `select purged_at from signups where tenant_id = $1`, [v.body.tenantId]);
+    assert.ok(lead.purged_at);
+  });
+});
