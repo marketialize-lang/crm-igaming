@@ -139,6 +139,7 @@ X-Signature: sha256=3b1f...e9
 | `saque_solicitado`（申请出款） | `transaction_id`、`amount`、`currency` | `method` |
 | `saque_pago`（出款成功） | `transaction_id` | `amount`、`currency` |
 | `saque_recusado`（出款拒绝） | `transaction_id` | `reason` |
+| `saque_cancelado`（会员自行取消出款） | `transaction_id` | `reason` |
 | `bonus_concedido`（发放彩金） | `bonus_grant_id`、`amount`、`currency` | `bonus_id`、`bonus_type` |
 | `bonus_cumprido`（流水完成） | `bonus_grant_id` | `converted_amount` |
 | `bonus_cancelado`（彩金取消） | `bonus_grant_id` | `reason` |

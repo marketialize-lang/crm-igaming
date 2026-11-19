@@ -48,7 +48,7 @@ export async function seed(
       await client.query(`select set_config('app.tenant_id', $1, true)`, [o.id]);
       await client.query(`delete from tenants where id = $1`, [o.id]);
     }
-    const t = await client.query(`insert into tenants (name, base_currency) values ($1, $2) returning id`, [tenantName, config.baseCurrency]);
+    const t = await client.query(`insert into tenants (name, base_currency, created_via) values ($1, $2, 'seed') returning id`, [tenantName, config.baseCurrency]);
     const tenantId: string = t.rows[0].id;
     await client.query(`select set_config('app.tenant_id', $1, true)`, [tenantId]);
 
@@ -88,7 +88,7 @@ export async function seed(
         chineseMetricsMode: false,
       });
       const r = await client.query(
-        `insert into brands (tenant_id, name, slug, settings) values ($1,$2,$3,$4::jsonb) returning id`,
+        `insert into brands (tenant_id, name, slug, settings, is_demo) values ($1,$2,$3,$4::jsonb,true) returning id`,
         [tenantId, b.name, slugify(b.name), JSON.stringify(settings)],
       );
       const brandId: string = r.rows[0].id;

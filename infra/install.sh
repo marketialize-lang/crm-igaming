@@ -11,6 +11,8 @@
 # Outras opcoes:
 #   --scale         processador de filas em conteiner separado (API com RUN_WORKERS=0)
 #   --demo          SO DEMONSTRACAO: relogio acelerado (DEMO_MODE=1), dados de demonstracao e simulador
+#   --whatsapp-qr   liga o plugin OPCIONAL de WhatsApp por QR Code (viola os termos do WhatsApp; leia o NOTICE)
+#   --trial         instancia de TESTE GRATIS do vendedor (perfil saas-trial; ver docs/OPERACAO-TRIAL.md)
 #
 # Seguro para rodar de novo: nao sobrescreve segredos do .env (sao gerados uma unica vez).
 set -euo pipefail
@@ -27,6 +29,8 @@ DOMAIN=""
 EMAIL=""
 SCALE=""
 DEMO=""
+WAQR=""
+TRIAL=""
 while [ $# -gt 0 ]; do
   case "$1" in
     --tunnel) TUNNEL="${2:?informe o token}"; MODE=tunnel; shift ;;
@@ -36,8 +40,10 @@ while [ $# -gt 0 ]; do
     --local) MODE=local ;;
     --scale) SCALE=1 ;;
     --demo) DEMO=1 ;;
+    --whatsapp-qr) WAQR=1 ;;
+    --trial) TRIAL=1 ;;
     --seed-demo) DEMO=1 ;; # compatibilidade: dados de demonstracao so existem no modo demonstracao
-    -h|--help) sed -n '2,17p' "$0"; exit 0 ;;
+    -h|--help) sed -n '2,19p' "$0"; exit 0 ;;
     *) echo "opcao desconhecida: $1 (use --help)"; exit 2 ;;
   esac
   shift
@@ -105,6 +111,23 @@ SCALE=0
 # SO DEMONSTRACAO: relogio acelerado (1440 = 1 dia simulado por minuto real). Nunca com dados reais.
 DEMO_MODE=0
 DEMO_CLOCK_SPEED=1440
+
+# WhatsApp: segredo do app da Meta (copie do painel de desenvolvedor da Meta) e token de verificacao do webhook
+META_APP_SECRET=
+WA_PLUGINS=
+PLUGIN_ENABLED=0
+
+# Teste gratis (so na instancia do vendedor: install.sh --trial) e e-mail
+TRIAL_MODE=0
+TRIAL_DAYS=7
+TRIAL_RETENTION_DAYS=7
+TRIAL_MAX_SIGNUPS_PER_DAY=50
+SMTP_HOST=
+SMTP_PORT=587
+SMTP_SECURE=0
+SMTP_USER=
+SMTP_PASSWORD=
+SMTP_FROM=
 ENV
   ok ".env criado"
 else
@@ -112,6 +135,13 @@ else
   # Instalacoes antigas: superusuario separado
   [ -n "$(getenv POSTGRES_SUPERUSER_PASSWORD)" ] || { setenv POSTGRES_SUPERUSER_PASSWORD "$(getenv OWNER_DB_PASSWORD)"; warn "Instalacao antiga: o banco ja existente mantem crm_owner como superusuario. Para separar, veja docs/INSTALACAO.md (secao Seguranca)."; }
 fi
+# Segredos que versoes novas precisam (gerados uma unica vez, tambem em instalacoes antigas)
+ensure_secret() { [ -n "$(getenv "$1")" ] || setenv "$1" "$2"; }
+ensure_secret META_VERIFY_TOKEN "$(randpw 24)"
+ensure_secret GATEWAY_INTERNAL_TOKEN "$(randpw 32)"
+ensure_secret WA_PLUGIN_QR_SECRET "$(randpw 32)"
+ensure_secret PLUGIN_SESSION_KEY "$(rand 32)"
+ensure_secret TRIAL_FEEDER_TOKEN "$(randpw 32)"
 
 # ---------------------------------------------------------------- modo de acesso
 [ -n "$MODE" ] || MODE="$(getenv CRM_PROXY_MODE)"
@@ -166,8 +196,24 @@ if [ "$DEMO" = 1 ]; then
   warn "MODO DEMONSTRACAO: relogio acelerado e dados de exemplo. Nao use com dados reais."
 fi
 
+if [ "$WAQR" = 1 ]; then
+  warn "PLUGIN DE QR CODE: nao e a API oficial, viola os termos do WhatsApp e o numero pode ser BANIDO. Leia plugins/whatsapp-qr/NOTICE.md."
+  if [ -t 0 ]; then read -r -p "Digite ACEITO para ligar mesmo assim: " ans || true; [ "${ans:-}" = "ACEITO" ] || die "plugin de QR nao ligado"; fi
+  setenv WA_PLUGINS qr; setenv PLUGIN_ENABLED 1
+  ok "Plugin de QR ligado (cada numero ainda exige o aceite de risco no painel)"
+fi
+if [ "$TRIAL" = 1 ]; then
+  setenv TRIAL_MODE 1
+  [ "$(getenv DEMO_MODE)" = 1 ] && { setenv DEMO_MODE 0; warn "Teste gratis usa o relogio REAL: DEMO_MODE desligado."; }
+  [ -n "$(getenv SMTP_HOST)" ] || warn "Teste gratis sem SMTP: ninguem recebe o codigo de verificacao. Preencha SMTP_* no .env e rode de novo."
+  [ "$(getenv WA_PLUGINS)" = qr ] && { setenv WA_PLUGINS ""; setenv PLUGIN_ENABLED 0; warn "Teste gratis nunca usa o plugin de QR: desligado."; }
+  ok "Instancia de TESTE GRATIS: $(getenv TRIAL_DAYS) dias, WhatsApp so simulado (veja docs/OPERACAO-TRIAL.md)"
+fi
+
 PROFILES=()
 [ "$MODE" = tunnel ] && PROFILES+=(--profile tunnel)
+[ "$(getenv WA_PLUGINS)" = qr ] && [ "$(getenv PLUGIN_ENABLED)" = 1 ] && PROFILES+=(--profile whatsapp-qr)
+[ "$(getenv TRIAL_MODE)" = 1 ] && PROFILES+=(--profile saas-trial)
 [ "$(getenv SCALE)" = 1 ] && PROFILES+=(--profile scale)
 [ "$(getenv DEMO_MODE)" = 1 ] && PROFILES+=(--profile demo)
 if [ -n "$(getenv R2_BUCKET)" ]; then
@@ -199,4 +245,7 @@ case "$MODE" in
   local)  echo "   Painel (teste):  ssh -L 8080:127.0.0.1:8080 usuario@servidor  e abra http://localhost:8080" ;;
 esac
 [ "$MODE" != local ] && echo "   Webhook da casa: $(getenv PUBLIC_BASE_URL)/api/v1/events"
+[ "$MODE" != local ] && echo "   WhatsApp (Meta): URL $(getenv PUBLIC_BASE_URL)/wa/webhooks/meta  ·  token de verificacao no .env (META_VERIFY_TOKEN)"
+[ -z "$(getenv META_APP_SECRET)" ] && warn "META_APP_SECRET vazio: o webhook da Meta recusa tudo ate voce preencher (painel de desenvolvedor da Meta > App > Configuracoes basicas)."
+[ "$(getenv TRIAL_MODE)" = 1 ] && echo "   Teste gratis:    $(getenv PUBLIC_BASE_URL)/teste-gratis   (operacao: docs/OPERACAO-TRIAL.md)"
 echo "   Logs:            docker compose -f infra/docker-compose.yml --env-file .env logs -f api"

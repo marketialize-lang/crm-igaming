@@ -22,7 +22,13 @@
     "integrations": "Integrações",
     "settings": "Configurações",
     "users": "Usuários",
-    "logout": "Sair"
+    "logout": "Sair",
+    "inbox": "Conversas",
+    "journeys": "Réguas",
+    "campaigns": "Campanhas",
+    "bonuses": "Bônus",
+    "whatsapp": "WhatsApp",
+    "teams": "Equipes"
   },
   "login": {
     "titleA": "Entrar no",
@@ -32,7 +38,8 @@
     "password": "Senha",
     "submit": "Entrar",
     "invalid": "E-mail ou senha inválidos.",
-    "demoHint": "Modo demo: dados simulados no navegador. Use qualquer e-mail e senha."
+    "demoHint": "Modo demo: dados simulados no navegador. Use qualquer e-mail e senha.",
+    "trialCta": "Ainda não tem conta? Teste grátis por 7 dias →"
   },
   "temp": {
     "novo": "Novo",
@@ -326,7 +333,11 @@
     "chineseMetricsDesc": "Termos do setor (首充, 复充, 流水), números grandes em 万 e vermelho = alta. Liga sozinho quando o idioma é 中文.",
     "cloneDesc": "Cria uma casa nova copiando as configurações da {brand}: regras, moeda, fuso e marca. Jogadores, eventos, chaves e segredos nunca são copiados.",
     "cloneName": "Nome da nova casa",
-    "cloneSubmit": "Clonar"
+    "cloneSubmit": "Clonar",
+    "tabs": {
+      "brand": "Casa",
+      "license": "Licença"
+    }
   },
   "users": {
     "titleA": "Equipe e",
@@ -348,5 +359,147 @@
     "email": "E-mail",
     "created": "Usuário criado",
     "tempPasswordHelp": "Envie esta senha temporária para {email}. Ela não será mostrada de novo e deve ser trocada no primeiro acesso."
+  },
+  "password": {
+    "titleA": "Crie sua",
+    "titleB": "senha",
+    "explain": "Você entrou com uma senha temporária. Para proteger a sua base, crie uma senha só sua antes de continuar.",
+    "current": "Senha temporária",
+    "new": "Nova senha",
+    "confirm": "Repita a nova senha",
+    "rule": "Mínimo de 10 caracteres. Use letras, números e símbolos.",
+    "submit": "Salvar e entrar",
+    "weak": "A nova senha precisa ter pelo menos 10 caracteres.",
+    "mismatch": "As senhas não conferem.",
+    "wrongCurrent": "A senha temporária está incorreta."
+  },
+  "trial": {
+    "daysLeft": "{days, plural, =1 {Falta 1 dia} other {Faltam # dias}}",
+    "trialText": "do seu teste grátis.",
+    "expiredTitle": "Teste encerrado",
+    "expiredText": "o painel está em somente leitura. Seus dados continuam aqui e você pode exportá-los.",
+    "seeOptions": "Ver opções",
+    "talkToSales": "Falar com vendas",
+    "buy": "Comprar licença"
+  },
+  "signup": {
+    "badge": "7 dias grátis · sem cartão",
+    "titleA": "Veja seus jogadores",
+    "titleB": "esfriando ao vivo",
+    "subtitle": "Crie sua conta e, em minutos, acompanhe cada jogador do cadastro ao último depósito — com o Kanban de temperatura, a receita em risco e as réguas automáticas.",
+    "benefits": {
+      "b1": "Kanban por temperatura que se move sozinho, com o dinheiro de cada coluna",
+      "b2": "Conecte sua casa pela API em poucos minutos — ou comece com dados de exemplo",
+      "b3": "Painel em português, English e 中文 para toda a equipe",
+      "b4": "Depois do teste, a licença é vitalícia: o sistema e os dados são seus"
+    },
+    "formTitle": "Criar conta grátis — 7 dias",
+    "company": "Empresa (grupo ou casa principal)",
+    "name": "Seu nome",
+    "email": "E-mail de trabalho",
+    "password": "Senha",
+    "passwordRule": "Mínimo de 10 caracteres.",
+    "country": "País principal",
+    "otherCountry": "Outro país",
+    "currency": "Moeda base",
+    "timezone": "Fuso horário",
+    "language": "Idioma do painel",
+    "howStart": "Como você quer começar?",
+    "mode": {
+      "sample": {
+        "title": "Dados de exemplo",
+        "text": "Uma casa de demonstração com jogadores chegando ao vivo. Ideal para conhecer tudo em 5 minutos."
+      },
+      "connect": {
+        "title": "Conectar minha casa",
+        "text": "Você gera a chave de API e liga a sua plataforma. Os jogadores reais começam a aparecer na hora."
+      }
+    },
+    "dataNotice": "Onde ficam os dados: no teste, numa área isolada só da sua empresa, criptografada e que não é compartilhada com outros clientes. Na licença definitiva, o sistema roda no SEU servidor e os dados nunca saem dele. Você pode exportar e apagar tudo quando quiser.",
+    "terms": "Concordo com os termos de uso e confirmo que a minha empresa opera apenas onde tem licença e com o consentimento dos jogadores.",
+    "submit": "Criar conta e receber o código",
+    "haveAccount": "Já tem conta?",
+    "login": "Entrar",
+    "codeTitle": "Confirme seu e-mail",
+    "codeText": "Enviamos um código de 6 dígitos para {email}. Ele vale por 15 minutos.",
+    "codeLabel": "Código de 6 dígitos",
+    "devCode": "Modo demonstração — seu código:",
+    "verify": "Confirmar e começar o teste",
+    "changeEmail": "← Corrigir dados",
+    "resend": "Reenviar código",
+    "resendIn": "Reenviar em {s}s",
+    "codeHint": "Não recebeu? Confira a caixa de spam. Nunca pedimos esse código por telefone ou WhatsApp.",
+    "errors": {
+      "weak_password": "A senha precisa ter pelo menos 10 caracteres.",
+      "terms": "Para continuar, aceite os termos.",
+      "invalid_code": "Código inválido ou expirado.",
+      "email_taken": "Já existe uma conta com esse e-mail. Faça login.",
+      "rate_limited": "Muitas tentativas. Aguarde um pouco e tente de novo.",
+      "no_signup": "Cadastro não encontrado. Preencha os dados de novo."
+    }
+  },
+  "license": {
+    "unavailable": "As informações de licença não estão disponíveis agora.",
+    "plan": "Plano",
+    "planName": {
+      "trial": "Teste grátis",
+      "licensed": "Licença vitalícia",
+      "expired": "Teste encerrado"
+    },
+    "daysLeftShort": "dias restantes",
+    "brands": "Casas usadas",
+    "unlimited": "ilimitadas",
+    "validity": "Validade",
+    "perpetual": "Vitalícia",
+    "trialEnds": "Teste termina em {date}",
+    "updates": "Atualizações até",
+    "licenseId": "Nº da licença",
+    "modulesTitle": "Módulos",
+    "active": "ativo",
+    "notIncluded": "não incluso",
+    "modules": {
+      "core": "Kanban, métricas e integrações",
+      "whatsapp": "WhatsApp multicontas",
+      "journeys": "Réguas e campanhas",
+      "influencers": "Influenciadores e comissões",
+      "money_layer": "Camada de dinheiro (risco, previsão)",
+      "teams_commission": "Equipes e comissão de atendentes",
+      "ai_translation": "IA: tradução e resumos",
+      "quality": "Qualidade das conversas"
+    },
+    "buyTitleA": "Tenha o sistema",
+    "buyTitleB": "para sempre",
+    "buyText": "Pague uma vez e use para sempre, no seu servidor, com a sua marca. Sem mensalidade.",
+    "points": {
+      "p1": "Código-fonte e instalação em 1 comando",
+      "p2": "Seus dados nunca saem do seu servidor",
+      "p3": "Suporte em português, English e 中文"
+    },
+    "buy": "Comprar licença",
+    "talkToSales": "Falar com vendas",
+    "uploadTitle": "Carregar arquivo de licença",
+    "uploadText": "Depois da compra você recebe um arquivo .lic assinado. Carregue aqui para ativar o plano — não precisa de internet.",
+    "chooseFile": "Escolher arquivo .lic",
+    "ownerOnly": "Só o dono ou um administrador pode carregar a licença.",
+    "tooBig": "Arquivo grande demais para ser uma licença.",
+    "uploaded": "Licença ativada. Obrigado!"
+  },
+  "expired": {
+    "titleA": "Seu teste",
+    "titleB": "terminou",
+    "text": "Nada foi apagado. O painel continua aberto em somente leitura: você vê todos os jogadores, números e conversas, mas não pode alterar nem disparar mensagens até ativar a licença.",
+    "notExpiredTitle": "Seu plano está ativo",
+    "notExpiredText": "Esta página aparece quando o teste grátis termina.",
+    "o1Title": "Somente leitura",
+    "o1Text": "Kanban, dashboard e fichas continuam disponíveis para consulta.",
+    "o2Title": "Exportar meus dados",
+    "o2Text": "Baixe a lista de jogadores com as métricas em CSV. Os dados são seus.",
+    "o3Title": "Ative e continue",
+    "o3Text": "Com a licença, tudo volta a funcionar exatamente de onde parou.",
+    "buy": "Comprar licença",
+    "talkToSales": "Falar com vendas",
+    "export": "Exportar meus dados",
+    "exportOwnerOnly": "A exportação é liberada para o dono e administradores.",
+    "continueReadOnly": "Continuar em somente leitura"
   }
 }

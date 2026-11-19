@@ -15,7 +15,7 @@
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "dev": "tsc -p tsconfig.json && node --env-file-if-exists=../../.env dist/main.js",
     "start": "node dist/main.js",
-    "test": "tsc -p tsconfig.json && node --test --test-concurrency=1 dist/test/"
+    "test": "tsc -p tsconfig.json && node --test --test-concurrency=1 dist/test/*.test.js"
   },
   "dependencies": {
     "@crm/shared": "workspace:*",

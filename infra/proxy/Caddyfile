@@ -23,6 +23,23 @@
 		X-Frame-Options DENY
 		Permissions-Policy "camera=(), microphone=(), geolocation=()"
 	}
+	# Rotas INTERNAS da API (teste gratis, alimentador de dados de exemplo, etc.): so a rede interna do Docker.
+	# Nunca saem pela internet, mesmo atras do Tunnel.
+	@internal path /api/v1/internal /api/v1/internal/*
+	handle @internal {
+		respond 404
+	}
+	# Webhook da Cloud API da Meta -> gateway de WhatsApp. SO esta rota do gateway e publica
+	# (configure na Meta: https://SEU_DOMINIO/wa/webhooks/meta). Saude interna e eventos de plugins ficam fechados.
+	@wa_webhook path /wa/webhooks/meta
+	handle @wa_webhook {
+		header Content-Security-Policy "default-src 'none'; frame-ancestors 'none'"
+		request_body {
+			max_size 1MB
+		}
+		uri strip_prefix /wa
+		reverse_proxy whatsapp-gateway:4100
+	}
 	@api path /api/* /ws /ws/*
 	handle @api {
 		# Respostas da API sao JSON: politica mais restrita possivel.

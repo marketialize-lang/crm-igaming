@@ -139,6 +139,7 @@ A **confirmed** deposit (funds received).
 | `saque_solicitado` (withdrawal requested) | `transaction_id`, `amount`, `currency` | `method` |
 | `saque_pago` (withdrawal paid) | `transaction_id` | `amount`, `currency` |
 | `saque_recusado` (withdrawal rejected) | `transaction_id` | `reason` |
+| `saque_cancelado` (withdrawal cancelled by the player) | `transaction_id` | `reason` |
 | `bonus_concedido` (bonus granted) | `bonus_grant_id`, `amount`, `currency` | `bonus_id`, `bonus_type` |
 | `bonus_cumprido` (wagering completed) | `bonus_grant_id` | `converted_amount` |
 | `bonus_cancelado` (bonus cancelled) | `bonus_grant_id` | `reason` |

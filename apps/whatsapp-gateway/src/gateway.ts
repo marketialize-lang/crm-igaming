@@ -7,6 +7,8 @@ import { randomUUID } from "node:crypto";
 import {
   accountConfigSchema,
   controlCommandSchema,
+  effectiveOptInKeywords,
+  effectiveOptOutKeywords,
   sendRequestSchema,
   type AccountConfig,
   type AccountHealth,
@@ -66,18 +68,14 @@ export class Gateway {
 
     const now = this.now();
     const pk = this.d.personKey(req.tenantId, req.recipient.phone);
-    const [optedOutAt, ownInbound, pause, policy] = await Promise.all([
+    const [cachedOptOutAt, lastInboundAt, pause, policy] = await Promise.all([
       store.getOptOut(req.tenantId, pk),
+      // Janela de atendimento: SO a mensagem recebida que o proprio gateway registrou (G-2).
       store.getLastInbound(req.tenantId, pk),
       store.getBrandPause(req.brandId),
       store.getPolicy(req.brandId),
     ]);
-    // A janela de atendimento usa a mensagem recebida mais recente que o gateway ou a API conhecem.
-    const apiInbound = req.recipient.lastInboundAt ? new Date(req.recipient.lastInboundAt) : null;
-    const lastInbound = [ownInbound, apiInbound].filter((x): x is Date => Boolean(x)).sort((a, b) => b.getTime() - a.getTime())[0] ?? null;
-    const effective: SendRequest = { ...req, recipient: { ...req.recipient, lastInboundAt: lastInbound ? lastInbound.toISOString() : null } };
-
-    const decision = evaluate(effective, { now, policy, brandPaused: Boolean(pause), optedOutAt });
+    const decision = evaluate(req, { now, policy, brandPaused: Boolean(pause), cachedOptOutAt, lastInboundAt });
     if (decision.action === "block") return this.finishBlocked(req, decision.reason);
     if (decision.action === "defer") {
       await store.releaseRequest(req.requestId);
@@ -104,7 +102,7 @@ export class Gateway {
       })),
     );
     const sticky = await store.getSticky(req.tenantId, req.brandId, pk);
-    const r = route(effective, candidates, this.d.providers, sticky);
+    const r = route(req, candidates, this.d.providers, sticky);
     if (!r.ok) {
       await releasePerson();
       if (r.retryable) {
@@ -218,6 +216,9 @@ export class Gateway {
     }
     const at = this.now();
     const today = utcDate(at);
+    // G-8: a assinatura da Meta nao tem carimbo de tempo — deduplica status e mensagens recebidas por 7 dias.
+    if (e.type === "status" && !(await store.markSeen(`st:${e.accountId}:${e.providerMessageId}:${e.status}`))) return;
+    if (e.type === "inbound" && !(await store.markSeen(`in:${e.accountId}:${e.providerMessageId}`))) return;
     if (e.type === "status") {
       const ref = await store.getMessage(e.providerMessageId);
       if (!ref) return;
@@ -243,14 +244,14 @@ export class Gateway {
     if (e.type === "inbound") {
       const pk = this.d.personKey(account.tenantId, e.fromPhone);
       const policy = await store.getPolicy(account.brandId);
-      const optOutKw = matchKeyword(e.text, policy.optOutKeywords);
-      const optInKw = optOutKw ? null : matchKeyword(e.text, policy.optInKeywords);
+      const optOutKw = matchKeyword(e.text, effectiveOptOutKeywords(policy));
+      const optInKw = optOutKw ? null : matchKeyword(e.text, effectiveOptInKeywords(policy));
       await store.setLastInbound(account.tenantId, pk, e.at);
       await store.setSticky(account.tenantId, account.brandId, pk, account.id);
       await store.incrHealth(account.id, today, "replies");
       const replyRef = e.replyToProviderMessageId ? await store.getMessage(e.replyToProviderMessageId) : null;
       if (optOutKw) {
-        // Opt-out vale para TODAS as casas do mesmo dono.
+        // Opt-out vale para TODAS as casas do mesmo dono. Cache aqui; a API grava no Postgres (fonte da verdade, G-3).
         await store.setOptOut(account.tenantId, pk, e.at);
         await this.d.emit({ type: "contact.opt_out", eventId: `optout:${e.providerMessageId}`, at: e.at.toISOString(), tenantId: account.tenantId, brandId: account.brandId, phone: e.fromPhone, accountId: account.id, keyword: optOutKw, source: "whatsapp" });
       }

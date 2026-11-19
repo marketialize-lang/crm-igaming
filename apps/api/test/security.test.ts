@@ -141,6 +141,13 @@ describe("permissoes e dados pessoais", () => {
     const created = await api(ctx.url, ownerA, `/users`, { method: "POST", body: JSON.stringify({ name: "Restrito", email: "restrito@a.test", role: "manager", brandIds: [b2!.id] }) });
     assert.equal(created.status, 201);
     const c = await login(ctx.url, "restrito@a.test", created.body.temporaryPassword);
+    // Senha temporaria: tudo bloqueado ate trocar (A1 / M-5)
+    const blocked = await api(ctx.url, c, `/brands`);
+    assert.equal(blocked.status, 403);
+    assert.equal(blocked.body.error.code, "password_change_required");
+    assert.equal((await api(ctx.url, c, `/auth/me`)).status, 200);
+    const ch = await api(ctx.url, c, `/auth/password`, { method: "POST", body: JSON.stringify({ currentPassword: created.body.temporaryPassword, newPassword: "senha-nova-forte-123" }) });
+    assert.equal(ch.status, 204);
     const brands = await api(ctx.url, c, `/brands`);
     assert.deepEqual(brands.body.map((b: any) => b.id), [b2!.id]);
     assert.equal((await api(ctx.url, c, `/players/${playerA}`)).status, 404);

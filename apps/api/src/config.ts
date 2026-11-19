@@ -27,4 +27,26 @@ export const config = {
   /** Janela (min) de "evento fresco" para automacao (regua/Pixel). */
   freshMinutes: Number(process.env.FRESH_EVENT_MINUTES ?? 120),
   trustProxy: process.env.TRUST_PROXY ?? "loopback, linklocal, uniquelocal",
+  /**
+   * self_hosted (padrao): instalacao do cliente, vale a licenca da instalacao (sem licenca = modo demonstracao).
+   * hosted_trial: instancia do VENDEDOR com cadastro publico de teste gratis (multi-tenant).
+   */
+  deploymentMode: (process.env.DEPLOYMENT_MODE === "hosted_trial" ? "hosted_trial" : "self_hosted") as "self_hosted" | "hosted_trial",
+  /** Licenca por variavel ou arquivo (alternativa ao envio pelo painel). */
+  licenseKey: process.env.LICENSE_KEY ?? "",
+  licenseFile: process.env.LICENSE_FILE ?? "",
+  /** Chave publica alternativa (so fora de producao: testes e ambiente do vendedor). */
+  licensePublicKeyOverride: isProd ? "" : (process.env.LICENSE_PUBLIC_KEY ?? ""),
+  trialDays: Number(process.env.TRIAL_DAYS ?? 7),
+  /** Dias de somente leitura + exportacao depois do fim do teste, antes da exclusao automatica. */
+  trialGraceDays: Number(process.env.TRIAL_GRACE_DAYS ?? 7),
+  /** Casa de demonstracao (sem licenca): maximo de jogadores. */
+  demoMaxPlayers: Number(process.env.DEMO_MAX_PLAYERS ?? 2000),
+  /** Envio de e-mail: smtp | log (so mostra no log; dev) | memory (testes). */
+  mailTransport: (process.env.MAIL_TRANSPORT ?? (isProd ? "smtp" : "log")) as "smtp" | "log" | "memory",
+  smtpUrl: process.env.SMTP_URL ?? "",
+  mailFrom: process.env.MAIL_FROM ?? "no-reply@localhost",
+  /** Limites anti-abuso do cadastro de teste. */
+  signupPerIpPerDay: Number(process.env.SIGNUP_PER_IP_PER_DAY ?? 3),
+  signupPerDomainPerDay: Number(process.env.SIGNUP_PER_DOMAIN_PER_DAY ?? 3),
 };

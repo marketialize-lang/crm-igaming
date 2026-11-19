@@ -3,7 +3,8 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { createContext, useCallback, useContext, useEffect, useState, type ReactNode } from "react";
-import { Columns3, LayoutDashboard, LogOut, Plug, Search, Settings2, Users, ChevronDown, Check, Building2 } from "lucide-react";
+import { Columns3, LayoutDashboard, LogOut, Plug, Search, Settings2, Users, ChevronDown, Check, Building2, MessageCircle, MessagesSquare, Gift, Workflow, Megaphone, UsersRound } from "lucide-react";
+import { TrialBanner } from "./trial-banner";
 import { useQueryClient } from "@tanstack/react-query";
 import { useApp } from "./providers";
 import { LocaleSwitcher } from "./locale-switcher";
@@ -19,6 +20,12 @@ export const usePlayerDrawer = () => useContext(PlayerCtx);
 const NAV = [
   { href: "/", icon: LayoutDashboard, key: "dashboard" },
   { href: "/board", icon: Columns3, key: "board" },
+  { href: "/inbox", icon: MessagesSquare, key: "inbox" },
+  { href: "/journeys", icon: Workflow, key: "journeys" },
+  { href: "/campaigns", icon: Megaphone, key: "campaigns" },
+  { href: "/bonuses", icon: Gift, key: "bonuses" },
+  { href: "/whatsapp", icon: MessageCircle, key: "whatsapp" },
+  { href: "/teams", icon: UsersRound, key: "teams" },
   { href: "/integrations", icon: Plug, key: "integrations" },
   { href: "/settings", icon: Settings2, key: "settings" },
   { href: "/users", icon: Users, key: "users" },
@@ -29,7 +36,7 @@ export function Shell({ children }: { children: ReactNode }) {
   const pathname = usePathname();
   const router = useRouter();
   const qc = useQueryClient();
-  const { user, setLocale } = useApp();
+  const { user, setLocale, license } = useApp();
   const [playerId, setPlayerId] = useState<string | null>(null);
   const [paletteOpen, setPaletteOpen] = useState(false);
   const openPlayer = useCallback((id: string) => setPlayerId(id), []);
@@ -45,6 +52,18 @@ export function Shell({ children }: { children: ReactNode }) {
     return () => window.removeEventListener("keydown", onKey);
   }, []);
 
+  // Teste expirado: leva uma vez por sessao para a tela de opcoes (o painel continua acessivel em somente leitura).
+  useEffect(() => {
+    if (license?.plan !== "expired" || pathname === "/expired") return;
+    try {
+      if (sessionStorage.getItem("crm_expired_seen")) return;
+      sessionStorage.setItem("crm_expired_seen", "1");
+    } catch {
+      /* ignore */
+    }
+    router.push("/expired");
+  }, [license?.plan, pathname, router]);
+
   async function logout() {
     await ds.logout().catch(() => undefined);
     qc.clear();
@@ -55,8 +74,8 @@ export function Shell({ children }: { children: ReactNode }) {
     <PlayerCtx.Provider value={{ openPlayer }}>
       <div className="flex min-h-screen bg-bg">
         {/* menu lateral fino (desktop) */}
-        <aside className="sticky top-0 hidden h-screen w-[72px] shrink-0 flex-col items-center gap-2 border-r border-line/60 py-4 md:flex">
-          <Link href="/" className="mb-4">
+        <aside className="sticky top-0 hidden h-screen w-[72px] shrink-0 flex-col items-center gap-1.5 border-r border-line/60 py-4 md:flex">
+          <Link href="/" className="mb-3">
             <Logo size={38} />
           </Link>
           {NAV.map(({ href, icon: Icon, key }) => {
@@ -97,15 +116,16 @@ export function Shell({ children }: { children: ReactNode }) {
               </div>
             </div>
           </header>
+          <TrialBanner />
           <main className="min-w-0 flex-1 px-4 pb-24 pt-5 md:px-6 md:pb-8">{children}</main>
         </div>
 
         {/* navegacao inferior (celular) */}
-        <nav className="fixed inset-x-0 bottom-0 z-40 flex justify-around border-t border-line bg-panel/95 py-2 backdrop-blur md:hidden">
+        <nav className="fixed inset-x-0 bottom-0 z-40 flex gap-1 overflow-x-auto border-t border-line bg-panel/95 px-1 py-2 backdrop-blur md:hidden">
           {NAV.map(({ href, icon: Icon, key }) => {
             const active = href === "/" ? pathname === "/" : pathname.startsWith(href);
             return (
-              <Link key={href} href={href} className={cn("flex flex-col items-center gap-0.5 rounded-xl px-3 py-1 text-[10px]", active ? "text-accent" : "text-muted")}>
+              <Link key={href} href={href} className={cn("flex min-w-[64px] shrink-0 flex-col items-center gap-0.5 rounded-xl px-2 py-1 text-[10px]", active ? "text-accent" : "text-muted")}>
                 <Icon size={20} />
                 {t(`nav.${key}`)}
               </Link>

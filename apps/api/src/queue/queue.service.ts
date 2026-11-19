@@ -134,6 +134,11 @@ export class QueueService implements OnModuleInit, OnModuleDestroy {
       }
     }
     if (n) this.log.log(`varredura: ${n} jogador(es) reavaliado(s)`);
+    // Teste gratis hospedado: exclusao automatica dos testes vencidos apos a carencia (LGPD/GDPR).
+    if (config.deploymentMode === "hosted_trial") {
+      const purged = await this.db.rawRows<{ purge_expired_trials: string }>(sql`select * from purge_expired_trials()`);
+      if (purged.length) this.log.log(`teste gratis: ${purged.length} tenant(s) vencido(s) apagado(s)`);
+    }
     return n;
   }
 

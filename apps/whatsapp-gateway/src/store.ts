@@ -62,6 +62,9 @@ export interface Store {
   getLastInbound(tenantId: string, pk: string): Promise<Date | null>;
   setLastInbound(tenantId: string, pk: string, at: Date): Promise<void>;
 
+  /** Deduplicacao de eventos de provedor (G-8): true na 1a vez, false se ja visto nos ultimos 7 dias. */
+  markSeen(key: string): Promise<boolean>;
+
   incrHealth(accountId: string, utcDate: string, field: HealthField): Promise<void>;
   getHealth(accountId: string, utcDate: string): Promise<Record<HealthField, number>>;
   getRuntime(accountId: string): Promise<AccountRuntime | null>;
@@ -84,6 +87,8 @@ export class MemoryStore implements Store {
   private sticky = new Map<string, string>();
   private inbound = new Map<string, Date>();
   private runtime = new Map<string, AccountRuntime>();
+  private seen = new Set<string>();
+  async markSeen(key: string) { if (this.seen.has(key)) return false; this.seen.add(key); return true; }
 
   async upsertAccount(a: AccountConfig) { this.accounts.set(a.id, a); }
   async removeAccount(id: string) { this.accounts.delete(id); this.runtime.delete(id); }
@@ -216,6 +221,7 @@ export class RedisStore implements Store {
     return v ? new Date(Number(v)) : null;
   }
   async setLastInbound(t: string, pk: string, at: Date) { await this.r.set(this.k("inbound", t, pk), String(at.getTime()), "EX", 2 * DAY_S); }
+  async markSeen(key: string) { return (await this.r.set(this.k("seen", key), "1", "EX", 7 * DAY_S, "NX")) === "OK"; }
   async incrHealth(a: string, d: string, f: HealthField) {
     const key = this.k("health", a, d);
     await this.r.multi().hincrby(key, f, 1).expire(key, 3 * DAY_S).exec();

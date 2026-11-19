@@ -35,8 +35,9 @@
 - O atendente vê o celular **mascarado** (ex.: `+55 ••••••8888`) e conversa pelo próprio CRM.
 - Ver o número completo exige permissão específica e **fica registrado** (quem, quando, qual jogador).
 - **Exportar a lista** só para Dono/Admin. Cada arquivo sai com marca d'água (quem exportou e quando) e o dono recebe um **alerta na hora**.
-- 🗓️ **Contatos-isca:** cada exportação vai levar jogadores falsos únicos. Se a sua lista aparecer à venda, você descobre **qual arquivo vazou e quem exportou**.
-- 🗓️ Limite de quantos celulares completos cada usuário pode ver por hora, e desligamento de funcionário em 1 clique com encerramento de todas as sessões.
+- **Contatos-isca:** cada exportação leva jogadores falsos únicos, registrados no sistema. Se a sua lista aparecer à venda, você descobre **qual arquivo vazou e quem exportou**. Você pode usar números-isca seus (que você monitora) para ser avisado quando alguém ligar ou mandar mensagem para eles.
+- **Limite de celulares visualizados** por usuário (padrão: 30 por hora, 150 por dia, ajustável). Ao atingir o limite, o acesso é bloqueado e o dono é avisado.
+- **Desligamento de funcionário em 1 clique:** desativar o usuário encerra na hora todas as sessões e conexões dele.
 
 ## 5. Auditoria que ninguém apaga ✅
 
@@ -58,17 +59,23 @@
 
 - Backup diário opcional no **Cloudflare R2**, criptografado (`age`, criptografia autenticada) **antes** de sair do servidor.
 - O servidor guarda só a **chave pública**: consegue gravar o backup, mas **não consegue lê-lo**. A chave privada fica com você, fora do servidor — um invasor que tome o servidor não abre os backups.
-- Token do R2 sem permissão de apagar e bloqueio de objetos: nem um invasor consegue destruir os backups. Retenção configurável (padrão: 30 dias) e comando de **teste de restauração** sem mexer nos dados.
+- O guia de instalação orienta criar o token do R2 **sem permissão de apagar** (e recomenda ligar o bloqueio de objetos do bucket): um invasor não consegue destruir os backups. Retenção configurável (padrão: 30 dias) e comando de **verificação** do backup sem mexer nos dados.
 
 ## 9. Jogo responsável também é proteção ✅
 
 - Autoexcluídos, menores e quem pediu para sair **nunca recebem mensagem automática** — isso reduz denúncias, reclamações e chargeback, que são o que derruba números de WhatsApp e contas de anúncio.
 
-## 10. Próximos reforços 🗓️
+## 10. Contas e acessos ✅
+
+- **Bloqueio contra força bruta** no login (por conta e por IP) e **troca obrigatória de senha** no primeiro acesso.
+- **Alerta de login de IP novo** e **alerta de chave de API usada de IP novo**, direto para o dono.
+- Mutações do painel protegidas contra ataques de outros sites (CSRF) e cabeçalhos de segurança no navegador (CSP, HSTS).
+
+## 11. Próximos reforços 🗓️
 
 - **Verificação em duas etapas (2FA)** obrigatória para Dono e Admin.
 - **Lista de IPs permitidos** para entrar no painel.
-- Alerta de login de país/aparelho novo; sessão presa ao aparelho.
+- Sessão presa ao aparelho e alerta de país/aparelho novo.
 - Rotação da chave mestra de criptografia sem parar o sistema.
 
 ---

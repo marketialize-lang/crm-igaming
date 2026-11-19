@@ -9,9 +9,11 @@ import { fileURLToPath } from "node:url";
 import { signPayload } from "../../packages/shared/dist/index.js";
 
 export const ROOT = join(dirname(fileURLToPath(import.meta.url)), "../..");
+// Ambiente isolado recomendado (nao atrapalha quem desenvolve na :4000 / banco crm):
+//   QA_API=http://localhost:4100 QA_DB=crm_qa QA_CREDS=scripts/qa/out/qa-credentials.json
 export const API = process.env.QA_API ?? "http://localhost:4000";
 export const DB = process.env.QA_DB ?? "crm";
-export const creds = JSON.parse(readFileSync(join(ROOT, "apps/api/.demo-credentials.json"), "utf8"));
+export const creds = JSON.parse(readFileSync(process.env.QA_CREDS ? join(ROOT, process.env.QA_CREDS) : join(ROOT, "apps/api/.demo-credentials.json"), "utf8"));
 export const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 export function makeClient() {
@@ -22,7 +24,8 @@ export function makeClient() {
       try {
         res = await fetch(`${API}/api/v1${path}`, {
           method,
-          headers: { "content-type": "application/json", ...(cookie ? { cookie } : {}) },
+          // X-CRM-Request: protecao CSRF das mutacoes (A1 / W-2)
+          headers: { "content-type": "application/json", "x-crm-request": "1", ...(cookie ? { cookie } : {}) },
           body: body === undefined ? undefined : JSON.stringify(body),
         });
         break;
@@ -51,7 +54,19 @@ export function makeClient() {
     async login(email, password) {
       for (let i = 0; ; i++) {
         const r = await call("POST", "/auth/login", { email, password }, { expectOk: false });
-        if (r.status < 300) return r.json;
+        if (r.status < 300) {
+          // Senha temporaria: troca obrigatoria no 1o acesso (A1 / M-5)
+          if (r.json?.mustChangePassword) {
+            const np = `Qa-${Math.random().toString(36).slice(2)}-${Date.now().toString(36)}`;
+            const ch = await call("POST", "/auth/password", { currentPassword: password, newPassword: np }, { expectOk: false });
+            if (ch.status >= 300) throw new Error(`troca de senha ${ch.status}: ${JSON.stringify(ch.json)}`);
+            const r2 = await call("POST", "/auth/login", { email, password: np }, { expectOk: false });
+            if (r2.status >= 300) throw new Error(`login apos troca ${r2.status}`);
+            r2.json.__passwordChanged = true;
+            return r2.json;
+          }
+          return r.json;
+        }
         if (r.status !== 429 || i > 12) throw new Error(`login ${r.status}: ${JSON.stringify(r.json)}`);
         await sleep(10000);
       }

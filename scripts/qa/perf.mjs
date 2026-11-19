@@ -2,7 +2,7 @@
 /** Desempenho (A2): ~50 mil eventos numa casa nova, mede envio, processamento e tempo do /board e /dashboard. */
 import { execFileSync } from "node:child_process";
 import { join } from "node:path";
-import { ROOT, ownerClient, newBrand, sql1, sleep } from "./lib.mjs";
+import { ROOT, API, ownerClient, newBrand, sql1, sleep } from "./lib.mjs";
 const owner = await ownerClient();
 const PLAYERS = Number(process.env.PERF_PLAYERS ?? 3200);
 const DAYS = Number(process.env.PERF_DAYS ?? 45);
@@ -10,7 +10,7 @@ const EXTRA = Number(process.env.PERF_EXTRA_PLAYERS ?? 6900);
 const { brand, key } = await newBrand(owner, `QA Perf ${Date.now().toString(36)}`, { currency: "BRL", timezone: "America/Sao_Paulo", countries: ["BR"] });
 function sim(players, days, seed) {
   const t0 = Date.now();
-  execFileSync("node", [join(ROOT, "apps/simulator/dist/cli.js"), "--api", "http://localhost:4000", "--brand-key", key.publicKey, "--secret", key.secret,
+  execFileSync("node", [join(ROOT, "apps/simulator/dist/cli.js"), "--api", API, "--brand-key", key.publicKey, "--secret", key.secret,
     "--players", String(players), "--seed-days", String(days), "--country", "BR", "--seed", String(seed)], { stdio: ["ignore", "ignore", "inherit"] });
   return Date.now() - t0;
 }

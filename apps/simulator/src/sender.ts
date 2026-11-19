@@ -11,6 +11,8 @@ export interface SenderOptions {
   batchSize?: number;
   maxRetries?: number;
   log?: (msg: string) => void;
+  /** Para testes (padrao: fetch global). */
+  fetchImpl?: typeof fetch;
 }
 
 export interface SendStats {
@@ -44,7 +46,7 @@ export async function sendBatch(events: Record<string, unknown>[], opts: SenderO
     let res: Response | null = null;
     let netErr: unknown = null;
     try {
-      res = await fetch(eventsUrl(opts.apiBase), {
+      res = await (opts.fetchImpl ?? fetch)(eventsUrl(opts.apiBase), {
         method: "POST",
         headers: {
           "content-type": "application/json",

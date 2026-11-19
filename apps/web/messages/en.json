@@ -22,7 +22,13 @@
     "integrations": "Integrations",
     "settings": "Settings",
     "users": "Users",
-    "logout": "Log out"
+    "logout": "Log out",
+    "inbox": "Inbox",
+    "journeys": "Journeys",
+    "campaigns": "Campaigns",
+    "bonuses": "Bonuses",
+    "whatsapp": "WhatsApp",
+    "teams": "Teams"
   },
   "login": {
     "titleA": "Sign in to",
@@ -32,7 +38,8 @@
     "password": "Password",
     "submit": "Sign in",
     "invalid": "Invalid email or password.",
-    "demoHint": "Demo mode: simulated data in your browser. Any email and password work."
+    "demoHint": "Demo mode: simulated data in your browser. Any email and password work.",
+    "trialCta": "No account yet? Try it free for 7 days →"
   },
   "temp": {
     "novo": "New",
@@ -326,7 +333,11 @@
     "chineseMetricsDesc": "Industry terms (首充, 复充, 流水), large numbers in 万 and red = up. Turns on automatically when the language is 中文.",
     "cloneDesc": "Creates a new brand copying the settings of {brand}: rules, currency, time zone and branding. Players, events, keys and secrets are never copied.",
     "cloneName": "New brand name",
-    "cloneSubmit": "Clone"
+    "cloneSubmit": "Clone",
+    "tabs": {
+      "brand": "Brand",
+      "license": "License"
+    }
   },
   "users": {
     "titleA": "Team and",
@@ -348,5 +359,147 @@
     "email": "Email",
     "created": "User created",
     "tempPasswordHelp": "Send this temporary password to {email}. It will not be shown again and must be changed at first login."
+  },
+  "password": {
+    "titleA": "Create your",
+    "titleB": "password",
+    "explain": "You signed in with a temporary password. To protect your player base, create your own password before continuing.",
+    "current": "Temporary password",
+    "new": "New password",
+    "confirm": "Repeat the new password",
+    "rule": "At least 10 characters. Mix letters, numbers and symbols.",
+    "submit": "Save and continue",
+    "weak": "The new password must have at least 10 characters.",
+    "mismatch": "Passwords do not match.",
+    "wrongCurrent": "The temporary password is incorrect."
+  },
+  "trial": {
+    "daysLeft": "{days, plural, =1 {1 day left} other {# days left}}",
+    "trialText": "in your free trial.",
+    "expiredTitle": "Trial ended",
+    "expiredText": "the dashboard is read-only. Your data is still here and you can export it.",
+    "seeOptions": "See options",
+    "talkToSales": "Talk to sales",
+    "buy": "Buy license"
+  },
+  "signup": {
+    "badge": "7 days free · no card",
+    "titleA": "Watch your players",
+    "titleB": "cool down live",
+    "subtitle": "Create your account and, in minutes, follow every player from sign-up to last deposit — with the temperature board, revenue at risk and automated journeys.",
+    "benefits": {
+      "b1": "A temperature board that moves on its own, with the money in each column",
+      "b2": "Connect your site via API in minutes — or start with sample data",
+      "b3": "Dashboard in Português, English and 中文 for the whole team",
+      "b4": "After the trial, the license is lifetime: the system and the data are yours"
+    },
+    "formTitle": "Create a free account — 7 days",
+    "company": "Company (group or main brand)",
+    "name": "Your name",
+    "email": "Work email",
+    "password": "Password",
+    "passwordRule": "At least 10 characters.",
+    "country": "Main country",
+    "otherCountry": "Other country",
+    "currency": "Base currency",
+    "timezone": "Time zone",
+    "language": "Dashboard language",
+    "howStart": "How do you want to start?",
+    "mode": {
+      "sample": {
+        "title": "Sample data",
+        "text": "A demo brand with players arriving live. The fastest way to see everything in 5 minutes."
+      },
+      "connect": {
+        "title": "Connect my site",
+        "text": "Generate an API key and connect your platform. Real players start showing up right away."
+      }
+    },
+    "dataNotice": "Where your data lives: during the trial, in an isolated, encrypted space for your company only, never shared with other customers. With the full license, the system runs on YOUR server and the data never leaves it. You can export and delete everything at any time.",
+    "terms": "I agree to the terms of use and confirm my company only operates where it is licensed and with players' consent.",
+    "submit": "Create account and get the code",
+    "haveAccount": "Already have an account?",
+    "login": "Sign in",
+    "codeTitle": "Confirm your email",
+    "codeText": "We sent a 6-digit code to {email}. It is valid for 15 minutes.",
+    "codeLabel": "6-digit code",
+    "devCode": "Demo mode — your code:",
+    "verify": "Confirm and start the trial",
+    "changeEmail": "← Edit details",
+    "resend": "Resend code",
+    "resendIn": "Resend in {s}s",
+    "codeHint": "Didn't get it? Check your spam folder. We never ask for this code by phone or WhatsApp.",
+    "errors": {
+      "weak_password": "The password must have at least 10 characters.",
+      "terms": "Please accept the terms to continue.",
+      "invalid_code": "Invalid or expired code.",
+      "email_taken": "An account with this email already exists. Please sign in.",
+      "rate_limited": "Too many attempts. Please wait a moment and try again.",
+      "no_signup": "Sign-up not found. Please fill in your details again."
+    }
+  },
+  "license": {
+    "unavailable": "License information is not available right now.",
+    "plan": "Plan",
+    "planName": {
+      "trial": "Free trial",
+      "licensed": "Lifetime license",
+      "expired": "Trial ended"
+    },
+    "daysLeftShort": "days left",
+    "brands": "Brands used",
+    "unlimited": "unlimited",
+    "validity": "Valid until",
+    "perpetual": "Lifetime",
+    "trialEnds": "Trial ends on {date}",
+    "updates": "Updates until",
+    "licenseId": "License no.",
+    "modulesTitle": "Modules",
+    "active": "active",
+    "notIncluded": "not included",
+    "modules": {
+      "core": "Board, metrics and integrations",
+      "whatsapp": "Multi-account WhatsApp",
+      "journeys": "Journeys and campaigns",
+      "influencers": "Influencers and commissions",
+      "money_layer": "Money layer (risk, forecast)",
+      "teams_commission": "Teams and agent commission",
+      "ai_translation": "AI: translation and summaries",
+      "quality": "Conversation quality"
+    },
+    "buyTitleA": "Own the system",
+    "buyTitleB": "for good",
+    "buyText": "Pay once and use it forever, on your server, under your brand. No monthly fees.",
+    "points": {
+      "p1": "Source code and one-command install",
+      "p2": "Your data never leaves your server",
+      "p3": "Support in Português, English and 中文"
+    },
+    "buy": "Buy license",
+    "talkToSales": "Talk to sales",
+    "uploadTitle": "Upload license file",
+    "uploadText": "After purchase you receive a signed .lic file. Upload it here to activate the plan — no internet required.",
+    "chooseFile": "Choose .lic file",
+    "ownerOnly": "Only the owner or an admin can upload the license.",
+    "tooBig": "File too large to be a license.",
+    "uploaded": "License activated. Thank you!"
+  },
+  "expired": {
+    "titleA": "Your trial",
+    "titleB": "has ended",
+    "text": "Nothing was deleted. The dashboard stays open in read-only mode: you can see every player, number and conversation, but you can't change anything or send messages until the license is active.",
+    "notExpiredTitle": "Your plan is active",
+    "notExpiredText": "This page appears when the free trial ends.",
+    "o1Title": "Read-only",
+    "o1Text": "Board, dashboard and player profiles remain available.",
+    "o2Title": "Export my data",
+    "o2Text": "Download the player list with metrics as CSV. The data is yours.",
+    "o3Title": "Activate and continue",
+    "o3Text": "With the license, everything picks up exactly where it stopped.",
+    "buy": "Buy license",
+    "talkToSales": "Talk to sales",
+    "export": "Export my data",
+    "exportOwnerOnly": "Export is available to the owner and admins.",
+    "continueReadOnly": "Continue read-only"
   }
 }

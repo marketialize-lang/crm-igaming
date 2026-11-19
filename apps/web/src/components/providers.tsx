@@ -4,7 +4,8 @@ import { useLocale } from "next-intl";
 import { useRouter } from "next/navigation";
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import type { Brand, Locale, SessionUser, WsServerMessage } from "@crm/shared/browser";
-import { ds, ApiRequestError } from "@/lib/data";
+import { ds, ApiRequestError, type LicenseStatus } from "@/lib/data";
+import { ForcePasswordChange } from "./force-password-change";
 import { LOCALE_COOKIE } from "@/i18n/config";
 
 export function QueryProvider({ children }: { children: ReactNode }) {
@@ -36,6 +37,10 @@ interface AppState {
   baseCurrency: string;
   can: (perm: SessionUser["permissions"][number]) => boolean;
   liveFeed: LiveItem[];
+  /** Plano (teste gratis / licenca). null enquanto carrega ou se a API nao tiver o recurso. */
+  license: LicenseStatus | null;
+  /** Teste expirado: so leitura (botoes de alteracao desligados). */
+  readOnly: boolean;
 }
 
 export interface LiveItem {
@@ -43,6 +48,11 @@ export interface LiveItem {
   at: number;
   msg: WsServerMessage;
 }
+
+const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+const HEX_RE = /^#[0-9a-f]{3,8}$/i;
+/** Permissoes de escrita: desligadas quando o teste expira (somente leitura). Exportar continua (exportar meus dados). */
+const WRITE_PERMS = new Set<string>(["players.write", "brands.manage", "apikeys.manage", "users.manage", "settings.manage"]);
 
 const Ctx = createContext<AppState | null>(null);
 export function useApp() {
@@ -60,22 +70,46 @@ export function AppProvider({ children }: { children: ReactNode }) {
   const qc = useQueryClient();
   const locale = useLocale() as Locale;
   const meQ = useQuery({ queryKey: ["me"], queryFn: () => ds.me(), retry: false });
-  const brandsQ = useQuery({ queryKey: ["brands"], queryFn: () => ds.listBrands(), enabled: !!meQ.data });
+  const mustChange = !!(meQ.data as (SessionUser & { mustChangePassword?: boolean }) | undefined)?.mustChangePassword;
+  const brandsQ = useQuery({ queryKey: ["brands"], queryFn: () => ds.listBrands(), enabled: !!meQ.data && !mustChange });
+  const licenseQ = useQuery({ queryKey: ["license"], queryFn: () => ds.license(), enabled: !!meQ.data && !mustChange, retry: false, refetchInterval: 10 * 60_000 });
   const [brandId, setBrandIdState] = useState("");
   const [liveFeed, setLiveFeed] = useState<LiveItem[]>([]);
   const seq = useRef(0);
 
+  // Casa salva no navegador: so aceita UUID bem formado (A1 W-BAIXO); depois confere contra as casas do usuario.
   useEffect(() => {
-    const saved = localStorage.getItem("crm_brand") ?? "";
-    setBrandIdState(saved);
+    let saved = "";
+    try {
+      saved = localStorage.getItem("crm_brand") ?? "";
+    } catch {
+      /* navegador sem storage */
+    }
+    setBrandIdState(UUID_RE.test(saved) ? saved : "");
   }, []);
+  useEffect(() => {
+    if (!brandsQ.data || !brandId) return;
+    if (!brandsQ.data.some((b) => b.id === brandId)) {
+      setBrandIdState("");
+      try {
+        localStorage.removeItem("crm_brand");
+      } catch {
+        /* ignore */
+      }
+    }
+  }, [brandsQ.data, brandId]);
   useEffect(() => {
     if (meQ.error instanceof ApiRequestError && meQ.error.status === 401) router.replace("/login");
   }, [meQ.error, router]);
 
   const setBrandId = useCallback((id: string) => {
-    setBrandIdState(id);
-    localStorage.setItem("crm_brand", id);
+    const safe = UUID_RE.test(id) ? id : "";
+    setBrandIdState(safe);
+    try {
+      localStorage.setItem("crm_brand", safe);
+    } catch {
+      /* ignore */
+    }
   }, []);
 
   const setLocale = useCallback(
@@ -121,10 +155,12 @@ export function AppProvider({ children }: { children: ReactNode }) {
     const root = document.documentElement;
     root.style.setProperty("--up-color", chinese ? "#EF4444" : "#22C55E");
     root.style.setProperty("--down-color", chinese ? "#22C55E" : "#EF4444");
-    root.style.setProperty("--accent", brand?.settings.whiteLabel.accentColor ?? "#FF6A00");
+    const accent = brand?.settings.whiteLabel.accentColor ?? "";
+    root.style.setProperty("--accent", HEX_RE.test(accent) ? accent : "#FF6A00");
     root.lang = locale;
   }, [chinese, brand, locale]);
 
+  if (meQ.data && mustChange) return <ForcePasswordChange onDone={() => qc.invalidateQueries({ queryKey: ["me"] })} />;
   if (!meQ.data) {
     return (
       <div className="flex h-screen items-center justify-center bg-bg">
@@ -143,8 +179,10 @@ export function AppProvider({ children }: { children: ReactNode }) {
     setLocale,
     chinese,
     baseCurrency: user.baseCurrency ?? "USD",
-    can: (p) => user.permissions.includes(p),
+    can: (p) => user.permissions.includes(p) && !(licenseQ.data?.readOnly && WRITE_PERMS.has(p)),
     liveFeed,
+    license: licenseQ.data ?? null,
+    readOnly: !!licenseQ.data?.readOnly,
   };
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
 }

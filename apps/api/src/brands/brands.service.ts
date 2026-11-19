@@ -12,6 +12,7 @@ import {
 } from "@crm/shared";
 import { DbService, one, rows, type Tx } from "../db/db.service.js";
 import { AuditService } from "../audit/audit.service.js";
+import { LicenseService } from "../license/license.service.js";
 import { allowedBrand } from "../auth/permissions.js";
 import { badRequest, forbidden, notFound, iso } from "../common/http.js";
 
@@ -44,7 +45,10 @@ export interface ResponsibleGamingSettings {
 export const DEFAULT_RG: ResponsibleGamingSettings = { holdDaysOnWithdrawalCancel: 7 };
 
 export function automationOf(s: BrandSettingsExt): AutomationSettings {
-  return { ...DEFAULT_AUTOMATION, ...(s.automation ?? {}), quietHours: { ...DEFAULT_AUTOMATION.quietHours, ...(s.automation?.quietHours ?? {}) } };
+  const q = { ...DEFAULT_AUTOMATION.quietHours, ...(s.automation?.quietHours ?? {}) };
+  // Valor gravado fora dos limites (dado antigo ou editado no banco): volta ao padrao — o silencio nunca some.
+  const valid = q.start >= 19 && q.start <= 23 && q.end >= 6 && q.end <= 10;
+  return { ...DEFAULT_AUTOMATION, ...(s.automation ?? {}), quietHours: valid ? q : { ...DEFAULT_AUTOMATION.quietHours } };
 }
 export function rgOf(s: BrandSettingsExt): ResponsibleGamingSettings {
   return { ...DEFAULT_RG, ...(s.responsibleGaming ?? {}) };
@@ -90,7 +94,8 @@ export const settingsPatchSchema = z
     }),
     chineseMetricsMode: z.boolean(),
     valueTiers: z.object({ prata: z.number().positive(), ouro: z.number().positive(), diamante: z.number().positive() }),
-    automation: z.object({ quietHours: z.object({ start: z.number().int().min(0).max(23), end: z.number().int().min(0).max(23) }) }).partial(),
+    // Silencio: a casa ajusta mas nao desliga (A1 / G-1) — inicio 19h-23h, fim 6h-10h (sempre 7h a 15h de silencio).
+    automation: z.object({ quietHours: z.object({ start: z.number().int().min(19).max(23), end: z.number().int().min(6).max(10) }) }).partial(),
     responsibleGaming: z.object({ holdDaysOnWithdrawalCancel: z.number().int().min(0).max(365) }).partial(),
     teams: z.object({ autoAssign: z.boolean() }).partial(),
   })
@@ -103,13 +108,13 @@ export function slugify(s: string): string {
   );
 }
 
-export function toBrand(r: Record<string, any>): Brand {
-  return { id: r.id, name: r.name, slug: r.slug, createdAt: iso(r.created_at)!, settings: r.settings };
+export function toBrand(r: Record<string, any>): Brand & { isDemo: boolean } {
+  return { id: r.id, name: r.name, slug: r.slug, createdAt: iso(r.created_at)!, settings: r.settings, isDemo: !!r.is_demo };
 }
 
 @Injectable()
 export class BrandsService {
-  constructor(private readonly db: DbService, private readonly audit: AuditService) {}
+  constructor(private readonly db: DbService, private readonly audit: AuditService, private readonly license: LicenseService) {}
 
   /** Carrega a casa garantindo que o usuario tem acesso (ou sem usuario: uso interno). */
   async getBrand(tx: Tx, brandId: string, user?: SessionUser): Promise<Brand & { settings: BrandSettingsExt }> {
@@ -136,11 +141,13 @@ export class BrandsService {
     const full = defaultSettings(name, settings);
     const errs = validateRules(full.temperatureRules);
     if (errs.length) throw badRequest("regras de temperatura invalidas", errs);
+    // Limite de casas do plano; sem licenca a casa nasce como demonstracao.
+    const { isDemo } = await this.license.checkNewBrand(tx, tid);
     let slug = slugify(name);
     const taken = await rows(tx, sql`select slug from brands where slug like ${slug + "%"}`);
     if (taken.some((t) => t.slug === slug)) slug = `${slug}-${taken.length + 1}`;
     const r = await one(tx, sql`
-      insert into brands (tenant_id, name, slug, settings) values (${tid}, ${name}, ${slug}, ${JSON.stringify(full)}::jsonb)
+      insert into brands (tenant_id, name, slug, settings, is_demo) values (${tid}, ${name}, ${slug}, ${JSON.stringify(full)}::jsonb, ${isDemo})
       returning *`);
     await tx.execute(sql`insert into field_mappings (brand_id, tenant_id) values (${r!.id}, ${tid})`);
     await this.audit.log(tx, tid, user, "brand.create", { type: "brand", id: r!.id }, { name });

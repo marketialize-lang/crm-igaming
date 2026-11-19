@@ -31,6 +31,7 @@ import {
   type WsServerMessage,
 } from "@crm/shared/browser";
 import { ApiRequestError, type DataSource, type EventLogItem, type FieldMappingRule, type UserItem } from "./types";
+import { mockExtensions } from "./mock-ext";
 
 const HOUR = 3_600_000;
 const DAY = 24 * HOUR;
@@ -987,6 +988,17 @@ export const mockSource: DataSource = {
       }
     };
   },
+  ...mockExtensions({
+    brands,
+    agents,
+    cards: () => players.filter((p) => !p.incomplete).map(card),
+    getMe: () => me,
+    setSession: (u) => {
+      me = u;
+      localStorage.setItem(SESSION_KEY, JSON.stringify(u));
+    },
+    ensureSeed,
+  }),
 };
 
 export type { Role, Locale };

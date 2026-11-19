@@ -1,4 +1,5 @@
 "use client";
+import Link from "next/link";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
@@ -57,11 +58,14 @@ export default function LoginPage() {
             <input id="password" className="input" type="password" autoComplete="current-password" value={password} onChange={(e) => setPassword(e.target.value)} required />
           </div>
           {error && <p className="rounded-lg border border-red-500/30 bg-red-500/10 px-3 py-2 text-sm text-red-300">{error}</p>}
-          <button className="btn-primary w-full py-2.5" disabled={busy}>
+          <button type="submit" className="btn-primary w-full py-2.5" disabled={busy}>
             {busy ? "…" : t("submit")}
           </button>
           {USE_MOCKS && <p className="text-center text-xs text-muted">{t("demoHint")}</p>}
         </form>
+        <Link href="/signup" className="mt-4 flex items-center justify-center gap-2 rounded-2xl border border-accent/40 bg-accent/10 px-4 py-3 text-sm font-semibold text-accent transition hover:bg-accent/20">
+          {t("trialCta")}
+        </Link>
       </div>
     </main>
   );

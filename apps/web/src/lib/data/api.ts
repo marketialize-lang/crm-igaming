@@ -18,11 +18,18 @@ function qs(params: Record<string, unknown>): string {
 }
 
 async function req<T>(method: string, path: string, body?: unknown): Promise<T> {
+  const mutation = method !== "GET" && method !== "HEAD";
+  const headers: Record<string, string> = { accept: "application/json" };
+  // Protecao CSRF (A1 W-2): toda mutacao vai como JSON + cabecalho proprio que um formulario de outro site nao consegue enviar.
+  if (mutation) {
+    headers["content-type"] = "application/json";
+    headers["x-crm-request"] = "1";
+  }
   const res = await fetch(BASE + path, {
     method,
-    credentials: "include",
-    headers: body !== undefined ? { "content-type": "application/json" } : undefined,
-    body: body !== undefined ? JSON.stringify(body) : undefined,
+    credentials: "same-origin",
+    headers,
+    body: mutation ? JSON.stringify(body ?? {}) : undefined,
   });
   if (res.status === 204) return undefined as T;
   const text = await res.text();
@@ -91,6 +98,41 @@ export const apiSource: DataSource = {
   listUsers: () => req("GET", "/users"),
   createUser: (input) => req("POST", "/users", input),
   updateUser: (id, patch) => req("PATCH", `/users/${id}`, patch),
+
+  changePassword: (currentPassword, newPassword) => req("POST", "/auth/password", { currentPassword, newPassword }),
+
+  // teste gratis e licenca
+  signup: (input) => req("POST", "/signup", input),
+  verifySignup: (email, code) => req("POST", "/signup/verify", { email, code }),
+  resendSignupCode: (email) => req("POST", "/signup/resend", { email }),
+  license: () => req("GET", "/license"),
+  uploadLicense: (content) => req("POST", "/license/file", { content }),
+
+  // fase 2
+  listWaAccounts: (brandId) => req("GET", `/whatsapp/accounts${qs({ brandId })}`),
+  createWaAccount: (input) => req("POST", "/whatsapp/accounts", input),
+  updateWaAccount: (id, patch) => req("PATCH", `/whatsapp/accounts/${id}`, patch),
+  listTemplates: (brandId) => req("GET", `/templates${qs({ brandId })}`),
+  saveTemplate: (t) => (t.id ? req("PUT", `/templates/${t.id}`, t) : req("POST", "/templates", t)),
+  listBonuses: (brandId) => req("GET", `/bonuses${qs({ brandId })}`),
+  saveBonus: (b) => (b.id ? req("PUT", `/bonuses/${b.id}`, b) : req("POST", "/bonuses", b)),
+  listJourneys: (brandId) => req("GET", `/journeys${qs({ brandId })}`),
+  journeyLibrary: () => req("GET", "/journeys/library"),
+  saveJourney: (j) => (j.id ? req("PUT", `/journeys/${j.id}`, j) : req("POST", "/journeys", j)),
+  setJourneyStatus: (id, status) => req("POST", `/journeys/${id}/status`, { status }),
+  automationState: (brandId) => req("GET", `/automation/state${qs({ brandId })}`),
+  setPauseAll: (brandId, paused) => req("POST", `/automation/pause`, { brandId, paused }),
+  listCampaigns: (brandId) => req("GET", `/campaigns${qs({ brandId })}`),
+  estimateAudience: (input) => req("POST", "/campaigns/estimate", input),
+  createCampaign: (input) => req("POST", "/campaigns", input),
+  listConversations: (p) => req("GET", `/conversations${qs(p)}`),
+  conversationMessages: (id) => req("GET", `/conversations/${id}/messages`),
+  playerConversation: (playerId) => req("GET", `/players/${playerId}/conversation`),
+  sendMessage: (id, text) => req("POST", `/conversations/${id}/messages`, { text }),
+  assignConversation: (id, userId) => req("POST", `/conversations/${id}/assign`, { userId }),
+  listTeams: (brandId) => req("GET", `/teams${qs({ brandId })}`),
+  updateTeam: (id, patch) => req("PATCH", `/teams/${id}`, patch),
+  transferPortfolio: (input) => req("POST", "/teams/transfer", input),
 
   subscribe(handler) {
     ensureSocket();

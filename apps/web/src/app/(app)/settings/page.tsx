@@ -9,10 +9,12 @@ import { useApp } from "@/components/providers";
 import { BrandTabs, useBrandForPage } from "@/components/brand-tabs";
 import { Modal, PageTitle, Toggle } from "@/components/ui";
 import { LOCALE_OPTIONS } from "@/i18n/config";
+import { LicensePanel } from "@/components/license-panel";
+import { cn } from "@/lib/cn";
 
 const CURRENCIES = ["USD", "BRL", "INR", "PHP", "MXN", "EUR", "USDT", "IDR", "VND", "THB", "MYR", "NGN", "KES", "ARS", "CLP", "COP", "PEN", "BDT", "PKR"];
 
-export default function SettingsPage() {
+function BrandSettingsPanel() {
   const t = useTranslations("settings");
   const tc = useTranslations("common");
   const tt = useTranslations("temp");
@@ -269,6 +271,34 @@ export default function SettingsPage() {
           </button>
         </div>
       </Modal>
+    </div>
+  );
+}
+
+/** Configuracoes: aba da casa (regras, moeda, white-label) e aba Licenca (plano, casas, modulos, arquivo de licenca). */
+export default function SettingsPage() {
+  const t = useTranslations("settings");
+  const [tab, setTab] = useState<"brand" | "license">("brand");
+  useEffect(() => {
+    if (new URLSearchParams(window.location.search).get("tab") === "license") setTab("license");
+  }, []);
+  function choose(next: "brand" | "license") {
+    setTab(next);
+    const url = new URL(window.location.href);
+    if (next === "license") url.searchParams.set("tab", "license");
+    else url.searchParams.delete("tab");
+    window.history.replaceState(null, "", url.toString());
+  }
+  return (
+    <div>
+      <div className="mb-4 inline-flex rounded-xl border border-line bg-panel p-0.5" role="tablist">
+        {(["brand", "license"] as const).map((k) => (
+          <button key={k} role="tab" aria-selected={tab === k} onClick={() => choose(k)} className={cn("rounded-lg px-4 py-1.5 text-sm", tab === k ? "bg-white text-black" : "text-muted hover:text-white")}>
+            {t(`tabs.${k}`)}
+          </button>
+        ))}
+      </div>
+      {tab === "brand" ? <BrandSettingsPanel /> : <LicensePanel />}
     </div>
   );
 }

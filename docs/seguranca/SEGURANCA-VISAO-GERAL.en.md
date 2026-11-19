@@ -35,8 +35,9 @@
 - Support agents see **masked** numbers (e.g. `+55 ••••••8888`) and chat through the CRM itself.
 - Seeing the full number requires a specific permission and is **logged** (who, when, which player).
 - **Exporting the list** is restricted to Owner/Admin. Every file carries a watermark (who exported and when) and the owner gets an **instant alert**.
-- 🗓️ **Canary contacts:** every export will include unique fake players. If your list shows up for sale, you will know **which file leaked and who exported it**.
-- 🗓️ Hourly limit on how many full numbers each user can reveal, and one-click staff offboarding that ends all sessions.
+- **Canary contacts:** every export includes unique fake players, recorded by the system. If your list shows up for sale, you will know **which file leaked and who exported it**. You can use canary numbers you own and monitor, so you are warned when someone calls or messages them.
+- **Reveal limit:** each user can see only a limited number of full phone numbers (default: 30 per hour, 150 per day, adjustable). When the limit is hit, access is blocked and the owner is notified.
+- **One-click offboarding:** deactivating a user immediately ends all of their sessions and connections.
 
 ## 5. An audit trail nobody can erase ✅
 
@@ -58,17 +59,23 @@
 
 - Optional daily backup to **Cloudflare R2**, encrypted (`age`, authenticated encryption) **before** leaving the server.
 - The server holds only the **public key**: it can write backups but **cannot read them**. The private key stays with you, off the server — an intruder who takes over the server cannot open the backups.
-- R2 token without delete permission plus object lock: not even an intruder can destroy the backups. Configurable retention (default: 30 days) and a **restore test** command that does not touch live data.
+- The installation guide has you create the R2 token **without delete permission** (and recommends enabling bucket object lock): an intruder cannot destroy the backups. Configurable retention (default: 30 days) and a backup **verify** command that does not touch live data.
 
 ## 9. Responsible gaming is also protection ✅
 
 - Self-excluded players, minors and anyone who opted out **never receive automated messages** — this reduces complaints, reports and chargebacks, which are what get WhatsApp numbers and ad accounts banned.
 
-## 10. Coming next 🗓️
+## 10. Accounts and access ✅
+
+- **Brute-force lockout** on login (per account and per IP) and a **forced password change** on first login.
+- **New-IP login alert** and **API key used from a new IP** alert, sent straight to the owner.
+- Panel actions protected against cross-site attacks (CSRF) and browser security headers (CSP, HSTS).
+
+## 11. Coming next 🗓️
 
 - Mandatory **two-factor authentication (2FA)** for Owner and Admin.
 - **IP allowlist** for panel login.
-- Alerts for logins from a new country/device; device-bound sessions.
+- Device-bound sessions and new country/device alerts.
 - Master encryption key rotation without downtime.
 
 ---

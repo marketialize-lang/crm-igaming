@@ -1,5 +1,6 @@
 import "reflect-metadata";
 import { NestFactory } from "@nestjs/core";
+import { RequestMethod } from "@nestjs/common";
 import type { NestExpressApplication } from "@nestjs/platform-express";
 import cookieParser from "cookie-parser";
 import { AppModule } from "./app.module.js";
@@ -25,7 +26,7 @@ export async function createApp(opts: { logger?: boolean } = {}): Promise<NestEx
     res.setHeader("Cache-Control", "no-store");
     next();
   });
-  app.setGlobalPrefix("api/v1");
+  app.setGlobalPrefix("api/v1", { exclude: [{ path: "r/:code", method: RequestMethod.GET }] });
   if (!config.inlineQueue) {
     // Adaptador Redis: o worker separado (ou outra instancia) publica, esta API entrega aos navegadores.
     const adapter = new RedisIoAdapter(app);

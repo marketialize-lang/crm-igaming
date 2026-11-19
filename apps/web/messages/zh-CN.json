@@ -22,7 +22,13 @@
     "integrations": "接口对接",
     "settings": "站点设置",
     "users": "团队",
-    "logout": "退出"
+    "logout": "退出",
+    "inbox": "会话",
+    "journeys": "自动化流程",
+    "campaigns": "营销活动",
+    "bonuses": "彩金",
+    "whatsapp": "WhatsApp",
+    "teams": "团队"
   },
   "login": {
     "titleA": "登录",
@@ -32,7 +38,8 @@
     "password": "密码",
     "submit": "登录",
     "invalid": "邮箱或密码错误。",
-    "demoHint": "演示模式：数据在浏览器中模拟，任意邮箱和密码均可登录。"
+    "demoHint": "演示模式：数据在浏览器中模拟，任意邮箱和密码均可登录。",
+    "trialCta": "还没有账号?免费试用 7 天 →"
   },
   "temp": {
     "novo": "注册未充值",
@@ -326,7 +333,11 @@
     "chineseMetricsDesc": "使用行业术语（首充、复充、流水），大数字以「万」显示，红色表示上涨。选择中文时自动开启。",
     "cloneDesc": "复制 {brand} 的设置创建新站点：热度规则、币种、时区和品牌。会员、事件、密钥和签名密钥永远不会被复制。",
     "cloneName": "新站点名称",
-    "cloneSubmit": "克隆"
+    "cloneSubmit": "克隆",
+    "tabs": {
+      "brand": "站点",
+      "license": "授权"
+    }
   },
   "users": {
     "titleA": "团队与",
@@ -348,5 +359,147 @@
     "email": "邮箱",
     "created": "用户已创建",
     "tempPasswordHelp": "请将此临时密码发送给 {email}。它不会再次显示，首次登录时必须修改。"
+  },
+  "password": {
+    "titleA": "设置",
+    "titleB": "新密码",
+    "explain": "您正在使用临时密码登录。为保护会员数据,请先设置您自己的密码。",
+    "current": "临时密码",
+    "new": "新密码",
+    "confirm": "再次输入新密码",
+    "rule": "至少 10 位,建议包含字母、数字和符号。",
+    "submit": "保存并进入",
+    "weak": "新密码至少需要 10 位。",
+    "mismatch": "两次输入的密码不一致。",
+    "wrongCurrent": "临时密码不正确。"
+  },
+  "trial": {
+    "daysLeft": "免费试用还剩 {days} 天",
+    "trialText": "",
+    "expiredTitle": "试用已结束",
+    "expiredText": "后台已切换为只读。您的数据仍然保留,可随时导出。",
+    "seeOptions": "查看选项",
+    "talkToSales": "联系销售",
+    "buy": "购买授权"
+  },
+  "signup": {
+    "badge": "免费 7 天 · 无需信用卡",
+    "titleA": "实时看到会员",
+    "titleB": "正在降温",
+    "subtitle": "注册后几分钟内,即可追踪每位会员从注册到最近一次充值的全过程——热度看板、风险金额和自动化流程一应俱全。",
+    "benefits": {
+      "b1": "热度看板自动更新,每一列都显示对应金额",
+      "b2": "通过 API 几分钟接入您的站点,也可以先用示例数据",
+      "b3": "后台支持 Português、English 和中文,全团队都能用",
+      "b4": "试用结束后可买断授权:系统和数据都归您所有"
+    },
+    "formTitle": "免费注册 — 试用 7 天",
+    "company": "公司(集团或主站点)",
+    "name": "您的姓名",
+    "email": "工作邮箱",
+    "password": "密码",
+    "passwordRule": "至少 10 位。",
+    "country": "主要国家",
+    "otherCountry": "其他国家",
+    "currency": "基准币种",
+    "timezone": "时区",
+    "language": "后台语言",
+    "howStart": "您想如何开始?",
+    "mode": {
+      "sample": {
+        "title": "示例数据",
+        "text": "一个演示站点,会员实时进入。5 分钟就能体验全部功能。"
+      },
+      "connect": {
+        "title": "接入我的站点",
+        "text": "生成 API 密钥并对接您的平台,真实会员会立即出现。"
+      }
+    },
+    "dataNotice": "数据存放位置:试用期间,数据保存在仅属于贵公司的隔离加密空间,不与其他客户共享。买断授权后,系统部署在您自己的服务器上,数据不会离开您的服务器。您可以随时导出或删除全部数据。",
+    "terms": "我同意使用条款,并确认本公司仅在持有牌照的地区运营,且已取得会员同意。",
+    "submit": "注册并获取验证码",
+    "haveAccount": "已有账号?",
+    "login": "登录",
+    "codeTitle": "验证您的邮箱",
+    "codeText": "我们已向 {email} 发送 6 位验证码,15 分钟内有效。",
+    "codeLabel": "6 位验证码",
+    "devCode": "演示模式 — 您的验证码:",
+    "verify": "验证并开始试用",
+    "changeEmail": "← 修改信息",
+    "resend": "重新发送",
+    "resendIn": "{s} 秒后可重新发送",
+    "codeHint": "没收到?请检查垃圾邮件箱。我们绝不会通过电话或 WhatsApp 向您索要验证码。",
+    "errors": {
+      "weak_password": "密码至少需要 10 位。",
+      "terms": "请先同意使用条款。",
+      "invalid_code": "验证码无效或已过期。",
+      "email_taken": "该邮箱已注册,请直接登录。",
+      "rate_limited": "尝试次数过多,请稍后再试。",
+      "no_signup": "未找到注册信息,请重新填写。"
+    }
+  },
+  "license": {
+    "unavailable": "暂时无法获取授权信息。",
+    "plan": "方案",
+    "planName": {
+      "trial": "免费试用",
+      "licensed": "永久授权",
+      "expired": "试用已结束"
+    },
+    "daysLeftShort": "剩余天数",
+    "brands": "已用站点",
+    "unlimited": "不限",
+    "validity": "有效期",
+    "perpetual": "永久",
+    "trialEnds": "试用到期:{date}",
+    "updates": "更新服务至",
+    "licenseId": "授权编号",
+    "modulesTitle": "功能模块",
+    "active": "已启用",
+    "notIncluded": "未包含",
+    "modules": {
+      "core": "看板、指标与对接",
+      "whatsapp": "WhatsApp 多账号",
+      "journeys": "自动化流程与营销活动",
+      "influencers": "主播与佣金",
+      "money_layer": "资金层(风险、预测)",
+      "teams_commission": "团队与客服提成",
+      "ai_translation": "AI:翻译与摘要",
+      "quality": "会话质检"
+    },
+    "buyTitleA": "系统买断,",
+    "buyTitleB": "永久归您",
+    "buyText": "一次付费,永久使用,部署在您的服务器上,使用您自己的品牌。无月费。",
+    "points": {
+      "p1": "提供源码,一条命令完成安装",
+      "p2": "数据永不离开您的服务器",
+      "p3": "提供中文、English 和 Português 支持"
+    },
+    "buy": "购买授权",
+    "talkToSales": "联系销售",
+    "uploadTitle": "上传授权文件",
+    "uploadText": "购买后您会收到一个已签名的 .lic 文件,在此上传即可激活,无需联网。",
+    "chooseFile": "选择 .lic 文件",
+    "ownerOnly": "仅老板或管理员可上传授权。",
+    "tooBig": "文件过大,不是有效的授权文件。",
+    "uploaded": "授权已激活,感谢支持!"
+  },
+  "expired": {
+    "titleA": "您的试用",
+    "titleB": "已结束",
+    "text": "数据不会被删除。后台仍可只读访问:您可以查看所有会员、数据和会话,但在激活授权前无法修改或发送消息。",
+    "notExpiredTitle": "您的方案正常",
+    "notExpiredText": "免费试用结束后会显示此页面。",
+    "o1Title": "只读访问",
+    "o1Text": "看板、仪表盘和会员档案仍可查看。",
+    "o2Title": "导出我的数据",
+    "o2Text": "以 CSV 下载会员列表及各项指标,数据归您所有。",
+    "o3Title": "激活后继续使用",
+    "o3Text": "激活授权后,一切从中断处继续。",
+    "buy": "购买授权",
+    "talkToSales": "联系销售",
+    "export": "导出我的数据",
+    "exportOwnerOnly": "仅老板和管理员可导出。",
+    "continueReadOnly": "继续只读访问"
   }
 }

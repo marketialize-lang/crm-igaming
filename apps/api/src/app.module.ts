@@ -27,6 +27,15 @@ import { DashboardController } from "./dashboard/dashboard.controller.js";
 import { UsersController, UsersService } from "./users/users.controller.js";
 import { FxController } from "./fx/fx.controller.js";
 import { ClockController, HealthController } from "./health/health.controller.js";
+import { SecurityService } from "./security/security.service.js";
+import { LinksService } from "./links/links.service.js";
+import { RedirectController } from "./links/redirect.controller.js";
+import { OutboundService } from "./automation/outbound.service.js";
+import { LicenseService } from "./license/license.service.js";
+import { PlanGuard } from "./license/plan.guard.js";
+import { SignupService } from "./license/signup.service.js";
+import { LicenseController, SignupController } from "./license/license.controller.js";
+import { MailService } from "./common/mail.service.js";
 
 @Module({
   imports: [ThrottlerModule.forRoot([{ name: "default", ttl: 60_000, limit: Number(process.env.API_RATE_PER_MINUTE ?? 1200) }])],
@@ -41,6 +50,9 @@ import { ClockController, HealthController } from "./health/health.controller.js
     FxController,
     HealthController,
     ClockController,
+    RedirectController,
+    LicenseController,
+    SignupController,
   ],
   providers: [
     DbService,
@@ -59,8 +71,15 @@ import { ClockController, HealthController } from "./health/health.controller.js
     ExportService,
     DashboardService,
     UsersService,
+    SecurityService,
+    LinksService,
+    OutboundService,
+    LicenseService,
+    SignupService,
+    MailService,
     { provide: APP_GUARD, useClass: ThrottlerGuard },
     { provide: APP_GUARD, useClass: AuthGuard },
+    { provide: APP_GUARD, useClass: PlanGuard },
     { provide: APP_FILTER, useClass: AllExceptionsFilter },
   ],
 })

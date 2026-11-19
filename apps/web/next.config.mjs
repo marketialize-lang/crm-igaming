@@ -1,20 +1,49 @@
+import path from "node:path";
+import { fileURLToPath } from "node:url";
 import createNextIntlPlugin from "next-intl/plugin";
 
+const here = path.dirname(fileURLToPath(import.meta.url));
 const withNextIntl = createNextIntlPlugin("./src/i18n/request.ts");
 const API = process.env.API_INTERNAL_URL || "http://localhost:4000";
+// Mock (dados ficticios + login de demo) so entra no bundle com NEXT_PUBLIC_USE_MOCKS=1 explicito (A1 W-BAIXO).
+const USE_MOCKS = process.env.NEXT_PUBLIC_USE_MOCKS === "1";
+
+/** Cabecalhos de seguranca fixos (A1 W-1). A CSP com nonce e montada por requisicao em src/middleware.ts. */
+const securityHeaders = [
+  { key: "Strict-Transport-Security", value: "max-age=63072000; includeSubDomains" },
+  { key: "X-Content-Type-Options", value: "nosniff" },
+  { key: "X-Frame-Options", value: "DENY" },
+  { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+  { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()" },
+  { key: "Cross-Origin-Opener-Policy", value: "same-origin" },
+];
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
   output: "standalone",
+  poweredByHeader: false,
+  // Permite rodar um segundo servidor (ex.: mock e API real ao mesmo tempo) sem disputar a pasta .next
+  distDir: process.env.NEXT_DIST_DIR || ".next",
   // socket.io usa /ws/ com barra final; sem isso o Next redireciona e o upgrade do WebSocket falha
   skipTrailingSlashRedirect: true,
   transpilePackages: ["@crm/shared"],
+  async headers() {
+    return [{ source: "/:path*", headers: securityHeaders }];
+  },
   async rewrites() {
     return [
       { source: "/api/:path*", destination: `${API}/api/:path*` },
       { source: "/ws/:path*", destination: `${API}/ws/:path*` },
+      { source: "/r/:path*", destination: `${API}/r/:path*` },
     ];
+  },
+  webpack(config) {
+    config.resolve.alias = {
+      ...config.resolve.alias,
+      "@mock-source": path.join(here, "src/lib/data", USE_MOCKS ? "mock.ts" : "mock-stub.ts"),
+    };
+    return config;
   },
 };
 

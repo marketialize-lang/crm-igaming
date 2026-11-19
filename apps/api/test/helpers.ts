@@ -7,6 +7,7 @@ process.env.DATABASE_OWNER_URL ??= "postgres://crm_owner:crm_owner_dev@localhost
 process.env.QUEUE_INLINE = "1";
 process.env.RUN_WORKERS = "0";
 process.env.API_RATE_PER_MINUTE = "100000";
+process.env.LOGIN_RATE_PER_MINUTE ??= "1000";
 if (process.env.DATABASE_URL.endsWith("/crm")) throw new Error("testes nao podem rodar no banco de dev");
 
 import type { INestApplication } from "@nestjs/common";
@@ -44,7 +45,7 @@ export async function setup(): Promise<TestCtx> {
 }
 
 export async function login(url: string, email: string, password: string): Promise<string> {
-  const r = await fetch(`${url}/auth/login`, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ email, password }) });
+  const r = await fetch(`${url}/auth/login`, { method: "POST", headers: { "content-type": "application/json", "x-crm-request": "1" }, body: JSON.stringify({ email, password }) });
   if (r.status !== 200) throw new Error(`login falhou: ${r.status} ${await r.text()}`);
   const c = r.headers.get("set-cookie")!;
   return c.split(";")[0]!;
@@ -53,7 +54,7 @@ export async function login(url: string, email: string, password: string): Promi
 export async function api(url: string, cookie: string, path: string, init: RequestInit = {}) {
   const r = await fetch(`${url}${path}`, {
     ...init,
-    headers: { "content-type": "application/json", cookie, ...(init.headers ?? {}) },
+    headers: { "content-type": "application/json", "x-crm-request": "1", cookie, ...(init.headers ?? {}) },
   });
   const text = await r.text();
   let body: any = text;
@@ -86,3 +87,19 @@ export const ago = (minutes: number) => new Date(Date.now() - minutes * 60_000).
 export const daysAgo = (d: number) => ago(d * 1440);
 let n = 0;
 export const uid = (p = "e") => `${p}-${Date.now().toString(36)}-${++n}`;
+
+/** Consulta como DONO do banco (RLS FORCE: precisa do tenant). Para conferir efeitos nos testes. */
+export async function ownerQuery(tenantId: string, q: string, params: unknown[] = []): Promise<any[]> {
+  const { default: pg } = await import("pg");
+  const c = new pg.Client({ connectionString: process.env.DATABASE_OWNER_URL });
+  await c.connect();
+  try {
+    await c.query("begin");
+    await c.query(`select set_config('app.tenant_id', $1, true)`, [tenantId]);
+    const r = await c.query(q, params);
+    await c.query("commit");
+    return r.rows;
+  } finally {
+    await c.end();
+  }
+}

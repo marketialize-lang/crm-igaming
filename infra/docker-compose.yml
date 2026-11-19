@@ -9,7 +9,10 @@
 #   --profile backup  -> backup diario criptografado no Cloudflare R2
 #   --profile scale   -> processador de filas separado (para muito volume; exige RUN_WORKERS=0 no .env)
 #   --profile demo    -> simulador de casa de apostas (so para demonstracao; use com DEMO_MODE=1 no .env)
-#   Mais facil: ./infra/install.sh --scale / --demo (grava o .env e liga os perfis certos)
+#   --profile whatsapp-qr -> plugin OPCIONAL de WhatsApp por QR Code (licenca GPL propria; leia plugins/whatsapp-qr/NOTICE.md)
+#   --profile saas-trial  -> instancia de TESTE GRATIS do vendedor (cadastro com codigo por e-mail, expiracao em 7 dias,
+#                            dados de exemplo por casa). Ver docs/OPERACAO-TRIAL.md
+#   Mais facil: ./infra/install.sh --scale / --demo / --whatsapp-qr / --trial (grava o .env e liga os perfis certos)
 #
 # Postgres e Redis NAO publicam portas: so a rede interna enxerga.
 
@@ -30,6 +33,22 @@ x-api-env: &api-env
   # Relogio acelerado SO para demonstracao (install.sh --demo liga). Nunca use em producao.
   DEMO_MODE: ${DEMO_MODE:-0}
   DEMO_CLOCK_SPEED: ${DEMO_CLOCK_SPEED:-1}
+  # Teste gratis (perfil saas-trial; install.sh --trial liga). Ver docs/OPERACAO-TRIAL.md
+  TRIAL_MODE: ${TRIAL_MODE:-0}
+  TRIAL_DAYS: ${TRIAL_DAYS:-7}
+  TRIAL_RETENTION_DAYS: ${TRIAL_RETENTION_DAYS:-7}
+  TRIAL_MAX_SIGNUPS_PER_DAY: ${TRIAL_MAX_SIGNUPS_PER_DAY:-50}
+  TRIAL_FEEDER_TOKEN: ${TRIAL_FEEDER_TOKEN:-}
+  # E-mail (codigo de verificacao do teste gratis, alertas). Vazio = sem e-mail.
+  SMTP_HOST: ${SMTP_HOST:-}
+  SMTP_PORT: ${SMTP_PORT:-587}
+  SMTP_SECURE: ${SMTP_SECURE:-0}
+  SMTP_USER: ${SMTP_USER:-}
+  SMTP_PASSWORD: ${SMTP_PASSWORD:-}
+  SMTP_FROM: ${SMTP_FROM:-}
+  # Gateway de WhatsApp (filas no mesmo Redis; saude interna)
+  WA_GATEWAY_INTERNAL_URL: http://whatsapp-gateway:4100
+  GATEWAY_INTERNAL_TOKEN: ${GATEWAY_INTERNAL_TOKEN:-}
 
 services:
   postgres:
@@ -126,6 +145,55 @@ services:
       interval: 15s
       timeout: 5s
       retries: 5
+
+  # Gateway de WhatsApp: fila de envio com as regras obrigatorias (opt-in, opt-out, silencio, limites), Cloud API oficial,
+  # simulador (demo/teste gratis) e plugins externos. So /wa/webhooks/meta e publicado (pelo proxy).
+  whatsapp-gateway:
+    image: crm-whatsapp-gateway:${CRM_VERSION:-latest}
+    build:
+      context: ..
+      dockerfile: infra/docker/whatsapp-gateway.Dockerfile
+    restart: unless-stopped
+    environment:
+      NODE_ENV: production
+      TZ: UTC
+      GATEWAY_PORT: "4100"
+      REDIS_URL: redis://:${REDIS_PASSWORD:?}@redis:6379
+      APP_ENCRYPTION_KEY: ${APP_ENCRYPTION_KEY:?}
+      META_APP_SECRET: ${META_APP_SECRET:-}
+      META_VERIFY_TOKEN: ${META_VERIFY_TOKEN:-}
+      GATEWAY_INTERNAL_TOKEN: ${GATEWAY_INTERNAL_TOKEN:-}
+      DEMO_MODE: ${DEMO_MODE:-0}
+      # No teste gratis o gateway so aceita o provedor SIMULADO (ninguem dispara WhatsApp de verdade pela instancia do vendedor).
+      TRIAL_MODE: ${TRIAL_MODE:-0}
+      WA_PLUGINS: ${WA_PLUGINS:-}
+      WA_PLUGIN_QR_URL: http://whatsapp-qr:4200
+      WA_PLUGIN_QR_SECRET: ${WA_PLUGIN_QR_SECRET:-}
+    depends_on:
+      redis:
+        condition: service_healthy
+    networks: [data, app]
+
+  # OPCIONAL (--profile whatsapp-qr): conexao por QR Code. Programa separado, licenca GPL-3.0 propria, DESLIGADO por padrao.
+  # Viola os termos do WhatsApp e o numero pode ser banido: leia plugins/whatsapp-qr/NOTICE.md. Sem porta publicada.
+  whatsapp-qr:
+    image: crm-whatsapp-qr:${CRM_VERSION:-latest}
+    build:
+      context: ../plugins/whatsapp-qr
+    profiles: [whatsapp-qr]
+    restart: unless-stopped
+    environment:
+      NODE_ENV: production
+      PLUGIN_ENABLED: ${PLUGIN_ENABLED:-0}
+      PLUGIN_SECRET: ${WA_PLUGIN_QR_SECRET:-}
+      PLUGIN_SESSION_KEY: ${PLUGIN_SESSION_KEY:-}
+      PLUGIN_MAX_PER_DAY: ${PLUGIN_MAX_PER_DAY:-250}
+      GATEWAY_URL: http://whatsapp-gateway:4100
+    volumes:
+      - waqrsessions:/data/sessions
+    depends_on:
+      - whatsapp-gateway
+    networks: [app]
 
   web:
     image: crm-web:${CRM_VERSION:-latest}
@@ -229,8 +297,53 @@ services:
         condition: service_healthy
     networks: [app]
 
+  # ---------------------------------------------------------------- TESTE GRATIS (--profile saas-trial)
+  # Tarefa diaria: avisa quem esta perto de expirar, bloqueia quem passou de TRIAL_DAYS e APAGA os dados
+  # TRIAL_RETENTION_DAYS depois. Roda uma vez ao subir e todo dia na hora TRIAL_JANITOR_HOUR (UTC).
+  trial-janitor:
+    image: crm-api:${CRM_VERSION:-latest}
+    build:
+      context: ..
+      dockerfile: infra/docker/api.Dockerfile
+    profiles: [saas-trial]
+    restart: unless-stopped
+    entrypoint: ["/bin/sh", "/trial/run-daily.sh"]
+    command: ["node", "dist/src/scripts/trial-janitor.js"]
+    environment:
+      <<: *api-env
+      TRIAL_JANITOR_HOUR: ${TRIAL_JANITOR_HOUR:-4}
+    volumes:
+      - ./trial:/trial:ro
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    networks: [data, app]
+
+  # Alimentador: cada casa de teste criada com "dados de exemplo" recebe ~30 dias de historico e um fluxo ao vivo.
+  # Fala com a API so pela rede interna (/api/v1/internal/*, bloqueado no proxy).
+  trial-feeder:
+    image: crm-simulator:${CRM_VERSION:-latest}
+    build:
+      context: ..
+      dockerfile: infra/docker/simulator.Dockerfile
+    profiles: [saas-trial]
+    restart: unless-stopped
+    command: ["--trial-feeder"]
+    environment:
+      CRM_API: http://api:4000
+      TRIAL_FEEDER_TOKEN: ${TRIAL_FEEDER_TOKEN:-}
+      TRIAL_SAMPLE_PLAYERS: ${TRIAL_SAMPLE_PLAYERS:-150}
+      TRIAL_SAMPLE_DAYS: ${TRIAL_SAMPLE_DAYS:-30}
+      TRIAL_LIVE_PLAYERS: ${TRIAL_LIVE_PLAYERS:-60}
+      TRIAL_FEEDER_INTERVAL: ${TRIAL_FEEDER_INTERVAL:-60}
+    depends_on:
+      api:
+        condition: service_healthy
+    networks: [app]
+
 volumes:
   pgdata:
+  waqrsessions:
   redisdata:
   caddydata:
   caddyconfig:

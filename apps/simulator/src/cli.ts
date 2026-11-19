@@ -12,6 +12,9 @@
  *   # So gerar (sem enviar) para inspecionar
  *   crm-sim --players 50 --out eventos.jsonl --check gabarito.json
  *
+ *   # Alimentador do teste gratis (rede interna): dados de exemplo em cada casa de teste criada
+ *   crm-sim --trial-feeder --api http://api:4000   (token em TRIAL_FEEDER_TOKEN)
+ *
  * Variaveis de ambiente equivalentes: CRM_API, CRM_BRAND_KEY, CRM_SECRET.
  */
 import { parseArgs } from "node:util";
@@ -23,6 +26,7 @@ import { withDuplicates, withOutOfOrder } from "./chaos.js";
 import { SUPPORTED_COUNTRIES } from "./countries.js";
 import { toZonedIso, localDate, DAY } from "./time.js";
 import { fetchClock, localClock, clockNow, type ApiClock } from "./clock.js";
+import { runTrialFeeder } from "./trial-feeder.js";
 
 const HELP = `
 Simulador de casa de apostas (contrato de eventos v1)
@@ -57,6 +61,9 @@ Testes:
   --duplicates R       Reenvia a fracao R dos eventos com o mesmo event_id (ex.: 0.05)
   --out-of-order       Embaralha a ordem de chegada e manda alguns depositos antes do cadastro
   --batch N            Eventos por lote (padrao 200, maximo 500)
+  --trial-feeder       Alimentador do TESTE GRATIS: carrega dados de exemplo em cada casa de teste e mantem
+                       um fluxo ao vivo (usa TRIAL_FEEDER_TOKEN; rotas internas da API, so rede interna)
+  --interval S         Intervalo do alimentador em segundos (padrao 60)
   -h, --help           Esta ajuda
 `;
 
@@ -89,6 +96,8 @@ async function main() {
       duplicates: { type: "string" },
       "out-of-order": { type: "boolean" },
       batch: { type: "string" },
+      "trial-feeder": { type: "boolean" },
+      interval: { type: "string" },
       help: { type: "boolean", short: "h" },
     },
     allowPositionals: false,
@@ -99,6 +108,20 @@ async function main() {
   }
 
   const num = (v: string | undefined, def: number) => (v === undefined ? def : Number(v));
+  if (values["trial-feeder"]) {
+    const token = process.env.TRIAL_FEEDER_TOKEN ?? "";
+    if (token.length < 32) die("defina TRIAL_FEEDER_TOKEN (minimo 32 caracteres), o mesmo da API");
+    const env = process.env;
+    return runTrialFeeder({
+      apiBase: values.api ?? env.CRM_API ?? "http://localhost:4000",
+      token,
+      samplePlayers: num(values.players ?? env.TRIAL_SAMPLE_PLAYERS, 150),
+      seedDays: num(values["seed-days"] ?? env.TRIAL_SAMPLE_DAYS, 30),
+      livePlayers: num(env.TRIAL_LIVE_PLAYERS, 60),
+      intervalSec: num(values.interval ?? env.TRIAL_FEEDER_INTERVAL, 60),
+      log: (m, x) => console.log(JSON.stringify({ at: new Date().toISOString(), svc: "trial-feeder", msg: m, ...(x ?? {}) })),
+    });
+  }
   const players = num(values.players, 300);
   const seedDays = num(values["seed-days"], 30);
   const seed = num(values.seed, Math.floor(Math.random() * 1e9));

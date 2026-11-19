@@ -78,10 +78,15 @@ export const recipientSchema = z.object({
   selfExcluded: z.boolean().default(false),
   /** Trava de risco de jogo responsavel ativa. */
   riskLocked: z.boolean().default(false),
-  /** Menor de idade (ou idade desconhecida tratada como bloqueio, a criterio da casa). */
+  /** Menor de idade. */
   isMinor: z.boolean().default(false),
-  /** Ultima mensagem recebida DO jogador (ISO). Abre a janela de atendimento de 24h. */
-  lastInboundAt: z.string().datetime({ offset: true }).nullable().default(null),
+  /** Idade confirmada pela casa (KYC/data de nascimento). Com a politica requireAgeVerified, sem isso nao ha marketing (G-5). */
+  ageVerified: z.boolean().default(false),
+  /**
+   * Opt-out registrado NA API (Postgres = fonte da verdade, G-3). O gateway bloqueia se a API OU o cache dele disserem que saiu.
+   * A janela de atendimento de 24h NAO vem da API: o gateway usa a ultima mensagem recebida que ELE registrou (G-2).
+   */
+  optedOutAt: z.string().datetime({ offset: true }).nullable().default(null),
   /** Conta (numero) do atendente responsavel, se houver. */
   assignedAccountId: z.string().nullable().default(null),
 });
@@ -118,7 +123,11 @@ export type SendRequest = z.infer<typeof sendRequestSchema>;
 // Contas e politicas (API -> gateway, fila wa-control)
 // ---------------------------------------------------------------------------
 
-/** Credenciais sempre CRIPTOGRAFADAS (formato "v1:" de crypto.ts, chave APP_ENCRYPTION_KEY compartilhada com a API). */
+/** Teto do limite diario por numero, por tipo de provedor (G-7). Cloud segue o tier da Meta; QR/plugin tem teto baixo. */
+export const DAILY_LIMIT_CAP: Record<"cloud" | "simulated" | "plugin", number> = { cloud: 100_000, simulated: 100_000, plugin: 1_000 };
+export const DAILY_LIMIT_DEFAULT = 250;
+
+/** Credenciais sempre CRIPTOGRAFADAS (formato "v1.iv.tag.ct" de crypto.ts, mesma derivacao HKDF da API). */
 export const accountConfigSchema = z.object({
   id: z.string().min(1),
   tenantId: z.string().uuid(),
@@ -130,17 +139,18 @@ export const accountConfigSchema = z.object({
   phoneNumber: z.string().regex(/^\+\d{6,15}$/),
   enabled: z.boolean().default(true),
   /** Limite de mensagens iniciadas por dia neste numero (marketing + utility). */
-  dailyLimit: z.number().int().min(1).max(1_000_000).default(250),
+  dailyLimit: z.number().int().min(1).max(100_000).default(DAILY_LIMIT_DEFAULT),
   /** Atendentes (usuarios da API) que usam este numero. */
   agentIds: z.array(z.string()).default([]),
   cloud: z
     .object({
-      phoneNumberId: z.string().min(1),
-      wabaId: z.string().min(1),
+      /** So digitos (G-6): vai no caminho da Graph API. */
+      phoneNumberId: z.string().regex(/^\d{5,30}$/),
+      wabaId: z.string().regex(/^\d{5,30}$/),
       accessTokenEnc: z.string().min(1),
       /** Opcional: segredo do app da Meta por conta (senao, META_APP_SECRET do gateway). */
       appSecretEnc: z.string().optional(),
-      apiVersion: z.string().default("v23.0"),
+      apiVersion: z.string().regex(/^v\d{1,3}\.\d{1,2}$/).default("v23.0"),
     })
     .optional(),
   simulated: z
@@ -163,10 +173,19 @@ export const accountConfigSchema = z.object({
   riskAcceptance: z
     .object({ acceptedByUserId: z.string().min(1), acceptedAt: z.string().datetime({ offset: true }), termsVersion: z.string().min(1) })
     .optional(),
+}).superRefine((a, ctx) => {
+  const kind = a.provider.startsWith("plugin:") ? "plugin" : (a.provider as "cloud" | "simulated");
+  const cap = DAILY_LIMIT_CAP[kind];
+  if (a.dailyLimit > cap) ctx.addIssue({ code: z.ZodIssueCode.too_big, maximum: cap, type: "number", inclusive: true, path: ["dailyLimit"], message: `limite diario maximo para ${kind}: ${cap}` });
+  if (a.provider === "cloud" && !a.cloud) ctx.addIssue({ code: z.ZodIssueCode.custom, path: ["cloud"], message: "conta cloud exige phoneNumberId, wabaId e accessTokenEnc" });
 });
 export type AccountConfig = z.infer<typeof accountConfigSchema>;
 
-export const DEFAULT_OPT_OUT_KEYWORDS = [
+/**
+ * Palavras de saida OBRIGATORIAS (G-1): valem para toda casa e NAO podem ser removidas — a casa so pode acrescentar.
+ * Erra para o lado seguro (G-9): na duvida, considera pedido de saida e registra a palavra para o atendente conferir.
+ */
+export const MANDATORY_OPT_OUT_KEYWORDS = [
   // pt
   "SAIR", "PARAR", "PARE", "CANCELAR", "DESCADASTRAR", "NAO QUERO", "REMOVER",
   // en
@@ -174,31 +193,54 @@ export const DEFAULT_OPT_OUT_KEYWORDS = [
   // es
   "BAJA", "ALTO", "DETENER",
   // zh
-  "退订", "取消订阅", "停止", "退出",
-  // hi / fil / id / vi / th
-  "BAND KARO", "TIGIL", "BERHENTI", "HUY", "หยุด",
+  "退订", "取消订阅", "停止", "退出", "TD",
+  // hi / fil / id / vi / th / ko
+  "BAND", "BAND KARO", "TIGIL", "BERHENTI", "UNREG", "HUY", "TU CHOI", "หยุด", "수신거부",
 ] as const;
-export const DEFAULT_OPT_IN_KEYWORDS = ["VOLTAR", "START", "UNSTOP", "订阅", "ALTA"] as const;
+/** Pedido de voltar: NUNCA reativa sozinho (a API registra novo consentimento). A casa pode acrescentar palavras. */
+export const MANDATORY_OPT_IN_KEYWORDS = ["VOLTAR", "START", "UNSTOP", "订阅", "ALTA"] as const;
+/** Compatibilidade com o nome antigo. */
+export const DEFAULT_OPT_OUT_KEYWORDS = MANDATORY_OPT_OUT_KEYWORDS;
+export const DEFAULT_OPT_IN_KEYWORDS = MANDATORY_OPT_IN_KEYWORDS;
 
-export const brandPolicySchema = z.object({
+/**
+ * Limites do horario de silencio (G-1): a casa ajusta, mas nao desliga.
+ * Inicio entre 19h e 23h, fim entre 6h e 10h (no fuso do JOGADOR) => sempre de 7h a 15h de silencio.
+ */
+export const QUIET_LIMITS = { startMin: 19, startMax: 23, endMin: 6, endMax: 10 } as const;
+
+const brandPolicyBase = z.object({
   /** Horario de silencio no fuso do JOGADOR: nao envia de quietStart ate quietEnd (padrao 22h-8h). */
-  quietStartHour: z.number().int().min(0).max(23).default(22),
-  quietEndHour: z.number().int().min(0).max(23).default(8),
+  quietStartHour: z.number().int().min(QUIET_LIMITS.startMin).max(QUIET_LIMITS.startMax).default(22),
+  quietEndHour: z.number().int().min(QUIET_LIMITS.endMin).max(QUIET_LIMITS.endMax).default(8),
   /** O que fazer no horario de silencio: adiar para o fim do silencio (padrao) ou descartar. */
   quietHoursAction: z.enum(["defer", "drop"]).default("defer"),
   /** Limite de mensagens (marketing + utility) por pessoa por dia, SOMANDO todas as casas do mesmo dono. */
-  dailyCapPerPerson: z.number().int().min(1).max(20).default(2),
-  optOutKeywords: z.array(z.string()).default([...DEFAULT_OPT_OUT_KEYWORDS]),
-  optInKeywords: z.array(z.string()).default([...DEFAULT_OPT_IN_KEYWORDS]),
-  /** Se um numero da casa for restringido/banido pela Meta, pausa TODO o marketing da casa ate um humano retomar. */
-  pauseMarketingOnRestriction: z.boolean().default(true),
+  dailyCapPerPerson: z.number().int().min(1).max(5).default(2),
+  /** Palavras EXTRAS de saida/volta (somadas as obrigatorias, nunca substituem). */
+  extraOptOutKeywords: z.array(z.string().min(1).max(40)).max(50).default([]),
+  extraOptInKeywords: z.array(z.string().min(1).max(40)).max(20).default([]),
+  /** Bloquear marketing para quem nao tem idade confirmada pela casa (G-5). */
+  requireAgeVerified: z.boolean().default(false),
+  /** Se um numero da casa for restringido/banido pela Meta, pausa TODO o marketing da casa ate um humano retomar. Sempre ligado. */
+  pauseMarketingOnRestriction: z.literal(true).default(true),
 });
+export const brandPolicySchema = brandPolicyBase;
+/** Para comandos parciais da API: so os campos ajustaveis, com os mesmos limites. Campos desconhecidos sao rejeitados. */
+export const brandPolicyPatchSchema = brandPolicyBase.partial().strict();
 export type BrandPolicy = z.infer<typeof brandPolicySchema>;
+
+export function effectiveOptOutKeywords(p: BrandPolicy): string[] {
+  return [...MANDATORY_OPT_OUT_KEYWORDS, ...p.extraOptOutKeywords];
+}
+export function effectiveOptInKeywords(p: BrandPolicy): string[] {
+  return [...MANDATORY_OPT_IN_KEYWORDS, ...p.extraOptInKeywords];
+}
 
 export const controlCommandSchema = z.discriminatedUnion("type", [
   z.object({ type: z.literal("account.upsert"), account: accountConfigSchema }),
   z.object({ type: z.literal("account.remove"), accountId: z.string() }),
-  z.object({ type: z.literal("brand.policy"), tenantId: z.string().uuid(), brandId: z.string().uuid(), policy: brandPolicySchema.partial() }),
+  z.object({ type: z.literal("brand.policy"), tenantId: z.string().uuid(), brandId: z.string().uuid(), policy: brandPolicyPatchSchema }),
   /** "Pausar tudo": para marketing e utility da casa (service continua, para o atendimento nao parar). */
   z.object({ type: z.literal("brand.pause"), tenantId: z.string().uuid(), brandId: z.string().uuid(), reason: z.string().max(200), byUserId: z.string().optional() }),
   z.object({ type: z.literal("brand.resume"), tenantId: z.string().uuid(), brandId: z.string().uuid(), byUserId: z.string().optional() }),
@@ -227,6 +269,7 @@ export const BLOCK_REASONS = [
   "self_excluded",
   "risk_locked",
   "minor",
+  "age_unverified",
   "daily_cap",
   "quiet_hours",
   "brand_paused",

@@ -16,6 +16,7 @@ import { ApiException } from "../common/http.js";
 import { applyMapping, mappingRulesSchema, type MappingRule } from "./mapping.js";
 import { protectPayload, safeJsonParse } from "./pii.js";
 import { SecurityService } from "../security/security.service.js";
+import { LicenseService } from "../license/license.service.js";
 import { QueueService } from "../queue/queue.service.js";
 import { RealtimeService } from "../realtime/realtime.service.js";
 import { config } from "../config.js";
@@ -113,6 +114,7 @@ export class IngestService {
     private readonly queue: QueueService,
     private readonly realtime: RealtimeService,
     private readonly security: SecurityService,
+    private readonly license: LicenseService,
   ) {}
 
   async ingest(headers: Record<string, string | string[] | undefined>, rawBody: Buffer | undefined, ip: string | undefined): Promise<IngestResponse> {
@@ -143,6 +145,8 @@ export class IngestService {
     // 3) Limite por chave so para requisicoes autenticadas.
     if (!this.limiter.allow(key.id)) throw new ApiException(HttpStatus.TOO_MANY_REQUESTS, "rate_limited", "limite de requisicoes por segundo excedido");
     await this.onKeyUsed(key, ipKey);
+    // 4) Plano: teste/licenca vencidos = somente leitura (nada novo entra).
+    await this.license.assertWritable(key.tenant_id);
 
     let body: unknown;
     try {
@@ -161,8 +165,15 @@ export class IngestService {
     const emits: { eventType: string; status: IngestResult["status"] }[] = [];
     const results = await this.db.withTenant(key.tenant_id, async (tx) => {
       const rules = await this.loadRules(tx, key.brand_id);
-      const brandRow = await one(tx, sql`select settings->'countries'->>0 as country from brands where id = ${key.brand_id}`);
+      const brandRow = await one(tx, sql`select settings->'countries'->>0 as country, is_demo from brands where id = ${key.brand_id}`);
       const country: string | null = brandRow?.country ?? null;
+      // Casa de demonstracao (sem licenca): limite de jogadores novos.
+      let demoRoom = Number.POSITIVE_INFINITY;
+      if (brandRow?.is_demo) {
+        const c = await one(tx, sql`select count(*)::int as n from players where brand_id = ${key.brand_id}`);
+        demoRoom = Math.max(0, config.demoMaxPlayers - (c?.n ?? 0));
+      }
+      const knownPlayers = new Set<string>();
       const out: IngestResult[] = [];
       for (const item of list) {
         if (!item || typeof item !== "object" || Array.isArray(item)) {
@@ -177,6 +188,18 @@ export class IngestService {
           out.push({ event_id: v.eventId, status: "rejected", reason: v.reason });
           emits.push({ eventType: typeof mapped.type === "string" ? mapped.type : "", status: "rejected" });
           continue;
+        }
+        if (demoRoom !== Number.POSITIVE_INFINITY && !knownPlayers.has(v.event.player_id)) {
+          const exists = await one(tx, sql`select 1 from players where brand_id = ${key.brand_id} and external_id = ${v.event.player_id}`);
+          if (!exists) {
+            if (demoRoom <= 0) {
+              out.push({ event_id: v.event.event_id, status: "rejected", reason: `demo_limit: casa de demonstracao aceita ate ${config.demoMaxPlayers} jogadores; instale uma licenca` });
+              emits.push({ eventType: v.event.type, status: "rejected" });
+              continue;
+            }
+            demoRoom--;
+          }
+          knownPlayers.add(v.event.player_id);
         }
         // Dados pessoais protegidos antes de gravar (A1 / A-2).
         const payload = protectPayload(this.crypto, v.event, { original: rules.length ? original : null, country });
@@ -207,6 +230,32 @@ export class IngestService {
       this.realtime.emit(key.tenant_id, key.brand_id, { type: "event.ingested", brandId: key.brand_id, ...e });
     }
     return { results };
+  }
+
+  /**
+   * Ingestao interna (dados de exemplo do teste gratis): mesmo caminho de validacao, protecao de dados e fila,
+   * sem HMAC (nao e exposta por HTTP). Retorna quantos eventos foram aceitos.
+   */
+  async ingestInternal(tenantId: string, brandId: string, events: Record<string, unknown>[]): Promise<number> {
+    const accepted: { id: string; occurredAt: number }[] = [];
+    await this.db.withTenant(tenantId, async (tx) => {
+      const brandRow = await one(tx, sql`select settings->'countries'->>0 as country from brands where id = ${brandId}`);
+      for (const e of events) {
+        const v = validateEvent(e);
+        if (!v.ok) continue;
+        const payload = protectPayload(this.crypto, v.event, { original: null, country: brandRow?.country ?? null });
+        const ins = await one(tx, sql`
+          insert into events_raw (tenant_id, brand_id, event_id, type, player_ext_id, occurred_at, payload, status, historical, fresh)
+          values (${tenantId}, ${brandId}, ${v.event.event_id}, ${v.event.type}, ${v.event.player_id}, ${v.event.occurred_at},
+                  ${JSON.stringify(payload)}::jsonb, 'pending', ${v.historical}, false)
+          on conflict (brand_id, event_id) where status <> 'rejected' do nothing
+          returning id`);
+        if (ins) accepted.push({ id: String(ins.id), occurredAt: new Date(v.event.occurred_at).getTime() });
+      }
+    });
+    accepted.sort((a, b) => a.occurredAt - b.occurredAt);
+    if (accepted.length) await this.queue.enqueueEvents(tenantId, accepted.map((a) => a.id));
+    return accepted.length;
   }
 
   /** Hook de seguranca: alerta de chave usada a partir de IP novo (implementado em SecurityService). */
