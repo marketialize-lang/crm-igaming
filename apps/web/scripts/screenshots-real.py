@@ -1,6 +1,8 @@
 """Screenshots do painel contra a API REAL (com simulador ao vivo).
 Uso: python3 scripts/screenshots-real.py [base_url] [email] [senha]
-Sem email/senha, le apps/api/.demo-credentials.json (usuario owner)."""
+Sem email/senha, le apps/api/.demo-credentials.json (usuario owner).
+--fase2: so as telas da Fase 2 (WhatsApp, modelos, bonus, reguas, campanhas, conversas, equipes, seguranca, testes gratis)
+em screenshots/real/fase2/."""
 import json, os, sys
 from playwright.sync_api import sync_playwright
 
@@ -14,6 +16,16 @@ else:
     EMAIL, PASSWORD = owner["email"], owner["password"]
 OUT = os.path.join(HERE, "..", "screenshots", "real")
 os.makedirs(OUT, exist_ok=True)
+ONLY_F2 = "--fase2" in sys.argv
+F2_OUT = os.path.join(OUT, "fase2")
+os.makedirs(F2_OUT, exist_ok=True)
+F2_PAGES = [
+    ("whatsapp", "/whatsapp", None), ("modelos", "/whatsapp", "tab1"), ("bonus", "/bonuses", None),
+    ("reguas", "/journeys", None), ("reguas-editor", "/journeys", "edit"), ("reguas-prontas", "/journeys", "tab1"),
+    ("campanhas", "/campaigns", None), ("campanhas-nova", "/campaigns?temperature=frio", None),
+    ("conversas", "/inbox", "conv"), ("equipes", "/teams", None), ("seguranca", "/settings?tab=security", None),
+    ("testes-gratis", "/trials", None),
+]
 PAGES = [("dashboard", "/"), ("kanban", "/board"), ("lista", "/board?view=list"), ("integracoes", "/integrations"), ("config", "/settings")]
 
 
@@ -32,6 +44,22 @@ def run(p, locale, device):
     page.fill("input[type=password]", PASSWORD)
     page.click("form button[type=submit]")
     page.wait_for_url(BASE + "/", timeout=20000)
+    if ONLY_F2:
+        for name, path, action in F2_PAGES:
+            page.goto(BASE + path)
+            page.wait_for_timeout(3500)
+            if action == "tab1":
+                page.locator("main [role=tab]").nth(1).click()
+            elif action == "edit":
+                page.locator("main .card button.btn-ghost").first.click()
+            elif action == "conv":
+                page.locator("main .card .overflow-y-auto > button").first.click()
+            if action:
+                page.wait_for_timeout(1500)
+            full = action not in ("edit", "conv") and "temperature=" not in path
+            page.screenshot(path=f"{F2_OUT}/{device}-{locale}-{name}.png", full_page=full)
+        browser.close()
+        return errors
     for name, path in PAGES:
         page.goto(BASE + path)
         page.wait_for_timeout(4000 if name != "kanban" else 8000)

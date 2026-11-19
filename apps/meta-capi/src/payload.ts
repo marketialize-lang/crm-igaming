@@ -41,16 +41,21 @@ export function normalizeEmail(raw: string | undefined): string | null {
   return /^[^@]+@[^@]+\.[^@]+$/.test(e) ? e : null;
 }
 
-/** Celular: so digitos com codigo do pais, sem "+". */
+/** Celular: so digitos com codigo do pais, sem "+". Mesma regra de toda a plataforma: `normalizePhone` do @crm/shared (M-2: DDD 55). */
 export function normalizePhoneForMeta(raw: string | undefined, country?: string): string | null {
   const e164 = normalizePhone(raw, country);
   return e164 ? e164.slice(1) : null;
 }
 
-/** Nome: minusculas, sem acento, sem pontuacao/digitos/espacos (mantem letras de qualquer alfabeto). */
+/**
+ * Nome (M-1/M-3, documentacao da Meta e spec fase 3 §7.4): Unicode NFC, minusculas com regra NEUTRA de idioma
+ * (`toLowerCase`, nunca `toLocaleLowerCase`), sem pontuacao, digitos nem espacos, MANTENDO acentos e qualquer alfabeto.
+ *   "Valéry" -> "valéry" (vetor da Meta 08e1996b...), "정" -> "정" (vetor 8fa8cd9c...), "ガ" fica "ガ" (dakuten mantido).
+ * Marcas combinantes (\p{M}: vogais/tons do tailandes, devanagari...) sao mantidas; so caem pontuacao, simbolos e digitos.
+ */
 export function normalizeName(raw: string | undefined): string | null {
   if (!raw) return null;
-  const n = raw.normalize("NFD").replace(/\p{M}+/gu, "").toLowerCase().replace(/[^\p{L}]/gu, "");
+  const n = raw.normalize("NFC").toLowerCase().normalize("NFC").replace(/[^\p{L}\p{M}]/gu, "");
   return n || null;
 }
 

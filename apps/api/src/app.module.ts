@@ -49,6 +49,9 @@ import { TenantSettingsController } from "./security/tenant-settings.controller.
 import { InfluencersService } from "./influencers/influencers.service.js";
 import { CommissionService } from "./influencers/commission.service.js";
 import { InfluencersController } from "./influencers/influencers.controller.js";
+import { CapiBusService } from "./meta/capi-bus.service.js";
+import { PixelService } from "./meta/pixel.service.js";
+import { PixelController } from "./meta/pixel.controller.js";
 
 @Module({
   imports: [ThrottlerModule.forRoot([{ name: "default", ttl: 60_000, limit: Number(process.env.API_RATE_PER_MINUTE ?? 1200) }])],
@@ -76,6 +79,7 @@ import { InfluencersController } from "./influencers/influencers.controller.js";
     CampaignsController,
     TenantSettingsController,
     InfluencersController,
+    PixelController,
   ],
   providers: [
     DbService,
@@ -110,6 +114,8 @@ import { InfluencersController } from "./influencers/influencers.controller.js";
     CampaignsService,
     InfluencersService,
     CommissionService,
+    CapiBusService,
+    PixelService,
     { provide: APP_GUARD, useClass: ThrottlerGuard },
     { provide: APP_GUARD, useClass: AuthGuard },
     { provide: APP_GUARD, useClass: PlanGuard },

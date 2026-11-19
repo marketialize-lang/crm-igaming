@@ -78,6 +78,15 @@ carry_P      = 0               se prejuizo_acumulado = não
 - Escalonado: o percentual da faixa é aplicado sobre a parte da base dentro da faixa (marginal), como imposto progressivo.
 - O carry é por influenciador e por casa.
 
+**Acordo trocado no meio do mês (C-1, QA fase 2).** O mês continua sendo a unidade de cálculo: **uma base por mês**.
+1. GGR, custo de bônus e chargebacks somam os dias de todas as versões (o custo de bônus segue a regra de cada versão).
+2. Taxa admin e imposto incidem sobre o **GGR do mês** (se > 0), repartido entre as versões na proporção do GGR positivo de cada uma (com o mesmo % nas duas versões, é % × GGR do mês).
+3. `base = NGR do mês (+ ajustes) + carry anterior`. Se `base ≤ 0`, a comissão é **0** — nunca há comissão num mês de NGR ≤ 0.
+4. Se `base > 0`, cada versão recebe a **parte da base proporcional ao NGR positivo dos seus dias**: `peso_v = max(0, NGR_v) / Σ max(0, NGR_w)` e `comissão = Σ peso_v × faixas_v(base)` (com percentual único: `Σ pct_v × peso_v × base`).
+5. O carry novo segue a regra (prejuízo acumulado sim/não) da versão vigente no **último dia do mês**; se ela não tem RevShare, o carry zera.
+
+Exemplo: v1 30% de 01/03 a 14/03, v2 40% desde 15/03, carry anterior −1.000. GGR +6.000 em 10/03 (v1) e +2.000 em 20/03 (v2) → NGR 8.000, base 7.000, pesos 75% / 25% → 0,30 × 5.250 + 0,40 × 1.750 = **2.275,00**. Se o dia 20/03 fosse −3.000: NGR 3.000, base 2.000, peso da v2 = 0 → 0,30 × 2.000 = **600,00**. Com +10.000 em 10/03 e −10.000 em 20/03 (qualquer ordem): NGR 0 → **0,00**, carry 0. Taxa admin 10% com +20.000 / −15.000: **500,00** (10% × 5.000).
+
 ### 3.4 CPA com depositante qualificado
 
 Um jogador vira **qualificado** quando, dentro de `janela_qualificacao_dias` (padrão 30) a partir do FTD, cumpre **todos** os critérios ligados no acordo:
@@ -95,6 +104,9 @@ qualificado → em carência (carencia_dias, padrão 14) → aprovável → apro
 pago e, dentro de janela_estorno_dias (padrão 60), fraude confirmada ou chargeback
      → linha de ESTORNO (−valor_cpa) no próximo período aberto
 ```
+- **Início da janela de estorno (C-2):** CPA pago → conta do **pagamento**. CPA contado mas ainda **não pago** → conta do **fechamento do período em que foi contado**. Pagamento feito depois que essa janela (do fechamento) já acabou **não reabre** a janela. A data de pagamento fica guardada no estado entre períodos (`cpaContados[].pagoEm`). Ex.: contado em março (fechado 05/04), sem pagamento, chargeback em 20/05 → estorna; chargeback 12 meses depois → nada.
+- O **valor** do CPA vem da versão vigente na qualificação; as **regras** de qualificação, da versão vigente no FTD.
+- CPA que fica liberado depois do fechamento (ex.: sinal de fraude descartado depois do fechamento) entra no período aberto como linha com referência ao período original (`periodoRef`, `ajustesRef`); "teto" só aparece quando o acordo tem teto.
 - O CPA conta no período em que a carência termina.
 - `teto_cpa_por_periodo`: depositantes acima do teto ficam para o período seguinte (fila, por ordem de qualificação).
 
@@ -110,6 +122,8 @@ O complemento **não altera** o carry do RevShare.
 - O pai recebe **override** = `override_pct` × **comissão do filho no período** (só a parte positiva, depois do carry do filho e **antes** do complemento de mínimo do filho).
 - **Nunca** há pagamento por recrutar: cadastrar um subinfluenciador, ou o filho trazer cadastros sem jogo, gera 0 para o pai. Override só existe se o filho tiver comissão sobre jogo real (CPA qualificado ou RevShare positivo).
 - O override aparece como linha própria no extrato do pai, com o nome do filho.
+- **Estorno de override (C-5):** se o mês do filho fecha negativo só por estorno de CPA (ex.: CPA 50 estornado → −50), o pai recebe uma linha de **estorno de override** (`override_pct` × base negativa, ex.: −5,00). Como os outros estornos, ela **não é absorvida** pelo mínimo garantido do pai.
+- **Câmbio do override (C-7):** pela taxa do último dia do mês; se esse dia não tiver taxa (fim de semana, feriado), vale a última taxa disponível nos 31 dias anteriores. Sem nenhuma, erro explícito (`MissingFxRateError`).
 
 ### 3.7 Período, extrato e pagamento
 - **Período aberto** → **fechado** (snapshot imutável, gerado automaticamente no dia `D+N` após o fim do mês, padrão N=5, ou manualmente pelo gestor). Depois de fechado, nada muda: eventos atrasados viram **linha de ajuste** no próximo período aberto, com referência ao período original.
@@ -271,7 +285,9 @@ Opcional: `Lead` no cadastro em vez de `CompleteRegistration`.
 ### 7.4 Regras
 - **`event_id`** enviado à Meta = `event_id` do contrato (deduplicação com o Pixel do navegador da casa, que deve usar o mesmo ID). `event_time` = `occurred_at` em Unix.
 - `action_source = "website"`; `event_source_url` se a casa mandar em `extra.page_url`.
-- **user_data com hash SHA-256** (normalizado antes): `em` (minúsculas, sem espaços), `ph` (só dígitos, com código do país, sem `+`), `external_id` (= hash do `player_id` + `brand_id`), `country` (minúsculas), `fn`/`ln` se houver nome (minúsculas, sem acento). **Sem hash** (como a Meta exige): `fbp`, `fbc`, `client_ip_address`, `client_user_agent`.
+- **user_data com hash SHA-256** (normalizado antes): `em` (minúsculas, sem espaços), `ph` (só dígitos, com código do país, sem `+`), `external_id` (= hash do `player_id` + `brand_id`), `country` (minúsculas), `fn`/`ln` se houver nome (minúsculas **mantendo acentos**, ver abaixo). **Sem hash** (como a Meta exige): `fbp`, `fbc`, `client_ip_address`, `client_user_agent`.
+- **Normalização de nomes (M-1/M-3, decisão da fase 2):** segue a documentação da Meta — Unicode **NFC**, minúsculas com regra **neutra de idioma** (`toLowerCase()`, nunca `toLocaleLowerCase` do servidor), sem espaços nas pontas, sem pontuação, **acentos mantidos** e **nenhum caractere não latino removido**. Vetores oficiais: `"Valéry"` → `valéry` (`08e1996b…`), `"Mary"` → `mary`, `"정"` → `정` (`8fa8cd9c…`). Japonês (ガ) e tailandês (vogais/tons) ficam intactos. Medir o EMQ no Gerenciador de Eventos depois de ligar o Pixel real.
+- Telefone: mesma função `normalizePhone` do `@crm/shared` (DDD 55 sem "+55" vira `5555…`).
 - Se não houver `fbc` mas houver `fbclid`: `fbc = "fb.1." + <ms do cadastro> + "." + fbclid`.
 - **Nunca enviar**: jogador com `birth_year` indicando menor de 18, autoexcluído, ou com opt-out de publicidade.
 - **Consentimento** (por casa): (a) "exigir consentimento de publicidade" → só envia se `marketing_consent.ads = true` (**pedido de mudança no contrato: novo campo opcional `marketing_consent.ads`** — o diretor decide se entra no v1 como opcional); (b) padrão → envia, e o dono declara no painel que tem base legal (texto de aceite registrado na auditoria).

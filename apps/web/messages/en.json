@@ -785,7 +785,8 @@
       "noSteps": "Add at least one step.",
       "message": "Write the text of each message (at least one language).",
       "temperature": "Choose the trigger temperature(s).",
-      "pending": "Pending deposit: at most 1 message and no bonus."
+      "pending": "Pending deposit: at most 1 message and no bonus.",
+      "vars": "A message uses '{bonus}' or '{link}' without a bonus/link set."
     },
     "pause": {
       "button": "Pause all · {brand}",
@@ -796,7 +797,8 @@
       "confirmText": "All flows and campaigns of {brand} stop immediately (queued messages are not sent). Support through the inbox continues.",
       "cancel": "Cancel",
       "confirm": "Pause everything now"
-    }
+    },
+    "missingVars": "The template uses {vars} but no value is set: the message would go out with a gap. Pick the bonus / enter the link."
   },
   "campaigns": {
     "titleA": "Campaigns",
@@ -884,7 +886,8 @@
         "when": "Choose a future date."
       },
       "link": "Offer link",
-      "linkHint": "Optional. Replaces '{link}' with a tracked link (clicks in the report)."
+      "linkHint": "Optional. Replaces '{link}' with a tracked link (clicks in the report).",
+      "missingVars": "The template uses {vars} but no value is set: the message would go out with a gap. Pick the bonus / enter the link."
     },
     "pp": "{v} pp"
   },

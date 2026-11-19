@@ -785,7 +785,8 @@
       "noSteps": "Adicione pelo menos um passo.",
       "message": "Escreva o texto de cada mensagem (pelo menos um idioma).",
       "temperature": "Escolha a(s) temperatura(s) do gatilho.",
-      "pending": "Depósito pendente: no máximo 1 mensagem e sem bônus."
+      "pending": "Depósito pendente: no máximo 1 mensagem e sem bônus.",
+      "vars": "Alguma mensagem usa '{bonus}' ou '{link}' sem bônus/link escolhido."
     },
     "pause": {
       "button": "Pausar tudo · {brand}",
@@ -796,7 +797,8 @@
       "confirmText": "Todas as réguas e campanhas de {brand} param na hora (mensagens na fila não saem). O atendimento pela caixa de conversas continua.",
       "cancel": "Cancelar",
       "confirm": "Pausar tudo agora"
-    }
+    },
+    "missingVars": "O modelo usa {vars}, mas falta escolher o valor: a mensagem sairia com um espaço vazio. Escolha o bônus / informe o link."
   },
   "campaigns": {
     "titleA": "Campanhas",
@@ -884,7 +886,8 @@
         "when": "Escolha uma data futura."
       },
       "link": "Link da oferta",
-      "linkHint": "Opcional. Entra no lugar de '{link}' como link rastreado (cliques no relatório)."
+      "linkHint": "Opcional. Entra no lugar de '{link}' como link rastreado (cliques no relatório).",
+      "missingVars": "O modelo usa {vars}, mas falta escolher o valor: a mensagem sairia com um espaço vazio. Escolha o bônus / informe o link."
     },
     "pp": "{v} p.p."
   },

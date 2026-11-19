@@ -1,4 +1,4 @@
-# @crm/api — API do CRM (Fases 1 e 2)
+# @crm/api — API do CRM (Fases 1, 2 e 3)
 
 NestJS 11 + PostgreSQL (Drizzle como executor de SQL; migrações SQL versionadas em `drizzle/`) + Redis/BullMQ + socket.io.
 
@@ -11,7 +11,7 @@ pnpm --filter @crm/shared build
 pnpm --filter @crm/api seed      # compila, migra e recria o tenant "Demo Group" (3 casas, 2 usuários, 1 chave por casa)
 pnpm --filter @crm/api dev       # API + workers em http://localhost:4000/api/v1 (WebSocket em /ws)
 node apps/api/dist/src/scripts/send-sample.js   # envia um lote assinado de exemplo para a casa 1
-pnpm --filter @crm/api test      # 77 testes contra o banco crm_test (fila inline, sem Redis)
+pnpm --filter @crm/api test      # 94 testes contra o banco crm_test (fila inline, sem Redis)
 ```
 
 O seed imprime as senhas e as chaves (`X-Brand-Key` + segredo) e grava `apps/api/.demo-credentials.json` (fora do git, permissão 600).
@@ -46,7 +46,7 @@ DEMO_CLOCK_START=<ISO>       # opcional: origem fixa
 - Usam esse relógio: o motor de temperatura, o agendamento da próxima mudança (o atraso do job é convertido para tempo real), a varredura (no modo acelerado, a cada 1 min real), as métricas do dashboard ("hoje", 48 h, 24 h), o "tempo na coluna", e a validação de `occurred_at` no futuro, de evento histórico e de evento fresco.
 - **Nunca é ativado sem `DEMO_MODE=1`**: sem ele, `DEMO_CLOCK_SPEED` é ignorado. Sessões, auditoria e assinatura HMAC continuam no relógio real.
 - `GET /api/v1/clock` (público) devolve `{ demoMode, speed, origin, now, realNow }`, e `/health` também. **O simulador deve gerar `occurred_at` a partir desse `now`**: com o relógio acelerado, um evento com hora real parece antigo.
-Variáveis úteis: `QUEUE_INLINE=1` (processa sem fila), `RUN_WORKERS=0` (API sem workers), `EVENT_WORKER_CONCURRENCY`, `INGEST_RATE_PER_SECOND` (padrão 100/s por chave), `FRESH_EVENT_MINUTES` (padrão 120), `SESSION_TTL_HOURS` (12), `TRUST_PROXY`, `EXPORT_MAX_ROWS`.
+Variáveis úteis: `QUEUE_INLINE=1` (processa sem fila), `RUN_WORKERS=0` (API sem workers), `EVENT_WORKER_CONCURRENCY`, `INGEST_RATE_PER_SECOND` (padrão 100/s por chave), `FRESH_EVENT_MINUTES` (padrão 120), `SESSION_TTL_HOURS` (12), `TRUST_PROXY`, `EXPORT_MAX_ROWS`, `TRIAL_MAX_EVENTS_PER_DAY` (padrão 200 000), `CAPI_EVENTS_CONCURRENCY` (8).
 
 ## Endpoints (`/api/v1`)
 
@@ -80,9 +80,19 @@ Todos seguem `docs/CONTRATOS-INTERNOS.md` §4 e os tipos de `@crm/shared`.
 | Réguas | `GET /journeys/library`, `GET/POST /brands/:id/journeys` (`{libraryKey, bonusId?, linkUrl?}` ou `{name, definition}`), `GET/PUT /journeys/:id` (PUT = versão nova, `activate?`), `POST /journeys/:id/{activate,pause,archive}`, `GET /journeys/:id/runs` |
 | Campanhas | `GET/POST /brands/:id/campaigns`, `GET/PATCH /campaigns/:id`, `POST /campaigns/:id/{preview,send,cancel}`, `GET /campaigns/:id/report?days=7` |
 | Equipes | `GET/POST /teams`, `PATCH /teams/:id`, `PUT /teams/:id/members {userIds}`, `POST /players/transfer {fromUserId, toUserId \| teamId, brandId?, playerIds?}` |
-| Link curto | `GET /r/:code` (fora do `/api/v1`; o proxy precisa encaminhar `/r/*`) |
+| Link curto | `GET /r/:code` (fora do `/api/v1`; o proxy precisa encaminhar `/r/*`). Registra hash do IP + país (`CF-IPCountry`) |
+| Configurações do dono | `GET /tenant/settings`, `PATCH /tenant/settings {security?: {require2faForAdmins}, messaging?: {dailyLimitPerPerson}}` (dono/admin, `users.manage`). Ligar o 2FA obrigatório exige que quem liga já tenha 2FA (`409 2fa_required_first`) |
+| Influenciadores | `GET /influencers?brandId=&status=&parentId=&q=`, `POST /influencers`, `GET/PATCH /influencers/:id`, `GET /influencers/:id/overview?period=`, `GET /influencers/unknown-refs?brandId=`, `GET /influencers/ranking?brandId=(id\|all)&period=YYYY-MM&sort=(ngr\|comissao\|depositado\|ftds\|cadastros…)` |
+| Acordos | `GET/POST /influencers/:id/deals` (`{startsOn: "YYYY-MM"\|"YYYY-MM-DD", currency, terms}` = nova versão), `POST /influencers/:id/deals/preview {currency, terms, period?}` (“com os números do mês passado pagaria X”) |
+| Links e entregas | `GET/POST /influencers/:id/links {subId, baseUrl?, coupon?, shorten=true}`, `POST /influencers/:id/deliveries {day, amount?, ref?}` (fixo por entrega) |
+| Vínculo manual | `POST /players/:id/influencer {influencerId \| null, subId?, reason}` (depois do FTD só dono/admin; auditado) |
+| Fraude | `GET /brands/:id/influencers/fraud-cases?status=aberto\|confirmado\|descartado\|todos`, `POST /influencers/fraud-cases/:playerId/decision {decision: confirmar\|descartar, note?}` (`influencers.approve`) |
+| Selo | `GET /brands/:id/influencers/quality` |
+| Comissão — períodos | `GET /brands/:id/commission/periods`, `GET /brands/:id/commission/periods/:period` (fechado = extratos guardados; aberto = prévia), `POST /brands/:id/commission/periods/:period/close` (`influencers.approve`), `GET /brands/:id/commission/periods/:period/payouts.csv` (lote dos aprovados, `influencers.pay`) |
+| Comissão — extrato | `GET /influencers/:id/statements/:period` (guardado ou prévia), `GET /commission/statements/:id`, `GET /commission/statements/:id/verify`, `GET /commission/statements/:id/export.csv`, `POST /commission/statements/:id/{approve,pay,contest,resolve}` |
+| Pixel da Meta | `GET/PUT /brands/:id/pixel`, `POST /brands/:id/pixel/test {source?: cadastro\|deposito}` (202), `GET /brands/:id/pixel/log?status=&motivo=&eventName=&source=&teste=0\|1&cursor=&limit=`, `POST /brands/:id/pixel/log/:logId/resend` (202), `GET /brands/:id/pixel/health` — todos `pixel.manage` |
 
-Filtros de jogador (query): `brandId` (`all` ou omitido = todas), `temperature` (lista por vírgula), `source`, `influencerId`, `assigneeId`, `country`, `q` (nome, id externo ou 4 últimos dígitos), `minDeposited`, `registeredFrom/To`, `tags`, `cursor`, `limit`, `perColumn`.
+Filtros de jogador (query): `brandId` (`all` ou omitido = todas), `temperature` (lista por vírgula), `source`, `influencerId` (id do cadastro ou `ref_id`), `refSub` (sub-ID do link), `assigneeId`, `country`, `q` (nome, id externo ou 4 últimos dígitos), `minDeposited`, `registeredFrom/To`, `tags`, `cursor`, `limit`, `perColumn`.
 Erros: sempre `{ "error": { "code", "message", "details?" } }`.
 
 **WebSocket**: socket.io em `/ws` (autenticado pelo cookie `crm_session`), evento `"crm"` com `WsServerMessage`: `player.created`, `player.updated`, `metrics.updated` (no máx. 1 a cada 2 s por casa), `event.ingested` (até 50 por requisição de ingestão) e `audit.alert` (exportação, só para quem vê todas as casas). Usuário com todas as casas entra na sala `tenant:<id>`; usuário restrito, nas salas `brand:<id>`.
@@ -133,11 +143,71 @@ selo    = total depositado (moeda base) ≥ prata 100 / ouro 1.000 / diamante 10
 - Campanha: grupo de controle determinístico (`hashtext(campanha‖jogador) % 100 < controlPct`); relatório conta o grupo de teste inteiro (intenção de tratar), depósitos na janela, `upliftPp` e `incrementalDepositedBase`.
 - Equipes: roleta (quem recebeu há mais tempo), passagem para manutenção no 1º depósito (`settings.teams.autoAssign`, padrão ligado), histórico em `player_assignments`.
 
+## Fase 3 — influenciadores (`src/influencers/`, spec `docs/specs/fase3-influenciadores-pixel.md`)
+
+**Permissões novas** (definidas na API até entrarem no shared, devolvidas em `SessionUser.permissions`): `influencers.read` (todos menos atendente), `influencers.manage` (dono, admin, gestor, gestor de influenciadores), `influencers.approve` e `influencers.pay` (dono/admin), `pixel.manage` (dono/admin).
+
+**Corpos e respostas**
+
+```jsonc
+// POST /influencers  (refId omitido = INF-0001, INF-0002…; editável enquanto não houver jogador ligado)
+{ "brandId": "uuid", "name": "Ana", "publicName?": "…", "refId?": "INF-0001", "socials": [{ "network": "instagram", "handle": "@ana" }],
+  "country?": "BR", "language?": "pt-BR", "contact?": "(criptografado; só volta no GET /influencers/:id)", "parentId?": "uuid|null",
+  "status": "ativo|pausado|encerrado", "currency?": "USD", "notes?": "…", "startsOn?": "YYYY-MM-DD", "endsOn?": "YYYY-MM-DD|null",
+  "personKey?": "mesma pessoa entre casas", "deal?": { "startsOn": "2026-10", "currency": "USD", "terms": { /* abaixo */ } } }
+// -> 201 { id, refId, …, retroLinked: <jogadores com esse ref_id religados>, currentDeal }
+
+// terms (= DealVersion do @crm/commission; dinheiro e % como texto decimal; 0.30 = 30%)
+{ "fixo?": { "valor": "500", "periodicidade": "mes|entrega" },
+  "cpa?": { "valor": "50", "minDepositosValor?": "30", "minDepositosQtd?": 1, "minApostaValida?": "50", "exigirKyc?": false,
+            "janelaQualificacaoDias?": 30, "carenciaDias?": 14, "janelaEstornoDias?": 60, "tetoPorPeriodo?": 100 },
+  "revshare?": { "pct?": "0.30", "faixas?": [{ "ate": "10000", "pct": "0.25" }, { "ate": null, "pct": "0.35" }], "carry": true,
+                 "taxaAdminPct?": "0.10", "impostoPct?": "0.05", "custoBonus?": "concedido|cumprido" },
+  "minimo?": "500", "overridePct?": "0.10" }
+
+// POST /influencers/:id/links -> 201
+{ "id", "subId": "youtube-nov", "url": "https://casa/…?ref=INF-0001&sub=youtube-nov", "shortUrl": "https://crm/r/Ab3dE9x", "coupon": "ANA10", "clicks": 0, "players": 0, "ftds": 0 }
+
+// Extrato (GET /commission/statements/:id; a prévia tem o mesmo formato com id/hash null e status "previa")
+{ "id", "number": "2026-10-INF-0001", "period", "influencer": { id, refId, name }, "currency", "total": "140.00",
+  "status": "pendente|aprovado|pago|contestado", "closedAt", "hash": "<sha256 do snapshot>", "hashOk": true, "dealVersions": [],
+  "resumo": { ggr, bonus, chargebacks, taxaAdmin, imposto, ngr, ajustesNgr, carryAnterior, base, carryNovo, ftds, qualificados,
+              fixo, cpa, revshare, override, calculada, complemento, estornos, total, baseOverride },
+  "ajustesRef": ["2026-09"], "lines": [{ tipo: "cpa|revshare|override|minimo|ajuste|estorno|fixo", valor, descricao, periodoRef?, player?: { externalId, phoneMasked }, child?: { refId, name } }],
+  "players": [{ status, ftdEm, qualificadoEm, aprovavelEm, contadoEm, valor, motivo, player: { externalId, phoneMasked } }],
+  "history": [{ at, from, to, by, byName, comment? }], "payment": { amount, currency, method, reference, attachmentUrl, paidAt } }
+// POST …/pay { paidAt?, amount?, method, reference, attachmentUrl? } ; …/contest e …/resolve { comment }
+// GET …/verify -> { hash, storedHashOk, recomputedHash, matches }
+
+// Ranking: items[] = { influencer, brandId, cadastros, ftds, conversao, taxaSegundoDeposito, retencaoD7, retencaoD30,
+//   depositadoBase, ngr, comissao, moedaAcordo, custoPorFtd, roi, selo }
+// Selo: { nota (0–100) | null, faixa: verde|amarelo|vermelho|dados_insuficientes, ftds, componentes, taxas }
+```
+
+**Regras implementadas**
+- **Vínculo** no processamento do `cadastro`/`atualizacao_jogador`: `ref_id` (`INF-0001.sub` separa o sub-ID; `ref_sub` explícito e `utm_content` também valem) ou `coupon` de um link. **Primeiro vínculo vale**; troca só por `atualizacao_jogador`, sem depósito confirmado e com `settings.influencers.allowSwitchBeforeFtd` (auditado `influencer.player_switch`). `ref_id` sem cadastro fica em `players.ref_id` e aparece em `unknown-refs`; criar o influenciador (ou o cupom) religa os antigos.
+- **Cálculo**: sempre pelo motor puro `@crm/commission` (`computeTreePeriod`): a API só monta os fatos a partir de `events_raw` processados (GGR de `resumo_apostas` — reenvio do mesmo dia entra como diferença —, `aposta` nos dias sem resumo, bônus, chargeback, depósitos), o câmbio (`fx_rates`, taxa mais recente até o dia), versões do acordo, casos de fraude, pagamentos de CPA, entregas e o estado do período anterior. Chegada de um fato = `max(received_at, occurred_at)`.
+- **Fechamento** (manual ou automático no dia D+N, `settings.influencers.autoCloseDays`, padrão 5; agendador 1×/hora): fecha em ordem todos os meses abertos desde o 1º acordo, grava o extrato (snapshot do motor + `next_state` + hash SHA-256) e o período. Gatilhos no banco impedem alterar snapshot/hash/total/período (nem o dono do banco consegue). Fato de período fechado vira **ajuste** no período aberto seguinte. Acordo novo não pode começar dentro de período fechado (`409 period_closed`).
+- **Fraude** (§5.3): aparelho/documento repetido, IP em ≥ 3 contas em 24 h, FTD no mínimo (`settings.influencers.minDeposit`) sem recarga em 30 dias, saque ≥ 80% em 24 h sem aposta, rajada de FTDs, chargeback. Detectados na prévia, no fechamento e no selo; `opened_at` = 1ª detecção (o snapshot só vê casos abertos até o fechamento). CPA de jogador com caso aberto fica `em_revisao`.
+- **Selo** (§5.2): pesos 30/20/20/30 contra a média da casa (FTDs de 90 dias, mínimo 20), vermelho direto com ≥ 20% de fraude confirmada.
+- O influenciador nunca recebe dado pessoal completo: extrato e CSV só com ID da casa e celular mascarado.
+
+## Fase 3 — Pixel da Meta (`src/meta/`, `docs/CONTRATO-META-CAPI.md`)
+
+- Tabelas `meta_pixel_config` e `meta_capi_log` exatamente como o contrato (§5), com RLS. `src/meta/capi-contract.ts` é **cópia sem alteração** de `apps/meta-capi/src/contract.ts` (o teste compara com o `dist` do serviço).
+- `PUT /brands/:id/pixel` `{ enabled, provider?, pixelId, accessToken?, apiVersion?, testEventCode?, modoTeste, exigirConsentimentoAds, aceiteBaseLegal?, frescorMinutos (1–10080), websiteUrl?, eventMap? }`. Token guardado como `v1.iv.tag.ct` (mesma chave HKDF `crm:enc:v1` do gateway), nunca reexibido (`hasAccessToken`). Sem exigir consentimento, ligar exige `aceiteBaseLegal: true` (texto e versão em `base_legal_aceite` + auditoria). Teste grátis, instância hospedada, instalação sem licença e casa de demonstração: só `provider: "simulated"` (`403 pixel_simulated_only`). Cada gravação publica `pixel.upsert` em `capi-control`; ao subir e 1×/dia a API republica todas as casas.
+- **Produção** (`capi-send`, jobId = `<brandId>-<event_id>`): depois do processamento de `cadastro` e `deposito` aceitos, só com Pixel ligado, evento não histórico e atraso ≤ `frescor_minutos`. Depósito leva `depositSeq` (1 = FTD, 2 = 2º…), `amount`/`currency` e `metaValue` na moeda base quando a moeda não é ISO (USDT…). Dados do jogador só em `userEnc` (e-mail, celular E.164, país, nome, IP, user agent, fbp/fbc/fbclid, cadastro); `flags` = `birthYear`, `isMinor`, `selfExcluded`, `consentAds` (`marketing_consent.ads`). O IP passa a ser guardado também criptografado (`ip_enc`) para isso. As supressões são aplicadas pelo serviço com esses dados.
+- **Log** (`capi-events`): upsert por `(brand_id, source_event_id, event_name)`; o status final substitui `retentando`; `enviado` nunca regride; casa de outro tenant é ignorada. Reenvio só de linha `erro` (e se nenhum evento Meta daquele `event_id` já foi aceito), com `reenvio: true` e o mesmo `event_id`.
+- **Saúde** calculada do log: `h24`/`d7` com `enviado`, `erro`, `retentando`, `suprimido{motivo:n}`, `taxaSucesso`, `ultimoErro`.
+
 ## Pendências conhecidas
 
 - Particionamento mensal de `events_raw`: adiado para a Fase 5. Hoje a tabela é única, com índices.
 - O limite de 100 req/s por chave é guardado em memória por processo.
-- Câmbio sem atualização automática; IPs permitidos para login ficam para a Fase 5. 2FA existe, mas é opcional (sem obrigatoriedade por política do tenant).
-- Teste grátis: limite de 200 mil eventos/dia por tenant ainda não aplicado (usuários e jogadores sim).
-- Mensagens de saída guardam o texto renderizado em claro (`outbound_messages.body`); as recebidas são criptografadas.
+- Câmbio sem atualização automática; IPs permitidos para login ficam para a Fase 5.
+- 2FA: opcional por padrão; com `tenants.settings.security.require2faForAdmins`, dono/admin sem 2FA só acessam `/auth/me|password|logout|2fa/setup|2fa/enable` (`403 2fa_setup_required`) e não conseguem desligar o próprio 2FA (`2fa_required_by_policy`).
+- Teste grátis: até `TRIAL_MAX_EVENTS_PER_DAY` (200 mil) eventos aceitos por tenant e dia UTC (`tenant_event_usage`); o excedente volta `rejected` com `trial_daily_limit`.
+- Mensagens de saída: texto e variáveis só criptografados (`body_enc`, `variables_enc`); a migração de dados `0010b` criptografou as antigas e apagou o claro.
+- Influenciadores: PDF do extrato (pt/en/zh, marca da casa, hash no rodapé) ainda não existe — há CSV com o hash. Portal do influenciador (contestação pelo próprio influenciador) fica para depois. O cálculo lê o histórico completo dos jogadores ligados a cada prévia/fechamento (materializar fatos por período na Fase 5). NGR por jogador não entra no extrato (só o do influenciador). O módulo não está restrito à licença `influencers_advanced` (decisão do diretor).
+- Pixel: a tela de saúde usa o log local; a saúde do próprio serviço (`/internal/health` do meta-capi) ainda não é consultada.
 - A normalização de celular usa a tabela `DIAL_CODES` do shared (números sem `+` de países fora da tabela são descartados).

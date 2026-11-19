@@ -349,6 +349,11 @@ function JourneyEditor({ journey, draft, brandId, onClose }: { journey: Journey 
     const msgs = steps.filter((s): s is Extract<JourneyStep, { type: "mensagem" }> => s.type === "mensagem");
     if (msgs.some((m) => !Object.values(m.body).some((x) => x?.trim()))) return setError(t("errors.message"));
     if (trigger.type === "deposito_iniciado" && (msgs.length > 1 || msgs.some((m) => m.bonusId))) return setError(t("errors.pending"));
+    const gap = msgs.some((m) => {
+      const all = Object.values(m.body).join(" ");
+      return (/\{(bonus|codigo_bonus)\}/.test(all) && !m.bonusId) || (/\{link\}/.test(all) && !m.linkUrl);
+    });
+    if (gap) return setError(t("errors.vars"));
     setBusy(true);
     try {
       await ds.saveJourney({ id: journey?.id, brandId, name: name.trim(), definition: { trigger, steps }, libraryKey: journey?.libraryKey ?? draft?.key ?? null });
@@ -562,6 +567,8 @@ function MessageEditor({ step, brandId, onChange }: { step: Extract<JourneyStep,
   const bonusQ = useQuery({ queryKey: ["bonuses", brandId], queryFn: () => ds.listBonuses(brandId), enabled: !!brandId });
   const [lang, setLang] = useState<TemplateLang>("pt-BR");
   const body = step.body[lang] ?? "";
+  const all = Object.values(step.body).join(" ");
+  const missing = [...(/\{(bonus|codigo_bonus)\}/.test(all) && !step.bonusId ? ["{bonus}"] : []), ...(/\{link\}/.test(all) && !step.linkUrl ? ["{link}"] : [])];
   return (
     <div className="space-y-2">
       <div className="grid gap-2 sm:grid-cols-2">
@@ -608,6 +615,7 @@ function MessageEditor({ step, brandId, onChange }: { step: Extract<JourneyStep,
         ))}
       </div>
       <input className="input" value={step.linkUrl ?? ""} onChange={(e) => onChange({ ...step, linkUrl: e.target.value || null })} placeholder={t("linkPh")} />
+      {missing.length > 0 && <p className="rounded-lg border border-yellow-500/40 bg-yellow-500/10 px-2 py-1.5 text-[11px] text-yellow-100">{t("missingVars", { vars: missing.join(", ") })}</p>}
       <label className="flex items-center gap-2 text-[11px] text-muted">
         <input type="checkbox" checked={!!step.informational} onChange={(e) => onChange({ ...step, informational: e.target.checked || undefined })} /> {t("informational")}
       </label>

@@ -209,3 +209,22 @@ test("saude: taxa de sucesso 24h/7d", async () => {
   assert.equal(h!.h24.taxaSucesso, 0.75);
   assert.equal(h!.d7.enviado, 3);
 });
+
+test("M-4: excecao inesperada do provedor no lote vira retentativa de cada item, com log, e o reenvio nao e duplicado", async () => {
+  let boom = true;
+  const fake = new FakeProvider(() => {
+    if (boom) throw new TypeError("bug no provedor");
+    return { ok: true, eventsReceived: 1, messages: [] };
+  });
+  const { svc, store, logs } = harness({ providers: [["graph", fake]] });
+  await store.upsertPixel(pixel({ provider: "graph" }));
+  const a = request({ event: { eventId: "m4-a", depositSeq: 3 } });
+  const b = request({ event: { eventId: "m4-b", depositSeq: 3 } });
+  const [oa, ob] = await Promise.all([svc.handleSend(a, { attempt: 0, firstAttemptAt: NOW.toISOString() }), svc.handleSend(b, { attempt: 0, firstAttemptAt: NOW.toISOString() })]);
+  assert.equal(oa.kind, "retry");
+  assert.equal(ob.kind, "retry");
+  assert.equal(logs.filter((l) => l.status === "retentando").length, 2);
+  boom = false;
+  const again = await svc.handleSend(a, { attempt: 1, firstAttemptAt: NOW.toISOString() });
+  assert.equal(again.kind === "done" && again.enviados, 1);
+});

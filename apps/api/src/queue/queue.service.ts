@@ -163,6 +163,9 @@ export class QueueService implements OnModuleInit, OnModuleDestroy {
     const created = out.created && (out.events ?? []).some((e) => e.type === "cadastro");
     await this.teams().autoAssign(out.tenantId, out.playerId, { created, firstDeposit }).catch((e) => this.log.warn(`equipes: ${e.message}`));
     await this.journeys().onProcessed(out).catch((e) => this.log.warn(`reguas: ${e.message}`));
+    // Pixel da Meta: cadastro e depositos frescos -> capi-send (falha aqui nunca desfaz o evento).
+    const { PixelService } = await import("../meta/pixel.service.js");
+    await this.moduleRef.get(PixelService, { strict: false }).onProcessed(out).catch((e: Error) => this.log.warn(`pixel: ${e.message}`));
   }
 
   async reevaluate(tenantId: string, playerId: string) {

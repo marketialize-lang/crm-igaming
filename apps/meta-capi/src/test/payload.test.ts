@@ -8,14 +8,14 @@ import { BRAND, NOW, pixel, request } from "./helpers.js";
 
 const sha = (s: string) => createHash("sha256").update(s).digest("hex");
 
-test("normalizacao antes do hash: e-mail, celular E.164 sem +, nome sem acento, pais minusculo", () => {
+test("normalizacao antes do hash: e-mail, celular E.164 sem +, nome com acento (Meta), pais minusculo", () => {
   assert.equal(normalizeEmail("  Joao.Silva@Example.COM "), "joao.silva@example.com");
   assert.equal(normalizeEmail("sem-arroba"), null);
   assert.equal(normalizePhoneForMeta("+55 11 98888-7777"), "5511988887777");
   assert.equal(normalizePhoneForMeta("(11) 98888-7777", "BR"), "5511988887777");
   assert.equal(normalizePhoneForMeta("98888-7777"), null);
-  assert.equal(normalizeName("João"), "joao");
-  assert.equal(normalizeName("D'Ávila-Neto"), "davilaneto");
+  assert.equal(normalizeName("João"), "joão");
+  assert.equal(normalizeName("D'Ávila-Neto"), "dávilaneto");
   assert.equal(normalizeName("王"), "王");
 });
 
@@ -25,7 +25,7 @@ test("payload: e-mail, celular, nome, pais e external_id SO em hash; fbp/fbc/ip/
   const u = purchase!.user_data;
   assert.deepEqual(u.em, [sha("joao.silva@example.com")]);
   assert.deepEqual(u.ph, [sha("5511988887777")]);
-  assert.deepEqual(u.fn, [sha("joao")]);
+  assert.deepEqual(u.fn, [sha("joão")]);
   assert.deepEqual(u.ln, [sha("silva")]);
   assert.deepEqual(u.country, [sha("br")]);
   assert.deepEqual(u.external_id, [sha(`${BRAND}:casa-123`)]);
@@ -90,4 +90,29 @@ test("supressao: menor, autoexcluido, opt-out, sem consentimento (quando exigido
   assert.equal(s({ event: { occurredAt: "2026-11-18T10:00:00Z", receivedAt: "2026-11-18T12:30:00Z" } }, pixel({ frescorMinutos: 7 * 24 * 60 })), null);
   assert.equal(s({ event: { occurredAt: "2026-07-01T10:00:00Z", receivedAt: "2026-11-18T12:30:00Z" } }), "historico");
   assert.equal(possiblyMinor(undefined, NOW), false);
+});
+
+// ---------------------------------------------------------------------------- QA fase 2 (M-1, M-2, M-3)
+test("M-1/M-3: vetores oficiais da Meta para nomes — NFC, minusculas neutras, acentos e alfabetos nao latinos mantidos", () => {
+  // https://developers.facebook.com/documentation/ads-commerce/conversions-api/parameters/customer-information-parameters
+  assert.equal(sha(normalizeName("정")!), "8fa8cd9c440be61d0151429310034083132b35975c4bea67fdd74158eb51db14");
+  assert.equal(normalizeName("Valéry"), "valéry");
+  assert.ok(sha(normalizeName("Valéry")!).startsWith("08e1996b"));
+  assert.ok(sha(normalizeName("Mary")!).startsWith("6915771b"));
+  // entrada decomposta (NFD) vira a mesma coisa que a composta
+  assert.equal(normalizeName("Vale\u0301ry"), "valéry");
+  assert.equal(normalizeName("\u110C\u1165\u11BC"), "정");
+  // japones: dakuten mantido; tailandes: vogais/tons (marcas) mantidos
+  assert.equal(normalizeName("ガ"), "ガ");
+  assert.equal(normalizeName("สมชาย"), "สมชาย");
+  assert.equal(normalizeName("นิ่ม"), "นิ่ม");
+  // minusculas sem regra de idioma do servidor (turco nao vira "ı")
+  assert.equal(normalizeName("IŞIK"), "işik");
+  assert.equal(normalizeName(" Ana-Maria! "), "anamaria");
+});
+
+test("M-2: celular de DDD 55 sem +55 usa a regra do @crm/shared (normalizePhone)", () => {
+  assert.equal(normalizePhoneForMeta("(55) 98888-7777", "BR"), "5555988887777");
+  assert.equal(normalizePhoneForMeta("55 55 98888-7777", "BR"), "5555988887777");
+  assert.equal(normalizePhoneForMeta("+55 (55) 98888-7777", "BR"), "5555988887777");
 });

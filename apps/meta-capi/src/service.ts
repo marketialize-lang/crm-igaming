@@ -203,7 +203,15 @@ export class CapiService {
   /** Envia um lote; erro de DADOS num lote com mais de 1 evento => reenvia um a um para isolar o evento ruim. */
   private async flushGroup(items: Item[]): Promise<ItemResult[]> {
     const h = items[0]!;
-    const r = await h.provider.sendBatch({ pixel: h.pixel, accessToken: h.accessToken, apiVersion: h.apiVersion, testEventCode: h.testEventCode, events: items.map((i) => i.event) });
+    let r: Awaited<ReturnType<typeof h.provider.sendBatch>>;
+    try {
+      r = await h.provider.sendBatch({ pixel: h.pixel, accessToken: h.accessToken, apiVersion: h.apiVersion, testEventCode: h.testEventCode, events: items.map((i) => i.event) });
+    } catch (e) {
+      // M-4: excecao inesperada do provedor (bug, nao erro classificado) => retentativa de cada item, com log; nada se perde
+      this.log("excecao inesperada no envio do lote; itens voltam como retentativa", { itens: items.length, error: String((e as Error)?.message ?? e).slice(0, 200) });
+      const err = new CapiError(`excecao no envio: ${String((e as Error)?.message ?? e).slice(0, 200)}`, "exception", "transient");
+      return items.map(() => ({ status: "retry" as const, error: err }));
+    }
     if (r.ok) return items.map(() => ({ status: "enviado" as const, eventsReceived: r.eventsReceived, fbtraceId: r.fbtraceId, messages: r.messages }));
     if (r.error.kind === "data") {
       if (items.length === 1) return [{ status: "erro", error: r.error }];

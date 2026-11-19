@@ -231,6 +231,12 @@ function CampaignWizard({ initialTemps, defaultBrand, onClose }: { initialTemps:
     () => ({ nome: "Ana", bonus: bonus?.value ?? "100%", codigo_bonus: bonus?.code ?? "BEMVINDO", valor_ultimo_deposito: "R$ 150", dias_sem_depositar: "9", link: "https://go.example/x7", casa: brands.find((b) => b.id === brandId)?.name ?? "", atendente: "Wei" }),
     [bonus, brands, brandId],
   );
+  // Variaveis do modelo sem valor: a mensagem sairia com buraco ou com "{link}" literal.
+  const tplText = tpl ? Object.values(tpl.bodies).join(" ") : "";
+  const missingVars = [
+    ...(/\{(bonus|codigo_bonus)\}/.test(tplText) && !bonusId ? ["bonus"] : []),
+    ...(/\{link\}/.test(tplText) && !linkUrl.trim() ? ["link"] : []),
+  ];
   const toggleTemp = (k: Temperature) => setTemps((s) => (s.includes(k) ? s.filter((x) => x !== k) : [...s, k]));
 
   async function submit() {
@@ -239,6 +245,7 @@ function CampaignWizard({ initialTemps, defaultBrand, onClose }: { initialTemps:
     if (!temps.length) return setError(t("errors.audience"));
     if (!templateId) return setError(t("errors.template"));
     if (when === "later" && (!at || Date.parse(at) < Date.now())) return setError(t("errors.when"));
+    if (missingVars.length) return setError(t("missingVars", { vars: missingVars.map((v) => `{${v}}`).join(", ") }));
     setBusy(true);
     try {
       await ds.createCampaign({ brandId, name: name.trim(), temperatures: temps, source: source || null, templateId, bonusId: bonusId || null, linkUrl: linkUrl.trim() || null, controlPct, scheduledAt: when === "later" ? new Date(at).toISOString() : null });
@@ -343,6 +350,7 @@ function CampaignWizard({ initialTemps, defaultBrand, onClose }: { initialTemps:
               {when === "later" && <input className="input w-auto" type="datetime-local" value={at} onChange={(e) => setAt(e.target.value)} />}
             </div>
           </div>
+          {missingVars.length > 0 && <p className="rounded-xl border border-yellow-500/40 bg-yellow-500/10 p-3 text-[11px] text-yellow-100">{t("missingVars", { vars: missingVars.map((v) => `{${v}}`).join(", ") })}</p>}
           <p className="flex items-start gap-2 rounded-xl border border-line p-3 text-[11px] text-muted">
             <ShieldCheck size={14} className="mt-0.5 shrink-0 text-accent" /> {t("rules")}
           </p>

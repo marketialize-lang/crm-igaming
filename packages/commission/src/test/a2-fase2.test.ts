@@ -120,7 +120,7 @@ test("C-3 (N6a/N6b): empate exato de contatos — mesmo atendente com qualquer o
 
 // --------------------------------------------------------------------------- C-4
 test("C-4 (N7f): saque que chega depois do fechamento vira ajuste no periodo seguinte (pct_liquido)", () => {
-  const dep = (id: string, at: string, amount: string, agentId = "A"): AttributedDeposit => ({ transactionId: id, playerId: "Y", at, isFtd: false, amount, currency: "USD", attribution: { transactionId: id, resultado: "atendente", agentId } });
+  const dep = (id: string, at: string, amount: string, agentId = "A"): AttributedDeposit => ({ transactionId: id, playerId: "Y", at, isFtd: false, amount, currency: "USD", attribution: { transactionId: id, resultado: "atendente", agentId, papel: "manutencao", contatoEm: at } });
   const deps = [dep("c", "2026-03-20T10:00:00Z", "1000")];
   const wd = [{ playerId: "Y", at: "2026-03-25T10:00:00Z", amount: "800", currency: "USD", arrivedAt: "2026-04-10T00:00:00Z" }];
   const closings: Closing[] = [{ periodo: "2026-03", fechadoEm: "2026-04-05T00:00:00Z" }];
@@ -173,7 +173,7 @@ test("C-7 (N4e): override entre moedas usa a ultima taxa disponivel ate o fim do
   // filho: CPA 50 BRL => 10 USD => override 1,00
   eqMoney(r.get("P")!.statement.resumo.override, 1);
   // sem nenhuma taxa nos 31 dias anteriores: erro explicito
-  assert.throws(() => tree("2026-03", EMPTY_STATE, EMPTY_STATE, [], pl, "BRL", { convert: (a, f, t, d) => (d === "2026-03-01" ? fxAll : noFx).convert(a, f, t, d) }), /MissingFxRate|sem taxa/);
+  assert.throws(() => tree("2026-03", EMPTY_STATE, EMPTY_STATE, [], pl, "BRL", noFx), /sem taxa de cambio BRL->USD em 2026-03-31/);
 });
 
 // --------------------------------------------------------------------------- C-6

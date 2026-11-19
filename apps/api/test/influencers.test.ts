@@ -298,6 +298,20 @@ describe("influenciadores", () => {
     assert.equal(ov.statements.find((s: any) => s.period === P0).status, "pago");
   });
 
+  test("fechamento automatico no dia D+N (fecha os meses em aberto em ordem, marcado como auto)", async () => {
+    const casa = ctx.a.brands[0]!; // Casa Brasil (BRL)
+    assert.equal((await post(owner, `/influencers`, { brandId: casa.id, name: "Auto", deal: { startsOn: P_1, currency: "BRL", terms: { fixo: { valor: "100", periodicidade: "mes" } } } })).status, 201);
+    assert.equal((await patch(owner, `/brands/${casa.id}`, { settings: { influencers: { autoCloseDays: 1 } } })).status, 200);
+    const { CommissionService } = await import("../src/influencers/commission.service.js");
+    const svc = ctx.app.get(CommissionService);
+    assert.ok((await svc.autoCloseDue(true)) >= 1);
+    const ps = await ownerQuery(ctx.a.tenantId, `select period, auto from commission_periods where brand_id = $1 order by period`, [casa.id]);
+    assert.deepEqual(ps.map((x) => [x.period, x.auto]), [[P_1, true], [P0, true]]);
+    const st = await ownerQuery(ctx.a.tenantId, `select period, total::text as total from commission_statements where brand_id = $1 order by period`, [casa.id]);
+    assert.deepEqual(st.map((x) => [x.period, x.total]), [[P_1, "100.00"], [P0, "100.00"]]);
+    assert.equal(await svc.autoCloseDue(true), 0, "idempotente");
+  });
+
   test("selo: formula da spec (pesos 30/20/20/30; 50 = media da casa; vermelho com >= 20% de fraude confirmada)", async () => {
     const { qualityOf } = await import("../src/influencers/commission.service.js");
     const casa = { ftds: 200, second: 60, ret30: 40, value: 20_000 };
