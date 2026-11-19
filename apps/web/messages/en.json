@@ -16,7 +16,14 @@
     "delete": "Delete",
     "close": "Close"
   },
-  "nav": { "dashboard": "Dashboard", "board": "Board", "integrations": "Integrations", "settings": "Settings", "users": "Users", "logout": "Log out" },
+  "nav": {
+    "dashboard": "Dashboard",
+    "board": "Board",
+    "integrations": "Integrations",
+    "settings": "Settings",
+    "users": "Users",
+    "logout": "Log out"
+  },
   "login": {
     "titleA": "Sign in to",
     "titleB": "CRM",
@@ -27,11 +34,40 @@
     "invalid": "Invalid email or password.",
     "demoHint": "Demo mode: simulated data in your browser. Any email and password work."
   },
-  "temp": { "novo": "New", "pegando_fogo": "On fire", "quente": "Hot", "morno": "Warm", "frio": "Cold", "congelado": "Frozen" },
-  "tier": { "bronze": "Bronze", "prata": "Silver", "ouro": "Gold", "diamante": "Diamond" },
-  "source": { "influencer": "Influencer", "ad": "Ad", "organic": "Organic", "unknown": "Unknown" },
-  "units": { "d": "d", "h": "h", "min": "m", "s": "s" },
-  "roles": { "owner": "Owner", "admin": "Admin", "manager": "Manager", "agent": "Support agent", "influencer_manager": "Influencer manager", "viewer": "Read only" },
+  "temp": {
+    "novo": "New",
+    "pegando_fogo": "On fire",
+    "quente": "Hot",
+    "morno": "Warm",
+    "frio": "Cold",
+    "congelado": "Frozen"
+  },
+  "tier": {
+    "bronze": "Bronze",
+    "prata": "Silver",
+    "ouro": "Gold",
+    "diamante": "Diamond"
+  },
+  "source": {
+    "influencer": "Influencer",
+    "ad": "Ad",
+    "organic": "Organic",
+    "unknown": "Unknown"
+  },
+  "units": {
+    "d": "d",
+    "h": "h",
+    "min": "m",
+    "s": "s"
+  },
+  "roles": {
+    "owner": "Owner",
+    "admin": "Admin",
+    "manager": "Manager",
+    "agent": "Support agent",
+    "influencer_manager": "Influencer manager",
+    "viewer": "Read only"
+  },
   "dashboard": {
     "hello": "Hello, {name}",
     "subtitleBrand": "What is happening today at {brand}.",
@@ -61,7 +97,7 @@
     "byBrand": "Brands today",
     "liveFeed": "Live",
     "secondDeposit": "Second deposit",
-    "secondRate": "of first depositors came back",
+    "secondRate": "of first-time depositors made a 2nd deposit",
     "healthyRange": "healthy: 30–50%",
     "within48h": "within 48h",
     "awaiting": "{count, plural, one {# player awaiting a second deposit (48h window)} other {# players awaiting a second deposit (48h window)}}",
@@ -90,7 +126,7 @@
     "searchPlaceholder": "Name, ID or last phone digits",
     "allSources": "All sources",
     "confirmMoveTitle": "Move player",
-    "dragWarn": "Moving to {to} may trigger the {to} flow (once automation flows are active).",
+    "dragWarn": "Moving to {to} may trigger the automation flows set up for {to}.",
     "lockLabel": "Lock in this column",
     "lockHelp": "Locked: the system will not move this card until you unlock it.",
     "noLockHelp": "Not locked: the card goes back to its automatic column on the next update.",
@@ -102,7 +138,17 @@
     "loadMore": "Load more",
     "totalPlayers": "{n} players"
   },
-  "listCols": { "player": "Player", "brand": "Brand", "temperature": "Temperature", "deposits": "Dep.", "total": "Total", "ttfd": "Time to FTD", "daysWithout": "Days w/o dep.", "source": "Source", "risk": "Risk" },
+  "listCols": {
+    "player": "Player",
+    "brand": "Brand",
+    "temperature": "Temperature",
+    "deposits": "Deposits",
+    "total": "Total",
+    "ttfd": "Time to FTD",
+    "daysWithout": "Days since deposit",
+    "source": "Source",
+    "risk": "Risk"
+  },
   "card": {
     "locked": "Locked",
     "moveTo": "Move to…",
@@ -141,7 +187,7 @@
     "lastDeposit": "Last deposit",
     "avgDeposit": "Average deposit",
     "totalWithdrawn": "Total withdrawn",
-    "deposits730": "Dep. 7 / 30 days",
+    "deposits730": "Deposits (7d / 30d)",
     "country": "Country · language",
     "email": "Email",
     "source": "Source",
@@ -153,11 +199,21 @@
     "notes": "Notes",
     "notePlaceholder": "Write a note for the team…",
     "addNote": "Save",
-    "timeline": "Timeline",
-    "whatsappSoon": "WhatsApp conversations and broadcasts will appear here in Phase 2."
+    "timeline": "Timeline"
   },
-  "timeline": { "cadastro": "Registration", "pending": "Deposit started (not paid)", "deposito": "Deposit", "other": "Event", "manual": "manual", "showAll": "Show all ({n})" },
-  "palette": { "placeholder": "Search player by name, ID or last phone digits", "hint": "Type at least 2 characters", "noResults": "No players found" },
+  "timeline": {
+    "cadastro": "Registration",
+    "pending": "Deposit started (not paid)",
+    "deposito": "Deposit",
+    "other": "Event",
+    "manual": "manual",
+    "showAll": "Show all ({n})"
+  },
+  "palette": {
+    "placeholder": "Search player by name, ID or last phone digits",
+    "hint": "Type at least 2 characters",
+    "noResults": "No players found"
+  },
   "integrations": {
     "titleA": "Connect the",
     "titleB": "platform",
@@ -194,7 +250,13 @@
     "from": "Platform field",
     "to": "CRM field",
     "transform": "Conversion",
-    "tf": { "none": "None", "cents_to_decimal": "Cents → decimal", "unix_to_iso": "Unix → ISO date", "lowercase": "Lowercase", "status_map": "Map status" },
+    "tf": {
+      "none": "None",
+      "cents_to_decimal": "Cents → decimal",
+      "unix_to_iso": "Unix → ISO date",
+      "lowercase": "Lowercase",
+      "status_map": "Map status"
+    },
     "noRules": "No rules: the platform already sends the contract field names.",
     "addRule": "Add rule",
     "invalidJson": "Invalid JSON",
@@ -206,7 +268,13 @@
     "eventsLog": "Received events",
     "eventsLogDesc": "Everything the platform sent, with the result of each event.",
     "allStatuses": "All statuses",
-    "st": { "accepted": "accepted", "duplicate": "duplicate", "rejected": "rejected", "processed": "processed", "failed": "failed" },
+    "st": {
+      "accepted": "accepted",
+      "duplicate": "duplicate",
+      "rejected": "rejected",
+      "processed": "processed",
+      "failed": "failed"
+    },
     "receivedAt": "Received at",
     "type": "Type",
     "status": "Status",

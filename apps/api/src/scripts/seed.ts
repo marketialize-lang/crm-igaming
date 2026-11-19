@@ -31,6 +31,11 @@ export async function seed(
   ownerUrl = config.databaseOwnerUrl,
   opts: { quiet?: boolean; writeFile?: boolean; tenantName?: string; emailDomain?: string; brands?: typeof DEMO_BRANDS } = {},
 ): Promise<SeedOutput> {
+  if (!ownerUrl) throw new Error("DATABASE_OWNER_URL e obrigatoria para o seed");
+  // A1 / B-7: em producao o seed (que imprime senhas e segredos) so roda em modo demonstracao.
+  if (config.isProd && process.env.DEMO_MODE !== "1" && process.env.SEED_ALLOW !== "1") {
+    throw new Error("seed bloqueado em producao: use DEMO_MODE=1 (demonstracao) ou SEED_ALLOW=1");
+  }
   const tenantName = opts.tenantName ?? "Demo Group";
   const domain = opts.emailDomain ?? "demo.local";
   const crypto = new CryptoService();
@@ -123,7 +128,8 @@ export async function seed(
       for (const b of out.brands) {
         console.log(`\ncasa: ${b.name} [${b.currency} · ${b.timezone}]\n  brandId:   ${b.id}\n  X-Brand-Key: ${b.publicKey}\n  segredo:   ${b.secret}`);
       }
-      console.log(`\nwebhook: POST ${out.apiUrl}/events   (credenciais tambem em apps/api/.demo-credentials.json)\n`);
+      console.log(`\nwebhook: POST ${out.apiUrl}/events   (credenciais tambem em apps/api/.demo-credentials.json)`);
+      console.log("ATENCAO: estas senhas e segredos sao de DEMONSTRACAO. Nao use em producao; apague o arquivo e os logs depois.\n");
     }
     return out;
   } catch (e) {

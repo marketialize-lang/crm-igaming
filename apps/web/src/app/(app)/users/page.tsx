@@ -3,7 +3,7 @@ import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
 import { Plus, ShieldCheck, UserCog } from "lucide-react";
-import { ROLES, type Role } from "@crm/shared";
+import { ROLES, type Role } from "@crm/shared/browser";
 import { ds, type CreatedUser } from "@/lib/data";
 import { useApp } from "@/components/providers";
 import { CopyButton, Modal, PageTitle, Skeleton } from "@/components/ui";

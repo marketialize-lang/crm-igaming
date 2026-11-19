@@ -1,23 +1,53 @@
-# Proxy interno: um unico endereco (porta 80) para o Cloudflare Tunnel ou para a porta publica.
-# /api e /ws (socket.io) vao direto para a API; o resto vai para o painel.
+# Proxy de entrada. O modo vem de CRM_PROXY_MODE (gravado pelo install.sh):
+#   tunnel -> so HTTP interno (porta 80 do conteiner), usado pelo Cloudflare Tunnel; porta do host presa em 127.0.0.1
+#   https  -> HTTPS automatico (Let's Encrypt) no dominio CRM_DOMAIN; HTTP so redireciona para HTTPS
+#   local  -> HTTP so em 127.0.0.1 (testes por tunel SSH). Nunca exposto na internet.
+# Em nenhum modo o login e servido por HTTP aberto na internet.
 {
 	admin off
-	auto_https off
+	email {$ACME_EMAIL:admin@localhost}
+	servers {
+		# Confia nos cabecalhos X-Forwarded-* vindos de proxies da rede interna (cloudflared),
+		# para a API saber que o acesso original foi HTTPS.
+		trusted_proxies static private_ranges
+	}
 }
 
-:80 {
+(crm_routes) {
 	encode zstd gzip
 	header {
 		-Server
+		-X-Powered-By
 		X-Content-Type-Options nosniff
 		Referrer-Policy strict-origin-when-cross-origin
 		X-Frame-Options DENY
+		Permissions-Policy "camera=(), microphone=(), geolocation=()"
 	}
 	@api path /api/* /ws /ws/*
 	handle @api {
+		# Respostas da API sao JSON: politica mais restrita possivel.
+		header Content-Security-Policy "default-src 'none'; frame-ancestors 'none'; base-uri 'none'"
 		reverse_proxy api:4000
 	}
 	handle {
+		# O painel (Next.js) define a CSP completa com nonce. Esta e so a rede de seguranca caso ele nao defina
+		# ("?" = so acrescenta se a resposta nao tiver CSP). Nao restringe scripts para nao quebrar o painel.
+		header ?Content-Security-Policy "frame-ancestors 'none'; base-uri 'self'; object-src 'none'; form-action 'self'"
 		reverse_proxy web:3000
 	}
+}
+
+(hsts) {
+	# So quando o acesso do navegador e HTTPS (Tunnel ou HTTPS direto). Nunca no modo local (HTTP).
+	header Strict-Transport-Security "max-age=31536000; includeSubDomains"
+}
+
+import /etc/caddy/sites/{$CRM_PROXY_MODE:local}.caddy
+
+# Saude interna (healthcheck do compose). Nao publicada no host.
+:8081 {
+	handle /api/v1/health {
+		reverse_proxy api:4000
+	}
+	respond 404
 }

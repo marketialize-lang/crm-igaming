@@ -1,7 +1,9 @@
 # 中文文档
 
-安装指南、事件接口规范（v1）和用户手册的中文版将在 **第 6 阶段（打包交付）** 提供。
+| 文档 | 适用对象 |
+|---|---|
+| [EVENT-CONTRACT-V1.md](EVENT-CONTRACT-V1.md) | 平台技术：如何向 CRM 推送事件（签名、字段、示例） |
+| [INSTALLATION.md](INSTALLATION.md) | 运营方 / 运维：在 VPS 上部署，配合 Cloudflare Tunnel 和 R2 备份 |
 
-在此之前，请以葡萄牙语原文为准：
-- `../CONTRATO-DE-EVENTOS-V1.md` — 事件接口规范（`../exemplos/` 中的代码示例可直接使用）
-- `../INSTALACAO.md` — 安装指南（VPS + Docker + Cloudflare Tunnel）
+示例代码（PHP、Node.js、Python、Java、Go）：[`../exemplos/`](../exemplos/)。
+以葡萄牙语原文为准：[`../CONTRATO-DE-EVENTOS-V1.md`](../CONTRATO-DE-EVENTOS-V1.md)、[`../INSTALACAO.md`](../INSTALACAO.md)。

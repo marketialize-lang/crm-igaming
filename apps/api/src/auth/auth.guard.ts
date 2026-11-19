@@ -25,6 +25,13 @@ export class AuthGuard implements CanActivate {
     req.user = s.user;
     req.sessionId = s.sessionId;
 
+    // Senha temporaria: so pode trocar a senha, ver a si mesmo e sair (A1 / M-5).
+    if (s.user.mustChangePassword) {
+      const path: string = req.path ?? req.url ?? "";
+      if (!/\/auth\/(me|password|logout)$/.test(path.split("?")[0]!)) {
+        throw new ApiException(HttpStatus.FORBIDDEN, "password_change_required", "troque a senha temporaria antes de continuar");
+      }
+    }
     const perms = this.reflector.getAllAndOverride<Permission[]>(REQUIRED_PERMS, handlers) ?? [];
     for (const p of perms) if (!s.user.permissions.includes(p)) throw forbidden(`permissao necessaria: ${p}`);
     return true;

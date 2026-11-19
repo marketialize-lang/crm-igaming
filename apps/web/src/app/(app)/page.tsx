@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { Bar, BarChart, Cell, Pie, PieChart, ResponsiveContainer, Tooltip, XAxis, YAxis, CartesianGrid } from "recharts";
 import { ArrowUpRight, AlertTriangle, Clock, Flame, Hourglass, Users2, Wallet, Repeat, Radio } from "lucide-react";
-import { TEMPERATURE_COLORS, TEMPERATURE_ICONS, type DashboardSummary } from "@crm/shared";
+import { TEMPERATURE_COLORS, TEMPERATURE_ICONS, type DashboardSummary } from "@crm/shared/browser";
 import { ds } from "@/lib/data";
 import { useApp } from "@/components/providers";
 import { Delta, Skeleton } from "@/components/ui";

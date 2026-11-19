@@ -7,6 +7,7 @@ import { LOCALES, ROLES, type Role, type SessionUser } from "@crm/shared";
 import { DbService, one, rows } from "../db/db.service.js";
 import { AuditService } from "../audit/audit.service.js";
 import { hashPassword } from "../auth/auth.service.js";
+import { RealtimeService } from "../realtime/realtime.service.js";
 import { CurrentUser, RequirePermission, type AuthedRequest } from "../auth/permissions.js";
 import { badRequest, forbidden, iso, notFound, parseBody } from "../common/http.js";
 
@@ -47,28 +48,46 @@ const patchSchema = z.object({
   locale: z.enum(LOCALES).optional(),
 });
 
+/**
+ * Escopo (A1 / A-3): ninguem concede mais do que tem.
+ *  - "todas as casas" so o dono concede;
+ *  - quem e restrito so concede um subconjunto das proprias casas e so gerencia usuarios dentro do seu escopo;
+ *  - ninguem altera o proprio papel ou as proprias casas.
+ */
+export function canGrant(actor: SessionUser, requested: "all" | string[]): boolean {
+  if (requested === "all") return actor.role === "owner";
+  if (actor.brandIds === "all") return true;
+  return requested.every((b) => (actor.brandIds as string[]).includes(b));
+}
+export function targetInScope(actor: SessionUser, targetBrandIds: string[] | null): boolean {
+  if (actor.brandIds === "all") return true;
+  if (targetBrandIds === null) return false;
+  return targetBrandIds.every((b) => (actor.brandIds as string[]).includes(b));
+}
+
 @Injectable()
 export class UsersService {
-  constructor(private readonly db: DbService, private readonly audit: AuditService) {}
+  constructor(private readonly db: DbService, private readonly audit: AuditService, private readonly realtime: RealtimeService) {}
 
   list(user: SessionUser): Promise<UserView[]> {
     return this.db.withTenant(user.tenantId, async (tx) =>
-      (await rows(tx, sql`select * from users order by created_at`)).map(toView),
+      (await rows(tx, sql`select * from users order by created_at`)).filter((u) => u.id === user.id || targetInScope(user, u.brand_ids)).map(toView),
     );
   }
 
   /** Cria usuario com senha temporaria devolvida UMA vez. So o owner cria outro owner. */
   async create(user: SessionUser, b: z.infer<typeof createSchema>, ip?: string): Promise<UserView & { temporaryPassword: string }> {
     if (b.role === "owner" && user.role !== "owner") throw forbidden("so o dono pode criar outro dono");
+    if (!canGrant(user, b.brandIds)) throw forbidden(b.brandIds === "all" ? "so o dono concede acesso a todas as casas" : "voce so pode conceder casas a que tem acesso");
     const temp = randomBytes(12).toString("base64url");
     const hash = await hashPassword(temp);
     return this.db.withTenant(user.tenantId, async (tx) => {
       const exists = await this.db.rawRows(sql`select 1 from auth_user_by_email(${b.email})`);
       if (exists.length) throw badRequest("e-mail ja cadastrado");
       const r = await one(tx, sql`
-        insert into users (tenant_id, name, email, password_hash, role, brand_ids, locale)
+        insert into users (tenant_id, name, email, password_hash, role, brand_ids, locale, must_change_password)
         values (${user.tenantId}, ${b.name}, ${b.email.toLowerCase()}, ${hash}, ${b.role},
-                ${b.brandIds === "all" ? null : arr(b.brandIds)}::uuid[], ${b.locale ?? "pt-BR"})
+                ${b.brandIds === "all" ? null : arr(b.brandIds)}::uuid[], ${b.locale ?? "pt-BR"}, true)
         returning *`);
       await this.audit.log(tx, user.tenantId, user, "user.create", { type: "user", id: r!.id }, { role: b.role }, ip);
       return { ...toView(r!), temporaryPassword: temp };
@@ -82,6 +101,11 @@ export class UsersService {
       if (!cur) throw notFound("usuario");
       if ((cur.role === "owner" || b.role === "owner") && user.role !== "owner") throw forbidden("so o dono altera um dono");
       if (id === user.id && b.active === false) throw badRequest("voce nao pode desativar a si mesmo");
+      if (id === user.id && (b.role !== undefined || b.brandIds !== undefined)) throw forbidden("voce nao pode alterar o proprio papel ou as proprias casas");
+      if (!targetInScope(user, cur.brand_ids)) throw forbidden("usuario fora do seu escopo de casas");
+      if (b.brandIds !== undefined && !canGrant(user, b.brandIds)) {
+        throw forbidden(b.brandIds === "all" ? "so o dono concede acesso a todas as casas" : "voce so pode conceder casas a que tem acesso");
+      }
       const r = await one(tx, sql`
         update users set
           name = coalesce(${b.name ?? null}, name),
@@ -90,9 +114,14 @@ export class UsersService {
           active = coalesce(${b.active ?? null}, active),
           locale = coalesce(${b.locale ?? null}, locale)
         where id = ${id} returning *`);
-      if (b.active === false) await tx.execute(sql`delete from sessions where user_id = ${id}`);
+      if (b.active === false || b.brandIds !== undefined || b.role !== undefined) {
+        await tx.execute(sql`delete from sessions where user_id = ${id}`);
+      }
       await this.audit.log(tx, user.tenantId, user, "user.update", { type: "user", id }, { fields: Object.keys(b) }, ip);
       return toView(r!);
+    }).then((v) => {
+      if (b.active === false || b.brandIds !== undefined || b.role !== undefined) this.realtime.disconnectUser(id);
+      return v;
     });
   }
 }

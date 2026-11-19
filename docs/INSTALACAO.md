@@ -38,7 +38,17 @@ cd crm
 
 (Ou envie a pasta do código por SFTP.)
 
-## Passo 3 — Criar o Tunnel na Cloudflare
+## Passo 3 — Escolher como o painel será acessado
+
+O painel **nunca** fica em HTTP aberto na internet. Escolha um modo:
+
+| Modo | Quando usar | O que fica aberto no servidor |
+|---|---|---|
+| **Cloudflare Tunnel** (recomendado) | Quase sempre | **Nada.** O servidor só fala com a Cloudflare; HTTPS, proteção DDoS e firewall vêm de graça |
+| **HTTPS direto** | Sem Cloudflare | Portas 80 e 443. Certificado automático (Let's Encrypt); a porta 80 só redireciona para HTTPS |
+| **Local** | Só testes | Nada na internet: o painel fica em `127.0.0.1:8080` e você acessa por túnel SSH |
+
+### Opção A — Cloudflare Tunnel (recomendado)
 
 1. Entre em **dash.cloudflare.com** → **Zero Trust** → **Networks** → **Tunnels** → **Create a tunnel**.
 2. Escolha **Cloudflared**, dê um nome (ex.: `crm`) e avance.
@@ -46,25 +56,43 @@ cd crm
 4. Em **Public Hostname**, adicione:
    - **Subdomain**: `crm` · **Domain**: `suacasa.com`
    - **Service**: `HTTP` · **URL**: `proxy:80`
-5. Salve.
-
-## Passo 4 — Instalar
+5. Salve e instale:
 
 ```bash
-./infra/install.sh --tunnel COLE_O_TOKEN_AQUI
+./infra/install.sh --tunnel COLE_O_TOKEN_AQUI --host crm.suacasa.com
 ```
 
-O instalador:
-1. Pergunta o endereço público (ex.: `https://crm.suacasa.com`) e a moeda base do painel.
-2. Gera o arquivo `.env` com todas as senhas e chaves **aleatórias** (guarde uma cópia em local seguro, fora do servidor).
-3. Constrói e sobe tudo: banco, filas, API, painel, proxy e Tunnel.
+### Opção B — HTTPS direto no seu domínio
+
+1. No seu provedor de DNS, aponte `crm.suacasa.com` (registro A) para o IP do servidor.
+2. Libere as portas 80 e 443 no firewall do servidor.
+3. Instale:
+
+```bash
+./infra/install.sh --domain crm.suacasa.com --email voce@suacasa.com
+```
+
+### Opção C — Local (só para testar)
+
+```bash
+./infra/install.sh --local
+# no seu computador:
+ssh -L 8080:127.0.0.1:8080 usuario@ip-do-servidor
+# e abra http://localhost:8080
+```
+
+## Passo 4 — O que o instalador faz
+
+1. Gera o arquivo `.env` com todas as senhas e chaves **aleatórias** (guarde uma cópia em local seguro, fora do servidor).
+2. Grava o modo de acesso e prende as portas em `127.0.0.1`, exceto no modo HTTPS direto.
+3. Constrói e sobe tudo: banco, filas, API, painel, proxy (e o Tunnel, se for o caso).
 4. Roda as migrações do banco.
 5. Mostra o endereço do painel.
 
-Para criar também uma conta e casas de **demonstração**:
+Para uma instalação **só de demonstração** (relógio acelerado e dados de exemplo — nunca com dados reais):
 
 ```bash
-./infra/install.sh --seed-demo
+./infra/install.sh --local --demo
 ```
 
 ## Passo 5 — Primeiro acesso
@@ -78,32 +106,40 @@ Para criar também uma conta e casas de **demonstração**:
 
 ## Backup automático no Cloudflare R2 (recomendado)
 
+O backup sai do servidor **criptografado com `age`** (criptografia autenticada). O servidor guarda só a **chave pública**: consegue cifrar, mas não consegue ler os backups. A **chave privada** fica com você, fora do servidor.
+
 1. Na Cloudflare: **R2** → **Create bucket** (ex.: `crm-backups`).
-2. **R2** → **Manage R2 API Tokens** → crie um token com permissão de **Object Read & Write** só nesse bucket. Anote o **Access Key ID**, o **Secret Access Key** e o **endpoint** (`https://<id-da-conta>.r2.cloudflarestorage.com`).
-3. Edite o `.env` e preencha:
+2. Em **Settings** do bucket, crie uma **regra de ciclo de vida** para apagar objetos com mais de 30 dias (e, se disponível, ligue o **bloqueio de objetos**). Assim nem um invasor consegue apagar os backups.
+3. **R2** → **Manage R2 API Tokens** → crie um token **só de escrita e leitura** nesse bucket (sem permissão de apagar). Anote o **Access Key ID**, o **Secret Access Key** e o **endpoint** (`https://<id-da-conta>.r2.cloudflarestorage.com`).
+4. Gere o par de chaves do backup:
+
+```bash
+docker compose -f infra/docker-compose.yml --env-file .env --profile backup run --rm backup keygen
+```
+
+   Guarde as 3 linhas que aparecem (inclusive `AGE-SECRET-KEY-...`) num cofre de senhas, **fora do servidor**. Sem elas não há restauração.
+
+5. Edite o `.env`:
 
 ```
 R2_BUCKET=crm-backups
 R2_ENDPOINT=https://<id-da-conta>.r2.cloudflarestorage.com
 R2_ACCESS_KEY_ID=...
 R2_SECRET_ACCESS_KEY=...
+BACKUP_AGE_RECIPIENT=age1...   (a chave PUBLICA)
 ```
 
-4. Rode `./infra/install.sh` de novo (ele liga o backup sozinho quando vê o R2 preenchido).
+6. Rode `./infra/install.sh` de novo: ele liga o backup sozinho (todo dia às 3h UTC).
 
-O backup roda todo dia às 3h (UTC), sai do servidor **já criptografado** com a frase `BACKUP_PASSPHRASE` do `.env` e apaga cópias com mais de 30 dias. **Guarde a `BACKUP_PASSPHRASE` fora do servidor: sem ela não há como restaurar.**
-
-Fazer um backup agora:
+**Teste a restauração uma vez por mês** (sem mexer nos dados):
 
 ```bash
-docker compose -f infra/docker-compose.yml --env-file .env --profile backup run --rm backup once
+# coloque a chave PRIVADA em infra/backup/keys/age.key, rode e APAGUE o arquivo em seguida
+docker compose -f infra/docker-compose.yml --env-file .env --profile backup run --rm backup verify
+rm infra/backup/keys/age.key
 ```
 
-Restaurar (substitui os dados atuais):
-
-```bash
-docker compose -f infra/docker-compose.yml --env-file .env --profile backup run --rm backup restore crm/2026-11-18T030000Z.dump.enc
-```
+Outros comandos: `once` (backup agora), `list` (lista os backups), `restore crm/2026-11-18T030000Z.dump.age` (substitui os dados atuais; também exige a chave privada em `infra/backup/keys/age.key`).
 
 ---
 
@@ -122,10 +158,6 @@ git pull && ./infra/install.sh
 # Parar tudo (os dados ficam guardados)
 docker compose -f infra/docker-compose.yml --env-file .env down
 ```
-
-## Sem Cloudflare (só para teste)
-
-Sem o Tunnel, o painel fica em `http://<ip-do-servidor>:8080`, **sem HTTPS**. Use só para testar. Para restringir ao próprio servidor, defina `HTTP_BIND=127.0.0.1` no `.env`.
 
 ## Muito volume
 
@@ -161,8 +193,12 @@ Para voltar ao normal: `DEMO_MODE=0` no `.env` e `./infra/install.sh`.
 
 ## Segurança — o que já vem configurado
 
-- Postgres e Redis **não ficam expostos** na internet (rede interna sem saída).
-- A API roda com um usuário de banco **sem permissão de dono** e sujeito ao isolamento entre casas (Row-Level Security).
-- Todas as senhas e chaves são geradas aleatoriamente pelo instalador; o `.env` fica com permissão só para o dono do arquivo.
+- O painel e o webhook **nunca** ficam em HTTP aberto na internet: com Tunnel nada é publicado; com HTTPS direto, a porta 80 só redireciona.
+- Cabeçalhos de segurança no proxy (HSTS, `frame-ancestors 'none'`, `nosniff`, `Referrer-Policy`, `Permissions-Policy`).
+- Postgres e Redis **não ficam expostos** (rede interna sem saída para a internet).
+- Três papéis no banco: o **superusuário** só é usado pelo próprio Postgres na criação; o **dono das tabelas** (`crm_owner`, sem superpoderes) só é usado pela migração; a **API e o worker** usam `crm_app`, sujeito ao isolamento entre casas (Row-Level Security). A API nunca recebe a senha do dono nem a do superusuário.
+- Todas as senhas e chaves são geradas aleatoriamente; o `.env` fica com permissão só para o dono do arquivo.
 - Contêineres rodam sem `root`.
-- Backup sai criptografado do servidor.
+- Backup cifrado com chave pública; a chave privada fica fora do servidor.
+
+**Instalações feitas antes desta versão**: o banco criado antes tem `crm_owner` como superusuário. Para separar: faça um backup, pare tudo, renomeie o volume do Postgres, rode `./infra/install.sh` (cria o banco do jeito novo) e restaure o backup.

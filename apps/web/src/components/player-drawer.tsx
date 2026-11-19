@@ -3,7 +3,7 @@ import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useTranslations } from "next-intl";
 import { useEffect, useState } from "react";
 import { X, Eye, Plus, StickyNote, ArrowRightLeft, Wallet, UserPlus, Hourglass, MessageSquare } from "lucide-react";
-import { TEMPERATURE_COLORS, TEMPERATURE_ICONS, type PlayerDetail, type TimelineItem } from "@crm/shared";
+import { TEMPERATURE_COLORS, TEMPERATURE_ICONS, type PlayerDetail, type TimelineItem } from "@crm/shared/browser";
 import { ds } from "@/lib/data";
 import { useApp } from "./providers";
 import { TempBadge, Skeleton } from "./ui";
@@ -54,7 +54,7 @@ function Detail({ p, onClose }: { p: PlayerDetail; onClose: () => void }) {
   const t = useTranslations("player");
   const tc = useTranslations("card");
   const ts = useTranslations("source");
-  const { locale, chinese, brands, can } = useApp();
+  const { locale, chinese, brands, can, baseCurrency } = useApp();
   const qc = useQueryClient();
   const units = useUnits();
   const [phone, setPhone] = useState<string | null>(null);
@@ -145,7 +145,7 @@ function Detail({ p, onClose }: { p: PlayerDetail; onClose: () => void }) {
           )}
           <div className="mt-3 grid grid-cols-3 gap-2 text-center text-xs">
             <Mini label={t("risk")} value={`${p.riskScore}/100`} />
-            <Mini label={t("revenueAtRisk")} value={money(p.revenueAtRiskBase, "USD", locale, { chinese, compact: true })} />
+            <Mini label={t("revenueAtRisk")} value={money(p.revenueAtRiskBase, baseCurrency, locale, { chinese, compact: true })} />
             <Mini label={t("pendingDeposits")} value={String(p.pendingDeposits)} />
           </div>
         </div>
@@ -220,9 +220,6 @@ function Detail({ p, onClose }: { p: PlayerDetail; onClose: () => void }) {
           <Timeline items={p.timeline} currency={cur} />
         </div>
 
-        <div className="rounded-2xl border border-dashed border-line p-4 text-xs text-muted">
-          <MessageSquare size={14} className="mb-1 inline" /> {t("whatsappSoon")}
-        </div>
       </div>
     </div>
   );

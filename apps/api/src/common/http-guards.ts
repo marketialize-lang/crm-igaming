@@ -1,0 +1,60 @@
+import express, { type NextFunction, type Request, type Response } from "express";
+import { config } from "../config.js";
+
+export const CSRF_HEADER = "x-crm-request";
+const INGEST_PATH = "/api/v1/events";
+const MUTATING = new Set(["POST", "PUT", "PATCH", "DELETE"]);
+
+/** Origens aceitas (painel + WS_ALLOWED_ORIGINS). */
+export function allowedOrigins(): string[] {
+  const list = [new URL(config.publicBaseUrl).origin];
+  for (const o of (process.env.WS_ALLOWED_ORIGINS ?? "").split(",").map((x) => x.trim()).filter(Boolean)) list.push(new URL(o).origin);
+  return list;
+}
+
+/**
+ * Corpo JSON com limite de tamanho: 2 MB na ingestao (lotes de 500 eventos), 256 KB no resto (A1 web).
+ * Guarda o corpo bruto em req.rawBody (HMAC). Nao ha parser de formulario (urlencoded) — A1 / W-2.
+ */
+export function jsonBodies() {
+  const verify = (req: any, _res: unknown, buf: Buffer) => {
+    req.rawBody = buf;
+  };
+  const big = express.json({ limit: process.env.INGEST_BODY_LIMIT ?? "2mb", verify, type: () => true });
+  const small = express.json({ limit: process.env.API_BODY_LIMIT ?? "256kb", verify });
+  return (req: Request, res: Response, next: NextFunction) => (req.path === INGEST_PATH ? big(req, res, next) : small(req, res, next));
+}
+
+function err(res: Response, status: number, code: string, message: string) {
+  res.status(status).json({ error: { code, message } });
+}
+
+/**
+ * Protecao contra CSRF nas mutacoes do painel (A1 / W-2), exceto a ingestao (autenticada por HMAC) e /r (GET):
+ *  - corpo, se houver, so application/json (415)
+ *  - cabecalho proprio X-CRM-Request: 1 (formularios de outros sites nao conseguem mandar)
+ *  - Origin (ou Referer) igual ao PUBLIC_BASE_URL, quando o navegador informar
+ */
+export function csrfGuard() {
+  return (req: Request, res: Response, next: NextFunction) => {
+    if (!MUTATING.has(req.method) || req.path === INGEST_PATH || !req.path.startsWith("/api/")) return next();
+    const len = Number(req.headers["content-length"] ?? 0);
+    const hasBody = len > 0 || !!req.headers["transfer-encoding"];
+    if (hasBody && !req.is("application/json")) return err(res, 415, "unsupported_media_type", "envie o corpo como application/json");
+    if (req.headers[CSRF_HEADER] !== "1") return err(res, 403, "csrf_header_missing", `cabecalho ${CSRF_HEADER}: 1 obrigatorio`);
+    const origin = req.headers.origin ?? (req.headers.referer ? safeOrigin(String(req.headers.referer)) : undefined);
+    if (origin && origin !== "null" && !allowedOrigins().includes(String(origin))) {
+      return err(res, 403, "bad_origin", "origem nao permitida");
+    }
+    if (origin === "null") return err(res, 403, "bad_origin", "origem nao permitida");
+    next();
+  };
+}
+
+function safeOrigin(u: string): string | undefined {
+  try {
+    return new URL(u).origin;
+  } catch {
+    return undefined;
+  }
+}

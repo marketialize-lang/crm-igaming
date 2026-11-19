@@ -5,18 +5,20 @@ import cookieParser from "cookie-parser";
 import { AppModule } from "./app.module.js";
 import { config } from "./config.js";
 import { RedisIoAdapter } from "./realtime/redis-io.adapter.js";
+import { csrfGuard, jsonBodies } from "./common/http-guards.js";
 
 /** Cria a aplicacao (usado pelo main e pelos testes). */
 export async function createApp(opts: { logger?: boolean } = {}): Promise<NestExpressApplication> {
   const app = await NestFactory.create<NestExpressApplication>(AppModule, {
-    rawBody: true, // necessario para conferir o HMAC sobre o corpo bruto
-    bodyParser: true,
+    // Parser proprio (jsonBodies): so JSON, com limite e corpo bruto para o HMAC.
+    bodyParser: false,
     logger: opts.logger === false ? false : ["log", "warn", "error"],
   });
   app.set("trust proxy", config.trustProxy);
   app.disable("x-powered-by");
-  app.useBodyParser("json", { limit: "5mb" });
+  app.use(jsonBodies());
   app.use(cookieParser());
+  app.use(csrfGuard());
   app.use((_req: unknown, res: { setHeader: (k: string, v: string) => void }, next: () => void) => {
     res.setHeader("X-Content-Type-Options", "nosniff");
     res.setHeader("Referrer-Policy", "no-referrer");

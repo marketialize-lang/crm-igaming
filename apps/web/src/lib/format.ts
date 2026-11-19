@@ -1,4 +1,4 @@
-import type { Locale } from "@crm/shared";
+import type { Locale } from "@crm/shared/browser";
 
 const intlLocale = (l: Locale) => (l === "pt-BR" ? "pt-BR" : l === "zh-CN" ? "zh-CN" : "en-US");
 

@@ -123,7 +123,7 @@ export const accountConfigSchema = z.object({
   id: z.string().min(1),
   tenantId: z.string().uuid(),
   brandId: z.string().uuid(),
-  /** "cloud" | "simulated" | "plugin:<nome>" */
+  /** "cloud" | "simulated" | "plugin:<nome>" (plugins sao servicos separados, registrados no gateway por WA_PLUGINS) */
   provider: z.string().regex(/^(cloud|simulated|plugin:[a-z0-9-]{1,40})$/),
   label: z.string().max(80),
   /** Numero exibido (E.164). */
@@ -148,18 +148,12 @@ export const accountConfigSchema = z.object({
       deliverRate: z.number().min(0).max(1).default(0.97),
       readRate: z.number().min(0).max(1).default(0.7),
       replyRate: z.number().min(0).max(1).default(0.15),
-      optOutRate: z.number().min(0).max(1).default(0.02),
+      /** Fracao das RESPOSTAS que sao pedido de saida (SAIR/STOP/退订). */
+      optOutRate: z.number().min(0).max(1).default(0.05),
       failRate: z.number().min(0).max(1).default(0.02),
       /** Atraso medio (ms) entre cada etapa. */
       latencyMs: z.number().int().min(0).max(600_000).default(1500),
       seed: z.number().int().optional(),
-    })
-    .optional(),
-  /** Plugins (ex.: conexao por QR): endereco do servico do plugin e segredo compartilhado (criptografado). */
-  plugin: z
-    .object({
-      baseUrl: z.string().url(),
-      sharedSecretEnc: z.string().min(1),
     })
     .optional(),
   /**

@@ -1,4 +1,4 @@
-import type { Locale } from "@crm/shared";
+import type { Locale } from "@crm/shared/browser";
 
 export const LOCALE_COOKIE = "NEXT_LOCALE";
 export const DEFAULT_LOCALE: Locale = "pt-BR";

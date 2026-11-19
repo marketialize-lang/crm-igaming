@@ -12,7 +12,7 @@ const patchSchema = z.object({
   tags: z.array(z.string().min(1).max(64)).max(50).optional(),
   assigneeId: z.string().uuid().nullable().optional(),
 });
-const noteSchema = z.object({ text: z.string().min(1).max(5000) });
+const noteSchema = z.object({ text: z.string().min(1).max(5000), kind: z.enum(["note", "care"]).optional() });
 const moveSchema = z.object({ temperature: z.enum(TEMPERATURES), lock: z.boolean() });
 
 @Controller()
@@ -58,7 +58,8 @@ export class PlayersController {
   @Post("players/:id/notes")
   @RequirePermission("players.write")
   note(@CurrentUser() user: SessionUser, @Param("id") id: string, @Body() body: unknown): Promise<TimelineItem> {
-    return this.players.addNote(user, id, parseBody(noteSchema, body).text);
+    const b = parseBody(noteSchema, body);
+    return this.players.addNote(user, id, b.text, b.kind);
   }
 
   @Post("players/:id/move")

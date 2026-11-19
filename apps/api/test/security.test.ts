@@ -82,6 +82,9 @@ describe("isolamento entre tenants", () => {
 describe("permissoes e dados pessoais", () => {
   test("sem login -> 401", async () => {
     assert.equal((await fetch(`${ctx.url}/board`)).status, 401);
+    assert.equal((await fetch(`${ctx.url}/auth/me`)).status, 401);
+    const me = await api(ctx.url, ownerA, `/auth/me`);
+    assert.equal(me.body.baseCurrency, "USD");
     assert.equal((await fetch(`${ctx.url}/health`)).status, 200);
   });
 

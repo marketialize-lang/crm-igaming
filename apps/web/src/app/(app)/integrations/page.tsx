@@ -3,7 +3,7 @@ import { useMutation, useQuery, useQueryClient, useInfiniteQuery } from "@tansta
 import { useTranslations } from "next-intl";
 import { useEffect, useState } from "react";
 import { KeyRound, Plus, ShieldAlert, Trash2, Webhook, Play, RotateCcw, Code2, ArrowRight, CheckCircle2, XCircle } from "lucide-react";
-import type { ApiKeyCreated } from "@crm/shared";
+import type { ApiKeyCreated } from "@crm/shared/browser";
 import { ds, type FieldMappingRule } from "@/lib/data";
 import { useApp } from "@/components/providers";
 import { BrandTabs, useBrandForPage } from "@/components/brand-tabs";

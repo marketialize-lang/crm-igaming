@@ -1,6 +1,6 @@
 "use client";
 import { io, type Socket } from "socket.io-client";
-import type { PlayerFilters, Temperature, WsServerMessage } from "@crm/shared";
+import type { PlayerFilters, Temperature, WsServerMessage } from "@crm/shared/browser";
 import { ApiRequestError, type DataSource } from "./types";
 
 const BASE = "/api/v1";
@@ -39,7 +39,11 @@ const handlers = new Set<(m: WsServerMessage) => void>();
 
 function ensureSocket() {
   if (socket) return;
-  socket = io({ path: "/ws", withCredentials: true, transports: ["websocket", "polling"] });
+  // Comeca por polling (passa por qualquer proxy, inclusive os rewrites do Next) e sobe para WebSocket
+  // quando o proxy permite (Caddy/Cloudflare em producao). NEXT_PUBLIC_WS_POLLING_ONLY=1 desliga a subida
+  // em ambientes sem proxy de WebSocket (ex.: `next start` local), evitando erro no console.
+  const pollingOnly = process.env.NEXT_PUBLIC_WS_POLLING_ONLY === "1";
+  socket = io({ path: "/ws", withCredentials: true, transports: pollingOnly ? ["polling"] : ["polling", "websocket"] });
   socket.on("crm", (msg: WsServerMessage) => handlers.forEach((h) => h(msg)));
 }
 

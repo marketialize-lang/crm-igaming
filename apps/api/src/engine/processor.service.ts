@@ -10,7 +10,8 @@ import {
 import { DbService, one, type Tx } from "../db/db.service.js";
 import { CryptoService } from "../common/crypto.service.js";
 import { StatsService, rateToBase, type RecomputeResult } from "./stats.service.js";
-import type { BrandSettingsExt } from "../brands/brands.service.js";
+import { rgOf, type BrandSettingsExt } from "../brands/brands.service.js";
+import { payloadDeviceHash, payloadDocumentHmac, payloadEmail, payloadIpHash, payloadPhone } from "../ingest/pii.js";
 
 type Ev = CrmEvent & Record<string, any>;
 
@@ -21,10 +22,14 @@ export interface ProcessOutcome {
   created: boolean;
   recompute: RecomputeResult | null;
   skipped?: boolean;
+  eventType?: string;
+  /** Evento "fresco" (ate 2h de atraso): so estes disparam reguas. */
+  fresh?: boolean;
+  transactionId?: string | null;
 }
 
 const DEPOSIT_STATUS: Record<string, string> = { deposito_iniciado: "iniciado", deposito_falhou: "falhou", deposito: "confirmado" };
-const WITHDRAW_STATUS: Record<string, string> = { saque_solicitado: "solicitado", saque_recusado: "recusado", saque_pago: "pago" };
+const WITHDRAW_STATUS: Record<string, string> = { saque_solicitado: "solicitado", saque_recusado: "recusado", saque_pago: "pago", saque_cancelado: "cancelado" };
 
 /** Aplica um evento bruto ao estado do jogador. Idempotente: evento ja processado e ignorado. */
 @Injectable()
@@ -48,7 +53,10 @@ export class ProcessorService {
         await this.apply(tx, tenantId, raw.brand_id, playerId, ev, settings);
         const recompute = await this.stats.recompute(tx, playerId, settings);
         await tx.execute(sql`update events_raw set status = 'processed', processed_at = now(), error = null where id = ${rawId}`);
-        return { tenantId, brandId: raw.brand_id, playerId, created, recompute };
+        return {
+          tenantId, brandId: raw.brand_id, playerId, created, recompute,
+          eventType: ev.type, fresh: raw.fresh && !raw.historical, transactionId: (ev as any).transaction_id ?? null,
+        };
       });
     } catch (err) {
       // Continua "pending" (a fila tenta de novo); vira "failed" apos a ultima tentativa (markFailed).
@@ -96,6 +104,11 @@ export class ProcessorService {
       case "saque_pago":
       case "saque_recusado":
         return this.upsertTx(tx, tenantId, brandId, playerId, "withdrawal", WITHDRAW_STATUS[ev.type]!, WITHDRAWAL_STATE_PRECEDENCE[ev.type]!, ev, at);
+      case "saque_cancelado":
+        // Sinal de risco de jogo (cancelou o saque, em geral para voltar a jogar). NUNCA gatilho de oferta:
+        // sobe o nivel de risco e aplica trava de risco (sem ofertas/automacao) por N dias.
+        await this.upsertTx(tx, tenantId, brandId, playerId, "withdrawal", WITHDRAW_STATUS[ev.type]!, WITHDRAWAL_STATE_PRECEDENCE[ev.type]!, ev, at);
+        return this.applyRiskSignal(tx, tenantId, brandId, playerId, "saque_cancelado", { transaction_id: ev.transaction_id, reason: ev.reason ?? null }, at, settings);
       case "chargeback":
         return this.upsertTx(tx, tenantId, brandId, playerId, "chargeback", "registrado", 1, ev, at);
       case "bonus_concedido":
@@ -109,7 +122,7 @@ export class ProcessorService {
       case "login":
         await tx.execute(sql`
           update players set last_login_at = greatest(coalesce(last_login_at, ${at}), ${at}),
-                 ip = coalesce(${ev.ip ?? null}, ip), device_id = coalesce(${ev.device_id ?? null}, device_id),
+                 ip = coalesce(${payloadIpHash(this.crypto, ev)}, ip), device_id = coalesce(${payloadDeviceHash(this.crypto, ev)}, device_id),
                  user_agent = coalesce(${ev.user_agent ?? null}, user_agent)
           where id = ${playerId}`);
         return;
@@ -128,11 +141,27 @@ export class ProcessorService {
     }
   }
 
+  private async applyRiskSignal(tx: Tx, tenantId: string, brandId: string, playerId: string, type: string, details: Record<string, unknown>, at: Date, settings: BrandSettingsExt) {
+    const days = rgOf(settings).holdDaysOnWithdrawalCancel;
+    const holdUntil = new Date(at.getTime() + days * 86_400_000);
+    await tx.execute(sql`
+      insert into rg_signals (tenant_id, brand_id, player_id, type, details, at)
+      values (${tenantId}, ${brandId}, ${playerId}, ${type}, ${JSON.stringify(details)}::jsonb, ${at})`);
+    await tx.execute(sql`
+      update players set
+        withdrawals_cancelled = withdrawals_cancelled + 1,
+        rg_level = least(3, rg_level + 1),
+        rg_hold_until = case when ${days} > 0 then greatest(coalesce(rg_hold_until, ${holdUntil}), ${holdUntil}) else rg_hold_until end,
+        updated_at = now()
+      where id = ${playerId}`);
+  }
+
   private async applyProfile(tx: Tx, playerId: string, ev: Ev, settings: BrandSettingsExt, isRegistration: boolean) {
     const country: string | null = ev.country ?? null;
     let phoneEnc: string | null = null, phoneHash: string | null = null, last4: string | null = null, cc: string | null = null;
-    if (ev.phone) {
-      const e164 = normalizePhone(ev.phone, country ?? settings.countries?.[0] ?? null);
+    const rawPhone = payloadPhone(this.crypto, ev);
+    if (rawPhone) {
+      const e164 = normalizePhone(rawPhone, country ?? settings.countries?.[0] ?? null);
       if (e164) {
         phoneEnc = this.crypto.encrypt(e164);
         phoneHash = this.crypto.lookupHash(e164);
@@ -140,7 +169,8 @@ export class ProcessorService {
         cc = guessDialCode(e164);
       }
     }
-    const emailEnc = ev.email ? this.crypto.encrypt(String(ev.email).toLowerCase()) : null;
+    const rawEmail = payloadEmail(this.crypto, ev);
+    const emailEnc = rawEmail ? this.crypto.encrypt(rawEmail.toLowerCase()) : null;
     const utm: Record<string, string> = {};
     for (const k of ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term"]) if (ev[k]) utm[k.replace("utm_", "")] = ev[k];
     const ad: Record<string, string> = {};
@@ -170,14 +200,16 @@ export class ProcessorService {
         language = coalesce(${ev.language ?? null}, language),
         currency = coalesce(${ev.currency ?? null}, currency),
         ref_id = coalesce(${ev.ref_id ?? null}, ref_id),
+        ref_sub = coalesce(${ev.ref_sub ?? null}, ref_sub),
         coupon = coalesce(${ev.coupon ?? null}, coupon),
         utm = utm || ${JSON.stringify(utm)}::jsonb,
         ad = ad || ${JSON.stringify(ad)}::jsonb,
-        ip = coalesce(${ev.ip ?? null}, ip),
+        ip = coalesce(${payloadIpHash(this.crypto, ev)}, ip),
         user_agent = coalesce(${ev.user_agent ?? null}, user_agent),
-        device_id = coalesce(${ev.device_id ?? null}, device_id),
-        document_hash = coalesce(${ev.document_hash ?? null}, document_hash),
+        device_id = coalesce(${payloadDeviceHash(this.crypto, ev)}, device_id),
+        document_hash = coalesce(${payloadDocumentHmac(this.crypto, ev)}, document_hash),
         birth_year = coalesce(${ev.birth_year ?? null}, birth_year),
+        birth_date = coalesce(${validBirthDate(ev.birth_date)}::date, birth_date),
         marketing_consent = marketing_consent || ${JSON.stringify(ev.marketing_consent ?? {})}::jsonb,
         source_type = case when ${sourceType}::text is not null and (source_type in ('unknown','organic') or ${sourceType} = 'influencer')
                            then ${sourceType} else source_type end,
@@ -290,4 +322,11 @@ const CODES = [...new Set(Object.values(DIAL_CODES))].sort((a, b) => b.length - 
 export function guessDialCode(e164: string): string | null {
   const digits = e164.replace(/\D/g, "");
   return CODES.find((c) => digits.startsWith(c) && digits.length - c.length >= 6) ?? null;
+}
+
+/** birth_date (AAAA-MM-DD) ainda nao esta no contrato v1; aceito se vier (campos extras sao preservados). */
+function validBirthDate(v: unknown): string | null {
+  if (typeof v !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(v)) return null;
+  const d = new Date(v + "T00:00:00Z");
+  return Number.isNaN(d.getTime()) || d.getUTCFullYear() < 1900 ? null : v;
 }

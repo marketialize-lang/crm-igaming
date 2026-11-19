@@ -73,6 +73,7 @@ const playerProfile = {
   language: z.string().max(10).optional(),
   currency: currencyCode.optional(),
   ref_id: z.string().max(128).optional(), // ID do influenciador/indicacao
+  ref_sub: z.string().max(128).optional(), // sub-ID do link (campanha/rede do influenciador)
   coupon: z.string().max(64).optional(),
   utm_source: z.string().max(200).optional(),
   utm_medium: z.string().max(200).optional(),
@@ -91,7 +92,7 @@ const playerProfile = {
   document_hash: z.string().max(256).optional(),
   birth_year: z.number().int().min(1900).max(2100).optional(),
   marketing_consent: z
-    .object({ whatsapp: z.boolean().optional(), email: z.boolean().optional(), sms: z.boolean().optional() })
+    .object({ whatsapp: z.boolean().optional(), email: z.boolean().optional(), sms: z.boolean().optional(), ads: z.boolean().optional() })
     .optional(),
 };
 
@@ -145,6 +146,7 @@ export const resumoApostasSchema = z
     valid_stake: decimalString.optional(),
     by_category: z
       .array(z.object({ category: z.enum(GAME_CATEGORIES), stake: decimalString, payout: decimalString, bets_count: z.number().int().min(0) }))
+      .max(20)
       .optional(),
   })
   .passthrough();

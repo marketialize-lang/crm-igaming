@@ -11,22 +11,27 @@ import { config } from "../config.js";
 
 const loginSchema = z.object({ email: z.string().email().max(254), password: z.string().min(1).max(200) });
 const meSchema = z.object({ locale: z.enum(LOCALES).optional(), name: z.string().min(1).max(120).optional() });
+const passwordSchema = z.object({ currentPassword: z.string().min(1).max(200), newPassword: z.string().min(10).max(200) });
+/** Cookie Secure sempre que o painel for https (nao so com NODE_ENV=production) — A1 / B-5. */
+const secureCookie = () => config.isProd || config.publicBaseUrl.startsWith("https:");
 
 @Controller("auth")
 export class AuthController {
   constructor(private readonly auth: AuthService) {}
 
   @Public()
-  @Throttle({ default: { limit: 10, ttl: 60_000 } })
+  @Throttle({ default: { limit: Number(process.env.LOGIN_RATE_PER_MINUTE ?? 10), ttl: 60_000 } })
   @Post("login")
   @HttpCode(200)
   async login(@Body() body: unknown, @Req() req: Request, @Res({ passthrough: true }) res: Response): Promise<SessionUser> {
     const { email, password } = parseBody(loginSchema, body);
-    const { token, user } = await this.auth.login(email, password, req.ip, req.headers["user-agent"]);
+    const cf = req.headers["cf-ipcountry"];
+    const country = typeof cf === "string" && /^[A-Z]{2}$/.test(cf) ? cf : undefined;
+    const { token, user } = await this.auth.login(email, password, req.ip, req.headers["user-agent"], country);
     res.cookie(SESSION_COOKIE, token, {
       httpOnly: true,
       sameSite: "lax",
-      secure: config.isProd,
+      secure: secureCookie(),
       path: "/",
       maxAge: config.sessionTtlHours * 3_600_000,
     });
@@ -38,6 +43,14 @@ export class AuthController {
   async logout(@Req() req: AuthedRequest, @Res({ passthrough: true }) res: Response): Promise<void> {
     await this.auth.logout(req.user, req.sessionId);
     res.clearCookie(SESSION_COOKIE, { path: "/" });
+  }
+
+  /** Troca de senha (obrigatoria no 1o acesso de usuarios criados com senha temporaria). */
+  @Post("password")
+  @HttpCode(204)
+  async password(@Req() req: AuthedRequest, @Body() body: unknown): Promise<void> {
+    const b = parseBody(passwordSchema, body);
+    await this.auth.changePassword(req.user, req.sessionId, b.currentPassword, b.newPassword, req.ip);
   }
 
   @Get("me")

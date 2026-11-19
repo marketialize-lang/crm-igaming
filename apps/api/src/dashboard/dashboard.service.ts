@@ -83,7 +83,7 @@ export class DashboardService {
       const dist = await rows(tx, sql`select p.temperature, count(*)::int as n from players p where ${pb} group by p.temperature`);
 
       const sources = await rows(tx, sql`
-        select coalesce(p.source_label, p.source_type) as label, p.source_type as type,
+        select case when p.source_type in ('organic','unknown') then '' else coalesce(p.source_label, '') end as label, p.source_type as type,
                count(*) filter (where p.deposit_count >= 1)::int as ftd, coalesce(sum(p.total_deposited_base),0)::text as dep
         from players p where ${pb} group by 1, 2 order by 4 desc, 3 desc limit 10`);
 
@@ -120,7 +120,7 @@ export class DashboardService {
           awaitingCount: pl!.awaiting,
           alert: secondRate !== null && ftd >= 20 && secondRate < 0.15,
         },
-        topSources: sources.map((s) => ({ label: s.label ?? "unknown", type: s.type, ftd: s.ftd, depositedBase: Number(s.dep).toFixed(2) })),
+        topSources: sources.map((s) => ({ label: s.label ?? "", type: s.type, ftd: s.ftd, depositedBase: Number(s.dep).toFixed(2) })),
         byBrand: byBrand
           .filter((b) => allowedBrand(user, b.id) && (!brandId || b.id === brandId))
           .map((b) => ({ brandId: b.id, name: b.name, depositsTodayBase: Number(b.dep).toFixed(2), ftdToday: b.ftd })),

@@ -143,7 +143,7 @@ export interface PlayerFilters {
 export type TimelineItem =
   | { kind: "event"; at: string; type: string; summary: string; amount?: Money }
   | { kind: "temperature"; at: string; from: Temperature | null; to: Temperature; manual: boolean }
-  | { kind: "note"; at: string; author: string; text: string };
+  | { kind: "note"; at: string; author: string; text: string; noteKind?: "note" | "contact" | "care" | "system" };
 
 export interface PlayerDetail extends PlayerCard {
   email: string | null;
@@ -155,7 +155,7 @@ export interface PlayerDetail extends PlayerCard {
   deposits30d: number;
   pendingDeposits: number;
   utm: Record<string, string>;
-  marketingConsent: { whatsapp?: boolean; email?: boolean; sms?: boolean };
+  marketingConsent: { whatsapp?: boolean; email?: boolean; sms?: boolean; ads?: boolean };
   timeline: TimelineItem[];
   temperatureHistory: { at: string; temperature: Temperature }[];
 }

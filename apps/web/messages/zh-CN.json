@@ -16,7 +16,14 @@
     "delete": "删除",
     "close": "关闭"
   },
-  "nav": { "dashboard": "数据看板", "board": "热度看板", "integrations": "接口对接", "settings": "站点设置", "users": "团队", "logout": "退出" },
+  "nav": {
+    "dashboard": "数据看板",
+    "board": "热度看板",
+    "integrations": "接口对接",
+    "settings": "站点设置",
+    "users": "团队",
+    "logout": "退出"
+  },
   "login": {
     "titleA": "登录",
     "titleB": "CRM",
@@ -27,11 +34,40 @@
     "invalid": "邮箱或密码错误。",
     "demoHint": "演示模式：数据在浏览器中模拟，任意邮箱和密码均可登录。"
   },
-  "temp": { "novo": "注册未充值", "pegando_fogo": "火爆", "quente": "热", "morno": "温", "frio": "冷", "congelado": "沉睡" },
-  "tier": { "bronze": "青铜", "prata": "白银", "ouro": "黄金", "diamante": "钻石" },
-  "source": { "influencer": "主播（KOL）", "ad": "广告", "organic": "自然流量", "unknown": "未知" },
-  "units": { "d": "天", "h": "小时", "min": "分", "s": "秒" },
-  "roles": { "owner": "老板", "admin": "管理员", "manager": "运营经理", "agent": "客服", "influencer_manager": "主播经理", "viewer": "只读" },
+  "temp": {
+    "novo": "注册未充值",
+    "pegando_fogo": "火爆",
+    "quente": "热",
+    "morno": "温",
+    "frio": "冷",
+    "congelado": "沉睡"
+  },
+  "tier": {
+    "bronze": "青铜",
+    "prata": "白银",
+    "ouro": "黄金",
+    "diamante": "钻石"
+  },
+  "source": {
+    "influencer": "主播（KOL）",
+    "ad": "广告",
+    "organic": "自然流量",
+    "unknown": "未知"
+  },
+  "units": {
+    "d": "天",
+    "h": "小时",
+    "min": "分",
+    "s": "秒"
+  },
+  "roles": {
+    "owner": "所有者（老板）",
+    "admin": "管理员",
+    "manager": "运营经理",
+    "agent": "客服",
+    "influencer_manager": "主播经理",
+    "viewer": "只读"
+  },
   "dashboard": {
     "hello": "你好，{name}",
     "subtitleBrand": "{brand} 今日实时情况。",
@@ -47,7 +83,7 @@
     "last14": "近 14 天",
     "openBoard": "打开热度看板",
     "deposits": "充值",
-    "revenueAtRisk": "风险收入",
+    "revenueAtRisk": "风险金额",
     "revenueAtRiskDesc": "正在降温的会员预计在未来 30 天内会少充值的金额。",
     "seeWhoIsCooling": "查看正在降温的会员",
     "pending": "今日待支付订单",
@@ -55,8 +91,8 @@
     "pendingDesc": "{value} 已下单但尚未支付。",
     "avgTtfd": "平均首充时长",
     "temperature": "热度分布",
-    "topSources": "最佳来源",
-    "topSourcesDesc": "带来最多充值的主播和广告",
+    "topSources": "渠道排行",
+    "topSourcesDesc": "充值金额最高的主播和广告渠道",
     "ftdShort": "{n} 首充",
     "byBrand": "各站点今日",
     "liveFeed": "实时动态",
@@ -88,21 +124,31 @@
     "exportDone": "已导出（已记录到审计日志）。",
     "exportDenied": "只有管理员可以导出。",
     "searchPlaceholder": "姓名、ID 或手机尾号",
-    "allSources": "全部来源",
+    "allSources": "全部渠道",
     "confirmMoveTitle": "移动会员",
-    "dragWarn": "移动到「{to}」可能会触发「{to}」自动化流程（流程启用后）。",
+    "dragWarn": "移动到「{to}」可能会触发为「{to}」设置的自动化流程。",
     "lockLabel": "锁定在此列",
     "lockHelp": "已锁定：在你解锁之前，系统不会自动移动此卡片。",
     "noLockHelp": "不锁定：下次计算时卡片会回到自动判定的列。",
     "confirmMove": "移动",
     "vsYesterday": "对比昨日",
     "sum": "累计充值",
-    "atRisk": "风险收入",
+    "atRisk": "风险金额",
     "empty": "暂无会员",
     "loadMore": "加载更多",
     "totalPlayers": "{n} 位会员"
   },
-  "listCols": { "player": "会员", "brand": "站点", "temperature": "热度", "deposits": "充值次数", "total": "累计充值", "ttfd": "首充时长", "daysWithout": "未充值天数", "source": "来源", "risk": "风险" },
+  "listCols": {
+    "player": "会员",
+    "brand": "站点",
+    "temperature": "热度",
+    "deposits": "充值次数",
+    "total": "累计充值",
+    "ttfd": "首充时长",
+    "daysWithout": "未充值天数",
+    "source": "渠道",
+    "risk": "风险"
+  },
   "card": {
     "locked": "已锁定",
     "moveTo": "移动到…",
@@ -110,8 +156,8 @@
     "incomplete": "资料不全",
     "selfExcluded": "自我排除",
     "ttfd": "首充时长 {v}",
-    "daysWithout": "{days}天未充值",
-    "overdue": "已超期 {days}天",
+    "daysWithout": "{days} 天未充值",
+    "overdue": "已超期 {days} 天",
     "registeredAgo": "注册于 {v} 前",
     "inColumn": "在此列 {v}",
     "risk": "风险 {n}/100",
@@ -133,18 +179,18 @@
     "overdueBy": "已超期 {days} 天",
     "onTime": "节奏正常",
     "risk": "流失风险",
-    "revenueAtRisk": "风险收入",
+    "revenueAtRisk": "风险金额",
     "pendingDeposits": "待支付订单",
     "temperatureHistory": "热度历史",
     "registeredAt": "注册时间",
     "firstDeposit": "首充时间",
     "lastDeposit": "最后充值",
     "avgDeposit": "平均充值金额",
-    "totalWithdrawn": "累计提款",
+    "totalWithdrawn": "累计出款",
     "deposits730": "7 / 30 天充值次数",
     "country": "国家 · 语言",
     "email": "邮箱",
-    "source": "来源",
+    "source": "渠道",
     "consent": "营销授权",
     "assignee": "客服",
     "tags": "标签",
@@ -153,11 +199,21 @@
     "notes": "备注",
     "notePlaceholder": "给团队写一条备注…",
     "addNote": "保存",
-    "timeline": "时间线",
-    "whatsappSoon": "WhatsApp 对话与群发将在第二阶段显示在这里。"
+    "timeline": "时间线"
   },
-  "timeline": { "cadastro": "注册", "pending": "已下单（未支付）", "deposito": "充值", "other": "事件", "manual": "手动", "showAll": "查看全部（{n}）" },
-  "palette": { "placeholder": "按姓名、ID 或手机尾号搜索会员", "hint": "请至少输入 2 个字符", "noResults": "未找到会员" },
+  "timeline": {
+    "cadastro": "注册",
+    "pending": "已下单（未支付）",
+    "deposito": "充值",
+    "other": "事件",
+    "manual": "手动",
+    "showAll": "查看全部（{n}）"
+  },
+  "palette": {
+    "placeholder": "按姓名、ID 或手机尾号搜索会员",
+    "hint": "请至少输入 2 个字符",
+    "noResults": "未找到会员"
+  },
   "integrations": {
     "titleA": "站点",
     "titleB": "接口对接",
@@ -194,7 +250,13 @@
     "from": "站点字段",
     "to": "CRM 字段",
     "transform": "转换",
-    "tf": { "none": "无", "cents_to_decimal": "分 → 元", "unix_to_iso": "Unix → ISO 日期", "lowercase": "转小写", "status_map": "状态映射" },
+    "tf": {
+      "none": "无",
+      "cents_to_decimal": "最小单位 → 标准金额",
+      "unix_to_iso": "Unix → ISO 日期",
+      "lowercase": "转小写",
+      "status_map": "状态映射"
+    },
     "noRules": "无映射规则：站点已按接口文档字段名推送。",
     "addRule": "添加规则",
     "invalidJson": "JSON 格式错误",
@@ -206,7 +268,13 @@
     "eventsLog": "已接收事件",
     "eventsLogDesc": "站点推送的全部事件及处理结果。",
     "allStatuses": "全部状态",
-    "st": { "accepted": "已接收", "duplicate": "重复", "rejected": "已拒绝", "processed": "已处理", "failed": "失败" },
+    "st": {
+      "accepted": "已接收",
+      "duplicate": "重复",
+      "rejected": "已拒绝",
+      "processed": "已处理",
+      "failed": "失败"
+    },
     "receivedAt": "接收时间",
     "type": "类型",
     "status": "状态",

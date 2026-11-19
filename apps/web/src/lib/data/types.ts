@@ -15,7 +15,7 @@ import type {
   SessionUser,
   Temperature,
   WsServerMessage,
-} from "@crm/shared";
+} from "@crm/shared/browser";
 
 export interface FieldMappingRule {
   from: string;

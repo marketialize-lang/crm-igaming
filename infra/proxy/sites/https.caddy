@@ -1,0 +1,5 @@
+# Modo HTTPS direto: certificado automatico para o dominio. A porta 80 so redireciona para HTTPS.
+{$CRM_DOMAIN} {
+	import hsts
+	import crm_routes
+}

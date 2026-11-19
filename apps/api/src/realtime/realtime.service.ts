@@ -42,9 +42,21 @@ export class RealtimeService {
     this.target()?.to([`tenant:${tenantId}`, `brand:${brandId}`]).emit(WS_EVENT, msg);
   }
 
-  /** So para quem ve todas as casas do tenant (dono/admin), ex.: alerta de exportacao. */
-  emitTenant(tenantId: string, msg: WsServerMessage) {
-    this.target()?.to(`tenant:${tenantId}`).emit(WS_EVENT, msg);
+  /** So para quem tem permissao de auditoria (dono/admin): alertas de seguranca e exportacao (A1 / B-6). */
+  emitAdmins(tenantId: string, msg: WsServerMessage) {
+    this.target()?.to(`admins:${tenantId}`).emit(WS_EVENT, msg);
+  }
+
+  /** Derruba os sockets da sessao (logout) ou de todas as sessoes do usuario exceto uma (troca de senha/desativacao). */
+  disconnectSession(sessionId: string) {
+    const t = this.target() as any;
+    t?.in?.(`session:${sessionId}`)?.disconnectSockets?.(true);
+  }
+  disconnectUser(userId: string, exceptSessionId?: string) {
+    const t = this.target() as any;
+    const room = t?.in?.(`user:${userId}`);
+    if (!room) return;
+    (exceptSessionId ? room.except(`session:${exceptSessionId}`) : room).disconnectSockets?.(true);
   }
 
   /** metrics.updated com no maximo 1 envio a cada 2s por casa. */

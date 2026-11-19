@@ -86,6 +86,8 @@ describe("ingestao assinada", () => {
     assert.equal(r.body.results[1].reason, "occurred_at_in_future");
     const log = await api(ctx.url, cookie, `/brands/${brandId}/events?status=rejected`);
     assert.ok(log.body.items.length >= 3);
+    const item = log.body.items.find((i: any) => i.reason === "occurred_at_in_future");
+    assert.ok(item && typeof item.eventId === "string" && item.playerId === "x" && item.occurredAt && item.receivedAt);
   });
 
   test("deposito antes do cadastro cria jogador incompleto, completado depois", async () => {
@@ -196,5 +198,6 @@ describe("ingestao assinada", () => {
     assert.equal(dash.status, 200);
     assert.ok(Number(dash.body.depositsToday.value) > 0);
     assert.ok(dash.body.funnel.ftd >= 3);
+    for (const s of dash.body.topSources) if (s.type === "organic" || s.type === "unknown") assert.equal(s.label, "");
   });
 });

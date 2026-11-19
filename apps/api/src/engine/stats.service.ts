@@ -16,6 +16,8 @@ export interface RecomputeResult {
   to: Temperature;
   changed: boolean;
   nextEvalAt: Date | null;
+  depositCountBefore: number;
+  depositCount: number;
 }
 
 /** Taxa de cambio: 1 unidade de `currency` em moeda base do tenant (null se desconhecida). */
@@ -39,7 +41,7 @@ export async function rateToBase(tx: Tx, tenantId: string, currency: string | nu
 @Injectable()
 export class StatsService {
   async recompute(tx: Tx, playerId: string, settings: BrandSettingsExt, now: Date = clockNow(), opts: { manualUserId?: string } = {}): Promise<RecomputeResult | null> {
-    const p = await one(tx, sql`select id, tenant_id, brand_id, temperature, locked from players where id = ${playerId} for update`);
+    const p = await one(tx, sql`select id, tenant_id, brand_id, temperature, locked, deposit_count from players where id = ${playerId} for update`);
     if (!p) return null;
     const brandRate = (await rateToBase(tx, p.tenant_id, settings.currency, now)) ?? 0;
     const nowIso = now.toISOString();
@@ -124,6 +126,6 @@ export class StatsService {
         insert into temperature_history (tenant_id, brand_id, player_id, from_temp, to_temp, manual, user_id, at)
         values (${p.tenant_id}, ${p.brand_id}, ${playerId}, ${from}, ${to}, ${!!opts.manualUserId}, ${opts.manualUserId ?? null}, ${nowIso})`);
     }
-    return { playerId, brandId: p.brand_id, from, to, changed, nextEvalAt: next };
+    return { playerId, brandId: p.brand_id, from, to, changed, nextEvalAt: next, depositCountBefore: p.deposit_count, depositCount: cnt };
   }
 }

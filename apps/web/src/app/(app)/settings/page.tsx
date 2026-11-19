@@ -3,7 +3,7 @@ import { useQueryClient } from "@tanstack/react-query";
 import { useTranslations } from "next-intl";
 import { useEffect, useMemo, useState } from "react";
 import { Copy, Plus, Save, Thermometer, Palette, Globe2, Languages } from "lucide-react";
-import { TEMPERATURE_COLORS, TEMPERATURE_ICONS, validateRules, type BrandSettings, type Locale, type TemperatureRules } from "@crm/shared";
+import { TEMPERATURE_COLORS, TEMPERATURE_ICONS, validateRules, type BrandSettings, type Locale, type TemperatureRules } from "@crm/shared/browser";
 import { ds } from "@/lib/data";
 import { useApp } from "@/components/providers";
 import { BrandTabs, useBrandForPage } from "@/components/brand-tabs";

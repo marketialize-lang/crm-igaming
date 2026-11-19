@@ -14,6 +14,8 @@ import { DbService, one, type Tx } from "../db/db.service.js";
 import { CryptoService } from "../common/crypto.service.js";
 import { ApiException } from "../common/http.js";
 import { applyMapping, mappingRulesSchema, type MappingRule } from "./mapping.js";
+import { protectPayload, safeJsonParse } from "./pii.js";
+import { SecurityService } from "../security/security.service.js";
 import { QueueService } from "../queue/queue.service.js";
 import { RealtimeService } from "../realtime/realtime.service.js";
 import { config } from "../config.js";
@@ -81,16 +83,36 @@ class KeyRateLimiter {
   }
 }
 
+/** Limite por IP para requisicoes que FALHAM na autenticacao (chave/assinatura). Impede inundar a chave publica de outro. */
+class FailureLimiter {
+  private fails = new Map<string, number[]>();
+  constructor(private readonly max = Number(process.env.INGEST_MAX_AUTH_FAILURES_PER_MIN ?? 60)) {}
+  blocked(ip: string): boolean {
+    const now = Date.now();
+    const arr = (this.fails.get(ip) ?? []).filter((t) => now - t < 60_000);
+    this.fails.set(ip, arr);
+    return arr.length >= this.max;
+  }
+  hit(ip: string) {
+    const arr = this.fails.get(ip) ?? [];
+    arr.push(Date.now());
+    this.fails.set(ip, arr);
+    if (this.fails.size > 50_000) this.fails.clear();
+  }
+}
+
 @Injectable()
 export class IngestService {
   private readonly log = new Logger("Ingest");
   private readonly limiter = new KeyRateLimiter();
+  private readonly authFailures = new FailureLimiter();
 
   constructor(
     private readonly db: DbService,
     private readonly crypto: CryptoService,
     private readonly queue: QueueService,
     private readonly realtime: RealtimeService,
+    private readonly security: SecurityService,
   ) {}
 
   async ingest(headers: Record<string, string | string[] | undefined>, rawBody: Buffer | undefined, ip: string | undefined): Promise<IngestResponse> {
@@ -98,24 +120,33 @@ export class IngestService {
       const v = headers[n];
       return Array.isArray(v) ? v[0] : v;
     };
+    const ipKey = (ip ?? "?").replace(/^::ffff:/, "");
+    // 1) IP que acumula falhas de autenticacao e barrado (sem afetar quem assina certo).
+    if (this.authFailures.blocked(ipKey)) throw new ApiException(HttpStatus.TOO_MANY_REQUESTS, "too_many_auth_failures", "muitas falhas de autenticacao deste IP");
+    const fail = (status: number, code: string, msg: string) => {
+      this.authFailures.hit(ipKey);
+      return new ApiException(status, code, msg);
+    };
     const publicKey = h(HEADERS.brandKey);
-    if (!publicKey) throw new ApiException(HttpStatus.UNAUTHORIZED, "missing_key", "cabecalho X-Brand-Key ausente");
+    if (!publicKey) throw fail(HttpStatus.UNAUTHORIZED, "missing_key", "cabecalho X-Brand-Key ausente");
     const [key] = await this.db.rawRows<KeyRow>(sql`select * from ingest_api_key(${publicKey})`);
-    if (!key || key.revoked_at) throw new ApiException(HttpStatus.UNAUTHORIZED, "invalid_key", "chave de API invalida ou revogada");
-    if (key.allowed_ips.length && (!ip || !key.allowed_ips.includes(ip.replace(/^::ffff:/, "")))) {
-      throw new ApiException(HttpStatus.FORBIDDEN, "ip_not_allowed", "IP de origem nao permitido para esta chave");
+    if (!key || key.revoked_at) throw fail(HttpStatus.UNAUTHORIZED, "invalid_key", "chave de API invalida ou revogada");
+    if (key.allowed_ips.length && !key.allowed_ips.includes(ipKey)) {
+      throw fail(HttpStatus.FORBIDDEN, "ip_not_allowed", "IP de origem nao permitido para esta chave");
     }
-    if (!this.limiter.allow(key.id)) throw new ApiException(HttpStatus.TOO_MANY_REQUESTS, "rate_limited", "limite de requisicoes por segundo excedido");
-
+    // 2) Assinatura ANTES do limite da chave: requisicao nao assinada nao consome a cota da casa.
     const raw = rawBody?.toString("utf8") ?? "";
     const check = verifySignature(this.crypto.decrypt(key.secret_enc), h(HEADERS.timestamp), h(HEADERS.signature), raw);
     if (!check.ok) {
-      throw new ApiException(HttpStatus.UNAUTHORIZED, `signature_${check.reason}`, "assinatura HMAC invalida (confira segredo, timestamp e corpo bruto)");
+      throw fail(HttpStatus.UNAUTHORIZED, `signature_${check.reason}`, "assinatura HMAC invalida (confira segredo, timestamp e corpo bruto)");
     }
+    // 3) Limite por chave so para requisicoes autenticadas.
+    if (!this.limiter.allow(key.id)) throw new ApiException(HttpStatus.TOO_MANY_REQUESTS, "rate_limited", "limite de requisicoes por segundo excedido");
+    await this.onKeyUsed(key, ipKey);
 
     let body: unknown;
     try {
-      body = JSON.parse(raw);
+      body = safeJsonParse(raw);
     } catch {
       throw new ApiException(HttpStatus.BAD_REQUEST, "invalid_json", "corpo nao e JSON valido");
     }
@@ -130,6 +161,8 @@ export class IngestService {
     const emits: { eventType: string; status: IngestResult["status"] }[] = [];
     const results = await this.db.withTenant(key.tenant_id, async (tx) => {
       const rules = await this.loadRules(tx, key.brand_id);
+      const brandRow = await one(tx, sql`select settings->'countries'->>0 as country from brands where id = ${key.brand_id}`);
+      const country: string | null = brandRow?.country ?? null;
       const out: IngestResult[] = [];
       for (const item of list) {
         if (!item || typeof item !== "object" || Array.isArray(item)) {
@@ -140,12 +173,13 @@ export class IngestService {
         const mapped = applyMapping(original, rules);
         const v = validateEvent(mapped);
         if (!v.ok) {
-          await this.storeRejected(tx, key, mapped, original, rules.length > 0, v);
+          await this.storeRejected(tx, key, mapped, original, country, v);
           out.push({ event_id: v.eventId, status: "rejected", reason: v.reason });
           emits.push({ eventType: typeof mapped.type === "string" ? mapped.type : "", status: "rejected" });
           continue;
         }
-        const payload = rules.length ? { ...v.event, _original: original } : v.event;
+        // Dados pessoais protegidos antes de gravar (A1 / A-2).
+        const payload = protectPayload(this.crypto, v.event, { original: rules.length ? original : null, country });
         const ins = await one(tx, sql`
           insert into events_raw (tenant_id, brand_id, event_id, type, player_ext_id, occurred_at, payload, status, historical, fresh)
           values (${key.tenant_id}, ${key.brand_id}, ${v.event.event_id}, ${v.event.type}, ${v.event.player_id},
@@ -175,15 +209,20 @@ export class IngestService {
     return { results };
   }
 
+  /** Hook de seguranca: alerta de chave usada a partir de IP novo (implementado em SecurityService). */
+  private async onKeyUsed(key: KeyRow, ip: string): Promise<void> {
+    await this.security.onApiKeyUsed(key.tenant_id, key.brand_id, key.id, ip);
+  }
+
   private async loadRules(tx: Tx, brandId: string): Promise<MappingRule[]> {
     const fm = await one(tx, sql`select rules from field_mappings where brand_id = ${brandId}`);
     const parsed = mappingRulesSchema.safeParse(fm?.rules ?? []);
     return parsed.success ? parsed.data : [];
   }
 
-  private async storeRejected(tx: Tx, key: KeyRow, mapped: Record<string, unknown>, original: Record<string, unknown>, mappedUsed: boolean, v: InvalidEvent) {
-    let payload: unknown = mappedUsed ? { ...mapped, _original: original } : mapped;
-    if (JSON.stringify(payload).length > 200_000) payload = { truncated: true, event_id: v.eventId };
+  private async storeRejected(tx: Tx, key: KeyRow, mapped: Record<string, unknown>, original: Record<string, unknown>, country: string | null, v: InvalidEvent) {
+    let payload: unknown = protectPayload(this.crypto, mapped, { original: mapped === original ? null : original, country });
+    if (JSON.stringify(payload).length > 400_000) payload = { truncated: true, event_id: v.eventId };
     const occurred = typeof mapped.occurred_at === "string" && !Number.isNaN(Date.parse(mapped.occurred_at)) ? mapped.occurred_at : null;
     await tx.execute(sql`
       insert into events_raw (tenant_id, brand_id, event_id, type, player_ext_id, occurred_at, payload, status, error)

@@ -10,6 +10,7 @@ import { BrandsService } from "../brands/brands.service.js";
 import { QueueService } from "../queue/queue.service.js";
 import { applyMapping, type MappingRule } from "../ingest/mapping.js";
 import { validateEvent } from "../ingest/ingest.service.js";
+import { redactForLog, revealPayload } from "../ingest/pii.js";
 import { decodeCursor, encodeCursor, iso, notFound } from "../common/http.js";
 import { config } from "../config.js";
 
@@ -28,12 +29,14 @@ function toSummary(r: Record<string, any>): ApiKeySummary {
 
 export interface EventLogItem {
   id: string;
-  eventId: string | null;
-  type: string | null;
-  playerId: string | null;
-  occurredAt: string | null;
+  eventId: string;
+  type: string;
+  playerId: string;
+  occurredAt: string;
   receivedAt: string;
   status: string;
+  /** Motivo da rejeicao/falha (mesmo valor de `error`, nome usado pelo painel). */
+  reason: string | null;
   error: string | null;
   historical: boolean;
   payload: unknown;
@@ -135,18 +138,31 @@ export class IntegrationsService {
       return {
         items: r.slice(0, limit).map((e) => ({
           id: String(e.id),
-          eventId: e.event_id,
-          type: e.type,
-          playerId: e.player_ext_id,
-          occurredAt: iso(e.occurred_at),
+          eventId: e.event_id ?? "",
+          type: e.type ?? "",
+          playerId: e.player_ext_id ?? "",
+          occurredAt: iso(e.occurred_at) ?? iso(e.received_at)!,
           receivedAt: iso(e.received_at)!,
           status: e.status,
+          reason: e.error ?? null,
           error: e.error,
           historical: e.historical,
-          payload: e.payload,
+          payload: redactForLog(e.payload),
         })),
         nextCursor: r.length > limit ? encodeCursor(offset + limit) : null,
       };
+    });
+  }
+
+  /** Payload completo (descriptografado): exige players.read_full_phone e fica na auditoria (A1 / A-2). */
+  async eventPayload(user: SessionUser, brandId: string, rawId: string, ip?: string): Promise<Record<string, unknown>> {
+    if (!/^\d+$/.test(rawId)) throw notFound("evento");
+    return this.db.withTenant(user.tenantId, async (tx) => {
+      await this.brands.getBrand(tx, brandId, user);
+      const r = await one(tx, sql`select payload from events_raw where id = ${rawId} and brand_id = ${brandId}`);
+      if (!r) throw notFound("evento");
+      await this.audit.log(tx, user.tenantId, user, "event.payload_revealed", { type: "event", id: rawId }, { brandId }, ip);
+      return revealPayload(this.crypto, r.payload);
     });
   }
 

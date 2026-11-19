@@ -21,6 +21,7 @@ import { AuditService } from "../audit/audit.service.js";
 import { BrandsService, type BrandSettingsExt } from "../brands/brands.service.js";
 import { StatsService, type RecomputeResult } from "../engine/stats.service.js";
 import { RealtimeService } from "../realtime/realtime.service.js";
+import { SecurityService } from "../security/security.service.js";
 import { allowedBrand, can } from "../auth/permissions.js";
 import { badRequest, decodeCursor, encodeCursor, forbidden, iso, notFound } from "../common/http.js";
 
@@ -113,6 +114,7 @@ export class PlayersService {
     private readonly brands: BrandsService,
     private readonly stats: StatsService,
     private readonly realtime: RealtimeService,
+    private readonly security: SecurityService,
   ) {}
 
   private async baseCurrency(tx: Tx, tenantId: string): Promise<string> {
@@ -198,7 +200,7 @@ export class PlayersService {
         where brand_id = ${r.brand_id} and player_ext_id = ${r.external_id} and status = 'processed'
         order by occurred_at desc limit 100`);
       const hist = await rows(tx, sql`select from_temp, to_temp, manual, at from temperature_history where player_id = ${id} order by at asc limit 500`);
-      const notes = await rows(tx, sql`select author_name, text, created_at from player_notes where player_id = ${id} order by created_at desc limit 100`);
+      const notes = await rows(tx, sql`select author_name, text, kind, created_at from player_notes where player_id = ${id} order by created_at desc limit 100`);
       const timeline: TimelineItem[] = [
         ...events.map((e): TimelineItem => {
           const p = e.payload as Record<string, any>;
@@ -217,7 +219,7 @@ export class PlayersService {
           to: h.to_temp,
           manual: h.manual,
         })),
-        ...notes.map((n): TimelineItem => ({ kind: "note", at: iso(n.created_at)!, author: n.author_name ?? "", text: n.text })),
+        ...notes.map((n): TimelineItem => ({ kind: "note", at: iso(n.created_at)!, author: n.author_name ?? "", text: n.text, noteKind: n.kind })),
       ].sort((a, b) => b.at.localeCompare(a.at));
 
       let email: string | null = null;
@@ -249,6 +251,7 @@ export class PlayersService {
     if (!can(user, "players.read_full_phone")) throw forbidden("permissao necessaria: players.read_full_phone");
     return this.db.withTenant(user.tenantId, async (tx) => {
       const r = await this.loadAllowed(tx, user, id);
+      await this.security.assertPhoneRevealAllowed(tx, user, ip);
       await this.audit.log(tx, user.tenantId, user, "player.phone_revealed", { type: "player", id }, {}, ip);
       return { phone: r.phone_enc ? this.crypto.decrypt(r.phone_enc) : null };
     });
@@ -274,13 +277,13 @@ export class PlayersService {
     return card;
   }
 
-  async addNote(user: SessionUser, id: string, text: string): Promise<TimelineItem> {
+  async addNote(user: SessionUser, id: string, text: string, kind: "note" | "care" = "note"): Promise<TimelineItem> {
     return this.db.withTenant(user.tenantId, async (tx) => {
       const r = await this.loadAllowed(tx, user, id);
       const n = await one(tx, sql`
-        insert into player_notes (tenant_id, brand_id, player_id, author_id, author_name, text)
-        values (${user.tenantId}, ${r.brand_id}, ${id}, ${user.id}, ${user.name}, ${text}) returning created_at`);
-      return { kind: "note", at: iso(n!.created_at)!, author: user.name, text };
+        insert into player_notes (tenant_id, brand_id, player_id, author_id, author_name, text, kind)
+        values (${user.tenantId}, ${r.brand_id}, ${id}, ${user.id}, ${user.name}, ${text}, ${kind}) returning created_at`);
+      return { kind: "note", at: iso(n!.created_at)!, author: user.name, text, noteKind: kind };
     });
   }
 

@@ -6,6 +6,8 @@ import { DbService, rows } from "../db/db.service.js";
 import { CryptoService } from "../common/crypto.service.js";
 import { AuditService } from "../audit/audit.service.js";
 import { RealtimeService } from "../realtime/realtime.service.js";
+import { SecurityService } from "../security/security.service.js";
+import { randomInt } from "node:crypto";
 import { can } from "../auth/permissions.js";
 import { forbidden } from "../common/http.js";
 import { buildWhere, CARD_COLUMNS, CARD_FROM, rowToCard } from "./players.service.js";
@@ -33,6 +35,7 @@ export class ExportService {
     private readonly crypto: CryptoService,
     private readonly audit: AuditService,
     private readonly realtime: RealtimeService,
+    private readonly security: SecurityService,
   ) {}
 
   async exportCsv(user: SessionUser, f: PlayerFilters, res: Response, ip?: string): Promise<void> {
@@ -41,12 +44,14 @@ export class ExportService {
       const list = await rows(tx, sql`
         select ${CARD_COLUMNS}, b.name as brand_name from ${CARD_FROM} ${buildWhere(user, f)}
         order by p.brand_id, p.created_at limit ${MAX_ROWS}`);
-      await this.audit.log(tx, user.tenantId, user, "players.export", { type: "players" }, { count: list.length, filters: f }, ip);
-      return list;
+      // Contatos-isca unicos desta exportacao (rastreio de vazamento) — A1 rodada 2.
+      const dec = await this.security.createExportDecoys(tx, user, list.length, f, ip);
+      await this.audit.log(tx, user.tenantId, user, "players.export", { type: "export", id: dec.exportId }, { count: list.length, filters: f }, ip);
+      return { list, dec };
     });
     const stamp = new Date().toISOString();
     // Alerta ao dono/admin em tempo real (alem da auditoria).
-    this.realtime.emitTenant(user.tenantId, { type: "audit.alert", action: "players.export", by: user.name, at: stamp });
+    this.realtime.emitAdmins(user.tenantId, { type: "audit.alert", action: "players.export", by: user.name, at: stamp });
     const header = [
       "casa", "id_jogador", "nome", "celular", "email", "pais", "temperatura", "depositos", "total_depositado", "moeda",
       "total_moeda_base", "primeiro_deposito", "ultimo_deposito", "dias_sem_depositar", "minutos_ate_1o_deposito",
@@ -56,9 +61,10 @@ export class ExportService {
       csv(`# Exportado por ${user.name} <${user.email}> em ${stamp} — dados confidenciais, uso interno`),
       header.join(","),
     ];
-    for (const r of data) {
+    const body: string[] = [];
+    for (const r of data.list) {
       const c = rowToCard(r);
-      lines.push(
+      body.push(
         [
           r.brand_name, c.externalId, c.name,
           r.phone_enc ? this.crypto.decrypt(r.phone_enc) : "",
@@ -70,6 +76,13 @@ export class ExportService {
         ].map(csv).join(","),
       );
     }
+    // Iscas em posicoes aleatorias, com cara de jogador comum.
+    const brandName = data.list[0]?.brand_name ?? "";
+    for (const d of data.dec.decoys) {
+      const line = [brandName, d.externalId, d.name, d.phone, d.email ?? "", "", "morno", 2, "150.00", "", "", "", "", 5, 42, "organic", "", "", "nao"].map(csv).join(",");
+      body.splice(randomInt(0, body.length + 1), 0, line);
+    }
+    lines.push(...body);
     res.setHeader("Content-Type", "text/csv; charset=utf-8");
     res.setHeader("Content-Disposition", `attachment; filename="jogadores-${stamp.slice(0, 10)}.csv"`);
     res.setHeader("Cache-Control", "no-store");

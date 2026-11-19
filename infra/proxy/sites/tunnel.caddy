@@ -1,0 +1,5 @@
+# Modo Cloudflare Tunnel: o cloudflared (rede interna) chega em http://proxy:80; o TLS termina na Cloudflare.
+:80 {
+	import hsts
+	import crm_routes
+}

@@ -11,7 +11,8 @@ export const config = {
   isProd,
   port: Number(process.env.API_PORT ?? 4000),
   databaseUrl: req("DATABASE_URL", isProd ? undefined : "postgres://crm_app:crm_app_dev@localhost:5432/crm"),
-  databaseOwnerUrl: req("DATABASE_OWNER_URL", isProd ? undefined : "postgres://crm_owner:crm_owner_dev@localhost:5432/crm"),
+  /** So migracao/seed usam (A1 / M-3): em producao a API e o worker NAO precisam desta variavel. */
+  databaseOwnerUrl: process.env.DATABASE_OWNER_URL ?? (isProd ? "" : "postgres://crm_owner:crm_owner_dev@localhost:5432/crm"),
   redisUrl: req("REDIS_URL", "redis://localhost:6379"),
   // Em dev existe um padrao para facilitar; em producao e obrigatorio.
   encryptionKey: req("APP_ENCRYPTION_KEY", isProd ? undefined : "ZGV2LW9ubHktZW5jcnlwdGlvbi1rZXktMzItYnl0ZXM="),

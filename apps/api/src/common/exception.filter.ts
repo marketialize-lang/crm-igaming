@@ -30,7 +30,7 @@ export class AllExceptionsFilter implements ExceptionFilter {
       return;
     }
     const err = exception as Error & { type?: string; status?: number };
-    if (err?.type === "entity.too.large") {
+    if (err?.type === "entity.too.large" || err?.status === 413) {
       res.status(413).json({ error: { code: "payload_too_large", message: "corpo grande demais" } });
       return;
     }
@@ -38,7 +38,10 @@ export class AllExceptionsFilter implements ExceptionFilter {
       res.status(400).json({ error: { code: "invalid_json", message: "corpo nao e JSON valido" } });
       return;
     }
-    this.log.error(err?.stack ?? String(exception));
+    // Sem parametros de consulta no log (podem conter dados pessoais) — A1 / B-8.
+    const msg = String(err?.message ?? exception).split(/\nparams:|params:/)[0]!.slice(0, 500);
+    const frames = String(err?.stack ?? "").split("\n").filter((l) => l.trim().startsWith("at ")).slice(0, 8).join("\n");
+    this.log.error(`${err?.name ?? "Error"}: ${msg}${frames ? "\n" + frames : ""}`);
     res.status(500).json({ error: { code: "internal", message: "erro interno" } });
   }
 }

@@ -3,10 +3,50 @@ import { readdir, readFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import { config } from "../config.js";
 
+/**
+ * 0003b: protege dados pessoais ja gravados antes da correcao A1 / A-2 e B-1:
+ * eventos brutos (celular, e-mail, IP, aparelho, campos extras, original do mapeamento) e IP/aparelho dos jogadores.
+ */
+const DATA_MIGRATIONS: { name: string; run: (c: pg.Client) => Promise<number> }[] = [
+  {
+    name: "0003b_protege_dados_pessoais.js",
+    run: async (c) => {
+      const { CryptoService } = await import("../common/crypto.service.js");
+      const { protectPayload } = await import("../ingest/pii.js");
+      const crypto = new CryptoService();
+      let n = 0;
+      const tenants = (await c.query(`select id from tenants`)).rows;
+      for (const t of tenants) {
+        await c.query(`select set_config('app.tenant_id', $1, true)`, [t.id]);
+        const ev = await c.query(
+          `select id, payload from events_raw where payload ?| array['phone','email','ip','device_id','document_hash','_original']`,
+        );
+        for (const r of ev.rows) {
+          const { _original, ...rest } = r.payload;
+          const p = protectPayload(crypto, rest, { original: _original ?? null });
+          await c.query(`update events_raw set payload = $2::jsonb where id = $1`, [r.id, JSON.stringify(p)]);
+          n++;
+        }
+        const pl = await c.query(`select id, ip, device_id from players where (ip is not null and length(ip) <> 32) or (device_id is not null and length(device_id) <> 32)`);
+        for (const r of pl.rows) {
+          await c.query(`update players set ip = $2, device_id = $3 where id = $1`, [
+            r.id,
+            r.ip && r.ip.length !== 32 ? crypto.lookupHash("ip:" + r.ip).slice(0, 32) : r.ip,
+            r.device_id && r.device_id.length !== 32 ? crypto.lookupHash("dev:" + r.device_id).slice(0, 32) : r.device_id,
+          ]);
+          n++;
+        }
+      }
+      return n;
+    },
+  },
+];
+
 export const MIGRATIONS_DIR = fileURLToPath(new URL("../../../drizzle/", import.meta.url));
 
 /** Aplica as migracoes SQL versionadas (drizzle/NNNN_nome.sql) em ordem, como DONO das tabelas. */
 export async function runMigrations(ownerUrl = config.databaseOwnerUrl, log = true): Promise<string[]> {
+  if (!ownerUrl) throw new Error("DATABASE_OWNER_URL e obrigatoria para rodar migracoes");
   const client = new pg.Client({ connectionString: ownerUrl });
   await client.connect();
   try {
@@ -27,6 +67,21 @@ export async function runMigrations(ownerUrl = config.databaseOwnerUrl, log = tr
       } catch (e) {
         await client.query("rollback");
         throw new Error(`falha na migracao ${f}: ${(e as Error).message}`);
+      }
+    }
+    // Migracoes de dados em JS (precisam da chave de criptografia da aplicacao).
+    for (const dm of DATA_MIGRATIONS) {
+      if (done.has(dm.name)) continue;
+      await client.query("begin");
+      try {
+        const n = await dm.run(client);
+        await client.query(`insert into _migrations (name) values ($1)`, [dm.name]);
+        await client.query("commit");
+        applied.push(dm.name);
+        if (log) console.log(`migracao de dados aplicada: ${dm.name} (${n} registro(s))`);
+      } catch (e) {
+        await client.query("rollback");
+        throw new Error(`falha na migracao ${dm.name}: ${(e as Error).message}`);
       }
     }
     if (log && !applied.length) console.log("banco ja esta atualizado");

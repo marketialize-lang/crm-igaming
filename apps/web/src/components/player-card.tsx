@@ -2,7 +2,7 @@
 import { useTranslations } from "next-intl";
 import { Lock, MoreHorizontal, Megaphone, UserRound, Leaf, HelpCircle, ShieldOff } from "lucide-react";
 import { useState } from "react";
-import { BOARD_ORDER, TEMPERATURE_COLORS, TEMPERATURE_ICONS, type PlayerCard as Card, type Temperature } from "@crm/shared";
+import { BOARD_ORDER, TEMPERATURE_COLORS, TEMPERATURE_ICONS, type PlayerCard as Card, type Temperature } from "@crm/shared/browser";
 import { useApp } from "./providers";
 import { money, duration, sinceSeconds } from "@/lib/format";
 import { cn } from "@/lib/cn";

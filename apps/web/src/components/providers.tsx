@@ -3,7 +3,7 @@ import { QueryClient, QueryClientProvider, useQuery, useQueryClient } from "@tan
 import { useLocale } from "next-intl";
 import { useRouter } from "next/navigation";
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
-import type { Brand, Locale, SessionUser, WsServerMessage } from "@crm/shared";
+import type { Brand, Locale, SessionUser, WsServerMessage } from "@crm/shared/browser";
 import { ds, ApiRequestError } from "@/lib/data";
 import { LOCALE_COOKIE } from "@/i18n/config";
 
@@ -142,7 +142,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
     locale,
     setLocale,
     chinese,
-    baseCurrency: "USD",
+    baseCurrency: user.baseCurrency ?? "USD",
     can: (p) => user.permissions.includes(p),
     liveFeed,
   };

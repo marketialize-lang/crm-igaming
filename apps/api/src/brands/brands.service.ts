@@ -19,9 +19,36 @@ import { badRequest, forbidden, notFound, iso } from "../common/http.js";
 export interface BrandSettingsExt extends BrandSettings {
   /** Limiares do selo de valor, em moeda base: prata, ouro, diamante. */
   valueTiers?: { prata: number; ouro: number; diamante: number };
+  automation?: Partial<AutomationSettings>;
+  responsibleGaming?: Partial<ResponsibleGamingSettings>;
+  /** Distribuicao automatica para equipes (roleta e passagem no 1o deposito). Padrao: ligada. */
+  teams?: { autoAssign?: boolean };
 }
 
 export const DEFAULT_VALUE_TIERS = { prata: 100, ouro: 1000, diamante: 10000 };
+
+/** Automacao (reguas e campanhas) por casa. "Pausar tudo" = paused. */
+export interface AutomationSettings {
+  paused: boolean;
+  pausedAt?: string | null;
+  pausedBy?: string | null;
+  /** Silencio no fuso da casa: nada de mensagem entre start e end (horas locais). */
+  quietHours: { start: number; end: number };
+}
+export const DEFAULT_AUTOMATION: AutomationSettings = { paused: false, quietHours: { start: 22, end: 8 } };
+
+export interface ResponsibleGamingSettings {
+  /** Dias de trava de risco (sem ofertas/automacao) a cada saque cancelado. */
+  holdDaysOnWithdrawalCancel: number;
+}
+export const DEFAULT_RG: ResponsibleGamingSettings = { holdDaysOnWithdrawalCancel: 7 };
+
+export function automationOf(s: BrandSettingsExt): AutomationSettings {
+  return { ...DEFAULT_AUTOMATION, ...(s.automation ?? {}), quietHours: { ...DEFAULT_AUTOMATION.quietHours, ...(s.automation?.quietHours ?? {}) } };
+}
+export function rgOf(s: BrandSettingsExt): ResponsibleGamingSettings {
+  return { ...DEFAULT_RG, ...(s.responsibleGaming ?? {}) };
+}
 
 export function defaultSettings(name: string, partial: Partial<BrandSettingsExt> = {}): BrandSettingsExt {
   return {
@@ -57,12 +84,15 @@ export const settingsPatchSchema = z
     temperatureRules: rulesSchema,
     whiteLabel: z.object({
       displayName: z.string().min(1).max(80),
-      logoUrl: z.string().url().max(500).optional(),
+      logoUrl: z.string().url().max(500).refine((u) => u.startsWith("https://"), "o logo deve ser https://").optional(),
       primaryColor: z.string().regex(/^#[0-9a-fA-F]{6}$/),
       accentColor: z.string().regex(/^#[0-9a-fA-F]{6}$/),
     }),
     chineseMetricsMode: z.boolean(),
     valueTiers: z.object({ prata: z.number().positive(), ouro: z.number().positive(), diamante: z.number().positive() }),
+    automation: z.object({ quietHours: z.object({ start: z.number().int().min(0).max(23), end: z.number().int().min(0).max(23) }) }).partial(),
+    responsibleGaming: z.object({ holdDaysOnWithdrawalCancel: z.number().int().min(0).max(365) }).partial(),
+    teams: z.object({ autoAssign: z.boolean() }).partial(),
   })
   .partial();
 

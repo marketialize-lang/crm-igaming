@@ -59,6 +59,12 @@ export class IntegrationsController {
     return this.svc.events(user, brandId, { status: q.status, type: q.type, cursor: q.cursor, limit: q.limit ? Number(q.limit) : undefined });
   }
 
+  @Get("events/:eventId/payload")
+  @RequirePermission("settings.manage", "players.read_full_phone")
+  payload(@Req() req: AuthedRequest, @Param("brandId") brandId: string, @Param("eventId") eventId: string) {
+    return this.svc.eventPayload(req.user, brandId, eventId, req.ip);
+  }
+
   @Post("events/:eventId/reprocess")
   @RequirePermission("settings.manage")
   reprocess(@CurrentUser() user: SessionUser, @Param("brandId") brandId: string, @Param("eventId") eventId: string) {

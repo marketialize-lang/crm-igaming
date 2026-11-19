@@ -51,4 +51,4 @@ src/i18n + messages/          next-intl sem rota por idioma: cookie NEXT_LOCALE
 - **Tempo real**: mensagens `crm` do socket.io (`WsServerMessage`) viram o evento de janela `crm:player`; o Kanban move o card para a coluna nova com animação e atualiza contador e somas; a ficha aberta recarrega; o dashboard é invalidado a cada 4 s no máximo.
 - **Arrastar card**: confirmação com aviso da régua e opção "travar"; também há menu "Mover para…" e "destravar".
 - **Celular sempre mascarado**; número completo só com `players.read_full_phone` (botão "ver", auditado na API).
-- `@crm/shared` reexporta `signature.ts` (`node:crypto`); no navegador o `next.config.mjs` troca o módulo por vazio (o painel só usa tipos e constantes).
+- Imports do pacote compartilhado vêm de `@crm/shared/browser` (sem `node:crypto`).

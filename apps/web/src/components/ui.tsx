@@ -2,7 +2,7 @@
 import { useTranslations } from "next-intl";
 import { X, ArrowUpRight, ArrowDownRight, Copy, Check } from "lucide-react";
 import { useEffect, useState, type ReactNode } from "react";
-import { TEMPERATURE_COLORS, TEMPERATURE_ICONS, type Temperature } from "@crm/shared";
+import { TEMPERATURE_COLORS, TEMPERATURE_ICONS, type Temperature } from "@crm/shared/browser";
 import { cn } from "@/lib/cn";
 
 export function TempBadge({ t, size = "sm" }: { t: Temperature; size?: "sm" | "md" }) {

@@ -4,6 +4,7 @@ import type { Server, Socket } from "socket.io";
 import { AuthService } from "../auth/auth.service.js";
 import { SESSION_COOKIE } from "../auth/auth.guard.js";
 import { RealtimeService } from "./realtime.service.js";
+import { allowedOrigins } from "../common/http-guards.js";
 
 function readCookie(header: string | undefined, name: string): string | undefined {
   if (!header) return undefined;
@@ -15,7 +16,15 @@ function readCookie(header: string | undefined, name: string): string | undefine
 }
 
 /** socket.io em /ws, autenticado pelo cookie de sessao. */
-@WebSocketGateway({ path: "/ws", cors: { origin: true, credentials: true } })
+@WebSocketGateway({
+  path: "/ws",
+  cors: { origin: allowedOrigins(), credentials: true },
+  // Navegador sempre manda Origin: se vier e nao for o painel, recusa. Clientes de servidor (sem Origin) seguem para o cookie.
+  allowRequest: (req: { headers: Record<string, string | string[] | undefined> }, cb: (err: string | null, ok: boolean) => void) => {
+    const origin = req.headers.origin;
+    cb(null, !origin || allowedOrigins().includes(String(origin)));
+  },
+})
 export class RealtimeGateway implements OnGatewayInit, OnGatewayConnection, OnModuleDestroy {
   private readonly log = new Logger("Realtime");
   @WebSocketServer() server!: Server;
@@ -37,6 +46,8 @@ export class RealtimeGateway implements OnGatewayInit, OnGatewayConnection, OnMo
       }
       if (s.user.brandIds === "all") await client.join(`tenant:${s.user.tenantId}`);
       else await client.join(s.user.brandIds.map((b) => `brand:${b}`));
+      if (s.user.permissions.includes("audit.read")) await client.join(`admins:${s.user.tenantId}`);
+      await client.join([`session:${s.sessionId}`, `user:${s.user.id}`]);
     } catch (e) {
       this.log.warn(`conexao ws recusada: ${(e as Error).message}`);
       client.disconnect(true);

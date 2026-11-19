@@ -16,7 +16,14 @@
     "delete": "Excluir",
     "close": "Fechar"
   },
-  "nav": { "dashboard": "Painel", "board": "Kanban", "integrations": "Integrações", "settings": "Configurações", "users": "Usuários", "logout": "Sair" },
+  "nav": {
+    "dashboard": "Painel",
+    "board": "Kanban",
+    "integrations": "Integrações",
+    "settings": "Configurações",
+    "users": "Usuários",
+    "logout": "Sair"
+  },
   "login": {
     "titleA": "Entrar no",
     "titleB": "CRM",
@@ -27,11 +34,40 @@
     "invalid": "E-mail ou senha inválidos.",
     "demoHint": "Modo demo: dados simulados no navegador. Use qualquer e-mail e senha."
   },
-  "temp": { "novo": "Novo", "pegando_fogo": "Pegando fogo", "quente": "Quente", "morno": "Morno", "frio": "Frio", "congelado": "Congelado" },
-  "tier": { "bronze": "Bronze", "prata": "Prata", "ouro": "Ouro", "diamante": "Diamante" },
-  "source": { "influencer": "Influenciador", "ad": "Anúncio", "organic": "Orgânico", "unknown": "Desconhecida" },
-  "units": { "d": "d", "h": "h", "min": "min", "s": "s" },
-  "roles": { "owner": "Dono", "admin": "Administrador", "manager": "Gerente", "agent": "Atendente", "influencer_manager": "Gestor de influenciadores", "viewer": "Somente leitura" },
+  "temp": {
+    "novo": "Novo",
+    "pegando_fogo": "Pegando fogo",
+    "quente": "Quente",
+    "morno": "Morno",
+    "frio": "Frio",
+    "congelado": "Congelado"
+  },
+  "tier": {
+    "bronze": "Bronze",
+    "prata": "Prata",
+    "ouro": "Ouro",
+    "diamante": "Diamante"
+  },
+  "source": {
+    "influencer": "Influenciador",
+    "ad": "Anúncio",
+    "organic": "Orgânico",
+    "unknown": "Desconhecida"
+  },
+  "units": {
+    "d": "d",
+    "h": "h",
+    "min": "min",
+    "s": "s"
+  },
+  "roles": {
+    "owner": "Dono",
+    "admin": "Administrador",
+    "manager": "Gerente",
+    "agent": "Atendente",
+    "influencer_manager": "Gestor de influenciadores",
+    "viewer": "Somente leitura"
+  },
   "dashboard": {
     "hello": "Olá, {name}",
     "subtitleBrand": "O que está acontecendo hoje na {brand}.",
@@ -61,7 +97,7 @@
     "byBrand": "Casas hoje",
     "liveFeed": "Ao vivo",
     "secondDeposit": "2º depósito",
-    "secondRate": "de quem fez o 1º voltou",
+    "secondRate": "de quem fez o 1º depósito fez o 2º",
     "healthyRange": "saudável: 30–50%",
     "within48h": "em 48h",
     "awaiting": "{count, plural, one {# jogador aguardando o 2º depósito (janela de 48h)} other {# jogadores aguardando o 2º depósito (janela de 48h)}}",
@@ -90,7 +126,7 @@
     "searchPlaceholder": "Nome, ID ou final do celular",
     "allSources": "Todas as origens",
     "confirmMoveTitle": "Mover jogador",
-    "dragWarn": "Mover para {to} pode disparar a régua de {to} (quando as réguas estiverem ativas).",
+    "dragWarn": "Mover para {to} pode disparar as réguas automáticas configuradas para {to}.",
     "lockLabel": "Travar nesta coluna",
     "lockHelp": "Travado: o sistema não move este card sozinho até você destravar.",
     "noLockHelp": "Sem travar: o card volta para a coluna automática no próximo cálculo.",
@@ -102,7 +138,17 @@
     "loadMore": "Carregar mais",
     "totalPlayers": "{n} jogadores"
   },
-  "listCols": { "player": "Jogador", "brand": "Casa", "temperature": "Temperatura", "deposits": "Dep.", "total": "Total", "ttfd": "Até o 1º dep.", "daysWithout": "Dias sem dep.", "source": "Origem", "risk": "Risco" },
+  "listCols": {
+    "player": "Jogador",
+    "brand": "Casa",
+    "temperature": "Temperatura",
+    "deposits": "Depósitos",
+    "total": "Total",
+    "ttfd": "Até o 1º dep.",
+    "daysWithout": "Dias sem depositar",
+    "source": "Origem",
+    "risk": "Risco"
+  },
   "card": {
     "locked": "Travado",
     "moveTo": "Mover para…",
@@ -141,7 +187,7 @@
     "lastDeposit": "Último depósito",
     "avgDeposit": "Ticket médio",
     "totalWithdrawn": "Total sacado",
-    "deposits730": "Dep. 7 / 30 dias",
+    "deposits730": "Depósitos (7d / 30d)",
     "country": "País · idioma",
     "email": "E-mail",
     "source": "Origem",
@@ -153,11 +199,21 @@
     "notes": "Notas",
     "notePlaceholder": "Escreva uma nota para a equipe…",
     "addNote": "Salvar",
-    "timeline": "Linha do tempo",
-    "whatsappSoon": "Conversas e disparos de WhatsApp aparecem aqui na Fase 2."
+    "timeline": "Linha do tempo"
   },
-  "timeline": { "cadastro": "Cadastro", "pending": "Depósito iniciado (não pago)", "deposito": "Depósito", "other": "Evento", "manual": "manual", "showAll": "Ver todos ({n})" },
-  "palette": { "placeholder": "Buscar jogador por nome, ID ou final do celular", "hint": "Digite pelo menos 2 caracteres", "noResults": "Nenhum jogador encontrado" },
+  "timeline": {
+    "cadastro": "Cadastro",
+    "pending": "Depósito iniciado (não pago)",
+    "deposito": "Depósito",
+    "other": "Evento",
+    "manual": "manual",
+    "showAll": "Ver todos ({n})"
+  },
+  "palette": {
+    "placeholder": "Buscar jogador por nome, ID ou final do celular",
+    "hint": "Digite pelo menos 2 caracteres",
+    "noResults": "Nenhum jogador encontrado"
+  },
   "integrations": {
     "titleA": "Conectar a",
     "titleB": "casa",
@@ -194,7 +250,13 @@
     "from": "Campo da casa",
     "to": "Campo do CRM",
     "transform": "Conversão",
-    "tf": { "none": "Nenhuma", "cents_to_decimal": "Centavos → decimal", "unix_to_iso": "Unix → data ISO", "lowercase": "Minúsculas", "status_map": "Mapear status" },
+    "tf": {
+      "none": "Nenhuma",
+      "cents_to_decimal": "Centavos → decimal",
+      "unix_to_iso": "Unix → data ISO",
+      "lowercase": "Minúsculas",
+      "status_map": "Mapear status"
+    },
     "noRules": "Sem regras: a casa já envia os campos com os nomes do contrato.",
     "addRule": "Adicionar regra",
     "invalidJson": "JSON inválido",
@@ -206,7 +268,13 @@
     "eventsLog": "Eventos recebidos",
     "eventsLogDesc": "Tudo o que a casa enviou, com o resultado de cada evento.",
     "allStatuses": "Todos os status",
-    "st": { "accepted": "aceito", "duplicate": "duplicado", "rejected": "recusado", "processed": "processado", "failed": "falhou" },
+    "st": {
+      "accepted": "aceito",
+      "duplicate": "duplicado",
+      "rejected": "recusado",
+      "processed": "processado",
+      "failed": "falhou"
+    },
     "receivedAt": "Recebido em",
     "type": "Tipo",
     "status": "Status",

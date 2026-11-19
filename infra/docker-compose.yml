@@ -18,8 +18,8 @@ name: crm
 x-api-env: &api-env
   NODE_ENV: production
   API_PORT: "4000"
+  # So o papel da aplicacao (sujeito a RLS). A URL do dono do banco vai APENAS para o servico "migrate".
   DATABASE_URL: postgres://crm_app:${APP_DB_PASSWORD:?rode infra/install.sh para gerar o .env}@postgres:5432/crm
-  DATABASE_OWNER_URL: postgres://crm_owner:${OWNER_DB_PASSWORD:?}@postgres:5432/crm
   REDIS_URL: redis://:${REDIS_PASSWORD:?}@redis:6379
   APP_ENCRYPTION_KEY: ${APP_ENCRYPTION_KEY:?}
   SESSION_SECRET: ${SESSION_SECRET:?}
@@ -36,9 +36,11 @@ services:
     image: postgres:16-alpine
     restart: unless-stopped
     environment:
-      POSTGRES_USER: crm_owner
-      POSTGRES_PASSWORD: ${OWNER_DB_PASSWORD:?}
+      # Superusuario usado so pelo proprio Postgres e pelo script de init (cria crm_owner e crm_app, sem superpoderes).
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${POSTGRES_SUPERUSER_PASSWORD:?}
       POSTGRES_DB: crm
+      OWNER_DB_PASSWORD: ${OWNER_DB_PASSWORD:?}
       APP_DB_PASSWORD: ${APP_DB_PASSWORD:?}
       TZ: UTC
     volumes:
@@ -46,7 +48,7 @@ services:
       - ./postgres/init:/docker-entrypoint-initdb.d:ro
     networks: [data]
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U crm_owner -d crm"]
+      test: ["CMD-SHELL", "pg_isready -U postgres -d crm"]
       interval: 10s
       timeout: 5s
       retries: 10
@@ -74,7 +76,9 @@ services:
       context: ..
       dockerfile: infra/docker/api.Dockerfile
     command: ["node", "dist/src/scripts/migrate.js"]
-    environment: *api-env
+    environment:
+      <<: *api-env
+      DATABASE_OWNER_URL: postgres://crm_owner:${OWNER_DB_PASSWORD:?}@postgres:5432/crm
     depends_on:
       postgres:
         condition: service_healthy
@@ -138,15 +142,24 @@ services:
         condition: service_healthy
     networks: [app]
 
-  # Porta de entrada unica. Sem o Tunnel, fica exposta em HTTP_PORT (padrao 8080).
+  # Porta de entrada unica. Modo em CRM_PROXY_MODE (install.sh grava):
+  #   tunnel: portas presas em 127.0.0.1 (so o Cloudflare Tunnel entra) · https: 80/443 publicas com certificado automatico
+  #   local: 127.0.0.1 (testes por tunel SSH). Padrao seguro: 127.0.0.1.
   proxy:
     image: caddy:2-alpine
     restart: unless-stopped
+    environment:
+      CRM_PROXY_MODE: ${CRM_PROXY_MODE:-local}
+      CRM_DOMAIN: ${CRM_DOMAIN:-}
+      ACME_EMAIL: ${ACME_EMAIL:-}
     volumes:
       - ./proxy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - ./proxy/sites:/etc/caddy/sites:ro
       - caddydata:/data
+      - caddyconfig:/config
     ports:
-      - "${HTTP_BIND:-0.0.0.0}:${HTTP_PORT:-8080}:80"
+      - "${HTTP_BIND:-127.0.0.1}:${HTTP_PORT:-8080}:80"
+      - "${HTTPS_BIND:-127.0.0.1}:${HTTPS_PORT:-8443}:443"
     depends_on:
       api:
         condition: service_healthy
@@ -154,7 +167,7 @@ services:
         condition: service_healthy
     networks: [app]
     healthcheck:
-      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1/api/v1/health >/dev/null || exit 1"]
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:8081/api/v1/health >/dev/null || exit 1"]
       interval: 15s
       timeout: 5s
       retries: 5
@@ -187,9 +200,15 @@ services:
       R2_ENDPOINT: ${R2_ENDPOINT:-}
       R2_ACCESS_KEY_ID: ${R2_ACCESS_KEY_ID:-}
       R2_SECRET_ACCESS_KEY: ${R2_SECRET_ACCESS_KEY:-}
-      BACKUP_PASSPHRASE: ${BACKUP_PASSPHRASE:-}
+      # Chave PUBLICA do age: o servidor so consegue cifrar. A chave privada fica fora do servidor.
+      BACKUP_AGE_RECIPIENT: ${BACKUP_AGE_RECIPIENT:-}
       BACKUP_HOUR: ${BACKUP_HOUR:-3}
+      # Apagar backups antigos exige credencial com permissao de apagar. Prefira a regra de ciclo de vida do R2.
+      BACKUP_PRUNE: ${BACKUP_PRUNE:-0}
       BACKUP_RETENTION_DAYS: ${BACKUP_RETENTION_DAYS:-30}
+    volumes:
+      # So para restaurar/verificar: coloque a chave privada em infra/backup/keys/age.key (nunca deixe la depois).
+      - ./backup/keys:/keys:ro
     depends_on:
       postgres:
         condition: service_healthy
@@ -214,6 +233,7 @@ volumes:
   pgdata:
   redisdata:
   caddydata:
+  caddyconfig:
 
 networks:
   # data: so Postgres/Redis e quem precisa deles. "internal: true" = sem acesso a internet.

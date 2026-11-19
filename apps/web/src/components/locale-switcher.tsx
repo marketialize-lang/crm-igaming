@@ -1,7 +1,7 @@
 "use client";
 import { useLocale } from "next-intl";
 import { useRouter } from "next/navigation";
-import type { Locale } from "@crm/shared";
+import type { Locale } from "@crm/shared/browser";
 import { LOCALE_OPTIONS } from "@/i18n/config";
 import { setLocaleCookie } from "./providers";
 import { cn } from "@/lib/cn";

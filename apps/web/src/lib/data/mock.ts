@@ -29,7 +29,7 @@ import {
   type TemperatureRules,
   type TimelineItem,
   type WsServerMessage,
-} from "@crm/shared";
+} from "@crm/shared/browser";
 import { ApiRequestError, type DataSource, type EventLogItem, type FieldMappingRule, type UserItem } from "./types";
 
 const HOUR = 3_600_000;
@@ -513,6 +513,7 @@ let me: SessionUser = {
   permissions: ["players.read", "players.read_full_phone", "players.write", "players.export", "brands.manage", "apikeys.manage", "users.manage", "settings.manage", "dashboard.read", "audit.read"],
   locale: "pt-BR",
   brandIds: "all",
+  baseCurrency: BASE_CURRENCY,
 };
 const users: UserItem[] = [
   { id: "u_owner", name: "Chen", email: "dono@demo.com", role: "owner", brandIds: "all", createdAt: new Date(Date.now() - 200 * DAY).toISOString(), lastLoginAt: new Date().toISOString() },

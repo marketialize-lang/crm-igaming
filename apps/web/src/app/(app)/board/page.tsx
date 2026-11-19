@@ -5,7 +5,7 @@ import { useInfiniteQuery, useQuery, useQueryClient } from "@tanstack/react-quer
 import { useTranslations } from "next-intl";
 import { DndContext, PointerSensor, TouchSensor, useDraggable, useDroppable, useSensor, useSensors, type DragEndEvent, DragOverlay, type DragStartEvent } from "@dnd-kit/core";
 import { Columns3, Download, List, Search, X, Lock } from "lucide-react";
-import { BOARD_ORDER, TEMPERATURE_COLORS, TEMPERATURE_ICONS, type BoardColumn, type BoardResponse, type PlayerCard, type PlayerFilters, type Temperature, type WsServerMessage } from "@crm/shared";
+import { BOARD_ORDER, TEMPERATURE_COLORS, TEMPERATURE_ICONS, type BoardColumn, type BoardResponse, type PlayerCard, type PlayerFilters, type Temperature, type WsServerMessage } from "@crm/shared/browser";
 import { ds } from "@/lib/data";
 import { useApp } from "@/components/providers";
 import { usePlayerDrawer } from "@/components/shell";
