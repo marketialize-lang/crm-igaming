@@ -8,9 +8,9 @@
  */
 import { evaluateCpa, CPA_DEFAULTS, type CpaEvaluation } from "./cpa.js";
 import { Dec, type DecIn } from "./decimal.js";
-import type { Fx } from "./fx.js";
+import { MissingFxRateError, type Fx } from "./fx.js";
 import { routePeriod, snapshotHash } from "./periods.js";
-import { addNgr, ngrOf, revshareStep, ZERO_NGR, type ConvertedFact, type NgrBreakdown } from "./revshare.js";
+import { monthRevshare, type ConvertedFact } from "./revshare.js";
 import { addDays, comparePeriod, lastDayOfPeriod, localDay, ms, periodOfDay, startDay } from "./time.js";
 import type { CarryState, Closing, CountedCpa, CpaPlayer, DealVersion, MoneyFact } from "./types.js";
 
@@ -30,7 +30,7 @@ export interface CommissionLine {
 export interface ChildCommission {
   influencerId: string;
   nome?: string;
-  /** Comissao do filho sobre jogo real (CPA + RevShare + estornos, >= 0), antes do complemento de minimo. */
+  /** Comissao do filho sobre jogo real (CPA + RevShare + estornos de CPA), antes do complemento de minimo. Negativa => estorno de override (C-5). */
   baseOverride: DecIn;
   moeda: string;
 }
@@ -76,7 +76,7 @@ export interface StatementSummary {
   complemento: string;
   estornos: string;
   total: string;
-  /** O que o pai usa para o override (>= 0, sem fixo e sem complemento). */
+  /** O que o pai usa para o override (sem fixo, complemento nem override recebido). Negativo => estorno de override no pai (C-5). */
   baseOverride: string;
 }
 
@@ -106,6 +106,20 @@ export interface PeriodResult {
 
 const r2 = (d: Dec) => d.toFixed(2);
 
+/** Converte pela taxa do dia ou, sem ela, pela ultima taxa disponivel nos `maxDias` anteriores (C-7). */
+export function convertAtOrBefore(fx: Fx, amount: DecIn, from: string, to: string, day: string, maxDias = 31): Dec {
+  let first: unknown;
+  for (let i = 0; i <= maxDias; i++) {
+    try {
+      return fx.convert(amount, from, to, addDays(day, -i));
+    } catch (e) {
+      if (!(e instanceof MissingFxRateError)) throw e;
+      first ??= e;
+    }
+  }
+  throw first;
+}
+
 export function sortDeals(deals: DealVersion[]): DealVersion[] {
   return [...deals].sort((a, b) => (startDay(a.desde) < startDay(b.desde) ? -1 : startDay(a.desde) > startDay(b.desde) ? 1 : 0));
 }
@@ -131,7 +145,9 @@ export function computeInfluencerPeriod(input: InfluencerPeriodInput): PeriodRes
   const linhas: CommissionLine[] = [];
   const ajustesRef = new Set<string>();
 
-  // ------------------------------------------------------------------ NGR (proprio + ajustes), por versao do acordo
+  // ------------------------------------------------------------------ NGR do MES (proprio + ajustes) e RevShare (C-1)
+  // Os fatos sao separados por versao do acordo vigente no dia (segmentos) so para saber QUAL percentual vale para
+  // cada parte; a unidade de calculo continua sendo o periodo (§3.3): uma base por mes.
   type Seg = { deal: DealVersion | undefined; own: ConvertedFact[]; adj: ConvertedFact[] };
   const segs = new Map<string, Seg>();
   for (const f of input.money) {
@@ -155,26 +171,18 @@ export function computeInfluencerPeriod(input: InfluencerPeriodInput): PeriodRes
   if (!segs.size) segs.set(pv ? versionKey(pv) : "-", { deal: pv, own: [], adj: [] });
   const ordered = [...segs.values()].sort((a, b) => (a.deal ? startDay(a.deal.desde) : "") < (b.deal ? startDay(b.deal.desde) : "") ? -1 : 1);
 
-  let own: NgrBreakdown = ZERO_NGR;
-  let adj: NgrBreakdown = ZERO_NGR;
+  const month = monthRevshare(ordered.map((s) => ({ versao: s.deal ? versionKey(s.deal) : "-", revshare: s.deal?.revshare, own: s.own, adj: s.adj })), Dec.of(prev.carry), pv?.revshare);
+  const own = month.own;
+  const adj = month.adj;
   const carryAnterior = Dec.of(prev.carry);
-  let carry = carryAnterior;
-  let revshare = Dec.ZERO;
-  for (const s of ordered) {
-    const rp = s.deal?.revshare ?? {};
-    const o = ngrOf(s.own, rp);
-    const a = ngrOf(s.adj, rp);
-    own = addNgr(own, o);
-    adj = addNgr(adj, a);
-    if (s.deal?.revshare) {
-      const step = revshareStep(o.ngr.add(a.ngr), carry, s.deal.revshare);
-      revshare = revshare.add(step.comissao);
-      carry = step.carryNovo;
-    }
+  const carry = month.carryNovo;
+  const base = month.base;
+  const revshareR = month.comissao.round(2);
+  if (ordered.some((s) => s.deal?.revshare)) {
+    const partes = month.partes.filter((x) => x.peso.isPos() && x.pct !== null);
+    const detalhe = ordered.length > 1 && partes.length ? ` (${partes.map((x) => `${x.peso.mul(100).round(2).toString()}% da base pela versao ${x.versao}`).join("; ")})` : "";
+    linhas.push({ tipo: "revshare", valor: r2(revshareR), descricao: `RevShare sobre a base do periodo${detalhe}` });
   }
-  const base = own.ngr.add(adj.ngr).add(carryAnterior);
-  const revshareR = revshare.round(2);
-  if (ordered.some((s) => s.deal?.revshare)) linhas.push({ tipo: "revshare", valor: r2(revshareR), descricao: "RevShare sobre a base do periodo" });
   if (!adj.ngr.isZero()) linhas.push({ tipo: "ajuste", valor: "0.00", descricao: `NGR de periodos fechados (${[...ajustesRef].sort().join(", ")}): ${adj.ngr.toFixed(2)} incluido na base` });
 
   // ------------------------------------------------------------------ CPA
@@ -182,7 +190,7 @@ export function computeInfluencerPeriod(input: InfluencerPeriodInput): PeriodRes
   const estornados = new Set(prev.cpaEstornados);
   const pagamentos = new Map((input.pagamentosCpa ?? []).map((p) => [p.playerId, p.pagoEm]));
   const cpaViews: CpaLineView[] = [];
-  const candidatos: { ev: CpaEvaluation; valor: Dec; ref?: string; diferido: boolean }[] = [];
+  const candidatos: { ev: CpaEvaluation; valor: Dec; ref?: string; diferido: boolean; tetoAntes: boolean }[] = [];
   const novosEstornos: string[] = [];
   let estornos = Dec.ZERO;
   let ftds = 0;
@@ -205,8 +213,8 @@ export function computeInfluencerPeriod(input: InfluencerPeriodInput): PeriodRes
       if (!estornados.has(pl.playerId) && ev.gatilho) {
         const pagoEm = pagamentos.get(pl.playerId) ?? c.pagoEm;
         const janela = (dealAt(deals, ev.qualificadoEm ?? ftdDay)?.cpa ?? params).janelaEstornoDias ?? CPA_DEFAULTS.janelaEstornoDias;
-        const pagoAntes = pagoEm && ms(pagoEm) <= ms(ev.gatilho.em);
-        const dentro = !pagoAntes || ms(ev.gatilho.em) - ms(pagoEm!) <= janela * 86_400_000;
+        const pagoAntes = Boolean(pagoEm && ms(pagoEm) <= ms(ev.gatilho.em));
+        const dentro = ms(ev.gatilho.em) <= ms(inicioJanelaEstorno(c, pagoEm, janela, closings)) + janela * 86_400_000;
         if (dentro) {
           const route = routePeriod(periodOfDay(localDay(ev.gatilho.em, tz)), ev.gatilho.conhecidoEm, closings);
           if (comparePeriod(route.periodo, P) <= 0) {
@@ -229,7 +237,10 @@ export function computeInfluencerPeriod(input: InfluencerPeriodInput): PeriodRes
       const route = routePeriod(naturalP, knownAt, closings);
       if (comparePeriod(route.periodo, P) <= 0) {
         const valorDeal = dealAt(deals, ev.qualificadoEm)?.cpa ?? params;
-        candidatos.push({ ev, valor: Dec.of(valorDeal.valor), ref: route.ajusteDe ?? (naturalP !== P ? naturalP : undefined), diferido: comparePeriod(route.periodo, P) < 0 });
+        // diferido = devia ter entrado num periodo anterior ainda aberto e ficou para depois (fila do teto daquele periodo)
+        const diferido = comparePeriod(route.periodo, P) < 0;
+        const tetoAntes = diferido && dealAt(deals, lastDayOfPeriod(route.periodo))?.cpa?.tetoPorPeriodo !== undefined;
+        candidatos.push({ ev, valor: Dec.of(valorDeal.valor), ref: route.ajusteDe ?? (naturalP !== P ? naturalP : undefined), diferido, tetoAntes });
       }
     }
     cpaViews.push(view);
@@ -250,7 +261,7 @@ export function computeInfluencerPeriod(input: InfluencerPeriodInput): PeriodRes
     view.contadoEm = P;
     view.valor = r2(v);
     novosContados.push({ playerId: cand.ev.playerId, periodo: P, valor: r2(v) });
-    linhas.push({ tipo: "cpa", valor: r2(v), playerId: cand.ev.playerId, ...(cand.ref ? { periodoRef: cand.ref } : {}), descricao: cand.ref ? `CPA (ref. ${cand.ref}${cand.diferido ? ", teto" : ""})` : "CPA de depositante qualificado" });
+    linhas.push({ tipo: "cpa", valor: r2(v), playerId: cand.ev.playerId, ...(cand.ref ? { periodoRef: cand.ref } : {}), descricao: cand.ref ? `CPA (ref. ${cand.ref}${cand.tetoAntes ? ", teto" : cand.diferido ? ", pendente" : ""})` : "CPA de depositante qualificado" });
     if (cand.ref && !cand.diferido) ajustesRef.add(cand.ref);
   });
 
@@ -273,16 +284,25 @@ export function computeInfluencerPeriod(input: InfluencerPeriodInput): PeriodRes
   }
 
   // ------------------------------------------------------------------ override dos filhos (nunca por recrutar)
+  // C-5: base negativa do filho (so estorno de CPA no mes) gera ESTORNO de override proporcional, fora do minimo garantido.
+  // C-7: cambio do override pela taxa do ultimo dia do mes ou, sem ela, pela ultima taxa disponivel ate esse dia (ate 31 dias antes).
   let override = Dec.ZERO;
+  let estornosOverride = Dec.ZERO;
   const pct = pv?.overridePct !== undefined ? Dec.of(pv.overridePct) : Dec.ZERO;
   if (pct.isPos()) {
     for (const f of input.filhos ?? []) {
-      const b = fx.convert(f.baseOverride, f.moeda, moeda, lastDay);
-      if (!b.isPos()) continue;
+      const b = convertAtOrBefore(fx, f.baseOverride, f.moeda, moeda, lastDay);
+      if (b.isZero()) continue;
       const v = b.mul(pct).round(2);
       if (v.isZero()) continue;
-      override = override.add(v);
-      linhas.push({ tipo: "override", valor: r2(v), filhoId: f.influencerId, descricao: `Override ${pct.mul(100).toString()}% sobre ${f.nome ?? f.influencerId}` });
+      const pctTxt = pct.mul(100).toString();
+      if (v.isPos()) {
+        override = override.add(v);
+        linhas.push({ tipo: "override", valor: r2(v), filhoId: f.influencerId, descricao: `Override ${pctTxt}% sobre ${f.nome ?? f.influencerId}` });
+      } else {
+        estornosOverride = estornosOverride.add(v);
+        linhas.push({ tipo: "estorno", valor: r2(v), filhoId: f.influencerId, descricao: `Estorno de override ${pctTxt}% (estorno de CPA de ${f.nome ?? f.influencerId})` });
+      }
     }
   }
 
@@ -293,8 +313,9 @@ export function computeInfluencerPeriod(input: InfluencerPeriodInput): PeriodRes
     complemento = Dec.max(Dec.ZERO, Dec.of(pv.minimo).round(2).sub(calculada));
     if (complemento.isPos()) linhas.push({ tipo: "minimo", valor: r2(complemento), descricao: "Complemento de minimo garantido" });
   }
-  const total = calculada.add(complemento).add(estornos);
-  const baseOverride = Dec.max(Dec.ZERO, cpa.add(revshareR).add(estornos));
+  const total = calculada.add(complemento).add(estornos).add(estornosOverride);
+  // comissao PROPRIA sobre jogo real (sem fixo, complemento nem override recebido); negativa so com estorno de CPA (C-5)
+  const baseOverride = cpa.add(revshareR).add(estornos);
 
   const statement: Statement = {
     influencerId: input.influencerId,
@@ -320,7 +341,7 @@ export function computeInfluencerPeriod(input: InfluencerPeriodInput): PeriodRes
       override: r2(override),
       calculada: r2(calculada),
       complemento: r2(complemento),
-      estornos: r2(estornos),
+      estornos: r2(estornos.add(estornosOverride)),
       total: r2(total),
       baseOverride: r2(baseOverride),
     },
@@ -328,12 +349,29 @@ export function computeInfluencerPeriod(input: InfluencerPeriodInput): PeriodRes
     linhas,
     cpa: cpaViews.sort((a, b) => (a.playerId < b.playerId ? -1 : 1)),
   };
+  // C-2: a data de pagamento fica no estado (a API pode informar o pagamento so no periodo em que ele ocorreu)
+  const comPagamento = (c: CountedCpa): CountedCpa => {
+    const pago = pagamentos.get(c.playerId);
+    return pago && ms(pago) <= asOf && !c.pagoEm ? { ...c, pagoEm: pago } : c;
+  };
   const next: CarryState = {
     carry: carry.toFixed(8),
-    cpaContados: [...prev.cpaContados, ...novosContados],
+    cpaContados: [...prev.cpaContados, ...novosContados].map(comPagamento),
     cpaEstornados: [...prev.cpaEstornados, ...novosEstornos],
   };
   return { statement, next };
+}
+
+/**
+ * Inicio da janela de estorno de um CPA ja contado (C-2):
+ *  - pago: a janela conta do PAGAMENTO (decisao do autor, §3.4);
+ *  - ainda nao pago: conta do FECHAMENTO do periodo em que foi contado (sem fechamento conhecido: fim desse periodo);
+ *  - pago depois que a janela do fechamento ja tinha terminado: o pagamento atrasado nao reabre a janela (conta do fechamento).
+ */
+export function inicioJanelaEstorno(c: CountedCpa, pagoEm: string | undefined, janelaDias: number, closings: Closing[]): string {
+  const fechado = closings.find((x) => x.periodo === c.periodo)?.fechadoEm ?? `${addDays(lastDayOfPeriod(c.periodo), 1)}T00:00:00Z`;
+  if (pagoEm && ms(pagoEm) <= ms(fechado) + janelaDias * 86_400_000) return pagoEm;
+  return fechado;
 }
 
 // ---------------------------------------------------------------------------- hierarquia (2 niveis na interface; N no modelo)

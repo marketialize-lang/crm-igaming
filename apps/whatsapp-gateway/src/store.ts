@@ -21,6 +21,8 @@ export interface AccountRuntime {
   messagingTier: string | null;
   lastError: string | null;
   updatedAt: string;
+  /** W-5: estado do numero quando o dono o desligou (restricted/banned continuam prendendo a conversa; null = estava saudavel). */
+  disabledWhile?: "restricted" | "banned" | null;
 }
 
 export const HEALTH_FIELDS = ["sent", "delivered", "read", "failed", "replies"] as const;
@@ -59,8 +61,15 @@ export interface Store {
 
   getSticky(tenantId: string, brandId: string, pk: string): Promise<string | null>;
   setSticky(tenantId: string, brandId: string, pk: string, accountId: string): Promise<void>;
-  getLastInbound(tenantId: string, pk: string): Promise<Date | null>;
-  setLastInbound(tenantId: string, pk: string, at: Date): Promise<void>;
+  /**
+   * Janela de atendimento de 24h: ultima mensagem da pessoa PARA AQUELE NUMERO (W-3). A janela da Meta e da conversa com o
+   * numero, nao com o dono nem com a casa. `setLastInbound` guarda o MAIOR horario (mensagem atrasada nao encurta, W-10).
+   */
+  getLastInbound(tenantId: string, accountId: string, pk: string): Promise<Date | null>;
+  setLastInbound(tenantId: string, accountId: string, pk: string, at: Date): Promise<void>;
+  /** W-5: numero removido quando estava restringido/banido (90 dias) — a conversa continua presa a ele (sem evasao). */
+  getRemovedStatus(accountId: string): Promise<"restricted" | "banned" | null>;
+  setRemovedStatus(accountId: string, status: "restricted" | "banned"): Promise<void>;
 
   /** Deduplicacao de eventos de provedor (G-8): true na 1a vez, false se ja visto nos ultimos 7 dias. */
   markSeen(key: string): Promise<boolean>;
@@ -124,8 +133,15 @@ export class MemoryStore implements Store {
   async getMessage(pid: string) { return this.messages.get(pid) ?? null; }
   async getSticky(t: string, b: string, pk: string) { return this.sticky.get(`${t}|${b}|${pk}`) ?? null; }
   async setSticky(t: string, b: string, pk: string, a: string) { this.sticky.set(`${t}|${b}|${pk}`, a); }
-  async getLastInbound(t: string, pk: string) { return this.inbound.get(`${t}|${pk}`) ?? null; }
-  async setLastInbound(t: string, pk: string, at: Date) { this.inbound.set(`${t}|${pk}`, at); }
+  async getLastInbound(t: string, a: string, pk: string) { return this.inbound.get(`${t}|${a}|${pk}`) ?? null; }
+  async setLastInbound(t: string, a: string, pk: string, at: Date) {
+    const k = `${t}|${a}|${pk}`;
+    const cur = this.inbound.get(k);
+    if (!cur || cur.getTime() < at.getTime()) this.inbound.set(k, at);
+  }
+  private removed = new Map<string, "restricted" | "banned">();
+  async getRemovedStatus(a: string) { return this.removed.get(a) ?? null; }
+  async setRemovedStatus(a: string, st: "restricted" | "banned") { this.removed.set(a, st); }
   async incrHealth(a: string, d: string, f: HealthField) { const k = `h|${a}|${d}|${f}`; this.counters.set(k, (this.counters.get(k) ?? 0) + 1); }
   async getHealth(a: string, d: string) {
     const h = emptyHealth();
@@ -216,11 +232,25 @@ export class RedisStore implements Store {
   }
   async getSticky(t: string, b: string, pk: string) { return this.r.get(this.k("sticky", t, b, pk)); }
   async setSticky(t: string, b: string, pk: string, a: string) { await this.r.set(this.k("sticky", t, b, pk), a, "EX", 90 * DAY_S); }
-  async getLastInbound(t: string, pk: string) {
-    const v = await this.r.get(this.k("inbound", t, pk));
+  async getLastInbound(t: string, a: string, pk: string) {
+    const v = await this.r.get(this.k("inbound", t, a, pk));
     return v ? new Date(Number(v)) : null;
   }
-  async setLastInbound(t: string, pk: string, at: Date) { await this.r.set(this.k("inbound", t, pk), String(at.getTime()), "EX", 2 * DAY_S); }
+  async setLastInbound(t: string, a: string, pk: string, at: Date) {
+    // max atomico: mensagem antiga entregue fora de ordem nao encurta a janela (W-10)
+    await this.r.eval(
+      "local v = redis.call('GET', KEYS[1]); if (not v) or tonumber(v) < tonumber(ARGV[1]) then redis.call('SET', KEYS[1], ARGV[1], 'EX', ARGV[2]) end; return 1",
+      1,
+      this.k("inbound", t, a, pk),
+      String(at.getTime()),
+      String(2 * DAY_S),
+    );
+  }
+  async getRemovedStatus(a: string) {
+    const v = await this.r.get(this.k("removed", a));
+    return v === "restricted" || v === "banned" ? v : null;
+  }
+  async setRemovedStatus(a: string, st: "restricted" | "banned") { await this.r.set(this.k("removed", a), st, "EX", 90 * DAY_S); }
   async markSeen(key: string) { return (await this.r.set(this.k("seen", key), "1", "EX", 7 * DAY_S, "NX")) === "OK"; }
   async incrHealth(a: string, d: string, f: HealthField) {
     const key = this.k("health", a, d);

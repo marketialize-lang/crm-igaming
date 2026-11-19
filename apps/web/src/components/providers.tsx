@@ -139,6 +139,33 @@ export function AppProvider({ children }: { children: ReactNode }) {
           }, 4000);
       }
       if (msg.type === "event.ingested") qc.invalidateQueries({ queryKey: ["events", msg.brandId] });
+      // Fase 2: WhatsApp e "Pausar tudo" ao vivo
+      switch (msg.type) {
+        case "wa.inbound":
+          qc.invalidateQueries({ queryKey: ["conversations"] });
+          qc.invalidateQueries({ queryKey: ["messages", msg.conversationId] });
+          qc.invalidateQueries({ queryKey: ["player-conversation"] });
+          break;
+        case "wa.message_status":
+          qc.invalidateQueries({ queryKey: ["messages"] });
+          break;
+        case "wa.opt_out":
+        case "wa.opt_in_request":
+          qc.invalidateQueries({ queryKey: ["conversations"] });
+          break;
+        case "wa.account":
+          qc.invalidateQueries({ queryKey: ["wa-accounts"] });
+          break;
+        case "wa.qr":
+          // so chega para quem tem settings.manage (sala manage:*); fica so na memoria do navegador
+          qc.setQueryData(["wa-qr", msg.accountId], { image: null, text: msg.qr, expiresAt: msg.expiresAt });
+          break;
+        case "automation.paused":
+        case "automation.resumed":
+          qc.invalidateQueries({ queryKey: ["automation"] });
+          qc.invalidateQueries({ queryKey: ["brands"] });
+          break;
+      }
     });
     return () => {
       unsub();

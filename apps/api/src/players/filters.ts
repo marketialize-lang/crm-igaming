@@ -7,6 +7,7 @@ const filtersSchema = z.object({
   temperature: z.array(z.enum(TEMPERATURES)).optional(),
   source: z.enum(["influencer", "ad", "organic", "unknown"]).optional(),
   influencerId: z.string().max(128).optional(),
+  refSub: z.string().max(128).optional(),
   assigneeId: z.string().uuid().optional(),
   country: z.string().length(2).optional(),
   q: z.string().max(200).optional(),
@@ -16,13 +17,17 @@ const filtersSchema = z.object({
   tags: z.array(z.string().max(64)).optional(),
 });
 
+/** Filtros da API: os do shared + `refSub` (sub-ID do link do influenciador; pedido ao shared). */
+export type ApiPlayerFilters = PlayerFilters & { refSub?: string };
+
 /** Query string -> PlayerFilters (aceita listas por virgula ou repetidas). brandId "all" = todas. */
-export function parseFilters(q: Record<string, unknown>): PlayerFilters {
+export function parseFilters(q: Record<string, unknown>): ApiPlayerFilters {
   const raw = {
     brandId: q.brandId && q.brandId !== "all" ? String(q.brandId) : undefined,
     temperature: toArray(q.temperature),
     source: q.source ? String(q.source) : undefined,
     influencerId: q.influencerId ? String(q.influencerId) : undefined,
+    refSub: q.refSub ? String(q.refSub) : undefined,
     assigneeId: q.assigneeId ? String(q.assigneeId) : undefined,
     country: q.country ? String(q.country) : undefined,
     q: q.q ? String(q.q) : undefined,

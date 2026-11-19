@@ -123,6 +123,8 @@ export function evaluateCpa(player: CpaPlayer, params: CpaParams, ctx: CpaContex
   if (f && ms(f.abertoEm) <= asOf) {
     const decidido = f.decisao && f.decididoEm && ms(f.decididoEm) <= asOf;
     if (!decidido) return { ...q, status: "em_revisao", motivo: "sinal de fraude aberto" };
+    // C-6: fraude descartada — o CPA so ficou liberado (conhecido) na decisao; se ela vier depois do fechamento, vira ajuste
+    if (f.decisao === "descartar") q.conhecidoEm = maxIso(q.conhecidoEm, f.decididoEm!);
   }
 
   return { ...q, status: asOfDay >= aprovavelEm ? "aprovavel" : "em_carencia" };

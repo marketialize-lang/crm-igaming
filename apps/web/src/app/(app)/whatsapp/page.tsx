@@ -10,6 +10,7 @@ import { Modal, PageTitle, Skeleton, Toggle } from "@/components/ui";
 import { Field, Pill, QueryError, ReadOnlyNote, Stat, previewText, useBrandFilter, type Tone } from "@/components/p2";
 import { dateTime, num, percent } from "@/lib/format";
 import { cn } from "@/lib/cn";
+import { QrImage } from "@/components/qr";
 
 const RISK_TERMS_VERSION = "qr-2026-11";
 
@@ -182,7 +183,9 @@ function QrBox({ accountId }: { accountId: string }) {
   return (
     <div className="flex items-center gap-4 rounded-2xl border border-yellow-500/30 bg-yellow-500/5 p-3">
       <div className="flex h-28 w-28 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-white">
-        {q.data?.image ? (
+        {q.data?.text ? (
+          <QrImage text={q.data.text} alt={t("scanAlt")} className="h-full w-full" />
+        ) : q.data?.image ? (
           // eslint-disable-next-line @next/next/no-img-element
           <img src={q.data.image} alt={t("scanAlt")} className="h-full w-full" />
         ) : (

@@ -4,7 +4,7 @@ import { useTranslations } from "next-intl";
 import { useEffect, useRef, useState } from "react";
 import { Bot, Check, CheckCheck, Clock, Lock, LogOut, SendHorizontal } from "lucide-react";
 import { MANDATORY_OPT_OUT_KEYWORDS } from "@crm/shared/browser";
-import { ds, type Conversation, type ConversationMessage } from "@/lib/data";
+import { ds, ApiRequestError, type Conversation, type ConversationMessage } from "@/lib/data";
 import { useApp } from "./providers";
 import { dateTime } from "@/lib/format";
 import { cn } from "@/lib/cn";
@@ -34,6 +34,13 @@ export function ChatThread({ conversation, className }: { conversation: Conversa
   useEffect(() => {
     end.current?.scrollIntoView({ block: "end" });
   }, [q.data?.length]);
+  // Abriu a conversa = lida (zera o contador da caixa de entrada).
+  useEffect(() => {
+    if (!conversation.unread) return;
+    ds.markConversationRead(conversation.id)
+      .then(() => qc.invalidateQueries({ queryKey: ["conversations"] }))
+      .catch(() => undefined);
+  }, [conversation.id, conversation.unread, qc]);
 
   async function send(e: React.FormEvent) {
     e.preventDefault();
@@ -47,7 +54,9 @@ export function ChatThread({ conversation, className }: { conversation: Conversa
       qc.invalidateQueries({ queryKey: ["messages", conversation.id] });
       qc.invalidateQueries({ queryKey: ["conversations"] });
     } catch (err) {
-      setError(err instanceof Error ? err.message : String(err));
+      // Erros conhecidos da API com texto traduzido (ex.: fora da janela de 24h).
+      if (err instanceof ApiRequestError && t.has(`errors.${err.code}`)) setError(t(`errors.${err.code}`));
+      else setError(err instanceof Error ? err.message : String(err));
     } finally {
       setBusy(false);
     }

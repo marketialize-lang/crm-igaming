@@ -21,6 +21,11 @@ export interface ProcessedEvent {
   fresh: boolean;
   transactionId: string | null;
   occurredAt: Date;
+  /** Fase 3 (Pixel): id bruto, event_id do contrato, recebimento e historico. */
+  rawId?: string;
+  eventId?: string;
+  receivedAt?: Date;
+  historical?: boolean;
 }
 
 export interface ProcessOutcome {
@@ -67,7 +72,10 @@ export class ProcessorService {
         return {
           tenantId, brandId: raw.brand_id, playerId, created, recompute,
           eventType: ev.type, fresh, transactionId: (ev as any).transaction_id ?? null,
-          events: [{ type: ev.type, fresh, transactionId: (ev as any).transaction_id ?? null, occurredAt: new Date(ev.occurred_at) }],
+          events: [{
+            type: ev.type, fresh, transactionId: (ev as any).transaction_id ?? null, occurredAt: new Date(ev.occurred_at),
+            rawId: String(raw.id), eventId: raw.event_id ?? ev.event_id, receivedAt: new Date(raw.received_at), historical: !!raw.historical,
+          }],
         };
       });
     } catch (err) {
@@ -102,7 +110,10 @@ export class ProcessorService {
       for (const raw of pending) {
         const ev = raw.payload as Ev;
         await this.apply(tx, tenantId, first.brand_id, playerId, ev, settings);
-        events.push({ type: ev.type, fresh: raw.fresh && !raw.historical, transactionId: (ev as any).transaction_id ?? null, occurredAt: new Date(ev.occurred_at) });
+        events.push({
+          type: ev.type, fresh: raw.fresh && !raw.historical, transactionId: (ev as any).transaction_id ?? null, occurredAt: new Date(ev.occurred_at),
+          rawId: String(raw.id), eventId: raw.event_id ?? ev.event_id, receivedAt: new Date(raw.received_at), historical: !!raw.historical,
+        });
       }
       const recompute = await this.stats.recompute(tx, playerId, settings);
       await tx.execute(sql`update events_raw set status = 'processed', processed_at = now(), error = null

@@ -4,7 +4,9 @@
  *   GET  /health                         saude do processo (publico, sem dados)
  *   GET  /webhooks/meta                  verificacao do webhook (hub.challenge) — token comparado em tempo constante
  *   POST /webhooks/meta                  eventos da Cloud API — assinatura X-Hub-Signature-256 conferida no CORPO BRUTO,
- *                                        antes de qualquer parse; sem segredo configurado => recusa tudo (falha fechado)
+ *                                        antes de qualquer parse; sem segredo configurado => recusa tudo (falha fechado).
+ *                                        Cada segredo so autoriza as contas do proprio app (W-1): corpo que cita
+ *                                        numero/WABA de conta de outro app => 401, nada e aplicado.
  *   POST /plugins/:nome/events           eventos de plugins (HMAC com timestamp, mesmo esquema do contrato v1)
  *   GET  /internal/health                saude dos numeros (Authorization: Bearer GATEWAY_INTERNAL_TOKEN) — so rede interna
  *
@@ -73,20 +75,32 @@ function send(res: ServerResponse, status: number, body: unknown, contentType = 
   res.end(payload);
 }
 
-/** Segredos candidatos para conferir a assinatura da Meta: o global + os segredos por conta (Cloud). */
-async function metaSecrets(d: HttpDeps): Promise<string[]> {
-  const out = new Set<string>();
-  if (d.metaAppSecret) out.add(d.metaAppSecret);
-  for (const a of await d.listAccounts()) {
-    if (a.provider === "cloud" && a.cloud?.appSecretEnc) {
+/**
+ * Segredos que podem assinar o webhook da Meta, cada um com as contas que ele AUTORIZA (W-1):
+ *  - segredo por conta (`cloud.appSecretEnc`): so as contas que usam esse mesmo segredo (o app daquele dono);
+ *  - META_APP_SECRET global: so as contas Cloud SEM `appSecretEnc` (as que usam o app do operador da instalacao).
+ * Uma assinatura valida com o segredo do app do dono T2 nunca autoriza eventos das contas do dono T1.
+ */
+export async function metaSecrets(d: Pick<HttpDeps, "metaAppSecret" | "listAccounts" | "decrypt">, accounts?: AccountConfig[]): Promise<Map<string, Set<string>>> {
+  const out = new Map<string, Set<string>>();
+  const add = (secret: string, accountId: string | null) => {
+    if (!secret) return;
+    const set = out.get(secret) ?? new Set<string>();
+    if (accountId) set.add(accountId);
+    out.set(secret, set);
+  };
+  if (d.metaAppSecret) add(d.metaAppSecret, null);
+  for (const a of accounts ?? (await d.listAccounts())) {
+    if (a.provider !== "cloud" || !a.cloud) continue;
+    if (a.cloud.appSecretEnc) {
       try {
-        out.add(d.decrypt(a.cloud.appSecretEnc));
+        add(d.decrypt(a.cloud.appSecretEnc), a.id);
       } catch {
-        /* segredo ilegivel: ignora */
+        /* segredo ilegivel: a conta nao recebe webhook ate o segredo ser regravado */
       }
-    }
+    } else if (d.metaAppSecret) add(d.metaAppSecret, a.id);
   }
-  return [...out];
+  return out;
 }
 
 export function createHttpHandler(d: HttpDeps) {
@@ -112,27 +126,42 @@ export function createHttpHandler(d: HttpDeps) {
         if (req.method === "POST") {
           const raw = await readBody(req);
           const header = req.headers["x-hub-signature-256"] as string | undefined;
-          const secrets = await metaSecrets(d);
-          if (!secrets.length) {
+          const accounts = await d.listAccounts();
+          const secrets = await metaSecrets(d, accounts);
+          if (!secrets.size) {
             d.log("webhook da Meta recusado: nenhum segredo configurado (META_APP_SECRET)");
             return send(res, 503, { error: "webhook nao configurado" });
           }
-          if (!secrets.some((s) => verifyMetaSignature(s, raw, header))) return send(res, 401, { error: "assinatura invalida" });
+          // Contas autorizadas = uniao das contas de TODOS os segredos que validam a assinatura (o mesmo app pode servir varias contas).
+          const allowed = new Set<string>();
+          let valid = false;
+          for (const [secret, ids] of secrets) {
+            if (!verifyMetaSignature(secret, raw, header)) continue;
+            valid = true;
+            for (const id of ids) allowed.add(id);
+          }
+          if (!valid) return send(res, 401, { error: "assinatura invalida" });
           let body: unknown;
           try {
             body = JSON.parse(raw.toString("utf8"));
           } catch {
             return send(res, 400, { error: "json invalido" });
           }
-          const accounts = await d.listAccounts();
-          const byPhoneId = new Map(accounts.filter((a) => a.cloud).map((a) => [a.cloud!.phoneNumberId, a.id]));
-          const byDisplay = new Map(accounts.filter((a) => a.provider === "cloud").map((a) => [a.phoneNumber, a.id]));
+          const cloud = accounts.filter((a) => a.provider === "cloud" && a.cloud);
+          const byPhoneId = new Map(cloud.map((a) => [a.cloud!.phoneNumberId, a.id]));
+          const byDisplay = new Map(cloud.map((a) => [a.phoneNumber, a.id]));
           const events = parseCloudWebhook(
             body,
             (pid) => byPhoneId.get(pid) ?? null,
-            (waba) => accounts.filter((a) => a.cloud?.wabaId === waba).map((a) => a.id),
+            (waba) => cloud.filter((a) => a.cloud!.wabaId === waba).map((a) => a.id),
             (display) => byDisplay.get(display) ?? null,
           );
+          // W-1: o corpo cita numero/WABA de uma conta que o app que assinou nao autoriza => corpo forjado (ou app trocado). Recusa TUDO.
+          const foreign = events.filter((e) => !allowed.has(e.accountId));
+          if (foreign.length) {
+            d.log("webhook da Meta recusado: corpo cita conta de outro app (segredo nao autoriza)", { accounts: [...new Set(foreign.map((e) => e.accountId))].slice(0, 10) });
+            return send(res, 401, { error: "assinatura nao autoriza estas contas" });
+          }
           await d.onProviderEvents(events);
           return send(res, 200, { ok: true });
         }

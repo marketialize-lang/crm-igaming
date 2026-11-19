@@ -16,7 +16,8 @@ export class RedirectController {
   @SkipThrottle()
   @Get(":code")
   async go(@Param("code") code: string, @Req() req: Request, @Res() res: Response): Promise<void> {
-    const target = await this.links.click(code, req.ip, req.headers["user-agent"]);
+    const cf = req.headers["cf-ipcountry"];
+    const target = await this.links.click(code, req.ip, req.headers["user-agent"], typeof cf === "string" ? cf.toUpperCase() : undefined);
     res.setHeader("Cache-Control", "no-store");
     res.setHeader("Referrer-Policy", "no-referrer");
     if (!target) {

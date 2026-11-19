@@ -711,7 +711,7 @@ function ensureSeed() {
 
 export const mockSource: DataSource = {
   mode: "mock",
-  async login(email, password) {
+  async login(email, password, _totp) {
     ensureSeed();
     await wait(300);
     if (!email.includes("@") || password.length < 4) throw new ApiRequestError(401, "invalid_credentials", "Credenciais inválidas");

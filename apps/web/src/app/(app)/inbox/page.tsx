@@ -74,7 +74,7 @@ export default function InboxPage() {
                     <span className="ml-auto shrink-0 text-[10px] text-muted">{dateTime(c.lastMessageAt, locale).split(" ").pop()}</span>
                   </div>
                   <div className="flex items-center gap-2">
-                    <span className={cn("truncate text-xs", c.unread ? "text-white" : "text-muted")}>{c.lastText}</span>
+                    <span className={cn("truncate text-xs", c.unread ? "text-white" : "text-muted")}>{c.lastText ?? c.phoneMasked ?? ""}</span>
                     {c.unread > 0 && <span className="ml-auto flex h-5 min-w-5 shrink-0 items-center justify-center rounded-full bg-accent px-1.5 text-[10px] font-bold text-black">{c.unread}</span>}
                   </div>
                   <div className="mt-1 flex flex-wrap items-center gap-1">

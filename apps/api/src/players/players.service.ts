@@ -64,7 +64,8 @@ export function rowToCard(r: Row, now: Date = clockNow()): PlayerCard {
     source: {
       type: (r.source_type ?? "unknown") as PlayerCard["source"]["type"],
       label: r.source_label ?? null,
-      influencerId: r.source_type === "influencer" ? r.ref_id : null,
+      // id do cadastro do influenciador quando ligado; senao o ref_id recebido (influenciador ainda nao cadastrado)
+      influencerId: r.influencer_id ?? (r.source_type === "influencer" ? r.ref_id : null),
     },
     assignee: r.assignee_id ? { id: r.assignee_id, name: r.assignee_name } : null,
     tags: r.tags ?? [],
@@ -74,7 +75,7 @@ export function rowToCard(r: Row, now: Date = clockNow()): PlayerCard {
 }
 
 /** Filtros -> WHERE. Sempre restringe as casas permitidas ao usuario (alem do RLS por tenant). */
-export function buildWhere(user: SessionUser, f: PlayerFilters, extra: SQL[] = []): SQL {
+export function buildWhere(user: SessionUser, f: PlayerFilters & { refSub?: string }, extra: SQL[] = []): SQL {
   const conds: SQL[] = [...extra];
   if (f.brandId) {
     if (!allowedBrand(user, f.brandId)) throw forbidden("sem acesso a esta casa");
@@ -84,7 +85,12 @@ export function buildWhere(user: SessionUser, f: PlayerFilters, extra: SQL[] = [
   }
   if (f.temperature?.length) conds.push(sql`p.temperature = any(${arr(f.temperature)}::text[])`);
   if (f.source) conds.push(sql`p.source_type = ${f.source}`);
-  if (f.influencerId) conds.push(sql`p.source_type = 'influencer' and p.ref_id = ${f.influencerId}`);
+  if (f.influencerId) {
+    // id do cadastro (uuid) ou o ref_id (compatibilidade / influenciador ainda nao cadastrado)
+    if (/^[0-9a-f-]{36}$/i.test(f.influencerId)) conds.push(sql`p.influencer_id = ${f.influencerId}`);
+    else conds.push(sql`p.source_type = 'influencer' and lower(p.ref_id) = lower(${f.influencerId})`);
+  }
+  if (f.refSub) conds.push(sql`p.ref_sub = ${f.refSub}`);
   if (f.assigneeId) conds.push(sql`p.assignee_id = ${f.assigneeId}`);
   if (f.country) conds.push(sql`p.country = ${f.country.toUpperCase()}`);
   if (f.q) {

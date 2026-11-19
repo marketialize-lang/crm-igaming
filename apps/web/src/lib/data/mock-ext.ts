@@ -21,6 +21,7 @@ import {
   type TeamKind,
   type WaAccount,
   PREMIUM_MODULES,
+  type VendorTrial,
 } from "./types";
 
 type Ext = Pick<
@@ -57,6 +58,17 @@ type Ext = Pick<
   | "listTeams"
   | "updateTeam"
   | "transferPortfolio"
+  | "createTeam"
+  | "setTeamMembers"
+  | "listAgents"
+  | "markConversationRead"
+  | "twoFactorSetup"
+  | "twoFactorEnable"
+  | "twoFactorDisable"
+  | "vendorTrials"
+  | "vendorExtendTrial"
+  | "vendorPurgeTrial"
+  | "vendorLeadsCsv"
 >;
 
 export interface MockCtx {
@@ -163,7 +175,7 @@ const TEMPLATES: MessageTemplate[] = [
       en: "Hi {nome}! Welcome to {casa}. Your first-deposit bonus is waiting: {bonus}. Use code {codigo_bonus}.",
       "zh-CN": "{nome}您好!欢迎来到{casa}。您的首充彩金已备好:{bonus},优惠码 {codigo_bonus}。",
     },
-    media: { type: "image", url: "https://picsum.photos/seed/welcome/600/300" }, buttons: [{ type: "url", text: "Depositar", url: "{link}" }], updatedAt: iso(Date.now() - 9 * DAY),
+    media: { type: "image", url: "https://picsum.photos/seed/welcome/600/300" }, updatedAt: iso(Date.now() - 9 * DAY),
   },
   {
     id: "tpl_pending", brandId: null, name: "deposito_pendente", category: "utility", status: "approved",
@@ -172,7 +184,7 @@ const TEMPLATES: MessageTemplate[] = [
       en: "{nome}, your deposit is still pending. Need help finishing it? Just reply here.",
       "zh-CN": "{nome},您的充值订单尚未完成。需要帮助吗?直接回复即可。",
     },
-    media: null, buttons: [], updatedAt: iso(Date.now() - 6 * DAY),
+    media: null, updatedAt: iso(Date.now() - 6 * DAY),
   },
   {
     id: "tpl_miss", brandId: null, name: "sentimos_sua_falta", category: "marketing", status: "approved",
@@ -181,17 +193,17 @@ const TEMPLATES: MessageTemplate[] = [
       en: "{nome}, it's been {dias_sem_depositar} days. We saved {bonus} for your comeback.",
       "zh-CN": "{nome},您已经 {dias_sem_depositar} 天没来了,我们为您准备了 {bonus}。",
     },
-    media: null, buttons: [{ type: "url", text: "Voltar", url: "{link}" }], updatedAt: iso(Date.now() - 3 * DAY),
+    media: null, updatedAt: iso(Date.now() - 3 * DAY),
   },
   {
     id: "tpl_second", brandId: null, name: "segundo_deposito", category: "marketing", status: "pending",
     bodies: { "pt-BR": "{nome}, o 2º depósito tem {bonus} hoje. Código {codigo_bonus}.", en: "{nome}, your 2nd deposit gets {bonus} today. Code {codigo_bonus}." },
-    media: null, buttons: [], updatedAt: iso(Date.now() - DAY),
+    media: null, updatedAt: iso(Date.now() - DAY),
   },
   {
     id: "tpl_paid", brandId: null, name: "saque_pago", category: "utility", status: "local",
     bodies: { "pt-BR": "{nome}, seu saque foi pago. Obrigado por jogar na {casa}!", en: "{nome}, your withdrawal has been paid. Thanks for playing at {casa}!", "zh-CN": "{nome},您的出款已到账,感谢您选择{casa}!" },
-    media: null, buttons: [], updatedAt: iso(Date.now() - 2 * HOUR),
+    media: null, updatedAt: iso(Date.now() - 2 * HOUR),
   },
 ];
 
@@ -208,24 +220,68 @@ function seedBonuses(brands: Brand[]): Bonus[] {
 }
 
 // ---------- reguas ----------
+const L = (pt: string, en: string, zh: string) => ({ "pt-BR": pt, en, "zh-CN": zh });
 const LIBRARY: JourneyTemplate[] = [
-  { key: "pending_deposit", trigger: { type: "deposit_pending" }, steps: [{ kind: "wait", minutes: 10 }, { kind: "condition", check: "deposited" }, { kind: "send", templateId: "tpl_pending", bonusId: null }] },
-  { key: "welcome", trigger: { type: "registered_no_deposit" }, steps: [{ kind: "wait", minutes: 10 }, { kind: "send", templateId: "tpl_welcome" }, { kind: "wait", minutes: 1440 }, { kind: "condition", check: "deposited" }, { kind: "assign", team: "conversion" }] },
-  { key: "second_deposit", trigger: { type: "first_deposit" }, steps: [{ kind: "wait", minutes: 2880 }, { kind: "condition", check: "deposited" }, { kind: "send", templateId: "tpl_second" }] },
-  { key: "warm", trigger: { type: "temperature_changed", value: "morno" }, steps: [{ kind: "send", templateId: "tpl_miss" }, { kind: "wait", minutes: 4320 }, { kind: "condition", check: "still_temperature", value: "morno" }, { kind: "task", text: "Ligar para o jogador" }] },
-  { key: "cold", trigger: { type: "temperature_changed", value: "frio" }, steps: [{ kind: "send", templateId: "tpl_miss" }, { kind: "tag", tag: "resgate" }] },
-  { key: "on_fire", trigger: { type: "temperature_changed", value: "pegando_fogo" }, steps: [{ kind: "assign", team: "retention" }, { kind: "task", text: "Atendimento VIP" }] },
-  { key: "overdue", trigger: { type: "rhythm_overdue" }, steps: [{ kind: "wait", minutes: 60 }, { kind: "send", templateId: "tpl_miss" }] },
-  { key: "withdrawal_paid", trigger: { type: "withdrawal_paid" }, steps: [{ kind: "send", templateId: "tpl_paid" }] },
+  {
+    key: "boas_vindas_sem_deposito",
+    name: L("Boas-vindas: cadastrou e não depositou", "Welcome: registered, no deposit", "欢迎：注册未充值"),
+    description: L("10 min depois do cadastro, mensagem de boas-vindas; se em 24h não depositar, oferta de 1º depósito.", "10 min after sign-up a welcome message; if no deposit in 24h, a first-deposit offer.", "注册 10 分钟后发送欢迎消息；24 小时内未首充则发送首充优惠。"),
+    definition: { trigger: { type: "cadastro" }, steps: [
+      { type: "esperar", minutes: 10 }, { type: "condicao", check: { type: "sem_deposito_desde_entrada" } },
+      { type: "mensagem", body: L("Oi {nome}, seja bem-vindo! Qualquer dúvida para fazer seu primeiro depósito, é só responder aqui.", "Hi {nome}, welcome! If you need help with your first deposit, just reply here.", "{nome} 您好，欢迎加入！首充有任何问题，直接回复即可。") },
+      { type: "esperar", minutes: 1440 }, { type: "condicao", check: { type: "sem_deposito_desde_entrada" } },
+      { type: "mensagem", body: L("{nome}, seu bônus de 1º depósito está esperando: {bonus}. Código {codigo_bonus}.", "{nome}, your first-deposit bonus is waiting: {bonus}. Code {codigo_bonus}.", "{nome}，您的首充彩金已备好：{bonus}，优惠码 {codigo_bonus}。") },
+      { type: "atribuir", mode: "roleta", queue: "conversao" },
+    ] },
+  },
+  {
+    key: "deposito_pendente",
+    name: L("Depósito pendente", "Pending deposit", "待支付订单"),
+    description: L("10 min depois de um depósito que não foi pago, oferece ajuda (sem bônus).", "10 min after an unpaid deposit, offers help (no bonus).", "订单未支付 10 分钟后主动提供帮助（不送彩金）。"),
+    definition: { trigger: { type: "deposito_iniciado" }, steps: [
+      { type: "esperar", minutes: 10 }, { type: "condicao", check: { type: "deposito_pendente" } },
+      { type: "mensagem", body: L("{nome}, vimos que seu depósito ficou pendente. Precisa de ajuda? É só responder.", "{nome}, your deposit is still pending. Need help? Just reply.", "{nome}，您的充值订单尚未完成，需要帮助吗？直接回复即可。"), informational: true },
+    ] },
+  },
+  {
+    key: "segundo_deposito",
+    name: L("Segundo depósito", "Second deposit", "二充"),
+    description: L("Dois dias após o 1º depósito, incentiva o 2º — onde mais jogadores se perdem.", "Two days after the first deposit, encourages the second.", "首充两天后鼓励二充。"),
+    definition: { trigger: { type: "primeiro_deposito" }, steps: [
+      { type: "esperar", minutes: 2880 }, { type: "condicao", check: { type: "depositos_no_maximo", n: 1 } },
+      { type: "mensagem", body: L("{nome}, o 2º depósito hoje tem {bonus}.", "{nome}, your 2nd deposit today gets {bonus}.", "{nome}，今天二充可享 {bonus}。") },
+    ] },
+  },
+  {
+    key: "esfriando",
+    name: L("Esfriando (morno/frio)", "Cooling down (warm/cold)", "降温（温/冷）"),
+    description: L("Quando o jogador esfria, oferta de volta e tarefa de ligação se nada mudar em 3 dias.", "When a player cools down, a comeback offer and a call task if nothing changes in 3 days.", "会员降温时发送回归优惠，3 天无变化则创建电话任务。"),
+    definition: { trigger: { type: "temperatura", to: ["morno", "frio"] }, steps: [
+      { type: "mensagem", body: L("{nome}, faz {dias_sem_depositar} dias que você não aparece. Separamos {bonus} para a sua volta.", "{nome}, it's been {dias_sem_depositar} days. We saved {bonus} for your comeback.", "{nome}，您已经 {dias_sem_depositar} 天没来了，我们为您准备了 {bonus}。") },
+      { type: "esperar", minutes: 4320 }, { type: "condicao", check: { type: "temperatura_em", values: ["morno", "frio"] } },
+      { type: "tarefa", title: "Ligar para o jogador" }, { type: "tag", add: ["resgate"] },
+    ] },
+  },
+  {
+    key: "fora_do_ritmo",
+    name: L("Fora do ritmo", "Off rhythm", "超出充值节奏"),
+    description: L("Quando passa do intervalo de sempre entre depósitos, lembra com uma oferta.", "When the player passes their usual time between deposits, a reminder with an offer.", "超过平时的充值间隔时，用优惠提醒。"),
+    definition: { trigger: { type: "ritmo_atrasado" }, steps: [{ type: "esperar", minutes: 60 }, { type: "mensagem", body: L("{nome}, sentimos sua falta! Hoje tem {bonus}.", "{nome}, we miss you! Today: {bonus}.", "{nome}，想您了！今天有 {bonus}。") }] },
+  },
+  {
+    key: "saque_pago",
+    name: L("Saque pago", "Withdrawal paid", "出款成功"),
+    description: L("Avisa que o saque caiu: aumenta a confiança e o redepósito.", "Confirms the withdrawal landed: builds trust and redeposits.", "通知出款到账：提升信任和复充。"),
+    definition: { trigger: { type: "saque_pago" }, steps: [{ type: "mensagem", body: L("{nome}, seu saque foi pago. Obrigado por jogar na {casa}!", "{nome}, your withdrawal has been paid. Thanks for playing at {casa}!", "{nome}，您的出款已到账，感谢您选择{casa}！"), informational: true }] },
+  },
 ];
-const withIds = (steps: JourneyTemplate["steps"]) => steps.map((s) => ({ ...s, id: id("st") })) as Journey["steps"];
 
 function seedJourneys(brands: Brand[], by: string): Journey[] {
   const b = brands[0]!;
   return LIBRARY.slice(0, 5).map((l, i) => ({
-    id: id("jr"), brandId: b.id, name: l.key, status: i === 4 ? "paused" : "active", trigger: l.trigger, steps: withIds(l.steps), version: 1 + (i % 3),
+    id: id("jr"), brandId: b.id, name: l.name["pt-BR"]!, status: i === 4 ? "paused" : "active", definition: structuredClone(l.definition), version: 1 + (i % 3),
     versions: Array.from({ length: 1 + (i % 3) }, (_, v) => ({ version: v + 1, at: iso(Date.now() - (10 - v * 3) * DAY), by })),
-    stats: { entered: 2400 - i * 380, converted: 520 - i * 70, revenueBase: String(14200 - i * 2100) }, libraryKey: l.key, updatedAt: iso(Date.now() - i * DAY),
+    stats: { entered: 2400 - i * 380, running: 120 - i * 15, completed: 1800 - i * 300, converted: 520 - i * 70, revenueBase: String(14200 - i * 2100) }, libraryKey: l.key, updatedAt: iso(Date.now() - i * DAY),
   }));
 }
 
@@ -234,9 +290,9 @@ function seedCampaigns(brands: Brand[]): Campaign[] {
   const b = brands[0]!;
   return [
     { id: id("cp"), brandId: b.id, name: "Resgate Frio · Black Friday", status: "done", audience: { temperatures: ["frio"], size: 1820 }, templateId: "tpl_miss", bonusId: null, controlPct: 10, scheduledAt: iso(Date.now() - 4 * DAY), createdAt: iso(Date.now() - 5 * DAY),
-      report: { targeted: 1638, control: 182, sent: 1638, delivered: 1590, read: 1102, clicked: 388, deposited: 214, depositedControlPct: 4.4, revenueBase: "12940.50", bonusCostBase: "1820.00", upliftPct: 198 } },
+      report: { targeted: 1638, control: 182, sent: 1612, delivered: 1590, read: 1102, clicked: 388, deposited: 214, depositedTestPct: 13.1, depositedControlPct: 4.4, revenueBase: "12940.50", upliftPp: 8.7, incrementalBase: "8590.20", windowDays: 7 } },
     { id: id("cp"), brandId: b.id, name: "Morno → 2º depósito", status: "running", audience: { temperatures: ["morno"], size: 640 }, templateId: "tpl_second", bonusId: null, controlPct: 10, scheduledAt: iso(Date.now() - 3 * HOUR), createdAt: iso(Date.now() - DAY),
-      report: { targeted: 576, control: 64, sent: 410, delivered: 398, read: 220, clicked: 61, deposited: 33, depositedControlPct: 3.1, revenueBase: "2210.00", bonusCostBase: "390.00", upliftPct: 85 } },
+      report: { targeted: 576, control: 64, sent: 410, delivered: 398, read: 220, clicked: 61, deposited: 33, depositedTestPct: 5.7, depositedControlPct: 3.1, revenueBase: "2210.00", upliftPp: 2.6, incrementalBase: "1003.40", windowDays: 7 } },
     { id: id("cp"), brandId: b.id, name: "Congelados · Ano Novo Chinês", status: "scheduled", audience: { temperatures: ["congelado"], size: 2300 }, templateId: "tpl_miss", bonusId: null, controlPct: 15, scheduledAt: iso(Date.now() + 5 * DAY), createdAt: iso(Date.now() - 2 * HOUR), report: null },
   ];
 }
@@ -245,12 +301,12 @@ function seedCampaigns(brands: Brand[]): Campaign[] {
 function seedTeams(brands: Brand[], agents: { id: string; name: string }[]): Team[] {
   const b = brands[0]!;
   return [
-    { id: id("tm"), kind: "conversion", name: "转化 · Conversão", routing: "by_language", queue: 37, convertedToday: 12, members: [
+    { id: id("tm"), kind: "conversion", name: "转化 · Conversão", routing: "round_robin", languages: ["pt-BR", "zh-CN", "en"], queue: 37, convertedToday: 12, members: [
       { id: agents[2]!.id, name: agents[2]!.name, languages: ["pt-BR", "es"], active: true, portfolio: 180, contactedToday: 42 },
       { id: "u_lin", name: "Lin", languages: ["zh-CN", "en"], active: true, portfolio: 150, contactedToday: 35 },
       { id: "u_priya", name: "Priya", languages: ["hi", "en"], active: false, portfolio: 90, contactedToday: 0 },
     ] },
-    { id: id("tm"), kind: "retention", name: "维护 · Manutenção", routing: "by_load", queue: 21, convertedToday: 18, members: [
+    { id: id("tm"), kind: "retention", name: "维护 · Manutenção", routing: "round_robin", languages: [], queue: 21, convertedToday: 18, members: [
       { id: agents[0]!.id, name: agents[0]!.name, languages: ["pt-BR", "en"], active: true, portfolio: 240, contactedToday: 28 },
       { id: agents[1]!.id, name: agents[1]!.name, languages: ["zh-CN", "en"], active: true, portfolio: 210, contactedToday: 31 },
     ] },
@@ -267,12 +323,12 @@ function seedConversations(cards: PlayerCard[], agents: { id: string; name: stri
     const conv: Conversation = {
       id: id("cv"), brandId: c.brandId, playerId: c.id, playerName: c.name, phoneMasked: c.phoneMasked, temperature: c.temperature, team,
       assignee: i % 4 === 3 ? null : agents[i % agents.length]!, accountLabel: "Oficial", lastMessageAt: iso(at), lastText: INBOUND[i % INBOUND.length]!, unread: i % 3 === 0 ? 1 + (i % 4) : 0, status: i > 22 ? "closed" : "open",
-      windowOpenUntil: iso(at + 24 * HOUR),
+      windowOpenUntil: iso(at + 24 * HOUR), optOut: INBOUND[i % INBOUND.length] === "SAIR",
     };
     convs.push(conv);
     msgs.set(conv.id, [
       { id: id("m"), direction: "out", text: "Oi! Bem-vindo, separamos um bônus para o seu 1º depósito 🎁", at: iso(at - 3 * HOUR), status: "read", author: null, auto: true },
-      { id: id("m"), direction: "in", text: conv.lastText, at: iso(at), status: null, author: null, auto: false },
+      { id: id("m"), direction: "in", text: conv.lastText!, at: iso(at), status: null, author: null, auto: false, optOut: conv.optOut },
     ]);
   });
   return { convs, msgs };
@@ -384,7 +440,6 @@ export function mockExtensions(ctx: MockCtx): Ext {
       if (!a) throw new ApiRequestError(404, "not_found", "Conta não encontrada");
       a.status = action === "connect" ? "pending" : "disconnected";
       qrSeed = Date.now();
-      return structuredClone(a);
     },
     async waQr(aid) {
       init();
@@ -444,14 +499,13 @@ export function mockExtensions(ctx: MockCtx): Ext {
       const existing = j.id ? journeys!.find((x) => x.id === j.id) : undefined;
       if (existing) {
         existing.name = j.name;
-        existing.trigger = j.trigger;
-        existing.steps = j.steps;
+        existing.definition = structuredClone(j.definition);
         existing.version += 1;
         existing.versions.push({ version: existing.version, at: new Date().toISOString(), by });
         existing.updatedAt = new Date().toISOString();
         return structuredClone(existing);
       }
-      const nj: Journey = { id: id("jr"), brandId: j.brandId, name: j.name, status: "draft", trigger: j.trigger, steps: j.steps, version: 1, versions: [{ version: 1, at: new Date().toISOString(), by }], stats: { entered: 0, converted: 0, revenueBase: "0" }, libraryKey: j.libraryKey ?? null, updatedAt: new Date().toISOString() };
+      const nj: Journey = { id: id("jr"), brandId: j.brandId, name: j.name, status: "draft", definition: structuredClone(j.definition), version: 1, versions: [{ version: 1, at: new Date().toISOString(), by }], stats: { entered: 0, running: 0, completed: 0, converted: 0, revenueBase: "0" }, libraryKey: j.libraryKey ?? null, updatedAt: new Date().toISOString() };
       journeys!.unshift(nj);
       return structuredClone(nj);
     },
@@ -524,9 +578,9 @@ export function mockExtensions(ctx: MockCtx): Ext {
       const card = c ? null : ctx.cards().find((x) => x.id === playerId);
       if (card) {
         const at = Date.parse(card.registeredAt ?? new Date().toISOString()) + 10 * 60_000;
-        c = { id: id("cv"), brandId: card.brandId, playerId: card.id, playerName: card.name, phoneMasked: card.phoneMasked, temperature: card.temperature, team: card.depositCount > 0 ? "retention" : "conversion", assignee: null, accountLabel: "Oficial", lastMessageAt: iso(at), lastText: "Oi! Bem-vindo, separamos um bônus para o seu 1º depósito 🎁", unread: 0, status: "open", windowOpenUntil: null };
+        c = { id: id("cv"), brandId: card.brandId, playerId: card.id, playerName: card.name, phoneMasked: card.phoneMasked, temperature: card.temperature, team: card.depositCount > 0 ? "retention" : "conversion", assignee: null, accountLabel: "Oficial", lastMessageAt: iso(at), lastText: "Oi! Bem-vindo, separamos um bônus para o seu 1º depósito 🎁", unread: 0, status: "open", windowOpenUntil: null, optOut: false };
         conv!.convs.push(c);
-        conv!.msgs.set(c.id, [{ id: id("m"), direction: "out", text: c.lastText, at: c.lastMessageAt, status: "read", author: null, auto: true }]);
+        conv!.msgs.set(c.id, [{ id: id("m"), direction: "out", text: c.lastText!, at: c.lastMessageAt, status: "read", author: null, auto: true }]);
       }
       return { conversation: c ? structuredClone(c) : null, messages: c ? structuredClone(conv!.msgs.get(c.id) ?? []) : [] };
     },
@@ -576,15 +630,111 @@ export function mockExtensions(ctx: MockCtx): Ext {
         const from = t.members.find((m) => m.id === fromUserId);
         const to = t.members.find((m) => m.id === toUserId);
         if (from && to) {
-          moved += from.portfolio;
-          to.portfolio += from.portfolio;
+          moved += from.portfolio ?? 0;
+          to.portfolio = (to.portfolio ?? 0) + (from.portfolio ?? 0);
           from.portfolio = 0;
         }
       }
       for (const c of conv!.convs) if (c.assignee?.id === fromUserId) c.assignee = ctx.agents.find((a) => a.id === toUserId) ?? c.assignee;
       return { moved };
     },
+    async createTeam(input) {
+      init();
+      ro();
+      const t: Team = { id: id("tm"), kind: input.kind, name: input.name, routing: "round_robin", languages: input.languages, members: [], queue: 0, convertedToday: 0 };
+      teams!.push(t);
+      return structuredClone(t);
+    },
+    async setTeamMembers(tid, userIds) {
+      init();
+      ro();
+      const t = teams!.find((x) => x.id === tid);
+      if (!t) throw new ApiRequestError(404, "not_found", "Equipe não encontrada");
+      const all = [...ctx.agents, { id: ctx.getMe().id, name: ctx.getMe().name }];
+      t.members = userIds.map((uid) => t.members.find((m) => m.id === uid) ?? { id: uid, name: all.find((a) => a.id === uid)?.name ?? uid, languages: [], active: true, portfolio: 0, contactedToday: 0 });
+      return structuredClone(t);
+    },
+    async listAgents() {
+      init();
+      await wait(60);
+      const m = new Map<string, string>([[ctx.getMe().id, ctx.getMe().name]]);
+      ctx.agents.forEach((a) => m.set(a.id, a.name));
+      teams!.forEach((t) => t.members.forEach((x) => m.set(x.id, x.name)));
+      return [...m.entries()].map(([aid, name]) => ({ id: aid, name }));
+    },
+    async markConversationRead(cid) {
+      init();
+      const c = conv!.convs.find((x) => x.id === cid);
+      if (c) c.unread = 0;
+    },
+
+    // 2FA (demonstracao: qualquer codigo de 6 digitos vale)
+    async twoFactorSetup() {
+      await wait(200);
+      const secret = Array.from(crypto.getRandomValues(new Uint8Array(20)), (b) => "ABCDEFGHIJKLMNOPQRSTUVWXYZ234567"[b % 32]).join("");
+      return { secret, otpauthUrl: `otpauth://totp/CRM:${encodeURIComponent(ctx.getMe().email)}?secret=${secret}&issuer=CRM` };
+    },
+    async twoFactorEnable(code) {
+      await wait(300);
+      if (!/^\d{6}$/.test(code)) throw new ApiRequestError(400, "invalid_totp", "Código inválido");
+      ctx.setSession({ ...ctx.getMe(), twoFactorEnabled: true });
+      return { recoveryCodes: Array.from({ length: 8 }, () => Array.from(crypto.getRandomValues(new Uint8Array(5)), (b) => "abcdefghjkmnpqrstuvwxyz23456789"[b % 31]).join("") + "-" + Array.from(crypto.getRandomValues(new Uint8Array(5)), (b) => "abcdefghjkmnpqrstuvwxyz23456789"[b % 31]).join("")) };
+    },
+    async twoFactorDisable(password, code) {
+      await wait(300);
+      if (password.length < 4 || !/^\d{6}$/.test(code)) throw new ApiRequestError(400, "invalid_totp", "Senha ou código inválido");
+      ctx.setSession({ ...ctx.getMe(), twoFactorEnabled: false });
+    },
+
+    // vendedor
+    async vendorTrials() {
+      await wait();
+      return vendor.map((v) => ({ ...v }));
+    },
+    async vendorExtendTrial(tenantId, days) {
+      await wait(200);
+      const v = vendor.find((x) => x.tenantId === tenantId);
+      if (!v) throw new ApiRequestError(404, "not_found", "Teste não encontrado");
+      const base = Math.max(Date.now(), Date.parse(v.trialEndsAt));
+      v.trialEndsAt = iso(base + days * DAY);
+      v.purgeAfter = iso(base + (days + 7) * DAY);
+      v.extendedDays += days;
+      v.status = "active";
+      v.daysLeft = Math.ceil((Date.parse(v.trialEndsAt) - Date.now()) / DAY);
+      return { trialEndsAt: v.trialEndsAt };
+    },
+    async vendorPurgeTrial(tenantId) {
+      await wait(200);
+      const i = vendor.findIndex((x) => x.tenantId === tenantId);
+      if (i >= 0) vendor.splice(i, 1);
+    },
+    async vendorLeadsCsv() {
+      const head = "email,empresa,contato,pais,idioma,inicio,criado_em";
+      const lines = vendor.map((v) => [v.email, v.company, v.contactName, v.country, v.locale, v.starter, v.createdAt].join(","));
+      const blob = new Blob(["\ufeff" + [head, ...lines].join("\n")], { type: "text/csv;charset=utf-8" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "leads-testes.csv";
+      a.click();
+    },
   };
 }
+
+// Testes gratis de exemplo (painel do vendedor, so no mock).
+const vendor: VendorTrial[] = [
+  ["Golden Group", "Wei Zhang", "wei@golden.example", "PH", "zh-CN", "connect", 2, true, 18430],
+  ["Lucky Star Gaming", "Ravi Kumar", "ravi@luckystar.example", "IN", "en", "sample", 5, false, 150],
+  ["Bet Rio", "Ana Lima", "ana@betrio.example", "BR", "pt-BR", "connect", 6, true, 4210],
+  ["Manila Royal", "Joy Santos", "joy@manilaroyal.example", "PH", "en", "sample", 9, false, 150],
+  ["Dragon Asia", "Li Na", "lina@dragonasia.example", "HK", "zh-CN", "connect", 12, true, 52900],
+].map(([company, contactName, email, country, locale, starter, ago, real, players], i) => {
+  const created = Date.now() - (ago as number) * DAY;
+  const ends = created + 7 * DAY + (i === 3 ? 3 * DAY : 0);
+  return {
+    tenantId: `00000000-0000-4000-8000-00000000000${i + 1}`, company: company as string, contactName: contactName as string, email: email as string, country: country as string, locale: locale as string,
+    starter: starter as "sample" | "connect", createdAt: iso(created), trialEndsAt: iso(ends), purgeAfter: iso(ends + 7 * DAY), status: ends > Date.now() ? "active" : "expired",
+    daysLeft: Math.max(0, Math.ceil((ends - Date.now()) / DAY)), extendedDays: i === 3 ? 3 : 0, realBrandConnected: real as boolean, players: players as number,
+  };
+});
 
 export const TEMPERATURES_FOR_AUDIENCE: Temperature[] = ["novo", "pegando_fogo", "quente", "morno", "frio", "congelado"];

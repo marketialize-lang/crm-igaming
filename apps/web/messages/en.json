@@ -28,7 +28,8 @@
     "campaigns": "Campaigns",
     "bonuses": "Bonuses",
     "whatsapp": "WhatsApp",
-    "teams": "Teams"
+    "teams": "Teams",
+    "trials": "Free trials"
   },
   "login": {
     "titleA": "Sign in to",
@@ -39,7 +40,11 @@
     "submit": "Sign in",
     "invalid": "Invalid email or password.",
     "demoHint": "Demo mode: simulated data in your browser. Any email and password work.",
-    "trialCta": "No account yet? Try it free for 7 days →"
+    "trialCta": "No account yet? Try it free for 7 days →",
+    "totp": "Verification code",
+    "totpHint": "Open your authenticator app (or use a recovery code).",
+    "invalidTotp": "Invalid verification code.",
+    "rateLimited": "Too many attempts. Wait a minute."
   },
   "temp": {
     "novo": "New",
@@ -342,7 +347,8 @@
     "cloneSubmit": "Clone",
     "tabs": {
       "brand": "Brand",
-      "license": "License"
+      "license": "License",
+      "security": "Security"
     }
   },
   "users": {
@@ -646,9 +652,7 @@
       "document": "Document"
     },
     "mediaUrl": "Media URL",
-    "button": "Button",
-    "buttonHint": "Opens the player's link ('{link}').",
-    "buttonPh": "e.g. Deposit",
+    "buttonHint": "For a link, put '{link}' in the text: the URL is set in the flow or campaign and becomes a tracked link.",
     "approvalNote": "Marketing and notice templates go through Meta approval before they can be used on the official API.",
     "preview": "Preview"
   },
@@ -698,70 +702,75 @@
     "editTitle": "Edit flow",
     "tabs": {
       "mine": "My flows",
-      "library": "Library"
+      "library": "Ready to use"
     },
     "status": {
       "active": "Active",
       "paused": "Paused",
-      "draft": "Draft"
+      "draft": "Draft",
+      "archived": "Archived"
     },
     "entered": "Entered",
     "converted": "Converted",
-    "revenue": "Deposits",
+    "revenue": "Deposits (7d)",
     "edit": "Edit",
     "pauseOne": "Pause",
     "activate": "Activate",
-    "empty": "No flows yet. Start from the library.",
-    "useTemplate": "Use this template",
+    "empty": "No flows yet. Start from a ready-made one.",
+    "useTemplate": "Use this flow",
     "name": "Flow name",
     "namePh": "e.g. Win back cold players",
     "triggerLabel": "When",
     "trigger": {
-      "registered_no_deposit": "Registered, no deposit",
-      "deposit_pending": "Pending deposit",
-      "first_deposit": "Made the first deposit",
-      "temperature_changed": "Temperature changed",
-      "temperature_changed_to": "Became {temp}",
-      "rhythm_overdue": "Late for usual deposit",
-      "withdrawal_paid": "Withdrawal paid",
-      "birthday": "Birthday"
+      "cadastro": "Registered",
+      "primeiro_deposito": "Made the first deposit",
+      "deposito": "Deposited",
+      "deposito_iniciado": "Pending deposit (started, not paid)",
+      "temperatura": "Temperature changed",
+      "temperatura_to": "Became {temp}",
+      "saque_pago": "Withdrawal paid",
+      "ritmo_atrasado": "Late for usual deposit"
     },
+    "pendingRule": "Pending deposit: at most 1 message, supportive tone, no bonus.",
     "kind": {
-      "wait": "Wait",
-      "condition": "Condition",
-      "send": "Send message",
-      "task": "Task",
-      "assign": "Hand to team",
+      "esperar": "Wait",
+      "condicao": "Condition",
+      "mensagem": "Send message",
+      "tarefa": "Task",
+      "atribuir": "Hand to team",
       "tag": "Tag"
     },
     "step": {
-      "waitFor": "Wait {d}",
-      "send": "Message",
-      "task": "Task"
+      "waitFor": "Wait {d}"
     },
     "check": {
-      "deposited": "Deposited?",
-      "clicked": "Clicked the link?",
-      "replied": "Replied?",
-      "still_temperature": "Still at this temperature?",
-      "still_temperature_v": "Still {temp}?"
+      "sem_deposito_desde_entrada": "Still no deposit?",
+      "deposito_pendente": "Deposit still pending?",
+      "temperatura_em": "At temperature…?",
+      "temperatura_em_v": "Still {temp}?",
+      "depositos_no_maximo": "At most N deposits?",
+      "depositos_no_maximo_v": "At most {n} deposit(s)?",
+      "sem_contato_ha_horas": "No contact for N hours?",
+      "sem_contato_ha_horas_v": "No contact for {h}h?"
     },
     "branch": {
-      "yes": "Yes: leaves the flow (success)",
-      "no": "No: goes to the next step"
+      "yes": "Yes: go to the next step",
+      "no": "No: leaves the flow"
     },
-    "team": {
-      "conversion": "Conversion team",
-      "retention": "Retention team"
+    "queue": {
+      "conversao": "Conversion team (round robin)",
+      "manutencao": "Retention team (round robin)"
     },
     "unit": {
       "min": "minutes",
       "h": "hours",
       "d": "days"
     },
-    "pickTemplate": "Choose a template…",
-    "notApproved": "in review",
+    "freeText": "Own text (no template)",
     "noBonus": "No bonus",
+    "bodyPh": "Hi '{nome}'! …",
+    "linkPh": "Offer link (optional) — becomes a tracked '{link}'",
+    "informational": "Informational message (notice, not an offer)",
     "taskPh": "e.g. Call the player",
     "addStep": "Add step",
     "removeStep": "Remove step",
@@ -769,12 +778,14 @@
     "versions": "Versions",
     "firstVersion": "When you save, this becomes version 1.",
     "versionNote": "Each save creates a new version. Players already in the flow finish on the version they entered.",
-    "rulesNote": "Opt-out, quiet hours and the per-person message limit apply to every flow.",
+    "rulesNote": "Opt-out, self-exclusion, quiet hours and the per-person message limit apply to every flow and cannot be turned off here.",
     "saveVersion": "Save new version",
     "errors": {
       "name": "Give the flow a name.",
       "noSteps": "Add at least one step.",
-      "template": "Choose a template for each message step."
+      "message": "Write the text of each message (at least one language).",
+      "temperature": "Choose the trigger temperature(s).",
+      "pending": "Pending deposit: at most 1 message and no bonus."
     },
     "pause": {
       "button": "Pause all · {brand}",
@@ -785,40 +796,6 @@
       "confirmText": "All flows and campaigns of {brand} stop immediately (queued messages are not sent). Support through the inbox continues.",
       "cancel": "Cancel",
       "confirm": "Pause everything now"
-    },
-    "library": {
-      "pending_deposit": {
-        "name": "Pending deposit",
-        "text": "10 minutes after an unpaid deposit, offers help to complete it."
-      },
-      "welcome": {
-        "name": "Welcome, no deposit",
-        "text": "Sends the first-deposit bonus and, without a deposit in 24h, hands the player to the conversion team."
-      },
-      "second_deposit": {
-        "name": "Second deposit",
-        "text": "Two days after the first deposit, encourages the second — where most players are lost."
-      },
-      "warm": {
-        "name": "Cooling down (warm)",
-        "text": "When a player turns warm, sends a comeback offer and creates a call task if nothing changes."
-      },
-      "cold": {
-        "name": "Win back cold players",
-        "text": "Comeback offer for cold players and a tag to follow up."
-      },
-      "on_fire": {
-        "name": "On fire → VIP",
-        "text": "Hot players go to the retention team with VIP care."
-      },
-      "overdue": {
-        "name": "Off rhythm",
-        "text": "When the player passes their usual time between deposits, a reminder with an offer."
-      },
-      "withdrawal_paid": {
-        "name": "Withdrawal paid",
-        "text": "Confirms the withdrawal landed: builds trust and redeposits."
-      }
     }
   },
   "campaigns": {
@@ -832,7 +809,8 @@
       "draft": "Draft",
       "scheduled": "Scheduled",
       "running": "Sending",
-      "done": "Done"
+      "done": "Done",
+      "cancelled": "Cancelled"
     },
     "kpi": {
       "campaigns": "Campaigns",
@@ -841,8 +819,8 @@
       "depositedSub": "after receiving a campaign",
       "revenue": "Money generated",
       "revenueSub": "deposits attributed to campaigns",
-      "roi": "Return",
-      "roiSub": "on {cost} in bonuses"
+      "incremental": "Extra money",
+      "incrementalSub": "compared with the control group"
     },
     "col": {
       "name": "Campaign",
@@ -867,10 +845,13 @@
       "control": "Control group",
       "controlOf": "deposited without it (of {n})",
       "revenue": "Deposits",
-      "bonusCost": "Bonus cost",
-      "extraDeposits": "Extra depositors",
       "incremental": "Extra money",
-      "explain": "The control group receives nothing. The difference between the two groups ({uplift}% more) is the campaign's real effect — it does not count players who would have deposited anyway."
+      "explain": "The control group receives nothing. The difference between the two groups is the campaign's real effect — it does not count players who would have deposited anyway.",
+      "uplift": "Conversion difference",
+      "window": "Measurement window",
+      "days": "{n} days",
+      "pp": "{v} pp",
+      "notSent": "Not sent (sending rules)"
     },
     "wizard": {
       "title": "New campaign",
@@ -879,7 +860,7 @@
       "brand": "Brand",
       "audience": "Audience (board columns)",
       "anySource": "Any source",
-      "estimate": "≈ {n} players with consent",
+      "estimate": "≈ {n} players in these columns (before sending rules)",
       "control": "Control group",
       "controlHint": "{send} receive it · {hold} are held out for comparison",
       "template": "Message template",
@@ -901,8 +882,11 @@
         "audience": "Choose at least one column.",
         "template": "Choose a message template.",
         "when": "Choose a future date."
-      }
-    }
+      },
+      "link": "Offer link",
+      "linkHint": "Optional. Replaces '{link}' with a tracked link (clicks in the report)."
+    },
+    "pp": "{v} pp"
   },
   "inbox": {
     "titleA": "Shared",
@@ -938,7 +922,11 @@
     "optOut": "asked to stop",
     "assignee": "Agent",
     "openPlayer": "Open player profile",
-    "privacy": "The full number is only shown to users with permission, and every lookup is logged."
+    "privacy": "The full number is only shown to users with permission, and every lookup is logged.",
+    "errors": {
+      "outside_service_window": "More than 24h since the player's last message: only an approved template can be sent (flow or campaign).",
+      "unknown_contact": "This contact is not linked to a player: there is no number to reply to."
+    }
   },
   "teams": {
     "titleA": "Teams",
@@ -958,17 +946,9 @@
     "activeAgents": "Active agents",
     "routing": "How new players are assigned",
     "routingOpt": {
-      "round_robin": "Round robin",
-      "by_language": "By language",
-      "by_load": "By load"
-    },
-    "routingText": {
-      "round_robin": "One per agent, in turn.",
-      "by_language": "Goes to an agent who speaks the player's language.",
-      "by_load": "Goes to the agent with the smallest portfolio."
+      "round_robin": "Round robin"
     },
     "agent": "Agent",
-    "languages": "Languages",
     "portfolio": "Portfolio",
     "contactedToday": "Contacts today",
     "away": "away",
@@ -979,6 +959,98 @@
     "bothQueues": "Both queues",
     "transferSubmit": "Transfer",
     "transferSame": "Choose two different agents.",
-    "transferDone": "{n} players transferred."
+    "transferDone": "{n} players transferred.",
+    "newTeam": "New team",
+    "createKind": "Create {kind} team",
+    "editMembers": "Agents",
+    "noMembers": "No agents in this team yet.",
+    "rouletteNote": "Round-robin assignment: the next player goes to the agent who received one longest ago, among the team's active agents (respecting the team's languages). On the first deposit the player moves from conversion to retention automatically.",
+    "teamLanguages": "Languages",
+    "teamLanguagesHint": "Empty = all languages.",
+    "queueLabel": "Queue",
+    "teamName": "Team name",
+    "lastAssigned": "Last player received",
+    "never": "never"
+  },
+  "security": {
+    "titleA": "Two-step",
+    "titleB": "verification",
+    "text": "Besides your password, ask for a code from an authenticator app (Google Authenticator, Microsoft Authenticator, 1Password…) when signing in.",
+    "on": "On for your account",
+    "off": "Off",
+    "start": "Turn on two-step verification",
+    "step1": "Open the authenticator app on your phone.",
+    "step2": "Scan the QR code (or type the manual key).",
+    "step3": "Enter the 6-digit code shown.",
+    "manualKey": "Manual key",
+    "qrAlt": "QR code for the authenticator app",
+    "enable": "Confirm and turn on",
+    "recoveryTitle": "Recovery codes",
+    "recoveryText": "Keep these 8 codes somewhere safe. Each one works once if you lose your phone. They will not be shown again.",
+    "recoveryDone": "I saved them",
+    "disableTitle": "Turn off two-step verification",
+    "password": "Current password",
+    "codeOrRecovery": "Code or recovery code",
+    "disable": "Turn off",
+    "whyTitle": "Why turn it on",
+    "why1": "Whoever signs in sees money and player data from every brand. A leaked password is not enough when the second step is on.",
+    "why2": "Recommended for the owner, admins and anyone who exports data.",
+    "why3": "Every sign-in, activation and recovery-code use is recorded in the audit log.",
+    "errors": {
+      "invalid_totp": "Invalid code. Check your phone's clock and try again.",
+      "totp_setup_required": "Start again: generate a new QR code.",
+      "invalid_credentials": "Current password is incorrect."
+    }
+  },
+  "trials": {
+    "titleA": "Free",
+    "titleB": "trials",
+    "subtitle": "Who is trying the hosted instance and who already connected a real brand — extend or delete",
+    "leadsCsv": "Export leads (CSV)",
+    "kpi": {
+      "active": "Active trials",
+      "total": "{n} in total",
+      "ending": "Ending within 2 days",
+      "endingSub": "time to talk to them",
+      "real": "Brand connected",
+      "realSub": "API key actually used",
+      "players": "Players",
+      "playersSub": "across all trials"
+    },
+    "filter": {
+      "all": "All",
+      "active": "Active",
+      "expired": "Ended",
+      "real": "Brand connected"
+    },
+    "col": {
+      "company": "Company",
+      "start": "Start",
+      "ends": "Ends",
+      "players": "Players",
+      "status": "Status",
+      "actions": "Actions"
+    },
+    "starter": {
+      "sample": "Sample data",
+      "connect": "Connected brand"
+    },
+    "status": {
+      "active": "Active",
+      "expired": "Ended"
+    },
+    "realBadge": "brand connected",
+    "daysLeft": "{n} day(s) left",
+    "purgeOn": "deleted on {date}",
+    "extended": "+{n} extra days",
+    "extend": "Extend",
+    "extendTitle": "Extend trial · {company}",
+    "extendText": "The customer gets full access back (keys and flows re-enabled) for the chosen days.",
+    "days": "{n} days",
+    "purge": "Delete now",
+    "purgeTitle": "Delete this trial?",
+    "purgeText": "All data of {company} is deleted now and cannot be recovered (only the lead record stays). Type the company name to confirm.",
+    "empty": "No trials here.",
+    "privacy": "Each trial's data is isolated per company. This screen shows only lead contact details and aggregate numbers."
   }
 }

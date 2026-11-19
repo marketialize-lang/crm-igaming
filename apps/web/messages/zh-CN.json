@@ -28,7 +28,8 @@
     "campaigns": "营销活动",
     "bonuses": "彩金",
     "whatsapp": "WhatsApp",
-    "teams": "团队"
+    "teams": "团队",
+    "trials": "免费试用"
   },
   "login": {
     "titleA": "登录",
@@ -39,7 +40,11 @@
     "submit": "登录",
     "invalid": "邮箱或密码错误。",
     "demoHint": "演示模式：数据在浏览器中模拟，任意邮箱和密码均可登录。",
-    "trialCta": "还没有账号?免费试用 7 天 →"
+    "trialCta": "还没有账号?免费试用 7 天 →",
+    "totp": "验证码",
+    "totpHint": "打开身份验证器应用（或使用恢复码）。",
+    "invalidTotp": "验证码无效。",
+    "rateLimited": "尝试次数过多，请稍等一分钟。"
   },
   "temp": {
     "novo": "注册未充值",
@@ -342,7 +347,8 @@
     "cloneSubmit": "克隆",
     "tabs": {
       "brand": "站点",
-      "license": "授权"
+      "license": "授权",
+      "security": "安全"
     }
   },
   "users": {
@@ -646,9 +652,7 @@
       "document": "文件"
     },
     "mediaUrl": "媒体地址",
-    "button": "按钮",
-    "buttonHint": "打开会员专属链接（'{link}'）。",
-    "buttonPh": "例如：立即充值",
+    "buttonHint": "如需链接，请在内容中写 '{link}'：链接地址在流程或营销活动中设置，并自动变为可追踪链接。",
     "approvalNote": "营销和通知模板需经 Meta 审核后才能在官方 API 上使用。",
     "preview": "预览"
   },
@@ -698,70 +702,75 @@
     "editTitle": "编辑流程",
     "tabs": {
       "mine": "我的流程",
-      "library": "模板库"
+      "library": "现成流程"
     },
     "status": {
       "active": "运行中",
       "paused": "已暂停",
-      "draft": "草稿"
+      "draft": "草稿",
+      "archived": "已归档"
     },
     "entered": "进入",
     "converted": "转化",
-    "revenue": "充值",
+    "revenue": "充值（7天）",
     "edit": "编辑",
     "pauseOne": "暂停",
     "activate": "启用",
-    "empty": "暂无流程。可从模板库开始。",
-    "useTemplate": "使用此模板",
+    "empty": "暂无流程。可从现成流程开始。",
+    "useTemplate": "使用此流程",
     "name": "流程名称",
-    "namePh": "例如：沉睡会员召回",
+    "namePh": "例如：冷会员召回",
     "triggerLabel": "触发条件",
     "trigger": {
-      "registered_no_deposit": "注册未充值",
-      "deposit_pending": "待支付订单",
-      "first_deposit": "完成首充",
-      "temperature_changed": "热度变化",
-      "temperature_changed_to": "变为「{temp}」",
-      "rhythm_overdue": "超过平时充值间隔",
-      "withdrawal_paid": "出款成功",
-      "birthday": "生日"
+      "cadastro": "注册",
+      "primeiro_deposito": "完成首充",
+      "deposito": "充值",
+      "deposito_iniciado": "待支付订单（已发起未支付）",
+      "temperatura": "热度变化",
+      "temperatura_to": "变为「{temp}」",
+      "saque_pago": "出款成功",
+      "ritmo_atrasado": "超过平时充值间隔"
     },
+    "pendingRule": "待支付订单：最多 1 条消息，语气以协助为主，不送彩金。",
     "kind": {
-      "wait": "等待",
-      "condition": "条件",
-      "send": "发送消息",
-      "task": "任务",
-      "assign": "分配给团队",
+      "esperar": "等待",
+      "condicao": "条件",
+      "mensagem": "发送消息",
+      "tarefa": "任务",
+      "atribuir": "分配给团队",
       "tag": "标签"
     },
     "step": {
-      "waitFor": "等待 {d}",
-      "send": "消息",
-      "task": "任务"
+      "waitFor": "等待 {d}"
     },
     "check": {
-      "deposited": "已充值？",
-      "clicked": "点击链接？",
-      "replied": "已回复？",
-      "still_temperature": "仍在该热度？",
-      "still_temperature_v": "仍为「{temp}」？"
+      "sem_deposito_desde_entrada": "仍未充值？",
+      "deposito_pendente": "订单仍未支付？",
+      "temperatura_em": "处于某热度？",
+      "temperatura_em_v": "仍为「{temp}」？",
+      "depositos_no_maximo": "充值次数不超过 N？",
+      "depositos_no_maximo_v": "充值不超过 {n} 次？",
+      "sem_contato_ha_horas": "N 小时未联系？",
+      "sem_contato_ha_horas_v": "{h} 小时未联系？"
     },
     "branch": {
-      "yes": "是：退出流程（已转化）",
-      "no": "否：继续下一步"
+      "yes": "是：继续下一步",
+      "no": "否：退出流程"
     },
-    "team": {
-      "conversion": "转化团队",
-      "retention": "维护团队"
+    "queue": {
+      "conversao": "转化团队（轮流分配）",
+      "manutencao": "维护团队（轮流分配）"
     },
     "unit": {
       "min": "分钟",
       "h": "小时",
       "d": "天"
     },
-    "pickTemplate": "选择模板…",
-    "notApproved": "审核中",
+    "freeText": "自定义内容（不用模板）",
     "noBonus": "不送彩金",
+    "bodyPh": "'{nome}'您好！…",
+    "linkPh": "优惠链接（可选）——作为可追踪的 '{link}'",
+    "informational": "通知类消息（不是优惠）",
     "taskPh": "例如：电话联系会员",
     "addStep": "添加步骤",
     "removeStep": "删除步骤",
@@ -769,12 +778,14 @@
     "versions": "版本",
     "firstVersion": "保存后即为版本 1。",
     "versionNote": "每次保存都会生成新版本。已在流程中的会员按进入时的版本走完。",
-    "rulesNote": "退订、免打扰时段和每人消息上限对所有流程生效。",
+    "rulesNote": "退订、自我排除、免打扰时段和每人消息上限对所有流程生效，此处无法关闭。",
     "saveVersion": "保存为新版本",
     "errors": {
       "name": "请填写流程名称。",
       "noSteps": "请至少添加一个步骤。",
-      "template": "请为每个发送步骤选择模板。"
+      "message": "请填写每条消息的内容（至少一种语言）。",
+      "temperature": "请选择触发的热度。",
+      "pending": "待支付订单：最多 1 条消息且不送彩金。"
     },
     "pause": {
       "button": "全部暂停 · {brand}",
@@ -785,40 +796,6 @@
       "confirmText": "{brand} 的所有自动化流程和营销活动将立即停止（队列中的消息不再发送）。对话中心的人工客服不受影响。",
       "cancel": "取消",
       "confirm": "立即全部暂停"
-    },
-    "library": {
-      "pending_deposit": {
-        "name": "待支付订单",
-        "text": "订单未支付 10 分钟后，主动提供帮助完成充值。"
-      },
-      "welcome": {
-        "name": "注册未充值欢迎",
-        "text": "发送首充彩金；24 小时内未充值则交给转化团队。"
-      },
-      "second_deposit": {
-        "name": "二充",
-        "text": "首充两天后鼓励二充——这是会员流失最多的环节。"
-      },
-      "warm": {
-        "name": "降温（温）",
-        "text": "会员变为「温」时发送回归优惠，如无变化则创建电话任务。"
-      },
-      "cold": {
-        "name": "冷会员召回",
-        "text": "向「冷」会员发送回归优惠并打标签跟进。"
-      },
-      "on_fire": {
-        "name": "火爆 → VIP",
-        "text": "高活跃会员转入维护团队，由 VIP专员跟进。"
-      },
-      "overdue": {
-        "name": "超出充值节奏",
-        "text": "超过平时的充值间隔时，用优惠提醒。"
-      },
-      "withdrawal_paid": {
-        "name": "出款成功",
-        "text": "通知出款到账：提升信任和复充。"
-      }
     }
   },
   "campaigns": {
@@ -832,7 +809,8 @@
       "draft": "草稿",
       "scheduled": "已排期",
       "running": "发送中",
-      "done": "已完成"
+      "done": "已完成",
+      "cancelled": "已取消"
     },
     "kpi": {
       "campaigns": "营销活动",
@@ -841,8 +819,8 @@
       "depositedSub": "收到活动后充值",
       "revenue": "带来的充值",
       "revenueSub": "归因于营销活动的充值",
-      "roi": "回报",
-      "roiSub": "彩金成本 {cost}"
+      "incremental": "增量充值",
+      "incrementalSub": "相对对照组"
     },
     "col": {
       "name": "营销活动",
@@ -867,10 +845,13 @@
       "control": "对照组",
       "controlOf": "未收到也充值（共 {n} 人）",
       "revenue": "充值金额",
-      "bonusCost": "彩金成本",
-      "extraDeposits": "增量充值人数",
       "incremental": "增量充值金额",
-      "explain": "对照组不会收到任何消息。两组之间的差异（多 {uplift}%）就是活动的真实效果——不计算本来就会充值的会员。"
+      "explain": "对照组不会收到任何消息。两组之间的差异就是活动的真实效果——不计算本来就会充值的会员。",
+      "uplift": "转化率差异",
+      "window": "统计窗口",
+      "days": "{n} 天",
+      "pp": "{v} 个百分点",
+      "notSent": "未发送（发送规则拦截）"
     },
     "wizard": {
       "title": "新建营销活动",
@@ -879,7 +860,7 @@
       "brand": "站点",
       "audience": "目标会员（看板列）",
       "anySource": "全部渠道",
-      "estimate": "≈ {n} 名已授权会员",
+      "estimate": "≈ 这些列中有 {n} 名会员（发送规则过滤前）",
       "control": "对照组",
       "controlHint": "{send} 人收到 · {hold} 人不发送用于对比",
       "template": "消息模板",
@@ -901,8 +882,11 @@
         "audience": "请至少选择一列。",
         "template": "请选择消息模板。",
         "when": "请选择未来的时间。"
-      }
-    }
+      },
+      "link": "优惠链接",
+      "linkHint": "可选。替换 '{link}' 为可追踪链接（点击计入报告）。"
+    },
+    "pp": "{v} 个百分点"
   },
   "inbox": {
     "titleA": "对话",
@@ -938,7 +922,11 @@
     "optOut": "要求退订",
     "assignee": "客服",
     "openPlayer": "打开会员档案",
-    "privacy": "完整号码仅对有权限的用户显示，每次查看都会记录。"
+    "privacy": "完整号码仅对有权限的用户显示，每次查看都会记录。",
+    "errors": {
+      "outside_service_window": "距会员最后一条消息已超过 24 小时：只能发送已审核的模板（通过流程或营销活动）。",
+      "unknown_contact": "该联系人未关联会员：没有可回复的号码。"
+    }
   },
   "teams": {
     "titleA": "团队",
@@ -958,17 +946,9 @@
     "activeAgents": "在线客服",
     "routing": "新会员分配方式",
     "routingOpt": {
-      "round_robin": "轮流分配",
-      "by_language": "按语言",
-      "by_load": "按负载"
-    },
-    "routingText": {
-      "round_robin": "按顺序每位客服一个。",
-      "by_language": "分配给会说会员语言的客服。",
-      "by_load": "分配给名下会员最少的客服。"
+      "round_robin": "轮流分配"
     },
     "agent": "客服",
-    "languages": "语言",
     "portfolio": "名下会员",
     "contactedToday": "今日联系",
     "away": "离开",
@@ -979,6 +959,98 @@
     "bothQueues": "两个队列",
     "transferSubmit": "转移",
     "transferSame": "请选择两位不同的客服。",
-    "transferDone": "已转移 {n} 名会员。"
+    "transferDone": "已转移 {n} 名会员。",
+    "newTeam": "新建团队",
+    "createKind": "创建{kind}团队",
+    "editMembers": "客服",
+    "noMembers": "该团队还没有客服。",
+    "rouletteNote": "轮流分配：下一个会员分给团队中最久没有分到会员的在线客服（按团队语言筛选）。会员完成首充后，自动从转化团队转入维护团队。",
+    "teamLanguages": "语言",
+    "teamLanguagesHint": "留空 = 所有语言。",
+    "queueLabel": "队列",
+    "teamName": "团队名称",
+    "lastAssigned": "最近一次分配",
+    "never": "从未"
+  },
+  "security": {
+    "titleA": "两步",
+    "titleB": "验证",
+    "text": "登录时除了密码，还需输入身份验证器应用（Google Authenticator、Microsoft Authenticator、1Password 等）生成的验证码。",
+    "on": "您的账号已开启",
+    "off": "未开启",
+    "start": "开启两步验证",
+    "step1": "在手机上打开身份验证器应用。",
+    "step2": "扫描二维码（或手动输入密钥）。",
+    "step3": "输入显示的 6 位验证码。",
+    "manualKey": "手动密钥",
+    "qrAlt": "身份验证器二维码",
+    "enable": "确认并开启",
+    "recoveryTitle": "恢复码",
+    "recoveryText": "请妥善保存这 8 个恢复码。手机丢失时每个码可使用一次。之后不会再次显示。",
+    "recoveryDone": "已保存",
+    "disableTitle": "关闭两步验证",
+    "password": "当前密码",
+    "codeOrRecovery": "验证码或恢复码",
+    "disable": "关闭",
+    "whyTitle": "为什么要开启",
+    "why1": "登录后台可以看到所有站点的资金和会员数据。开启两步验证后，仅凭泄露的密码无法登录。",
+    "why2": "建议所有者、管理员和有导出权限的人员开启。",
+    "why3": "每次登录、开启和使用恢复码都会记录在审计日志中。",
+    "errors": {
+      "invalid_totp": "验证码无效。请检查手机时间后重试。",
+      "totp_setup_required": "请重新开始：生成新的二维码。",
+      "invalid_credentials": "当前密码不正确。"
+    }
+  },
+  "trials": {
+    "titleA": "免费",
+    "titleB": "试用",
+    "subtitle": "谁在托管实例上试用、谁已接入真实站点——可延长或删除",
+    "leadsCsv": "导出线索（CSV）",
+    "kpi": {
+      "active": "进行中的试用",
+      "total": "共 {n} 个",
+      "ending": "2 天内到期",
+      "endingSub": "该跟进了",
+      "real": "已接入站点",
+      "realSub": "API 密钥已实际使用",
+      "players": "会员",
+      "playersSub": "所有试用合计"
+    },
+    "filter": {
+      "all": "全部",
+      "active": "进行中",
+      "expired": "已结束",
+      "real": "已接入站点"
+    },
+    "col": {
+      "company": "公司",
+      "start": "开始",
+      "ends": "到期",
+      "players": "会员",
+      "status": "状态",
+      "actions": "操作"
+    },
+    "starter": {
+      "sample": "示例数据",
+      "connect": "接入站点"
+    },
+    "status": {
+      "active": "进行中",
+      "expired": "已结束"
+    },
+    "realBadge": "已接入",
+    "daysLeft": "剩余 {n} 天",
+    "purgeOn": "{date} 删除",
+    "extended": "已延长 {n} 天",
+    "extend": "延长",
+    "extendTitle": "延长试用 · {company}",
+    "extendText": "客户在所选天数内恢复全部权限（密钥和流程重新启用）。",
+    "days": "{n} 天",
+    "purge": "立即删除",
+    "purgeTitle": "删除此试用？",
+    "purgeText": "{company} 的所有数据将立即删除且无法恢复（只保留线索记录）。请输入公司名称确认。",
+    "empty": "暂无试用。",
+    "privacy": "每个试用的数据按公司隔离。此页面只显示线索联系信息和汇总数字。"
   }
 }

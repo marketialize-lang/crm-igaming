@@ -9,11 +9,17 @@
  *  3. FTD => atendente do ultimo contato valido (conversao).
  *  4. Depositos seguintes => dono da carteira na hora do deposito (manutencao), exceto se a casa ligou
  *     "ultimo contato vence" (entao o ultimo contato valido). Sem dono de carteira => ultimo contato.
+ *  Desempate (C-3), independente da ordem em que os dados chegam: vence o contato MAIS RECENTE; em empate exato de
+ *  instante, o MENOR id de atendente (comparacao de texto). Mesma regra para duas linhas de carteira no mesmo instante.
+ *
+ * Saques no 提成 "% do liquido" (C-4): saque que chega depois do fechamento do seu periodo vira AJUSTE no periodo aberto
+ * (mesma regra dos depositos atrasados) e desconta do atendente a quem o deposito do jogador foi atribuido no periodo
+ * original, limitado ao que aquele periodo pagou de base liquida para o jogador.
  */
 import { Dec, type DecIn } from "./decimal.js";
 import type { Fx } from "./fx.js";
 import { routePeriod } from "./periods.js";
-import { HOUR_MS, localDay, ms, periodOfDay } from "./time.js";
+import { comparePeriod, HOUR_MS, localDay, ms, periodOfDay } from "./time.js";
 import type { Closing } from "./types.js";
 
 export interface Contact {
@@ -90,7 +96,7 @@ export function portfolioOwnerAt(assignments: PortfolioAssignment[], playerId: s
   for (const a of assignments) {
     if (a.playerId !== playerId) continue;
     const at2 = ms(a.at);
-    if (at2 <= t && at2 >= best) {
+    if (at2 <= t && (at2 > best || (at2 === best && owner !== null && a.agentId < owner))) {
       best = at2;
       owner = a.agentId;
     }
@@ -118,7 +124,8 @@ export function attributeDeposit(
       const ct = ms(c.at);
       return ct >= from && ct <= t;
     })
-    .sort((a, b) => ms(a.at) - ms(b.at));
+    // ultimo = mais recente; empate exato => menor agentId fica por ultimo (vence)
+    .sort((a, b) => ms(a.at) - ms(b.at) || (a.agentId < b.agentId ? 1 : a.agentId > b.agentId ? -1 : 0));
   if (!validos.length) return { transactionId: id, resultado: "organico" };
   const ultimo = validos.at(-1)!;
   if (dep.isFtd) return { transactionId: id, resultado: "atendente", agentId: ultimo.agentId, papel: "conversao", contatoEm: ultimo.at };
@@ -154,6 +161,8 @@ export interface AgentCommission {
   depositos: string;
   ftds: number;
   saques: string;
+  /** Saques atrasados de periodos fechados descontados neste periodo (so "pct_liquido", C-4). */
+  ajusteSaques: string;
   base: string;
   valor: string;
   ajustesRef: string[];
@@ -192,13 +201,60 @@ export function computeTeamCommission(input: {
 
   // saques do periodo por jogador; divididos entre atendentes na proporcao dos depositos atribuidos do jogador
   const saquesJogador = new Map<string, Dec>();
+  type Late = { w: Withdrawal; natural: string; periodo: string; valor: Dec };
+  const atrasados: Late[] = [];
+  const onTime = new Map<string, Dec>(); // `${periodo}|${player}` -> saques que entraram no proprio periodo
   for (const w of input.withdrawals ?? []) {
+    if (ms(w.arrivedAt ?? w.at) > asOf) continue;
     const day = localDay(w.at, tz);
-    if (periodOfDay(day) !== P || ms(w.arrivedAt ?? w.at) > asOf) continue;
-    saquesJogador.set(w.playerId, (saquesJogador.get(w.playerId) ?? Dec.ZERO).add(fx.convert(w.amount, w.currency, moeda, day)));
+    const natural = periodOfDay(day);
+    const route = routePeriod(natural, w.arrivedAt, closings);
+    const valor = fx.convert(w.amount, w.currency, moeda, day);
+    if (route.ajusteDe) atrasados.push({ w, natural, periodo: route.periodo, valor });
+    else onTime.set(`${natural}|${w.playerId}`, (onTime.get(`${natural}|${w.playerId}`) ?? Dec.ZERO).add(valor));
+    if (route.periodo === P && !route.ajusteDe) saquesJogador.set(w.playerId, (saquesJogador.get(w.playerId) ?? Dec.ZERO).add(valor));
   }
   const totalAtribuidoJogador = new Map<string, Dec>();
   for (const a of acc.values()) for (const [p, v] of a.porJogador) totalAtribuidoJogador.set(p, (totalAtribuidoJogador.get(p) ?? Dec.ZERO).add(v));
+
+  // C-4: saque atrasado de periodo fechado => ajuste neste periodo, no atendente do periodo original
+  const ajusteSaques = new Map<string, Dec>();
+  if (input.regra.tipo === "pct_liquido" && atrasados.some((x) => x.periodo === P)) {
+    const depOrig = (N: string, player: string) => {
+      const m = new Map<string, Dec>();
+      for (const d of input.deposits) {
+        if (d.playerId !== player || d.attribution.resultado !== "atendente") continue;
+        const day = localDay(d.at, tz);
+        if (routePeriod(periodOfDay(day), d.arrivedAt, closings).periodo !== N) continue;
+        m.set(d.attribution.agentId, (m.get(d.attribution.agentId) ?? Dec.ZERO).add(fx.convert(d.amount, d.currency, moeda, day)));
+      }
+      return m;
+    };
+    const grupos = new Map<string, Late[]>();
+    for (const x of atrasados) if (comparePeriod(x.periodo, P) <= 0) grupos.set(`${x.natural}|${x.w.playerId}`, [...(grupos.get(`${x.natural}|${x.w.playerId}`) ?? []), x]);
+    for (const [k, lista] of grupos) {
+      if (!lista.some((x) => x.periodo === P)) continue;
+      const [N, player] = k.split("|") as [string, string];
+      const dep = depOrig(N, player);
+      const tot = Dec.sum(dep.values());
+      if (!tot.isPos()) continue;
+      const saqueNoPrazo = onTime.get(k) ?? Dec.ZERO;
+      // quanto de base liquida o periodo original ainda tinha para este jogador, por atendente
+      const resta = new Map([...dep].map(([agent, v]) => [agent, Dec.max(Dec.ZERO, v.sub(saqueNoPrazo.mul(v).div(tot)))]));
+      lista.sort((a, b) => ms(a.w.arrivedAt ?? a.w.at) - ms(b.w.arrivedAt ?? b.w.at) || ms(a.w.at) - ms(b.w.at));
+      for (const x of lista) {
+        for (const [agent, v] of dep) {
+          const r = Dec.min(resta.get(agent)!, x.valor.mul(v).div(tot));
+          resta.set(agent, resta.get(agent)!.sub(r));
+          if (x.periodo !== P || !r.isPos()) continue;
+          ajusteSaques.set(agent, (ajusteSaques.get(agent) ?? Dec.ZERO).add(r));
+          const a = acc.get(agent) ?? { dep: Dec.ZERO, ftds: 0, porJogador: new Map(), refs: new Set<string>() };
+          a.refs.add(N);
+          acc.set(agent, a);
+        }
+      }
+    }
+  }
 
   const out: AgentCommission[] = [];
   for (const [agentId, a] of [...acc.entries()].sort(([x], [y]) => (x < y ? -1 : 1))) {
@@ -217,7 +273,8 @@ export function computeTeamCommission(input: {
         break;
       case "pct_liquido":
         base = Dec.max(Dec.ZERO, a.dep.sub(saques));
-        valor = base.mul(r.pct);
+        // ajuste de saque atrasado (C-4): desconto fora do piso do periodo; pode deixar o valor negativo (desconto em folha)
+        valor = base.sub(ajusteSaques.get(agentId) ?? Dec.ZERO).mul(r.pct);
         break;
       case "fixo_ftd":
         base = Dec.of(a.ftds);
@@ -242,7 +299,7 @@ export function computeTeamCommission(input: {
         break;
       }
     }
-    out.push({ agentId, depositos: a.dep.toFixed(2), ftds: a.ftds, saques: saques.toFixed(2), base: base.toFixed(2), valor: valor.toFixed(2), ajustesRef: [...a.refs].sort() });
+    out.push({ agentId, depositos: a.dep.toFixed(2), ftds: a.ftds, saques: saques.toFixed(2), ajusteSaques: (ajusteSaques.get(agentId) ?? Dec.ZERO).toFixed(2), base: base.toFixed(2), valor: valor.toFixed(2), ajustesRef: [...a.refs].sort() });
   }
   return out;
 }

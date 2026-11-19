@@ -25,6 +25,8 @@ export interface BrandSettingsExt extends BrandSettings {
   responsibleGaming?: Partial<ResponsibleGamingSettings>;
   /** Distribuicao automatica para equipes (roleta e passagem no 1o deposito). Padrao: ligada. */
   teams?: { autoAssign?: boolean };
+  /** Influenciadores (Fase 3): troca de vinculo antes do 1o deposito, fechamento D+N, deposito minimo (sinal de fraude), site padrao dos links. */
+  influencers?: { allowSwitchBeforeFtd?: boolean; autoCloseDays?: number; minDeposit?: string | null; siteUrl?: string | null };
 }
 
 export const DEFAULT_VALUE_TIERS = { prata: 100, ouro: 1000, diamante: 10000 };
@@ -99,6 +101,12 @@ export const settingsPatchSchema = z
     automation: z.object({ quietHours: z.object({ start: z.number().int().min(19).max(23), end: z.number().int().min(6).max(10) }) }).partial(),
     responsibleGaming: z.object({ holdDaysOnWithdrawalCancel: z.number().int().min(0).max(365) }).partial(),
     teams: z.object({ autoAssign: z.boolean() }).partial(),
+    influencers: z.object({
+      allowSwitchBeforeFtd: z.boolean(),
+      autoCloseDays: z.number().int().min(1).max(28),
+      minDeposit: z.string().regex(/^\d{1,14}(\.\d{1,8})?$/).nullable(),
+      siteUrl: z.string().url().max(2000).refine((u) => /^https?:\/\//.test(u), "use http(s)://").nullable(),
+    }).partial(),
   })
   .partial();
 
@@ -168,6 +176,7 @@ export class BrandsService {
         ...b.settings,
         ...(patch.settings ?? {}),
         whiteLabel: { ...b.settings.whiteLabel, ...(patch.settings?.whiteLabel ?? {}) },
+        ...(patch.settings?.influencers ? { influencers: { ...(b.settings.influencers ?? {}), ...patch.settings.influencers } } : {}),
       };
       const errs = validateRules(settings.temperatureRules);
       if (errs.length) throw badRequest("regras de temperatura invalidas", errs);

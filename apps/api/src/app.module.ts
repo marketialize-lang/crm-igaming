@@ -46,6 +46,9 @@ import { JourneysController, JourneysService } from "./automation/journeys.servi
 import { TeamsController, TeamsService } from "./automation/teams.service.js";
 import { CampaignsController, CampaignsService } from "./automation/campaigns.service.js";
 import { TenantSettingsController } from "./security/tenant-settings.controller.js";
+import { InfluencersService } from "./influencers/influencers.service.js";
+import { CommissionService } from "./influencers/commission.service.js";
+import { InfluencersController } from "./influencers/influencers.controller.js";
 
 @Module({
   imports: [ThrottlerModule.forRoot([{ name: "default", ttl: 60_000, limit: Number(process.env.API_RATE_PER_MINUTE ?? 1200) }])],
@@ -72,6 +75,7 @@ import { TenantSettingsController } from "./security/tenant-settings.controller.
     TeamsController,
     CampaignsController,
     TenantSettingsController,
+    InfluencersController,
   ],
   providers: [
     DbService,
@@ -104,6 +108,8 @@ import { TenantSettingsController } from "./security/tenant-settings.controller.
     JourneysService,
     TeamsService,
     CampaignsService,
+    InfluencersService,
+    CommissionService,
     { provide: APP_GUARD, useClass: ThrottlerGuard },
     { provide: APP_GUARD, useClass: AuthGuard },
     { provide: APP_GUARD, useClass: PlanGuard },

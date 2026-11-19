@@ -14,7 +14,7 @@ import { buildWhere, CARD_COLUMNS, CARD_FROM, rowToCard } from "./players.servic
 
 const MAX_ROWS = Number(process.env.EXPORT_MAX_ROWS ?? 200_000);
 
-function csv(v: unknown): string {
+export function csv(v: unknown): string {
   if (v === null || v === undefined) return "";
   const s = String(v);
   // Neutraliza injecao de formula no Excel.

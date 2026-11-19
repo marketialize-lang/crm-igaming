@@ -1,7 +1,7 @@
 "use client";
 import { io, type Socket } from "socket.io-client";
 import type { PlayerFilters, SessionUser, Temperature, WsServerMessage } from "@crm/shared/browser";
-import { ApiRequestError, PREMIUM_MODULES, type Bonus, type DataSource, type LicenseStatus, type SignupInput } from "./types";
+import { PREMIUM_MODULES, type DataSource, type LicenseStatus, type SignupInput } from "./types";
 
 import { BASE, qs, req, reqAlt } from "./http";
 import { fase2Api } from "./api-fase2";
@@ -66,26 +66,6 @@ function toLicense(e: Entitlement): LicenseStatus {
     licenseError: e.licenseError,
   };
 }
-
-/** Catalogo de bonus: a API usa nomes de tipo em portugues e "rulesText"; o relatorio vem a parte. */
-const BONUS_TYPE_IN: Record<string, Bonus["type"]> = { deposito: "deposit", cashback: "cashback", free_spins: "free_spins", aposta_gratis: "free_bet", outro: "other" };
-const BONUS_TYPE_OUT: Record<Bonus["type"], string> = { deposit: "deposito", cashback: "cashback", free_spins: "free_spins", free_bet: "aposta_gratis", other: "outro" };
-interface BonusView { id: string; brandId: string; name: string; type: string; value: string; code: string | null; validUntil: string | null; rulesText: string | null; active: boolean }
-interface BonusReport { bonusId: string; offered: number; depositors: number; depositedBase: string }
-async function brandBonuses(brandId: string): Promise<Bonus[]> {
-  const [list, report] = await Promise.all([
-    req<BonusView[]>("GET", `/brands/${brandId}/bonuses?all=1`),
-    req<BonusReport[]>("GET", `/brands/${brandId}/bonuses/report`).catch(() => [] as BonusReport[]),
-  ]);
-  return list.map((b) => {
-    const r = report.find((x) => x.bonusId === b.id);
-    return {
-      id: b.id, brandId: b.brandId, name: b.name, type: BONUS_TYPE_IN[b.type] ?? "other", value: b.value, code: b.code ?? "", validUntil: b.validUntil, rules: b.rulesText ?? "", active: b.active,
-      stats: { offered: r?.offered ?? 0, depositedAfter: r?.depositors ?? 0, revenueBase: r?.depositedBase ?? "0" },
-    };
-  });
-}
-const bonusBody = (b: Omit<Bonus, "id" | "stats">) => ({ name: b.name, type: BONUS_TYPE_OUT[b.type], value: b.value, code: b.code || null, validUntil: b.validUntil, rulesText: b.rules || null, active: b.active });
 
 let socket: Socket | null = null;
 const handlers = new Set<(m: WsServerMessage) => void>();

@@ -51,15 +51,16 @@ export class LinksService {
   }
 
   /** Clique publico: devolve o destino (ou null) e registra o clique no tenant certo. */
-  async click(code: string, ip?: string, userAgent?: string): Promise<string | null> {
+  async click(code: string, ip?: string, userAgent?: string, country?: string): Promise<string | null> {
     if (!/^[A-Za-z0-9]{4,32}$/.test(code)) return null;
     const [l] = await this.db.rawRows<{ id: string; tenant_id: string; target_url: string }>(sql`select * from link_by_code(${code})`);
     if (!l) return null;
     const at = clockNow();
     await this.db.withTenant(l.tenant_id, async (tx) => {
       await tx.execute(sql`
-        insert into link_clicks (tenant_id, link_id, at, ip_hash, user_agent)
-        values (${l.tenant_id}, ${l.id}, ${at}, ${ip ? CryptoService.sha256(ip).slice(0, 32) : null}, ${userAgent?.slice(0, 300) ?? null})`);
+        insert into link_clicks (tenant_id, link_id, at, ip_hash, user_agent, country)
+        values (${l.tenant_id}, ${l.id}, ${at}, ${ip ? CryptoService.sha256(ip).slice(0, 32) : null}, ${userAgent?.slice(0, 300) ?? null},
+                ${country && /^[A-Z]{2}$/.test(country) ? country : null})`);
       await tx.execute(sql`
         update tracked_links set clicks = clicks + 1, first_clicked_at = coalesce(first_clicked_at, ${at}), last_clicked_at = ${at}
         where id = ${l.id}`);

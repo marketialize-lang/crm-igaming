@@ -58,6 +58,10 @@ export function route(req: SendRequest, candidates: Candidate[], providers: Map<
   if (!usable.length) {
     const anyConnected = candidates.some((c) => c.status === "connected" && !eligibility(req, c.account, providers.get(c.account.provider)));
     if (anyConnected) return { ok: false, reason: "account_capacity", retryable: false, detail: "todos os numeros atingiram o limite diario" };
+    // W-11: ha numero conectado, mas nenhum aceita template e o pedido nao trouxe fallbackText -> o motivo e do pedido
+    const templateOnly = req.message.kind === "template" && !req.fallbackText &&
+      candidates.some((c) => c.status === "connected" && !eligibility({ ...req, fallbackText: "x" }, c.account, providers.get(c.account.provider)));
+    if (templateOnly) return { ok: false, reason: "template_required", retryable: false, detail: "nenhum numero conectado aceita template e o pedido nao tem fallbackText" };
     const anyRecoverable = candidates.some((c) => ["connecting", "disconnected", "qr_required"].includes(c.status));
     return { ok: false, reason: "no_account_available", retryable: anyRecoverable, detail: "nenhum numero conectado e apto nesta casa" };
   }

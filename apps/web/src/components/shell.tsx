@@ -3,9 +3,9 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { createContext, useCallback, useContext, useEffect, useState, type ReactNode } from "react";
-import { Columns3, LayoutDashboard, LogOut, Plug, Search, Settings2, Users, ChevronDown, Check, Building2, MessageCircle, MessagesSquare, Gift, Workflow, Megaphone, UsersRound } from "lucide-react";
+import { Columns3, LayoutDashboard, LogOut, Plug, Search, Settings2, Users, ChevronDown, Check, Building2, MessageCircle, MessagesSquare, Gift, Workflow, Megaphone, UsersRound, FlaskConical } from "lucide-react";
 import { TrialBanner } from "./trial-banner";
-import { useQueryClient } from "@tanstack/react-query";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useApp } from "./providers";
 import { LocaleSwitcher } from "./locale-switcher";
 import { Logo } from "./logo";
@@ -37,6 +37,9 @@ export function Shell({ children }: { children: ReactNode }) {
   const router = useRouter();
   const qc = useQueryClient();
   const { user, setLocale, license } = useApp();
+  // "Testes gratis" so para o dono da instancia hospedada do vendedor: o menu aparece se a API liberar a rota.
+  const vendorQ = useQuery({ queryKey: ["vendor-trials"], queryFn: () => ds.vendorTrials(), enabled: user.role === "owner", retry: false, staleTime: 5 * 60_000 });
+  const nav = vendorQ.isSuccess ? [...NAV, { href: "/trials", icon: FlaskConical, key: "trials" } as const] : NAV;
   const [playerId, setPlayerId] = useState<string | null>(null);
   const [paletteOpen, setPaletteOpen] = useState(false);
   const openPlayer = useCallback((id: string) => setPlayerId(id), []);
@@ -78,7 +81,7 @@ export function Shell({ children }: { children: ReactNode }) {
           <Link href="/" className="mb-3">
             <Logo size={38} />
           </Link>
-          {NAV.map(({ href, icon: Icon, key }) => {
+          {nav.map(({ href, icon: Icon, key }) => {
             const active = href === "/" ? pathname === "/" : pathname.startsWith(href);
             return (
               <Link
@@ -122,7 +125,7 @@ export function Shell({ children }: { children: ReactNode }) {
 
         {/* navegacao inferior (celular) */}
         <nav className="fixed inset-x-0 bottom-0 z-40 flex gap-1 overflow-x-auto border-t border-line bg-panel/95 px-1 py-2 backdrop-blur md:hidden">
-          {NAV.map(({ href, icon: Icon, key }) => {
+          {nav.map(({ href, icon: Icon, key }) => {
             const active = href === "/" ? pathname === "/" : pathname.startsWith(href);
             return (
               <Link key={href} href={href} className={cn("flex min-w-[64px] shrink-0 flex-col items-center gap-0.5 rounded-xl px-2 py-1 text-[10px]", active ? "text-accent" : "text-muted")}>

@@ -59,7 +59,7 @@ A API consome `wa-events` com um worker próprio e **deduplica por `eventId`** (
 | Campo | Regra para a API |
 |---|---|
 | `category` | `marketing` (ofertas, régua), `utility` (aviso de saque pago, depósito pendente), `service` (resposta do atendente). |
-| `recipient.timezone` | fuso do jogador; sem ele, o da casa. Horário de silêncio e limite diário usam o dia **local do jogador**. |
+| `recipient.timezone` | fuso do jogador (IANA); sem ele, o da casa. Horário de silêncio e limite diário usam o dia **local do jogador**. Fuso inválido → `blocked: invalid_request` (com `errorDetail`) **sem reservar o `requestId`**: a API corrige e pode reenviar o mesmo id (W-4). |
 | `recipient.optInWhatsapp` | `marketing_consent.whatsapp` do jogador. Sem opt-in não há marketing/utility. |
 | `recipient.optedOutAt` | **obrigatório preencher** com o opt-out gravado no Postgres (G-3). |
 | `recipient.isMinor` / `ageVerified` | menor bloqueia tudo; `ageVerified=false` bloqueia marketing quando a casa liga `requireAgeVerified`. |
@@ -68,16 +68,21 @@ A API consome `wa-events` com um worker próprio e **deduplica por `eventId`** (
 | `accountId` | só para forçar o número (atendente respondendo pelo próprio número). |
 | `expiresAt` | depósito pendente: 30 min; campanhas: fim do dia. |
 
-**A janela de atendimento de 24h não vem da API** (G-2): o gateway usa a última mensagem do jogador que ele mesmo recebeu.
+**A janela de atendimento de 24h não vem da API** (G-2): o gateway usa a última mensagem do jogador que ele mesmo recebeu, **naquele número** (W-3). A janela da Meta é da conversa com o número: escrever para o número A não libera `service` pelo número B, nem da mesma casa, nem de outra casa do dono. Mensagem antiga entregue fora de ordem não encurta a janela (vale o maior horário).
 
 ### Regras aplicadas pelo gateway (não desligáveis)
 
 1. Menor, autoexclusão, trava de risco → bloqueia sempre.
-2. `service`: só dentro de 24h da última mensagem do jogador; opt-out bloqueia, a menos que o jogador tenha escrito depois dele.
+2. `service`: só dentro de 24h da última mensagem do jogador **para o número que vai responder**.
+   - **Resposta pura** (sem `campaignId`, sem `journeyRunId` e sem template): isenta de silêncio, de limite diário e da pausa da casa; opt-out bloqueia, a menos que o jogador tenha escrito depois dele.
+   - **`service` com campanha** (`campaignId`, `journeyRunId` ou `message.kind = "template"`, W-2): além da janela, segue o opt-out (qualquer um), a pausa da casa, o horário de silêncio e o limite diário por pessoa e por número, como marketing.
+   - Menor, autoexclusão e trava de risco nunca têm isenção.
 3. `marketing`/`utility`: opt-out (API **ou** cache) → bloqueia; sem opt-in → bloqueia; idade não confirmada (se exigida) → bloqueia; casa pausada → bloqueia.
 4. Horário de silêncio no fuso do jogador (padrão 22h–8h; ajustável só entre início 19–23h e fim 6–10h) → **adia** até o fim do silêncio (ou descarta, se a casa escolher).
-5. Limite por pessoa por dia **somando as casas do mesmo dono** (padrão 2, máximo 5). `service` não conta.
-6. Número: o pedido explícito, depois o do atendente, depois o que já conversa com a pessoa ("sticky"), senão o de mais capacidade livre. **Número restringido/banido não é trocado por outro**: o pedido é bloqueado e o marketing da casa é pausado até um humano retomar.
+5. Limite por pessoa por dia **somando as casas do mesmo dono** (padrão 2, máximo 5). Como o contador é do dono, o teto também é: vale o **menor** `dailyCapPerPerson` entre as casas do dono (W-7). Só a resposta pura de `service` não conta.
+6. Número: o pedido explícito, depois o do atendente, depois o que já conversa com a pessoa ("sticky"), senão o de mais capacidade livre. **Número restringido/banido não é trocado por outro**: o pedido é bloqueado e o marketing da casa é pausado até um humano retomar — mesmo que o dono depois **desligue ou remova** esse número (o bloqueio dura os 90 dias do sticky).
+7. Número **desligado (`enabled:false`) ou removido pelo dono quando estava saudável** (W-5): deixa de prender a conversa; o próximo envio sai por outro número conectado da casa, o sticky passa para ele e o gateway publica `conversation.transferred`. A janela de 24h **não** é transferida (a pessoa não escreveu para o número novo): resposta pura de `service` pelo número novo só depois que ela escrever para ele.
+8. Pedido de saída por palavra (`MANDATORY_OPT_OUT_KEYWORDS` + extras da casa): a mensagem inteira, ou frase de até 3 palavras que contenha a palavra. "TD" e "ALTO" só valem como mensagem inteira ("td bem?" e "som alto" não são saída, W-6). Em chinês/coreano, "退订", "取消订阅" e "수신거부" valem dentro de mensagens de até 30 caracteres; as demais palavras não latinas, até 10.
 
 ## 4. Comandos (`wa-control`)
 
@@ -106,6 +111,7 @@ Ao subir (e uma vez por dia), a API reenvia `account.upsert` de todas as contas 
 | `account.qr` | guardar o QR **só em memória/Redis com expiração** e entregar pelo WebSocket **apenas a usuários com `settings.manage`** da casa. Nunca em log, nunca no Postgres. |
 | `brand.marketing_paused` / `brand.marketing_resumed` | mostrar o aviso no painel e alertar o dono. |
 | `templates.synced` | atualizar `wa_templates`. |
+| `conversation.transferred` | (W-5; **ainda não está no `GatewayEvent` de `@crm/shared`** — pedido à API) `fromAccountId`, `toAccountId`, `reason` (`disabled`/`removed`), `requestId`, `playerId`, sem celular. Atualizar `wa_conversations.account_id` para o número novo e registrar na linha do tempo/auditoria. Hoje a API registra o `eventId` e ignora o tipo. |
 
 ## 6. Tabelas que a API precisa (todas com `tenant_id` + `brand_id` e RLS)
 
@@ -132,6 +138,8 @@ A API grava `cloud.accessTokenEnc` e `cloud.appSecretEnc` com o próprio `Crypto
 
 - Cadastrar no app da Meta: URL `https://DOMINIO/wa/webhooks/meta`, token `META_VERIFY_TOKEN` (gerado pelo instalador), campos `messages`, `account_update`, `phone_number_quality_update`.
 - `META_APP_SECRET` no `.env` (ou `appSecretEnc` por conta). **Sem segredo o webhook recusa tudo.**
+- **Cada segredo só autoriza as contas do próprio app** (W-1): `appSecretEnc` vale só para as contas que usam esse mesmo segredo; o `META_APP_SECRET` global vale só para contas Cloud **sem** `appSecretEnc`. Se o corpo citar um `phone_number_id`, WABA ou número de exibição de uma conta que o segredo que assinou não autoriza, o webhook responde **401 e não aplica nada** (nem as outras entradas do mesmo corpo). Assim um dono não forja opt-out, pausa, mensagens ou status para as contas de outro dono. `phone_number_id` que não é de nenhuma conta continua sendo ignorado com 200.
+- Status só é aceito vindo da conta que enviou a mensagem; status que chega antes do mapeamento não é marcado como visto (W-9).
 - O proxy só publica esse caminho do gateway; o gateway confere `X-Hub-Signature-256` no corpo bruto antes de ler o JSON, responde 200 na hora e processa numa fila interna; deduplica status e mensagens por 7 dias (G-8).
 
 ## 9. Plugins (protocolo v1)

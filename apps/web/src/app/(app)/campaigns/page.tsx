@@ -177,6 +177,7 @@ function Report({ c }: { c: Campaign }) {
         <Row k={t("revenue")} v={money(revenue, baseCurrency, locale, { chinese })} />
         <Row k={t("uplift")} v={r.upliftPp !== null ? t("pp", { v: (r.upliftPp >= 0 ? "+" : "") + r.upliftPp }) : "—"} />
         <Row k={t("window")} v={t("days", { n: r.windowDays })} />
+        {r.notSent !== undefined && <Row k={t("notSent")} v={num(r.notSent, locale, chinese)} />}
         <Row k={t("incremental")} v={r.incrementalBase !== null ? <b className={Number(r.incrementalBase) >= 0 ? "text-up" : "text-down"}>{money(r.incrementalBase, baseCurrency, locale, { chinese })}</b> : "—"} />
       </div>
       <p className="flex items-start gap-2 text-[11px] text-muted">

@@ -5,6 +5,9 @@
  *   base   = NGR + carry_anterior           (carry <= 0)
  *   comissao = faixas(max(0, base))
  *   carry_novo = min(0, base) se prejuizo acumulado; senao 0
+ *
+ * Acordo trocado no meio do mes (C-1): ver `monthRevshare` — uma base por MES; cada versao recebe a parte da base
+ * proporcional ao NGR positivo dos seus dias.
  */
 import { Dec, type DecIn } from "./decimal.js";
 import type { Faixa, MoneyFact, RevShareParams } from "./types.js";
@@ -111,4 +114,72 @@ export function revshareStep(ngr: DecIn, carryAnterior: DecIn, p: Pick<RevShareP
   const comissao = tiered(base, normalizeFaixas(p));
   const carryNovo = p.carry ? Dec.min(Dec.ZERO, base) : Dec.ZERO;
   return { base, comissao, carryNovo };
+}
+
+// ---------------------------------------------------------------------------- mes com mais de uma versao do acordo (C-1)
+
+export interface MonthSegment {
+  /** Id (ou "desde") da versao do acordo vigente nos dias destes fatos. */
+  versao: string;
+  /** RevShare dessa versao (ausente = a versao nao paga RevShare). */
+  revshare?: RevShareParams;
+  /** Fatos do proprio periodo, na moeda do acordo. */
+  own: ConvertedFact[];
+  /** Fatos atrasados de periodos fechados que entram como ajuste neste periodo. */
+  adj: ConvertedFact[];
+}
+
+export interface MonthRevshare {
+  own: NgrBreakdown;
+  adj: NgrBreakdown;
+  /** NGR do mes (proprio + ajustes) + carry anterior. */
+  base: Dec;
+  comissao: Dec;
+  carryNovo: Dec;
+  partes: { versao: string; ngr: Dec; peso: Dec; pct: string | null; comissao: Dec }[];
+}
+
+/**
+ * RevShare do periodo quando o acordo muda no meio do mes (C-1). O MES continua sendo a unidade de calculo (§3.3):
+ *
+ *  1. GGR, custo de bonus e chargebacks somam os fatos de todas as versoes (bonus pela regra de cada versao).
+ *  2. Taxa admin e imposto incidem sobre o GGR DO MES (se > 0), repartido entre as versoes na proporcao do GGR positivo
+ *     de cada uma (com o mesmo % nas versoes, = % x GGR do mes).
+ *  3. base = NGR do mes (+ ajustes) + carry anterior. base <= 0 => comissao 0 (nunca ha comissao em mes de NGR <= 0).
+ *  4. base > 0: peso_v = max(0, NGR_v) / soma(max(0, NGR_w)); comissao = soma(peso_v x faixas_v(base)).
+ *     Com um percentual unico por versao: comissao = soma(pct_v x peso_v x base).
+ *  5. carry_novo pela regra da versao vigente no FIM do mes (sem RevShare nela => 0).
+ *
+ * Com uma versao so o resultado e identico ao de `revshareStep` sobre o NGR do mes.
+ */
+export function monthRevshare(segs: MonthSegment[], carryAnterior: DecIn, fimDoMes: Pick<RevShareParams, "carry"> | undefined): MonthRevshare {
+  const carry = Dec.of(carryAnterior);
+  if (carry.isPos()) throw new RangeError("carry anterior deve ser <= 0");
+  const parts = segs.map((s) => ({ s, raw: ngrOf(s.own, { custoBonus: s.revshare?.custoBonus }), adj: ngrOf(s.adj, s.revshare ?? {}) }));
+  const ggrMes = Dec.sum(parts.map((p) => p.raw.ggr));
+  const ggrPos = Dec.sum(parts.map((p) => Dec.max(Dec.ZERO, p.raw.ggr)));
+  let own = ZERO_NGR;
+  let adj = ZERO_NGR;
+  const ngrs: Dec[] = [];
+  for (const p of parts) {
+    const share = ggrMes.isPos() && ggrPos.isPos() ? ggrMes.mul(Dec.max(Dec.ZERO, p.raw.ggr)).div(ggrPos) : Dec.ZERO;
+    const taxaAdmin = share.mul(p.s.revshare?.taxaAdminPct ?? 0);
+    const imposto = share.mul(p.s.revshare?.impostoPct ?? 0);
+    const o: NgrBreakdown = { ...p.raw, taxaAdmin, imposto, ngr: p.raw.ggr.sub(p.raw.bonus).sub(p.raw.chargebacks).sub(taxaAdmin).sub(imposto) };
+    own = addNgr(own, o);
+    adj = addNgr(adj, p.adj);
+    ngrs.push(o.ngr.add(p.adj.ngr));
+  }
+  const base = own.ngr.add(adj.ngr).add(carry);
+  const pos = Dec.sum(ngrs.map((n) => Dec.max(Dec.ZERO, n)));
+  let comissao = Dec.ZERO;
+  const partes = parts.map((p, i) => {
+    const peso = base.isPos() && pos.isPos() ? Dec.max(Dec.ZERO, ngrs[i]!).div(pos) : Dec.ZERO;
+    const c = p.s.revshare && peso.isPos() ? tiered(base, normalizeFaixas(p.s.revshare)).mul(peso) : Dec.ZERO;
+    comissao = comissao.add(c);
+    const pct = p.s.revshare ? (p.s.revshare.faixas?.length ? "faixas" : Dec.of(p.s.revshare.pct ?? 0).toString()) : null;
+    return { versao: p.s.versao, ngr: ngrs[i]!, peso, pct, comissao: c };
+  });
+  const carryNovo = fimDoMes?.carry ? Dec.min(Dec.ZERO, base) : Dec.ZERO;
+  return { own, adj, base, comissao, carryNovo, partes };
 }

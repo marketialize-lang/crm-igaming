@@ -333,6 +333,8 @@ export interface Campaign {
     targeted: number;
     control: number;
     sent: number;
+    /** Nao enviadas por regra: suprimidas (opt-out, autoexclusao, limite...) + bloqueadas pelo gateway. */
+    notSent?: number;
     delivered: number;
     read: number;
     clicked: number;

@@ -10,6 +10,7 @@ import { BrandTabs, useBrandForPage } from "@/components/brand-tabs";
 import { Modal, PageTitle, Toggle } from "@/components/ui";
 import { LOCALE_OPTIONS } from "@/i18n/config";
 import { LicensePanel } from "@/components/license-panel";
+import { SecurityPanel } from "@/components/security-panel";
 import { cn } from "@/lib/cn";
 
 const CURRENCIES = ["USD", "BRL", "INR", "PHP", "MXN", "EUR", "USDT", "IDR", "VND", "THB", "MYR", "NGN", "KES", "ARS", "CLP", "COP", "PEN", "BDT", "PKR"];
@@ -275,30 +276,33 @@ function BrandSettingsPanel() {
   );
 }
 
-/** Configuracoes: aba da casa (regras, moeda, white-label) e aba Licenca (plano, casas, modulos, arquivo de licenca). */
+/** Configuracoes: aba da casa (regras, moeda, white-label), Seguranca (2FA) e Licenca (plano, casas, modulos, arquivo de licenca). */
+const TABS = ["brand", "security", "license"] as const;
+type Tab = (typeof TABS)[number];
 export default function SettingsPage() {
   const t = useTranslations("settings");
-  const [tab, setTab] = useState<"brand" | "license">("brand");
+  const [tab, setTab] = useState<Tab>("brand");
   useEffect(() => {
-    if (new URLSearchParams(window.location.search).get("tab") === "license") setTab("license");
+    const q = new URLSearchParams(window.location.search).get("tab");
+    if (q === "license" || q === "security") setTab(q);
   }, []);
-  function choose(next: "brand" | "license") {
+  function choose(next: Tab) {
     setTab(next);
     const url = new URL(window.location.href);
-    if (next === "license") url.searchParams.set("tab", "license");
+    if (next !== "brand") url.searchParams.set("tab", next);
     else url.searchParams.delete("tab");
     window.history.replaceState(null, "", url.toString());
   }
   return (
     <div>
       <div className="mb-4 inline-flex rounded-xl border border-line bg-panel p-0.5" role="tablist">
-        {(["brand", "license"] as const).map((k) => (
+        {TABS.map((k) => (
           <button key={k} role="tab" aria-selected={tab === k} onClick={() => choose(k)} className={cn("rounded-lg px-4 py-1.5 text-sm", tab === k ? "bg-white text-black" : "text-muted hover:text-white")}>
             {t(`tabs.${k}`)}
           </button>
         ))}
       </div>
-      {tab === "brand" ? <BrandSettingsPanel /> : <LicensePanel />}
+      {tab === "brand" ? <BrandSettingsPanel /> : tab === "security" ? <SecurityPanel /> : <LicensePanel />}
     </div>
   );
 }

@@ -4,7 +4,7 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { useQueryClient } from "@tanstack/react-query";
-import { ds, USE_MOCKS } from "@/lib/data";
+import { ds, USE_MOCKS, ApiRequestError } from "@/lib/data";
 import { LocaleSwitcher } from "@/components/locale-switcher";
 import { Logo } from "@/components/logo";
 
@@ -17,17 +17,26 @@ export default function LoginPage() {
   const [password, setPassword] = useState(process.env.NEXT_PUBLIC_USE_MOCKS === "1" ? "demo1234" : "");
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
+  // 2FA: a API responde totp_required depois da senha certa; entao pede o codigo do app (ou um codigo de recuperacao).
+  const [needTotp, setNeedTotp] = useState(false);
+  const [totp, setTotp] = useState("");
 
   async function submit(e: React.FormEvent) {
     e.preventDefault();
     setBusy(true);
     setError(null);
     try {
-      const user = await ds.login(email, password);
+      const user = await ds.login(email, password, needTotp ? totp.trim() : undefined);
       qc.setQueryData(["me"], user);
       router.replace("/");
-    } catch {
-      setError(t("invalid"));
+    } catch (err) {
+      const code = err instanceof ApiRequestError ? err.code : "";
+      if (code === "totp_required") {
+        setNeedTotp(true);
+        setError(null);
+      } else if (code === "invalid_totp") setError(t("invalidTotp"));
+      else if (err instanceof ApiRequestError && err.status === 429) setError(t("rateLimited"));
+      else setError(t("invalid"));
     } finally {
       setBusy(false);
     }
@@ -58,6 +67,13 @@ export default function LoginPage() {
             <label className="label" htmlFor="password">{t("password")}</label>
             <input id="password" className="input" type="password" autoComplete="current-password" value={password} onChange={(e) => setPassword(e.target.value)} required />
           </div>
+          {needTotp && (
+            <div>
+              <label className="label" htmlFor="totp">{t("totp")}</label>
+              <input id="totp" className="input text-center font-display text-3xl tracking-[0.4em]" inputMode="numeric" autoComplete="one-time-code" autoFocus maxLength={24} value={totp} onChange={(e) => setTotp(e.target.value.replace(/\s/g, ""))} required />
+              <p className="mt-1 text-[11px] text-muted">{t("totpHint")}</p>
+            </div>
+          )}
           {error && <p className="rounded-lg border border-red-500/30 bg-red-500/10 px-3 py-2 text-sm text-red-300">{error}</p>}
           <button type="submit" className="btn-primary w-full py-2.5" disabled={busy}>
             {busy ? "…" : t("submit")}

@@ -186,6 +186,9 @@ export class QueueService implements OnModuleInit, OnModuleDestroy {
     await this.journeys().runDueAll();
     const { CampaignsService } = await import("../automation/campaigns.service.js");
     await this.moduleRef.get(CampaignsService, { strict: false }).runScheduled();
+    // Comissao de influenciadores: fechamento automatico no dia D+N (no maximo 1x/hora por processo).
+    const { CommissionService } = await import("../influencers/commission.service.js");
+    await this.moduleRef.get(CommissionService, { strict: false }).autoCloseDue().catch((e: Error) => this.log.warn(`fechamento de comissao: ${e.message}`));
   }
 
   /** Regras da casa mudaram: reavalia todos os jogadores dela agora (job imediato; inline nos testes). */
