@@ -75,7 +75,7 @@ export function rowToCard(r: Row, now: Date = clockNow()): PlayerCard {
 }
 
 /** Filtros -> WHERE. Sempre restringe as casas permitidas ao usuario (alem do RLS por tenant). */
-export function buildWhere(user: SessionUser, f: PlayerFilters & { refSub?: string }, extra: SQL[] = []): SQL {
+export function buildWhere(user: SessionUser, f: PlayerFilters, extra: SQL[] = []): SQL {
   const conds: SQL[] = [...extra];
   if (f.brandId) {
     if (!allowedBrand(user, f.brandId)) throw forbidden("sem acesso a esta casa");

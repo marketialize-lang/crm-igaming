@@ -438,7 +438,8 @@ export class WaService implements OnApplicationBootstrap, OnModuleDestroy {
         phoneMasked: c.phone_last4 ? `••••${c.phone_last4}` : null, temperature: c.temperature ?? null,
         accountId: c.account_id, assigneeId: c.assignee_id, status: c.status, unreadCount: c.unread_count, optOutFlag: c.opt_out_flag,
         lastInboundAt: iso(c.last_inbound_at), lastOutboundAt: iso(c.last_outbound_at), lastMessageAt: iso(c.last_message_at),
-        serviceWindowOpen: !!c.last_inbound_at && now - new Date(c.last_inbound_at).getTime() < 24 * 3_600_000,
+        serviceWindowOpen: serviceWindowOpen(c, now),
+        transferredAt: iso(c.transferred_at), transferredFromAccountId: c.transferred_from_account_id ?? null, transferReason: c.transfer_reason ?? null,
       }));
       return { items, nextCursor: r.length > limit ? encodeCursor(offset + limit) : null };
     });
@@ -471,7 +472,7 @@ export class WaService implements OnApplicationBootstrap, OnModuleDestroy {
     const res = await this.db.withTenant(user.tenantId, async (tx) => {
       const c = await this.loadConv(tx, user, id);
       if (!c.player_id) throw new ApiException(HttpStatus.CONFLICT, "unknown_contact", "contato sem jogador ligado: nao ha celular para responder");
-      if (!c.last_inbound_at || Date.now() - new Date(c.last_inbound_at).getTime() >= 24 * 3_600_000) {
+      if (!serviceWindowOpen(c, Date.now())) {
         throw new ApiException(HttpStatus.CONFLICT, "outside_service_window", "fora da janela de 24h: use um modelo aprovado (campanha/regua)");
       }
       const b = await this.brands.getBrand(tx, c.brand_id, user);
@@ -563,4 +564,15 @@ export class WaService implements OnApplicationBootstrap, OnModuleDestroy {
       return r.map((x) => ({ id: String(x.id), keyword: x.keyword, at: iso(x.at), accountId: x.account_id, playerId: x.player_id ?? null, playerName: x.name ?? null, phoneMasked: x.phone_last4 ? `••••${x.phone_last4}` : null }));
     });
   }
+}
+
+/**
+ * Janela de atendimento de 24h, por numero (W-3/W-5): ultima mensagem do jogador recebida no numero ATUAL da conversa.
+ * Depois de `conversation.transferred` ela recomeca no numero novo. Tambem limitada por last_inbound_at.
+ */
+export function serviceWindowOpen(c: Row, nowMs: number): boolean {
+  const w = c.window_inbound_at ?? null;
+  if (!w || !c.last_inbound_at) return false;
+  const at = Math.min(new Date(w).getTime(), new Date(c.last_inbound_at).getTime());
+  return nowMs - at < 24 * 3_600_000;
 }

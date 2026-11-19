@@ -20,7 +20,7 @@ import {
   type Statement,
   type TreeNode,
 } from "@crm/commission";
-import type { SessionUser } from "@crm/shared";
+import type { CommissionStatement, QualityBand, QualityScore, SessionUser } from "@crm/shared";
 import { DbService, arr, one, rows, type Row, type Tx } from "../db/db.service.js";
 import { AuditService } from "../audit/audit.service.js";
 import { BrandsService, type BrandSettingsExt } from "../brands/brands.service.js";
@@ -31,7 +31,9 @@ import { csv } from "../players/export.service.js";
 import { loadBrandFacts, loadFx } from "./facts.js";
 import { refreshFraudSignals } from "./fraud.js";
 import { influencerSettingsOf } from "./linking.js";
-import { dealTermsSchema, toDealVersion } from "./influencers.service.js";
+import { dealTermsSchema, dealView, toDealVersion } from "./influencers.service.js";
+import { LicenseService } from "../license/license.service.js";
+import { advancedFeaturesOfTerms, assertAdvanced, hasAdvanced } from "./license-gate.js";
 
 const UUID = /^[0-9a-f-]{36}$/i;
 const PERIOD_RE = /^\d{4}-(0[1-9]|1[0-2])$/;
@@ -46,14 +48,7 @@ export const paySchema = z.object({
 export const commentSchema = z.object({ comment: z.string().trim().min(3).max(2000) });
 export const previewDealSchema = z.object({ currency: z.string().regex(/^[A-Z0-9]{3,10}$/), terms: dealTermsSchema, period: z.string().regex(PERIOD_RE).optional() });
 
-export type QualityBand = "verde" | "amarelo" | "vermelho" | "dados_insuficientes";
-export interface QualityScore {
-  nota: number | null;
-  faixa: QualityBand;
-  ftds: number;
-  componentes: { segundoDeposito: number; retencaoD30: number; valor90d: number; fraude: number } | null;
-  taxas: { segundoDeposito: number; retencaoD30: number; valor90dPorFtd: string; fraudePct: number; fraudeConfirmadaPct: number };
-}
+export type { QualityBand, QualityScore };
 
 /** Selo de qualidade (spec §5.2): componentes 0–100 contra a media da propria casa; 50 = igual a media. */
 export function qualityOf(inf: { ftds: number; second: number; ret30: number; value: number; flagged: number; confirmed: number },
@@ -85,7 +80,17 @@ export class CommissionService {
   private readonly log = new Logger("Commission");
   private lastAutoClose = 0;
 
-  constructor(private readonly db: DbService, private readonly audit: AuditService, private readonly brands: BrandsService) {}
+  constructor(private readonly db: DbService, private readonly audit: AuditService, private readonly brands: BrandsService, private readonly license: LicenseService) {}
+
+  /** Casos de fraude sao do modulo influencers_advanced: sem ele a deteccao nao roda (nenhum CPA fica "em revisao" sem quem decida). */
+  private async refreshFraud(tx: Tx, o: Parameters<typeof refreshFraudSignals>[1]) {
+    if (await hasAdvanced(this.license, o.tenantId)) await refreshFraudSignals(tx, o);
+  }
+
+  /** Selo de qualidade: so com influencers_advanced (sem ele, mapa vazio -> selo null nas respostas basicas). */
+  private async qualityIfLicensed(tx: Tx, brand: BrandRow, now: Date): Promise<Map<string, QualityScore>> {
+    return (await hasAdvanced(this.license, brand.tenantId)) ? this.qualityMap(tx, brand, now) : new Map();
+  }
 
   // ------------------------------------------------------------------ motor
 
@@ -171,7 +176,7 @@ export class CommissionService {
       if (closings.some((c) => c.periodo === period)) throw new ApiException(HttpStatus.CONFLICT, "period_closed", "periodo ja fechado");
       const first = await one(tx, sql`select to_char(min(starts_on), 'YYYY-MM') as p from influencer_deals where brand_id = ${brandId}`);
       let q = first?.p && comparePeriod(first.p, period) < 0 ? first.p : period;
-      await refreshFraudSignals(tx, { tenantId, brandId, now, minDeposit: influencerSettingsOf(brand.settings).minDeposit });
+      await this.refreshFraud(tx, { tenantId, brandId, now, minDeposit: influencerSettingsOf(brand.settings).minDeposit });
       const closed: { period: string; statements: number; total: Record<string, string> }[] = [];
       for (; comparePeriod(q, period) <= 0; q = nextPeriod(q)) {
         if (closings.some((c) => c.periodo === q)) continue;
@@ -257,7 +262,7 @@ export class CommissionService {
     if (!PERIOD_RE.test(period)) throw badRequest("periodo invalido (YYYY-MM)");
     return this.db.withTenant(user.tenantId, async (tx) => {
       const brand = await this.brandOf(tx, user, brandId, user.tenantId);
-      const quality = await this.qualityMap(tx, brand, clockNow());
+      const quality = await this.qualityIfLicensed(tx, brand, clockNow());
       const closings = await this.closings(tx, brandId);
       if (closings.some((c) => c.periodo === period)) {
         const st = await rows(tx, sql`
@@ -272,7 +277,7 @@ export class CommissionService {
           })),
         };
       }
-      await refreshFraudSignals(tx, { tenantId: user.tenantId, brandId, now: clockNow(), minDeposit: influencerSettingsOf(brand.settings).minDeposit });
+      await this.refreshFraud(tx, { tenantId: user.tenantId, brandId, now: clockNow(), minDeposit: influencerSettingsOf(brand.settings).minDeposit });
       const { results, infs } = await this.computePeriod(tx, brand, period, clockNow(), closings);
       return {
         period, status: "aberto" as const, closedAt: null,
@@ -310,7 +315,7 @@ export class CommissionService {
     return s;
   }
 
-  private statementView(s: Row, extra: Record<string, unknown>) {
+  private statementView(s: Row, extra: Pick<CommissionStatement, "lines" | "players"> | Record<string, never>): CommissionStatement {
     const st = s.snapshot as Statement;
     return {
       id: s.id, number: s.number, brandId: s.brand_id, period: s.period, influencer: { id: s.influencer_id, refId: s.ref_id, name: s.influencer_name },
@@ -320,7 +325,7 @@ export class CommissionService {
     };
   }
 
-  async getStatement(user: SessionUser, id: string) {
+  async getStatement(user: SessionUser, id: string): Promise<CommissionStatement> {
     return this.db.withTenant(user.tenantId, async (tx) => {
       const s = await this.loadStatement(tx, user, id);
       return this.statementView(s, await this.enrich(tx, s.snapshot as Statement));
@@ -328,7 +333,7 @@ export class CommissionService {
   }
 
   /** Previa (periodo aberto) do extrato de 1 influenciador. */
-  async previewStatement(user: SessionUser, influencerId: string, period: string) {
+  async previewStatement(user: SessionUser, influencerId: string, period: string): Promise<CommissionStatement> {
     if (!PERIOD_RE.test(period)) throw badRequest("periodo invalido (YYYY-MM)");
     return this.db.withTenant(user.tenantId, async (tx) => {
       const inf = await one(tx, sql`select * from influencers where id = ${UUID.test(influencerId) ? influencerId : null}`);
@@ -341,13 +346,13 @@ export class CommissionService {
       const brand = await this.brandOf(tx, user, inf.brand_id, user.tenantId);
       const closings = await this.closings(tx, inf.brand_id);
       if (closings.some((c) => c.periodo === period)) throw notFound("extrato (o influenciador nao tinha acordo neste periodo)");
-      await refreshFraudSignals(tx, { tenantId: user.tenantId, brandId: inf.brand_id, now: clockNow(), minDeposit: influencerSettingsOf(brand.settings).minDeposit });
+      await this.refreshFraud(tx, { tenantId: user.tenantId, brandId: inf.brand_id, now: clockNow(), minDeposit: influencerSettingsOf(brand.settings).minDeposit });
       const { results } = await this.computePeriod(tx, brand, period, clockNow(), closings);
       const r = results.get(influencerId);
       if (!r) throw new ApiException(HttpStatus.CONFLICT, "no_deal", "influenciador sem acordo");
       return {
         id: null, number: null, brandId: inf.brand_id, period, influencer: { id: inf.id, refId: inf.ref_id, name: inf.name }, currency: r.statement.moeda,
-        total: r.statement.resumo.total, status: "previa", closedAt: null, hash: null, hashOk: null, dealVersions: r.statement.versoes,
+        total: r.statement.resumo.total, status: "previa" as const, closedAt: null, hash: null, hashOk: null, dealVersions: r.statement.versoes,
         resumo: r.statement.resumo, ajustesRef: r.statement.ajustesRef, history: [], payment: null, approvedAt: null, paidAt: null,
         ...(await this.enrich(tx, r.statement)),
       };
@@ -356,6 +361,7 @@ export class CommissionService {
 
   /** "Com estes numeros do mes passado, este acordo pagaria X" (spec §3.8). Nao grava nada. */
   async previewDeal(user: SessionUser, influencerId: string, b: z.infer<typeof previewDealSchema>) {
+    await assertAdvanced(this.license, user.tenantId, advancedFeaturesOfTerms(b.terms));
     return this.db.withTenant(user.tenantId, async (tx) => {
       const inf = await one(tx, sql`select * from influencers where id = ${UUID.test(influencerId) ? influencerId : null}`);
       if (!inf || !allowedBrand(user, inf.brand_id)) throw notFound("influenciador");
@@ -388,7 +394,7 @@ export class CommissionService {
 
   // ------------------------------------------------------------------ status: pendente -> aprovado -> pago ; contestado
 
-  private async transition(user: SessionUser, id: string, from: string[], to: string, patch: (tx: Tx, s: Row, at: Date) => Promise<void>, details: Record<string, unknown>, ip?: string) {
+  private async transition(user: SessionUser, id: string, from: string[], to: string, patch: (tx: Tx, s: Row, at: Date) => Promise<void>, details: Record<string, unknown>, ip?: string): Promise<CommissionStatement> {
     return this.db.withTenant(user.tenantId, async (tx) => {
       const s = await this.loadStatement(tx, user, id);
       await tx.execute(sql`select 1 from commission_statements where id = ${id} for update`);
@@ -516,9 +522,10 @@ export class CommissionService {
   }
 
   async quality(user: SessionUser, brandId: string) {
+    await assertAdvanced(this.license, user.tenantId, ["selo_qualidade"]);
     return this.db.withTenant(user.tenantId, async (tx) => {
       const brand = await this.brandOf(tx, user, brandId, user.tenantId);
-      await refreshFraudSignals(tx, { tenantId: user.tenantId, brandId, now: clockNow(), minDeposit: influencerSettingsOf(brand.settings).minDeposit });
+      await this.refreshFraud(tx, { tenantId: user.tenantId, brandId, now: clockNow(), minDeposit: influencerSettingsOf(brand.settings).minDeposit });
       const m = await this.qualityMap(tx, brand, clockNow());
       return [...m.entries()].map(([influencerId, q]) => ({ influencerId, ...q }));
     });
@@ -571,7 +578,7 @@ export class CommissionService {
           const { results } = await this.computePeriod(tx, brand, period, clockNow(), closings);
           for (const [id, r] of results) comm.set(id, { total: r.statement.resumo.total, ngr: r.statement.resumo.ngr, currency: r.statement.moeda });
         }
-        const quality = await this.qualityMap(tx, brand, clockNow());
+        const quality = await this.qualityIfLicensed(tx, brand, clockNow());
         for (const b of base) {
           const c = comm.get(b.id);
           const total = c ? Number(c.total) : 0;
@@ -623,12 +630,12 @@ export class CommissionService {
         from days order by days.d`);
       const temps = await rows(tx, sql`select temperature, count(*)::int as n from players where influencer_id = ${influencerId} group by temperature`);
       const statements = await rows(tx, sql`select id, number, period, currency, total::text as total, status from commission_statements where influencer_id = ${influencerId} order by period desc`);
-      const deal = await one(tx, sql`select version, starts_on::text as starts_on, currency, terms from influencer_deals where influencer_id = ${influencerId} order by version desc limit 1`);
+      const deal = await one(tx, sql`select id, version, starts_on::text as starts_on, currency, terms, created_at from influencer_deals where influencer_id = ${influencerId} order by version desc limit 1`);
       const children = await rows(tx, sql`
         select i.id, i.ref_id, i.name, i.status, count(p.id)::int as jogadores, count(p.first_deposit_at)::int as ftds,
                coalesce(sum(p.total_deposited_base), 0)::text as deposited
         from influencers i left join players p on p.influencer_id = i.id where i.parent_id = ${influencerId} group by i.id order by i.name`);
-      const quality = (await this.qualityMap(tx, brand, clockNow())).get(influencerId) ?? null;
+      const quality = (await this.qualityIfLicensed(tx, brand, clockNow())).get(influencerId) ?? null;
       const stored = statements.find((x) => x.period === P);
       let commission: { total: string; ngr: string; currency: string; preview: boolean } | null = null;
       if (stored) {
@@ -654,7 +661,7 @@ export class CommissionService {
         temperature: Object.fromEntries(temps.map((t) => [t.temperature, t.n])),
         links: links.map((l) => ({ subId: l.sub_id, clicks: l.clicks, jogadores: l.jogadores, ftds: l.ftds })),
         statements: statements.map((x) => ({ id: x.id, number: x.number, period: x.period, currency: x.currency, total: Number(x.total).toFixed(2), status: x.status })),
-        currentDeal: deal ? { version: deal.version, startsOn: deal.starts_on, currency: deal.currency, terms: deal.terms } : null,
+        currentDeal: deal ? dealView(deal) : null,
         // O pai ve so numeros agregados dos filhos (sem dado de jogador).
         children: children.map((c) => ({ id: c.id, refId: c.ref_id, name: c.name, status: c.status, jogadores: c.jogadores, ftds: c.ftds, depositadoBase: Number(c.deposited).toFixed(2) })),
       };

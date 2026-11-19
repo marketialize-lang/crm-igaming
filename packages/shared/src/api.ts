@@ -23,6 +23,12 @@ export const PERMISSIONS = [
   "settings.manage",
   "dashboard.read",
   "audit.read",
+  // Fase 3 — influenciadores e Pixel da Meta
+  "influencers.read",
+  "influencers.manage",
+  "influencers.approve",
+  "influencers.pay",
+  "pixel.manage",
 ] as const;
 export type Permission = (typeof PERMISSIONS)[number];
 
@@ -43,6 +49,8 @@ export interface SessionUser {
   /** Moeda base do dono (painel consolidado). */
   baseCurrency: string;
   twoFactorEnabled?: boolean;
+  /** Politica do dono exige 2FA e este dono/admin ainda nao ligou: so /auth/me|password|logout|2fa/setup|2fa/enable (403 2fa_setup_required). */
+  twoFactorSetupRequired?: boolean;
 }
 
 export interface BrandSettings {
@@ -132,6 +140,8 @@ export interface PlayerFilters {
   temperature?: Temperature[];
   source?: "influencer" | "ad" | "organic" | "unknown";
   influencerId?: string;
+  /** Sub-ID do link do influenciador (`ref_sub`). */
+  refSub?: string;
   assigneeId?: string;
   country?: string;
   q?: string; // busca por nome, id externo ou final do celular

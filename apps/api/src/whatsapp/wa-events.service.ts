@@ -140,11 +140,22 @@ export class WaEventsService implements OnModuleInit {
         const player = await one(tx, sql`select id from players where brand_id = ${brandId} and phone_hash = ${phoneHash} order by updated_at desc limit 1`);
         const accountId = UUID.test(ev.accountId ?? "") ? ev.accountId : null;
         const conv = await one(tx, sql`
-          insert into wa_conversations (tenant_id, brand_id, player_id, phone_hash, account_id, last_inbound_at, last_message_at, unread_count, opt_out_flag, status)
-          values (${tenantId}, ${brandId}, ${player?.id ?? null}, ${phoneHash}, ${accountId}, ${at}, ${at}, 1, ${!!ev.isOptOut}, 'aberta')
+          insert into wa_conversations (tenant_id, brand_id, player_id, phone_hash, account_id, last_inbound_at, window_inbound_at, last_message_at, unread_count, opt_out_flag, status)
+          values (${tenantId}, ${brandId}, ${player?.id ?? null}, ${phoneHash}, ${accountId}, ${at}, ${at}, ${at}, 1, ${!!ev.isOptOut}, 'aberta')
           on conflict (brand_id, phone_hash) do update set
             player_id = coalesce(wa_conversations.player_id, excluded.player_id),
-            account_id = coalesce(excluded.account_id, wa_conversations.account_id),
+            -- Mensagem para outro numero muda a conversa para ele, exceto o numero de onde ela foi transferida (W-5).
+            account_id = case
+              when excluded.account_id is null or excluded.account_id = wa_conversations.account_id then wa_conversations.account_id
+              when excluded.account_id = wa_conversations.transferred_from_account_id then wa_conversations.account_id
+              else excluded.account_id end,
+            -- Janela de 24h por numero: so conta mensagem recebida no numero atual (o maior horario vence).
+            window_inbound_at = case
+              when excluded.account_id = wa_conversations.transferred_from_account_id and wa_conversations.account_id is not null
+                then wa_conversations.window_inbound_at
+              when excluded.account_id is null or wa_conversations.account_id is null or excluded.account_id = wa_conversations.account_id
+                then greatest(coalesce(wa_conversations.window_inbound_at, excluded.window_inbound_at), excluded.window_inbound_at)
+              else excluded.window_inbound_at end,
             last_inbound_at = greatest(coalesce(wa_conversations.last_inbound_at, excluded.last_inbound_at), excluded.last_inbound_at),
             last_message_at = greatest(coalesce(wa_conversations.last_message_at, excluded.last_message_at), excluded.last_message_at),
             unread_count = wa_conversations.unread_count + 1,
@@ -248,6 +259,40 @@ export class WaEventsService implements OnModuleInit {
             || '{"paused": false, "pausedAt": null, "pausedBy": null, "pausedReason": null}'::jsonb)
           where id = ${brandId}`);
         after.push(() => this.realtime.emitRaw(tenantId, brandId, { type: "automation.resumed", brandId }));
+        return;
+      }
+
+      case "conversation.transferred": {
+        // W-5: o numero que prendia a conversa foi desligado/removido; o gateway passou o sticky para outro numero da casa.
+        // A conversa passa para o numero novo; a janela de 24h NAO vai junto (so a mensagem recebida no numero novo abre).
+        if (!UUID.test(ev.playerId ?? "") || !UUID.test(ev.toAccountId ?? "")) return;
+        const to = await one(tx, sql`select id from wa_accounts where id = ${ev.toAccountId} and brand_id = ${brandId}`);
+        if (!to) return;
+        const reason = ev.reason === "removed" ? "removed" : "disabled";
+        const fromId = UUID.test(ev.fromAccountId ?? "") ? ev.fromAccountId : null;
+        const convs = await rows(tx, sql`
+          update wa_conversations c set
+            account_id = ${ev.toAccountId}, transferred_from_account_id = ${fromId}, transferred_at = ${at}, transfer_reason = ${reason},
+            window_inbound_at = (select max(m.at) from inbound_messages m where m.conversation_id = c.id and m.account_id = ${ev.toAccountId})
+          where c.brand_id = ${brandId}
+            and (c.player_id = ${ev.playerId} or c.phone_hash = (select phone_hash from players where id = ${ev.playerId} and brand_id = ${brandId}))
+            and (c.transferred_at is null or c.transferred_at <= ${at})
+          returning c.id, c.player_id`);
+        const pid = convs[0]?.player_id ?? ev.playerId;
+        if (convs.length && (await one(tx, sql`select 1 from players where id = ${pid} and brand_id = ${brandId}`))) {
+          await tx.execute(sql`
+            insert into player_notes (tenant_id, brand_id, player_id, author_id, author_name, text, kind, created_at)
+            values (${tenantId}, ${brandId}, ${pid}, null, 'WhatsApp',
+                    ${`Conversa transferida para outro numero da casa (numero anterior ${reason === "removed" ? "removido" : "desligado"}). Resposta livre so depois que o jogador escrever para o numero novo.`},
+                    'system', ${at})`);
+        }
+        await this.audit.log(tx, tenantId, null, "wa.conversation_transferred", { type: "player", id: ev.playerId },
+          { fromAccountId: fromId, toAccountId: ev.toAccountId, reason, requestId: ev.requestId, conversations: convs.length });
+        for (const c of convs) {
+          after.push(() => this.realtime.emitRaw(tenantId, brandId, {
+            type: "wa.conversation_transferred", brandId, conversationId: c.id, playerId: c.player_id, fromAccountId: fromId, toAccountId: ev.toAccountId, at: at.toISOString(),
+          }));
+        }
         return;
       }
 

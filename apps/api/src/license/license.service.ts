@@ -37,7 +37,7 @@ export interface Entitlement {
 export const PLAN_ERRORS = {
   readOnly: "plan_read_only",
   brandLimit: "plan_brand_limit",
-  module: "plan_module_required",
+  module: "module_not_licensed",
   demo: "plan_demo_only",
 } as const;
 
@@ -189,10 +189,12 @@ export class LicenseService {
     return { isDemo: false };
   }
 
-  async assertModule(tenantId: string, module: PremiumModule): Promise<void> {
+  /** Modulo premium da licenca. Erro: 403 `module_not_licensed` com `details.module` (e `details.features`, se informado). */
+  async assertModule(tenantId: string, module: PremiumModule, opts: { features?: string[]; message?: string } = {}): Promise<void> {
     const e = await this.entitlement(tenantId);
     if (!e.modules.includes(module)) {
-      throw new ApiException(HttpStatus.FORBIDDEN, PLAN_ERRORS.module, `modulo premium nao incluido na licenca: ${module}`, { module });
+      throw new ApiException(HttpStatus.FORBIDDEN, PLAN_ERRORS.module, opts.message ?? `modulo premium nao incluido na licenca: ${module}`,
+        { module, ...(opts.features ? { features: opts.features } : {}) });
     }
   }
 }

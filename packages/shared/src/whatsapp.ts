@@ -354,6 +354,20 @@ export type GatewayEvent =
   | (Base & { type: "account.qr"; accountId: string; qr: string; expiresAt: string })
   | (Base & { type: "brand.marketing_paused"; reason: string; accountId: string | null })
   | (Base & { type: "brand.marketing_resumed"; byUserId: string | null })
+  /**
+   * W-5: a conversa passou de um numero DESLIGADO/REMOVIDO pelo dono para outro numero conectado da mesma casa (o sticky
+   * mudou). A janela de 24h NAO e transferida: resposta de service pelo numero novo so depois que a pessoa escrever para ele.
+   * Sem celular: so ids. `playerId` = id interno do jogador (o mesmo do pedido de envio).
+   */
+  | (Base & {
+      type: "conversation.transferred";
+      playerId: string;
+      requestId: string;
+      fromAccountId: string;
+      toAccountId: string;
+      /** "disabled" = numero desligado pelo dono; "removed" = numero removido. */
+      reason: "disabled" | "removed";
+    })
   | (Base & {
       type: "templates.synced";
       accountId: string;

@@ -17,11 +17,8 @@ const filtersSchema = z.object({
   tags: z.array(z.string().max(64)).optional(),
 });
 
-/** Filtros da API: os do shared + `refSub` (sub-ID do link do influenciador; pedido ao shared). */
-export type ApiPlayerFilters = PlayerFilters & { refSub?: string };
-
 /** Query string -> PlayerFilters (aceita listas por virgula ou repetidas). brandId "all" = todas. */
-export function parseFilters(q: Record<string, unknown>): ApiPlayerFilters {
+export function parseFilters(q: Record<string, unknown>): PlayerFilters {
   const raw = {
     brandId: q.brandId && q.brandId !== "all" ? String(q.brandId) : undefined,
     temperature: toArray(q.temperature),

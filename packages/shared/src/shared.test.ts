@@ -56,3 +56,25 @@ test("contrato: aceita cadastro e deposito, rejeita valor float", () => {
   const extra = crmEventSchema.safeParse({ event_id: "e2", type: "cadastro", occurred_at: "2026-11-18T14:05:00-03:00", player_id: "u1", campo_novo: 1 });
   assert.ok(extra.success && (extra.data as Record<string, unknown>).campo_novo === 1);
 });
+
+test("fase 3 no shared: permissoes de influenciadores/Pixel e entrada do navegador sem node:crypto", async () => {
+  const { PERMISSIONS } = await import("./api.js");
+  for (const p of ["influencers.read", "influencers.manage", "influencers.approve", "influencers.pay", "pixel.manage"]) {
+    assert.ok((PERMISSIONS as readonly string[]).includes(p), p);
+  }
+  // Varre o grafo de imports a partir de browser.js: nenhum modulo pode importar node:crypto.
+  const { readFileSync } = await import("node:fs");
+  const { dirname, join } = await import("node:path");
+  const { fileURLToPath } = await import("node:url");
+  const dir = dirname(fileURLToPath(import.meta.url));
+  const seen = new Set<string>();
+  const walk = (f: string) => {
+    if (seen.has(f)) return;
+    seen.add(f);
+    const src = readFileSync(join(dir, f), "utf8");
+    assert.ok(!/from\s+["'](node:)?crypto["']/.test(src), `${f} importa crypto`);
+    for (const m of src.matchAll(/from\s+["']\.\/([^"']+)["']/g)) walk(m[1]!);
+  };
+  walk("browser.js");
+  assert.ok(seen.has("influencers.js"));
+});

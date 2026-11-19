@@ -36,6 +36,8 @@ const nextConfig = {
   async rewrites() {
     return [
       { source: "/api/:path*", destination: `${API}/api/:path*` },
+      // socket.io chama "/ws/?EIO=..." (barra final obrigatoria); com caminho vazio o ":path*" viraria "/ws" e a API responde 404
+      { source: "/ws/", destination: `${API}/ws/` },
       { source: "/ws/:path*", destination: `${API}/ws/:path*` },
       { source: "/r/:path*", destination: `${API}/r/:path*` },
     ];

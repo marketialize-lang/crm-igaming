@@ -2,7 +2,7 @@ import { HttpStatus, Injectable, Logger, OnApplicationBootstrap, OnModuleDestroy
 import { randomUUID } from "node:crypto";
 import { sql } from "drizzle-orm";
 import { z } from "zod";
-import type { SessionUser } from "@crm/shared";
+import type { CapiLogEntry, MetaPixelConfig, Paginated, SessionUser } from "@crm/shared";
 import { DbService, one, rows, type Row, type Tx } from "../db/db.service.js";
 import { CryptoService } from "../common/crypto.service.js";
 import { AuditService } from "../audit/audit.service.js";
@@ -46,7 +46,7 @@ const ISO_CURRENCY = /^[A-Z]{3}$/;
 const NON_ISO = new Set(["USDT", "USDC", "BTC", "ETH", "BNB", "TRX", "SOL"]);
 const isIsoCurrency = (c: string) => ISO_CURRENCY.test(c) && !NON_ISO.has(c);
 
-function configView(r: Row | undefined, brandId: string, simulatedOnly: boolean) {
+function configView(r: Row | undefined, brandId: string, simulatedOnly: boolean): MetaPixelConfig {
   return {
     brandId,
     configured: !!r,
@@ -135,7 +135,7 @@ export class PixelService implements OnApplicationBootstrap, OnModuleDestroy {
 
   // ------------------------------------------------------------------ configuracao
 
-  async getConfig(user: SessionUser, brandId: string) {
+  async getConfig(user: SessionUser, brandId: string): Promise<MetaPixelConfig> {
     return this.db.withTenant(user.tenantId, async (tx) => {
       const b = await this.brands.getBrand(tx, brandId, user);
       const r = await one(tx, sql`select * from meta_pixel_config where brand_id = ${brandId}`);
@@ -143,7 +143,7 @@ export class PixelService implements OnApplicationBootstrap, OnModuleDestroy {
     });
   }
 
-  async putConfig(user: SessionUser, brandId: string, b: z.infer<typeof pixelPutSchema>, ip?: string) {
+  async putConfig(user: SessionUser, brandId: string, b: z.infer<typeof pixelPutSchema>, ip?: string): Promise<MetaPixelConfig> {
     const { cfg, view } = await this.db.withTenant(user.tenantId, async (tx) => {
       const brand = await this.brands.getBrand(tx, brandId, user);
       const simOnly = await this.simulatedOnly(user.tenantId, brand as { isDemo?: boolean });
@@ -356,7 +356,7 @@ export class PixelService implements OnApplicationBootstrap, OnModuleDestroy {
     });
   }
 
-  async listLog(user: SessionUser, brandId: string, q: Record<string, unknown>) {
+  async listLog(user: SessionUser, brandId: string, q: Record<string, unknown>): Promise<Paginated<CapiLogEntry>> {
     const limit = Math.min(Math.max(Number(q.limit ?? 50) || 50, 1), 200);
     const offset = decodeCursor(q.cursor as string | undefined);
     return this.db.withTenant(user.tenantId, async (tx) => {
@@ -371,7 +371,7 @@ export class PixelService implements OnApplicationBootstrap, OnModuleDestroy {
         select l.*, p.external_id from meta_capi_log l left join players p on p.id = l.player_id
         where ${sql.join(conds, sql` and `)} order by l.updated_at desc, l.id desc limit ${limit + 1} offset ${offset}`);
       return {
-        items: r.slice(0, limit).map((l) => ({
+        items: r.slice(0, limit).map((l): CapiLogEntry => ({
           id: String(l.id), playerId: l.player_id ?? null, externalPlayerId: l.external_id ?? null, eventId: l.source_event_id, source: l.source,
           eventName: l.event_name === "-" ? null : l.event_name, status: l.status, motivo: l.motivo ?? null, errorCode: l.error_code ?? null,
           attempts: l.attempts, teste: l.teste, eventsReceived: l.events_received ?? null, fbtraceId: l.fbtrace_id ?? null, metaMessages: l.meta_messages ?? [],

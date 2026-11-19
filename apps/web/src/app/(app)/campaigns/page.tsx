@@ -147,7 +147,7 @@ function Report({ c }: { c: Campaign }) {
             <XAxis type="number" hide />
             <YAxis type="category" dataKey="name" width={90} tick={{ fill: "#8A8F98", fontSize: 11 }} axisLine={false} tickLine={false} />
             <Tooltip cursor={{ fill: "rgba(255,255,255,0.04)" }} contentStyle={{ background: "#16161A", border: "1px solid #2a2a31", borderRadius: 12, fontSize: 12 }} formatter={(v: number) => num(v, locale, chinese)} />
-            <Bar dataKey="v" radius={[0, 8, 8, 0]} label={{ position: "right", fill: "#ECECEF", fontSize: 11, formatter: (v: number) => num(v, locale, chinese) }}>
+            <Bar dataKey="v" radius={[0, 8, 8, 0]} isAnimationActive={false} label={{ position: "right", fill: "#ECECEF", fontSize: 11, formatter: (v: number) => num(v, locale, chinese) }}>
               {funnel.map((f, i) => (
                 <Cell key={f.k} fill={i === funnel.length - 1 ? "var(--accent)" : `rgba(255,106,0,${0.18 + i * 0.12})`} />
               ))}

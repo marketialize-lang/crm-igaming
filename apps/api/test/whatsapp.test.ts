@@ -213,6 +213,50 @@ describe("whatsapp (lado API)", () => {
     assert.equal((await queue(p.id)).status, "na_fila");
   });
 
+  test("conversation.transferred: conversa passa para o numero novo, a janela de 24h NAO vai junto; deduplicado", async () => {
+    const p = await mkPlayer(brand, "+5511987650077");
+    await events.handle(ev("message.inbound", { accountId: simId, providerMessageId: "tr-in-1", fromPhone: "+5511987650077", text: "oi", mediaType: null, replyToProviderMessageId: null, replyToRequestId: null, isOptOut: false, isOptIn: false }));
+    let conv = (await api(ctx.url, agent, `/wa/conversations?brandId=${brand.id}`)).body.items.find((c: any) => c.playerId === p.id);
+    assert.equal(conv.serviceWindowOpen, true);
+    assert.equal(conv.accountId, simId);
+
+    const sim2 = await api(ctx.url, owner, `/brands/${brand.id}/wa/accounts`, { method: "POST", body: JSON.stringify({ provider: "simulated", label: "Sim 2", phoneNumber: "+5511900000009" }) });
+    assert.equal(sim2.status, 201, JSON.stringify(sim2.body));
+    const tr = ev("conversation.transferred", { playerId: p.id, requestId: randomUUID(), fromAccountId: simId, toAccountId: sim2.body.id, reason: "disabled" });
+    assert.equal(await events.handle(tr), "processed");
+    assert.equal(await events.handle(tr), "duplicate");
+    conv = (await api(ctx.url, agent, `/wa/conversations?brandId=${brand.id}`)).body.items.find((c: any) => c.playerId === p.id);
+    assert.equal(conv.accountId, sim2.body.id);
+    assert.equal(conv.transferredFromAccountId, simId);
+    assert.equal(conv.transferReason, "disabled");
+    assert.equal(conv.serviceWindowOpen, false, "a janela do numero antigo nao e transferida");
+    const blocked = await api(ctx.url, agent, `/wa/conversations/${conv.id}/reply`, { method: "POST", body: JSON.stringify({ text: "oi" }) });
+    assert.equal(blocked.status, 409);
+    assert.equal(blocked.body.error.code, "outside_service_window");
+    const d = await api(ctx.url, owner, `/players/${p.id}`);
+    assert.ok(d.body.timeline.some((t: any) => t.kind === "note" && /transferida/.test(t.text)));
+
+    // Mensagem atrasada no numero antigo: nao volta a conversa para ele nem abre a janela.
+    await events.handle(ev("message.inbound", { accountId: simId, providerMessageId: "tr-in-2", fromPhone: "+5511987650077", text: "?", mediaType: null, replyToProviderMessageId: null, replyToRequestId: null, isOptOut: false, isOptIn: false }));
+    conv = (await api(ctx.url, agent, `/wa/conversations?brandId=${brand.id}`)).body.items.find((c: any) => c.playerId === p.id);
+    assert.equal(conv.accountId, sim2.body.id);
+    assert.equal(conv.serviceWindowOpen, false);
+
+    // A pessoa escreve para o numero novo: janela abre e a resposta sai por ele.
+    await events.handle(ev("message.inbound", { accountId: sim2.body.id, providerMessageId: "tr-in-3", fromPhone: "+5511987650077", text: "oi de novo", mediaType: null, replyToProviderMessageId: null, replyToRequestId: null, isOptOut: false, isOptIn: false }));
+    conv = (await api(ctx.url, agent, `/wa/conversations?brandId=${brand.id}`)).body.items.find((c: any) => c.playerId === p.id);
+    assert.equal(conv.serviceWindowOpen, true);
+    const ok = await api(ctx.url, agent, `/wa/conversations/${conv.id}/reply`, { method: "POST", body: JSON.stringify({ text: "Pode falar!" }) });
+    assert.equal(ok.status, 202, JSON.stringify(ok.body));
+    assert.equal(bus.sent.find((x) => x.requestId === ok.body.messageId)!.accountId, sim2.body.id);
+
+    // Numero de outra casa no destino: ignorado.
+    const other = ev("conversation.transferred", { playerId: p.id, requestId: randomUUID(), fromAccountId: sim2.body.id, toAccountId: randomUUID(), reason: "removed" });
+    assert.equal(await events.handle(other), "processed");
+    conv = (await api(ctx.url, agent, `/wa/conversations?brandId=${brand.id}`)).body.items.find((c: any) => c.playerId === p.id);
+    assert.equal(conv.accountId, sim2.body.id);
+  });
+
   test("conta restrita, pausa pelo gateway, QR so para settings.manage e nunca no Postgres; evento de outro tenant ignorado", async () => {
     await events.handle(ev("account.status", { accountId: simId, status: "restricted", detail: "131048", quality: "RED" }));
     const accs = (await api(ctx.url, owner, `/brands/${brand.id}/wa/accounts`)).body;

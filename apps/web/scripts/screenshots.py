@@ -29,6 +29,8 @@ NEW_PAGES = [
     ("conversas", "/inbox", "conv"),
     ("equipes", "/teams", None),
     ("licenca", "/settings?tab=license", None),
+    ("seguranca", "/settings?tab=security", None),
+    ("testes-gratis", "/trials", None),
 ]
 
 

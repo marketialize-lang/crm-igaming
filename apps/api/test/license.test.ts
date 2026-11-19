@@ -107,7 +107,7 @@ describe("licenca offline", () => {
     // Modulo premium nao incluido
     const { LicenseService } = await import("../src/license/license.service.js");
     const svc = ctx.app.get(LicenseService);
-    await assert.rejects(svc.assertModule(ctx.a.tenantId, "money_layer"), (e: any) => e.getResponse().error.code === "plan_module_required");
+    await assert.rejects(svc.assertModule(ctx.a.tenantId, "money_layer"), (e: any) => e.getResponse().error.code === "module_not_licensed");
   });
 
   test("licenca de teste (7 dias) mostra dias restantes; modulos liberados", async () => {

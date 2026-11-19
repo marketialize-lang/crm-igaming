@@ -13,6 +13,7 @@ import { RealtimeService } from "../realtime/realtime.service.js";
 import { newRecoveryCodes, newTotpSecret, otpauthUrl, verifyTotp } from "./totp.js";
 
 /** Usuario da sessao + estados que limitam o acesso (senha temporaria, 2FA exigido pela politica do tenant). */
+/** `twoFactorSetupRequired` vem de SessionUser (@crm/shared); aqui ele e sempre preenchido. */
 export type AuthUser = SessionUser & { mustChangePassword: boolean; twoFactorSetupRequired: boolean };
 
 const DUMMY_HASH = "$argon2id$v=19$m=19456,t=2,p=1$c29tZXNhbHRzb21lc2FsdA$5bP0b0V0w7m7l2C3vS2Y8bZrJ8m6m1oK9b7y4h3n2qQ";
@@ -199,13 +200,13 @@ export class AuthService {
       name: r.name,
       email: r.email,
       role: r.role as Role,
-      permissions: (ROLE_PERMISSIONS[r.role as Role] ?? []) as SessionUser["permissions"],
+      permissions: [...(ROLE_PERMISSIONS[r.role as Role] ?? [])],
       locale: r.locale as Locale,
       brandIds: r.brand_ids === null ? "all" : (r.brand_ids as string[]),
       baseCurrency: r.base_currency ?? "USD",
       mustChangePassword: !!r.must_change_password,
       twoFactorEnabled: !!r.totp_enabled_at,
       twoFactorSetupRequired: !r.totp_enabled_at && !!r.require_2fa && (r.role === "owner" || r.role === "admin"),
-    } as AuthUser;
+    } satisfies AuthUser;
   }
 }

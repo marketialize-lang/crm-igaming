@@ -2,13 +2,9 @@ import { SetMetadata, createParamDecorator, type ExecutionContext } from "@nestj
 import type { Permission, Role, SessionUser } from "@crm/shared";
 import { PERMISSIONS } from "@crm/shared";
 
-/**
- * Permissoes da Fase 3 (spec §8.5). PEDIDO AO SHARED: incluir em PERMISSIONS; enquanto isso a API as acrescenta
- * aqui e as devolve em SessionUser.permissions (o tipo do shared ainda nao as lista).
- */
-export const PHASE3_PERMISSIONS = ["influencers.read", "influencers.manage", "influencers.approve", "influencers.pay", "pixel.manage"] as const;
-export type ApiPermission = Permission | (typeof PHASE3_PERMISSIONS)[number];
-export const ALL_PERMISSIONS: ApiPermission[] = [...PERMISSIONS, ...PHASE3_PERMISSIONS];
+/** Permissoes: todas vem de @crm/shared (as da Fase 3 — influenciadores e Pixel — ja estao em PERMISSIONS). */
+export type ApiPermission = Permission;
+export const ALL_PERMISSIONS: ApiPermission[] = [...PERMISSIONS];
 
 /** Papel -> permissoes. Exportar e ver celular completo: so owner/admin. Aprovar/pagar comissao e Pixel: so owner/admin. */
 export const ROLE_PERMISSIONS: Record<Role, ApiPermission[]> = {

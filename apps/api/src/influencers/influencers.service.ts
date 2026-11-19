@@ -2,7 +2,7 @@ import { HttpStatus, Injectable } from "@nestjs/common";
 import { sql } from "drizzle-orm";
 import { z } from "zod";
 import { assertNoCycle, lastDayOfPeriod, normalizeFaixas } from "@crm/commission";
-import type { SessionUser } from "@crm/shared";
+import type { Deal, Influencer, InfluencerDetail, InfluencerListItem, InfluencerSaved, SessionUser } from "@crm/shared";
 import { DbService, arr, one, rows, type Row, type Tx } from "../db/db.service.js";
 import { CryptoService } from "../common/crypto.service.js";
 import { AuditService } from "../audit/audit.service.js";
@@ -12,6 +12,8 @@ import { ApiException, badRequest, forbidden, iso, notFound } from "../common/ht
 import { allowedBrand } from "../auth/permissions.js";
 import { now as clockNow } from "../common/clock.js";
 import { influencerSettingsOf, linkRetroactive, linkRetroactiveCoupon } from "./linking.js";
+import { LicenseService } from "../license/license.service.js";
+import { advancedFeaturesOfTerms, assertAdvanced, type AdvancedFeature } from "./license-gate.js";
 
 const UUID = /^[0-9a-f-]{36}$/i;
 const decPos = z.string().regex(/^\d{1,14}(\.\d{1,8})?$/, "decimal nao negativo, ate 8 casas");
@@ -93,7 +95,7 @@ export function toDealVersion(r: Row) {
   return { id: r.id as string, desde: dayStr(r.starts_on)!, moeda: r.currency as string, ...(r.terms as object) };
 }
 
-export function influencerView(r: Row, crypto?: CryptoService) {
+export function influencerView(r: Row, crypto?: CryptoService): Influencer {
   return {
     id: r.id, brandId: r.brand_id, refId: r.ref_id, name: r.name, publicName: r.public_name ?? null, socials: r.socials ?? [],
     country: r.country ?? null, language: r.language ?? null, parentId: r.parent_id ?? null, status: r.status, currency: r.currency,
@@ -113,6 +115,7 @@ export class InfluencersService {
     private readonly audit: AuditService,
     private readonly brands: BrandsService,
     private readonly links: LinksService,
+    private readonly license: LicenseService,
   ) {}
 
   async load(tx: Tx, user: SessionUser, id: string): Promise<Row> {
@@ -163,7 +166,7 @@ export class InfluencersService {
     }
   }
 
-  private async insertDeal(tx: Tx, user: SessionUser, inf: Row, d: z.infer<typeof dealSchema>, ip?: string) {
+  private async insertDeal(tx: Tx, user: SessionUser, inf: Row, d: z.infer<typeof dealSchema>, ip?: string): Promise<Deal> {
     this.validateTerms(d.terms);
     const startsOn = d.startsOn.length === 7 ? `${d.startsOn}-01` : d.startsOn;
     const closed = await this.lastClosedDay(tx, inf.brand_id);
@@ -194,13 +197,15 @@ export class InfluencersService {
           (select count(*)::int from players p where p.influencer_id = i.id) as players,
           (select count(*)::int from players p where p.influencer_id = i.id and p.first_deposit_at is not null) as ftds,
           (select coalesce(sum(p.total_deposited_base), 0)::text from players p where p.influencer_id = i.id) as deposited_base,
-          (select row_to_json(d) from (select version, starts_on, currency, terms from influencer_deals d where d.influencer_id = i.id order by version desc limit 1) d) as deal
+          (select row_to_json(d) from (select id, version, starts_on::text as starts_on, currency, terms, created_at from influencer_deals d where d.influencer_id = i.id order by version desc limit 1) d) as deal
         from influencers i where ${sql.join(conds, sql` and `)} order by i.created_at`);
-      return list.map((r) => ({ ...influencerView(r), players: r.players, ftds: r.ftds, depositedBase: Number(r.deposited_base).toFixed(2), currentDeal: r.deal ?? null }));
+      return list.map((r): InfluencerListItem => ({ ...influencerView(r), players: r.players, ftds: r.ftds, depositedBase: Number(r.deposited_base).toFixed(2), currentDeal: r.deal ? dealView(r.deal) : null }));
     });
   }
 
-  async create(user: SessionUser, b: z.infer<typeof influencerCreateSchema>, ip?: string) {
+  async create(user: SessionUser, b: z.infer<typeof influencerCreateSchema>, ip?: string): Promise<InfluencerSaved> {
+    const adv: AdvancedFeature[] = [...(b.parentId ? (["hierarquia"] as const) : []), ...(b.deal ? advancedFeaturesOfTerms(b.deal.terms) : [])];
+    await assertAdvanced(this.license, user.tenantId, [...new Set(adv)]);
     return this.db.withTenant(user.tenantId, async (tx) => {
       const brand = await this.brands.getBrand(tx, b.brandId, user);
       const refId = b.refId ?? (await this.nextRefId(tx, b.brandId));
@@ -224,7 +229,7 @@ export class InfluencersService {
     });
   }
 
-  async get(user: SessionUser, id: string) {
+  async get(user: SessionUser, id: string): Promise<InfluencerDetail> {
     return this.db.withTenant(user.tenantId, async (tx) => {
       const r = await this.load(tx, user, id);
       const deals = (await rows(tx, sql`select * from influencer_deals where influencer_id = ${id} order by version`)).map(dealView);
@@ -233,7 +238,8 @@ export class InfluencersService {
     });
   }
 
-  async update(user: SessionUser, id: string, b: z.infer<typeof influencerPatchSchema>, ip?: string) {
+  async update(user: SessionUser, id: string, b: z.infer<typeof influencerPatchSchema>, ip?: string): Promise<InfluencerSaved> {
+    if (b.parentId) await assertAdvanced(this.license, user.tenantId, ["hierarquia"]);
     return this.db.withTenant(user.tenantId, async (tx) => {
       const cur = await this.load(tx, user, id);
       let refId: string = cur.ref_id;
@@ -266,7 +272,8 @@ export class InfluencersService {
 
   // ------------------------------------------------------------------ acordos
 
-  async addDeal(user: SessionUser, id: string, d: z.infer<typeof dealSchema>, ip?: string) {
+  async addDeal(user: SessionUser, id: string, d: z.infer<typeof dealSchema>, ip?: string): Promise<Deal> {
+    await assertAdvanced(this.license, user.tenantId, advancedFeaturesOfTerms(d.terms));
     return this.db.withTenant(user.tenantId, async (tx) => {
       const inf = await this.load(tx, user, id);
       const deal = await this.insertDeal(tx, user, inf, d, ip);
@@ -275,7 +282,7 @@ export class InfluencersService {
     });
   }
 
-  async deals(user: SessionUser, id: string) {
+  async deals(user: SessionUser, id: string): Promise<Deal[]> {
     return this.db.withTenant(user.tenantId, async (tx) => {
       await this.load(tx, user, id);
       return (await rows(tx, sql`select * from influencer_deals where influencer_id = ${id} order by version`)).map(dealView);
@@ -400,6 +407,7 @@ export class InfluencersService {
   // ------------------------------------------------------------------ fraude (casos em revisao)
 
   async fraudCases(user: SessionUser, brandId: string, status: "aberto" | "confirmado" | "descartado" | "todos" = "aberto") {
+    await assertAdvanced(this.license, user.tenantId, ["casos_fraude"]);
     return this.db.withTenant(user.tenantId, async (tx) => {
       await this.brands.getBrand(tx, brandId, user);
       const cond = status === "aberto" ? sql`f.decision is null` : status === "confirmado" ? sql`f.decision = 'confirmar'` : status === "descartado" ? sql`f.decision = 'descartar'` : sql`true`;
@@ -417,6 +425,7 @@ export class InfluencersService {
   }
 
   async decideFraud(user: SessionUser, playerId: string, b: z.infer<typeof fraudDecisionSchema>, ip?: string) {
+    await assertAdvanced(this.license, user.tenantId, ["casos_fraude"]);
     return this.db.withTenant(user.tenantId, async (tx) => {
       if (!UUID.test(playerId)) throw notFound("caso");
       const f = await one(tx, sql`select * from influencer_fraud_cases where player_id = ${playerId}`);
@@ -432,6 +441,6 @@ export class InfluencersService {
   }
 }
 
-export function dealView(r: Row) {
-  return { id: r.id, version: r.version, startsOn: dayStr(r.starts_on), currency: r.currency, terms: r.terms, createdAt: iso(r.created_at) };
+export function dealView(r: Row): Deal {
+  return { id: r.id, version: r.version, startsOn: dayStr(r.starts_on)!, currency: r.currency, terms: r.terms, createdAt: iso(r.created_at) };
 }
