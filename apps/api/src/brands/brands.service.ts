@@ -13,6 +13,7 @@ import {
 import { DbService, one, rows, type Tx } from "../db/db.service.js";
 import { AuditService } from "../audit/audit.service.js";
 import { LicenseService } from "../license/license.service.js";
+import { ModuleRef } from "@nestjs/core";
 import { allowedBrand } from "../auth/permissions.js";
 import { badRequest, forbidden, notFound, iso } from "../common/http.js";
 
@@ -114,7 +115,12 @@ export function toBrand(r: Record<string, any>): Brand & { isDemo: boolean } {
 
 @Injectable()
 export class BrandsService {
-  constructor(private readonly db: DbService, private readonly audit: AuditService, private readonly license: LicenseService) {}
+  constructor(
+    private readonly db: DbService,
+    private readonly audit: AuditService,
+    private readonly license: LicenseService,
+    private readonly moduleRef: ModuleRef,
+  ) {}
 
   /** Carrega a casa garantindo que o usuario tem acesso (ou sem usuario: uso interno). */
   async getBrand(tx: Tx, brandId: string, user?: SessionUser): Promise<Brand & { settings: BrandSettingsExt }> {
@@ -155,7 +161,8 @@ export class BrandsService {
   }
 
   async update(user: SessionUser, brandId: string, patch: { name?: string; settings?: Partial<BrandSettingsExt> }): Promise<Brand> {
-    return this.db.withTenant(user.tenantId, async (tx) => {
+    let reeval = false;
+    const out = await this.db.withTenant(user.tenantId, async (tx) => {
       const b = await this.getBrand(tx, brandId, user);
       const settings: BrandSettingsExt = {
         ...b.settings,
@@ -173,11 +180,18 @@ export class BrandsService {
         rulesChanged,
       });
       if (rulesChanged) {
-        // Regras novas: reavaliar todos os jogadores da casa na proxima varredura.
-        await tx.execute(sql`update players set next_eval_at = ${clockNow()} where brand_id = ${brandId} and deposit_count > 0`);
+        // Regras novas: marca para reavaliar (garantia, se o job imediato falhar a varredura pega) ...
+        await tx.execute(sql`update players set next_eval_at = ${clockNow()} where brand_id = ${brandId} and deposit_count > 0 and not locked`);
+        reeval = true;
       }
       return toBrand(r!);
     });
+    // ... e reavalia NA HORA, em lote, emitindo WS para o Kanban (QA D2).
+    if (reeval) {
+      const { QueueService } = await import("../queue/queue.service.js");
+      await this.moduleRef.get(QueueService, { strict: false }).reevaluateBrand(user.tenantId, brandId);
+    }
+    return out;
   }
 
   /** Clona configuracoes e regras. NUNCA copia jogadores, eventos, chaves ou segredos. */

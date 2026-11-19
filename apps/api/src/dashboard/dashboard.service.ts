@@ -45,6 +45,8 @@ export class DashboardService {
           coalesce(sum(amount_base) filter (where t.kind='deposit' and t.status='confirmado' and ${day(sql`t.occurred_at`)} = ${today} - 1),0)::text as dep_yday,
           coalesce(sum(amount_base) filter (where t.kind='withdrawal' and t.status='pago' and ${day(sql`t.occurred_at`)} = ${today}),0)::text as wd_today,
           coalesce(sum(amount_base) filter (where t.kind='withdrawal' and t.status='pago' and ${day(sql`t.occurred_at`)} = ${today} - 1),0)::text as wd_yday,
+          coalesce(sum(amount_base) filter (where t.kind='chargeback' and ${day(sql`t.occurred_at`)} = ${today}),0)::text as cb_today,
+          coalesce(sum(amount_base) filter (where t.kind='chargeback' and ${day(sql`t.occurred_at`)} = ${today} - 1),0)::text as cb_yday,
           count(*) filter (where t.kind='deposit' and t.status='iniciado' and ${day(sql`t.first_seen_at`)} = ${today})::int as pend_n,
           coalesce(sum(amount_base) filter (where t.kind='deposit' and t.status='iniciado' and ${day(sql`t.first_seen_at`)} = ${today}),0)::text as pend_v
         from transactions t where ${tb}`);
@@ -96,7 +98,8 @@ export class DashboardService {
         from brands b order by b.created_at`);
 
       const depToday = Number(dep!.dep_today), depY = Number(dep!.dep_yday);
-      const netToday = depToday - Number(dep!.wd_today), netY = depY - Number(dep!.wd_yday);
+      // Liquido = depositos - saques pagos - chargebacks (QA D3)
+      const netToday = depToday - Number(dep!.wd_today) - Number(dep!.cb_today), netY = depY - Number(dep!.wd_yday) - Number(dep!.cb_yday);
       const ftd = pl!.ftd as number;
       const secondRate = ftd ? Math.round(((pl!.second as number) / ftd) * 1000) / 1000 : null;
       const windowRate = pl!.ftd_old ? Math.round(((pl!.second_in_window as number) / pl!.ftd_old) * 1000) / 1000 : null;

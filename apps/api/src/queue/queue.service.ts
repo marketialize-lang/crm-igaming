@@ -44,7 +44,8 @@ export class QueueService implements OnModuleInit, OnModuleDestroy {
     if (!config.runWorkers) return;
 
     this.workers.push(
-      new Worker(EVENTS_Q, (job: Job) => this.handleEvent(job.data.tenantId, job.data.rawId), {
+      new Worker(EVENTS_Q, (job: Job) =>
+        job.name === "batch" ? this.handleBatch(job.data.tenantId, job.data.rawIds) : this.handleEvent(job.data.tenantId, job.data.rawId), {
         connection: this.connection.duplicate(),
         concurrency: Number(process.env.EVENT_WORKER_CONCURRENCY ?? 8),
       }),
@@ -52,6 +53,7 @@ export class QueueService implements OnModuleInit, OnModuleDestroy {
         TEMP_Q,
         async (job: Job) => {
           if (job.name === "sweep") return this.sweep();
+          if (job.name === "brand-reeval") return this.reevaluateBrandNow(job.data.tenantId, job.data.brandId);
           return this.reevaluate(job.data.tenantId, job.data.playerId);
         },
         { connection: this.connection.duplicate(), concurrency: 4 },
@@ -62,6 +64,9 @@ export class QueueService implements OnModuleInit, OnModuleDestroy {
         this.log.warn(`job ${job?.name}/${job?.id} falhou (tentativa ${job?.attemptsMade}): ${err.message}`);
         if (job?.name === "event" && job.attemptsMade >= (job.opts.attempts ?? 1)) {
           this.processor.markFailed(job.data.tenantId, job.data.rawId).catch(() => undefined);
+        }
+        if (job?.name === "batch" && job.attemptsMade >= (job.opts.attempts ?? 1)) {
+          for (const id of job.data.rawIds as string[]) this.processor.markFailed(job.data.tenantId, id).catch(() => undefined);
         }
       });
     }
@@ -75,20 +80,52 @@ export class QueueService implements OnModuleInit, OnModuleDestroy {
     await this.connection?.quit().catch(() => undefined);
   }
 
-  async enqueueEvents(tenantId: string, rawIds: string[]) {
+  /**
+   * Enfileira eventos ja gravados (em ordem de occurred_at). Com o jogador informado, agrupa por jogador:
+   * 1 job = todos os eventos do lote daquele jogador, numa transacao e com 1 recalculo (QA D4: vazao).
+   * Jogadores diferentes sao processados em paralelo (concorrencia do worker); o lock por jogador continua no banco.
+   */
+  async enqueueEvents(tenantId: string, items: string[] | { id: string; player: string }[]) {
+    const groups = new Map<string, string[]>();
+    for (const it of items) {
+      const key = typeof it === "string" ? `__${it}` : it.player;
+      const id = typeof it === "string" ? it : it.id;
+      const g = groups.get(key);
+      if (g) g.push(id);
+      else groups.set(key, [id]);
+    }
     if (config.inlineQueue || !this.eventsQ) {
+      for (const ids of groups.values()) await this.handleBatch(tenantId, ids).catch(() => undefined);
+      return;
+    }
+    await this.eventsQ.addBulk(
+      [...groups.values()].map((ids) =>
+        ids.length === 1
+          ? { name: "event", data: { tenantId, rawId: ids[0] }, opts: { jobId: `ev-${ids[0]}`, attempts: 5, backoff: { type: "exponential", delay: 2000 }, removeOnComplete: 1000, removeOnFail: 5000 } }
+          : { name: "batch", data: { tenantId, rawIds: ids }, opts: { jobId: `evb-${ids[0]}-${ids.length}`, attempts: 5, backoff: { type: "exponential", delay: 2000 }, removeOnComplete: 1000, removeOnFail: 5000 } },
+      ),
+    );
+  }
+
+  /** Lote de eventos do MESMO jogador. Se o lote falhar, cai para um a um (um evento ruim nao trava os outros). */
+  async handleBatch(tenantId: string, rawIds: string[]): Promise<void> {
+    if (rawIds.length === 1) {
+      await this.handleEvent(tenantId, rawIds[0]!).catch(async (e) => {
+        if (config.inlineQueue) await this.processor.markFailed(tenantId, rawIds[0]!).catch(() => undefined);
+        else throw e;
+      });
+      return;
+    }
+    let out: ProcessOutcome | null = null;
+    try {
+      out = await this.processor.processBatch(tenantId, rawIds);
+    } catch {
       for (const id of rawIds) {
         await this.handleEvent(tenantId, id).catch(() => this.processor.markFailed(tenantId, id).catch(() => undefined));
       }
       return;
     }
-    await this.eventsQ.addBulk(
-      rawIds.map((rawId) => ({
-        name: "event",
-        data: { tenantId, rawId },
-        opts: { jobId: `ev-${rawId}`, attempts: 5, backoff: { type: "exponential", delay: 2000 }, removeOnComplete: 1000, removeOnFail: 5000 },
-      })),
-    );
+    if (out && !out.skipped) await this.afterProcess(out);
   }
 
   async scheduleEval(tenantId: string, playerId: string, at: Date | null) {
@@ -118,6 +155,32 @@ export class QueueService implements OnModuleInit, OnModuleDestroy {
     const r = await this.players.reevaluate(tenantId, playerId);
     if (r?.nextEvalAt) await this.scheduleEval(tenantId, playerId, r.nextEvalAt);
     return r;
+  }
+
+  /** Regras da casa mudaram: reavalia todos os jogadores dela agora (job imediato; inline nos testes). */
+  async reevaluateBrand(tenantId: string, brandId: string): Promise<void> {
+    if (config.inlineQueue || !this.tempQ) {
+      await this.reevaluateBrandNow(tenantId, brandId);
+      return;
+    }
+    await this.tempQ.add("brand-reeval", { tenantId, brandId }, { jobId: `br-${brandId}-${Date.now()}`, removeOnComplete: true, removeOnFail: 100 });
+  }
+
+  async reevaluateBrandNow(tenantId: string, brandId: string, batch = 500): Promise<number> {
+    let n = 0;
+    for (;;) {
+      const due = await this.db.withTenant(tenantId, (tx) =>
+        rows(tx, sql`select id from players where brand_id = ${brandId} and not locked and deposit_count > 0
+                     and next_eval_at <= ${clockNow()} order by id limit ${batch}`),
+      );
+      if (!due.length) break;
+      for (const p of due) {
+        await this.reevaluate(tenantId, p.id).catch((e) => this.log.warn(`reavaliacao ${p.id}: ${e.message}`));
+        n++;
+      }
+      if (due.length < batch || n > 5_000_000) break;
+    }
+    return n;
   }
 
   /** Varredura de seguranca: reavalia quem ja passou do horario (ex.: Redis reiniciou e perdeu jobs atrasados). */

@@ -7,13 +7,20 @@ import {
   normalizePhone,
   type CrmEvent,
 } from "@crm/shared";
-import { DbService, one, type Tx } from "../db/db.service.js";
+import { DbService, arr, one, rows, type Tx } from "../db/db.service.js";
 import { CryptoService } from "../common/crypto.service.js";
 import { StatsService, rateToBase, type RecomputeResult } from "./stats.service.js";
 import { rgOf, type BrandSettingsExt } from "../brands/brands.service.js";
 import { payloadDeviceHash, payloadDocumentHmac, payloadEmail, payloadIpHash, payloadPhone } from "../ingest/pii.js";
 
 type Ev = CrmEvent & Record<string, any>;
+
+export interface ProcessedEvent {
+  type: string;
+  fresh: boolean;
+  transactionId: string | null;
+  occurredAt: Date;
+}
 
 export interface ProcessOutcome {
   tenantId: string;
@@ -26,6 +33,8 @@ export interface ProcessOutcome {
   /** Evento "fresco" (ate 2h de atraso): so estes disparam reguas. */
   fresh?: boolean;
   transactionId?: string | null;
+  /** Eventos aplicados neste processamento (1 ou o lote do jogador), em ordem de occurred_at. */
+  events?: ProcessedEvent[];
 }
 
 const DEPOSIT_STATUS: Record<string, string> = { deposito_iniciado: "iniciado", deposito_falhou: "falhou", deposito: "confirmado" };
@@ -53,9 +62,11 @@ export class ProcessorService {
         await this.apply(tx, tenantId, raw.brand_id, playerId, ev, settings);
         const recompute = await this.stats.recompute(tx, playerId, settings);
         await tx.execute(sql`update events_raw set status = 'processed', processed_at = now(), error = null where id = ${rawId}`);
+        const fresh = raw.fresh && !raw.historical;
         return {
           tenantId, brandId: raw.brand_id, playerId, created, recompute,
-          eventType: ev.type, fresh: raw.fresh && !raw.historical, transactionId: (ev as any).transaction_id ?? null,
+          eventType: ev.type, fresh, transactionId: (ev as any).transaction_id ?? null,
+          events: [{ type: ev.type, fresh, transactionId: (ev as any).transaction_id ?? null, occurredAt: new Date(ev.occurred_at) }],
         };
       });
     } catch (err) {
@@ -68,6 +79,39 @@ export class ProcessorService {
         .catch(() => undefined);
       throw err;
     }
+  }
+
+  /**
+   * Varios eventos do MESMO jogador numa transacao: aplica em ordem de occurred_at e recalcula 1 vez (QA D4).
+   * Qualquer erro desfaz o lote inteiro (quem chamou reprocessa um a um).
+   */
+  async processBatch(tenantId: string, rawIds: string[]): Promise<ProcessOutcome | null> {
+    return this.db.withTenant(tenantId, async (tx) => {
+      const raws = await rows(tx, sql`select * from events_raw where id = any(${arr(rawIds)}::bigint[]) for update`);
+      const pending = raws.filter((r) => r.status === "pending").sort((a, b) => +new Date(a.occurred_at) - +new Date(b.occurred_at) || Number(a.id) - Number(b.id));
+      if (!pending.length) return null;
+      const first = pending[0]!;
+      if (pending.some((r) => r.brand_id !== first.brand_id || r.player_ext_id !== first.player_ext_id)) throw new Error("lote com jogadores diferentes");
+      await tx.execute(sql`select pg_advisory_xact_lock(hashtext(${first.brand_id + ":" + first.player_ext_id}))`);
+      const brand = await one(tx, sql`select settings from brands where id = ${first.brand_id}`);
+      const settings = brand!.settings as BrandSettingsExt;
+      const hasRegistration = pending.some((r) => (r.payload as Ev).type === "cadastro");
+      const { playerId, created } = await this.ensurePlayer(tx, tenantId, first.brand_id, first.player_ext_id, hasRegistration);
+      const events: ProcessedEvent[] = [];
+      for (const raw of pending) {
+        const ev = raw.payload as Ev;
+        await this.apply(tx, tenantId, first.brand_id, playerId, ev, settings);
+        events.push({ type: ev.type, fresh: raw.fresh && !raw.historical, transactionId: (ev as any).transaction_id ?? null, occurredAt: new Date(ev.occurred_at) });
+      }
+      const recompute = await this.stats.recompute(tx, playerId, settings);
+      await tx.execute(sql`update events_raw set status = 'processed', processed_at = now(), error = null
+                           where id = any(${arr(pending.map((r) => String(r.id)))}::bigint[])`);
+      const last = events[events.length - 1]!;
+      return {
+        tenantId, brandId: first.brand_id, playerId, created, recompute,
+        eventType: last.type, fresh: last.fresh, transactionId: last.transactionId, events,
+      };
+    });
   }
 
   async markFailed(tenantId: string, rawId: string): Promise<void> {
@@ -110,7 +154,14 @@ export class ProcessorService {
         await this.upsertTx(tx, tenantId, brandId, playerId, "withdrawal", WITHDRAW_STATUS[ev.type]!, WITHDRAWAL_STATE_PRECEDENCE[ev.type]!, ev, at);
         return this.applyRiskSignal(tx, tenantId, brandId, playerId, "saque_cancelado", { transaction_id: ev.transaction_id, reason: ev.reason ?? null }, at, settings);
       case "chargeback":
-        return this.upsertTx(tx, tenantId, brandId, playerId, "chargeback", "registrado", 1, ev, at);
+        // QA D3: nao muda o total depositado bruto; desconta do liquido/NGR (recompute) e vira sinal de risco/fraude.
+        await this.upsertTx(tx, tenantId, brandId, playerId, "chargeback", "registrado", 1, ev, at);
+        await tx.execute(sql`
+          insert into rg_signals (tenant_id, brand_id, player_id, type, details, at)
+          select ${tenantId}, ${brandId}, ${playerId}, 'chargeback', ${JSON.stringify({ transaction_id: ev.transaction_id, reason: ev.reason ?? null })}::jsonb, ${at}
+          where not exists (select 1 from rg_signals where player_id = ${playerId} and type = 'chargeback' and details->>'transaction_id' = ${ev.transaction_id})`);
+        await tx.execute(sql`update players set tags = array(select distinct unnest(tags || array['chargeback'])) where id = ${playerId}`);
+        return;
       case "bonus_concedido":
       case "bonus_cumprido":
       case "bonus_cancelado":
@@ -127,10 +178,27 @@ export class ProcessorService {
           where id = ${playerId}`);
         return;
       case "autoexclusao":
-        await tx.execute(sql`update players set self_excluded = ${ev.active}, self_excluded_until = ${ev.until ?? null} where id = ${playerId}`);
+        // Estado pelo occurred_at mais recente de cada lado (QA D1). Reativa so se o "false" for POSTERIOR ao ultimo "true";
+        // empate ou duvida: prevalece a exclusao. `until` so vale do "true" mais recente.
+        if (ev.active) {
+          await tx.execute(sql`
+            update players set
+              self_excluded_until = case when self_excluded_true_at is null or ${at} >= self_excluded_true_at then ${ev.until ?? null}::timestamptz else self_excluded_until end,
+              self_excluded_true_at = greatest(coalesce(self_excluded_true_at, ${at}), ${at})
+            where id = ${playerId}`);
+        } else {
+          await tx.execute(sql`
+            update players set self_excluded_false_at = greatest(coalesce(self_excluded_false_at, ${at}), ${at}) where id = ${playerId}`);
+        }
+        await tx.execute(sql`
+          update players set self_excluded = (self_excluded_true_at is not null
+            and (self_excluded_false_at is null or self_excluded_true_at >= self_excluded_false_at))
+          where id = ${playerId}`);
         return;
       case "kyc":
-        await tx.execute(sql`update players set kyc_status = ${ev.status} where id = ${playerId}`);
+        await tx.execute(sql`
+          update players set kyc_status = ${ev.status}, kyc_at = ${at}
+          where id = ${playerId} and (kyc_at is null or ${at} >= kyc_at)`);
         return;
       case "ticket_aberto":
         await tx.execute(sql`update players set open_tickets = open_tickets + 1 where id = ${playerId}`);

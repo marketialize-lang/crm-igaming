@@ -42,7 +42,7 @@ export function LicensePanel() {
     }
   }
 
-  const planTone = license.plan === "licensed" ? "text-up" : license.plan === "expired" ? "text-red-300" : "text-accent";
+  const planTone = license.plan === "licensed" ? "text-emerald-400" : license.plan === "expired" ? "text-red-300" : "text-accent";
   return (
     <div className="grid gap-5 xl:grid-cols-[1.2fr_1fr]">
       <section className="card space-y-5 p-5">
@@ -91,7 +91,7 @@ export function LicensePanel() {
           <div className="grid gap-2 sm:grid-cols-2">
             {license.modules.map((m) => (
               <div key={m.key} className={cn("flex items-center gap-2 rounded-xl border px-3 py-2 text-sm", m.active ? "border-line" : "border-dashed border-line/70 text-muted")}>
-                {m.active ? <BadgeCheck size={15} className="text-up" /> : <Clock size={15} />}
+                {m.active ? <BadgeCheck size={15} className="text-emerald-400" /> : <Clock size={15} />}
                 <span className="flex-1">{tm.has(m.key) ? tm(m.key) : m.key}</span>
                 <span className="text-[10px] uppercase tracking-wide text-muted">{m.active ? t("active") : t("notIncluded")}</span>
               </div>
@@ -137,7 +137,7 @@ export function LicensePanel() {
             <FileKey2 size={16} /> {busy ? "…" : t("chooseFile")}
           </button>
           {!canUpload && <p className="text-[11px] text-muted">{t("ownerOnly")}</p>}
-          {msg && <p className={cn("rounded-lg border px-3 py-2 text-sm", msg.ok ? "border-up/40 bg-up/10 text-up" : "border-red-500/30 bg-red-500/10 text-red-300")}>{msg.text}</p>}
+          {msg && <p className={cn("rounded-lg border px-3 py-2 text-sm", msg.ok ? "border-emerald-500/40 bg-emerald-500/10 text-emerald-300" : "border-red-500/30 bg-red-500/10 text-red-300")}>{msg.text}</p>}
         </div>
       </section>
     </div>

@@ -39,11 +39,13 @@ export default function SignupPage() {
   const locale = useLocale() as Locale;
   const router = useRouter();
   const qc = useQueryClient();
-  const regionNames = useMemo(() => {
+  // Nomes de pais so no navegador: o Intl do servidor (Node) e o do navegador escrevem alguns nomes diferente (hidratacao).
+  const [regionNames, setRegionNames] = useState<Intl.DisplayNames | null>(null);
+  useEffect(() => {
     try {
-      return new Intl.DisplayNames([locale], { type: "region" });
+      setRegionNames(new Intl.DisplayNames([locale], { type: "region" }));
     } catch {
-      return null;
+      setRegionNames(null);
     }
   }, [locale]);
   const timezones = useMemo(() => {

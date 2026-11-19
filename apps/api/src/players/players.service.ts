@@ -242,7 +242,13 @@ export class PlayersService {
         marketingConsent: r.marketing_consent ?? {},
         timeline,
         temperatureHistory: hist.map((h) => ({ at: iso(h.at)!, temperature: h.to_temp })),
-      };
+        // QA D3 (campos extras; pedido ao diretor para entrar no tipo PlayerDetail do @crm/shared):
+        chargebacks: r.chargebacks ?? 0,
+        chargebacksBase: Number(r.chargeback_total_base ?? 0).toFixed(2),
+        netDepositedBase: Number(r.net_deposited_base ?? 0).toFixed(2),
+        selfExcludedAt: iso(r.self_excluded_true_at),
+        kycStatus: r.kyc_status ?? null,
+      } as PlayerDetail;
     });
   }
 
@@ -361,6 +367,8 @@ function summarize(type: string, p: Record<string, any>): string {
     case "bonus_concedido": return `bonus concedido ${money}`;
     case "resumo_apostas": return `${p.bets_count} apostas em ${p.date}`;
     case "autoexclusao": return p.active ? "autoexclusao ativada" : "autoexclusao encerrada";
+    case "chargeback": return `chargeback ${money}${p.reason ? ` (${p.reason})` : ""}`;
+    case "saque_cancelado": return "saque cancelado pelo jogador (sinal de risco)";
     default: return type.replace(/_/g, " ");
   }
 }

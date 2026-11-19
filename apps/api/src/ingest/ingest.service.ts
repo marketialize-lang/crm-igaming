@@ -161,7 +161,7 @@ export class IngestService {
     if (list.length === 0) throw new ApiException(HttpStatus.BAD_REQUEST, "empty_batch", "lote vazio");
     if (list.length > MAX_BATCH_SIZE) throw new ApiException(HttpStatus.PAYLOAD_TOO_LARGE, "batch_too_large", `maximo de ${MAX_BATCH_SIZE} eventos por lote`);
 
-    const accepted: { id: string; occurredAt: number; type: string }[] = [];
+    const accepted: { id: string; occurredAt: number; type: string; player: string }[] = [];
     const emits: { eventType: string; status: IngestResult["status"] }[] = [];
     const results = await this.db.withTenant(key.tenant_id, async (tx) => {
       const rules = await this.loadRules(tx, key.brand_id);
@@ -214,7 +214,7 @@ export class IngestService {
           emits.push({ eventType: v.event.type, status: "duplicate" });
           continue;
         }
-        accepted.push({ id: String(ins.id), occurredAt: new Date(v.event.occurred_at).getTime(), type: v.event.type });
+        accepted.push({ id: String(ins.id), occurredAt: new Date(v.event.occurred_at).getTime(), type: v.event.type, player: v.event.player_id });
         out.push({ event_id: v.event.event_id, status: "accepted" });
         emits.push({ eventType: v.event.type, status: "accepted" });
       }
@@ -225,7 +225,7 @@ export class IngestService {
 
     // Ordem por occurred_at, nunca pela chegada.
     accepted.sort((a, b) => a.occurredAt - b.occurredAt);
-    if (accepted.length) await this.queue.enqueueEvents(key.tenant_id, accepted.map((a) => a.id));
+    if (accepted.length) await this.queue.enqueueEvents(key.tenant_id, accepted.map((a) => ({ id: a.id, player: a.player })));
     for (const e of emits.slice(0, 50)) {
       this.realtime.emit(key.tenant_id, key.brand_id, { type: "event.ingested", brandId: key.brand_id, ...e });
     }
@@ -237,7 +237,7 @@ export class IngestService {
    * sem HMAC (nao e exposta por HTTP). Retorna quantos eventos foram aceitos.
    */
   async ingestInternal(tenantId: string, brandId: string, events: Record<string, unknown>[]): Promise<number> {
-    const accepted: { id: string; occurredAt: number }[] = [];
+    const accepted: { id: string; occurredAt: number; player: string }[] = [];
     await this.db.withTenant(tenantId, async (tx) => {
       const brandRow = await one(tx, sql`select settings->'countries'->>0 as country from brands where id = ${brandId}`);
       for (const e of events) {
@@ -250,11 +250,11 @@ export class IngestService {
                   ${JSON.stringify(payload)}::jsonb, 'pending', ${v.historical}, false)
           on conflict (brand_id, event_id) where status <> 'rejected' do nothing
           returning id`);
-        if (ins) accepted.push({ id: String(ins.id), occurredAt: new Date(v.event.occurred_at).getTime() });
+        if (ins) accepted.push({ id: String(ins.id), occurredAt: new Date(v.event.occurred_at).getTime(), player: v.event.player_id });
       }
     });
     accepted.sort((a, b) => a.occurredAt - b.occurredAt);
-    if (accepted.length) await this.queue.enqueueEvents(tenantId, accepted.map((a) => a.id));
+    if (accepted.length) await this.queue.enqueueEvents(tenantId, accepted.map((a) => ({ id: a.id, player: a.player })));
     return accepted.length;
   }
 

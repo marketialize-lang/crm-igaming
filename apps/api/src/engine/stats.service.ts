@@ -68,7 +68,9 @@ export class StatsService {
         (select coalesce(sum(case when currency = ${settings.currency} then amount
                                   else coalesce(amount_base, 0) / nullif(${brandRate}::numeric, 0) end), 0)::text
            from transactions where player_id = ${playerId} and kind = 'withdrawal' and status = 'pago') as withdrawn,
-        (select count(*)::int from transactions where player_id = ${playerId} and kind = 'chargeback') as chargebacks`);
+        (select count(*)::int from transactions where player_id = ${playerId} and kind = 'chargeback') as chargebacks,
+        (select coalesce(sum(amount_base), 0)::text from transactions where player_id = ${playerId} and kind = 'chargeback') as chargeback_base,
+        (select coalesce(sum(amount_base), 0)::text from transactions where player_id = ${playerId} and kind = 'withdrawal' and status = 'pago') as withdrawn_base`);
 
     const cnt: number = agg!.cnt;
     const lastAt: Date | null = agg!.last_at;
@@ -113,6 +115,9 @@ export class StatsService {
         avg_interval_days = ${avgInterval},
         pending_deposits = ${other!.pending},
         chargebacks = ${other!.chargebacks},
+        chargeback_total_base = ${other!.chargeback_base}::numeric,
+        withdrawn_base = ${other!.withdrawn_base}::numeric,
+        net_deposited_base = ${agg!.total_base}::numeric - ${other!.withdrawn_base}::numeric - ${other!.chargeback_base}::numeric,
         temperature = ${to},
         temperature_since = case when ${changed} then ${nowIso}::timestamptz else temperature_since end,
         next_eval_at = ${next},
