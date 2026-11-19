@@ -42,6 +42,7 @@ export interface SessionUser {
   brandIds: string[] | "all";
   /** Moeda base do dono (painel consolidado). */
   baseCurrency: string;
+  twoFactorEnabled?: boolean;
 }
 
 export interface BrandSettings {
@@ -150,6 +151,9 @@ export interface PlayerDetail extends PlayerCard {
   country: string | null;
   language: string | null;
   totalWithdrawn: Money;
+  chargebacks?: Money;
+  netDepositedBase?: string;
+  kycStatus?: "pendente" | "aprovado" | "rejeitado" | null;
   avgDeposit: Money | null;
   deposits7d: number;
   deposits30d: number;
@@ -184,7 +188,15 @@ export type WsServerMessage =
   | { type: "player.created"; card: PlayerCard }
   | { type: "metrics.updated"; brandId: string }
   | { type: "event.ingested"; brandId: string; eventType: string; status: "accepted" | "duplicate" | "rejected" }
-  | { type: "audit.alert"; action: string; by: string; at: string };
+  | { type: "audit.alert"; action: string; by: string; at: string }
+  | { type: "wa.inbound"; brandId: string; conversationId: string; playerId: string | null; at: string }
+  | { type: "wa.message_status"; brandId: string; messageId: string; status: "queued" | "sent" | "delivered" | "read" | "failed"; at: string }
+  | { type: "wa.opt_out"; brandId: string; playerId: string | null; at: string }
+  | { type: "wa.opt_in_request"; brandId: string; playerId: string | null; at: string }
+  | { type: "wa.account"; brandId: string; accountId: string; status: string; at: string }
+  | { type: "wa.qr"; brandId: string; accountId: string; qr: string; expiresAt: string }
+  | { type: "automation.paused"; brandId: string; by: string; at: string }
+  | { type: "automation.resumed"; brandId: string; by: string; at: string };
 
 export interface Paginated<T> {
   items: T[];

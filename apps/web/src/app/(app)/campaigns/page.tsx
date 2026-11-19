@@ -208,6 +208,10 @@ function CampaignWizard({ initialTemps, defaultBrand, onClose }: { initialTemps:
   const { brands, locale, chinese } = useApp();
   const qc = useQueryClient();
   const [brandId, setBrandId] = useState(defaultBrand);
+  // Aberto pelo link ?temperature= antes de as casas carregarem: assume a primeira casa assim que chegarem.
+  useEffect(() => {
+    if (!brandId && brands[0]) setBrandId(brands[0].id);
+  }, [brandId, brands]);
   const [name, setName] = useState("");
   const [temps, setTemps] = useState<Temperature[]>(initialTemps.length ? initialTemps : ["frio"]);
   const [source, setSource] = useState<string>("");

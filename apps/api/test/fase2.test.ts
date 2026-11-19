@@ -175,7 +175,12 @@ describe("fase 2", () => {
     const se = await newPlayer({}, ago(30));
     await sendEvents(ctx.url, brand, { event_id: uid(), type: "autoexclusao", occurred_at: ago(20), player_id: se.external_id, active: true });
     await sendEvents(ctx.url, brand, { event_id: uid(), type: "deposito", occurred_at: ago(1), player_id: se.external_id, transaction_id: uid("t"), amount: "10.00", currency: "BRL" });
-    assert.equal((await runsOf(se.id)).length, 0);
+    // Ja estava na boas-vindas (entrou antes de se excluir): sai na proxima etapa; o deposito nao abre regua nova.
+    assert.ok(!(await runsOf(se.id)).some((r) => r.library_key === "segundo_deposito"));
+    await journeys.runDue(ctx.a.tenantId, later(11));
+    const welcome = (await runsOf(se.id)).find((r) => r.library_key === "boas_vindas_sem_deposito");
+    assert.equal(welcome.exit_reason, "autoexcluido");
+    assert.equal((await msgsOf(se.id)).filter((m) => m.status === "na_fila").length, 0);
 
     const brands = (await api(ctx.url, owner, `/brands`)).body;
     const settings = brands.find((b: any) => b.id === brand.id).settings;
@@ -228,7 +233,7 @@ describe("fase 2", () => {
 
   test("campanha: grupo de controle, link rastreado, relatorio campanha -> dinheiro", async () => {
     const tag = uid("camp");
-    const players = [];
+    const players: any[] = [];
     for (let i = 0; i < 12; i++) {
       const p = await newPlayer({}, ago(400));
       await api(ctx.url, owner, `/players/${p.id}`, { method: "PATCH", body: JSON.stringify({ tags: [tag] }) });

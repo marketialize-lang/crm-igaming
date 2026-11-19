@@ -1,4 +1,4 @@
-# @crm/api — API do CRM (Fase 1)
+# @crm/api — API do CRM (Fases 1 e 2)
 
 NestJS 11 + PostgreSQL (Drizzle como executor de SQL; migrações SQL versionadas em `drizzle/`) + Redis/BullMQ + socket.io.
 
@@ -11,7 +11,7 @@ pnpm --filter @crm/shared build
 pnpm --filter @crm/api seed      # compila, migra e recria o tenant "Demo Group" (3 casas, 2 usuários, 1 chave por casa)
 pnpm --filter @crm/api dev       # API + workers em http://localhost:4000/api/v1 (WebSocket em /ws)
 node apps/api/dist/src/scripts/send-sample.js   # envia um lote assinado de exemplo para a casa 1
-pnpm --filter @crm/api test      # 22 testes contra o banco crm_test (fila inline, sem Redis)
+pnpm --filter @crm/api test      # 77 testes contra o banco crm_test (fila inline, sem Redis)
 ```
 
 O seed imprime as senhas e as chaves (`X-Brand-Key` + segredo) e grava `apps/api/.demo-credentials.json` (fora do git, permissão 600).
@@ -27,6 +27,7 @@ Todas rodam a partir de `apps/api` (WORKDIR da imagem):
 | `node dist/src/main.js` | API HTTP + WebSocket (`/ws`). Com `RUN_WORKERS=1` (padrão) também processa as filas no mesmo processo |
 | `node dist/src/worker.js` | **Worker dedicado**: só filas de eventos, reavaliação de temperatura e varredura. Saúde em `GET /api/v1/health` na porta `WORKER_HEALTH_PORT` (padrão `API_PORT` ou 4001). Use com a API em `RUN_WORKERS=0` |
 | `node dist/src/scripts/migrate.js` | Aplica as migrações SQL de `drizzle/` como dono (`DATABASE_OWNER_URL`) e termina |
+| `node dist/src/scripts/trial-janitor.js [--daemon]` | Teste grátis hospedado: lembretes D5/D6, expiração (revoga chaves, pausa régua, cancela fila) e exclusão após a carência. Idempotente; sai ≠ 0 se falhar. `--daemon` roda agora e todo dia em `TRIAL_JANITOR_HOUR` (UTC) |
 | `node dist/src/scripts/seed.js` | Recria só o tenant "Demo Group" e imprime senhas e chaves. Em produção não grava `.demo-credentials.json` (a não ser com `SEED_WRITE_FILE=1`) |
 
 **WebSocket com worker separado**: a API usa o adaptador Redis do socket.io (`@socket.io/redis-adapter`). O worker publica pelo `@socket.io/redis-emitter` e a API entrega aos navegadores; várias instâncias da API também funcionam. Com `QUEUE_INLINE=1` (testes) tudo fica local, sem Redis.
@@ -64,6 +65,22 @@ Todos seguem `docs/CONTRATOS-INTERNOS.md` §4 e os tipos de `@crm/shared`.
 | Usuários | `GET/POST /users`, `PATCH /users/:id` |
 | Câmbio | `GET /fx`, `PUT /fx` (extra: edição manual das taxas) |
 | Saúde e relógio | `GET /health`, `GET /clock` |
+| 2FA (TOTP) | `POST /auth/2fa/setup` → `{secret, otpauthUrl}`, `POST /auth/2fa/enable {code}` → `{recoveryCodes[8]}`, `POST /auth/2fa/disable {password, code}`; login aceita `totp` (erros `totp_required`/`invalid_totp`) |
+| Plano e licença | `GET /plan/status` (+`trialStatus`), `GET /license/installation`, `POST /license {key}` |
+| Teste grátis | `GET /trial/notice`, `POST /trial/signup {name,email,company,country,locale,password,acceptTerms,starter?,currency?,timezone?}` (202), `POST /trial/verify {email,code}` (201 + cookie de sessão). Compatível: `/signup`, `/signup/verify` |
+| Alimentador (interno) | `GET /internal/trial/brands`, `POST /internal/trial/brands/:id/seeded` — `Authorization: Bearer TRIAL_FEEDER_TOKEN`; sem CSRF; o proxy nunca publica `/api/v1/internal/*` |
+| Vendedor | `GET /vendor/trials`, `POST /vendor/trials/:tenantId/extend {days}`, `DELETE /vendor/trials/:tenantId`, `GET /vendor/trials/leads.csv` (dono de tenant não-teste na instância hospedada) |
+| WhatsApp — números | `GET/POST /brands/:id/wa/accounts`, `PATCH/DELETE /wa/accounts/:id`, `POST /wa/accounts/:id/{accept-risk,connect,logout,templates/sync}`, `GET /wa/accounts/:id/{qr,meta-templates}`, `GET /brands/:id/wa/health?days=` |
+| WhatsApp — política | `GET/PUT /brands/:id/wa/policy` (mesmo `brandPolicyPatchSchema` do gateway) |
+| Pausar tudo | `POST /brands/:id/automation/{pause,resume}`, `POST /automation/{pause-all,resume-all}` |
+| Caixa de entrada | `GET /wa/conversations?brandId=&status=&assigneeId=&unread=1&cursor=`, `GET /wa/conversations/:id/messages`, `POST /wa/conversations/:id/{reply,read}`, `PATCH /wa/conversations/:id` |
+| Opt-out/opt-in | `POST /players/:id/opt-out {reason?}`, `POST /players/:id/opt-in {evidence, source}` (só `settings.manage`), `GET /brands/:id/wa/opt-in-requests` |
+| Modelos | `GET/POST /brands/:id/templates`, `PATCH /templates/:id` |
+| Bônus | `GET/POST /brands/:id/bonuses`, `PATCH /bonuses/:id`, `GET /brands/:id/bonuses/report` |
+| Réguas | `GET /journeys/library`, `GET/POST /brands/:id/journeys` (`{libraryKey, bonusId?, linkUrl?}` ou `{name, definition}`), `GET/PUT /journeys/:id` (PUT = versão nova, `activate?`), `POST /journeys/:id/{activate,pause,archive}`, `GET /journeys/:id/runs` |
+| Campanhas | `GET/POST /brands/:id/campaigns`, `GET/PATCH /campaigns/:id`, `POST /campaigns/:id/{preview,send,cancel}`, `GET /campaigns/:id/report?days=7` |
+| Equipes | `GET/POST /teams`, `PATCH /teams/:id`, `PUT /teams/:id/members {userIds}`, `POST /players/transfer {fromUserId, toUserId \| teamId, brandId?, playerIds?}` |
+| Link curto | `GET /r/:code` (fora do `/api/v1`; o proxy precisa encaminhar `/r/*`) |
 
 Filtros de jogador (query): `brandId` (`all` ou omitido = todas), `temperature` (lista por vírgula), `source`, `influencerId`, `assigneeId`, `country`, `q` (nome, id externo ou 4 últimos dígitos), `minDeposited`, `registeredFrom/To`, `tags`, `cursor`, `limit`, `perColumn`.
 Erros: sempre `{ "error": { "code", "message", "details?" } }`.
@@ -99,9 +116,28 @@ selo    = total depositado (moeda base) ≥ prata 100 / ouro 1.000 / diamante 10
 
 **2º depósito (dashboard)**: taxa = jogadores com ≥ 2 depósitos ÷ jogadores com ≥ 1. A janela de 48 h considera, entre quem fez o 1º depósito há mais de 48 h, quantos fizeram o 2º dentro desse prazo. Há alerta abaixo de 15% com pelo menos 20 depositantes. "Hoje" no dashboard usa o fuso da casa, ou UTC em "todas as casas".
 
+## WhatsApp (docs/CONTRATO-WHATSAPP.md)
+
+- Filas BullMQ no mesmo Redis (prefixo `bull`): produz `wa-send` (jobId = id da mensagem) e `wa-control`; consome `wa-events` (deduplicado por `eventId` em `wa_event_log`, na mesma transação do efeito).
+- Despacho a cada 30 s (`WA_DISPATCH_EVERY_MS`; `WA_DISPATCH=0` desliga). Reconfere supressões no envio; expiradas viram `expirada`. O pedido leva opt-in, `optedOutAt` do Postgres, autoexclusão, trava de risco, menor, idade confirmada e o fuso do jogador.
+- Status sem regressão (`despachada` 1 < `enviada` 2 < `falhou/bloqueada/expirada` 3 < `entregue` 4 < `lida` 5).
+- Opt-out (`contact_opt_outs`) vale para todas as casas do dono, desliga o consentimento, cancela a fila e anota na linha do tempo. Volta só com consentimento registrado (`contact_consents`).
+- QR só em memória/Redis com expiração e WS apenas nas salas `manage:*` (quem tem `settings.manage`). Texto recebido criptografado.
+- Teste grátis, instalação sem licença e casa de demonstração: só número `simulated`. Plugin QR nasce desligado e exige aceite do termo (`qr-2026-11`, dono/admin).
+- Ao subir (e 1×/dia) reenvia `account.upsert` e `brand.policy` (e `brand.pause` das pausadas).
+
+## Réguas, campanhas e equipes
+
+- Gatilhos: `cadastro`, `primeiro_deposito`, `deposito`, `deposito_iniciado`, `saque_pago` (só eventos **frescos**, ≤ 2 h), `temperatura` (mudança de coluna) e `ritmo_atrasado` (≥ 1,5× o intervalo médio, uma vez por intervalo). Uma execução por vez por jogador e régua; cada execução fica na versão em que entrou. Agendador a cada 1 min (`automation`).
+- Supressões na criação **e** no envio: casa pausada, autoexcluído (também sai da régua), menor, trava de risco (exceto aviso informativo), opt-out, sem opt-in, atendimento aberto, limite diário por pessoa somando casas (política da casa ou `tenants.settings`), silêncio 22h–8h no fuso do jogador (adia; depósito pendente é suprimido e vale 30 min).
+- Campanha: grupo de controle determinístico (`hashtext(campanha‖jogador) % 100 < controlPct`); relatório conta o grupo de teste inteiro (intenção de tratar), depósitos na janela, `upliftPp` e `incrementalDepositedBase`.
+- Equipes: roleta (quem recebeu há mais tempo), passagem para manutenção no 1º depósito (`settings.teams.autoAssign`, padrão ligado), histórico em `player_assignments`.
+
 ## Pendências conhecidas
 
 - Particionamento mensal de `events_raw`: adiado para a Fase 5. Hoje a tabela é única, com índices.
 - O limite de 100 req/s por chave é guardado em memória por processo.
-- Câmbio sem atualização automática; 2FA e IPs permitidos para login ficam para a Fase 5.
+- Câmbio sem atualização automática; IPs permitidos para login ficam para a Fase 5. 2FA existe, mas é opcional (sem obrigatoriedade por política do tenant).
+- Teste grátis: limite de 200 mil eventos/dia por tenant ainda não aplicado (usuários e jogadores sim).
+- Mensagens de saída guardam o texto renderizado em claro (`outbound_messages.body`); as recebidas são criptografadas.
 - A normalização de celular usa a tabela `DIAL_CODES` do shared (números sem `+` de países fora da tabela são descartados).
