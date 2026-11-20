@@ -312,10 +312,10 @@ export class ProcessorService {
     const reason: string | null = ev.reason ?? ev.detail ?? null;
     await tx.execute(sql`
       insert into transactions (tenant_id, brand_id, player_id, kind, transaction_id, status, state_rank, last_event_id,
-                                amount, currency, amount_base, method, gateway, reason, occurred_at, first_seen_at)
+                                amount, currency, amount_base, method, gateway, reason, occurred_at, first_seen_at, bonus_id)
       values (${tenantId}, ${brandId}, ${playerId}, ${kind}, ${ev.transaction_id}, ${status}, ${rank}, ${ev.event_id},
               ${amount}::numeric, ${currency}, ${amountBase}::numeric, ${ev.method ?? null}, ${ev.gateway ?? null}, ${reason},
-              ${at}, ${at})
+              ${at}, ${at}, ${typeof ev.bonus_id === "string" ? ev.bonus_id : null})
       on conflict (brand_id, kind, transaction_id) do update set
         status = excluded.status, state_rank = excluded.state_rank, last_event_id = excluded.last_event_id,
         amount = coalesce(excluded.amount, transactions.amount),
@@ -324,6 +324,7 @@ export class ProcessorService {
         method = coalesce(excluded.method, transactions.method),
         gateway = coalesce(excluded.gateway, transactions.gateway),
         reason = coalesce(excluded.reason, transactions.reason),
+        bonus_id = coalesce(excluded.bonus_id, transactions.bonus_id),
         occurred_at = excluded.occurred_at, updated_at = now()
       where excluded.state_rank > transactions.state_rank
          or (excluded.state_rank = transactions.state_rank and excluded.occurred_at >= transactions.occurred_at)`);
@@ -331,7 +332,8 @@ export class ProcessorService {
     await tx.execute(sql`
       update transactions set first_seen_at = least(first_seen_at, ${at}),
              amount = coalesce(amount, ${amount}::numeric), currency = coalesce(currency, ${currency}),
-             amount_base = coalesce(amount_base, ${amountBase}::numeric)
+             amount_base = coalesce(amount_base, ${amountBase}::numeric),
+             bonus_id = coalesce(bonus_id, ${typeof ev.bonus_id === "string" ? ev.bonus_id : null})
       where brand_id = ${brandId} and kind = ${kind} and transaction_id = ${ev.transaction_id}`);
   }
 

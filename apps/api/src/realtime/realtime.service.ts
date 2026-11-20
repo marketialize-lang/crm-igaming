@@ -56,6 +56,11 @@ export class RealtimeService {
     this.target()?.to([`manage:tenant:${tenantId}`, `manage:brand:${brandId}`]).emit(WS_EVENT, msg as unknown as WsServerMessage);
   }
 
+  /** Mensagem para um usuario (todas as sessoes dele). Ex.: queue.item.added (Fase 4). */
+  emitUser(userId: string, msg: Record<string, unknown> & { type: string }) {
+    this.target()?.to(`user:${userId}`).emit(WS_EVENT, msg as unknown as WsServerMessage);
+  }
+
   /** Mensagem de tipo novo (ainda fora do WsServerMessage do shared) para quem ve a casa. */
   emitRaw(tenantId: string, brandId: string, msg: Record<string, unknown> & { type: string }) {
     this.target()?.to([`tenant:${tenantId}`, `brand:${brandId}`]).emit(WS_EVENT, msg as unknown as WsServerMessage);

@@ -11,6 +11,7 @@ import { Modal, PageTitle, Toggle } from "@/components/ui";
 import { LOCALE_OPTIONS } from "@/i18n/config";
 import { LicensePanel } from "@/components/license-panel";
 import { SecurityPanel } from "@/components/security-panel";
+import { PixelPanel } from "@/components/pixel-panel";
 import { cn } from "@/lib/cn";
 
 const CURRENCIES = ["USD", "BRL", "INR", "PHP", "MXN", "EUR", "USDT", "IDR", "VND", "THB", "MYR", "NGN", "KES", "ARS", "CLP", "COP", "PEN", "BDT", "PKR"];
@@ -277,14 +278,14 @@ function BrandSettingsPanel() {
 }
 
 /** Configuracoes: aba da casa (regras, moeda, white-label), Seguranca (2FA) e Licenca (plano, casas, modulos, arquivo de licenca). */
-const TABS = ["brand", "security", "license"] as const;
+const TABS = ["brand", "pixel", "security", "license"] as const;
 type Tab = (typeof TABS)[number];
 export default function SettingsPage() {
   const t = useTranslations("settings");
   const [tab, setTab] = useState<Tab>("brand");
   useEffect(() => {
     const q = new URLSearchParams(window.location.search).get("tab");
-    if (q === "license" || q === "security") setTab(q);
+    if (q === "license" || q === "security" || q === "pixel") setTab(q);
   }, []);
   function choose(next: Tab) {
     setTab(next);
@@ -302,7 +303,7 @@ export default function SettingsPage() {
           </button>
         ))}
       </div>
-      {tab === "brand" ? <BrandSettingsPanel /> : tab === "security" ? <SecurityPanel /> : <LicensePanel />}
+      {tab === "brand" ? <BrandSettingsPanel /> : tab === "pixel" ? <PixelPanel /> : tab === "security" ? <SecurityPanel /> : <LicensePanel />}
     </div>
   );
 }

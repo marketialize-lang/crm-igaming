@@ -23,6 +23,8 @@ const nextConfig = {
   reactStrictMode: true,
   output: "standalone",
   poweredByHeader: false,
+  // Sem o indicador "N" do modo dev (aparecia nos screenshots).
+  devIndicators: false,
   // Sempre definida no build ("0"/"1") para o Next embutir a constante e remover o codigo de demonstracao do bundle.
   env: { NEXT_PUBLIC_USE_MOCKS: USE_MOCKS ? "1" : "0" },
   // Permite rodar um segundo servidor (ex.: mock e API real ao mesmo tempo) sem disputar a pasta .next
@@ -39,6 +41,8 @@ const nextConfig = {
       // socket.io chama "/ws/?EIO=..." (barra final obrigatoria); com caminho vazio o ":path*" viraria "/ws" e a API responde 404
       { source: "/ws/", destination: `${API}/ws/` },
       { source: "/ws/:path*", destination: `${API}/ws/:path*` },
+      // Links rastreados (/r/<codigo>): o proxy do Next repassa os cabecalhos da requisicao, inclusive CF-IPCountry
+      // (pais do clique) e X-Forwarded-For; em producao o Caddy manda /r/* direto para a API.
       { source: "/r/:path*", destination: `${API}/r/:path*` },
     ];
   },

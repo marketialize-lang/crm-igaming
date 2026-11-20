@@ -200,7 +200,8 @@ export class AuthService {
       name: r.name,
       email: r.email,
       role: r.role as Role,
-      permissions: [...(ROLE_PERMISSIONS[r.role as Role] ?? [])],
+      // Inclui as permissoes da Fase 4 que ainda nao estao no tipo do shared (pedido ao shared).
+      permissions: [...(ROLE_PERMISSIONS[r.role as Role] ?? [])] as SessionUser["permissions"],
       locale: r.locale as Locale,
       brandIds: r.brand_ids === null ? "all" : (r.brand_ids as string[]),
       baseCurrency: r.base_currency ?? "USD",

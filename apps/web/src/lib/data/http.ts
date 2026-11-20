@@ -35,6 +35,8 @@ export async function req<T>(method: string, path: string, body?: unknown): Prom
   const data = text ? JSON.parse(text) : undefined;
   if (!res.ok) {
     const err = data?.error ?? {};
+    // Politica do grupo exige 2FA para dono/admin: a API recusa tudo ate configurar; o painel leva a tela de Seguranca.
+    if (err.code === "2fa_setup_required" && typeof window !== "undefined") window.dispatchEvent(new CustomEvent("crm:2fa-required"));
     throw new ApiRequestError(res.status, err.code ?? "http_" + res.status, err.message ?? res.statusText, err.details);
   }
   return data as T;

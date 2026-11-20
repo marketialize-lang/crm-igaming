@@ -101,6 +101,14 @@ export function AppProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     if (meQ.error instanceof ApiRequestError && meQ.error.status === 401) router.replace("/login");
   }, [meQ.error, router]);
+  // 403 2fa_setup_required (2FA obrigatorio pela politica do grupo): vai para Configuracoes > Seguranca.
+  useEffect(() => {
+    const go = () => {
+      if (!window.location.pathname.startsWith("/settings") || !window.location.search.includes("tab=security")) router.push("/settings?tab=security&required=1");
+    };
+    window.addEventListener("crm:2fa-required", go);
+    return () => window.removeEventListener("crm:2fa-required", go);
+  }, [router]);
 
   const setBrandId = useCallback((id: string) => {
     const safe = UUID_RE.test(id) ? id : "";

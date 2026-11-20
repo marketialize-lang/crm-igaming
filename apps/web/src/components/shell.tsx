@@ -3,7 +3,7 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { createContext, useCallback, useContext, useEffect, useState, type ReactNode } from "react";
-import { Columns3, LayoutDashboard, LogOut, Plug, Search, Settings2, Users, ChevronDown, Check, Building2, MessageCircle, MessagesSquare, Gift, Workflow, Megaphone, UsersRound, FlaskConical } from "lucide-react";
+import { Columns3, LayoutDashboard, LogOut, Plug, Search, Settings2, Users, ChevronDown, Check, Building2, MessageCircle, MessagesSquare, Gift, Workflow, Megaphone, UsersRound, FlaskConical, Star, Receipt } from "lucide-react";
 import { TrialBanner } from "./trial-banner";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useApp } from "./providers";
@@ -24,6 +24,8 @@ const NAV = [
   { href: "/journeys", icon: Workflow, key: "journeys" },
   { href: "/campaigns", icon: Megaphone, key: "campaigns" },
   { href: "/bonuses", icon: Gift, key: "bonuses" },
+  { href: "/influencers", icon: Star, key: "influencers" },
+  { href: "/commissions", icon: Receipt, key: "commissions" },
   { href: "/whatsapp", icon: MessageCircle, key: "whatsapp" },
   { href: "/teams", icon: UsersRound, key: "teams" },
   { href: "/integrations", icon: Plug, key: "integrations" },

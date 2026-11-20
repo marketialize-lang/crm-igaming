@@ -2,16 +2,23 @@ import { SetMetadata, createParamDecorator, type ExecutionContext } from "@nestj
 import type { Permission, Role, SessionUser } from "@crm/shared";
 import { PERMISSIONS } from "@crm/shared";
 
-/** Permissoes: todas vem de @crm/shared (as da Fase 3 — influenciadores e Pixel — ja estao em PERMISSIONS). */
-export type ApiPermission = Permission;
-export const ALL_PERMISSIONS: ApiPermission[] = [...PERMISSIONS];
+/**
+ * Permissoes: as das Fases 1–3 vem de @crm/shared (PERMISSIONS). As da Fase 4 (spec fase4 §13.5) ficam aqui ate entrarem
+ * no shared (PEDIDO AO SHARED) e voltam em SessionUser.permissions:
+ *  queue.read (fila do dia), teams.manage (visao do gerente: filas de todos, redistribuir, 提成 de todos, regra da equipe),
+ *  teamcommission.approve (reservada para o fechamento do 提成), rg.release (liberar risco de dano / cacador de bonus).
+ */
+export const PHASE4_PERMISSIONS = ["queue.read", "teams.manage", "teamcommission.approve", "rg.release"] as const;
+export type Phase4Permission = (typeof PHASE4_PERMISSIONS)[number];
+export type ApiPermission = Permission | Phase4Permission;
+export const ALL_PERMISSIONS: ApiPermission[] = [...PERMISSIONS, ...PHASE4_PERMISSIONS];
 
 /** Papel -> permissoes. Exportar e ver celular completo: so owner/admin. Aprovar/pagar comissao e Pixel: so owner/admin. */
 export const ROLE_PERMISSIONS: Record<Role, ApiPermission[]> = {
   owner: [...ALL_PERMISSIONS],
   admin: [...ALL_PERMISSIONS],
-  manager: ["players.read", "players.write", "dashboard.read", "settings.manage", "influencers.read", "influencers.manage"],
-  agent: ["players.read", "players.write"],
+  manager: ["players.read", "players.write", "dashboard.read", "settings.manage", "influencers.read", "influencers.manage", "queue.read", "teams.manage"],
+  agent: ["players.read", "players.write", "queue.read"],
   influencer_manager: ["players.read", "dashboard.read", "influencers.read", "influencers.manage"],
   viewer: ["players.read", "dashboard.read", "influencers.read"],
 };

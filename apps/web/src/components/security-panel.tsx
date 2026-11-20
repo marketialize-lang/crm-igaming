@@ -1,5 +1,8 @@
 "use client";
-import { useQueryClient } from "@tanstack/react-query";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { useEffect } from "react";
+import { f3, type TenantSettings } from "@/lib/data/fase3";
+import { Toggle } from "./ui";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
 import { KeyRound, ShieldCheck, ShieldOff, Smartphone } from "lucide-react";
@@ -12,7 +15,9 @@ import { cn } from "@/lib/cn";
 /** Configuracoes > Seguranca: verificacao em 2 etapas (TOTP) do proprio usuario. */
 export function SecurityPanel() {
   const t = useTranslations("security");
-  const { user } = useApp();
+  const { user, can } = useApp();
+  const [required, setRequired] = useState(false);
+  useEffect(() => setRequired(new URLSearchParams(window.location.search).get("required") === "1"), []);
   const qc = useQueryClient();
   const enabled = !!user.twoFactorEnabled;
   const [setup, setSetup] = useState<TwoFactorSetup | null>(null);
@@ -37,6 +42,8 @@ export function SecurityPanel() {
   const refreshMe = () => qc.invalidateQueries({ queryKey: ["me"] });
 
   return (
+    <div className="space-y-5">
+    {required && !enabled && <p className="rounded-xl border border-accent/50 bg-accent/10 px-4 py-3 text-sm text-[#ffd2b0]">{t("requiredBanner")}</p>}
     <div className="grid gap-5 xl:grid-cols-[1.2fr_1fr]">
       <section className="card space-y-5 p-5">
         <div className="flex items-start gap-3">
@@ -149,5 +156,58 @@ export function SecurityPanel() {
         <p>{t("why3")}</p>
       </section>
     </div>
+    {can("users.manage") && <GroupPolicy myTwoFactor={enabled} />}
+    </div>
+  );
+}
+
+/** Politica do grupo (GET/PATCH /tenant/settings): 2FA obrigatorio para dono/admin e limite de mensagens por pessoa. */
+function GroupPolicy({ myTwoFactor }: { myTwoFactor: boolean }) {
+  const t = useTranslations("security.policy");
+  const te = useTranslations("security");
+  const qc = useQueryClient();
+  const q = useQuery({ queryKey: ["tenant-settings"], queryFn: () => f3.tenantSettings(), retry: false });
+  const [msg, setMsg] = useState<{ ok: boolean; text: string } | null>(null);
+  async function save(patch: Parameters<typeof f3.saveTenantSettings>[0]) {
+    setMsg(null);
+    try {
+      const r = await f3.saveTenantSettings(patch);
+      qc.setQueryData<TenantSettings>(["tenant-settings"], r);
+      setMsg({ ok: true, text: t("saved") });
+    } catch (e) {
+      const code = e instanceof ApiRequestError ? e.code : "";
+      setMsg({ ok: false, text: te.has(`errors.${code}`) ? te(`errors.${code}`) : e instanceof Error ? e.message : String(e) });
+    }
+  }
+  if (q.isError) return null;
+  const s = q.data;
+  return (
+    <section className="card space-y-4 p-5">
+      <div>
+        <h3 className="font-display text-2xl leading-none">{t("title")}</h3>
+        <p className="mt-1 text-xs text-muted">{t("text")}</p>
+      </div>
+      {s && (
+        <div className="grid gap-4 md:grid-cols-2">
+          <div className="rounded-2xl border border-line p-4">
+            <Toggle checked={s.security.require2faForAdmins} onChange={(v) => save({ security: { require2faForAdmins: v } })} label={<span className="text-sm font-semibold">{t("require2fa")}</span>} />
+            <p className="mt-2 text-[11px] text-muted">{t("require2faHint")}</p>
+            {!myTwoFactor && !s.security.require2faForAdmins && <p className="mt-2 text-[11px] text-yellow-200">{t("enableYoursFirst")}</p>}
+          </div>
+          <div className="rounded-2xl border border-line p-4">
+            <span className="label">{t("dailyLimit")}</span>
+            <div className="flex gap-1.5">
+              {[1, 2, 3, 4, 5].map((n) => (
+                <button key={n} type="button" onClick={() => save({ messaging: { dailyLimitPerPerson: n } })} className={cn("chip", s.messaging.dailyLimitPerPerson === n && "border-accent text-white")}>
+                  {n}
+                </button>
+              ))}
+            </div>
+            <p className="mt-2 text-[11px] text-muted">{t("dailyLimitHint")}</p>
+          </div>
+        </div>
+      )}
+      {msg && <p className={cn("rounded-lg border px-3 py-2 text-sm", msg.ok ? "border-emerald-500/40 bg-emerald-500/10 text-emerald-300" : "border-red-500/30 bg-red-500/10 text-red-300")}>{msg.text}</p>}
+    </section>
   );
 }

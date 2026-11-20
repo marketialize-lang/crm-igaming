@@ -1,6 +1,7 @@
 "use client";
 import { Suspense, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useSearchParams, useRouter } from "next/navigation";
+import { f3 } from "@/lib/data/fase3";
 import { useInfiniteQuery, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useTranslations } from "next-intl";
 import { DndContext, PointerSensor, TouchSensor, useDraggable, useDroppable, useSensor, useSensors, type DragEndEvent, DragOverlay, type DragStartEvent } from "@dnd-kit/core";
@@ -35,6 +36,10 @@ function BoardPage() {
   const [view, setView] = useState<View>(() => (sp.get("view") === "list" ? "list" : "kanban"));
   const [temps, setTemps] = useState<Temperature[]>(() => (sp.get("temp")?.split(",").filter((x): x is Temperature => (BOARD_ORDER as string[]).includes(x)) ?? []));
   const [source, setSource] = useState<PlayerFilters["source"] | "">("");
+  // Kanban por influenciador (?inf=<id ou ref_id>) e por sub-ID do link (?sub=youtube-nov)
+  const [inf, setInf] = useState(() => sp.get("inf") ?? "");
+  const [sub, setSub] = useState(() => sp.get("sub") ?? "");
+  const infQ = useQuery({ queryKey: ["influencers", brandId || "all"], queryFn: () => f3.listInfluencers({ brandId: brandId || undefined }), retry: false, staleTime: 60_000 });
   const [qInput, setQInput] = useState("");
   const [q, setQ] = useState("");
   const [exportMsg, setExportMsg] = useState<string | null>(null);
@@ -45,16 +50,18 @@ function BoardPage() {
   }, [qInput]);
 
   const filters: PlayerFilters = useMemo(
-    () => ({ brandId: brandId || undefined, temperature: temps.length ? temps : undefined, source: source || undefined, q: q || undefined }),
-    [brandId, temps, source, q],
+    () => ({ brandId: brandId || undefined, temperature: temps.length ? temps : undefined, source: source || undefined, q: q || undefined, influencerId: inf || undefined, refSub: sub || undefined }),
+    [brandId, temps, source, q, inf, sub],
   );
 
   useEffect(() => {
     const p = new URLSearchParams();
     if (temps.length) p.set("temp", temps.join(","));
     if (view === "list") p.set("view", "list");
+    if (inf) p.set("inf", inf);
+    if (sub) p.set("sub", sub);
     router.replace(`/board${p.toString() ? `?${p}` : ""}`, { scroll: false });
-  }, [temps, view, router]);
+  }, [temps, view, router, inf, sub]);
 
   const toggleTemp = (x: Temperature) => setTemps((cur) => (cur.includes(x) ? cur.filter((y) => y !== x) : [...cur, x]));
 
@@ -116,12 +123,26 @@ function BoardPage() {
             </option>
           ))}
         </select>
-        {(temps.length > 0 || source || qInput) && (
+        {(infQ.data?.length ?? 0) > 0 && (
+          <select className="input w-auto max-w-[14rem] py-1.5 text-xs" value={inf} onChange={(e) => (setInf(e.target.value), setSub(""))} aria-label={t("byInfluencer")}>
+            <option value="">{t("allInfluencers")}</option>
+            {infQ.data!.map((x) => (
+              <option key={x.id} value={x.id}>
+                {x.refId} · {x.name}
+              </option>
+            ))}
+          </select>
+        )}
+        {inf && !infQ.data?.some((x) => x.id === inf) && <span className="chip border-accent text-white">{inf}</span>}
+        {inf && <input className="input w-36 py-1.5 text-xs" value={sub} onChange={(e) => setSub(e.target.value.trim())} placeholder={t("refSubPh")} aria-label={t("refSubPh")} />}
+        {(temps.length > 0 || source || qInput || inf || sub) && (
           <button
             className="chip text-muted hover:text-white"
             onClick={() => {
               setTemps([]);
               setSource("");
+              setInf("");
+              setSub("");
               setQInput("");
             }}
           >

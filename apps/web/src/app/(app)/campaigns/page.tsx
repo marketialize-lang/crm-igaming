@@ -2,7 +2,6 @@
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useTranslations } from "next-intl";
 import { useEffect, useMemo, useState } from "react";
-import { Bar, BarChart, Cell, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import { CalendarClock, FlaskConical, Megaphone, Plus, Send, ShieldCheck, TrendingUp, Users } from "lucide-react";
 import { TEMPERATURES, TEMPERATURE_COLORS, type Temperature } from "@crm/shared/browser";
 import { ds, type Campaign } from "@/lib/data";
@@ -141,19 +140,21 @@ function Report({ c }: { c: Campaign }) {
         <div className="text-[11px] uppercase tracking-wide text-muted">{t("title")}</div>
         <h3 className="font-display text-3xl leading-none">{c.name}</h3>
       </div>
-      <div className="h-48">
-        <ResponsiveContainer width="100%" height="100%">
-          <BarChart data={funnel} layout="vertical" margin={{ left: 0, right: 30, top: 0, bottom: 0 }}>
-            <XAxis type="number" hide />
-            <YAxis type="category" dataKey="name" width={90} tick={{ fill: "#8A8F98", fontSize: 11 }} axisLine={false} tickLine={false} />
-            <Tooltip cursor={{ fill: "rgba(255,255,255,0.04)" }} contentStyle={{ background: "#16161A", border: "1px solid #2a2a31", borderRadius: 12, fontSize: 12 }} formatter={(v: number) => num(v, locale, chinese)} />
-            <Bar dataKey="v" radius={[0, 8, 8, 0]} isAnimationActive={false} label={{ position: "right", fill: "#ECECEF", fontSize: 11, formatter: (v: number) => num(v, locale, chinese) }}>
-              {funnel.map((f, i) => (
-                <Cell key={f.k} fill={i === funnel.length - 1 ? "var(--accent)" : `rgba(255,106,0,${0.18 + i * 0.12})`} />
-              ))}
-            </Bar>
-          </BarChart>
-        </ResponsiveContainer>
+      {/* Funil em HTML: cada etapa sempre aparece (trilho vazio quando o numero e zero), com o numero ao lado. */}
+      <div className="space-y-2">
+        {funnel.map((f, i) => {
+          const max = Math.max(1, ...funnel.map((x) => x.v));
+          const pct = (f.v / max) * 100;
+          return (
+            <div key={f.k} className="grid grid-cols-[92px_1fr_64px] items-center gap-3 text-xs">
+              <span className="truncate text-right text-muted">{f.name}</span>
+              <div className="h-7 overflow-hidden rounded-lg bg-white/[0.06]">
+                <div className="h-full rounded-lg" style={{ width: `${f.v > 0 ? Math.max(pct, 1.5) : 0}%`, background: i === funnel.length - 1 ? "var(--accent)" : `rgba(255,106,0,${0.25 + i * 0.12})` }} />
+              </div>
+              <span className="text-right font-display text-lg leading-none tabular-nums">{num(f.v, locale, chinese)}</span>
+            </div>
+          );
+        })}
       </div>
 
       <div className="grid grid-cols-2 gap-3">
