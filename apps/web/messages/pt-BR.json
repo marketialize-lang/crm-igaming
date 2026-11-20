@@ -29,7 +29,9 @@
     "bonuses": "Bônus",
     "whatsapp": "WhatsApp",
     "teams": "Equipes",
-    "trials": "Testes grátis"
+    "trials": "Testes grátis",
+    "influencers": "Influenciadores",
+    "commissions": "Extratos"
   },
   "login": {
     "titleA": "Entrar no",
@@ -148,7 +150,10 @@
     "atRisk": "Em risco",
     "empty": "Nenhum jogador aqui",
     "loadMore": "Carregar mais",
-    "totalPlayers": "{n} jogadores"
+    "totalPlayers": "{n} jogadores",
+    "byInfluencer": "Influenciador",
+    "allInfluencers": "Todos os influenciadores",
+    "refSubPh": "sub-ID do link"
   },
   "listCols": {
     "player": "Jogador",
@@ -348,7 +353,8 @@
     "tabs": {
       "brand": "Casa",
       "license": "Licença",
-      "security": "Segurança"
+      "security": "Segurança",
+      "pixel": "Pixel da Meta"
     }
   },
   "users": {
@@ -1002,7 +1008,20 @@
     "errors": {
       "invalid_totp": "Código inválido. Confira o horário do celular e tente de novo.",
       "totp_setup_required": "Comece de novo: gere um novo QR Code.",
-      "invalid_credentials": "Senha atual incorreta."
+      "invalid_credentials": "Senha atual incorreta.",
+      "2fa_required_first": "Ligue a verificação em 2 etapas na sua conta antes de exigir de todos.",
+      "2fa_required_by_policy": "A política do grupo exige 2FA para dono e administradores: não é possível desligar."
+    },
+    "requiredBanner": "A política do grupo exige verificação em 2 etapas para dono e administradores. Ligue abaixo para voltar a usar o painel.",
+    "policy": {
+      "title": "Política do grupo",
+      "text": "Vale para todas as casas e todos os usuários do grupo.",
+      "require2fa": "Exigir 2FA de dono e administradores",
+      "require2faHint": "Quem não tiver 2FA só consegue entrar para configurá-lo.",
+      "enableYoursFirst": "Ligue o seu 2FA acima antes de exigir dos outros.",
+      "dailyLimit": "Mensagens por pessoa por dia (somando as casas)",
+      "dailyLimitHint": "Limite de marketing para o mesmo jogador em todas as casas do grupo. Atendimento não conta.",
+      "saved": "Política salva ✓"
     }
   },
   "trials": {
@@ -1055,5 +1074,362 @@
     "purgeText": "Todos os dados de {company} são apagados agora e não podem ser recuperados (fica só o registro do lead). Digite o nome da empresa para confirmar.",
     "empty": "Nenhum teste aqui.",
     "privacy": "Os dados de cada teste ficam isolados por empresa. Esta tela mostra só os dados de contato do lead e números agregados."
+  },
+  "inf": {
+    "titleA": "Influenciadores",
+    "titleB": "e afiliados",
+    "subtitle": "Quem traz jogador que deposita de verdade — ranking, links rastreados, acordos e comissão",
+    "new": "Novo influenciador",
+    "retroLinked": "{n, plural, =1 {1 jogador antigo com esse ref_id foi ligado ao influenciador.} other {# jogadores antigos com esse ref_id foram ligados ao influenciador.}}",
+    "advancedOnly": "Disponível no módulo avançado de influenciadores.",
+    "tabs": {
+      "ranking": "Ranking",
+      "unknown": "ref_id sem cadastro",
+      "fraud": "Fraude"
+    },
+    "kpi": {
+      "active": "Ativos",
+      "total": "{n} cadastrados",
+      "ftds": "FTDs no período",
+      "regs": "{n} cadastros",
+      "deposited": "Depositado",
+      "period": "em {p}",
+      "commission": "Comissão do período",
+      "commissionSub": "prévia ou extratos fechados"
+    },
+    "period": "Período",
+    "sortBy": "Ordenar por",
+    "sort": {
+      "ngr": "NGR",
+      "comissao": "Comissão",
+      "depositado": "Depositado",
+      "ftds": "FTDs",
+      "cadastros": "Cadastros"
+    },
+    "sealLockedHint": "O selo de qualidade faz parte do módulo avançado.",
+    "col": {
+      "influencer": "Influenciador",
+      "seal": "Selo",
+      "regs": "Cadastros",
+      "conv": "Conversão",
+      "second": "2º dep.",
+      "deposited": "Depositado",
+      "commission": "Comissão",
+      "cpf": "Custo/FTD"
+    },
+    "status": {
+      "ativo": "Ativo",
+      "pausado": "Pausado",
+      "encerrado": "Encerrado"
+    },
+    "empty": "Nenhum influenciador nesta casa ainda.",
+    "seal": {
+      "verde": "Verde",
+      "amarelo": "Amarelo",
+      "vermelho": "Vermelho",
+      "dados_insuficientes": "Poucos dados",
+      "locked": "Selo (avançado)"
+    },
+    "st": {
+      "previa": "Prévia",
+      "pendente": "Pendente",
+      "aprovado": "Aprovado",
+      "pago": "Pago",
+      "contestado": "Contestado"
+    },
+    "errors": {
+      "module_not_licensed": "Este recurso está disponível no módulo avançado de influenciadores (RevShare, híbrido, mínimo garantido, 2 níveis, selo e fraude).",
+      "period_closed": "Esse período já foi fechado: o acordo novo precisa começar num período aberto.",
+      "ref_id_taken": "Esse ID de influenciador já existe nesta casa.",
+      "pixel_simulated_only": "Nesta instalação o Pixel funciona só em modo simulado.",
+      "forbidden": "Sem permissão para esta ação.",
+      "pixel_disabled": "Ligue o Pixel e salve antes de enviar o teste."
+    },
+    "unknown": {
+      "intro": "Jogadores chegaram com um ref_id que ainda não tem cadastro. Cadastre o influenciador com esse ID e os jogadores antigos são ligados automaticamente.",
+      "players": "Jogadores",
+      "seen": "Visto entre",
+      "register": "Cadastrar",
+      "empty": "Nenhum ref_id sem cadastro."
+    },
+    "fraud": {
+      "locked": "Os casos de fraude fazem parte do módulo avançado.",
+      "intro": "Sinais automáticos: mesmo aparelho/documento, IP em várias contas, FTD no mínimo sem recarga, saque rápido sem aposta, rajada de FTDs, chargeback. Enquanto o caso está aberto, o CPA do jogador fica em revisão.",
+      "status": {
+        "aberto": "Abertos",
+        "confirmado": "Confirmados",
+        "descartado": "Descartados",
+        "todos": "Todos"
+      },
+      "player": "Jogador",
+      "influencer": "Influenciador",
+      "signals": "Sinais",
+      "opened": "Aberto em",
+      "decision": {
+        "confirmar": "Fraude confirmada",
+        "descartar": "Descartado"
+      },
+      "confirm": "Confirmar fraude",
+      "dismiss": "Descartar",
+      "empty": "Nenhum caso aqui."
+    },
+    "form": {
+      "title": "Novo influenciador",
+      "brand": "Casa",
+      "refId": "ID (ref_id)",
+      "refIdHint": "Vazio = automático. Editável enquanto não houver jogador ligado.",
+      "refIdAuto": "automático (INF-0001…)",
+      "name": "Nome",
+      "publicName": "Nome público",
+      "social": "Rede social",
+      "contact": "Contato (WhatsApp/e-mail)",
+      "contactHint": "Guardado criptografado.",
+      "country": "País",
+      "currency": "Moeda do acordo",
+      "currencyHint": "Moeda em que a comissão é calculada e paga.",
+      "parent": "Agência / influenciador pai (2 níveis)",
+      "noParent": "Nenhum",
+      "parentLocked": "Hierarquia de 2 níveis (subinfluenciador com override).",
+      "notes": "Observações"
+    },
+    "deal": {
+      "title": "Novo acordo (nova versão)",
+      "startsOn": "Começa em",
+      "startsOnHint": "Vale a partir deste mês; o anterior fica no histórico.",
+      "currency": "Moeda",
+      "fixo": "Fixo",
+      "value": "Valor",
+      "periodicity": "Periodicidade",
+      "perMonth": "por mês",
+      "perDelivery": "por entrega",
+      "perMonthShort": "mês",
+      "perDeliveryShort": "entrega",
+      "cpa": "CPA (por jogador qualificado)",
+      "cpaValue": "Valor por jogador",
+      "minDepValue": "Depósito mínimo (soma)",
+      "minDepQty": "Nº mínimo de depósitos",
+      "qualWindow": "Janela de qualificação (dias)",
+      "grace": "Carência (dias)",
+      "cap": "Teto de CPAs por período",
+      "revshare": "RevShare (participação no NGR)",
+      "pct": "% do NGR",
+      "adminFee": "Taxa administrativa %",
+      "tax": "Imposto %",
+      "carry": "Prejuízo acumulado: mês negativo é descontado dos meses seguintes",
+      "bands": "Faixas (opcional)",
+      "upTo": "até",
+      "noLimit": "sem limite",
+      "addBand": "Adicionar faixa",
+      "minimum": "Mínimo garantido",
+      "minimumHint": "Se a comissão calculada for menor, paga a diferença.",
+      "override": "Override do pai (%)",
+      "overrideHint": "% sobre a base dos subinfluenciadores (2 níveis).",
+      "preview": "Simular com o mês passado",
+      "previewText": "Com os números de {period}, este acordo pagaria",
+      "save": "Salvar acordo",
+      "empty": "Escolha pelo menos um tipo de pagamento.",
+      "none": "Sem acordo",
+      "banded": "{n} faixas",
+      "carryShort": "prejuízo acumulado",
+      "minimumShort": "mínimo",
+      "overrideShort": "override"
+    },
+    "statement": {
+      "previewTitle": "Prévia · {period}",
+      "verify": "conferir",
+      "verified": "hash confere",
+      "mismatch": "hash NÃO confere",
+      "total": "Total a pagar",
+      "adjustments": "inclui ajustes de {periods}",
+      "r": {
+        "ggr": "GGR",
+        "bonus": "Bônus",
+        "chargebacks": "Chargebacks",
+        "taxaAdmin": "Taxa administrativa",
+        "imposto": "Imposto",
+        "ngr": "NGR",
+        "ajustesNgr": "Ajustes de períodos anteriores",
+        "carryAnterior": "Prejuízo anterior",
+        "base": "Base do RevShare",
+        "carryNovo": "Prejuízo para o próximo mês",
+        "fixo": "Fixo",
+        "cpa": "CPA",
+        "revshare": "RevShare",
+        "override": "Override",
+        "complemento": "Complemento do mínimo",
+        "estornos": "Estornos",
+        "ftds": "FTDs / qualificados"
+      },
+      "line": "Item",
+      "description": "Descrição",
+      "value": "Valor",
+      "type": {
+        "cpa": "CPA",
+        "revshare": "RevShare",
+        "override": "Override",
+        "minimo": "Mínimo",
+        "ajuste": "Ajuste",
+        "estorno": "Estorno",
+        "fixo": "Fixo"
+      },
+      "paidInfo": "Pago {amount} via {method} (ref. {ref}) em {at}",
+      "method": "Forma (PIX, USDT…)",
+      "reference": "Referência / comprovante",
+      "amountOpt": "Valor (padrão {total})",
+      "confirmPay": "Registrar pagamento",
+      "comment": "Motivo / comentário",
+      "contest": "Contestar",
+      "resolve": "Resolver contestação",
+      "approve": "Aprovar",
+      "pay": "Marcar como pago",
+      "previewNote": "Prévia: o extrato é guardado (com hash) quando o período fecha."
+    },
+    "detail": {
+      "back": "Influenciadores",
+      "kanban": "Ver no Kanban",
+      "cards": {
+        "regs": "Cadastros",
+        "second": "2º depósitos",
+        "players": "Jogadores (total)",
+        "commission": "Comissão",
+        "preview": "prévia"
+      },
+      "daily": "Por dia no período",
+      "temperature": "Onde estão os jogadores",
+      "deal": "Acordo",
+      "newDeal": "Novo acordo",
+      "since": "desde {d}",
+      "current": "atual",
+      "noDeal": "Sem acordo ainda: sem acordo não há comissão.",
+      "dealLocked": "RevShare, híbrido, mínimo garantido e 2 níveis.",
+      "statements": "Extratos",
+      "previewPeriod": "Prévia {p}",
+      "noStatements": "Nenhum extrato fechado ainda.",
+      "children": "Subinfluenciadores"
+    },
+    "links": {
+      "title": "Links e cupons",
+      "intro": "Um link por campanha (sub-ID). O link curto conta cliques; o cupom também liga o jogador.",
+      "new": "Novo link",
+      "sub": "Sub-ID (campanha)",
+      "link": "Link",
+      "coupon": "Cupom",
+      "clicks": "Cliques",
+      "players": "Jogadores",
+      "empty": "Nenhum link ainda.",
+      "subHint": "Letras, números, - e _ (ex.: youtube-nov).",
+      "baseUrl": "Página de destino",
+      "baseUrlHint": "Vazio = página padrão da casa.",
+      "couponHint": "Opcional.",
+      "shorten": "Criar link curto rastreado (/r/…)",
+      "create": "Criar link"
+    }
+  },
+  "comm": {
+    "titleA": "Extratos",
+    "titleB": "de comissão",
+    "subtitle": "Pendente → aprovado → pago. Período fechado não muda: fato atrasado vira ajuste no período seguinte.",
+    "payouts": "Lote de pagamento (CSV)",
+    "close": "Fechar {p}",
+    "autoClose": "{p} em aberto · fecha sozinho em {d}",
+    "kpi": {
+      "total": "Total do período",
+      "closedAt": "fechado em {d}",
+      "preview": "prévia (período aberto)",
+      "pending": "Pendentes",
+      "approved": "Aprovados",
+      "approvedSub": "entram no lote de pagamento",
+      "paid": "Pagos",
+      "contested": "{n} contestado(s)"
+    },
+    "col": {
+      "influencer": "Influenciador",
+      "number": "Nº do extrato",
+      "qualified": "qualif.",
+      "adjust": "Ajustes",
+      "total": "Total",
+      "seal": "Selo",
+      "status": "Situação"
+    },
+    "empty": "Nenhum extrato neste período.",
+    "privacy": "Extratos e CSV nunca trazem dado pessoal completo: só o ID da casa e o celular mascarado.",
+    "closeTitle": "Fechar o período {p}?",
+    "closeText": "Os extratos são guardados com hash e não podem mais ser alterados. Fatos que chegarem depois entram como ajuste no período seguinte.",
+    "cancel": "Cancelar",
+    "closeConfirm": "Fechar período"
+  },
+  "pixel": {
+    "noPermission": "Só o dono ou um administrador configura o Pixel.",
+    "titleA": "Pixel da",
+    "titleB": "Meta",
+    "intro": "Envia cadastro e depósitos para a Conversions API (servidor → Meta), para os anúncios otimizarem por quem deposita.",
+    "on": "Ligado",
+    "off": "Desligado",
+    "simulatedOnly": "Nesta instalação (teste/demonstração) o Pixel só roda em modo simulado: nada é enviado à Meta.",
+    "provider": "Envio",
+    "graph": "Meta (Conversions API)",
+    "simulated": "Simulado",
+    "pixelId": "ID do Pixel / conjunto de dados",
+    "token": "Token de acesso",
+    "tokenSaved": "Token salvo (nunca é mostrado de novo). Preencha só para trocar.",
+    "tokenHint": "Guardado criptografado; depois de salvo não aparece mais.",
+    "website": "Site da casa",
+    "freshness": "Frescor (minutos)",
+    "freshnessHint": "Evento mais antigo que isso não é enviado.",
+    "testMode": "Modo teste",
+    "testModeHint": "Envia com test_event_code: aparece em Eventos de teste no Gerenciador, sem afetar a otimização.",
+    "events": "Eventos enviados",
+    "ev": {
+      "cadastro": "Cadastro",
+      "deposito": "Depósito",
+      "ftd": "1º depósito",
+      "segundoDeposito": "2º depósito"
+    },
+    "dontSend": "não enviar",
+    "privacyTitle": "Consentimento e base legal",
+    "requireConsent": "Enviar só quem consentiu com anúncios",
+    "requireConsentHint": "Usa o consentimento de anúncios que a casa envia em cada jogador.",
+    "legalAccepted": "Base legal aceita por {by} em {at} ({v}).",
+    "legalRequired": "Para ligar sem exigir consentimento, aceite a declaração de base legal.",
+    "suppressions": "Nunca são enviados: menores, autoexcluídos e eventos históricos.",
+    "testTitle": "Enviar evento de teste",
+    "testText": "Manda um evento de exemplo agora e mostra o resultado no log abaixo.",
+    "testReg": "Testar cadastro",
+    "testDep": "Testar depósito",
+    "saveFirst": "Salve a configuração primeiro.",
+    "save": "Salvar Pixel",
+    "saved": "Pixel salvo ✓",
+    "testSent": "Evento de teste enviado — confira o log.",
+    "health": {
+      "success24": "Sucesso (24h)",
+      "sent": "{n} enviados",
+      "errors24": "Erros (24h)",
+      "retrying": "{n} em nova tentativa",
+      "suppressed24": "Suprimidos (24h)",
+      "success7d": "Sucesso (7 dias)",
+      "lastError": "Último erro",
+      "none": "nenhum"
+    },
+    "log": {
+      "title": "Log de envios",
+      "allStatus": "Todos os status",
+      "st": {
+        "enviado": "Enviado",
+        "erro": "Erro",
+        "suprimido": "Suprimido",
+        "retentando": "Tentando de novo"
+      },
+      "allModes": "Produção e teste",
+      "prod": "Produção",
+      "test": "Teste",
+      "when": "Quando",
+      "event": "Evento",
+      "player": "Jogador",
+      "status": "Status",
+      "reason": "Motivo",
+      "resend": "Reenviar",
+      "empty": "Nenhum envio ainda.",
+      "more": "Carregar mais"
+    }
   }
 }

@@ -166,12 +166,17 @@ export class QueueService implements OnModuleInit, OnModuleDestroy {
     // Pixel da Meta: cadastro e depositos frescos -> capi-send (falha aqui nunca desfaz o evento).
     const { PixelService } = await import("../meta/pixel.service.js");
     await this.moduleRef.get(PixelService, { strict: false }).onProcessed(out).catch((e: Error) => this.log.warn(`pixel: ${e.message}`));
+    // Fase 4: risco de dano, baleia precoce, cacador de bonus, baleia esfriando e fila do dia em tempo real.
+    const { MoneyService } = await import("../money/money.service.js");
+    await this.moduleRef.get(MoneyService, { strict: false }).onProcessed(out).catch((e: Error) => this.log.warn(`camada de dinheiro: ${e.message}`));
   }
 
   async reevaluate(tenantId: string, playerId: string) {
     const r = await this.players.reevaluate(tenantId, playerId);
     if (r?.nextEvalAt) await this.scheduleEval(tenantId, playerId, r.nextEvalAt);
     await this.journeys().onReevaluated(tenantId, playerId, r).catch((e) => this.log.warn(`reguas: ${e.message}`));
+    const { MoneyService } = await import("../money/money.service.js");
+    await this.moduleRef.get(MoneyService, { strict: false }).onReevaluated(tenantId, playerId, r).catch((e: Error) => this.log.warn(`camada de dinheiro: ${e.message}`));
     return r;
   }
 
@@ -192,6 +197,11 @@ export class QueueService implements OnModuleInit, OnModuleDestroy {
     // Comissao de influenciadores: fechamento automatico no dia D+N (no maximo 1x/hora por processo).
     const { CommissionService } = await import("../influencers/commission.service.js");
     await this.moduleRef.get(CommissionService, { strict: false }).autoCloseDue().catch((e: Error) => this.log.warn(`fechamento de comissao: ${e.message}`));
+    // Fase 4: alertas (pagamentos, saques, bonus), fila do dia das 08:00 e 日报 (no maximo 1x/min cada).
+    const { MoneyService } = await import("../money/money.service.js");
+    await this.moduleRef.get(MoneyService, { strict: false }).runChecks().catch((e: Error) => this.log.warn(`alertas da camada de dinheiro: ${e.message}`));
+    const { ReportsService } = await import("../money/reports.service.js");
+    await this.moduleRef.get(ReportsService, { strict: false }).generateDue().catch((e: Error) => this.log.warn(`日报: ${e.message}`));
   }
 
   /** Regras da casa mudaram: reavalia todos os jogadores dela agora (job imediato; inline nos testes). */

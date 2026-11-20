@@ -8,6 +8,7 @@ import { AuditService } from "../audit/audit.service.js";
 import { RealtimeService } from "../realtime/realtime.service.js";
 import { WaBusService } from "./wa-bus.service.js";
 import { config } from "../config.js";
+import { evaluateHarm, harmKeywordIn, harmSettingsOf, type HarmOutcome } from "../money/harm.js";
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
@@ -136,6 +137,7 @@ export class WaEventsService implements OnModuleInit {
       }
 
       case "message.inbound": {
+        const brandSettings = ((await one(tx, sql`select settings from brands where id = ${brandId}`))?.settings ?? {}) as any;
         const phoneHash = this.crypto.lookupHash(ev.fromPhone);
         const player = await one(tx, sql`select id from players where brand_id = ${brandId} and phone_hash = ${phoneHash} order by updated_at desc limit 1`);
         const accountId = UUID.test(ev.accountId ?? "") ? ev.accountId : null;
@@ -174,6 +176,12 @@ export class WaEventsService implements OnModuleInit {
         if (player) {
           await tx.execute(sql`
             insert into contact_log (tenant_id, brand_id, player_id, channel, direction, at) values (${tenantId}, ${brandId}, ${player.id}, 'whatsapp', 'entrada', ${at})`);
+          // Fase 4 §2.6: palavra de dano / perda de controle na mensagem do jogador -> risco de dano nivel 3 direto.
+          const kw = harmKeywordIn(ev.text, harmSettingsOf(brandSettings).keywords);
+          if (kw) {
+            const h: HarmOutcome | null = await evaluateHarm(tx, tenantId, player.id, at, { keyword: kw });
+            if (h?.changed) after.push(() => this.realtime.emitManagers(tenantId, brandId, { type: "alert.harm", brandId, playerId: player.id, level: h.level, signals: h.signals, at: at.toISOString() }));
+          }
         }
         after.push(() => this.realtime.emitRaw(tenantId, brandId, {
           type: "wa.inbound", brandId, conversationId: conv!.id, playerId: player?.id ?? null, isOptOut: !!ev.isOptOut, at: at.toISOString(),

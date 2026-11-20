@@ -21,9 +21,13 @@ import { CampaignsService } from "./automation/campaigns.service.js";
 import { CommissionService } from "./influencers/commission.service.js";
 import { CapiBusService } from "./meta/capi-bus.service.js";
 import { PixelService } from "./meta/pixel.service.js";
+import { MoneyService } from "./money/money.service.js";
+import { DailyQueueService } from "./money/daily-queue.service.js";
+import { TeamCommissionService } from "./money/team-commission.service.js";
+import { ReportsService } from "./money/reports.service.js";
 
 /** Modulo do processo worker: so filas e agendador (sem HTTP nem WebSocket). */
 @Module({
-  providers: [DbService, CryptoService, AuditService, BrandsService, StatsService, ProcessorService, QueueService, RealtimeService, PlayersService, SecurityService, LinksService, OutboundService, LicenseService, WaBusService, WaEventsService, WaService, JourneysService, TeamsService, CampaignsService, CommissionService, CapiBusService, PixelService],
+  providers: [DbService, CryptoService, AuditService, BrandsService, StatsService, ProcessorService, QueueService, RealtimeService, PlayersService, SecurityService, LinksService, OutboundService, LicenseService, WaBusService, WaEventsService, WaService, JourneysService, TeamsService, CampaignsService, CommissionService, CapiBusService, PixelService, MoneyService, DailyQueueService, TeamCommissionService, ReportsService],
 })
 export class WorkerModule {}

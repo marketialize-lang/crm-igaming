@@ -29,7 +29,9 @@
     "bonuses": "Bonuses",
     "whatsapp": "WhatsApp",
     "teams": "Teams",
-    "trials": "Free trials"
+    "trials": "Free trials",
+    "influencers": "Influencers",
+    "commissions": "Statements"
   },
   "login": {
     "titleA": "Sign in to",
@@ -148,7 +150,10 @@
     "atRisk": "At risk",
     "empty": "No players here",
     "loadMore": "Load more",
-    "totalPlayers": "{n} players"
+    "totalPlayers": "{n} players",
+    "byInfluencer": "Influencer",
+    "allInfluencers": "All influencers",
+    "refSubPh": "link sub-ID"
   },
   "listCols": {
     "player": "Player",
@@ -348,7 +353,8 @@
     "tabs": {
       "brand": "Brand",
       "license": "License",
-      "security": "Security"
+      "security": "Security",
+      "pixel": "Meta Pixel"
     }
   },
   "users": {
@@ -1002,7 +1008,20 @@
     "errors": {
       "invalid_totp": "Invalid code. Check your phone's clock and try again.",
       "totp_setup_required": "Start again: generate a new QR code.",
-      "invalid_credentials": "Current password is incorrect."
+      "invalid_credentials": "Current password is incorrect.",
+      "2fa_required_first": "Turn on two-step verification on your own account before requiring it from everyone.",
+      "2fa_required_by_policy": "The group policy requires 2FA for owner and admins: it cannot be turned off."
+    },
+    "requiredBanner": "Your group's policy requires two-step verification for the owner and admins. Turn it on below to keep using the panel.",
+    "policy": {
+      "title": "Group policy",
+      "text": "Applies to every brand and user in the group.",
+      "require2fa": "Require 2FA for owner and admins",
+      "require2faHint": "Anyone without 2FA can only sign in to set it up.",
+      "enableYoursFirst": "Turn on your own 2FA above before requiring it from others.",
+      "dailyLimit": "Messages per person per day (across brands)",
+      "dailyLimitHint": "Marketing limit for the same player across all brands of the group. Support replies do not count.",
+      "saved": "Policy saved ✓"
     }
   },
   "trials": {
@@ -1055,5 +1074,362 @@
     "purgeText": "All data of {company} is deleted now and cannot be recovered (only the lead record stays). Type the company name to confirm.",
     "empty": "No trials here.",
     "privacy": "Each trial's data is isolated per company. This screen shows only lead contact details and aggregate numbers."
+  },
+  "inf": {
+    "titleA": "Influencers",
+    "titleB": "and affiliates",
+    "subtitle": "Who brings players that actually deposit — ranking, tracked links, deals and commission",
+    "new": "New influencer",
+    "retroLinked": "{n, plural, =1 {1 earlier player with this ref_id was linked to the influencer.} other {# earlier players with this ref_id were linked to the influencer.}}",
+    "advancedOnly": "Available in the advanced influencer module.",
+    "tabs": {
+      "ranking": "Ranking",
+      "unknown": "Unregistered ref_id",
+      "fraud": "Fraud"
+    },
+    "kpi": {
+      "active": "Active",
+      "total": "{n} registered",
+      "ftds": "FTDs in period",
+      "regs": "{n} sign-ups",
+      "deposited": "Deposited",
+      "period": "in {p}",
+      "commission": "Period commission",
+      "commissionSub": "preview or closed statements"
+    },
+    "period": "Period",
+    "sortBy": "Sort by",
+    "sort": {
+      "ngr": "NGR",
+      "comissao": "Commission",
+      "depositado": "Deposited",
+      "ftds": "FTDs",
+      "cadastros": "Sign-ups"
+    },
+    "sealLockedHint": "The quality seal is part of the advanced module.",
+    "col": {
+      "influencer": "Influencer",
+      "seal": "Seal",
+      "regs": "Sign-ups",
+      "conv": "Conversion",
+      "second": "2nd dep.",
+      "deposited": "Deposited",
+      "commission": "Commission",
+      "cpf": "Cost/FTD"
+    },
+    "status": {
+      "ativo": "Active",
+      "pausado": "Paused",
+      "encerrado": "Ended"
+    },
+    "empty": "No influencers in this brand yet.",
+    "seal": {
+      "verde": "Green",
+      "amarelo": "Yellow",
+      "vermelho": "Red",
+      "dados_insuficientes": "Not enough data",
+      "locked": "Seal (advanced)"
+    },
+    "st": {
+      "previa": "Preview",
+      "pendente": "Pending",
+      "aprovado": "Approved",
+      "pago": "Paid",
+      "contestado": "Disputed"
+    },
+    "errors": {
+      "module_not_licensed": "This feature is part of the advanced influencer module (RevShare, hybrid, minimum guarantee, 2 levels, seal and fraud).",
+      "period_closed": "That period is already closed: the new deal must start in an open period.",
+      "ref_id_taken": "This influencer ID already exists in this brand.",
+      "pixel_simulated_only": "On this installation the Pixel runs in simulated mode only.",
+      "forbidden": "You do not have permission for this action.",
+      "pixel_disabled": "Turn the Pixel on and save before sending a test."
+    },
+    "unknown": {
+      "intro": "Players arrived with a ref_id that is not registered yet. Register the influencer with that ID and the earlier players are linked automatically.",
+      "players": "Players",
+      "seen": "Seen between",
+      "register": "Register",
+      "empty": "No unregistered ref_id."
+    },
+    "fraud": {
+      "locked": "Fraud cases are part of the advanced module.",
+      "intro": "Automatic signals: same device/document, IP on several accounts, minimum FTD with no reload, quick withdrawal without bets, FTD bursts, chargeback. While a case is open the player's CPA stays under review.",
+      "status": {
+        "aberto": "Open",
+        "confirmado": "Confirmed",
+        "descartado": "Dismissed",
+        "todos": "All"
+      },
+      "player": "Player",
+      "influencer": "Influencer",
+      "signals": "Signals",
+      "opened": "Opened",
+      "decision": {
+        "confirmar": "Fraud confirmed",
+        "descartar": "Dismissed"
+      },
+      "confirm": "Confirm fraud",
+      "dismiss": "Dismiss",
+      "empty": "No cases here."
+    },
+    "form": {
+      "title": "New influencer",
+      "brand": "Brand",
+      "refId": "ID (ref_id)",
+      "refIdHint": "Empty = automatic. Editable while no player is linked.",
+      "refIdAuto": "automatic (INF-0001…)",
+      "name": "Name",
+      "publicName": "Public name",
+      "social": "Social network",
+      "contact": "Contact (WhatsApp/e-mail)",
+      "contactHint": "Stored encrypted.",
+      "country": "Country",
+      "currency": "Deal currency",
+      "currencyHint": "Currency in which commission is calculated and paid.",
+      "parent": "Agency / parent influencer (2 levels)",
+      "noParent": "None",
+      "parentLocked": "Two-level hierarchy (sub-influencer with override).",
+      "notes": "Notes"
+    },
+    "deal": {
+      "title": "New deal (new version)",
+      "startsOn": "Starts in",
+      "startsOnHint": "Applies from this month; the previous one stays in history.",
+      "currency": "Currency",
+      "fixo": "Fixed",
+      "value": "Amount",
+      "periodicity": "Frequency",
+      "perMonth": "per month",
+      "perDelivery": "per delivery",
+      "perMonthShort": "month",
+      "perDeliveryShort": "delivery",
+      "cpa": "CPA (per qualified player)",
+      "cpaValue": "Amount per player",
+      "minDepValue": "Minimum deposits (sum)",
+      "minDepQty": "Minimum number of deposits",
+      "qualWindow": "Qualification window (days)",
+      "grace": "Holding period (days)",
+      "cap": "CPA cap per period",
+      "revshare": "RevShare (share of NGR)",
+      "pct": "% of NGR",
+      "adminFee": "Admin fee %",
+      "tax": "Tax %",
+      "carry": "Negative carryover: a negative month is deducted from following months",
+      "bands": "Tiers (optional)",
+      "upTo": "up to",
+      "noLimit": "no limit",
+      "addBand": "Add tier",
+      "minimum": "Minimum guarantee",
+      "minimumHint": "If the calculated commission is lower, the difference is paid.",
+      "override": "Parent override (%)",
+      "overrideHint": "% on the base of sub-influencers (2 levels).",
+      "preview": "Simulate with last month",
+      "previewText": "With the numbers of {period}, this deal would pay",
+      "save": "Save deal",
+      "empty": "Choose at least one payment type.",
+      "none": "No deal",
+      "banded": "{n} tiers",
+      "carryShort": "carryover",
+      "minimumShort": "minimum",
+      "overrideShort": "override"
+    },
+    "statement": {
+      "previewTitle": "Preview · {period}",
+      "verify": "verify",
+      "verified": "hash matches",
+      "mismatch": "hash does NOT match",
+      "total": "Total to pay",
+      "adjustments": "includes adjustments from {periods}",
+      "r": {
+        "ggr": "GGR",
+        "bonus": "Bonus",
+        "chargebacks": "Chargebacks",
+        "taxaAdmin": "Admin fee",
+        "imposto": "Tax",
+        "ngr": "NGR",
+        "ajustesNgr": "Adjustments from earlier periods",
+        "carryAnterior": "Previous carryover",
+        "base": "RevShare base",
+        "carryNovo": "Carryover to next month",
+        "fixo": "Fixed",
+        "cpa": "CPA",
+        "revshare": "RevShare",
+        "override": "Override",
+        "complemento": "Minimum top-up",
+        "estornos": "Reversals",
+        "ftds": "FTDs / qualified"
+      },
+      "line": "Item",
+      "description": "Description",
+      "value": "Amount",
+      "type": {
+        "cpa": "CPA",
+        "revshare": "RevShare",
+        "override": "Override",
+        "minimo": "Minimum",
+        "ajuste": "Adjustment",
+        "estorno": "Reversal",
+        "fixo": "Fixed"
+      },
+      "paidInfo": "Paid {amount} via {method} (ref. {ref}) on {at}",
+      "method": "Method (bank, USDT…)",
+      "reference": "Reference / receipt",
+      "amountOpt": "Amount (default {total})",
+      "confirmPay": "Record payment",
+      "comment": "Reason / comment",
+      "contest": "Dispute",
+      "resolve": "Resolve dispute",
+      "approve": "Approve",
+      "pay": "Mark as paid",
+      "previewNote": "Preview: the statement is stored (with hash) when the period closes."
+    },
+    "detail": {
+      "back": "Influencers",
+      "kanban": "View on board",
+      "cards": {
+        "regs": "Sign-ups",
+        "second": "2nd deposits",
+        "players": "Players (total)",
+        "commission": "Commission",
+        "preview": "preview"
+      },
+      "daily": "Per day in the period",
+      "temperature": "Where the players are",
+      "deal": "Deal",
+      "newDeal": "New deal",
+      "since": "since {d}",
+      "current": "current",
+      "noDeal": "No deal yet: without a deal there is no commission.",
+      "dealLocked": "RevShare, hybrid, minimum guarantee and 2 levels.",
+      "statements": "Statements",
+      "previewPeriod": "Preview {p}",
+      "noStatements": "No closed statements yet.",
+      "children": "Sub-influencers"
+    },
+    "links": {
+      "title": "Links and coupons",
+      "intro": "One link per campaign (sub-ID). The short link counts clicks; the coupon also links the player.",
+      "new": "New link",
+      "sub": "Sub-ID (campaign)",
+      "link": "Link",
+      "coupon": "Coupon",
+      "clicks": "Clicks",
+      "players": "Players",
+      "empty": "No links yet.",
+      "subHint": "Letters, numbers, - and _ (e.g. youtube-nov).",
+      "baseUrl": "Landing page",
+      "baseUrlHint": "Empty = brand's default page.",
+      "couponHint": "Optional.",
+      "shorten": "Create tracked short link (/r/…)",
+      "create": "Create link"
+    }
+  },
+  "comm": {
+    "titleA": "Commission",
+    "titleB": "statements",
+    "subtitle": "Pending → approved → paid. A closed period never changes: late facts become an adjustment in the next period.",
+    "payouts": "Payout batch (CSV)",
+    "close": "Close {p}",
+    "autoClose": "{p} open · closes automatically on {d}",
+    "kpi": {
+      "total": "Period total",
+      "closedAt": "closed on {d}",
+      "preview": "preview (open period)",
+      "pending": "Pending",
+      "approved": "Approved",
+      "approvedSub": "go into the payout batch",
+      "paid": "Paid",
+      "contested": "{n} disputed"
+    },
+    "col": {
+      "influencer": "Influencer",
+      "number": "Statement no.",
+      "qualified": "qualif.",
+      "adjust": "Adjustments",
+      "total": "Total",
+      "seal": "Seal",
+      "status": "Status"
+    },
+    "empty": "No statements in this period.",
+    "privacy": "Statements and CSV never include full personal data: only the brand's player ID and masked phone.",
+    "closeTitle": "Close period {p}?",
+    "closeText": "Statements are stored with a hash and can no longer change. Facts arriving later become adjustments in the next period.",
+    "cancel": "Cancel",
+    "closeConfirm": "Close period"
+  },
+  "pixel": {
+    "noPermission": "Only the owner or an admin can configure the Pixel.",
+    "titleA": "Meta",
+    "titleB": "Pixel",
+    "intro": "Sends sign-ups and deposits to the Conversions API (server → Meta) so ads optimize for players who deposit.",
+    "on": "On",
+    "off": "Off",
+    "simulatedOnly": "On this installation (trial/demo) the Pixel runs in simulated mode only: nothing is sent to Meta.",
+    "provider": "Sending",
+    "graph": "Meta (Conversions API)",
+    "simulated": "Simulated",
+    "pixelId": "Pixel / dataset ID",
+    "token": "Access token",
+    "tokenSaved": "Token saved (never shown again). Fill in only to replace it.",
+    "tokenHint": "Stored encrypted; once saved it is never shown again.",
+    "website": "Brand website",
+    "freshness": "Freshness (minutes)",
+    "freshnessHint": "Events older than this are not sent.",
+    "testMode": "Test mode",
+    "testModeHint": "Sends with test_event_code: shows in Test Events in Events Manager, without affecting optimization.",
+    "events": "Events sent",
+    "ev": {
+      "cadastro": "Sign-up",
+      "deposito": "Deposit",
+      "ftd": "First deposit",
+      "segundoDeposito": "Second deposit"
+    },
+    "dontSend": "do not send",
+    "privacyTitle": "Consent and legal basis",
+    "requireConsent": "Only send players who consented to ads",
+    "requireConsentHint": "Uses the ads consent the brand sends for each player.",
+    "legalAccepted": "Legal basis accepted by {by} on {at} ({v}).",
+    "legalRequired": "To turn it on without requiring consent, accept the legal-basis statement.",
+    "suppressions": "Never sent: minors, self-excluded players and historical events.",
+    "testTitle": "Send a test event",
+    "testText": "Sends a sample event now and shows the result in the log below.",
+    "testReg": "Test sign-up",
+    "testDep": "Test deposit",
+    "saveFirst": "Save the configuration first.",
+    "save": "Save Pixel",
+    "saved": "Pixel saved ✓",
+    "testSent": "Test event sent — check the log.",
+    "health": {
+      "success24": "Success (24h)",
+      "sent": "{n} sent",
+      "errors24": "Errors (24h)",
+      "retrying": "{n} retrying",
+      "suppressed24": "Suppressed (24h)",
+      "success7d": "Success (7 days)",
+      "lastError": "Last error",
+      "none": "none"
+    },
+    "log": {
+      "title": "Delivery log",
+      "allStatus": "All statuses",
+      "st": {
+        "enviado": "Sent",
+        "erro": "Error",
+        "suprimido": "Suppressed",
+        "retentando": "Retrying"
+      },
+      "allModes": "Production and test",
+      "prod": "Production",
+      "test": "Test",
+      "when": "When",
+      "event": "Event",
+      "player": "Player",
+      "status": "Status",
+      "reason": "Reason",
+      "resend": "Resend",
+      "empty": "Nothing sent yet.",
+      "more": "Load more"
+    }
   }
 }

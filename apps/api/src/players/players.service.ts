@@ -289,13 +289,21 @@ export class PlayersService {
     return card;
   }
 
-  async addNote(user: SessionUser, id: string, text: string, kind: "note" | "care" = "note"): Promise<TimelineItem> {
+  async addNote(user: SessionUser, id: string, text: string, kind: "note" | "care" | "call" = "note"): Promise<TimelineItem> {
     return this.db.withTenant(user.tenantId, async (tx) => {
       const r = await this.loadAllowed(tx, user, id);
+      const at = clockNow();
       const n = await one(tx, sql`
-        insert into player_notes (tenant_id, brand_id, player_id, author_id, author_name, text, kind)
-        values (${user.tenantId}, ${r.brand_id}, ${id}, ${user.id}, ${user.name}, ${text}, ${kind}) returning created_at`);
-      return { kind: "note", at: iso(n!.created_at)!, author: user.name, text, noteKind: kind };
+        insert into player_notes (tenant_id, brand_id, player_id, author_id, author_name, text, kind, created_at)
+        values (${user.tenantId}, ${r.brand_id}, ${id}, ${user.id}, ${user.name}, ${text}, ${kind}, ${at}) returning created_at`);
+      // Ligacao registrada = contato valido do atendente (atribuicao do 提成).
+      if (kind === "call") {
+        await tx.execute(sql`
+          insert into contact_log (tenant_id, brand_id, player_id, user_id, channel, direction, note, at)
+          values (${user.tenantId}, ${r.brand_id}, ${id}, ${user.id}, 'telefone', 'saida', ${text.slice(0, 500)}, ${at})`);
+      }
+      // O tipo do shared ainda nao tem "call" (pedido ao shared): volta como "contact".
+      return { kind: "note", at: iso(n!.created_at)!, author: user.name, text, noteKind: kind === "call" ? "contact" : kind };
     });
   }
 

@@ -79,7 +79,7 @@ export function Shell({ children }: { children: ReactNode }) {
     <PlayerCtx.Provider value={{ openPlayer }}>
       <div className="flex min-h-screen bg-bg">
         {/* menu lateral fino (desktop) */}
-        <aside className="sticky top-0 hidden h-screen w-[72px] shrink-0 flex-col items-center gap-1.5 border-r border-line/60 py-4 md:flex">
+        <aside className="sticky top-0 hidden h-screen w-[72px] shrink-0 flex-col items-center gap-1 border-r border-line/60 py-3 md:flex">
           <Link href="/" className="mb-3">
             <Logo size={38} />
           </Link>
@@ -90,7 +90,7 @@ export function Shell({ children }: { children: ReactNode }) {
                 key={href}
                 href={href}
                 title={t(`nav.${key}`)}
-                className={cn("group relative flex h-11 w-11 items-center justify-center rounded-2xl transition", active ? "bg-white text-black" : "text-muted hover:bg-panel2 hover:text-white")}
+                className={cn("group relative flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl transition", active ? "bg-white text-black" : "text-muted hover:bg-panel2 hover:text-white")}
               >
                 <Icon size={19} />
                 <span className="pointer-events-none absolute left-14 z-50 whitespace-nowrap rounded-lg bg-panel2 px-2 py-1 text-xs text-white opacity-0 shadow-lg transition group-hover:opacity-100">{t(`nav.${key}`)}</span>

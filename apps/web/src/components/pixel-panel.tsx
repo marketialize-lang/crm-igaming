@@ -29,7 +29,7 @@ export function PixelPanel() {
       {q.error && <QueryError error={q.error} />}
       {q.data && brandId && (
         <>
-          <PixelForm key={brandId + (q.data.updatedAt ?? "")} brandId={brandId} cfg={q.data} />
+          <PixelForm key={brandId} brandId={brandId} cfg={q.data} />
           <Health brandId={brandId} />
           <Log brandId={brandId} />
         </>

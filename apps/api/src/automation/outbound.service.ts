@@ -26,6 +26,9 @@ export const SUPPRESSION_REASONS = [
   "sem_celular",
   "limite_diario",
   "silencio",
+  // Fase 4: risco de dano nivel 2 / trava (ofertas da regua), cacador de bonus (bonus automaticos), VIP que ignora a automacao.
+  "cacador_bonus",
+  "vip_contato_humano",
 ] as const;
 export type SuppressionReason = (typeof SUPPRESSION_REASONS)[number];
 
@@ -154,7 +157,7 @@ export class OutboundService {
   async checkSuppression(
     tx: Tx,
     p: Row,
-    input: Pick<QueueMessageInput, "tenantId" | "settings" | "sourceType" | "deferrable" | "informational" | "category">,
+    input: Pick<QueueMessageInput, "tenantId" | "settings" | "sourceType" | "deferrable" | "informational" | "category"> & { bonusId?: string | null },
     now: Date,
   ): Promise<{ reason: SuppressionReason | null; deferUntil: Date | null }> {
     const auto = automationOf(input.settings);
@@ -165,6 +168,10 @@ export class OutboundService {
     if (p.self_excluded) return { reason: "autoexcluido", deferUntil: null };
     if (isMinor(p, now)) return { reason: "menor_de_idade", deferUntil: null };
     if (riskLocked(p, now) && (category === "service" || !input.informational)) return { reason: "trava_de_risco", deferUntil: null };
+    // Fase 4 §2.6: risco de dano nivel 2 -> ofertas AUTOMATICAS (regua) pausadas.
+    if (input.sourceType === "journey" && Number(p.rg_level) >= 2 && (!input.informational || input.bonusId)) return { reason: "trava_de_risco", deferUntil: null };
+    if (input.sourceType === "journey" && p.bonus_hunter && input.bonusId) return { reason: "cacador_bonus", deferUntil: null };
+    if (input.sourceType === "journey" && p.ignores_automation_at && !input.informational) return { reason: "vip_contato_humano", deferUntil: null };
     if (!p.phone_hash) return { reason: "sem_celular", deferUntil: null };
     if (outbound) {
       const oo = await one(tx, sql`select opted_out from contact_opt_outs where phone_hash = ${p.phone_hash}`);
@@ -249,6 +256,8 @@ export class OutboundService {
     if (p.self_excluded) return "autoexcluido";
     if (isMinor(p, now)) return "menor_de_idade";
     if (riskLocked(p, now) && (category === "service" || m.is_offer)) return "trava_de_risco";
+    if (m.source_type === "journey" && Number(p.rg_level) >= 2 && (m.is_offer || m.bonus_id)) return "trava_de_risco";
+    if (m.source_type === "journey" && p.bonus_hunter && m.bonus_id) return "cacador_bonus";
     if (category !== "service") {
       const oo = await one(tx, sql`select opted_out from contact_opt_outs where phone_hash = ${p.phone_hash}`);
       if (p.opted_out_at || oo?.opted_out || p.marketing_consent?.whatsapp === false) return "opt_out";

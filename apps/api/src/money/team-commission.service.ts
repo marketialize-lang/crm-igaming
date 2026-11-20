@@ -230,8 +230,8 @@ export class TeamCommissionService {
       return {
         period,
         items: list.map((d) => ({
-          transactionId: d.transactionId, brandId: d.brandId, player: pm.get(d.playerId) ?? null, at: d.at, amount: d.amount, currency: d.currency,
-          amountBase: d.amountBase, isFtd: d.isFtd, ...d.attribution,
+          ...d.attribution, transactionId: d.transactionId, brandId: d.brandId, player: pm.get(d.playerId) ?? null, at: d.at, amount: d.amount, currency: d.currency,
+          amountBase: d.amountBase, isFtd: d.isFtd,
         })),
       };
     });

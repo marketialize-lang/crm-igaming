@@ -29,7 +29,9 @@
     "bonuses": "彩金",
     "whatsapp": "WhatsApp",
     "teams": "团队",
-    "trials": "免费试用"
+    "trials": "免费试用",
+    "influencers": "主播",
+    "commissions": "佣金账单"
   },
   "login": {
     "titleA": "登录",
@@ -148,7 +150,10 @@
     "atRisk": "风险金额",
     "empty": "暂无会员",
     "loadMore": "加载更多",
-    "totalPlayers": "{n} 位会员"
+    "totalPlayers": "{n} 位会员",
+    "byInfluencer": "主播",
+    "allInfluencers": "全部主播",
+    "refSubPh": "链接子 ID"
   },
   "listCols": {
     "player": "会员",
@@ -348,7 +353,8 @@
     "tabs": {
       "brand": "站点",
       "license": "授权",
-      "security": "安全"
+      "security": "安全",
+      "pixel": "Meta 像素"
     }
   },
   "users": {
@@ -1002,7 +1008,20 @@
     "errors": {
       "invalid_totp": "验证码无效。请检查手机时间后重试。",
       "totp_setup_required": "请重新开始：生成新的二维码。",
-      "invalid_credentials": "当前密码不正确。"
+      "invalid_credentials": "当前密码不正确。",
+      "2fa_required_first": "请先为自己的账号开启两步验证，再要求所有人开启。",
+      "2fa_required_by_policy": "集团策略要求所有者和管理员开启两步验证，无法关闭。"
+    },
+    "requiredBanner": "集团策略要求所有者和管理员开启两步验证。请在下方开启后继续使用后台。",
+    "policy": {
+      "title": "集团策略",
+      "text": "适用于集团内所有站点和所有用户。",
+      "require2fa": "要求所有者和管理员开启两步验证",
+      "require2faHint": "未开启的人登录后只能先设置两步验证。",
+      "enableYoursFirst": "请先在上方开启您自己的两步验证。",
+      "dailyLimit": "每人每日消息数（各站点合计）",
+      "dailyLimitHint": "同一会员在集团所有站点收到的营销消息上限。客服回复不计入。",
+      "saved": "策略已保存 ✓"
     }
   },
   "trials": {
@@ -1055,5 +1074,362 @@
     "purgeText": "{company} 的所有数据将立即删除且无法恢复（只保留线索记录）。请输入公司名称确认。",
     "empty": "暂无试用。",
     "privacy": "每个试用的数据按公司隔离。此页面只显示线索联系信息和汇总数字。"
+  },
+  "inf": {
+    "titleA": "主播",
+    "titleB": "与代理",
+    "subtitle": "谁带来真正充值的会员——排行、可追踪链接、佣金方案与结算",
+    "new": "新增主播",
+    "retroLinked": "已将 {n} 名带有该 ref_id 的历史会员关联到此主播。",
+    "advancedOnly": "此功能属于主播高级模块。",
+    "tabs": {
+      "ranking": "排行",
+      "unknown": "未登记的 ref_id",
+      "fraud": "风控"
+    },
+    "kpi": {
+      "active": "合作中",
+      "total": "共 {n} 位",
+      "ftds": "本期首充",
+      "regs": "{n} 个注册",
+      "deposited": "充值金额",
+      "period": "{p}",
+      "commission": "本期佣金",
+      "commissionSub": "预估或已结账单"
+    },
+    "period": "期间",
+    "sortBy": "排序",
+    "sort": {
+      "ngr": "净输赢（NGR）",
+      "comissao": "佣金",
+      "depositado": "充值金额",
+      "ftds": "首充",
+      "cadastros": "注册"
+    },
+    "sealLockedHint": "质量评级属于高级模块。",
+    "col": {
+      "influencer": "主播",
+      "seal": "评级",
+      "regs": "注册",
+      "conv": "转化率",
+      "second": "二充率",
+      "deposited": "充值",
+      "commission": "佣金",
+      "cpf": "首充成本"
+    },
+    "status": {
+      "ativo": "合作中",
+      "pausado": "暂停",
+      "encerrado": "已结束"
+    },
+    "empty": "该站点还没有主播。",
+    "seal": {
+      "verde": "优质",
+      "amarelo": "一般",
+      "vermelho": "风险",
+      "dados_insuficientes": "数据不足",
+      "locked": "评级（高级）"
+    },
+    "st": {
+      "previa": "预估",
+      "pendente": "待审核",
+      "aprovado": "已审核",
+      "pago": "已支付",
+      "contestado": "有异议"
+    },
+    "errors": {
+      "module_not_licensed": "此功能属于主播高级模块（负盈利分成、混合方案、保底、两级代理、质量评级和风控）。",
+      "period_closed": "该期间已结账：新方案必须从未结账的期间开始。",
+      "ref_id_taken": "该站点已存在此主播 ID。",
+      "pixel_simulated_only": "此安装中像素只能以模拟模式运行。",
+      "forbidden": "您没有此操作的权限。",
+      "pixel_disabled": "请先开启像素并保存，再发送测试。"
+    },
+    "unknown": {
+      "intro": "有会员带着尚未登记的 ref_id 注册。用该 ID 新增主播后，历史会员会自动关联。",
+      "players": "会员",
+      "seen": "出现时间",
+      "register": "登记",
+      "empty": "没有未登记的 ref_id。"
+    },
+    "fraud": {
+      "locked": "风控案例属于高级模块。",
+      "intro": "自动识别：同一设备/证件、同一 IP 多个账号、最低首充后不再充值、未投注快速提款、首充集中爆发、拒付。案例未处理期间，该会员的 CPA 处于审核中。",
+      "status": {
+        "aberto": "待处理",
+        "confirmado": "已确认",
+        "descartado": "已排除",
+        "todos": "全部"
+      },
+      "player": "会员",
+      "influencer": "主播",
+      "signals": "风险信号",
+      "opened": "发现时间",
+      "decision": {
+        "confirmar": "确认作弊",
+        "descartar": "已排除"
+      },
+      "confirm": "确认作弊",
+      "dismiss": "排除",
+      "empty": "暂无案例。"
+    },
+    "form": {
+      "title": "新增主播",
+      "brand": "站点",
+      "refId": "ID（ref_id）",
+      "refIdHint": "留空则自动生成。未关联会员前可修改。",
+      "refIdAuto": "自动（INF-0001…）",
+      "name": "姓名",
+      "publicName": "对外名称",
+      "social": "社交平台",
+      "contact": "联系方式（WhatsApp/邮箱）",
+      "contactHint": "加密保存。",
+      "country": "国家",
+      "currency": "结算币种",
+      "currencyHint": "计算和支付佣金使用的币种。",
+      "parent": "上级代理 / 主播（两级）",
+      "noParent": "无",
+      "parentLocked": "两级代理（下级主播 + 上级抽成）。",
+      "notes": "备注"
+    },
+    "deal": {
+      "title": "新佣金方案（新版本）",
+      "startsOn": "生效月份",
+      "startsOnHint": "从该月起生效；旧方案保留在历史中。",
+      "currency": "币种",
+      "fixo": "固定费用",
+      "value": "金额",
+      "periodicity": "周期",
+      "perMonth": "按月",
+      "perDelivery": "按次",
+      "perMonthShort": "月",
+      "perDeliveryShort": "次",
+      "cpa": "CPA（按有效首充会员）",
+      "cpaValue": "每人金额",
+      "minDepValue": "最低充值（合计）",
+      "minDepQty": "最少充值次数",
+      "qualWindow": "考核期（天）",
+      "grace": "冻结期（天）",
+      "cap": "每期 CPA 上限",
+      "revshare": "负盈利分成（按 NGR）",
+      "pct": "NGR 比例 %",
+      "adminFee": "平台费 %",
+      "tax": "税费 %",
+      "carry": "亏损结转：亏损月份从之后的月份中扣除",
+      "bands": "阶梯（可选）",
+      "upTo": "至",
+      "noLimit": "无上限",
+      "addBand": "添加阶梯",
+      "minimum": "保底",
+      "minimumHint": "计算的佣金低于保底时补足差额。",
+      "override": "上级抽成（%）",
+      "overrideHint": "按下级主播的基数抽成（两级）。",
+      "preview": "用上月数据模拟",
+      "previewText": "按 {period} 的数据，此方案应付",
+      "save": "保存方案",
+      "empty": "请至少选择一种付费方式。",
+      "none": "无方案",
+      "banded": "{n} 档阶梯",
+      "carryShort": "亏损结转",
+      "minimumShort": "保底",
+      "overrideShort": "上级抽成"
+    },
+    "statement": {
+      "previewTitle": "预估 · {period}",
+      "verify": "校验",
+      "verified": "哈希一致",
+      "mismatch": "哈希不一致",
+      "total": "应付合计",
+      "adjustments": "含 {periods} 的调整",
+      "r": {
+        "ggr": "公司输赢（GGR）",
+        "bonus": "彩金",
+        "chargebacks": "拒付",
+        "taxaAdmin": "平台费",
+        "imposto": "税费",
+        "ngr": "净输赢（NGR）",
+        "ajustesNgr": "以往期间调整",
+        "carryAnterior": "上期结转亏损",
+        "base": "分成基数",
+        "carryNovo": "结转至下月亏损",
+        "fixo": "固定费用",
+        "cpa": "CPA",
+        "revshare": "负盈利分成",
+        "override": "上级抽成",
+        "complemento": "保底补足",
+        "estornos": "冲回",
+        "ftds": "首充 / 有效"
+      },
+      "line": "项目",
+      "description": "说明",
+      "value": "金额",
+      "type": {
+        "cpa": "CPA",
+        "revshare": "分成",
+        "override": "上级抽成",
+        "minimo": "保底",
+        "ajuste": "调整",
+        "estorno": "冲回",
+        "fixo": "固定"
+      },
+      "paidInfo": "已于 {at} 通过 {method} 支付 {amount}（凭证 {ref}）",
+      "method": "方式（银行、USDT…）",
+      "reference": "凭证号",
+      "amountOpt": "金额（默认 {total}）",
+      "confirmPay": "登记付款",
+      "comment": "原因 / 备注",
+      "contest": "提出异议",
+      "resolve": "处理异议",
+      "approve": "审核通过",
+      "pay": "标记已支付",
+      "previewNote": "预估：期间结账时账单会连同哈希一起保存。"
+    },
+    "detail": {
+      "back": "主播",
+      "kanban": "在看板中查看",
+      "cards": {
+        "regs": "注册",
+        "second": "二充",
+        "players": "会员（累计）",
+        "commission": "佣金",
+        "preview": "预估"
+      },
+      "daily": "本期每日",
+      "temperature": "会员热度分布",
+      "deal": "佣金方案",
+      "newDeal": "新方案",
+      "since": "自 {d}",
+      "current": "当前",
+      "noDeal": "尚无方案：没有方案就没有佣金。",
+      "dealLocked": "负盈利分成、混合方案、保底和两级代理。",
+      "statements": "账单",
+      "previewPeriod": "预估 {p}",
+      "noStatements": "还没有已结账单。",
+      "children": "下级主播"
+    },
+    "links": {
+      "title": "推广链接与优惠码",
+      "intro": "每个活动一个链接（子 ID）。短链接统计点击；优惠码同样能关联会员。",
+      "new": "新建链接",
+      "sub": "子 ID（活动）",
+      "link": "链接",
+      "coupon": "优惠码",
+      "clicks": "点击",
+      "players": "会员",
+      "empty": "还没有链接。",
+      "subHint": "字母、数字、- 和 _（例如 youtube-nov）。",
+      "baseUrl": "落地页",
+      "baseUrlHint": "留空则使用站点默认页面。",
+      "couponHint": "可选。",
+      "shorten": "生成可追踪短链接（/r/…）",
+      "create": "创建链接"
+    }
+  },
+  "comm": {
+    "titleA": "佣金",
+    "titleB": "账单",
+    "subtitle": "待审核 → 已审核 → 已支付。已结账期间不会再变：迟到的数据计入下一期的调整。",
+    "payouts": "批量付款（CSV）",
+    "close": "结账 {p}",
+    "autoClose": "{p} 未结账 · 将于 {d} 自动结账",
+    "kpi": {
+      "total": "本期合计",
+      "closedAt": "{d} 结账",
+      "preview": "预估（未结账）",
+      "pending": "待审核",
+      "approved": "已审核",
+      "approvedSub": "进入批量付款",
+      "paid": "已支付",
+      "contested": "{n} 个有异议"
+    },
+    "col": {
+      "influencer": "主播",
+      "number": "账单号",
+      "qualified": "有效",
+      "adjust": "调整",
+      "total": "合计",
+      "seal": "评级",
+      "status": "状态"
+    },
+    "empty": "该期间没有账单。",
+    "privacy": "账单和 CSV 不含完整个人信息：只有站点会员 ID 和隐藏的手机号。",
+    "closeTitle": "结账 {p}？",
+    "closeText": "账单将连同哈希保存，之后不能修改。之后到达的数据计入下一期的调整。",
+    "cancel": "取消",
+    "closeConfirm": "确认结账"
+  },
+  "pixel": {
+    "noPermission": "只有所有者或管理员可以配置像素。",
+    "titleA": "Meta",
+    "titleB": "像素",
+    "intro": "把注册和充值发送到转化 API（服务器 → Meta），让广告按真正充值的会员优化。",
+    "on": "已开启",
+    "off": "已关闭",
+    "simulatedOnly": "此安装（试用/演示）中像素只以模拟模式运行：不会发送给 Meta。",
+    "provider": "发送方式",
+    "graph": "Meta（转化 API）",
+    "simulated": "模拟",
+    "pixelId": "像素 / 数据集 ID",
+    "token": "访问令牌",
+    "tokenSaved": "令牌已保存（不会再显示）。仅在更换时填写。",
+    "tokenHint": "加密保存；保存后不再显示。",
+    "website": "站点网址",
+    "freshness": "时效（分钟）",
+    "freshnessHint": "超过此时间的事件不发送。",
+    "testMode": "测试模式",
+    "testModeHint": "带 test_event_code 发送：显示在事件管理工具的测试事件中，不影响优化。",
+    "events": "发送的事件",
+    "ev": {
+      "cadastro": "注册",
+      "deposito": "充值",
+      "ftd": "首充",
+      "segundoDeposito": "二充"
+    },
+    "dontSend": "不发送",
+    "privacyTitle": "授权与法律依据",
+    "requireConsent": "只发送同意广告授权的会员",
+    "requireConsentHint": "使用站点为每个会员提供的广告授权。",
+    "legalAccepted": "法律依据已由 {by} 于 {at} 确认（{v}）。",
+    "legalRequired": "如不要求授权即开启，请先确认法律依据声明。",
+    "suppressions": "以下永不发送：未成年人、自我排除会员和历史事件。",
+    "testTitle": "发送测试事件",
+    "testText": "立即发送一个示例事件，结果显示在下方日志。",
+    "testReg": "测试注册",
+    "testDep": "测试充值",
+    "saveFirst": "请先保存配置。",
+    "save": "保存像素",
+    "saved": "像素已保存 ✓",
+    "testSent": "测试事件已发送——请查看日志。",
+    "health": {
+      "success24": "成功率（24h）",
+      "sent": "已发送 {n}",
+      "errors24": "错误（24h）",
+      "retrying": "{n} 个重试中",
+      "suppressed24": "已拦截（24h）",
+      "success7d": "成功率（7 天）",
+      "lastError": "最近错误",
+      "none": "无"
+    },
+    "log": {
+      "title": "发送日志",
+      "allStatus": "全部状态",
+      "st": {
+        "enviado": "已发送",
+        "erro": "错误",
+        "suprimido": "已拦截",
+        "retentando": "重试中"
+      },
+      "allModes": "正式与测试",
+      "prod": "正式",
+      "test": "测试",
+      "when": "时间",
+      "event": "事件",
+      "player": "会员",
+      "status": "状态",
+      "reason": "原因",
+      "resend": "重发",
+      "empty": "还没有发送记录。",
+      "more": "加载更多"
+    }
   }
 }
