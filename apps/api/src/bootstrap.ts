@@ -1,0 +1,39 @@
+import "reflect-metadata";
+import { NestFactory } from "@nestjs/core";
+import { RequestMethod } from "@nestjs/common";
+import type { NestExpressApplication } from "@nestjs/platform-express";
+import cookieParser from "cookie-parser";
+import { AppModule } from "./app.module.js";
+import { assertDeploymentConfig, config } from "./config.js";
+import { RedisIoAdapter } from "./realtime/redis-io.adapter.js";
+import { csrfGuard, jsonBodies } from "./common/http-guards.js";
+
+/** Cria a aplicacao (usado pelo main e pelos testes). */
+export async function createApp(opts: { logger?: boolean } = {}): Promise<NestExpressApplication> {
+  assertDeploymentConfig();
+  const app = await NestFactory.create<NestExpressApplication>(AppModule, {
+    // Parser proprio (jsonBodies): so JSON, com limite e corpo bruto para o HMAC.
+    bodyParser: false,
+    logger: opts.logger === false ? false : ["log", "warn", "error"],
+  });
+  app.set("trust proxy", config.trustProxy);
+  app.disable("x-powered-by");
+  app.use(jsonBodies());
+  app.use(cookieParser());
+  app.use(csrfGuard());
+  app.use((_req: unknown, res: { setHeader: (k: string, v: string) => void }, next: () => void) => {
+    res.setHeader("X-Content-Type-Options", "nosniff");
+    res.setHeader("Referrer-Policy", "no-referrer");
+    res.setHeader("Cache-Control", "no-store");
+    next();
+  });
+  app.setGlobalPrefix("api/v1", { exclude: [{ path: "r/:code", method: RequestMethod.GET }] });
+  if (!config.inlineQueue) {
+    // Adaptador Redis: o worker separado (ou outra instancia) publica, esta API entrega aos navegadores.
+    const adapter = new RedisIoAdapter(app);
+    adapter.connect();
+    app.useWebSocketAdapter(adapter);
+  }
+  app.enableShutdownHooks();
+  return app;
+}

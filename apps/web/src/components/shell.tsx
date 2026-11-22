@@ -1,0 +1,185 @@
+"use client";
+import Link from "next/link";
+import { usePathname, useRouter } from "next/navigation";
+import { useTranslations } from "next-intl";
+import { createContext, useCallback, useContext, useEffect, useState, type ReactNode } from "react";
+import { Columns3, LayoutDashboard, LogOut, Plug, Search, Settings2, Users, ChevronDown, Check, Building2, MessageCircle, MessagesSquare, Gift, Workflow, Megaphone, UsersRound, FlaskConical, Star, Receipt, ListChecks, Banknote, FileBarChart, Coins } from "lucide-react";
+import { TrialBanner } from "./trial-banner";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { useApp } from "./providers";
+import { LocaleSwitcher } from "./locale-switcher";
+import { Logo } from "./logo";
+import { PlayerDrawer } from "./player-drawer";
+import { CommandPalette } from "./command-palette";
+import { ds, USE_MOCKS } from "@/lib/data";
+import { cn } from "@/lib/cn";
+
+const PlayerCtx = createContext<{ openPlayer: (id: string) => void }>({ openPlayer: () => undefined });
+export const usePlayerDrawer = () => useContext(PlayerCtx);
+
+const NAV = [
+  { href: "/", icon: LayoutDashboard, key: "dashboard" },
+  { href: "/queue", icon: ListChecks, key: "queue" },
+  { href: "/board", icon: Columns3, key: "board" },
+  { href: "/inbox", icon: MessagesSquare, key: "inbox" },
+  { href: "/journeys", icon: Workflow, key: "journeys" },
+  { href: "/campaigns", icon: Megaphone, key: "campaigns" },
+  { href: "/bonuses", icon: Gift, key: "bonuses" },
+  { href: "/influencers", icon: Star, key: "influencers" },
+  { href: "/commissions", icon: Receipt, key: "commissions" },
+  { href: "/money", icon: Banknote, key: "money" },
+  { href: "/reports", icon: FileBarChart, key: "reports" },
+  { href: "/team-commission", icon: Coins, key: "teamCommission" },
+  { href: "/whatsapp", icon: MessageCircle, key: "whatsapp" },
+  { href: "/teams", icon: UsersRound, key: "teams" },
+  { href: "/integrations", icon: Plug, key: "integrations" },
+  { href: "/settings", icon: Settings2, key: "settings" },
+  { href: "/users", icon: Users, key: "users" },
+] as const;
+
+export function Shell({ children }: { children: ReactNode }) {
+  const t = useTranslations();
+  const pathname = usePathname();
+  const router = useRouter();
+  const qc = useQueryClient();
+  const { user, setLocale, license } = useApp();
+  // "Testes gratis" so para o dono da instancia hospedada do vendedor: o menu aparece se a API liberar a rota.
+  const vendorQ = useQuery({ queryKey: ["vendor-trials"], queryFn: () => ds.vendorTrials(), enabled: user.role === "owner" && !!license && license.hosted === true, retry: false, staleTime: 5 * 60_000 });
+  const nav = vendorQ.isSuccess ? [...NAV, { href: "/trials", icon: FlaskConical, key: "trials" } as const] : NAV;
+  const [playerId, setPlayerId] = useState<string | null>(null);
+  const [paletteOpen, setPaletteOpen] = useState(false);
+  const openPlayer = useCallback((id: string) => setPlayerId(id), []);
+
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
+        e.preventDefault();
+        setPaletteOpen(true);
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, []);
+
+  // Teste expirado: leva uma vez por sessao para a tela de opcoes (o painel continua acessivel em somente leitura).
+  useEffect(() => {
+    if (license?.plan !== "expired" || pathname === "/expired") return;
+    try {
+      if (sessionStorage.getItem("crm_expired_seen")) return;
+      sessionStorage.setItem("crm_expired_seen", "1");
+    } catch {
+      /* ignore */
+    }
+    router.push("/expired");
+  }, [license?.plan, pathname, router]);
+
+  async function logout() {
+    await ds.logout().catch(() => undefined);
+    qc.clear();
+    router.replace("/login");
+  }
+
+  return (
+    <PlayerCtx.Provider value={{ openPlayer }}>
+      <div className="flex min-h-screen bg-bg">
+        {/* menu lateral fino (desktop) */}
+        <aside className="sticky top-0 hidden h-screen w-[72px] shrink-0 flex-col items-center gap-1 border-r border-line/60 py-3 md:flex">
+          <Link href="/" className="mb-3">
+            <Logo size={38} />
+          </Link>
+          {nav.map(({ href, icon: Icon, key }) => {
+            const active = href === "/" ? pathname === "/" : pathname.startsWith(href);
+            return (
+              <Link
+                key={href}
+                href={href}
+                title={t(`nav.${key}`)}
+                className={cn("group relative flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl transition", active ? "bg-white text-black" : "text-muted hover:bg-panel2 hover:text-white")}
+              >
+                <Icon size={19} />
+                <span className="pointer-events-none absolute left-14 z-50 whitespace-nowrap rounded-lg bg-panel2 px-2 py-1 text-xs text-white opacity-0 shadow-lg transition group-hover:opacity-100">{t(`nav.${key}`)}</span>
+              </Link>
+            );
+          })}
+          <button onClick={logout} title={t("nav.logout")} className="mt-auto flex h-11 w-11 items-center justify-center rounded-2xl text-muted hover:bg-panel2 hover:text-white">
+            <LogOut size={19} />
+          </button>
+        </aside>
+
+        <div className="flex min-w-0 flex-1 flex-col">
+          <header className="sticky top-0 z-30 flex items-center gap-2 md:gap-3 border-b border-line/60 bg-bg/85 px-4 py-3 backdrop-blur md:px-6">
+            <div className="md:hidden">
+              <Logo size={32} />
+            </div>
+            <button onClick={() => setPaletteOpen(true)} aria-label={t("common.searchPlayers")} className="flex items-center gap-2 rounded-xl border border-line bg-panel px-3 py-2 text-left text-sm text-muted hover:border-[#3a3a44] md:min-w-0 md:max-w-sm md:flex-1">
+              <Search size={16} className="shrink-0" />
+              <span className="hidden truncate md:inline">{t("common.searchPlayers")}</span>
+              <kbd className="ml-auto hidden rounded-md border border-line px-1.5 text-[10px] md:inline">Ctrl K</kbd>
+            </button>
+            <div className="ml-auto flex items-center gap-2">
+              <BrandSelector />
+              {USE_MOCKS && <span className="hidden rounded-full border border-yellow-500/30 bg-yellow-500/10 px-2 py-1 text-[10px] font-semibold text-yellow-300 lg:inline">{t("common.demoMode")}</span>}
+              <LocaleSwitcher onChange={setLocale} />
+              <div className="hidden h-9 w-9 shrink-0 items-center justify-center rounded-full bg-gradient-to-br sm:flex from-accent to-[#ff2d55] text-sm font-bold text-black" title={`${user.name} · ${user.email}`}>
+                {user.name.slice(0, 1).toUpperCase()}
+              </div>
+            </div>
+          </header>
+          <TrialBanner />
+          <main className="min-w-0 flex-1 px-4 pb-24 pt-5 md:px-6 md:pb-8">{children}</main>
+        </div>
+
+        {/* navegacao inferior (celular) */}
+        <nav className="fixed inset-x-0 bottom-0 z-40 flex gap-1 overflow-x-auto border-t border-line bg-panel/95 px-1 py-2 backdrop-blur md:hidden">
+          {nav.map(({ href, icon: Icon, key }) => {
+            const active = href === "/" ? pathname === "/" : pathname.startsWith(href);
+            return (
+              <Link key={href} href={href} className={cn("flex min-w-[64px] shrink-0 flex-col items-center gap-0.5 rounded-xl px-2 py-1 text-[10px]", active ? "text-accent" : "text-muted")}>
+                <Icon size={20} />
+                {t(`nav.${key}`)}
+              </Link>
+            );
+          })}
+        </nav>
+      </div>
+      <PlayerDrawer playerId={playerId} onClose={() => setPlayerId(null)} />
+      <CommandPalette open={paletteOpen} onClose={() => setPaletteOpen(false)} onPick={(id) => setPlayerId(id)} />
+    </PlayerCtx.Provider>
+  );
+}
+
+function BrandSelector() {
+  const t = useTranslations("common");
+  const { brands, brandId, setBrandId, brand } = useApp();
+  const [open, setOpen] = useState(false);
+  return (
+    <div className="relative">
+      <button onClick={() => setOpen((o) => !o)} className="flex items-center gap-2 rounded-xl border border-line bg-panel px-3 py-2 text-sm hover:border-[#3a3a44]">
+        <Building2 size={15} className="text-accent" />
+        <span className="max-w-[6.5rem] truncate sm:max-w-[9rem]">{brand?.name ?? t("allBrands")}</span>
+        <ChevronDown size={14} className="text-muted" />
+      </button>
+      {open && (
+        <>
+          <div className="fixed inset-0 z-40" onClick={() => setOpen(false)} />
+          <div className="absolute right-0 z-50 mt-2 w-60 overflow-hidden rounded-2xl border border-line bg-panel2 p-1 shadow-2xl">
+            {[{ id: "", name: t("allBrands"), cur: "" }, ...brands.map((b) => ({ id: b.id, name: b.name, cur: b.settings.currency }))].map((b) => (
+              <button
+                key={b.id || "all"}
+                onClick={() => {
+                  setBrandId(b.id);
+                  setOpen(false);
+                }}
+                className="flex w-full items-center gap-2 rounded-xl px-3 py-2 text-left text-sm hover:bg-panel"
+              >
+                <span className="flex-1 truncate">{b.name}</span>
+                {b.cur && <span className="text-[10px] text-muted">{b.cur}</span>}
+                {brandId === b.id && <Check size={14} className="text-accent" />}
+              </button>
+            ))}
+          </div>
+        </>
+      )}
+    </div>
+  );
+}

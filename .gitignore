@@ -1,6 +1,7 @@
 node_modules/
 dist/
 .next/
+.next-mock/
 .turbo/
 coverage/
 *.log
@@ -8,3 +9,7 @@ coverage/
 .env.*
 !.env.example
 infra/data/
+dump.rdb
+scripts/qa/out/
+.next-dev/
+*.tsbuildinfo

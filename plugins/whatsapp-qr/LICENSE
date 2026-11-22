@@ -1,0 +1,19 @@
+crm-plugin-whatsapp-qr — conector opcional do WhatsApp por QR Code
+Copyright (C) 2026 o vendedor do CRM
+
+Este programa e software livre: voce pode redistribui-lo e/ou modifica-lo sob os termos da
+GNU General Public License, conforme publicada pela Free Software Foundation, versao 3 da
+Licenca ou (a seu criterio) qualquer versao posterior.
+
+Este programa e distribuido na esperanca de que seja util, mas SEM NENHUMA GARANTIA; sem mesmo
+a garantia implicita de COMERCIALIZACAO ou de ADEQUACAO A UM PROPOSITO ESPECIFICO. Veja a
+GNU General Public License para mais detalhes.
+
+O texto completo da licenca esta em https://www.gnu.org/licenses/gpl-3.0.txt
+ANTES DE DISTRIBUIR: copie o texto integral da GPL-3.0 para o arquivo COPYING nesta pasta.
+
+SPDX-License-Identifier: GPL-3.0-or-later
+
+Escopo: esta licenca vale SO para o conteudo da pasta plugins/whatsapp-qr. O restante do CRM
+(apps/*, packages/*, infra/*) NAO e derivado deste plugin: os dois sao programas separados que
+conversam por HTTP na rede interna (protocolo v1 descrito em docs/CONTRATO-WHATSAPP.md).

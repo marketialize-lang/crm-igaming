@@ -1,0 +1,135 @@
+import { Module } from "@nestjs/common";
+import { APP_FILTER, APP_GUARD } from "@nestjs/core";
+import { ThrottlerGuard, ThrottlerModule } from "@nestjs/throttler";
+import { DbService } from "./db/db.service.js";
+import { CryptoService } from "./common/crypto.service.js";
+import { AllExceptionsFilter } from "./common/exception.filter.js";
+import { AuditService } from "./audit/audit.service.js";
+import { AuthService } from "./auth/auth.service.js";
+import { AuthGuard } from "./auth/auth.guard.js";
+import { AuthController } from "./auth/auth.controller.js";
+import { BrandsService } from "./brands/brands.service.js";
+import { BrandsController } from "./brands/brands.controller.js";
+import { IntegrationsService } from "./integrations/integrations.service.js";
+import { IntegrationsController } from "./integrations/integrations.controller.js";
+import { IngestService } from "./ingest/ingest.service.js";
+import { IngestController } from "./ingest/ingest.controller.js";
+import { StatsService } from "./engine/stats.service.js";
+import { ProcessorService } from "./engine/processor.service.js";
+import { QueueService } from "./queue/queue.service.js";
+import { RealtimeService } from "./realtime/realtime.service.js";
+import { RealtimeGateway } from "./realtime/realtime.gateway.js";
+import { PlayersService } from "./players/players.service.js";
+import { ExportService } from "./players/export.service.js";
+import { PlayersController } from "./players/players.controller.js";
+import { DashboardService } from "./dashboard/dashboard.service.js";
+import { DashboardController } from "./dashboard/dashboard.controller.js";
+import { UsersController, UsersService } from "./users/users.controller.js";
+import { FxController } from "./fx/fx.controller.js";
+import { ClockController, HealthController } from "./health/health.controller.js";
+import { SecurityService } from "./security/security.service.js";
+import { LinksService } from "./links/links.service.js";
+import { RedirectController } from "./links/redirect.controller.js";
+import { OutboundService } from "./automation/outbound.service.js";
+import { LicenseService } from "./license/license.service.js";
+import { PlanGuard } from "./license/plan.guard.js";
+import { SignupService } from "./license/signup.service.js";
+import { InternalTrialController, LicenseController, SignupController, TrialController, VendorTrialsController } from "./license/license.controller.js";
+import { TrialService } from "./license/trial.service.js";
+import { MailService } from "./common/mail.service.js";
+import { BonusController, BonusService } from "./automation/bonus.service.js";
+import { WaBusService } from "./whatsapp/wa-bus.service.js";
+import { WaEventsService } from "./whatsapp/wa-events.service.js";
+import { WaService } from "./whatsapp/wa.service.js";
+import { WaController } from "./whatsapp/wa.controller.js";
+import { JourneysController, JourneysService } from "./automation/journeys.service.js";
+import { TeamsController, TeamsService } from "./automation/teams.service.js";
+import { CampaignsController, CampaignsService } from "./automation/campaigns.service.js";
+import { TenantSettingsController } from "./security/tenant-settings.controller.js";
+import { InfluencersService } from "./influencers/influencers.service.js";
+import { CommissionService } from "./influencers/commission.service.js";
+import { InfluencersController } from "./influencers/influencers.controller.js";
+import { CapiBusService } from "./meta/capi-bus.service.js";
+import { PixelService } from "./meta/pixel.service.js";
+import { PixelController } from "./meta/pixel.controller.js";
+import { MoneyService } from "./money/money.service.js";
+import { DailyQueueService } from "./money/daily-queue.service.js";
+import { TeamCommissionService } from "./money/team-commission.service.js";
+import { ReportsService } from "./money/reports.service.js";
+import { MoneyController } from "./money/money.controller.js";
+
+@Module({
+  imports: [ThrottlerModule.forRoot([{ name: "default", ttl: 60_000, limit: Number(process.env.API_RATE_PER_MINUTE ?? 1200) }])],
+  controllers: [
+    AuthController,
+    BrandsController,
+    IntegrationsController,
+    IngestController,
+    PlayersController,
+    DashboardController,
+    UsersController,
+    FxController,
+    HealthController,
+    ClockController,
+    RedirectController,
+    LicenseController,
+    SignupController,
+    TrialController,
+    InternalTrialController,
+    VendorTrialsController,
+    BonusController,
+    WaController,
+    JourneysController,
+    TeamsController,
+    CampaignsController,
+    TenantSettingsController,
+    InfluencersController,
+    PixelController,
+    MoneyController,
+  ],
+  providers: [
+    DbService,
+    CryptoService,
+    AuditService,
+    AuthService,
+    BrandsService,
+    IntegrationsService,
+    IngestService,
+    StatsService,
+    ProcessorService,
+    QueueService,
+    RealtimeService,
+    RealtimeGateway,
+    PlayersService,
+    ExportService,
+    DashboardService,
+    UsersService,
+    SecurityService,
+    LinksService,
+    OutboundService,
+    LicenseService,
+    SignupService,
+    TrialService,
+    MailService,
+    BonusService,
+    WaBusService,
+    WaEventsService,
+    WaService,
+    JourneysService,
+    TeamsService,
+    CampaignsService,
+    InfluencersService,
+    CommissionService,
+    CapiBusService,
+    PixelService,
+    MoneyService,
+    DailyQueueService,
+    TeamCommissionService,
+    ReportsService,
+    { provide: APP_GUARD, useClass: ThrottlerGuard },
+    { provide: APP_GUARD, useClass: AuthGuard },
+    { provide: APP_GUARD, useClass: PlanGuard },
+    { provide: APP_FILTER, useClass: AllExceptionsFilter },
+  ],
+})
+export class AppModule {}

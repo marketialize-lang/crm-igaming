@@ -1,0 +1,8 @@
+# Modo local (testes): HTTP, mas o install.sh prende a porta em 127.0.0.1. Acesse por tunel SSH:
+#   ssh -L 8080:127.0.0.1:8080 usuario@servidor   e abra http://localhost:8080
+:80 {
+	request_header -CF-IPCountry
+	request_header -CF-Connecting-IP
+	import no_hsts
+	import crm_routes
+}

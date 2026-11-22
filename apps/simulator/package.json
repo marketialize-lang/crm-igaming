@@ -1,0 +1,24 @@
+{
+  "name": "@crm/simulator",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Casa de apostas falsa: gera jogadores e eventos do contrato v1 e envia assinados para o CRM",
+  "bin": { "crm-sim": "./dist/cli.js" },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "dev": "tsc -p tsconfig.json && node dist/cli.js",
+    "start": "node dist/cli.js",
+    "test": "tsc -p tsconfig.json && node --test dist/*.test.js"
+  },
+  "dependencies": {
+    "@crm/shared": "workspace:*"
+  },
+  "devDependencies": {
+    "typescript": "^5.7.3",
+    "@types/node": "^22.10.0"
+  }
+}

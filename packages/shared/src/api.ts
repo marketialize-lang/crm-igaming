@@ -23,6 +23,15 @@ export const PERMISSIONS = [
   "settings.manage",
   "dashboard.read",
   "audit.read",
+  "teams.manage",
+  "rg.release",
+  "queue.read",
+  // Fase 3 — influenciadores e Pixel da Meta
+  "influencers.read",
+  "influencers.manage",
+  "influencers.approve",
+  "influencers.pay",
+  "pixel.manage",
 ] as const;
 export type Permission = (typeof PERMISSIONS)[number];
 
@@ -40,6 +49,11 @@ export interface SessionUser {
   permissions: Permission[];
   locale: Locale;
   brandIds: string[] | "all";
+  /** Moeda base do dono (painel consolidado). */
+  baseCurrency: string;
+  twoFactorEnabled?: boolean;
+  /** Politica do dono exige 2FA e este dono/admin ainda nao ligou: so /auth/me|password|logout|2fa/setup|2fa/enable (403 2fa_setup_required). */
+  twoFactorSetupRequired?: boolean;
 }
 
 export interface BrandSettings {
@@ -51,6 +65,8 @@ export interface BrandSettings {
   temperatureRules: TemperatureRules;
   whiteLabel: { displayName: string; logoUrl?: string; primaryColor: string; accentColor: string };
   chineseMetricsMode: boolean; // termos do setor, 万, vermelho = alta
+  /** Limiares do selo de valor (total depositado em moeda base). Padrao: 100 / 1000 / 10000. */
+  valueTiers?: { prata: number; ouro: number; diamante: number };
 }
 
 export interface Brand {
@@ -127,6 +143,8 @@ export interface PlayerFilters {
   temperature?: Temperature[];
   source?: "influencer" | "ad" | "organic" | "unknown";
   influencerId?: string;
+  /** Sub-ID do link do influenciador (`ref_sub`). */
+  refSub?: string;
   assigneeId?: string;
   country?: string;
   q?: string; // busca por nome, id externo ou final do celular
@@ -139,19 +157,22 @@ export interface PlayerFilters {
 export type TimelineItem =
   | { kind: "event"; at: string; type: string; summary: string; amount?: Money }
   | { kind: "temperature"; at: string; from: Temperature | null; to: Temperature; manual: boolean }
-  | { kind: "note"; at: string; author: string; text: string };
+  | { kind: "note"; at: string; author: string; text: string; noteKind?: "note" | "contact" | "care" | "system" };
 
 export interface PlayerDetail extends PlayerCard {
   email: string | null;
   country: string | null;
   language: string | null;
   totalWithdrawn: Money;
+  chargebacks?: Money;
+  netDepositedBase?: string;
+  kycStatus?: "pendente" | "aprovado" | "rejeitado" | null;
   avgDeposit: Money | null;
   deposits7d: number;
   deposits30d: number;
   pendingDeposits: number;
   utm: Record<string, string>;
-  marketingConsent: { whatsapp?: boolean; email?: boolean; sms?: boolean };
+  marketingConsent: { whatsapp?: boolean; email?: boolean; sms?: boolean; ads?: boolean };
   timeline: TimelineItem[];
   temperatureHistory: { at: string; temperature: Temperature }[];
 }
@@ -176,10 +197,19 @@ export interface DashboardSummary {
 
 /** Mensagens do WebSocket /ws (servidor -> painel). */
 export type WsServerMessage =
-  | { type: "player.updated"; card: PlayerCard; from: Temperature | null; to: Temperature }
+  | { type: "player.updated"; card: PlayerCard; from: Temperature | null; to: Temperature; depositConfirmed?: boolean; eventType?: string }
   | { type: "player.created"; card: PlayerCard }
   | { type: "metrics.updated"; brandId: string }
-  | { type: "event.ingested"; brandId: string; eventType: string; status: "accepted" | "duplicate" | "rejected" };
+  | { type: "event.ingested"; brandId: string; eventType: string; status: "accepted" | "duplicate" | "rejected" }
+  | { type: "audit.alert"; action: string; by: string; at: string }
+  | { type: "wa.inbound"; brandId: string; conversationId: string; playerId: string | null; at: string }
+  | { type: "wa.message_status"; brandId: string; messageId: string; status: "queued" | "sent" | "delivered" | "read" | "failed"; at: string }
+  | { type: "wa.opt_out"; brandId: string; playerId: string | null; at: string }
+  | { type: "wa.opt_in_request"; brandId: string; playerId: string | null; at: string }
+  | { type: "wa.account"; brandId: string; accountId: string; status: string; at: string }
+  | { type: "wa.qr"; brandId: string; accountId: string; qr: string; expiresAt: string }
+  | { type: "automation.paused"; brandId: string; by: string; at: string }
+  | { type: "automation.resumed"; brandId: string; by: string; at: string };
 
 export interface Paginated<T> {
   items: T[];

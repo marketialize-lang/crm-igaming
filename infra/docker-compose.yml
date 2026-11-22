@@ -1,0 +1,419 @@
+# CRM iGaming — instalacao completa com Docker Compose.
+#
+# Uso (a partir da RAIZ do repositorio):
+#   docker compose -f infra/docker-compose.yml --env-file .env up -d --build
+# ou simplesmente:  ./infra/install.sh
+#
+# Perfis opcionais:
+#   --profile tunnel  -> Cloudflare Tunnel (dominio com HTTPS e protecao DDoS, sem abrir portas)
+#   --profile backup  -> backup diario criptografado no Cloudflare R2
+#   --profile scale   -> processador de filas separado (para muito volume; exige RUN_WORKERS=0 no .env)
+#   --profile demo    -> simulador de casa de apostas (so para demonstracao; use com DEMO_MODE=1 no .env)
+#   --profile whatsapp-qr -> plugin OPCIONAL de WhatsApp por QR Code (licenca GPL propria; leia plugins/whatsapp-qr/NOTICE.md)
+#   --profile saas-trial  -> instancia de TESTE GRATIS do vendedor (cadastro com codigo por e-mail, expiracao em 7 dias,
+#                            dados de exemplo por casa). Ver docs/OPERACAO-TRIAL.md
+#   Mais facil: ./infra/install.sh --scale / --demo / --whatsapp-qr / --trial (grava o .env e liga os perfis certos)
+#
+# Postgres e Redis NAO publicam portas: so a rede interna enxerga.
+#
+# Cada servico recebe SO as variaveis que o codigo dele le (tabela no anexo de docs/INSTALACAO.md).
+# Conferir depois de mudar este arquivo ou o codigo:  node scripts/check-env.mjs
+
+name: crm
+
+# Endurecimento dos conteineres Node e auxiliares: sem capacidades do kernel e sem ganhar privilegios (setuid).
+x-hardening: &hardening
+  security_opt: ["no-new-privileges:true"]
+  cap_drop: [ALL]
+
+x-api-env: &api-env
+  NODE_ENV: production
+  API_PORT: "4000"
+  # So o papel da aplicacao (sujeito a RLS). A URL do dono do banco vai APENAS para o servico "migrate".
+  DATABASE_URL: postgres://crm_app:${APP_DB_PASSWORD:?rode infra/install.sh para gerar o .env}@postgres:5432/crm
+  REDIS_URL: redis://:${REDIS_PASSWORD:?}@redis:6379
+  APP_ENCRYPTION_KEY: ${APP_ENCRYPTION_KEY:?}
+  SESSION_SECRET: ${SESSION_SECRET:?}
+  PUBLIC_BASE_URL: ${PUBLIC_BASE_URL:-http://localhost:8080}
+  BASE_CURRENCY: ${BASE_CURRENCY:-USD}
+  TRUST_PROXY: "loopback, linklocal, uniquelocal"
+  TZ: UTC
+  # Licenca da instalacao do cliente (alternativa ao envio pelo painel). Vazio = enviar pelo painel.
+  LICENSE_KEY: ${LICENSE_KEY:-}
+  # Relogio acelerado SO para demonstracao (install.sh --demo liga). Nunca use em producao.
+  DEMO_MODE: ${DEMO_MODE:-0}
+  DEMO_CLOCK_SPEED: ${DEMO_CLOCK_SPEED:-1}
+  # self_hosted (cliente) | hosted_trial (instancia de TESTE GRATIS do vendedor). install.sh --trial grava
+  # DEPLOYMENT_MODE=hosted_trial junto com TRIAL_MODE=1 (o gateway e o meta-capi leem TRIAL_MODE).
+  DEPLOYMENT_MODE: ${DEPLOYMENT_MODE:-self_hosted}
+  # Unico tenant que ve o painel "Testes gratis" (install.sh --trial cria e grava). Ver docs/OPERACAO-TRIAL.md
+  TRIAL_VENDOR_TENANT_ID: ${TRIAL_VENDOR_TENANT_ID:-}
+  TRIAL_DAYS: ${TRIAL_DAYS:-7}
+  TRIAL_RETENTION_DAYS: ${TRIAL_RETENTION_DAYS:-7}
+  TRIAL_MAX_SIGNUPS_PER_DAY: ${TRIAL_MAX_SIGNUPS_PER_DAY:-50}
+  TRIAL_MAX_USERS: ${TRIAL_MAX_USERS:-5}
+  TRIAL_MAX_PLAYERS: ${TRIAL_MAX_PLAYERS:-20000}
+  TRIAL_MAX_EVENTS_PER_DAY: ${TRIAL_MAX_EVENTS_PER_DAY:-200000}
+  SIGNUP_PER_IP_PER_DAY: ${SIGNUP_PER_IP_PER_DAY:-3}
+  SIGNUP_PER_DOMAIN_PER_DAY: ${SIGNUP_PER_DOMAIN_PER_DAY:-3}
+  TRIAL_FEEDER_TOKEN: ${TRIAL_FEEDER_TOKEN:-}
+  # Link "fale conosco" dos e-mails do teste (padrao: o proprio painel)
+  TRIAL_CONTACT: ${TRIAL_CONTACT:-${PUBLIC_BASE_URL:-http://localhost:8080}}
+  # E-mail (codigo de verificacao do teste gratis e lembretes). A API le SMTP_URL e MAIL_FROM.
+  # SMTP_URL: smtp://usuario:senha@host:587?requireTLS=true  ou  smtps://usuario:senha@host:465 (vazio = sem e-mail)
+  SMTP_URL: ${SMTP_URL:-}
+  MAIL_FROM: ${MAIL_FROM:-CRM <no-reply@localhost>}
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      # Superusuario usado so pelo proprio Postgres e pelo script de init (cria crm_owner e crm_app, sem superpoderes).
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${POSTGRES_SUPERUSER_PASSWORD:?}
+      POSTGRES_DB: crm
+      OWNER_DB_PASSWORD: ${OWNER_DB_PASSWORD:?}
+      APP_DB_PASSWORD: ${APP_DB_PASSWORD:?}
+      TZ: UTC
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./postgres/init:/docker-entrypoint-initdb.d:ro
+    networks: [data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d crm"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    shm_size: 256mb
+
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    command: ["redis-server", "--requirepass", "${REDIS_PASSWORD:?}", "--appendonly", "yes", "--maxmemory-policy", "noeviction"]
+    volumes:
+      - redisdata:/data
+    networks: [data]
+    healthcheck:
+      test: ["CMD-SHELL", "redis-cli -a \"$$REDIS_PASSWORD\" --no-auth-warning ping | grep -q PONG"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    environment:
+      REDIS_PASSWORD: ${REDIS_PASSWORD:?}
+
+  # Roda as migracoes (como dono das tabelas) e termina. A API so sobe depois dele.
+  migrate:
+    <<: *hardening
+    image: crm-api:${CRM_VERSION:-latest}
+    build:
+      context: ..
+      dockerfile: infra/docker/api.Dockerfile
+    command: ["node", "dist/src/scripts/migrate.js"]
+    environment:
+      <<: *api-env
+      DATABASE_OWNER_URL: postgres://crm_owner:${OWNER_DB_PASSWORD:?}@postgres:5432/crm
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks: [data]
+    restart: "no"
+
+  api:
+    <<: *hardening
+    image: crm-api:${CRM_VERSION:-latest}
+    build:
+      context: ..
+      dockerfile: infra/docker/api.Dockerfile
+    restart: unless-stopped
+    environment:
+      <<: *api-env
+      RUN_WORKERS: ${RUN_WORKERS:-1}
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+      redis:
+        condition: service_healthy
+    networks: [data, app]
+
+  # Opcional (--profile scale): processador de filas separado (eventos, temperatura, agendador).
+  # Com ele ligado, a API deve rodar com RUN_WORKERS=0 (install.sh --scale ja grava isso no .env).
+  worker:
+    <<: *hardening
+    image: crm-api:${CRM_VERSION:-latest}
+    build:
+      context: ..
+      dockerfile: infra/docker/api.Dockerfile
+    profiles: [scale]
+    restart: unless-stopped
+    command: ["node", "dist/src/worker.js"]
+    environment:
+      <<: *api-env
+      RUN_WORKERS: "1"
+      WORKER_HEALTH_PORT: "4001"
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+      redis:
+        condition: service_healthy
+    networks: [data, app]
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:4001/api/v1/health >/dev/null || exit 1"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+
+  # Gateway de WhatsApp: fila de envio com as regras obrigatorias (opt-in, opt-out, silencio, limites), Cloud API oficial,
+  # simulador (demo/teste gratis) e plugins externos. So /wa/webhooks/meta e publicado (pelo proxy).
+  whatsapp-gateway:
+    <<: *hardening
+    image: crm-whatsapp-gateway:${CRM_VERSION:-latest}
+    build:
+      context: ..
+      dockerfile: infra/docker/whatsapp-gateway.Dockerfile
+    restart: unless-stopped
+    environment:
+      NODE_ENV: production
+      TZ: UTC
+      GATEWAY_PORT: "4100"
+      REDIS_URL: redis://:${REDIS_PASSWORD:?}@redis:6379
+      APP_ENCRYPTION_KEY: ${APP_ENCRYPTION_KEY:?}
+      META_APP_SECRET: ${META_APP_SECRET:-}
+      META_VERIFY_TOKEN: ${META_VERIFY_TOKEN:-}
+      GATEWAY_INTERNAL_TOKEN: ${GATEWAY_INTERNAL_TOKEN:-}
+      DEMO_MODE: ${DEMO_MODE:-0}
+      # No teste gratis o gateway so aceita o provedor SIMULADO (ninguem dispara WhatsApp de verdade pela instancia do vendedor).
+      TRIAL_MODE: ${TRIAL_MODE:-0}
+      WA_ENABLE_SIMULATED: ${WA_ENABLE_SIMULATED:-0}
+      WA_PLUGINS: ${WA_PLUGINS:-}
+      WA_PLUGIN_QR_URL: http://whatsapp-qr:4200
+      WA_PLUGIN_QR_SECRET: ${WA_PLUGIN_QR_SECRET:-}
+    depends_on:
+      redis:
+        condition: service_healthy
+    networks: [data, app]
+
+  # Pixel da Meta (Conversions API) por casa: consome capi-send/capi-control e devolve o log em capi-events.
+  # Rede "app" porque fala com graph.facebook.com (host fixo no codigo). Sem porta publicada.
+  meta-capi:
+    <<: *hardening
+    image: crm-meta-capi:${CRM_VERSION:-latest}
+    build:
+      context: ..
+      dockerfile: infra/docker/meta-capi.Dockerfile
+    restart: unless-stopped
+    environment:
+      NODE_ENV: production
+      TZ: UTC
+      CAPI_PORT: "4300"
+      REDIS_URL: redis://:${REDIS_PASSWORD:?}@redis:6379
+      APP_ENCRYPTION_KEY: ${APP_ENCRYPTION_KEY:?}
+      CAPI_INTERNAL_TOKEN: ${CAPI_INTERNAL_TOKEN:-}
+      META_GRAPH_VERSION: ${META_GRAPH_VERSION:-v23.0}
+      CAPI_BATCH_MAX: ${CAPI_BATCH_MAX:-1000}
+      CAPI_BATCH_LINGER_MS: ${CAPI_BATCH_LINGER_MS:-2000}
+      DEMO_MODE: ${DEMO_MODE:-0}
+      CAPI_ENABLE_SIMULATED: ${CAPI_ENABLE_SIMULATED:-0}
+      # No teste gratis so o provedor SIMULADO: nenhum evento sai para a Meta pela instancia do vendedor.
+      TRIAL_MODE: ${TRIAL_MODE:-0}
+    depends_on:
+      redis:
+        condition: service_healthy
+    networks: [data, app]
+
+  # OPCIONAL (--profile whatsapp-qr): conexao por QR Code. Programa separado, licenca GPL-3.0 propria, DESLIGADO por padrao.
+  # Viola os termos do WhatsApp e o numero pode ser banido: leia plugins/whatsapp-qr/NOTICE.md. Sem porta publicada.
+  whatsapp-qr:
+    <<: *hardening
+    image: crm-whatsapp-qr:${CRM_VERSION:-latest}
+    build:
+      context: ../plugins/whatsapp-qr
+    profiles: [whatsapp-qr]
+    restart: unless-stopped
+    environment:
+      NODE_ENV: production
+      PLUGIN_ENABLED: ${PLUGIN_ENABLED:-0}
+      PLUGIN_SECRET: ${WA_PLUGIN_QR_SECRET:-}
+      PLUGIN_SESSION_KEY: ${PLUGIN_SESSION_KEY:-}
+      PLUGIN_MAX_PER_DAY: ${PLUGIN_MAX_PER_DAY:-250}
+      GATEWAY_URL: http://whatsapp-gateway:4100
+    volumes:
+      - waqrsessions:/data/sessions
+    depends_on:
+      - whatsapp-gateway
+    networks: [app]
+
+  web:
+    <<: *hardening
+    image: crm-web:${CRM_VERSION:-latest}
+    build:
+      context: ..
+      dockerfile: infra/docker/web.Dockerfile
+      args:
+        API_INTERNAL_URL: http://api:4000
+        # Contato de vendas mostrado no fim do teste e na tela de licenca (embutidos no build do painel)
+        NEXT_PUBLIC_SALES_WHATSAPP: ${NEXT_PUBLIC_SALES_WHATSAPP:-}
+        NEXT_PUBLIC_SALES_EMAIL: ${NEXT_PUBLIC_SALES_EMAIL:-}
+        NEXT_PUBLIC_SALES_URL: ${NEXT_PUBLIC_SALES_URL:-}
+    restart: unless-stopped
+    environment:
+      API_INTERNAL_URL: http://api:4000
+    depends_on:
+      api:
+        condition: service_healthy
+    networks: [app]
+
+  # Porta de entrada unica. Modo em CRM_PROXY_MODE (install.sh grava):
+  #   tunnel: portas presas em 127.0.0.1 (so o Cloudflare Tunnel entra) · https: 80/443 publicas com certificado automatico
+  #   local: 127.0.0.1 (testes por tunel SSH). Padrao seguro: 127.0.0.1.
+  proxy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    # Gera as regras de /r/* a partir de LINK_ALLOWED_DOMAINS e inicia o Caddy (infra/proxy/entrypoint.sh)
+    entrypoint: ["/bin/sh", "/etc/caddy/entrypoint.sh"]
+    environment:
+      CRM_PROXY_MODE: ${CRM_PROXY_MODE:-local}
+      CRM_DOMAIN: ${CRM_DOMAIN:-}
+      ACME_EMAIL: ${ACME_EMAIL:-}
+      LINK_ALLOWED_DOMAINS: ${LINK_ALLOWED_DOMAINS:-}
+      DEPLOYMENT_MODE: ${DEPLOYMENT_MODE:-self_hosted}
+    volumes:
+      - ./proxy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - ./proxy/sites:/etc/caddy/sites:ro
+      - ./proxy/entrypoint.sh:/etc/caddy/entrypoint.sh:ro
+      - caddydata:/data
+      - caddyconfig:/config
+    ports:
+      - "${HTTP_BIND:-127.0.0.1}:${HTTP_PORT:-8080}:80"
+      - "${HTTPS_BIND:-127.0.0.1}:${HTTPS_PORT:-8443}:443"
+    depends_on:
+      api:
+        condition: service_healthy
+      web:
+        condition: service_healthy
+    networks: [app]
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:8081/api/v1/health >/dev/null || exit 1"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+
+  # Cloudflare Tunnel: no painel da Cloudflare, aponte o hostname publico para http://proxy:80
+  cloudflared:
+    <<: *hardening
+    image: cloudflare/cloudflared:latest
+    profiles: [tunnel]
+    restart: unless-stopped
+    command: ["tunnel", "--no-autoupdate", "run"]
+    environment:
+      TUNNEL_TOKEN: ${TUNNEL_TOKEN:-}  # cole o token do Cloudflare Tunnel no .env
+    depends_on:
+      proxy:
+        condition: service_healthy
+    networks: [app]
+
+  backup:
+    build:
+      context: ./backup
+    image: crm-backup:${CRM_VERSION:-latest}
+    <<: *hardening
+    profiles: [backup]
+    restart: unless-stopped
+    environment:
+      PGHOST: postgres
+      PGUSER: crm_owner
+      PGPASSWORD: ${OWNER_DB_PASSWORD:?}
+      PGDATABASE: crm
+      R2_BUCKET: ${R2_BUCKET:-}
+      R2_ENDPOINT: ${R2_ENDPOINT:-}
+      R2_ACCESS_KEY_ID: ${R2_ACCESS_KEY_ID:-}
+      R2_SECRET_ACCESS_KEY: ${R2_SECRET_ACCESS_KEY:-}
+      # Chave PUBLICA do age: o servidor so consegue cifrar. A chave privada fica fora do servidor.
+      BACKUP_AGE_RECIPIENT: ${BACKUP_AGE_RECIPIENT:-}
+      BACKUP_HOUR: ${BACKUP_HOUR:-3}
+      # Apagar backups antigos exige credencial com permissao de apagar. Prefira a regra de ciclo de vida do R2.
+      BACKUP_PRUNE: ${BACKUP_PRUNE:-0}
+      BACKUP_RETENTION_DAYS: ${BACKUP_RETENTION_DAYS:-30}
+    volumes:
+      # So para restaurar/verificar: coloque a chave privada em infra/backup/keys/age.key (nunca deixe la depois).
+      - ./backup/keys:/keys:ro
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks: [data, app]
+
+  simulator:
+    <<: *hardening
+    image: crm-simulator:${CRM_VERSION:-latest}
+    build:
+      context: ..
+      dockerfile: infra/docker/simulator.Dockerfile
+    profiles: [demo]
+    environment:
+      CRM_API: http://api:4000
+      CRM_BRAND_KEY: ${SIM_BRAND_KEY:-}
+      CRM_SECRET: ${SIM_SECRET:-}
+    depends_on:
+      api:
+        condition: service_healthy
+    networks: [app]
+
+  # ---------------------------------------------------------------- TESTE GRATIS (--profile saas-trial)
+  # Tarefa diaria: avisa quem esta perto de expirar, bloqueia quem passou de TRIAL_DAYS e APAGA os dados
+  # TRIAL_RETENTION_DAYS depois. Roda uma vez ao subir e todo dia na hora TRIAL_JANITOR_HOUR (UTC).
+  trial-janitor:
+    <<: *hardening
+    image: crm-api:${CRM_VERSION:-latest}
+    build:
+      context: ..
+      dockerfile: infra/docker/api.Dockerfile
+    profiles: [saas-trial]
+    restart: unless-stopped
+    entrypoint: ["/bin/sh", "/trial/run-daily.sh"]
+    command: ["node", "dist/src/scripts/trial-janitor.js"]
+    environment:
+      <<: *api-env
+      TRIAL_JANITOR_HOUR: ${TRIAL_JANITOR_HOUR:-4}
+    volumes:
+      - ./trial:/trial:ro
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    networks: [data, app]
+
+  # Alimentador: cada casa de teste criada com "dados de exemplo" recebe ~30 dias de historico e um fluxo ao vivo.
+  # Fala com a API so pela rede interna (/api/v1/internal/*, bloqueado no proxy).
+  trial-feeder:
+    <<: *hardening
+    image: crm-simulator:${CRM_VERSION:-latest}
+    build:
+      context: ..
+      dockerfile: infra/docker/simulator.Dockerfile
+    profiles: [saas-trial]
+    restart: unless-stopped
+    command: ["--trial-feeder"]
+    environment:
+      CRM_API: http://api:4000
+      TRIAL_FEEDER_TOKEN: ${TRIAL_FEEDER_TOKEN:-}
+      TRIAL_SAMPLE_PLAYERS: ${TRIAL_SAMPLE_PLAYERS:-150}
+      TRIAL_SAMPLE_DAYS: ${TRIAL_SAMPLE_DAYS:-30}
+      TRIAL_LIVE_PLAYERS: ${TRIAL_LIVE_PLAYERS:-60}
+      TRIAL_FEEDER_INTERVAL: ${TRIAL_FEEDER_INTERVAL:-60}
+    depends_on:
+      api:
+        condition: service_healthy
+    networks: [app]
+
+volumes:
+  pgdata:
+  waqrsessions:
+  redisdata:
+  caddydata:
+  caddyconfig:
+
+networks:
+  # data: so Postgres/Redis e quem precisa deles. "internal: true" = sem acesso a internet.
+  data:
+    internal: true
+  # app: API, painel, proxy e tunnel (a API precisa de internet para Meta e WhatsApp).
+  app: {}

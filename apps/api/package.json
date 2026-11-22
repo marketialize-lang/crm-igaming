@@ -1,0 +1,52 @@
+{
+  "name": "@crm/api",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "dev": "tsc -p tsconfig.json && concurrently -k -n tsc,api \"tsc -p tsconfig.json -w --preserveWatchOutput\" \"node --env-file-if-exists=../../.env --watch dist/src/main.js\"",
+    "start": "node --env-file-if-exists=../../.env dist/src/main.js",
+    "migrate": "tsc -p tsconfig.json && node --env-file-if-exists=../../.env dist/src/scripts/migrate.js",
+    "seed": "tsc -p tsconfig.json && node --env-file-if-exists=../../.env dist/src/scripts/migrate.js && node --env-file-if-exists=../../.env dist/src/scripts/seed.js",
+    "test": "tsc -p tsconfig.json && node --test --test-concurrency=1 \"dist/test/**/*.test.js\"",
+    "start:worker": "node --env-file-if-exists=../../.env dist/src/worker.js",
+    "dev:worker": "tsc -p tsconfig.json && node --env-file-if-exists=../../.env --watch dist/src/worker.js",
+    "dev:split": "tsc -p tsconfig.json && concurrently -k -n tsc,api,worker \"tsc -p tsconfig.json -w --preserveWatchOutput\" \"RUN_WORKERS=0 node --env-file-if-exists=../../.env --watch dist/src/main.js\" \"node --env-file-if-exists=../../.env --watch dist/src/worker.js\""
+  },
+  "dependencies": {
+    "@crm/commission": "workspace:*",
+    "@crm/shared": "workspace:*",
+    "@nestjs/common": "^11.0.0",
+    "@nestjs/core": "^11.0.0",
+    "@nestjs/platform-express": "^11.0.0",
+    "@nestjs/platform-socket.io": "^11.0.0",
+    "@nestjs/throttler": "^6.4.0",
+    "@nestjs/websockets": "^11.0.0",
+    "@node-rs/argon2": "^2.0.2",
+    "@socket.io/redis-adapter": "^8.3.0",
+    "@socket.io/redis-emitter": "^5.1.0",
+    "bullmq": "^5.34.0",
+    "cookie-parser": "^1.4.7",
+    "drizzle-orm": "^0.45.4",
+    "express": "^5.2.1",
+    "ioredis": "^5.4.2",
+    "nodemailer": "^10.1.4",
+    "pg": "^8.13.1",
+    "reflect-metadata": "^0.2.2",
+    "rxjs": "^7.8.1",
+    "socket.io": "^4.8.1",
+    "zod": "^3.24.1"
+  },
+  "devDependencies": {
+    "@types/cookie-parser": "^1.4.8",
+    "@types/express": "^5.0.0",
+    "@types/node": "^22.10.0",
+    "@types/nodemailer": "^8.0.2",
+    "@types/pg": "^8.11.10",
+    "concurrently": "^9.1.2",
+    "socket.io-client": "^4.8.1",
+    "typescript": "^5.7.3"
+  }
+}

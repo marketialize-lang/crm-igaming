@@ -1,0 +1,17 @@
+{
+  "name": "crm-plugin-whatsapp-qr",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Plugin OPCIONAL de conexao do WhatsApp por QR Code (nao oficial) para o gateway do CRM. Programa separado, licenca propria (GPL-3.0-or-later). Desligado por padrao.",
+  "license": "GPL-3.0-or-later",
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "start": "node src/main.mjs",
+    "test": "node --test test/*.test.mjs"
+  },
+  "dependencies": {
+    "@whiskeysockets/baileys": "^6.7.18",
+    "pino": "^9.6.0"
+  }
+}

@@ -1,0 +1,9 @@
+﻿"# Exportado por Dono Demo <owner@demo.local> em 2026-11-19T00:37:58.379Z — dados confidenciais, uso interno"
+casa,id_jogador,nome,celular,email,pais,temperatura,depositos,total_depositado,moeda,total_moeda_base,primeiro_deposito,ultimo_deposito,dias_sem_depositar,minutos_ate_1o_deposito,origem,influenciador,cadastro,autoexcluido
+QA CSV mwmtmi9q,csv0-mwmtmi9q,José Ação Ñandú,+5511987654310,,,quente,1,12.34,BRL,2.22,2026-11-19T00:07:57.692Z,2026-11-19T00:07:57.692Z,0,30,organic,,2026-11-18T23:37:57.692Z,nao
+QA CSV mwmtmi9q,u107005601444,Bruno Chen,+155501065,,,morno,2,150.00,,,,,5,42,organic,,,nao
+QA CSV mwmtmi9q,csv1-mwmtmi9q,王小明,+5511987654311,,,quente,1,12.34,BRL,2.22,2026-11-19T00:07:57.692Z,2026-11-19T00:07:57.692Z,0,30,organic,,2026-11-18T23:37:57.692Z,nao
+QA CSV mwmtmi9q,csv3-mwmtmi9q,"Ana, ""a"" Souza",+5511987654313,,,quente,1,12.34,BRL,2.22,2026-11-19T00:07:57.692Z,2026-11-19T00:07:57.692Z,0,30,organic,,2026-11-18T23:37:57.692Z,nao
+QA CSV mwmtmi9q,u130219973559,Camila Moreira,+155501075,,,morno,2,150.00,,,,,5,42,organic,,,nao
+QA CSV mwmtmi9q,u908925833495,Juliana Freitas,+155501066,,,morno,2,150.00,,,,,5,42,organic,,,nao
+QA CSV mwmtmi9q,csv2-mwmtmi9q,"'=HYPERLINK(""http://x"")",+5511987654312,,,quente,1,12.34,BRL,2.22,2026-11-19T00:07:57.692Z,2026-11-19T00:07:57.692Z,0,30,organic,,2026-11-18T23:37:57.692Z,nao
