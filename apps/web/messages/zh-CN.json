@@ -296,6 +296,7 @@
     "eventsLogDesc": "站点推送的全部事件及处理结果。",
     "allStatuses": "全部状态",
     "st": {
+      "pending": "待处理",
       "accepted": "已接收",
       "duplicate": "重复",
       "rejected": "已拒绝",
@@ -1654,6 +1655,18 @@
         "saque_sla": "提款超时",
         "bonus_prejuizo": "优惠亏损",
         "cacador_bonus": "羊毛党"
+      },
+      "codes": {
+        "whale_cooling": "高价值玩家已 {hours} 小时未充值",
+        "whale_early": "注册后很快出现大额充值（注册后 {hours} 小时）",
+        "harm_risk": "检测到高风险游戏模式",
+        "gateway_down": "支付通道 {gateway} 已中断",
+        "approval_drop": "通过率降至 {rate}%（预期 {expected}%）",
+        "vip_withdrawal_late": "VIP 提现已等待 {hours} 小时",
+        "withdrawal_sla": "提现超出时限（{hours} 小时）",
+        "bonus_loss": "红利 {bonus} 正在亏损",
+        "bonus_hunter": "疑似红利猎手",
+        "outlier": "{scope} 数值异常（样本：{population}）"
       }
     }
   },
@@ -1746,6 +1759,8 @@
     "attributions": "充值归属",
     "result": "结果",
     "allResults": "全部结果",
+    "showMore": "查看更多",
+    "showing": "显示 {n} / {total}",
     "noAttributions": "本周期没有充值。",
     "resultValue": {
       "atendente": "客服",

@@ -146,6 +146,9 @@ export interface MoneyAlert {
   at: string;
   ackAt: string | null;
   details: Record<string, unknown> | null;
+  /** Opcional: codigo estavel + parametros para traduzir no painel (fallback: details). */
+  code?: string | null;
+  params?: Record<string, string | number> | null;
   player: { id: string; externalId: string; phoneMasked: string | null } | null;
 }
 

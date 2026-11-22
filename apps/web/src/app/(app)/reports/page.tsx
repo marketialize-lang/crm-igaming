@@ -9,7 +9,7 @@ import { useApp } from "@/components/providers";
 import { CopyButton, Delta, Empty, PageTitle, Skeleton } from "@/components/ui";
 import { Pill, QueryError, Stat } from "@/components/p2";
 import { useErrText, useFmt } from "@/components/money-common";
-import { num } from "@/lib/format";
+import { dateDay, num } from "@/lib/format";
 
 const SCOPES: ReportScope[] = ["all", "brand", "team", "agent"];
 const LOCALES: Locale[] = ["pt-BR", "en", "zh-CN"];
@@ -91,8 +91,8 @@ function KpiCard({ label, k, money }: { label: string; k: Kpi; money?: boolean }
       value={v}
       sub={
         <span className="flex flex-wrap items-center gap-1.5">
-          <Delta value={k.vsYesterdayPct} /> {t("vsYesterday")}
-          <Delta value={k.vsLastWeekPct} /> {t("vsLastWeek")}
+          <Delta value={k.vsYesterdayPct === null ? null : Number(k.vsYesterdayPct)} /> {t("vsYesterday")}
+          <Delta value={k.vsLastWeekPct === null ? null : Number(k.vsLastWeekPct)} /> {t("vsLastWeek")}
         </span>
       }
     />
@@ -102,11 +102,14 @@ function KpiCard({ label, k, money }: { label: string; k: Kpi; money?: boolean }
 function ReportView({ r, onBack }: { r: DailyReport; onBack?: () => void }) {
   const t = useTranslations("reports");
   const fmt = useFmt();
+  const { locale, brands } = useApp();
   const k = r.kpis;
+  const scopeName = r.scopeLabel || (r.scope === "brand" ? brands.find((b) => b.id === r.scopeId)?.name : null) || t(`scopes.${r.scope}`);
   return (
     <div className="space-y-5">
       <div className="flex flex-wrap items-center gap-2 text-sm text-muted">
-        <Pill tone="orange">{r.date}</Pill>
+        <Pill tone="orange">{dateDay(r.date, locale)}</Pill>
+        <Pill tone="gray">{scopeName}</Pill>
         <span>{r.timezone} · {r.currency}</span>
         {onBack && <button className="btn-ghost px-3 py-1 text-xs" onClick={onBack}>{t("backToToday")}</button>}
       </div>
@@ -143,6 +146,7 @@ function ReportView({ r, onBack }: { r: DailyReport; onBack?: () => void }) {
 
 function History({ onOpen }: { onOpen: (r: DailyReport) => void }) {
   const t = useTranslations("reports");
+  const { locale } = useApp();
   const q = useQuery({ queryKey: ["report-history"], queryFn: () => api4.reportHistory() });
   return (
     <div className="card p-4">
@@ -152,7 +156,7 @@ function History({ onOpen }: { onOpen: (r: DailyReport) => void }) {
           {q.data!.items.map((h) => (
             <li key={h.id}>
               <button className="flex w-full items-center justify-between gap-2 py-2 text-left hover:text-accent" onClick={() => onOpen(h.content)}>
-                <span>{h.date}</span>
+                <span>{dateDay(h.date, locale)}</span>
                 <span className="text-xs text-muted">{t(`scopes.${h.scope}`)} · {h.locale}</span>
               </button>
             </li>

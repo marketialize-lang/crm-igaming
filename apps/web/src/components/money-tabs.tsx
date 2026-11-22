@@ -46,6 +46,8 @@ function DaysSelect({ value, onChange }: { value: number; onChange: (n: number) 
 }
 
 // ------------------------------------------------------------------ Concentracao
+/** A API manda fracoes 0-1; a tela mostra % (0-100, 1 casa), limitado ao intervalo valido. */
+const toPct = (f: number | string) => Math.min(100, Math.max(0, Math.round(Number(f) * 1000) / 10));
 export function ConcentrationTab({ brandId }: { brandId?: string }) {
   const t = useTranslations("money.conc");
   const fmt = useFmt();
@@ -76,11 +78,11 @@ export function ConcentrationTab({ brandId }: { brandId?: string }) {
                   <p className="mb-2 text-xs text-muted">{t("curveHint")} {t("assigned", { a: d.top50WithAssignee, n: d.top50Count })}</p>
                   <div className="h-56">
                     <ResponsiveContainer>
-                      <AreaChart data={d.curve.map((c) => ({ x: Math.round(c.playersPct * 100), y: Math.round(c.depositsPct * 100) }))}>
+                      <AreaChart data={d.curve.map((c) => ({ x: toPct(c.playersPct), y: toPct(c.depositsPct) }))}>
                         <CartesianGrid stroke="#2a2a31" strokeDasharray="3 3" />
-                        <XAxis dataKey="x" unit="%" stroke="#8b8b96" fontSize={11} />
-                        <YAxis unit="%" stroke="#8b8b96" fontSize={11} />
-                        <Tooltip {...TT} />
+                        <XAxis dataKey="x" type="number" domain={[0, 100]} tickFormatter={(v) => `${v}%`} stroke="#8b8b96" fontSize={11} />
+                        <YAxis domain={[0, 100]} tickFormatter={(v) => `${v}%`} stroke="#8b8b96" fontSize={11} />
+                        <Tooltip {...TT} formatter={(v) => `${v}%`} labelFormatter={(v) => `${v}%`} />
                         <Area dataKey="y" stroke="#FF6A00" fill="#FF6A0033" />
                       </AreaChart>
                     </ResponsiveContainer>
@@ -496,12 +498,21 @@ export function AlertsTab({ brandId }: { brandId?: string }) {
   const [open, setOpen] = useState(true);
   const q = useQuery({ queryKey: ["m-alerts", brandId, open], queryFn: () => api4.alerts(brandId, open) });
   const ack = useMutation({ mutationFn: (id: string) => api4.ackAlert(id), onSuccess: () => void qc.invalidateQueries({ queryKey: ["m-alerts"] }) });
-  const detail = (a: MoneyAlert) =>
-    Object.entries(a.details ?? {})
+  const detail = (a: MoneyAlert) => {
+    // traduz pelo codigo da API quando houver traducao; senao usa o texto tecnico atual
+    if (a.code && t.has(`codes.${a.code}`)) {
+      try {
+        return t(`codes.${a.code}`, (a.params ?? {}) as Record<string, string | number>);
+      } catch {
+        /* cai no fallback */
+      }
+    }
+    return Object.entries(a.details ?? {})
       .filter(([, v]) => ["string", "number", "boolean"].includes(typeof v))
       .slice(0, 4)
       .map(([k, v]) => `${k}: ${String(v)}`)
       .join(" · ");
+  };
   return (
     <div className="space-y-4">
       <div className="flex justify-end">

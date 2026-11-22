@@ -57,3 +57,15 @@ export function dateTime(iso: string | null | undefined, locale: Locale) {
 export function dateShort(iso: string, locale: Locale) {
   return new Intl.DateTimeFormat(intlLocale(locale), { day: "2-digit", month: "2-digit" }).format(new Date(iso + (iso.length === 10 ? "T12:00:00" : "")));
 }
+
+/** Data de calendario (aaaa-mm-dd ou ISO) no formato do idioma: pt-BR dd/mm/aaaa, en mm/dd/yyyy, zh-CN 年月日. */
+export function dateDay(iso: string | null | undefined, locale: Locale) {
+  if (!iso) return "—";
+  const d = new Date(iso + (iso.length === 10 ? "T12:00:00" : ""));
+  if (Number.isNaN(d.getTime())) return iso;
+  if (locale === "zh-CN") {
+    const p = Object.fromEntries(new Intl.DateTimeFormat("zh-CN", { year: "numeric", month: "numeric", day: "numeric" }).formatToParts(d).map((x) => [x.type, x.value]));
+    return `${p.year}年${p.month}月${p.day}日`;
+  }
+  return new Intl.DateTimeFormat(intlLocale(locale), { day: "2-digit", month: "2-digit", year: "numeric" }).format(d);
+}

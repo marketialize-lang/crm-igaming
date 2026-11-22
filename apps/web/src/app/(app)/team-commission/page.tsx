@@ -25,6 +25,7 @@ export default function TeamCommissionPage() {
   const [period, setPeriod] = useState(thisMonth());
   const [result, setResult] = useState("");
   const [editing, setEditing] = useState<TeamCommission["items"][number]["team"]>(null);
+  const [shown, setShown] = useState(25);
   const [editRule, setEditRule] = useState<CommissionRule | null>(null);
   const manager = has("teams.manage");
   const q = useQuery({ queryKey: ["tc", period, brandId], queryFn: () => api4.teamCommission(period, brandId) });
@@ -105,7 +106,7 @@ export default function TeamCommissionPage() {
           <div className="card overflow-x-auto">
             <div className="flex flex-wrap items-center justify-between gap-2 border-b border-line/60 px-5 py-3">
               <h3 className="font-display text-xl">{t("attributions")}</h3>
-              <select className="input w-auto" value={result} onChange={(e) => setResult(e.target.value)} aria-label={t("result")}>
+              <select className="input w-auto" value={result} onChange={(e) => { setResult(e.target.value); setShown(25); }} aria-label={t("result")}>
                 <option value="">{t("allResults")}</option>
                 {(["atendente", "organico", "nao_elegivel"] as const).map((r) => <option key={r} value={r}>{t(`resultValue.${r}`)}</option>)}
               </select>
@@ -113,7 +114,7 @@ export default function TeamCommissionPage() {
             {at.error ? <QueryError error={at.error} /> : (
               <table className="w-full min-w-[640px] text-sm">
                 <tbody>
-                  {(at.data?.items ?? []).slice(0, 200).map((a) => (
+                  {(at.data?.items ?? []).slice(0, shown).map((a) => (
                     <tr key={a.transactionId} className="cursor-pointer border-b border-line/40 hover:bg-panel2/50" onClick={() => openPlayer(a.player.id)}>
                       <td className="px-5 py-2.5">{a.player.externalId} {a.isFtd && <Pill tone="blue">FTD</Pill>}</td>
                       <td className="px-2 py-2.5 text-xs text-muted">{dateTime(a.at, locale)}</td>
@@ -123,6 +124,12 @@ export default function TeamCommissionPage() {
                   ))}
                 </tbody>
               </table>
+            )}
+            {at.data && at.data.items.length > shown && (
+              <div className="flex items-center justify-between gap-2 border-t border-line/40 px-5 py-3 text-xs text-muted">
+                <span>{t("showing", { n: shown, total: at.data.items.length })}</span>
+                <button className="btn-ghost px-3 py-1.5 text-xs" onClick={() => setShown((n) => n + 25)}>{t("showMore")}</button>
+              </div>
             )}
             {at.data && at.data.items.length === 0 && <div className="p-4"><Empty>{t("noAttributions")}</Empty></div>}
           </div>

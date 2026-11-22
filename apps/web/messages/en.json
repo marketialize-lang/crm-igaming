@@ -296,6 +296,7 @@
     "eventsLogDesc": "Everything the platform sent, with the result of each event.",
     "allStatuses": "All statuses",
     "st": {
+      "pending": "pending",
       "accepted": "accepted",
       "duplicate": "duplicate",
       "rejected": "rejected",
@@ -1654,6 +1655,18 @@
         "saque_sla": "Withdrawal over SLA",
         "bonus_prejuizo": "Bonus losing money",
         "cacador_bonus": "Bonus hunter"
+      },
+      "codes": {
+        "whale_cooling": "High-value player without a deposit for {hours} h",
+        "whale_early": "Large deposits right after signup ({hours} h since registration)",
+        "harm_risk": "Risky play pattern detected",
+        "gateway_down": "Gateway {gateway} is down",
+        "approval_drop": "Approval dropped to {rate}% (expected {expected}%)",
+        "vip_withdrawal_late": "VIP withdrawal waiting for {hours} h",
+        "withdrawal_sla": "Withdrawal past its deadline ({hours} h)",
+        "bonus_loss": "Bonus {bonus} is losing money",
+        "bonus_hunter": "Possible bonus hunter",
+        "outlier": "Unusual value for {scope} (population: {population})"
       }
     }
   },
@@ -1746,6 +1759,8 @@
     "attributions": "Deposit attributions",
     "result": "Result",
     "allResults": "All results",
+    "showMore": "Show more",
+    "showing": "Showing {n} of {total}",
     "noAttributions": "No deposits in the period.",
     "resultValue": {
       "atendente": "Agent",

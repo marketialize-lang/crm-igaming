@@ -32,6 +32,13 @@ html[lang="zh-CN"] .font-display {
   text-transform: none;
   letter-spacing: 0;
 }
+/* Noto Sans SC tem entrelinha maior que a Bebas: evita o titulo encostar no subtitulo */
+html[lang="zh-CN"] .page-title-h {
+  line-height: 1.2;
+}
+html[lang="zh-CN"] .page-title-sub {
+  margin-top: 0.5rem;
+}
 
 @layer components {
   .card {

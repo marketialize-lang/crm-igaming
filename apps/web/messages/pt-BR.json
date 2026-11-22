@@ -296,6 +296,7 @@
     "eventsLogDesc": "Tudo o que a casa enviou, com o resultado de cada evento.",
     "allStatuses": "Todos os status",
     "st": {
+      "pending": "pendente",
       "accepted": "aceito",
       "duplicate": "duplicado",
       "rejected": "recusado",
@@ -1654,6 +1655,18 @@
         "saque_sla": "Saque fora do SLA",
         "bonus_prejuizo": "Bônus com prejuízo",
         "cacador_bonus": "Caçador de bônus"
+      },
+      "codes": {
+        "whale_cooling": "Jogador de alto valor sem depositar há {hours} h",
+        "whale_early": "Depósitos altos logo no início ({hours} h desde o cadastro)",
+        "harm_risk": "Padrão de jogo de risco detectado",
+        "gateway_down": "Gateway {gateway} fora do ar",
+        "approval_drop": "Aprovação caiu para {rate}% (esperado {expected}%)",
+        "vip_withdrawal_late": "Saque VIP aguardando há {hours} h",
+        "withdrawal_sla": "Saque fora do prazo ({hours} h)",
+        "bonus_loss": "Bônus {bonus} está dando prejuízo",
+        "bonus_hunter": "Possível caçador de bônus",
+        "outlier": "Valor fora do padrão para {scope} (população: {population})"
       }
     }
   },
@@ -1746,6 +1759,8 @@
     "attributions": "Atribuições dos depósitos",
     "result": "Resultado",
     "allResults": "Todos os resultados",
+    "showMore": "Ver mais",
+    "showing": "Mostrando {n} de {total}",
     "noAttributions": "Nenhum depósito no período.",
     "resultValue": {
       "atendente": "Atendente",

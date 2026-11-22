@@ -59,12 +59,12 @@ export function Modal({ open, onClose, title, children, wide }: { open: boolean;
 
 export function PageTitle({ title, accent, subtitle, actions }: { title: string; accent?: string; subtitle?: string; actions?: ReactNode }) {
   return (
-    <div className="mb-5 flex flex-wrap items-end justify-between gap-3">
+    <div className="page-title mb-5 flex flex-wrap items-end justify-between gap-3">
       <div>
-        <h1 className="font-display text-4xl leading-none md:text-5xl">
+        <h1 className="page-title-h font-display text-4xl leading-none md:text-5xl">
           {title} {accent && <span className="text-accent">{accent}</span>}
         </h1>
-        {subtitle && <p className="mt-1.5 text-sm text-muted">{subtitle}</p>}
+        {subtitle && <p className="page-title-sub mt-1.5 text-sm text-muted">{subtitle}</p>}
       </div>
       {actions && <div className="flex flex-wrap items-center gap-2">{actions}</div>}
     </div>

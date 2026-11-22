@@ -30,10 +30,10 @@ export default function DashboardPage() {
     <div className="space-y-5">
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <h1 className="font-display text-4xl leading-none md:text-5xl">
+          <h1 className="page-title-h font-display text-4xl leading-none md:text-5xl">
             {t("hello", { name: user.name })} <span className="text-accent">👋</span>
           </h1>
-          <p className="mt-1.5 text-sm text-muted">{brand ? t("subtitleBrand", { brand: brand.name }) : t("subtitleAll")}</p>
+          <p className="page-title-sub mt-1.5 text-sm text-muted">{brand ? t("subtitleBrand", { brand: brand.name }) : t("subtitleAll")}</p>
         </div>
         <div className="flex items-center gap-2 text-xs text-muted">
           <span className="relative flex h-2 w-2">
