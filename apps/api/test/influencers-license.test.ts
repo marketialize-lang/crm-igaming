@@ -6,7 +6,7 @@
 import { after, before, describe, test } from "node:test";
 import assert from "node:assert/strict";
 import { generateKeyPairSync, randomUUID } from "node:crypto";
-import { setup, login, api, sendEvents, uid, type TestCtx } from "./helpers.js";
+import { setup, login, api, sendEvents, uid, ownerQuery, type TestCtx } from "./helpers.js";
 
 const keys = generateKeyPairSync("ed25519");
 process.env.LICENSE_PUBLIC_KEY = keys.publicKey.export({ type: "spki", format: "pem" }).toString();
@@ -38,6 +38,7 @@ function assertNotLicensed(r: { status: number; body: any }, feature: string) {
 
 before(async () => {
   ctx = await setup();
+  await ownerQuery(ctx.a.tenantId, `update brands set settings = jsonb_set(coalesce(settings, '{}'::jsonb), '{links}', '{"allowedDomains":["casa.example"]}'::jsonb)`); // F3-5
   const o = ctx.a.users.find((u) => u.role === "owner")!;
   owner = await login(ctx.url, o.email, o.password);
   brand = ctx.a.brands[2]!;

@@ -202,3 +202,36 @@ Para voltar ao normal: `DEMO_MODE=0` no `.env` e `./infra/install.sh`.
 - Backup cifrado com chave pública; a chave privada fica fora do servidor.
 
 **Instalações feitas antes desta versão**: o banco criado antes tem `crm_owner` como superusuário. Para separar: faça um backup, pare tudo, renomeie o volume do Postgres, rode `./infra/install.sh` (cria o banco do jeito novo) e restaure o backup.
+
+## Anexo — variáveis de ambiente (variável → serviço → para que serve)
+
+Cada serviço recebe só o que o código dele lê. Depois de mudar o compose, o `.env.example` ou o código, rode `node scripts/check-env.mjs` (falha se algo ficar desalinhado).
+
+| Variável | Serviço | Para que serve |
+|---|---|---|
+| `DATABASE_URL`, `REDIS_URL` | api, worker | Banco (papel `crm_app`, sujeito a RLS) e filas; o compose monta a partir das senhas do `.env` |
+| `DATABASE_OWNER_URL` | migrate | Migrações como dono das tabelas (só este serviço recebe) |
+| `APP_ENCRYPTION_KEY` | api, whatsapp-gateway, meta-capi | Chave que cifra credenciais guardadas (tokens da Meta, WhatsApp) |
+| `SESSION_SECRET` | api | Assina as sessões do painel |
+| `PUBLIC_BASE_URL`, `BASE_CURRENCY` | api | Endereço público (links e e-mails) e moeda base |
+| `DEPLOYMENT_MODE` | api | `self_hosted` (cliente) ou `hosted_trial` (teste grátis; `install.sh --trial` grava) |
+| `TRIAL_VENDOR_TENANT_ID` | api | UUID do tenant do vendedor: único que vê "Testes grátis". Vazio ou inexistente = painel do vendedor desligado. `install.sh --trial [--vendor-tenant UUID]` grava |
+| `TRIAL_DAYS`, `TRIAL_RETENTION_DAYS`, `TRIAL_MAX_*`, `SIGNUP_PER_*` | api | Duração, retenção e limites anti-abuso do teste grátis |
+| `TRIAL_FEEDER_TOKEN` | api, trial-feeder | Token interno do alimentador de dados de exemplo (gerado pelo instalador) |
+| `TRIAL_JANITOR_HOUR` | trial-janitor | Hora (UTC) da limpeza diária dos testes expirados |
+| `TRIAL_SAMPLE_*`, `TRIAL_LIVE_PLAYERS`, `TRIAL_FEEDER_INTERVAL` | trial-feeder | Tamanho do histórico e do fluxo ao vivo dos dados de exemplo |
+| `SMTP_URL`, `MAIL_FROM` | api | Envio de e-mail (código de verificação do teste). Ex.: `smtp://usuario:senha@host:587?requireTLS=true` |
+| `LICENSE_KEY` | api | Licença da instalação (alternativa ao envio pelo painel) |
+| `RUN_WORKERS` | api | `0` quando o processador de filas roda separado (`--scale`) |
+| `DEMO_MODE`, `DEMO_CLOCK_SPEED` | api, gateway, meta-capi | Só demonstração: relógio acelerado e provedores simulados |
+| `TRIAL_MODE` | whatsapp-gateway, meta-capi | `1` = só provedor simulado (nada sai para WhatsApp/Meta na instância do vendedor) |
+| `META_APP_SECRET`, `META_VERIFY_TOKEN` | whatsapp-gateway | Assinatura e verificação do webhook da Meta |
+| `GATEWAY_INTERNAL_TOKEN` | whatsapp-gateway | Autentica a chamada interna da API ao gateway |
+| `WA_ENABLE_SIMULATED`, `WA_PLUGINS`, `WA_PLUGIN_QR_SECRET` | whatsapp-gateway | Provedor simulado e plugin opcional de QR Code |
+| `CAPI_INTERNAL_TOKEN`, `META_GRAPH_VERSION`, `CAPI_BATCH_MAX`, `CAPI_BATCH_LINGER_MS`, `CAPI_ENABLE_SIMULATED` | meta-capi | Pixel da Meta (Conversions API): autenticação interna, versão da Graph API, lote de envio, simulado |
+| `NEXT_PUBLIC_SALES_WHATSAPP`, `_EMAIL`, `_URL` | web (build) | Contato de vendas mostrado no fim do teste e na tela de licença |
+| `SIM_BRAND_KEY`, `SIM_SECRET` | simulator (`--demo`) | Credenciais da casa de demonstração |
+| `CRM_PROXY_MODE`, `CRM_DOMAIN`, `ACME_EMAIL`, `HTTP(S)_BIND/PORT`, `LINK_ALLOWED_DOMAINS` | proxy | Modo de acesso, domínio, portas e destinos permitidos dos links `/r/*` |
+| `TUNNEL_TOKEN` | cloudflared | Token do Cloudflare Tunnel |
+| `R2_*`, `BACKUP_*` | backup | Backup diário cifrado no Cloudflare R2 |
+| `POSTGRES_SUPERUSER_PASSWORD`, `OWNER_DB_PASSWORD`, `APP_DB_PASSWORD`, `REDIS_PASSWORD` | postgres, redis | Senhas geradas pelo instalador |

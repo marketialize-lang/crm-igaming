@@ -63,8 +63,6 @@ x-api-env: &api-env
   # SMTP_URL: smtp://usuario:senha@host:587?requireTLS=true  ou  smtps://usuario:senha@host:465 (vazio = sem e-mail)
   SMTP_URL: ${SMTP_URL:-}
   MAIL_FROM: ${MAIL_FROM:-CRM <no-reply@localhost>}
-  # Destinos permitidos dos links rastreados /r/* (hosts exatos, virgula). O proxy tambem confere.
-  LINK_ALLOWED_DOMAINS: ${LINK_ALLOWED_DOMAINS:-}
 
 services:
   postgres:
@@ -186,6 +184,7 @@ services:
       DEMO_MODE: ${DEMO_MODE:-0}
       # No teste gratis o gateway so aceita o provedor SIMULADO (ninguem dispara WhatsApp de verdade pela instancia do vendedor).
       TRIAL_MODE: ${TRIAL_MODE:-0}
+      WA_ENABLE_SIMULATED: ${WA_ENABLE_SIMULATED:-0}
       WA_PLUGINS: ${WA_PLUGINS:-}
       WA_PLUGIN_QR_URL: http://whatsapp-qr:4200
       WA_PLUGIN_QR_SECRET: ${WA_PLUGIN_QR_SECRET:-}

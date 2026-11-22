@@ -13,6 +13,7 @@
 #   --demo          SO DEMONSTRACAO: relogio acelerado (DEMO_MODE=1), dados de demonstracao e simulador
 #   --whatsapp-qr   liga o plugin OPCIONAL de WhatsApp por QR Code (viola os termos do WhatsApp; leia o NOTICE)
 #   --trial         instancia de TESTE GRATIS do vendedor (perfil saas-trial; ver docs/OPERACAO-TRIAL.md)
+#   --vendor-tenant UUID   com --trial: tenant do vendedor (grava TRIAL_VENDOR_TENANT_ID; sem ele o painel do vendedor fica desligado)
 #
 # Seguro para rodar de novo: nao sobrescreve segredos do .env (sao gerados uma unica vez).
 set -euo pipefail
@@ -31,6 +32,7 @@ SCALE=""
 DEMO=""
 WAQR=""
 TRIAL=""
+VENDOR_TENANT=""
 while [ $# -gt 0 ]; do
   case "$1" in
     --tunnel) TUNNEL="${2:?informe o token}"; MODE=tunnel; shift ;;
@@ -42,8 +44,9 @@ while [ $# -gt 0 ]; do
     --demo) DEMO=1 ;;
     --whatsapp-qr) WAQR=1 ;;
     --trial) TRIAL=1 ;;
+    --vendor-tenant) VENDOR_TENANT="${2:?informe o UUID do tenant do vendedor}"; shift ;;
     --seed-demo) DEMO=1 ;; # compatibilidade: dados de demonstracao so existem no modo demonstracao
-    -h|--help) sed -n '2,19p' "$0"; exit 0 ;;
+    -h|--help) sed -n '2,20p' "$0"; exit 0 ;;
     *) echo "opcao desconhecida: $1 (use --help)"; exit 2 ;;
   esac
   shift
@@ -118,16 +121,15 @@ WA_PLUGINS=
 PLUGIN_ENABLED=0
 
 # Teste gratis (so na instancia do vendedor: install.sh --trial) e e-mail
+DEPLOYMENT_MODE=self_hosted
 TRIAL_MODE=0
+TRIAL_VENDOR_TENANT_ID=
 TRIAL_DAYS=7
 TRIAL_RETENTION_DAYS=7
 TRIAL_MAX_SIGNUPS_PER_DAY=50
-SMTP_HOST=
-SMTP_PORT=587
-SMTP_SECURE=0
-SMTP_USER=
-SMTP_PASSWORD=
-SMTP_FROM=
+# smtp://usuario:senha@host:587?requireTLS=true  ou  smtps://usuario:senha@host:465  (vazio = sem e-mail)
+SMTP_URL=
+MAIL_FROM=
 ENV
   ok ".env criado"
 else
@@ -205,8 +207,19 @@ if [ "$WAQR" = 1 ]; then
 fi
 if [ "$TRIAL" = 1 ]; then
   setenv TRIAL_MODE 1
+  setenv DEPLOYMENT_MODE hosted_trial
+  UUID_RE='^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$'
+  if [ -n "$VENDOR_TENANT" ]; then
+    [[ "$VENDOR_TENANT" =~ $UUID_RE ]] || die "--vendor-tenant precisa ser um UUID"
+    setenv TRIAL_VENDOR_TENANT_ID "$VENDOR_TENANT"
+  elif [[ "$(getenv TRIAL_VENDOR_TENANT_ID)" =~ $UUID_RE ]]; then
+    ok "TRIAL_VENDOR_TENANT_ID mantido do .env"
+  else
+    h="$(randpw 16)"; setenv TRIAL_VENDOR_TENANT_ID "${h:0:8}-${h:8:4}-4${h:13:3}-a${h:17:3}-${h:20:12}"
+    warn "TRIAL_VENDOR_TENANT_ID gerado ao acaso (a API exige um UUID para subir): o painel do vendedor continua DESLIGADO ate voce trocar pelo id do seu tenant (--vendor-tenant UUID ou editar o .env)."
+  fi
   [ "$(getenv DEMO_MODE)" = 1 ] && { setenv DEMO_MODE 0; warn "Teste gratis usa o relogio REAL: DEMO_MODE desligado."; }
-  [ -n "$(getenv SMTP_HOST)" ] || warn "Teste gratis sem SMTP: ninguem recebe o codigo de verificacao. Preencha SMTP_* no .env e rode de novo."
+  [ -n "$(getenv SMTP_URL)" ] || warn "Teste gratis sem SMTP: ninguem recebe o codigo de verificacao. Preencha SMTP_URL no .env e rode de novo."
   [ "$(getenv WA_PLUGINS)" = qr ] && { setenv WA_PLUGINS ""; setenv PLUGIN_ENABLED 0; warn "Teste gratis nunca usa o plugin de QR: desligado."; }
   ok "Instancia de TESTE GRATIS: $(getenv TRIAL_DAYS) dias, WhatsApp so simulado (veja docs/OPERACAO-TRIAL.md)"
 fi

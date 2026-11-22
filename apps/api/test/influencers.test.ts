@@ -34,6 +34,7 @@ const playerOf = async (ext: string) => (await ownerQuery(ctx.a.tenantId, `selec
 
 before(async () => {
   ctx = await setup();
+  await ownerQuery(ctx.a.tenantId, `update brands set settings = jsonb_set(coalesce(settings, '{}'::jsonb), '{links}', '{"allowedDomains":["casa.example"]}'::jsonb)`); // F3-5
   const o = ctx.a.users.find((u) => u.role === "owner")!;
   const a = ctx.a.users.find((u) => u.role === "agent")!;
   owner = await login(ctx.url, o.email, o.password);

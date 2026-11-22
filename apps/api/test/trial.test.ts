@@ -113,7 +113,7 @@ describe("teste gratis hospedado", () => {
     assert.equal(res.status, 202);
     const last = [...Mail.outbox].reverse().find((m) => m.to === "chen@goldenpanda.example")!;
     assert.ok(!/\d{6}/.test(last.text));
-    assert.match(last.text, /已有账户/);
+    assert.match(last.text, /已使用过免费试用/);
   });
 
   test("fim do teste: somente leitura + exportacao; depois da carencia, tudo apagado", async () => {
