@@ -61,6 +61,7 @@ END $$;
 --     do tenant da sessao, recusa periodo ja fechado ou ANTERIOR ao ultimo fechado (sem data retroativa) e grava cada
 --     extrato como "pendente" com uma unica entrada de historico.
 REVOKE INSERT ON commission_statements, commission_periods FROM crm_app;
+REVOKE UPDATE, DELETE ON commission_periods FROM crm_app;
 
 CREATE FUNCTION close_commission_period(p_brand uuid, p_period text, p_closed_at timestamptz, p_closed_by uuid, p_auto boolean, p_statements jsonb)
 RETURNS int LANGUAGE plpgsql SECURITY DEFINER SET search_path = public AS $$

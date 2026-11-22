@@ -235,7 +235,26 @@ describe("influenciadores", () => {
     assert.equal(csvLote.status, 200);
     assert.match(csvLote.body, new RegExp(`${P0}-INF-0001`));
     assert.doesNotMatch(csvLote.body, /BIA/, "so extratos aprovados");
-    const paid = await post(owner, `/commission/statements/${ids.st}/pay`, { method: "pix", reference: "E2E-123" });
+    // F3-2: pagamentos paralelos do mesmo extrato aprovado: exatamente um passa (transicao atomica).
+    const race = await Promise.all(Array.from({ length: 6 }, () => post(owner, `/commission/statements/${ids.st}/pay`, { method: "pix", reference: "E2E-123" })));
+    assert.equal(race.filter((r) => r.status === 200).length, 1, JSON.stringify(race.map((r) => r.status)));
+    const paid = race.find((r) => r.status === 200)!;
+    // F3-3: crm_app nao escreve direto em extratos/periodos (so pela funcao de fechamento / transicoes validadas).
+    const { default: pg } = await import("pg");
+    const app = new pg.Client({ connectionString: process.env.DATABASE_URL });
+    await app.connect();
+    try {
+      await app.query("begin");
+      await app.query(`select set_config('app.tenant_id', $1, true)`, [ctx.a.tenantId]);
+      await assert.rejects(app.query(`insert into commission_periods (tenant_id, brand_id, period, closed_at) values ($1, $2, '2099-01', now())`, [ctx.a.tenantId, brand.id]), /permission denied/i);
+      await app.query("rollback");
+      await app.query("begin");
+      await app.query(`select set_config('app.tenant_id', $1, true)`, [ctx.a.tenantId]);
+      await assert.rejects(app.query(`update commission_periods set auto = not auto`), /permission denied/i);
+      await app.query("rollback");
+    } finally {
+      await app.end();
+    }
     assert.equal(paid.status, 200, JSON.stringify(paid.body));
     assert.equal(paid.body.status, "pago");
     assert.equal(paid.body.payment.amount, "140.00");
