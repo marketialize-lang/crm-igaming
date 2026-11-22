@@ -23,6 +23,9 @@ export const PERMISSIONS = [
   "settings.manage",
   "dashboard.read",
   "audit.read",
+  "teams.manage",
+  "rg.release",
+  "queue.read",
   // Fase 3 — influenciadores e Pixel da Meta
   "influencers.read",
   "influencers.manage",

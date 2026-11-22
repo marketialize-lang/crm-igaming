@@ -3,7 +3,7 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { createContext, useCallback, useContext, useEffect, useState, type ReactNode } from "react";
-import { Columns3, LayoutDashboard, LogOut, Plug, Search, Settings2, Users, ChevronDown, Check, Building2, MessageCircle, MessagesSquare, Gift, Workflow, Megaphone, UsersRound, FlaskConical, Star, Receipt } from "lucide-react";
+import { Columns3, LayoutDashboard, LogOut, Plug, Search, Settings2, Users, ChevronDown, Check, Building2, MessageCircle, MessagesSquare, Gift, Workflow, Megaphone, UsersRound, FlaskConical, Star, Receipt, ListChecks, Banknote, FileBarChart, Coins } from "lucide-react";
 import { TrialBanner } from "./trial-banner";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useApp } from "./providers";
@@ -19,6 +19,7 @@ export const usePlayerDrawer = () => useContext(PlayerCtx);
 
 const NAV = [
   { href: "/", icon: LayoutDashboard, key: "dashboard" },
+  { href: "/queue", icon: ListChecks, key: "queue" },
   { href: "/board", icon: Columns3, key: "board" },
   { href: "/inbox", icon: MessagesSquare, key: "inbox" },
   { href: "/journeys", icon: Workflow, key: "journeys" },
@@ -26,6 +27,9 @@ const NAV = [
   { href: "/bonuses", icon: Gift, key: "bonuses" },
   { href: "/influencers", icon: Star, key: "influencers" },
   { href: "/commissions", icon: Receipt, key: "commissions" },
+  { href: "/money", icon: Banknote, key: "money" },
+  { href: "/reports", icon: FileBarChart, key: "reports" },
+  { href: "/team-commission", icon: Coins, key: "teamCommission" },
   { href: "/whatsapp", icon: MessageCircle, key: "whatsapp" },
   { href: "/teams", icon: UsersRound, key: "teams" },
   { href: "/integrations", icon: Plug, key: "integrations" },
