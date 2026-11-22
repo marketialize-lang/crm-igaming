@@ -64,6 +64,7 @@ function toLicense(e: Entitlement): LicenseStatus {
     purgeAt: e.purgeAt,
     installationId: e.installationId,
     licenseError: e.licenseError,
+    hosted: e.mode === "hosted_trial",
   };
 }
 

@@ -40,7 +40,7 @@ export function Shell({ children }: { children: ReactNode }) {
   const qc = useQueryClient();
   const { user, setLocale, license } = useApp();
   // "Testes gratis" so para o dono da instancia hospedada do vendedor: o menu aparece se a API liberar a rota.
-  const vendorQ = useQuery({ queryKey: ["vendor-trials"], queryFn: () => ds.vendorTrials(), enabled: user.role === "owner", retry: false, staleTime: 5 * 60_000 });
+  const vendorQ = useQuery({ queryKey: ["vendor-trials"], queryFn: () => ds.vendorTrials(), enabled: user.role === "owner" && !!license && license.hosted === true, retry: false, staleTime: 5 * 60_000 });
   const nav = vendorQ.isSuccess ? [...NAV, { href: "/trials", icon: FlaskConical, key: "trials" } as const] : NAV;
   const [playerId, setPlayerId] = useState<string | null>(null);
   const [paletteOpen, setPaletteOpen] = useState(false);

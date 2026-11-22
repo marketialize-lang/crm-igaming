@@ -206,6 +206,8 @@ export interface LicenseStatus {
   installationId?: string;
   /** Licenca carregada mas invalida (assinatura, outra instalacao...). */
   licenseError?: string | null;
+  /** Instancia de teste hospedada do vendedor (so nela existe o painel "Testes gratis"). */
+  hosted?: boolean;
 }
 
 // ---------------------------------------------------------------------------

@@ -85,7 +85,7 @@ export default function InfluencerPage() {
               <h3 className="mb-3 font-display text-xl leading-none">{t("daily")}</h3>
               <div className="flex h-36 items-end gap-[3px]">
                 {o.daily.map((x) => (
-                  <div key={x.day} className="group relative flex flex-1 flex-col justify-end gap-[2px]" title={`${dateShort(x.day, locale)} · ${x.cadastros} / ${x.ftds}`}>
+                  <div key={x.day} className="group relative flex h-full flex-1 flex-col justify-end gap-[2px]" title={`${dateShort(x.day, locale)} · ${x.cadastros} / ${x.ftds}`}>
                     <div className="rounded-t bg-white/15" style={{ height: `${(x.cadastros / maxDay) * 100}%`, minHeight: x.cadastros ? 3 : 1 }} />
                     <div className="rounded-sm bg-accent" style={{ height: `${(x.ftds / maxDay) * 100}%`, minHeight: x.ftds ? 3 : 0 }} />
                   </div>
