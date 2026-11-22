@@ -82,6 +82,7 @@ export interface BonusHealth {
 }
 
 export interface Payments {
+  timezone?: string;
   byHour: { hour: number | string; method: string; gateway: string; approved: number; refused: number; approvalRate: number | null; volumeBase: string; avgSeconds: number | null }[];
   conversion: { firstDeposit: ConvRate; repeatDeposit: ConvRate };
   registrationToFtd?: unknown;

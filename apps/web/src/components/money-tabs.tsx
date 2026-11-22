@@ -8,6 +8,7 @@ import { Empty, Modal, Skeleton, TempBadge } from "./ui";
 import { Pill, QueryError, Stat, type Tone } from "./p2";
 import { useErrText, useFmt, useHas } from "./money-common";
 import { usePlayerDrawer } from "./shell";
+import { useApp } from "./providers";
 import { cn } from "@/lib/cn";
 
 const bandTone: Record<string, Tone> = { saudavel: "green", atencao: "yellow", emergencia: "red", sem_dados: "gray", verde: "green", amarelo: "yellow", vermelho: "red", bom: "green", prejuizo: "red" };
@@ -246,9 +247,26 @@ function ReleaseModal({ playerId, kind, onClose }: { playerId: string | null; ki
 }
 
 // ------------------------------------------------------------------ Pagamentos
+/** Hora do dia (00-23) de um instante ISO no fuso informado. */
+function hourOfDay(iso: string, timeZone?: string): string {
+  const d = new Date(iso);
+  if (Number.isNaN(d.getTime())) return "0";
+  try {
+    return String(Number(new Intl.DateTimeFormat("en-GB", { hour: "2-digit", hourCycle: "h23", timeZone }).format(d)) % 24);
+  } catch {
+    return String(d.getUTCHours());
+  }
+}
+/** "YYYY-MM-DD" -> dia/mes curto no idioma da sessao (sem deslocar por fuso). */
+function dayLabel(day: string, locale: string): string {
+  const d = new Date(`${day.slice(0, 10)}T12:00:00Z`);
+  return Number.isNaN(d.getTime()) ? day : new Intl.DateTimeFormat(locale, { day: "2-digit", month: "2-digit", timeZone: "UTC" }).format(d);
+}
+
 export function PaymentsTab({ brandId }: { brandId?: string }) {
   const t = useTranslations("money.pay");
   const fmt = useFmt();
+  const { locale } = useApp();
   const [days, setDays] = useState(7);
   const q = useQuery({ queryKey: ["m-pay", brandId, days], queryFn: () => api4.payments(brandId, days) });
   return (
@@ -263,11 +281,14 @@ export function PaymentsTab({ brandId }: { brandId?: string }) {
             const g = group.get(k) ?? { method: r.method, gateway: r.gateway, ok: 0, no: 0, vol: 0 };
             g.ok += r.approved; g.no += r.refused; g.vol += Number(r.volumeBase);
             group.set(k, g);
-            const h = hours.get(String(r.hour)) ?? { ok: 0, no: 0 };
+            // hora do dia (0-23) no fuso da casa: junta todos os dias do periodo em 24 barras
+            const hh = hourOfDay(String(r.hour), d.timezone);
+            const h = hours.get(hh) ?? { ok: 0, no: 0 };
             h.ok += r.approved; h.no += r.refused;
-            hours.set(String(r.hour), h);
+            hours.set(hh, h);
           }
-          const hourData = [...hours.entries()].map(([h, v]) => ({ hour: h, rate: v.ok + v.no ? Math.round((v.ok / (v.ok + v.no)) * 100) : 0 })).sort((a, b) => Number(a.hour.slice(-2)) - Number(b.hour.slice(-2)));
+          const hourData = [...hours.entries()].map(([h, v]) => ({ hour: `${h}h`, h: Number(h), rate: v.ok + v.no ? Math.round((v.ok / (v.ok + v.no)) * 100) : 0 })).sort((a, b) => a.h - b.h);
+          const dayData = d.depositsVsWithdrawals.map((x) => ({ day: dayLabel(x.day, locale), dep: Number(x.depositsBase), wd: Number(x.withdrawalsBase) }));
           return (
             <>
               <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
@@ -279,7 +300,7 @@ export function PaymentsTab({ brandId }: { brandId?: string }) {
               <div className="grid gap-5 xl:grid-cols-2">
                 <div className="card p-4">
                   <h3 className="mb-2 font-display text-xl">{t("approvalByHour")}</h3>
-                  <div className="h-56">
+                  {hourData.length === 0 ? <Empty>{t("noChartData")}</Empty> : <div className="h-56">
                     <ResponsiveContainer>
                       <BarChart data={hourData}>
                         <CartesianGrid stroke="#2a2a31" strokeDasharray="3 3" />
@@ -289,13 +310,13 @@ export function PaymentsTab({ brandId }: { brandId?: string }) {
                         <Bar dataKey="rate" fill="#FF6A00" radius={[4, 4, 0, 0]} />
                       </BarChart>
                     </ResponsiveContainer>
-                  </div>
+                  </div>}
                 </div>
                 <div className="card p-4">
                   <h3 className="mb-2 font-display text-xl">{t("depVsWd")}</h3>
-                  <div className="h-56">
+                  {dayData.length === 0 || dayData.every((x) => x.dep === 0 && x.wd === 0) ? <Empty>{t("noChartData")}</Empty> : <div className="h-56">
                     <ResponsiveContainer>
-                      <BarChart data={d.depositsVsWithdrawals.map((x) => ({ day: x.day.slice(5), dep: Number(x.depositsBase), wd: Number(x.withdrawalsBase) }))}>
+                      <BarChart data={dayData}>
                         <CartesianGrid stroke="#2a2a31" strokeDasharray="3 3" />
                         <XAxis dataKey="day" stroke="#8b8b96" fontSize={11} />
                         <YAxis stroke="#8b8b96" fontSize={11} />
@@ -305,7 +326,7 @@ export function PaymentsTab({ brandId }: { brandId?: string }) {
                         <Bar dataKey="wd" name={t("withdrawals")} fill="#6B7280" radius={[4, 4, 0, 0]} />
                       </BarChart>
                     </ResponsiveContainer>
-                  </div>
+                  </div>}
                 </div>
               </div>
               <Table head={<><Th>{t("method")}</Th><Th>{t("gateway")}</Th><Th right>{t("approved")}</Th><Th right>{t("refused")}</Th><Th right>{t("rate")}</Th><Th right>{t("volume")}</Th></>} min={640}>

@@ -1570,6 +1570,7 @@
       "limit": "limite {p}",
       "alerts": "Alertas de pagamento",
       "alertsSub": "no período",
+      "noChartData": "Sem dados suficientes no período.",
       "approvalByHour": "Aprovação por hora",
       "depVsWd": "Depósitos x saques",
       "deposits": "Depósitos",

@@ -337,8 +337,9 @@ export class MoneyService {
   // ------------------------------------------------------------------ monitor de pagamentos
 
   async payments(user: SessionUser, q: { brandId?: string; hours?: number; days?: number }) {
-    const hours = Math.min(Math.max(Number(q.hours ?? 24) || 24, 1), 24 * 14);
     const days = Math.min(Math.max(Number(q.days ?? 14) || 14, 1), 90);
+    // sem "hours" explicito, a serie por hora cobre o periodo pedido (ate 14 dias), nao so as ultimas 24h
+    const hours = Math.min(Math.max(Number(q.hours ?? (q.days ? days * 24 : 24)) || 24, 1), 24 * 14);
     return this.db.withTenant(user.tenantId, async (tx) => {
       const { ids, brands } = await brandScope(tx, user, q.brandId);
       const tz = scopeTz(brands, !!q.brandId && q.brandId !== "all");

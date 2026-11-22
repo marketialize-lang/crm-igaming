@@ -1570,6 +1570,7 @@
       "limit": "limit {p}",
       "alerts": "Payment alerts",
       "alertsSub": "in the period",
+      "noChartData": "Not enough data in this period.",
       "approvalByHour": "Approval by hour",
       "depVsWd": "Deposits vs withdrawals",
       "deposits": "Deposits",

@@ -1570,6 +1570,7 @@
       "limit": "上限 {p}",
       "alerts": "支付预警",
       "alertsSub": "本周期内",
+      "noChartData": "该时间段暂无足够数据。",
       "approvalByHour": "分时段成功率",
       "depVsWd": "充值与提款",
       "deposits": "充值",

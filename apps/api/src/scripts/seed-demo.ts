@@ -41,7 +41,8 @@ export async function seedDemoContent(
     ["Conversao", "conversao", [agentId, extra[0]!.id]],
     ["Manutencao", "manutencao", [extra[1]!.id]],
   ] as const) {
-    const t = await q(`insert into teams (tenant_id, name, kind, brand_ids) values ($1,$2,$3,null) returning id`, [tenantId, name, kind]);
+    // regra de 提成 (comissao da equipe): 2% dos depositos atribuidos na conversao, 1% na manutencao
+    const t = await q(`insert into teams (tenant_id, name, kind, brand_ids, commission_rule) values ($1,$2,$3,null,$4::jsonb) returning id`, [tenantId, name, kind, JSON.stringify({ tipo: "pct_depositos", pct: kind === "conversao" ? "2" : "1" })]);
     teamIds.push(t[0].id);
     for (const u of members) await c.query(`insert into team_members (tenant_id, team_id, user_id) values ($1,$2,$3)`, [tenantId, t[0].id, u]);
   }
@@ -94,7 +95,9 @@ export async function seedDemoContent(
   }
 
   // --- influenciadores com os ref_id do simulador + acordos
-  const monthStart = new Date(Date.UTC(new Date().getUTCFullYear(), new Date().getUTCMonth() - 1, 1)).toISOString().slice(0, 10);
+  // Acordos comecam no 1o dia do mes ATUAL: o periodo fica aberto e o extrato e calculado sobre os jogadores reais do simulador
+  // (previa recalculada a cada pedido); so vira snapshot imutavel quando o periodo e fechado (manual ou automatico).
+  const monthStart = new Date(Date.UTC(new Date().getUTCFullYear(), new Date().getUTCMonth(), 1)).toISOString().slice(0, 10);
   for (const inf of SIM_INFLUENCERS) {
     const r = await q(
       `insert into influencers (tenant_id, brand_id, ref_id, name, public_name, socials, country, language, status, currency, starts_on, created_by)
@@ -145,12 +148,19 @@ export async function seedDemoContent(
         [tenantId, brandId, pid, `DEMO-TX-${i}-${k}`, amount, (amount * 0.18).toFixed(2), at],
       );
     }
+    // 提成: os que depositaram apos a campanha tem dono da carteira e uma ligacao registrada ~6h antes do deposito (contato valido, janela de 72h)
+    if (deposits) {
+      const owner = [agentId, extra[0]!.id, extra[1]!.id][i % 3]!;
+      await c.query(`update players set assignee_id = $1 where id = $2`, [owner, pid]);
+      await c.query(`insert into player_assignments (tenant_id, brand_id, player_id, to_user, team_id, reason, by_user, at) values ($1,$2,$3,$4,$5,'manual',$6,$7)`, [tenantId, brandId, pid, owner, owner === extra[1]!.id ? teamIds[1] : teamIds[0], ownerId, started]);
+      await c.query(`insert into contact_log (tenant_id, brand_id, player_id, user_id, channel, direction, note, at) values ($1,$2,$3,$4,'telefone','saida','Ligacao de reativacao (demo)',$5)`, [tenantId, brandId, pid, owner, new Date(lastDep.getTime() - 6 * 3_600_000)]);
+    }
     let messageId: string | null = null;
     if (!control) {
       const m = await q(
-        `insert into outbound_messages (tenant_id, brand_id, player_id, channel, locale, body_enc, variables_enc, source_type, source_id, bonus_id, is_offer, status, scheduled_for,
+        `insert into outbound_messages (tenant_id, brand_id, player_id, channel, locale, body_enc, variables_enc, source_type, source_id, campaign_id, bonus_id, is_offer, status, scheduled_for,
                 account_id, created_at, sent_at, delivered_at, read_at, replied_at)
-         values ($1,$2,$3,'whatsapp','pt-BR',$4,$5,'campaign',$6,$7,true,$8,$9,$10,$9,$9,$9,$11,$12) returning id`,
+         values ($1,$2,$3,'whatsapp','pt-BR',$4,$5,'campaign',$6,$6,$7,true,$8,$9,$10,$9,$9,$9,$11,$12) returning id`,
         [tenantId, brandId, pid, crypto.encrypt(`Jogador Demo ${i}, faz um tempo que você não aparece. Volte hoje e aproveite 50 giros grátis!`), crypto.encrypt("{}"), campaignId, bonusIds[2],
           i <= 14 ? "lida" : "entregue", started, acc, i <= 14 ? started : null, i <= 5 ? started : null],
       );

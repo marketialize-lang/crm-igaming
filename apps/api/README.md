@@ -52,6 +52,12 @@ pnpm --filter @crm/api seed
 
 Em produção a regra é a mesma: restaure o backup, ou escreva uma migração NOVA que leve o banco ao estado desejado.
 
+### Casa de demonstração: extratos, 提成 e campanha
+
+- **Extratos de influenciadores**: o seed cria os acordos (INF-0001..0004) a partir do 1º dia do mês atual, então o período fica **aberto** e o extrato é uma prévia recalculada a cada pedido sobre os jogadores reais (depois que o simulador roda: FTD, NGR e CPA reais). Só ao **fechar** o período (manual ou automático D+N) o extrato vira snapshot imutável, calculado com os dados daquele instante.
+- **Comissão da equipe (提成)**: as equipes nascem com regra (Conversão 2% e Manutenção 1% dos depósitos), atendentes atribuídos e, para os 20 jogadores `DEMO-xxx`, dono da carteira e ligação registrada antes do depósito, então há atribuições mesmo antes do simulador. Depósitos do simulador sem contato do atendente aparecem como "orgânico".
+- **Campanha concluída**: as mensagens de teste gravam `campaign_id`, enviadas/entregues/lidas coerentes com o público (o relatório conta pelas mensagens registradas).
+
 ## Relógio de demonstração (`DEMO_MODE`)
 
 Para a demo mostrar cards esfriando ao vivo (Quente → Morno → Frio):
