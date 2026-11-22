@@ -1,4 +1,4 @@
-# @crm/api — API do CRM (Fases 1, 2 e 3)
+# @crm/api — API do CRM (Fases 1 a 4)
 
 NestJS 11 + PostgreSQL (Drizzle como executor de SQL; migrações SQL versionadas em `drizzle/`) + Redis/BullMQ + socket.io.
 
@@ -199,6 +199,32 @@ selo    = total depositado (moeda base) ≥ prata 100 / ouro 1.000 / diamante 10
 - **Produção** (`capi-send`, jobId = `<brandId>-<event_id>`): depois do processamento de `cadastro` e `deposito` aceitos, só com Pixel ligado, evento não histórico e atraso ≤ `frescor_minutos`. Depósito leva `depositSeq` (1 = FTD, 2 = 2º…), `amount`/`currency` e `metaValue` na moeda base quando a moeda não é ISO (USDT…). Dados do jogador só em `userEnc` (e-mail, celular E.164, país, nome, IP, user agent, fbp/fbc/fbclid, cadastro); `flags` = `birthYear`, `isMinor`, `selfExcluded`, `consentAds` (`marketing_consent.ads`). O IP passa a ser guardado também criptografado (`ip_enc`) para isso. As supressões são aplicadas pelo serviço com esses dados.
 - **Log** (`capi-events`): upsert por `(brand_id, source_event_id, event_name)`; o status final substitui `retentando`; `enviado` nunca regride; casa de outro tenant é ignorada. Reenvio só de linha `erro` (e se nenhum evento Meta daquele `event_id` já foi aceito), com `reenvio: true` e o mesmo `event_id`.
 - **Saúde** calculada do log: `h24`/`d7` com `enviado`, `erro`, `retentando`, `suprimido{motivo:n}`, `taxaSucesso`, `ultimoErro`.
+
+## Fase 4 — camada de dinheiro (`src/money/`, spec `docs/specs/fase4-camada-de-dinheiro.md`)
+Testes: `test/fase4.test.ts` (um por item da spec; totais conferidos contra SQL independente). Fora de escopo agora: regressão logística, BG/NBD, IA, 质检. Valores em moeda base como string com 2 casas (`"123.45"`); taxas como fração (0.25 = 25%); datas ISO.
+Permissões: `queue.read` (agente), `teams.manage` (gerente), `dashboard.read`, `rg.release` (dono/admin). Tempo real (WS, só gerentes): `alert.harm`, `alert.whale`.
+
+| Rota | Resposta (resumo) |
+|---|---|
+| `GET /queue?userId&day` | `{day,userId,total,treated,treatedPct,sections:[{section 1..7,key,count,open,items:[{id,status,isNew,player{id,name,externalId,phoneMasked,temperature,riskScore},reason{code,args},valueAtStakeBase,predicted90Base,offerAllowed,actions[]}]}]}`. Seções: 1 baleias esfriando/precoce, 2 atrasados, 3 janela 2º depósito, 4 VIP ignora automação, 5 depósito pendente, 6 tarefas vencidas, 7 contato de cuidado (nível 3: nunca `oferta`). Jogador em 1 seção só. `userId` de outro exige `teams.manage` |
+| `GET /queue/overview` (gerente) | filas de todos os atendentes, não tratados, sem responsável |
+| `POST /queue/items/:id/outcome` `{status: contatado\|sem_resposta\|nao_quis\|depositou\|nao_contatar_hoje, note?}` | `{id,status,outcomeAt,attributedTransactionId}`; `depositou` vincula o depósito (409 se não houver) e vira contato válido do 提成 |
+| `POST /queue/items/:id/reassign` `{userId}` (gerente) | item movido |
+| `GET /money/concentration?brandId&days` | `{days,players,totalDepositsBase,totalNgrBase,ngrSource,top10/top50/top100/top1pct:{players,depositos,ngr},curve:[{playersPct,depositsPct}],top50WithAssignee,top50Count,items[100]:{rank,player,depositsBase,ngrBase,temperature,riskScore,assignee}}` |
+| `GET /money/bonus-health?brandId&days` | `{total,byBrand[],byCampaign[],byInfluencer[]:{costBase,grants,ggrBase,costOverGgr,band saudavel\|atencao\|emergencia\|sem_dados},roiByBonus[]:{bonusId,costBase,deposits7dBase,roi,returnMultiple},bonusDependency:{deposits,withBonus,pct},bonusHunters[],bands,goldenRule}` |
+| `GET /money/payments?brandId&hours&days` | `{byHour[]:{hour,method,gateway,approved,refused,approvalRate,volumeBase,avgSeconds},conversion:{firstDeposit,repeatDeposit:{initiated,confirmed,rate,reference}},registrationToFtd,chargeback30d:{pct,band,schemeLimitPct},depositsVsWithdrawals[]:{day,depositsBase,withdrawalsBase,ratio},alerts[]}` |
+| `GET /money/withdrawals?brandId&days` | `{slaHours,vipHours,overall:{paid,medianSeconds,p90Seconds},byBrandMethod[],pending:{count,byAge[],items[]:{transactionId,playerId,method,amountBase,ageSeconds,vip,overSla,overVip}},redeposit7d}` |
+| `GET /money/cohorts?brandId&by=week\|month&base=ftd\|registro&groupBy=brand\|campaign\|influencer&campaign&influencerId&country&from&to` | `{by,base,groupBy,timezone,rows[]:{cohort,group?,players,ftds,d1,d7,d30,d60,d90,eligible{},redeposit30d,valuePerFtdBase}}` (taxa `null` = coorte ainda não elegível) |
+| `GET /money/responsible-gaming` | painel: nível 2/3, ofertas suprimidas, contatos de cuidado |
+| `GET /money/alerts?brandId&kind&open&limit`, `POST /money/alerts/:id/ack` | `{items[]}`; kinds: `baleia_esfriando`, `baleia_precoce`, `risco_dano`, `gateway_caiu`, `queda_aprovacao`, `saque_vip`, `saque_sla`, `bonus_prejuizo`, `cacador_bonus` |
+| `POST /players/:id/rg/release`, `/players/:id/bonus-hunter/release` `{note}` (`rg.release`) | libera risco de dano / caçador (auditado) |
+| `GET /team-commission?period=YYYY-MM&brandId` | `{period,currency,janelaHoras,items[]:{agent,team,rule,depositos,ftds,saques,ajusteSaques,base,valor,atribuidos},organico:{count,totalBase},naoElegivel,status:"previa"}`; agente vê só o próprio |
+| `GET /team-commission/attributions?period&brandId&agentId&result` | `{period,items[]:{transactionId,resultado atendente\|organico\|nao_elegivel,agentId,motivo,player,at,amountBase,isFtd}}` |
+| `PUT /teams/:id/commission-rule` `{rule: {tipo: pct_depositos\|pct_liquido\|fixo_ftd\|escalonado,...}\|null}` | regra da equipe; **`pct` é fração** (`"0.02"` = 2%: US$ 10.000 → US$ 200,00) |
+| `GET /reports/daily?scope=all\|brand\|team\|agent&scopeId&date&locale=pt-BR\|en\|zh-CN` | `{scope,date,timezone,locale,currency,kpis:{deposits,depositCount,ftd,secondDeposits,withdrawals,ngr,registrations:{value,vsYesterdayPct,vsLastWeekPct}},revenueAtRiskBase,movements[],alerts{},agents[],text}` (`text` já no idioma) |
+| `GET/POST /reports/subscriptions`, `DELETE /reports/subscriptions/:id`, `GET /reports/daily/history` | assinatura `{scope,scopeId?,hour(0-23, padrão 9, fuso do destinatário),locale?}`; o worker gera o dia anterior 1x por dia (`ReportsService.generateDue`) e grava no histórico (canal: painel) |
+
+Jogo responsável: 2 sinais em 7 dias = nível 2 (ofertas da régua pausadas); 3+ sinais ou palavra de dano = nível 3 (toda oferta suprimida, inclusive campanha manual; jogador vai só para a seção 7). Baleia precoce: percentis nos 15 primeiros dias (pesos 40/25/20/15, limiar p97 ou 0,75 com população pequena). Alertas rodam no worker (`MoneyService.runChecks`, ≤ 1x/min).
 
 ## Pendências conhecidas
 

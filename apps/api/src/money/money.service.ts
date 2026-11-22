@@ -624,8 +624,8 @@ export class MoneyService {
         )
         select grp, cohort, count(*)::int as players, count(f)::int as ftds,
           ${sql.join([1, 7, 30, 60, 90].map((n) => sql`
-            count(*) filter (where f is not null and fday + ${n} <= today)::int as e${sql.raw(String(n))},
-            count(*) filter (where f is not null and fday + ${n} <= today and next_day is not null and next_day <= fday + ${n})::int as r${sql.raw(String(n))}`), sql`,`)},
+            count(*) filter (where f is not null and fday + ${n}::int <= today)::int as e${sql.raw(String(n))},
+            count(*) filter (where f is not null and fday + ${n}::int <= today and next_day is not null and next_day <= fday + ${n}::int)::int as r${sql.raw(String(n))}`), sql`,`)},
           count(*) filter (where f is not null and f + interval '30 days' <= ${N})::int as e_re30,
           count(*) filter (where f is not null and f + interval '30 days' <= ${N} and dep30 >= 2)::int as r_re30,
           coalesce(sum(value) filter (where f is not null), 0)::float8 as value
