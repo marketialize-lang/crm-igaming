@@ -15,8 +15,16 @@
 #   Mais facil: ./infra/install.sh --scale / --demo / --whatsapp-qr / --trial (grava o .env e liga os perfis certos)
 #
 # Postgres e Redis NAO publicam portas: so a rede interna enxerga.
+#
+# Cada servico recebe SO as variaveis que o codigo dele le (tabela no anexo de docs/INSTALACAO.md).
+# Conferir depois de mudar este arquivo ou o codigo:  node scripts/check-env.mjs
 
 name: crm
+
+# Endurecimento dos conteineres Node e auxiliares: sem capacidades do kernel e sem ganhar privilegios (setuid).
+x-hardening: &hardening
+  security_opt: ["no-new-privileges:true"]
+  cap_drop: [ALL]
 
 x-api-env: &api-env
   NODE_ENV: production
@@ -30,28 +38,33 @@ x-api-env: &api-env
   BASE_CURRENCY: ${BASE_CURRENCY:-USD}
   TRUST_PROXY: "loopback, linklocal, uniquelocal"
   TZ: UTC
+  # Licenca da instalacao do cliente (alternativa ao envio pelo painel). Vazio = enviar pelo painel.
+  LICENSE_KEY: ${LICENSE_KEY:-}
   # Relogio acelerado SO para demonstracao (install.sh --demo liga). Nunca use em producao.
   DEMO_MODE: ${DEMO_MODE:-0}
   DEMO_CLOCK_SPEED: ${DEMO_CLOCK_SPEED:-1}
-  # Teste gratis (perfil saas-trial; install.sh --trial liga). Ver docs/OPERACAO-TRIAL.md
-  TRIAL_MODE: ${TRIAL_MODE:-0}
+  # self_hosted (cliente) | hosted_trial (instancia de TESTE GRATIS do vendedor). install.sh --trial grava
+  # DEPLOYMENT_MODE=hosted_trial junto com TRIAL_MODE=1 (o gateway e o meta-capi leem TRIAL_MODE).
+  DEPLOYMENT_MODE: ${DEPLOYMENT_MODE:-self_hosted}
+  # Unico tenant que ve o painel "Testes gratis" (install.sh --trial cria e grava). Ver docs/OPERACAO-TRIAL.md
+  TRIAL_VENDOR_TENANT_ID: ${TRIAL_VENDOR_TENANT_ID:-}
   TRIAL_DAYS: ${TRIAL_DAYS:-7}
   TRIAL_RETENTION_DAYS: ${TRIAL_RETENTION_DAYS:-7}
   TRIAL_MAX_SIGNUPS_PER_DAY: ${TRIAL_MAX_SIGNUPS_PER_DAY:-50}
+  TRIAL_MAX_USERS: ${TRIAL_MAX_USERS:-5}
+  TRIAL_MAX_PLAYERS: ${TRIAL_MAX_PLAYERS:-20000}
+  TRIAL_MAX_EVENTS_PER_DAY: ${TRIAL_MAX_EVENTS_PER_DAY:-200000}
+  SIGNUP_PER_IP_PER_DAY: ${SIGNUP_PER_IP_PER_DAY:-3}
+  SIGNUP_PER_DOMAIN_PER_DAY: ${SIGNUP_PER_DOMAIN_PER_DAY:-3}
   TRIAL_FEEDER_TOKEN: ${TRIAL_FEEDER_TOKEN:-}
-  # E-mail (codigo de verificacao do teste gratis, alertas). Vazio = sem e-mail.
-  SMTP_HOST: ${SMTP_HOST:-}
-  SMTP_PORT: ${SMTP_PORT:-587}
-  SMTP_SECURE: ${SMTP_SECURE:-0}
-  SMTP_USER: ${SMTP_USER:-}
-  SMTP_PASSWORD: ${SMTP_PASSWORD:-}
-  SMTP_FROM: ${SMTP_FROM:-}
-  # Gateway de WhatsApp (filas no mesmo Redis; saude interna)
-  WA_GATEWAY_INTERNAL_URL: http://whatsapp-gateway:4100
-  GATEWAY_INTERNAL_TOKEN: ${GATEWAY_INTERNAL_TOKEN:-}
-  # Pixel da Meta (filas capi-* no mesmo Redis; saude interna). Ver docs/CONTRATO-META-CAPI.md
-  META_CAPI_INTERNAL_URL: http://meta-capi:4300
-  CAPI_INTERNAL_TOKEN: ${CAPI_INTERNAL_TOKEN:-}
+  # Link "fale conosco" dos e-mails do teste (padrao: o proprio painel)
+  TRIAL_CONTACT: ${TRIAL_CONTACT:-${PUBLIC_BASE_URL:-http://localhost:8080}}
+  # E-mail (codigo de verificacao do teste gratis e lembretes). A API le SMTP_URL e MAIL_FROM.
+  # SMTP_URL: smtp://usuario:senha@host:587?requireTLS=true  ou  smtps://usuario:senha@host:465 (vazio = sem e-mail)
+  SMTP_URL: ${SMTP_URL:-}
+  MAIL_FROM: ${MAIL_FROM:-CRM <no-reply@localhost>}
+  # Destinos permitidos dos links rastreados /r/* (hosts exatos, virgula). O proxy tambem confere.
+  LINK_ALLOWED_DOMAINS: ${LINK_ALLOWED_DOMAINS:-}
 
 services:
   postgres:
@@ -93,6 +106,7 @@ services:
 
   # Roda as migracoes (como dono das tabelas) e termina. A API so sobe depois dele.
   migrate:
+    <<: *hardening
     image: crm-api:${CRM_VERSION:-latest}
     build:
       context: ..
@@ -108,6 +122,7 @@ services:
     restart: "no"
 
   api:
+    <<: *hardening
     image: crm-api:${CRM_VERSION:-latest}
     build:
       context: ..
@@ -126,6 +141,7 @@ services:
   # Opcional (--profile scale): processador de filas separado (eventos, temperatura, agendador).
   # Com ele ligado, a API deve rodar com RUN_WORKERS=0 (install.sh --scale ja grava isso no .env).
   worker:
+    <<: *hardening
     image: crm-api:${CRM_VERSION:-latest}
     build:
       context: ..
@@ -152,6 +168,7 @@ services:
   # Gateway de WhatsApp: fila de envio com as regras obrigatorias (opt-in, opt-out, silencio, limites), Cloud API oficial,
   # simulador (demo/teste gratis) e plugins externos. So /wa/webhooks/meta e publicado (pelo proxy).
   whatsapp-gateway:
+    <<: *hardening
     image: crm-whatsapp-gateway:${CRM_VERSION:-latest}
     build:
       context: ..
@@ -180,6 +197,7 @@ services:
   # Pixel da Meta (Conversions API) por casa: consome capi-send/capi-control e devolve o log em capi-events.
   # Rede "app" porque fala com graph.facebook.com (host fixo no codigo). Sem porta publicada.
   meta-capi:
+    <<: *hardening
     image: crm-meta-capi:${CRM_VERSION:-latest}
     build:
       context: ..
@@ -207,6 +225,7 @@ services:
   # OPCIONAL (--profile whatsapp-qr): conexao por QR Code. Programa separado, licenca GPL-3.0 propria, DESLIGADO por padrao.
   # Viola os termos do WhatsApp e o numero pode ser banido: leia plugins/whatsapp-qr/NOTICE.md. Sem porta publicada.
   whatsapp-qr:
+    <<: *hardening
     image: crm-whatsapp-qr:${CRM_VERSION:-latest}
     build:
       context: ../plugins/whatsapp-qr
@@ -226,12 +245,17 @@ services:
     networks: [app]
 
   web:
+    <<: *hardening
     image: crm-web:${CRM_VERSION:-latest}
     build:
       context: ..
       dockerfile: infra/docker/web.Dockerfile
       args:
         API_INTERNAL_URL: http://api:4000
+        # Contato de vendas mostrado no fim do teste e na tela de licenca (embutidos no build do painel)
+        NEXT_PUBLIC_SALES_WHATSAPP: ${NEXT_PUBLIC_SALES_WHATSAPP:-}
+        NEXT_PUBLIC_SALES_EMAIL: ${NEXT_PUBLIC_SALES_EMAIL:-}
+        NEXT_PUBLIC_SALES_URL: ${NEXT_PUBLIC_SALES_URL:-}
     restart: unless-stopped
     environment:
       API_INTERNAL_URL: http://api:4000
@@ -246,13 +270,18 @@ services:
   proxy:
     image: caddy:2-alpine
     restart: unless-stopped
+    # Gera as regras de /r/* a partir de LINK_ALLOWED_DOMAINS e inicia o Caddy (infra/proxy/entrypoint.sh)
+    entrypoint: ["/bin/sh", "/etc/caddy/entrypoint.sh"]
     environment:
       CRM_PROXY_MODE: ${CRM_PROXY_MODE:-local}
       CRM_DOMAIN: ${CRM_DOMAIN:-}
       ACME_EMAIL: ${ACME_EMAIL:-}
+      LINK_ALLOWED_DOMAINS: ${LINK_ALLOWED_DOMAINS:-}
+      DEPLOYMENT_MODE: ${DEPLOYMENT_MODE:-self_hosted}
     volumes:
       - ./proxy/Caddyfile:/etc/caddy/Caddyfile:ro
       - ./proxy/sites:/etc/caddy/sites:ro
+      - ./proxy/entrypoint.sh:/etc/caddy/entrypoint.sh:ro
       - caddydata:/data
       - caddyconfig:/config
     ports:
@@ -272,6 +301,7 @@ services:
 
   # Cloudflare Tunnel: no painel da Cloudflare, aponte o hostname publico para http://proxy:80
   cloudflared:
+    <<: *hardening
     image: cloudflare/cloudflared:latest
     profiles: [tunnel]
     restart: unless-stopped
@@ -287,6 +317,7 @@ services:
     build:
       context: ./backup
     image: crm-backup:${CRM_VERSION:-latest}
+    <<: *hardening
     profiles: [backup]
     restart: unless-stopped
     environment:
@@ -313,6 +344,7 @@ services:
     networks: [data, app]
 
   simulator:
+    <<: *hardening
     image: crm-simulator:${CRM_VERSION:-latest}
     build:
       context: ..
@@ -331,6 +363,7 @@ services:
   # Tarefa diaria: avisa quem esta perto de expirar, bloqueia quem passou de TRIAL_DAYS e APAGA os dados
   # TRIAL_RETENTION_DAYS depois. Roda uma vez ao subir e todo dia na hora TRIAL_JANITOR_HOUR (UTC).
   trial-janitor:
+    <<: *hardening
     image: crm-api:${CRM_VERSION:-latest}
     build:
       context: ..
@@ -352,6 +385,7 @@ services:
   # Alimentador: cada casa de teste criada com "dados de exemplo" recebe ~30 dias de historico e um fluxo ao vivo.
   # Fala com a API so pela rede interna (/api/v1/internal/*, bloqueado no proxy).
   trial-feeder:
+    <<: *hardening
     image: crm-simulator:${CRM_VERSION:-latest}
     build:
       context: ..

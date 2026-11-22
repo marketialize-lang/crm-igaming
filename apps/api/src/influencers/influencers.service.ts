@@ -7,7 +7,7 @@ import { DbService, arr, one, rows, type Row, type Tx } from "../db/db.service.j
 import { CryptoService } from "../common/crypto.service.js";
 import { AuditService } from "../audit/audit.service.js";
 import { BrandsService } from "../brands/brands.service.js";
-import { LinksService, assertHttpUrl, newLinkCode } from "../links/links.service.js";
+import { LinksService, allowedLinkHosts, assertAllowedTarget, newLinkCode } from "../links/links.service.js";
 import { ApiException, badRequest, forbidden, iso, notFound } from "../common/http.js";
 import { allowedBrand } from "../auth/permissions.js";
 import { now as clockNow } from "../common/clock.js";
@@ -297,7 +297,7 @@ export class InfluencersService {
       const brand = await this.brands.getBrand(tx, inf.brand_id, user);
       const base = b.baseUrl ?? influencerSettingsOf(brand.settings).siteUrl;
       if (!base) throw badRequest("informe baseUrl (ou configure settings.influencers.siteUrl na casa)");
-      const u = new URL(assertHttpUrl(base));
+      const u = new URL(assertAllowedTarget(base, await allowedLinkHosts(tx, inf.brand_id)));
       u.searchParams.set("ref", inf.ref_id);
       u.searchParams.set("sub", b.subId);
       const destination = u.toString();

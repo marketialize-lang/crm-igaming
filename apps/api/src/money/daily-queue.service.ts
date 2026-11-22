@@ -8,7 +8,7 @@ import { RealtimeService } from "../realtime/realtime.service.js";
 import { ApiException, badRequest, forbidden, iso, notFound } from "../common/http.js";
 import { allowedBrand, can } from "../auth/permissions.js";
 import { now as clockNow } from "../common/clock.js";
-import { DAY_MS, DEFAULT_MONEY, localDay, localHour, money2, moneyOf, playerValueSql, userTimezone, UUID } from "./common.js";
+import { DAY_MS, DEFAULT_MONEY, localDay, localHour, money2, moneyOf, userTimezone, UUID, whalesSql } from "./common.js";
 import { ROLE_PERMISSIONS } from "../auth/permissions.js";
 import type { Role } from "@crm/shared";
 
@@ -71,9 +71,7 @@ export class DailyQueueService {
     const brands = (await rows(tx, sql`select id from brands where ${brandIds ? sql`id = any(${arr(brandIds)}::uuid[])` : sql`true`}`)).map((b) => b.id as string);
     const top = new Set<string>();
     if (brands.length) {
-      const pv = await rows(tx, sql`
-        select id from (select v.id, row_number() over (partition by v.brand_id order by v.ngr desc) as rk, v.ngr
-                        from (${playerValueSql(brands, sql`${N} - interval '90 days'`, N)}) v) x where rk <= 50 and ngr > 0`);
+      const pv = await rows(tx, whalesSql(brands, now));
       for (const r of pv) top.add(r.id);
     }
     const ps = await rows(tx, sql`

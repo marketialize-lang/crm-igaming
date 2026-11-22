@@ -128,7 +128,9 @@ export class SignupService {
     // Teto da instancia: testes novos (verificados) nas ultimas 24h.
     const [g] = await this.db.rawRows<{ n: number }>(sql`select count(*)::int as n from signups where verified_at > now() - interval '24 hours'`);
     if ((g?.n ?? 0) >= config.trialMaxSignupsPerDay) throw new ApiException(HttpStatus.TOO_MANY_REQUESTS, "signup_daily_limit", "limite de testes gratis de hoje atingido; tente amanha");
-    const [exists] = await this.db.rawRows(sql`select 1 from auth_user_by_email(${body.email})`);
+    // F3-6: um usuario com este e-mail em OUTRO tenant (ex.: criado por POST /users) nao bloqueia nem e revelado:
+    // o e-mail e unico por tenant. Vale so "1 teste por e-mail" (cadastros verificados).
+    const exists = false;
     // 1 teste por e-mail (inclusive depois de apagado): mesma resposta, o e-mail explica.
     const [used] = exists ? [] : await this.db.rawRows(sql`select 1 from signups where email = ${body.email} and verified_at is not null limit 1`);
     const code = String(randomInt(0, 1_000_000)).padStart(6, "0");
@@ -167,18 +169,21 @@ export class SignupService {
       select * from signups where email = ${b.email} and verified_at is null order by created_at desc limit 1`);
     const invalid = () => new ApiException(HttpStatus.BAD_REQUEST, "invalid_code", "codigo invalido ou expirado");
     if (!s || s.expires_at.getTime() < Date.now()) throw invalid();
-    if (s.attempts >= MAX_ATTEMPTS) throw new ApiException(HttpStatus.TOO_MANY_REQUESTS, "too_many_attempts", "muitas tentativas; peca um novo codigo");
+    // F3-7: a tentativa e CONTADA (atomicamente, com teto) ANTES de comparar o codigo: corridas paralelas nao furam o limite.
+    const [slot] = await this.db.rawRows<{ attempts: number }>(sql`
+      update signups set attempts = attempts + 1 where id = ${s.id} and attempts < ${MAX_ATTEMPTS} returning attempts`);
+    if (!slot) throw new ApiException(HttpStatus.TOO_MANY_REQUESTS, "too_many_attempts", "muitas tentativas; peca um novo codigo");
     const expected = Buffer.from(s.code_hash);
     const given = Buffer.from(sha(s.id + ":" + b.code));
-    if (expected.length !== given.length || !timingSafeEqual(expected, given)) {
-      await this.db.db.execute(sql`update signups set attempts = attempts + 1 where id = ${s.id}`);
-      throw invalid();
-    }
+    if (expected.length !== given.length || !timingSafeEqual(expected, given)) throw invalid();
+    // Codigo certo: consome o cadastro uma vez so (duas verificacoes paralelas com o codigo certo nao criam 2 tenants).
+    const [claim] = await this.db.rawRows(sql`update signups set code_hash = 'usado' where id = ${s.id} and code_hash = ${s.code_hash} returning id`);
+    if (!claim) throw invalid();
     const data = JSON.parse(this.crypto.decrypt(s.data_enc)) as Omit<z.infer<typeof signupSchema>, "password"> & { passwordHash: string; ip: string | null };
-    const [exists] = await this.db.rawRows(sql`select 1 from auth_user_by_email(${data.email})`);
+    const [exists] = await this.db.rawRows(sql`select 1 from signups where email = ${data.email} and verified_at is not null and id <> ${s.id} limit 1`);
     const [g] = await this.db.rawRows<{ n: number }>(sql`select count(*)::int as n from signups where verified_at > now() - interval '24 hours'`);
     if ((g?.n ?? 0) >= config.trialMaxSignupsPerDay) throw new ApiException(HttpStatus.TOO_MANY_REQUESTS, "signup_daily_limit", "limite de testes gratis de hoje atingido; tente amanha");
-    if (exists) throw new ApiException(HttpStatus.CONFLICT, "email_taken", "este e-mail ja tem uma conta; faca login");
+    if (exists) throw new ApiException(HttpStatus.CONFLICT, "email_taken", "este e-mail ja usou o teste gratis; faca login");
 
     const [t] = await this.db.rawRows<{ id: string }>(sql`
       select create_trial_tenant(${data.companyName}, ${data.currency}, ${config.trialDays}, ${config.trialGraceDays}) as id`);

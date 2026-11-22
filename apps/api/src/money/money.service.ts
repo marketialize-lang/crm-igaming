@@ -12,7 +12,7 @@ import type { RecomputeResult } from "../engine/stats.service.js";
 import { evaluateHarm, harmKeywordIn, harmSettingsOf, lastHarmSignalAt, type HarmOutcome } from "./harm.js";
 import { evaluateEarlyWhale } from "./early-whale.js";
 import { DailyQueueService } from "./daily-queue.service.js";
-import { brandScope, DAY_MS, inBrands, moneyOf, money2, playerValueSql, round4, scopeTz, UUID } from "./common.js";
+import { brandScope, DAY_MS, inBrands, moneyOf, money2, playerValueSql, round4, scopeTz, UUID, whalesSql } from "./common.js";
 import type { BrandSettingsExt } from "../brands/brands.service.js";
 
 const HARM_EVENTS = new Set(["deposito", "deposito_falhou", "deposito_iniciado", "saque_cancelado"]);
@@ -104,11 +104,8 @@ export class MoneyService {
   async whaleCooling(tx: Tx, tenantId: string, playerId: string, now: Date): Promise<boolean> {
     const p = await one(tx, sql`select id, brand_id, temperature, risk_score from players where id = ${playerId}`);
     if (!p || !(["morno", "frio", "congelado"].includes(p.temperature) || Number(p.risk_score) > 50)) return false;
-    const N = sql`${now.toISOString()}::timestamptz`;
-    const rank = await one(tx, sql`
-      select rk, ngr from (select v.id, v.ngr, row_number() over (order by v.ngr desc) as rk from (${playerValueSql([p.brand_id], sql`${N} - interval '90 days'`, N)}) v) x
-      where id = ${playerId}`);
-    if (!rank || Number(rank.rk) > 50 || Number(rank.ngr) <= 0) return false;
+    const rank = await one(tx, sql`select rk, ngr from (${whalesSql([p.brand_id], now)}) w where id = ${playerId}`);
+    if (!rank) return false;
     const ins = await one(tx, sql`
       insert into money_alerts (tenant_id, brand_id, kind, dedup_key, player_id, details, at)
       values (${tenantId}, ${p.brand_id}, 'baleia_esfriando', ${`${playerId}:${p.temperature}:${now.toISOString().slice(0, 10)}`}, ${playerId},

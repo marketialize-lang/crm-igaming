@@ -157,8 +157,10 @@ export class TrialService {
 
   private async assertVendor(user: SessionUser) {
     if (config.deploymentMode !== "hosted_trial") throw new ApiException(HttpStatus.NOT_FOUND, "not_found", "disponivel so na instancia de teste hospedada");
+    // F3-1: falha fechada — sem TRIAL_VENDOR_TENANT_ID o painel do vendedor fica desligado para todos.
+    if (!config.trialVendorTenantId) throw new ApiException(HttpStatus.NOT_FOUND, "vendor_panel_disabled", "painel do vendedor desligado (configure TRIAL_VENDOR_TENANT_ID)");
+    if (config.trialVendorTenantId !== user.tenantId) throw new ApiException(HttpStatus.FORBIDDEN, "forbidden", "so o tenant do fornecedor");
     if (user.role !== "owner") throw new ApiException(HttpStatus.FORBIDDEN, "forbidden", "so o dono da instancia");
-    if (config.trialVendorTenantId && config.trialVendorTenantId !== user.tenantId) throw new ApiException(HttpStatus.FORBIDDEN, "forbidden", "so o tenant do fornecedor");
     const [p] = await this.db.rawRows<{ plan: string }>(sql`select * from tenant_plan(${user.tenantId})`);
     if (p?.plan !== "licensed") throw new ApiException(HttpStatus.FORBIDDEN, "forbidden", "so o tenant do fornecedor");
   }

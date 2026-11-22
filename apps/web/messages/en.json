@@ -1430,6 +1430,7 @@
       "resend": "Resend",
       "empty": "Nothing sent yet.",
       "more": "Load more"
-    }
+    },
+    "testNeedsCode": "To test: turn on the Pixel and test mode, enter the test_event_code (Events Manager → Test events) and save."
   }
 }

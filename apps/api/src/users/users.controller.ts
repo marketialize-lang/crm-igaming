@@ -84,8 +84,10 @@ export class UsersService {
     const temp = randomBytes(12).toString("base64url");
     const hash = await hashPassword(temp);
     return this.db.withTenant(user.tenantId, async (tx) => {
-      const exists = await this.db.rawRows(sql`select 1 from auth_user_by_email(${b.email})`);
-      if (exists.length) throw badRequest("e-mail ja cadastrado");
+      // F3-6: unicidade POR TENANT (indice users_tenant_email_uq). E-mail de outro tenant nunca e revelado nem reservado.
+      if (await one(tx, sql`select 1 from users where lower(email) = lower(${b.email})`)) {
+        throw new ApiException(HttpStatus.CONFLICT, "email_unavailable", "nao foi possivel usar este e-mail nesta empresa");
+      }
       // Teste gratis hospedado: limite de usuarios por tenant (docs/OPERACAO-TRIAL.md §4).
       if (config.deploymentMode === "hosted_trial") {
         const [p] = await this.db.rawRows<{ plan: string }>(sql`select plan from tenant_plan(${user.tenantId})`);

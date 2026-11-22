@@ -41,6 +41,21 @@ before(async () => {
 after(async () => ctx?.close());
 
 describe("operacao do teste gratis", () => {
+  test("F3-10: TRIAL_MODE e SMTP_HOST/PORT/USER/PASS sao aceitos; producao hosted_trial exige vendedor e SMTP", async () => {
+    const c = await import("../src/config.js");
+    assert.equal(c.deploymentModeFromEnv({ TRIAL_MODE: "1" }), "hosted_trial");
+    assert.equal(c.deploymentModeFromEnv({ TRIAL_MODE: "true" }), "hosted_trial");
+    assert.equal(c.deploymentModeFromEnv({}), "self_hosted");
+    assert.equal(c.deploymentModeFromEnv({ DEPLOYMENT_MODE: "self_hosted", TRIAL_MODE: "1" }), "self_hosted");
+    assert.equal(c.smtpUrlFromEnv({ SMTP_HOST: "smtp.example", SMTP_PORT: "465", SMTP_USER: "u@x", SMTP_PASS: "p:w" }), "smtps://u%40x:p%3Aw@smtp.example:465");
+    assert.equal(c.smtpUrlFromEnv({ SMTP_HOST: "smtp.example", SMTP_USER: "u", SMTP_PASSWORD: "s" }), "smtp://u:s@smtp.example:587");
+    assert.equal(c.smtpUrlFromEnv({ SMTP_URL: "smtp://a@b:25", SMTP_HOST: "x" }), "smtp://a@b:25");
+    const prod = { ...c.config, isProd: true, deploymentMode: "hosted_trial" as const, mailTransport: "smtp" as const };
+    assert.throws(() => c.assertDeploymentConfig({ ...prod, trialVendorTenantId: "", smtpUrl: "smtp://x:25" }), /TRIAL_VENDOR_TENANT_ID/);
+    assert.throws(() => c.assertDeploymentConfig({ ...prod, trialVendorTenantId: ctx.a.tenantId, smtpUrl: "" }), /SMTP/);
+    c.assertDeploymentConfig({ ...prod, trialVendorTenantId: ctx.a.tenantId, smtpUrl: "smtp://x:25" });
+  });
+
   test("/trial/signup (formato curto) + /trial/verify: casa com moeda/fuso do pais e sessao iniciada", async () => {
     const email = "maria@luckystar.example";
     const s = await post(`/trial/signup`, form(email));
@@ -153,7 +168,22 @@ describe("operacao do teste gratis", () => {
     const feed = (await (await fetch(`${ctx.url}/internal/trial/brands`, { headers: FEED })).json()) as any;
     assert.ok(!feed.brands.some((x: any) => x.brandId === trialA.brandId));
 
-    // Vendedor: so o dono do tenant licenciado
+    // F3-1: sem TRIAL_VENDOR_TENANT_ID o painel fica DESLIGADO para todos (falha fechada).
+    const { config } = await import("../src/config.js");
+    config.trialVendorTenantId = "";
+    const off = await api(ctx.url, vendor, `/vendor/trials`);
+    assert.equal(off.status, 404);
+    assert.equal(off.body.error.code, "vendor_panel_disabled");
+    assert.equal((await api(ctx.url, vendor, `/vendor/trials/leads.csv`)).status, 404);
+    // Tenant licenciado comum (Tenant B) nao e o vendedor: 403 em todas as rotas do painel.
+    config.trialVendorTenantId = ctx.a.tenantId;
+    const ob = ctx.b.users.find((u) => u.role === "owner")!;
+    const other = await login(ctx.url, ob.email, ob.password);
+    assert.equal((await api(ctx.url, other, `/vendor/trials`)).status, 403);
+    assert.equal((await api(ctx.url, other, `/vendor/trials/leads.csv`)).status, 403);
+    assert.equal((await api(ctx.url, other, `/vendor/trials/${trialA.tenantId}/extend`, { method: "POST", body: JSON.stringify({ days: 60 }) })).status, 403);
+    assert.equal((await api(ctx.url, other, `/vendor/trials/${trialA.tenantId}`, { method: "DELETE" })).status, 403);
+    // Vendedor: so o dono do tenant configurado
     assert.equal((await api(ctx.url, trialA.cookie, `/vendor/trials`)).status, 403);
     const list = (await api(ctx.url, vendor, `/vendor/trials`)).body;
     const row = list.find((x: any) => x.tenantId === trialA.tenantId);

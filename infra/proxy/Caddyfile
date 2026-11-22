@@ -3,49 +3,89 @@
 #   https  -> HTTPS automatico (Let's Encrypt) no dominio CRM_DOMAIN; HTTP so redireciona para HTTPS
 #   local  -> HTTP so em 127.0.0.1 (testes por tunel SSH). Nunca exposto na internet.
 # Em nenhum modo o login e servido por HTTP aberto na internet.
+# Iniciado por infra/proxy/entrypoint.sh, que gera /tmp/crm-proxy/links.caddy e define CRM_TRUSTED_PROXIES.
 {
 	admin off
 	email {$ACME_EMAIL:admin@localhost}
 	servers {
-		# Confia nos cabecalhos X-Forwarded-* vindos de proxies da rede interna (cloudflared),
-		# para a API saber que o acesso original foi HTTPS.
-		trusted_proxies static private_ranges
+		# X-Forwarded-* so vale de quem esta na frente do Caddy: o cloudflared (rede interna) no modo tunnel.
+		# Nos modos https/local o entrypoint troca por 127.0.0.1/32 (ninguem forja o IP do cliente).
+		trusted_proxies static {$CRM_TRUSTED_PROXIES:127.0.0.1/32}
+	}
+}
+
+# Cabecalhos de seguranca de TODAS as respostas. Mesmos valores do painel (apps/web/next.config.mjs), para a
+# resposta ser igual venha ela do painel, da API ou do proprio Caddy. "defer" = aplicado por ultimo, por cima
+# do que o servico de tras mandar.
+(security_headers) {
+	header {
+		defer
+		-Server
+		-X-Powered-By
+		-Via
+		X-Content-Type-Options nosniff
+		# "?" = so se a rota nao definiu outra (os links /r/* usam no-referrer)
+		?Referrer-Policy strict-origin-when-cross-origin
+		X-Frame-Options DENY
+		Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()"
+		Cross-Origin-Opener-Policy same-origin
+	}
+}
+
+# Respostas que nao sao paginas (JSON, webhooks, redirecionamentos): politica mais restrita possivel.
+(no_content_csp) {
+	header {
+		defer
+		Content-Security-Policy "default-src 'none'; frame-ancestors 'none'; base-uri 'none'"
+		Cross-Origin-Resource-Policy same-origin
 	}
 }
 
 (crm_routes) {
 	encode zstd gzip
-	header {
-		-Server
-		-X-Powered-By
-		X-Content-Type-Options nosniff
-		Referrer-Policy strict-origin-when-cross-origin
-		X-Frame-Options DENY
-		Permissions-Policy "camera=(), microphone=(), geolocation=()"
-	}
+	import security_headers
+
 	# Rotas INTERNAS da API (teste gratis, alimentador de dados de exemplo, etc.): so a rede interna do Docker.
-	# Nunca saem pela internet, mesmo atras do Tunnel.
+	# Nunca saem pela internet, mesmo atras do Tunnel. (O Caddy normaliza o caminho antes de casar.)
 	@internal path /api/v1/internal /api/v1/internal/*
 	handle @internal {
 		respond 404
 	}
+
 	# Webhook da Cloud API da Meta -> gateway de WhatsApp. SO esta rota do gateway e publica
 	# (configure na Meta: https://SEU_DOMINIO/wa/webhooks/meta). Saude interna e eventos de plugins ficam fechados.
 	@wa_webhook path /wa/webhooks/meta
 	handle @wa_webhook {
-		header Content-Security-Policy "default-src 'none'; frame-ancestors 'none'"
+		import no_content_csp
 		request_body {
 			max_size 1MB
 		}
 		uri strip_prefix /wa
 		reverse_proxy whatsapp-gateway:4100
 	}
+
+	# Links rastreados /r/<codigo> -> API (registra o clique e redireciona). O destino e conferido na API e,
+	# de novo, aqui: 3xx para host fora de LINK_ALLOWED_DOMAINS vira 403 (regras geradas pelo entrypoint).
+	@links path /r/*
+	handle @links {
+		import no_content_csp
+		header {
+			defer
+			Referrer-Policy no-referrer
+			X-Robots-Tag "noindex, nofollow"
+			Cache-Control no-store
+		}
+		reverse_proxy api:4000 {
+			import /tmp/crm-proxy/links.caddy
+		}
+	}
+
 	@api path /api/* /ws /ws/*
 	handle @api {
-		# Respostas da API sao JSON: politica mais restrita possivel.
-		header Content-Security-Policy "default-src 'none'; frame-ancestors 'none'; base-uri 'none'"
+		import no_content_csp
 		reverse_proxy api:4000
 	}
+
 	handle {
 		# O painel (Next.js) define a CSP completa com nonce. Esta e so a rede de seguranca caso ele nao defina
 		# ("?" = so acrescenta se a resposta nao tiver CSP). Nao restringe scripts para nao quebrar o painel.
@@ -54,9 +94,21 @@
 	}
 }
 
+# HSTS: so quando o navegador chega por HTTPS (Tunnel ou HTTPS direto). Mesmo valor do painel (2 anos).
+# Sem "preload": entrar na lista de pre-carga dos navegadores e decisao do dono do dominio (ver CHECKLIST-PRODUCAO).
 (hsts) {
-	# So quando o acesso do navegador e HTTPS (Tunnel ou HTTPS direto). Nunca no modo local (HTTP).
-	header Strict-Transport-Security "max-age=31536000; includeSubDomains"
+	header {
+		defer
+		Strict-Transport-Security "max-age=63072000; includeSubDomains"
+	}
+}
+
+# Modo local (HTTP): o painel manda HSTS por padrao; aqui ele e retirado para nao valer em http://localhost.
+(no_hsts) {
+	header {
+		defer
+		-Strict-Transport-Security
+	}
 }
 
 import /etc/caddy/sites/{$CRM_PROXY_MODE:local}.caddy

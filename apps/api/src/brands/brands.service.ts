@@ -27,6 +27,8 @@ export interface BrandSettingsExt extends BrandSettings {
   teams?: { autoAssign?: boolean };
   /** Influenciadores (Fase 3): troca de vinculo antes do 1o deposito, fechamento D+N, deposito minimo (sinal de fraude), site padrao dos links. */
   influencers?: { allowSwitchBeforeFtd?: boolean; autoCloseDays?: number; minDeposit?: string | null; siteUrl?: string | null };
+  /** F3-5: dominios permitidos dos links curtos. */
+  links?: { allowedDomains?: string[] };
 }
 
 export const DEFAULT_VALUE_TIERS = { prata: 100, ouro: 1000, diamante: 10000 };
@@ -106,6 +108,10 @@ export const settingsPatchSchema = z
       autoCloseDays: z.number().int().min(1).max(28),
       minDeposit: z.string().regex(/^\d{1,14}(\.\d{1,8})?$/).nullable(),
       siteUrl: z.string().url().max(2000).refine((u) => /^https?:\/\//.test(u), "use http(s)://").nullable(),
+    }).partial(),
+    /** F3-5: dominios para onde os links curtos (/r/*) da casa podem levar (subdominios valem). */
+    links: z.object({
+      allowedDomains: z.array(z.string().trim().toLowerCase().regex(/^(?=.{1,253}$)([a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,63}$/, "dominio invalido (ex.: casa.com)")).max(50),
     }).partial(),
   })
   .partial();

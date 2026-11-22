@@ -87,3 +87,17 @@ export function playerValueSql(brandIds: string[], from: SQL, to: SQL) {
 export const round2 = (x: number) => Math.round(x * 100) / 100;
 export const round4 = (x: number) => Math.round(x * 10_000) / 10_000;
 export const money2 = (x: number | string | null | undefined) => Number(x ?? 0).toFixed(2);
+
+/**
+ * Baleias da casa: top 50 por NGR de 90 dias, limitado aos 10% maiores (com NGR > 0) — em casa pequena o top 50 seria todo mundo.
+ * Devolve id, brand_id, ngr, rk (posicao na casa).
+ */
+export function whalesSql(brandIds: string[], now: Date) {
+  const N = sql`${now.toISOString()}::timestamptz`;
+  return sql`
+    select id, brand_id, ngr, rk from (
+      select v.id, v.brand_id, v.ngr, row_number() over (partition by v.brand_id order by v.ngr desc) as rk,
+             count(*) over (partition by v.brand_id) as n
+      from (${playerValueSql(brandIds, sql`${N} - interval '90 days'`, N)}) v where v.ngr > 0
+    ) x where rk <= 50 and rk <= greatest(1, ceil(n * 0.10))`;
+}

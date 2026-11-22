@@ -50,6 +50,8 @@ function PixelForm({ brandId, cfg }: { brandId: string; cfg: MetaPixelConfig }) 
   });
   const [msg, setMsg] = useState<{ ok: boolean; text: string } | null>(null);
   const [busy, setBusy] = useState(false);
+  // A Meta so mostra o teste com test_event_code (sem ele o envio de teste e recusado: sem_codigo_de_teste)
+  const canTest = cfg.configured && cfg.enabled && cfg.modoTeste && !!cfg.testEventCode;
   const needsLegal = f.enabled && !f.exigirConsentimentoAds && !cfg.baseLegalAceite;
 
   async function save(e: React.FormEvent) {
@@ -180,10 +182,10 @@ function PixelForm({ brandId, cfg }: { brandId: string; cfg: MetaPixelConfig }) 
           </div>
           <p className="text-xs text-muted">{t("testText")}</p>
           <div className="flex gap-2">
-            <button type="button" className="btn-ghost flex-1" onClick={() => test("cadastro")} disabled={!cfg.configured}>{t("testReg")}</button>
-            <button type="button" className="btn-ghost flex-1" onClick={() => test("deposito")} disabled={!cfg.configured}>{t("testDep")}</button>
+            <button type="button" className="btn-ghost flex-1" onClick={() => test("cadastro")} disabled={!canTest}>{t("testReg")}</button>
+            <button type="button" className="btn-ghost flex-1" onClick={() => test("deposito")} disabled={!canTest}>{t("testDep")}</button>
           </div>
-          {!cfg.configured && <p className="text-[11px] text-muted">{t("saveFirst")}</p>}
+          {!cfg.configured ? <p className="text-[11px] text-muted">{t("saveFirst")}</p> : !canTest && <p className="text-[11px] text-yellow-200">{t("testNeedsCode")}</p>}
         </div>
         {msg && <p className={cn("rounded-lg border px-3 py-2 text-sm", msg.ok ? "border-emerald-500/40 bg-emerald-500/10 text-emerald-300" : "border-red-500/30 bg-red-500/10 text-red-300")}>{msg.text}</p>}
         <button className="btn-primary w-full py-2.5" disabled={busy}>{busy ? "…" : t("save")}</button>

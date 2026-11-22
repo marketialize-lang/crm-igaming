@@ -17,6 +17,9 @@ else:
 OUT = os.path.join(HERE, "..", "screenshots", "real")
 os.makedirs(OUT, exist_ok=True)
 ONLY_F2 = "--fase2" in sys.argv
+ONLY_F3 = "--fase3" in sys.argv
+F3_OUT = os.path.join(OUT, "fase3")
+os.makedirs(F3_OUT, exist_ok=True)
 F2_OUT = os.path.join(OUT, "fase2")
 os.makedirs(F2_OUT, exist_ok=True)
 F2_PAGES = [
@@ -27,6 +30,43 @@ F2_PAGES = [
     ("testes-gratis", "/trials", None),
 ]
 PAGES = [("dashboard", "/"), ("kanban", "/board"), ("lista", "/board?view=list"), ("integracoes", "/integrations"), ("config", "/settings")]
+
+
+def run_f3(page, device, locale):
+    """Fase 3: influenciadores, acordos, extratos, Pixel, politica do grupo, Kanban por influenciador."""
+    shot = lambda name, full=True: page.screenshot(path=f"{F3_OUT}/{device}-{locale}-{name}.png", full_page=full)
+    # primeira casa do usuario (a Fase 3 trabalha por casa)
+    page.evaluate("fetch('/api/v1/brands').then(r => r.json()).then(b => localStorage.setItem('crm_brand', b[0].id))")
+    page.wait_for_timeout(800)
+    page.goto(BASE + "/influencers"); page.wait_for_timeout(5000); shot("influenciadores-ranking")
+    page.locator("main [role=tab]").nth(1).click(); page.wait_for_timeout(2500); shot("influenciadores-sem-cadastro")
+    page.locator("main [role=tab]").nth(2).click(); page.wait_for_timeout(2500); shot("influenciadores-fraude")
+    page.locator("main [role=tab]").nth(0).click(); page.wait_for_timeout(4000)
+    page.locator("main tbody tr a").first.click(); page.wait_for_timeout(5000); shot("influenciador-pagina")
+    url = page.url
+    page.locator("main section button.btn-primary").nth(1).click(); page.wait_for_timeout(1500); shot("acordo-editor", False)
+    page.keyboard.press("Escape"); page.wait_for_timeout(500)
+    page.locator("main section button.btn-ghost").last.click(); page.wait_for_timeout(4000); shot("extrato-previa", False)
+    page.keyboard.press("Escape")
+    # modulo avancado sem licenca: a resposta de /plan/status vem sem influencers_advanced
+    def no_adv(route):
+        r = route.fetch(); body = r.json(); body["modules"] = [m for m in body.get("modules", []) if m != "influencers_advanced"]
+        route.fulfill(response=r, json=body)
+    page.route("**/api/v1/plan/status", no_adv)
+    page.goto(url); page.wait_for_timeout(5000)
+    page.locator("main section button.btn-primary").nth(1).click(); page.wait_for_timeout(1500); shot("acordo-modulo-bloqueado", False)
+    page.unroute("**/api/v1/plan/status")
+    page.goto(BASE + "/commissions"); page.wait_for_timeout(4000)
+    chips = page.locator("main button.chip")
+    if chips.count() > 1: chips.nth(1).click(); page.wait_for_timeout(4000)
+    shot("extratos")
+    page.locator("main tbody tr").first.click(); page.wait_for_timeout(3000); shot("extrato-pago", False)
+    page.keyboard.press("Escape")
+    inf_id = url.rstrip("/").split("/")[-1].split("?")[0]
+    page.goto(BASE + f"/board?inf={inf_id}"); page.wait_for_timeout(6000); shot("kanban-por-influenciador", False)
+    page.goto(BASE + f"/board?inf={inf_id}&sub=youtube-nov&view=list"); page.wait_for_timeout(4000); shot("lista-por-subid", False)
+    page.goto(BASE + "/settings?tab=pixel"); page.wait_for_timeout(5000); shot("pixel")
+    page.goto(BASE + "/settings?tab=security"); page.wait_for_timeout(3000); shot("seguranca-politica")
 
 
 def run(p, locale, device):
@@ -44,6 +84,10 @@ def run(p, locale, device):
     page.fill("input[type=password]", PASSWORD)
     page.click("form button[type=submit]")
     page.wait_for_url(BASE + "/", timeout=20000)
+    if ONLY_F3:
+        run_f3(page, device, locale)
+        browser.close()
+        return errors
     if ONLY_F2:
         for name, path, action in F2_PAGES:
             page.goto(BASE + path)
@@ -83,6 +127,8 @@ def run(p, locale, device):
 
 with sync_playwright() as p:
     combos = [("desktop", "pt-BR"), ("desktop", "zh-CN"), ("mobile", "pt-BR")]
+    if ONLY_F3:
+        combos = [("desktop", "pt-BR"), ("desktop", "zh-CN"), ("desktop", "en"), ("mobile", "pt-BR")]
     for device, locale in combos:
         errs = run(p, locale, device)
         print(device, locale, "erros:", errs[:8])

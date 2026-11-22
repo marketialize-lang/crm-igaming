@@ -4,12 +4,13 @@ import { RequestMethod } from "@nestjs/common";
 import type { NestExpressApplication } from "@nestjs/platform-express";
 import cookieParser from "cookie-parser";
 import { AppModule } from "./app.module.js";
-import { config } from "./config.js";
+import { assertDeploymentConfig, config } from "./config.js";
 import { RedisIoAdapter } from "./realtime/redis-io.adapter.js";
 import { csrfGuard, jsonBodies } from "./common/http-guards.js";
 
 /** Cria a aplicacao (usado pelo main e pelos testes). */
 export async function createApp(opts: { logger?: boolean } = {}): Promise<NestExpressApplication> {
+  assertDeploymentConfig();
   const app = await NestFactory.create<NestExpressApplication>(AppModule, {
     // Parser proprio (jsonBodies): so JSON, com limite e corpo bruto para o HMAC.
     bodyParser: false,

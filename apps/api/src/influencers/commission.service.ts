@@ -182,17 +182,18 @@ export class CommissionService {
         if (closings.some((c) => c.periodo === q)) continue;
         const { results, infs } = await this.computePeriod(tx, brand, q, now, [...closings]);
         const totals: Record<string, string> = {};
+        const statements: Record<string, unknown>[] = [];
         for (const [infId, r] of results) {
           const snap = closeStatement(r.statement, now.toISOString());
           const inf = infs.get(infId)!;
-          await tx.execute(sql`
-            insert into commission_statements (tenant_id, brand_id, influencer_id, period, number, currency, total, snapshot, next_state, hash, closed_at, history)
-            values (${tenantId}, ${brandId}, ${infId}, ${q}, ${`${q}-${inf.ref_id}`}, ${r.statement.moeda}, ${r.statement.resumo.total}::numeric,
-                    ${JSON.stringify(r.statement)}::jsonb, ${JSON.stringify(r.next)}::jsonb, ${snap.hash}, ${now},
-                    ${JSON.stringify([{ at: now.toISOString(), to: "pendente", by: user?.id ?? null, byName: user?.name ?? "sistema", comment: opts.auto ? "fechamento automatico" : "fechamento" }])}::jsonb)`);
+          statements.push({
+            influencerId: infId, number: `${q}-${inf.ref_id}`, currency: r.statement.moeda, total: r.statement.resumo.total,
+            snapshot: r.statement, nextState: r.next, hash: snap.hash, byName: user?.name ?? "sistema",
+          });
           totals[r.statement.moeda] = (Number(totals[r.statement.moeda] ?? 0) + Number(r.statement.resumo.total)).toFixed(2);
         }
-        await tx.execute(sql`insert into commission_periods (tenant_id, brand_id, period, closed_at, closed_by, auto) values (${tenantId}, ${brandId}, ${q}, ${now}, ${user?.id ?? null}, ${!!opts.auto})`);
+        // F3-3: o crm_app nao insere extratos/periodos; so a funcao dedicada (confere tenant, casa e ordem dos periodos).
+        await tx.execute(sql`select close_commission_period(${brandId}::uuid, ${q}, ${now}::timestamptz, ${user?.id ?? null}::uuid, ${!!opts.auto}, ${JSON.stringify(statements)}::jsonb)`);
         closings.push({ periodo: q, fechadoEm: now.toISOString() });
         closed.push({ period: q, statements: results.size, total: totals });
       }
@@ -394,44 +395,50 @@ export class CommissionService {
 
   // ------------------------------------------------------------------ status: pendente -> aprovado -> pago ; contestado
 
-  private async transition(user: SessionUser, id: string, from: string[], to: string, patch: (tx: Tx, s: Row, at: Date) => Promise<void>, details: Record<string, unknown>, ip?: string): Promise<CommissionStatement> {
+  /**
+   * F3-2: transicao ATOMICA — um unico UPDATE condicionado ao status de origem (corridas paralelas: so uma vence, as outras 409).
+   * O gatilho do banco confere a maquina de estados, o historico e o pagamento (F3-3).
+   */
+  private async transition(user: SessionUser, id: string, from: string[], to: string, set: (at: Date) => ReturnType<typeof sql>, details: Record<string, unknown>, ip?: string): Promise<CommissionStatement> {
     return this.db.withTenant(user.tenantId, async (tx) => {
       const s = await this.loadStatement(tx, user, id);
-      await tx.execute(sql`select 1 from commission_statements where id = ${id} for update`);
-      if (!from.includes(s.status)) throw new ApiException(HttpStatus.CONFLICT, "invalid_status", `extrato em "${s.status}" nao pode ir para "${to}"`);
       const at = clockNow();
-      const entry = { at: at.toISOString(), from: s.status, to, by: user.id, byName: user.name, ...(details.comment ? { comment: details.comment } : {}) };
-      await tx.execute(sql`update commission_statements set status = ${to}, history = history || ${JSON.stringify([entry])}::jsonb, updated_at = now() where id = ${id}`);
-      await patch(tx, s, at);
-      await this.audit.log(tx, user.tenantId, user, `commission.statement_${to}`, { type: "commission_statement", id }, { number: s.number, from: s.status, ...details }, ip);
+      const entry = { at: at.toISOString(), to, by: user.id, byName: user.name, ...(details.comment ? { comment: details.comment } : {}) };
+      const done = await one(tx, sql`
+        update commission_statements set status = ${to},
+               history = history || jsonb_build_array(${JSON.stringify(entry)}::jsonb || jsonb_build_object('from', status)),
+               ${set(at)}, updated_at = now()
+        where id = ${id} and status = any(${arr(from)}::text[])
+        returning id, number`);
+      if (!done) {
+        const cur = await one(tx, sql`select status from commission_statements where id = ${id}`);
+        throw new ApiException(HttpStatus.CONFLICT, "invalid_status", `extrato em "${cur?.status ?? s.status}" nao pode ir para "${to}"`);
+      }
+      await this.audit.log(tx, user.tenantId, user, `commission.statement_${to}`, { type: "commission_statement", id }, { number: s.number, from, ...details }, ip);
       const fresh = await this.loadStatement(tx, user, id);
       return this.statementView(fresh, {});
     });
   }
 
   approve(user: SessionUser, id: string, ip?: string) {
-    return this.transition(user, id, ["pendente"], "aprovado", async (tx, _s, at) => {
-      await tx.execute(sql`update commission_statements set approved_at = ${at}, approved_by = ${user.id} where id = ${id}`);
-    }, {}, ip);
+    return this.transition(user, id, ["pendente"], "aprovado", (at) => sql`approved_at = ${at}, approved_by = ${user.id}`, {}, ip);
   }
 
   pay(user: SessionUser, id: string, b: z.infer<typeof paySchema>, ip?: string) {
-    return this.transition(user, id, ["aprovado"], "pago", async (tx, s, at) => {
+    return this.transition(user, id, ["aprovado"], "pago", (at) => {
       const paidAt = b.paidAt ? new Date(b.paidAt) : at;
-      const payment = { amount: b.amount ?? Number(s.total).toFixed(2), currency: s.currency, method: b.method, reference: b.reference, attachmentUrl: b.attachmentUrl ?? null, paidAt: paidAt.toISOString(), by: user.id };
-      await tx.execute(sql`update commission_statements set paid_at = ${paidAt}, payment = ${JSON.stringify(payment)}::jsonb where id = ${id}`);
+      return sql`paid_at = ${paidAt}, payment = jsonb_build_object('amount', coalesce(${b.amount ?? null}::text, to_char(total, 'FM999999999999990.00')), 'currency', currency,
+                 'method', ${b.method}::text, 'reference', ${b.reference}::text, 'attachmentUrl', ${b.attachmentUrl ?? null}::text, 'paidAt', ${paidAt.toISOString()}::text, 'by', ${user.id}::text)`;
     }, { method: b.method, reference: b.reference, amount: b.amount ?? null }, ip);
   }
 
   contest(user: SessionUser, id: string, comment: string, ip?: string) {
-    return this.transition(user, id, ["pendente", "aprovado"], "contestado", async (tx) => {
-      await tx.execute(sql`update commission_statements set approved_at = null, approved_by = null where id = ${id}`);
-    }, { comment }, ip);
+    return this.transition(user, id, ["pendente", "aprovado"], "contestado", () => sql`approved_at = null, approved_by = null`, { comment }, ip);
   }
 
   /** Resposta a contestacao: volta para pendente (nova revisao). */
   resolve(user: SessionUser, id: string, comment: string, ip?: string) {
-    return this.transition(user, id, ["contestado"], "pendente", async () => undefined, { comment }, ip);
+    return this.transition(user, id, ["contestado"], "pendente", () => sql`approved_at = approved_at`, { comment }, ip);
   }
 
   // ------------------------------------------------------------------ CSV

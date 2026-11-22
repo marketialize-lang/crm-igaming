@@ -1,5 +1,8 @@
 # Modo HTTPS direto: certificado automatico para o dominio. A porta 80 so redireciona para HTTPS.
+# Sem Cloudflare na frente: cabecalhos CF-* que chegarem sao forjados pelo cliente e sao descartados.
 {$CRM_DOMAIN} {
+	request_header -CF-IPCountry
+	request_header -CF-Connecting-IP
 	import hsts
 	import crm_routes
 }

@@ -10,7 +10,9 @@ import { parseBody } from "../common/http.js";
 import { config } from "../config.js";
 
 const loginSchema = z.object({ email: z.string().email().max(254), password: z.string().min(1).max(200), totp: z.string().max(20).optional() });
-const codeSchema = z.object({ code: z.string().min(6).max(20) });
+const codeSchema = z.object({ code: z.string().min(6).max(20), password: z.string().min(1).max(200).optional() });
+/** F3-8: com 2FA ja ligado, trocar exige senha + codigo atual. */
+const setup2faSchema = z.object({ password: z.string().min(1).max(200).optional(), code: z.string().min(6).max(20).optional() }).default({});
 const disable2faSchema = z.object({ password: z.string().min(1).max(200), code: z.string().min(6).max(20) });
 const meSchema = z.object({ locale: z.enum(LOCALES).optional(), name: z.string().min(1).max(120).optional() });
 const passwordSchema = z.object({ currentPassword: z.string().min(1).max(200), newPassword: z.string().min(10).max(200) });
@@ -62,14 +64,15 @@ export class AuthController {
   /** 2FA (TOTP): gera segredo + URL otpauth:// (o painel mostra o QR). */
   @Post("2fa/setup")
   @HttpCode(200)
-  setup2fa(@CurrentUser() user: SessionUser) {
-    return this.auth.setup2fa(user);
+  setup2fa(@Req() req: AuthedRequest, @Body() body: unknown) {
+    return this.auth.setup2fa(req.user, parseBody(setup2faSchema, body ?? {}), req.ip);
   }
 
   @Post("2fa/enable")
   @HttpCode(200)
   enable2fa(@Req() req: AuthedRequest, @Body() body: unknown) {
-    return this.auth.enable2fa(req.user, parseBody(codeSchema, body).code, req.ip);
+    const b = parseBody(codeSchema, body);
+    return this.auth.enable2fa(req.user, b.code, req.ip, req.sessionId, b.password);
   }
 
   @Post("2fa/disable")

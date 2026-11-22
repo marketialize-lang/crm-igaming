@@ -1430,6 +1430,7 @@
       "resend": "Reenviar",
       "empty": "Nenhum envio ainda.",
       "more": "Carregar mais"
-    }
+    },
+    "testNeedsCode": "Para testar: ligue o Pixel e o modo teste, informe o test_event_code (Gerenciador de Eventos → Eventos de teste) e salve."
   }
 }
