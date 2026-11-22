@@ -197,7 +197,7 @@ export interface DashboardSummary {
 
 /** Mensagens do WebSocket /ws (servidor -> painel). */
 export type WsServerMessage =
-  | { type: "player.updated"; card: PlayerCard; from: Temperature | null; to: Temperature }
+  | { type: "player.updated"; card: PlayerCard; from: Temperature | null; to: Temperature; depositConfirmed?: boolean; eventType?: string }
   | { type: "player.created"; card: PlayerCard }
   | { type: "metrics.updated"; brandId: string }
   | { type: "event.ingested"; brandId: string; eventType: string; status: "accepted" | "duplicate" | "rejected" }

@@ -21,6 +21,8 @@ export function LiveFeed({ limit = 7 }: { limit?: number }) {
     <ul className="space-y-2">
       {items.map(({ id, at, msg }) => {
         if (msg.type !== "player.updated" && msg.type !== "player.created") return null;
+        // Só mostra "Depositou" quando a API confirma um depósito (evita "total 0" em mudanças de temperatura).
+        if (msg.type === "player.updated" && msg.depositConfirmed === false) return null;
         const c = msg.card;
         const brand = brands.find((b) => b.id === c.brandId)?.name ?? "";
         const secs = Math.round((Date.now() - at) / 1000);

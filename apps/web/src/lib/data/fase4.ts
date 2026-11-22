@@ -33,8 +33,13 @@ export interface DailyQueue {
 
 export interface TopStat {
   players: number;
+  /** Fração 0–1 do total de depósitos. */
   depositos: string;
+  /** Fração 0–1 do NGR total. */
   ngr: string;
+  /** Valores em dinheiro (moeda base). */
+  depositosBase?: string;
+  ngrBase?: string;
 }
 export interface Concentration {
   days: number;

@@ -67,10 +67,10 @@ export function ConcentrationTab({ brandId }: { brandId?: string }) {
               <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
                 {([10, 50, 100] as const).map((n) => (
                   <button key={n} onClick={() => setTop(n)} className={cn("text-left", top === n && "rounded-card ring-1 ring-accent")}>
-                    <Stat label={t("top", { n })} value={tot > 0 ? fmt.pct(Number(stats[n].depositos) / tot, 0) : "—"} sub={t("ofDeposits", { v: fmt.money(stats[n].depositos, true) })} accent={top === n} className="h-full" />
+                    <Stat label={t("top", { n })} value={tot > 0 ? fmt.pct(Number(stats[n].depositos), 0) : "—"} sub={t("ofDeposits", { v: fmt.money(stats[n].depositosBase ?? "0", true) })} accent={top === n} className="h-full" />
                   </button>
                 ))}
-                <Stat label={t("top1pct")} value={tot > 0 ? fmt.pct(Number(d.top1pct.depositos) / tot, 0) : "—"} sub={t("players", { n: d.top1pct.players })} />
+                <Stat label={t("top1pct")} value={tot > 0 ? fmt.pct(Number(d.top1pct.depositos), 0) : "—"} sub={t("players", { n: d.top1pct.players })} />
               </div>
               <div className="grid gap-5 xl:grid-cols-[1fr_1.4fr]">
                 <div className="card p-4">
