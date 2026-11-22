@@ -1,4 +1,5 @@
 import { Injectable } from "@nestjs/common";
+import type { WsServerMessage } from "@crm/shared";
 import { now as clockNow } from "../common/clock.js";
 import { arr } from "../db/db.service.js";
 import { sql, type SQL } from "drizzle-orm";
@@ -350,14 +351,14 @@ export class PlayersService {
   }
 
   /** Envia o card atualizado ao painel (depois do commit). */
-  async publishPlayer(tenantId: string, playerId: string, created: boolean, rc: RecomputeResult | null): Promise<void> {
+  async publishPlayer(tenantId: string, playerId: string, created: boolean, rc: RecomputeResult | null, trigger?: { eventType?: string; depositConfirmed?: boolean }): Promise<void> {
     const card = await this.db.withTenant(tenantId, async (tx) => {
       const r = await one(tx, sql`select ${CARD_COLUMNS} from ${CARD_FROM} where p.id = ${playerId}`);
       return r ? rowToCard(r) : null;
     });
     if (!card) return;
     if (created) this.realtime.emit(tenantId, card.brandId, { type: "player.created", card });
-    else this.realtime.emit(tenantId, card.brandId, { type: "player.updated", card, from: rc?.from ?? card.temperature, to: card.temperature });
+    else this.realtime.emit(tenantId, card.brandId, { type: "player.updated", card, from: rc?.from ?? card.temperature, to: card.temperature, ...(trigger ?? {}) } as WsServerMessage);
     this.realtime.metricsChanged(tenantId, card.brandId);
   }
 }

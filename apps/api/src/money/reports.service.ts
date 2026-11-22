@@ -54,7 +54,8 @@ const T: Record<Locale, Record<string, string>> = {
   },
 };
 
-const pct = (cur: number, prev: number): number | null => (prev ? Math.round(((cur - prev) / prev) * 1000) / 10 : null);
+/** Variacao % so com base positiva (base zero/negativa e valor negativo nao tem leitura percentual: null). */
+export const pct = (cur: number, prev: number): number | null => (prev > 0 && cur >= 0 ? Math.round(((cur - prev) / prev) * 1000) / 10 : null);
 const fmtPct = (v: number | null) => (v === null ? "—" : `${v > 0 ? "+" : ""}${v}%`);
 
 /**
@@ -208,8 +209,11 @@ export class ReportsService {
   }
 
   /** GET /reports/daily (sob demanda; nao grava). */
-  async daily(user: SessionUser, q: { scope?: string; scopeId?: string; date?: string; locale?: string }) {
-    const scope = (q.scope ?? "all") as ReportScope;
+  async daily(user: SessionUser, q: { scope?: string; scopeId?: string; brandId?: string; date?: string; locale?: string }) {
+    // brandId (casa selecionada no painel) sem escopo explicito de equipe/atendente => relatorio da casa, nunca "todas as casas".
+    const brandSel = q.brandId && q.brandId !== "all" && (!q.scope || q.scope === "all" || q.scope === "brand") ? q.brandId : null;
+    const scope = (brandSel ? "brand" : q.scope ?? "all") as ReportScope;
+    if (brandSel) q = { ...q, scopeId: brandSel };
     if (!REPORT_SCOPES.includes(scope)) throw badRequest("escopo invalido (all|brand|team|agent)");
     if (q.scopeId && !UUID.test(q.scopeId)) throw badRequest("scopeId invalido");
     if (q.date && !/^\d{4}-\d{2}-\d{2}$/.test(q.date)) throw badRequest("data invalida (YYYY-MM-DD)");

@@ -8,6 +8,7 @@ import { CryptoService } from "../common/crypto.service.js";
 import { hashPassword } from "../auth/auth.service.js";
 import { defaultSettings, slugify } from "../brands/brands.service.js";
 import { SEED_RATES_USD } from "../fx/fx.controller.js";
+import { seedDemoContent } from "./seed-demo.js";
 
 export interface SeedOutput {
   tenantId: string;
@@ -29,7 +30,7 @@ const DEMO_BRANDS = [
  */
 export async function seed(
   ownerUrl = config.databaseOwnerUrl,
-  opts: { quiet?: boolean; writeFile?: boolean; tenantName?: string; emailDomain?: string; brands?: typeof DEMO_BRANDS } = {},
+  opts: { quiet?: boolean; writeFile?: boolean; tenantName?: string; emailDomain?: string; brands?: typeof DEMO_BRANDS; /** Fases 2 e 3 preenchidas na 1a casa (CLI liga por padrao; testes nao). */ demo?: boolean } = {},
 ): Promise<SeedOutput> {
   if (!ownerUrl) throw new Error("DATABASE_OWNER_URL e obrigatoria para o seed");
   // A1 / B-7: em producao o seed (que imprime senhas e segredos) so roda em modo demonstracao.
@@ -101,6 +102,10 @@ export async function seed(
       );
       brands.push({ id: brandId, name: b.name, currency: b.currency, timezone: b.timezone, country: b.country, publicKey, secret });
     }
+    if (opts.demo && brands[0]) {
+      const d = await seedDemoContent(client, { tenantId, brandId: brands[0].id, ownerId: userIds[0]!, agentId: userIds[1]!, emailDomain: domain, crypto });
+      users.push(...d.extraUsers.map((u) => ({ name: u.email, ...u })));
+    }
     await client.query(
       `insert into audit_log (tenant_id, user_name, action, details) values ($1, 'seed', 'seed.demo', '{}'::jsonb)`,
       [tenantId],
@@ -141,7 +146,7 @@ export async function seed(
 }
 
 if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
-  seed().catch((e) => {
+  seed(undefined, { demo: process.env.SEED_DEMO !== "0" }).catch((e) => {
     console.error(e);
     process.exit(1);
   });

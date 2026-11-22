@@ -140,7 +140,7 @@ export class MoneyController {
   @Get("reports/daily")
   @RequirePermission("dashboard.read")
   daily(@CurrentUser() u: SessionUser, @Query() q: Record<string, unknown>) {
-    return this.reports.daily(u, { scope: str(q.scope), scopeId: str(q.scopeId), date: str(q.date), locale: str(q.locale) });
+    return this.reports.daily(u, { scope: str(q.scope), scopeId: str(q.scopeId), brandId: str(q.brandId), date: str(q.date), locale: str(q.locale) });
   }
 
   @Get("reports/daily/history")

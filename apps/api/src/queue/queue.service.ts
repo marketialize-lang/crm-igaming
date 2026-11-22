@@ -156,7 +156,11 @@ export class QueueService implements OnModuleInit, OnModuleDestroy {
 
   async afterProcess(out: ProcessOutcome) {
     if (!out.playerId) return;
-    await this.players.publishPlayer(out.tenantId, out.playerId, out.created, out.recompute);
+    await this.players.publishPlayer(out.tenantId, out.playerId, out.created, out.recompute, {
+      eventType: out.eventType,
+      // so "Depositou" quando houve deposito CONFIRMADO neste processamento (iniciado/falhou nao conta); o total vem do card ja gravado.
+      depositConfirmed: (out.events ?? []).some((e) => e.type === "deposito"),
+    });
     if (out.recompute?.nextEvalAt) await this.scheduleEval(out.tenantId, out.playerId, out.recompute.nextEvalAt);
     // Equipes (roleta no cadastro, passagem no 1o deposito) e reguas: falha aqui nunca desfaz o evento ja processado.
     const firstDeposit = !!out.recompute && out.recompute.depositCountBefore === 0 && out.recompute.depositCount >= 1;

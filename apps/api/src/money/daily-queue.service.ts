@@ -61,8 +61,11 @@ export class DailyQueueService {
 
   /** Candidatos de um usuario (carteira = players.assignee_id; tarefas = player_tasks.assignee_id). */
   async candidates(tx: Tx, userId: string, now: Date, onlyPlayer?: string): Promise<Candidate[]> {
-    const u = await one(tx, sql`select brand_ids from users where id = ${userId} and active`);
+    const u = await one(tx, sql`select brand_ids, role from users where id = ${userId} and active`);
     if (!u) return [];
+    // Dono/gerente (teams.manage) nao tem carteira propria: a fila dele cobre tambem os jogadores sem responsavel.
+    const manager = (ROLE_PERMISSIONS[u.role as Role] ?? []).includes("teams.manage");
+    const ownerCond = manager ? sql`(p.assignee_id = ${userId} or p.assignee_id is null)` : sql`p.assignee_id = ${userId}`;
     const brandIds: string[] | null = u.brand_ids ?? null;
     const brandCond = brandIds ? sql`p.brand_id = any(${arr(brandIds)}::uuid[])` : sql`true`;
     const playerCond = onlyPlayer ? sql`p.id = ${onlyPlayer}` : sql`true`;
@@ -89,10 +92,10 @@ export class DailyQueueService {
                 and t.first_seen_at > ${N} - interval '24 hours'
                 and not exists (select 1 from transactions c where c.player_id = p.id and c.kind = 'deposit' and c.status = 'confirmado' and c.occurred_at >= t.first_seen_at))::int as pending_n
       from players p
-      where p.assignee_id = ${userId} and ${brandCond} and ${playerCond} and not p.self_excluded`);
+      where ${ownerCond} and ${brandCond} and ${playerCond} and not p.self_excluded`);
     // VIP que ignora a automacao: 3 mensagens automaticas seguidas sem resposta nem deposito em 7 dias.
     await this.refreshIgnoresAutomation(tx, ps.filter((p) => p.value_tier === "ouro" || p.value_tier === "diamante" || p.early_whale_at), now);
-    const ign = new Set((await rows(tx, sql`select id from players where assignee_id = ${userId} and ignores_automation_at is not null`)).map((r) => r.id));
+    const ign = new Set((await rows(tx, sql`select id from players p where ${ownerCond} and ignores_automation_at is not null`)).map((r) => r.id));
     const tasks = await rows(tx, sql`
       select t.player_id, p.brand_id, count(*)::int as n, min(t.due_at) as due, p.revenue_at_risk_base::float8 as risk_base, p.rg_level,
              p.rg_hold_until, p.bonus_hunter, p.self_excluded
@@ -374,6 +377,7 @@ export class DailyQueueService {
     if (!force && Date.now() - this.lastDue < 60_000) return 0;
     this.lastDue = Date.now();
     const roles = (Object.entries(ROLE_PERMISSIONS) as [Role, string[]][]).filter(([, p]) => p.includes("queue.read")).map(([r]) => r);
+    const managerRoles = roles.filter((r) => ROLE_PERMISSIONS[r].includes("teams.manage"));
     const tenants = await this.db.rawRows<{ id: string }>(sql`select id from scheduler_tenant_ids()`);
     let n = 0;
     const now = clockNow();
@@ -381,7 +385,7 @@ export class DailyQueueService {
       await this.db.withTenant(t.id, async (tx) => {
         const users = await rows(tx, sql`
           select u.id from users u where u.active and u.role = any(${arr(roles)}::text[])
-            and exists (select 1 from players p where p.assignee_id = u.id)`);
+            and (exists (select 1 from players p where p.assignee_id = u.id) or u.role = any(${arr(managerRoles)}::text[]))`);
         for (const u of users) {
           const tz = await userTimezone(tx, u.id);
           const day = localDay(now, tz);

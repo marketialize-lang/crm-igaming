@@ -45,6 +45,24 @@ export function pcont(sorted: number[], p: number): number | null {
  * esfriando, saude do bonus e cacador de bonus, monitor de pagamentos, SLA de saque e cohort de retencao.
  * Os ganchos (`onProcessed`, `onReevaluated`, `onInbound`) rodam depois do evento ja processado: falha aqui nunca o desfaz.
  */
+/** Codigo + parametros do alerta para o painel traduzir (sem texto tecnico cru). */
+export function alertCode(a: Row): { code: string; params: Record<string, string | number | boolean> } {
+  const d = (a.details ?? {}) as Record<string, any>;
+  const hoursBetween = (from: unknown) => (from ? Math.max(0, Math.round(((new Date(a.at).getTime() - new Date(from as string).getTime()) / 3_600_000) * 10) / 10) : 0);
+  switch (a.kind) {
+    case "baleia_esfriando": return { code: "whale_cooling", params: { hours: hoursBetween(a.p_last_dep), temperature: d.temperature ?? "", rank: d.rank ?? 0, ngr90: d.ngr90 ?? "0.00" } };
+    case "baleia_precoce": return { code: "whale_early", params: { hours: hoursBetween(a.p_created), score: d.score ?? 0, scope: d.escopo ?? "", population: d.populacao ?? 0 } };
+    case "risco_dano": return { code: "harm_risk", params: { level: d.level ?? 0 } };
+    case "gateway_caiu": return { code: "gateway_down", params: { gateway: d.gateway ?? "" } };
+    case "queda_aprovacao": return { code: "approval_drop", params: { gateway: d.gateway ?? "", rate: Math.round((d.approvalRate ?? 0) * 1000) / 10, expected: Math.round((d.sameHour7d ?? 0) * 1000) / 10 } };
+    case "saque_vip": return { code: "vip_withdrawal_late", params: { hours: d.hours ?? 0 } };
+    case "saque_sla": return { code: "withdrawal_sla", params: { hours: d.hours ?? 0 } };
+    case "bonus_prejuizo": return { code: "bonus_loss", params: { bonus: a.bonus_name ?? "", grants: d.grants ?? 0, returnMultiple: d.returnMultiple ?? 0 } };
+    case "cacador_bonus": return { code: "bonus_hunter", params: {} };
+    default: return { code: String(a.kind), params: {} };
+  }
+}
+
 @Injectable()
 export class MoneyService {
   private readonly log = new Logger("Money");
@@ -212,13 +230,18 @@ export class MoneyService {
       const byNgr = [...v].sort((a, b) => b.ngr - a.ngr);
       const share = (list: Row[], n: number, key: "dep" | "ngr", tot: number) => (tot > 0 ? round4(list.slice(0, n).reduce((a, r) => a + Math.max(0, Number(r[key])), 0) / tot) : null);
       const onePct = Math.max(1, Math.ceil(v.length / 100));
-      const tops = (n: number) => ({ players: Math.min(n, v.length), depositos: share(byDep, n, "dep", totDep), ngr: share(byNgr, n, "ngr", totNgr) });
-      // Curva acumulada: % dos jogadores (por deposito) x % dos depositos.
+      const sumOf = (list: Row[], n: number, key: "dep" | "ngr") => list.slice(0, n).reduce((a, r) => a + Math.max(0, Number(r[key])), 0);
+      // `depositos` e `ngr` sao FRACOES (0..1) do total; `depositosBase` e `ngrBase` sao os valores em moeda base.
+      const tops = (n: number) => ({
+        players: Math.min(n, v.length), depositos: share(byDep, n, "dep", totDep), ngr: share(byNgr, n, "ngr", totNgr),
+        depositosBase: money2(sumOf(byDep, n, "dep")), ngrBase: money2(sumOf(byNgr, n, "ngr")),
+      });
+      // Curva acumulada (fracoes 0..1): parcela dos jogadores (por deposito) x parcela dos depositos.
       const curve: { playersPct: number; depositsPct: number }[] = [];
       let acc = 0;
       byDep.forEach((r, i) => {
         acc += Number(r.dep);
-        const pp = Math.round(((i + 1) / byDep.length) * 100);
+        const pp = Math.round(((i + 1) / byDep.length) * 100) / 100;
         if (!curve.length || curve[curve.length - 1]!.playersPct !== pp) curve.push({ playersPct: pp, depositsPct: totDep > 0 ? round4(acc / totDep) : 0 });
         else curve[curve.length - 1]!.depositsPct = totDep > 0 ? round4(acc / totDep) : 0;
       });
@@ -544,12 +567,14 @@ export class MoneyService {
     return this.db.withTenant(user.tenantId, async (tx) => {
       const { ids } = await brandScope(tx, user, q.brandId);
       const r = await rows(tx, sql`
-        select a.*, p.external_id, p.phone_last4 from money_alerts a left join players p on p.id = a.player_id
+        select a.*, p.external_id, p.phone_last4, p.created_at as p_created, p.last_deposit_at as p_last_dep,
+               (select c.name from bonus_catalog c where a.details->>'bonusId' ~ '^[0-9a-f-]{36}$' and c.id = (a.details->>'bonusId')::uuid) as bonus_name
+        from money_alerts a left join players p on p.id = a.player_id
         where ${inBrands(sql`a.brand_id`, ids)} ${q.kind ? sql`and a.kind = ${q.kind}` : sql``} ${q.open === "1" ? sql`and a.ack_at is null` : sql``}
         order by a.at desc limit ${limit}`);
       return {
         items: r.map((a) => ({
-          id: String(a.id), brandId: a.brand_id, kind: a.kind, at: iso(a.at), ackAt: iso(a.ack_at), details: a.details,
+          id: String(a.id), brandId: a.brand_id, kind: a.kind, at: iso(a.at), ackAt: iso(a.ack_at), details: a.details, ...alertCode(a),
           player: a.player_id ? { id: a.player_id, externalId: a.external_id, phoneMasked: a.phone_last4 ? `••••${a.phone_last4}` : null } : null,
         })),
       };

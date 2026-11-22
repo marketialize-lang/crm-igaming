@@ -32,6 +32,26 @@ Todas rodam a partir de `apps/api` (WORKDIR da imagem):
 
 **WebSocket com worker separado**: a API usa o adaptador Redis do socket.io (`@socket.io/redis-adapter`). O worker publica pelo `@socket.io/redis-emitter` e a API entrega aos navegadores; várias instâncias da API também funcionam. Com `QUEUE_INLINE=1` (testes) tudo fica local, sem Redis.
 
+## Migrações: checksum e reparo de banco
+
+Cada migração aplicada grava o SHA-256 do arquivo em `_migrations.checksum`. Se um arquivo já aplicado for editado, `migrate` (e o seed) falha com a mensagem "A migração NNNN já foi aplicada ... mas o arquivo mudou". Nunca edite migrações aplicadas: crie uma nova. Linhas antigas sem checksum recebem o do arquivo atual na primeira execução (não dá para verificá-las retroativamente).
+
+### Reparar banco com migração alterada (ex.: `crm` com a 0011 pela metade)
+
+A 0011 não é idempotente, então reaplicá-la por cima não funciona. Nada é apagado sem backup:
+
+```bash
+# 1. backup (dados de dev ficam em crm-backup.sql)
+pg_dump postgres://crm_owner:crm_owner_dev@localhost:5432/crm > crm-backup.sql
+# 2. opção A (mais simples, dev): recriar o schema e semear de novo
+psql postgres://crm_owner:crm_owner_dev@localhost:5432/crm -c 'drop schema public cascade; create schema public;'
+pnpm --filter @crm/api seed
+# 2. opção B (manter dados): crie um banco novo, rode `pnpm --filter @crm/api migrate` apontando DATABASE_OWNER_URL
+#    para ele e copie só o que precisar do backup (pg_restore/INSERTs)
+```
+
+Em produção a regra é a mesma: restaure o backup, ou escreva uma migração NOVA que leve o banco ao estado desejado.
+
 ## Relógio de demonstração (`DEMO_MODE`)
 
 Para a demo mostrar cards esfriando ao vivo (Quente → Morno → Frio):

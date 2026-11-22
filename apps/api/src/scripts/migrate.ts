@@ -1,5 +1,6 @@
 import pg from "pg";
 import { readdir, readFile } from "node:fs/promises";
+import { createHash } from "node:crypto";
 import { fileURLToPath } from "node:url";
 import { config } from "../config.js";
 
@@ -63,6 +64,10 @@ const DATA_MIGRATIONS: { name: string; run: (c: pg.Client) => Promise<number> }[
   },
 ];
 
+export function migrationChecksum(body: string): string {
+  return createHash("sha256").update(body.replace(/\r\n/g, "\n")).digest("hex");
+}
+
 export const MIGRATIONS_DIR = fileURLToPath(new URL("../../../drizzle/", import.meta.url));
 
 /** Aplica as migracoes SQL versionadas (drizzle/NNNN_nome.sql) em ordem, como DONO das tabelas. */
@@ -72,16 +77,32 @@ export async function runMigrations(ownerUrl = config.databaseOwnerUrl, log = tr
   await client.connect();
   try {
     await client.query(`create table if not exists _migrations (name text primary key, applied_at timestamptz not null default now())`);
-    const done = new Set((await client.query(`select name from _migrations`)).rows.map((r) => r.name));
+    await client.query(`alter table _migrations add column if not exists checksum text`);
+    const rows = (await client.query(`select name, checksum from _migrations`)).rows as { name: string; checksum: string | null }[];
+    const done = new Set(rows.map((r) => r.name));
+    const sums = new Map(rows.map((r) => [r.name, r.checksum]));
     const files = (await readdir(MIGRATIONS_DIR)).filter((f) => /^\d{4}_.+\.sql$/.test(f)).sort();
     const applied: string[] = [];
+    // Falha se um arquivo ja aplicado foi editado depois (checksum diferente). Linhas antigas sem checksum recebem o atual.
+    for (const f of files) {
+      if (!done.has(f)) continue;
+      const sum = migrationChecksum(await readFile(MIGRATIONS_DIR + f, "utf8"));
+      const old = sums.get(f);
+      if (!old) await client.query(`update _migrations set checksum = $2 where name = $1`, [f, sum]);
+      else if (old !== sum) {
+        throw new Error(
+          `A migracao ${f} ja foi aplicada neste banco, mas o arquivo mudou depois (checksum gravado ${old.slice(0, 12)}..., atual ${sum.slice(0, 12)}...). ` +
+            `Nao edite migracoes aplicadas: crie uma nova migracao. Para reparar um banco de desenvolvimento, veja o README da API (secao "Reparar banco com migracao alterada").`,
+        );
+      }
+    }
     for (const f of files) {
       if (done.has(f)) continue;
       const body = await readFile(MIGRATIONS_DIR + f, "utf8");
       await client.query("begin");
       try {
         await client.query(body);
-        await client.query(`insert into _migrations (name) values ($1)`, [f]);
+        await client.query(`insert into _migrations (name, checksum) values ($1, $2)`, [f, migrationChecksum(body)]);
         await client.query("commit");
         applied.push(f);
         if (log) console.log(`migracao aplicada: ${f}`);

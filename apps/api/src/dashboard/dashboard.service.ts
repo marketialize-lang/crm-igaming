@@ -87,7 +87,7 @@ export class DashboardService {
       const sources = await rows(tx, sql`
         select case when p.source_type in ('organic','unknown') then '' else coalesce(p.source_label, '') end as label, p.source_type as type,
                count(*) filter (where p.deposit_count >= 1)::int as ftd, coalesce(sum(p.total_deposited_base),0)::text as dep
-        from players p where ${pb} group by 1, 2 order by 4 desc, 3 desc limit 10`);
+        from players p where ${pb} group by 1, 2 order by coalesce(sum(p.total_deposited_base),0) desc, 3 desc limit 10`);
 
       const byBrand = await rows(tx, sql`
         select b.id, b.name,
