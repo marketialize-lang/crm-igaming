@@ -59,6 +59,10 @@ def fmt(t):
 
 def card_html(kind, locale, title, summary=None, bullets=None, step=None):
     bebas = os.path.join(ROOT, "apps/web/node_modules/@fontsource/bebas-neue/files/bebas-neue-latin-400-normal.woff2")
+    ingot = os.path.join(ROOT, "apps/web/public/brand/ingot-560.png")
+    import base64
+    ingot_uri = "data:image/png;base64," + base64.b64encode(open(ingot, "rb").read()).decode()
+    brand = (f"<div class=brand><img src='{ingot_uri}'><span class=bn>CAI<b>YUAN</b></span><span class=bz>财源</span></div>")
     zh = locale == "zh-CN"
     head_font = "'Noto Sans CJK SC', sans-serif" if zh else "'Bebas', 'Anton', sans-serif"
     head_weight = 900 if zh else 400
@@ -74,7 +78,7 @@ def card_html(kind, locale, title, summary=None, bullets=None, step=None):
 html,body{{margin:0;width:{W}px;height:{H}px;background:#0B0B0D;color:#F4F4F5;font-family:Inter,'Noto Sans CJK SC',sans-serif;overflow:hidden}}
 .bg{{position:absolute;inset:0;background:radial-gradient(1200px 700px at 85% 110%,rgba(255,106,0,.28),transparent 60%),radial-gradient(900px 500px at -10% -20%,rgba(255,106,0,.10),transparent 60%)}}
 .grid{{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:64px 64px}}
-.wrap{{position:absolute;left:140px;right:140px;top:0;bottom:0;display:flex;flex-direction:column;justify-content:center}}
+.wrap{{position:absolute;left:140px;right:140px;top:0;bottom:120px;display:flex;flex-direction:column;justify-content:center}}
 .chip{{align-self:flex-start;border:2px solid #FF6A00;color:#FF6A00;border-radius:999px;padding:10px 26px;font-size:30px;font-weight:600;letter-spacing:.06em;text-transform:uppercase}}
 h1{{font-family:{head_font};font-weight:{head_weight};color:#FF6A00;font-size:{150 if zh else 190}px;line-height:1.02;margin:36px 0 28px;letter-spacing:{'0' if zh else '.01em'}}}
 h1.small{{font-size:{110 if zh else 140}px;margin:30px 0 40px}}
@@ -82,8 +86,13 @@ h1.small{{font-size:{110 if zh else 140}px;margin:30px 0 40px}}
 ul{{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:30px}}
 li{{display:flex;gap:30px;align-items:flex-start;font-size:44px;line-height:1.3;background:#16161A;border:1px solid #26262B;border-radius:18px;padding:26px 34px}}
 .n{{flex:none;width:62px;height:62px;border-radius:50%;background:#FF6A00;color:#0B0B0D;font-weight:800;font-size:34px;display:flex;align-items:center;justify-content:center;margin-top:-2px}}
+.brand{{position:absolute;right:120px;bottom:64px;display:flex;align-items:center;gap:22px}}
+.brand img{{width:130px;height:auto}}
+.bn{{font-family:Anton,sans-serif;font-size:50px;letter-spacing:.03em;color:#F4F4F5}}
+.bn b{{font-weight:400;color:#FF6A00}}
+.bz{{font-family:'Noto Sans CJK SC',sans-serif;font-weight:900;font-size:36px;color:#FF6A00;letter-spacing:.06em;margin-top:6px}}
 .bar{{position:absolute;left:0;bottom:0;height:10px;width:100%;background:linear-gradient(90deg,#FF6A00,rgba(255,106,0,0))}}
-</style></head><body><div class=bg></div><div class=grid></div><div class=wrap>{body}</div><div class=bar></div></body></html>"""
+</style></head><body><div class=bg></div><div class=grid></div>{brand}<div class=wrap>{body}</div><div class=bar></div></body></html>"""
 
 
 def render_cards(jobs):

@@ -6,7 +6,7 @@ import { useTranslations } from "next-intl";
 import { useQueryClient } from "@tanstack/react-query";
 import { ds, USE_MOCKS, ApiRequestError } from "@/lib/data";
 import { LocaleSwitcher } from "@/components/locale-switcher";
-import { Logo } from "@/components/logo";
+import { LogoIngot } from "@/components/logo";
 
 export default function LoginPage() {
   const t = useTranslations("login");
@@ -51,7 +51,7 @@ export default function LoginPage() {
       <div className="relative w-full max-w-md">
         <div className="mb-8 text-center">
           <div className="mb-5 flex justify-center">
-            <Logo size={44} />
+            <LogoIngot width={190} />
           </div>
           <h1 className="font-display text-5xl leading-none">
             {t("titleA")} <span className="text-accent">{t("titleB")}</span>

@@ -13,8 +13,8 @@ import "./globals.css";
 import { QueryProvider } from "@/components/providers";
 
 export const metadata: Metadata = {
-  title: "CRM",
-  description: "CRM para operadores de iGaming",
+  title: "CAIYUAN 财源",
+  description: "CAIYUAN — CRM de jogadores para operadores de iGaming",
 };
 export const viewport: Viewport = { themeColor: "#0B0B0D", width: "device-width", initialScale: 1 };
 

@@ -1,6 +1,10 @@
-# CRM para operadores de iGaming — v1.0
+<p align="center"><img src="apps/web/public/brand/logo-horizontal-escuro.jpg" width="720" alt="CAIYUAN 财源"></p>
 
-CRM **self-hosted, white-label e vitalício** para donos de casas de apostas, vendido como **código-fonte**: cada dono **instala no próprio servidor** (os dados nunca saem dele) e **não há suporte do vendedor**, então o sistema se explica sozinho, em pt-BR, English e 中文: assistente de primeira configuração, tutoriais em vídeo e texto, ajuda "?" em cada página e atualização com backup e volta automática. Recursos: Kanban de jogadores por temperatura que se move sozinho, disparos automáticos de WhatsApp, influenciadores com comissão, Pixel da Meta e uma camada de dinheiro (receita em risco, fila do dia, saúde do bônus, pagamentos, cohort, relatório diário). Interface em **português, English e 中文**.
+# CAIYUAN 财源 — CRM de jogadores para operadores de iGaming (v1.3)
+
+> 财源 = "fonte de riqueza" (财源广进). Marca: `apps/web/public/brand/`.
+
+CRM **self-hosted, white-label e vitalício** para donos de casas de apostas, vendido como **código-fonte**: cada dono **instala no próprio servidor** (os dados nunca saem dele) com **suporte do vendedor**, e o sistema se explica sozinho para reduzir chamados, em pt-BR, English e 中文: assistente de primeira configuração, tutoriais em vídeo e texto, ajuda "?" em cada página e atualização com backup e volta automática. Recursos: Kanban de jogadores por temperatura que se move sozinho, disparos automáticos de WhatsApp, influenciadores com comissão, Pixel da Meta e uma camada de dinheiro (receita em risco, fila do dia, saúde do bônus, pagamentos, cohort, relatório diário). Interface em **português, English e 中文**.
 
 ## Componentes
 

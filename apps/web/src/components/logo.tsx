@@ -1,9 +1,12 @@
+/* Marca CAIYUAN 财源 (lingote de ouro 元宝). Arquivos em public/brand/. */
 export function Logo({ size = 32 }: { size?: number }) {
-  return (
-    <svg width={size} height={size} viewBox="0 0 40 40" aria-hidden>
-      <rect width="40" height="40" rx="12" fill="#16161A" stroke="#2A2A31" />
-      <path d="M11 26c3-9 7-13 9-13s1 5 5 5 4-4 4-4c0 7-5 13-11 13-4 0-6-1-7-1z" fill="var(--accent,#FF6A00)" />
-      <circle cx="16" cy="25" r="2.2" fill="#0B0B0D" />
-    </svg>
-  );
+  const src = size > 64 ? "/brand/icon-256.png" : size > 32 ? "/brand/icon-128.png" : "/brand/icon-64.png";
+  // eslint-disable-next-line @next/next/no-img-element
+  return <img src={src} width={size} height={size} alt="CAIYUAN" className="block select-none" draggable={false} />;
+}
+
+/* Lingote 3D sem moldura, para login e telas de boas-vindas. */
+export function LogoIngot({ width = 180 }: { width?: number }) {
+  // eslint-disable-next-line @next/next/no-img-element
+  return <img src="/brand/ingot-560.png" width={width} alt="CAIYUAN 财源" className="block select-none" style={{ height: "auto" }} draggable={false} />;
 }

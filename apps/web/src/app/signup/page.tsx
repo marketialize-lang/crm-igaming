@@ -8,7 +8,7 @@ import { CheckCircle2, Database, MailCheck, Plug, Server, ShieldCheck, Sparkles 
 import type { Locale } from "@crm/shared/browser";
 import { ds, ApiRequestError, type SignupInput, type SignupVerified } from "@/lib/data";
 import { CopyButton } from "@/components/ui";
-import { Logo } from "@/components/logo";
+import { LogoIngot } from "@/components/logo";
 import { LocaleSwitcher } from "@/components/locale-switcher";
 import { LOCALE_OPTIONS } from "@/i18n/config";
 import { cn } from "@/lib/cn";
@@ -152,7 +152,7 @@ export default function SignupPage() {
       <div className="relative mx-auto grid w-full max-w-5xl gap-8 lg:grid-cols-[1fr_1.1fr] lg:items-start">
         {/* lado esquerdo: promessa */}
         <section className="pt-2 lg:pt-10">
-          <Logo size={44} />
+          <LogoIngot width={190} />
           <p className="mt-6 inline-flex items-center gap-2 rounded-full border border-accent/40 bg-accent/10 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-accent">
             <Sparkles size={13} /> {t("badge")}
           </p>

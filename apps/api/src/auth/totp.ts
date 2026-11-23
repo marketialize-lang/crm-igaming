@@ -60,7 +60,7 @@ export function verifyTotp(secret: string, code: string, opts: { now?: number; l
   return null;
 }
 
-export function otpauthUrl(secret: string, account: string, issuer = "CRM"): string {
+export function otpauthUrl(secret: string, account: string, issuer = process.env.TOTP_ISSUER || "CAIYUAN"): string {
   return `otpauth://totp/${encodeURIComponent(issuer)}:${encodeURIComponent(account)}?secret=${secret}&issuer=${encodeURIComponent(issuer)}&algorithm=SHA1&digits=6&period=30`;
 }
 

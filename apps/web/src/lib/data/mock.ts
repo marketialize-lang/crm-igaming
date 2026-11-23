@@ -60,7 +60,7 @@ const baseSettings = (s: Partial<BrandSettings>): BrandSettings => ({
   defaultLocale: "en",
   countries: [],
   temperatureRules: { ...DEFAULT_TEMPERATURE_RULES },
-  whiteLabel: { displayName: "CRM", primaryColor: "#16161A", accentColor: "#FF6A00" },
+  whiteLabel: { displayName: "CAIYUAN", primaryColor: "#16161A", accentColor: "#FF6A00" },
   chineseMetricsMode: false,
   ...s,
 });
