@@ -1,7 +1,7 @@
 import { HttpStatus, Injectable, Logger, OnApplicationBootstrap, OnModuleDestroy } from "@nestjs/common";
 import { sql } from "drizzle-orm";
 import { z } from "zod";
-import { accountConfigSchema, brandPolicyPatchSchema, type AccountConfig, type SessionUser } from "@crm/shared";
+import { brandPolicyPatchSchema, type AccountConfig, type SessionUser } from "@crm/shared";
 import { DbService, arr, one, rows, type Row, type Tx } from "../db/db.service.js";
 import { CryptoService } from "../common/crypto.service.js";
 import { AuditService } from "../audit/audit.service.js";
@@ -14,6 +14,7 @@ import { allowedBrand } from "../auth/permissions.js";
 import { now as clockNow } from "../common/clock.js";
 import { config } from "../config.js";
 import { WaBusService } from "./wa-bus.service.js";
+import { accountConfigFromRow } from "./account-config.js";
 import { WaEventsService } from "./wa-events.service.js";
 
 const UUID = /^[0-9a-f-]{36}$/i;
@@ -118,18 +119,11 @@ export class WaService implements OnApplicationBootstrap, OnModuleDestroy {
   // ------------------------------------------------------------------ contas
 
   toAccountConfig(r: Row): AccountConfig {
-    const cfg: Record<string, unknown> = {
-      id: r.id, tenantId: r.tenant_id, brandId: r.brand_id, provider: r.provider, label: r.label, phoneNumber: r.phone_number,
-      enabled: r.enabled && !r.removed_at, dailyLimit: r.daily_limit, agentIds: r.agent_ids ?? [],
-    };
-    if (r.cloud) cfg.cloud = { phoneNumberId: r.cloud.phoneNumberId, wabaId: r.cloud.wabaId, accessTokenEnc: r.cloud.accessTokenEnc, ...(r.cloud.appSecretEnc ? { appSecretEnc: r.cloud.appSecretEnc } : {}), apiVersion: r.cloud.apiVersion ?? "v23.0" };
-    if (r.simulated) cfg.simulated = r.simulated;
-    if (r.risk_acceptance) cfg.riskAcceptance = r.risk_acceptance;
-    return accountConfigSchema.parse(cfg);
+    return accountConfigFromRow(r);
   }
 
   /** Teste gratis, instalacao sem licenca ou casa de demonstracao: so numero simulado (nunca dispara de verdade). */
-  private async assertProviderAllowed(tenantId: string, brand: { isDemo?: boolean }, provider: string) {
+  async assertProviderAllowed(tenantId: string, brand: { isDemo?: boolean }, provider: string) {
     if (provider === "simulated") return;
     const e = await this.license.entitlement(tenantId);
     if ((e.mode === "hosted_trial" && e.plan === "trial") || e.demoOnly || brand.isDemo) {

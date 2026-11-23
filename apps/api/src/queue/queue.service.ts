@@ -198,6 +198,9 @@ export class QueueService implements OnModuleInit, OnModuleDestroy {
     await this.journeys().runDueAll();
     const { CampaignsService } = await import("../automation/campaigns.service.js");
     await this.moduleRef.get(CampaignsService, { strict: false }).runScheduled();
+    // BM de disparo: proximo lote de cada campanha em envio (ritmo por capacidade e teto por segundo).
+    const { BmCampaignsService } = await import("../automation/bm-campaigns.service.js");
+    await this.moduleRef.get(BmCampaignsService, { strict: false }).tickAll().catch((e: Error) => this.log.warn(`ritmo das campanhas de BM: ${e.message}`));
     // Comissao de influenciadores: fechamento automatico no dia D+N (no maximo 1x/hora por processo).
     const { CommissionService } = await import("../influencers/commission.service.js");
     await this.moduleRef.get(CommissionService, { strict: false }).autoCloseDue().catch((e: Error) => this.log.warn(`fechamento de comissao: ${e.message}`));

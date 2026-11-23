@@ -57,6 +57,9 @@ export interface QueueMessageInput {
   conversationId?: string | null;
   accountId?: string | null;
   sentBy?: string | null;
+  /** BM de disparo: mensagem de campanha despachada pelo ritmo da campanha (nao pelo despachante geral) usando um modelo da BM. */
+  paced?: boolean;
+  bmTemplateId?: string | null;
   now?: Date;
 }
 
@@ -234,12 +237,13 @@ export class OutboundService {
       insert into outbound_messages (id, tenant_id, brand_id, player_id, locale, body, variables, source_type, source_id, run_id,
                                      bonus_id, is_offer, status, suppression_reason, scheduled_for, created_at, phone_hash,
                                      category, template_id, sent_by, account_id, conversation_id, campaign_id, expires_at,
-                                     body_enc, variables_enc)
+                                     body_enc, variables_enc, paced, bm_template_id)
       values (${msgId}, ${input.tenantId}, ${input.brandId}, ${p.id}, ${locale}, null, '{}'::jsonb,
               ${input.sourceType}, ${input.sourceId ?? input.campaignId ?? null}, ${input.runId ?? null}, ${input.bonusId ?? null},
               ${!input.informational && category === "marketing"}, ${status}, ${sup.reason}, ${scheduledFor}, ${now}, ${p.phone_hash},
               ${category}, ${input.templateId ?? null}, ${input.sentBy ?? null}, ${input.accountId ?? null}, ${input.conversationId ?? null},
-              ${input.campaignId ?? null}, ${expiresAt}, ${this.crypto.encrypt(text)}, ${this.crypto.encrypt(JSON.stringify(vars))})`);
+              ${input.campaignId ?? null}, ${expiresAt}, ${this.crypto.encrypt(text)}, ${this.crypto.encrypt(JSON.stringify(vars))},
+              ${input.paced ?? false}, ${input.bmTemplateId ?? null})`);
     if (!sup.reason && input.bonusId && input.sourceType !== "system") {
       await tx.execute(sql`
         insert into bonus_offers (tenant_id, brand_id, bonus_id, player_id, source_type, source_id, message_id, offered_at)
@@ -268,7 +272,7 @@ export class OutboundService {
   }
 
   /** Monta o pedido do contrato (wa-send). */
-  async buildSendRequest(tx: Tx, m: Row, p: Row, settings: BrandSettingsExt, now: Date): Promise<SendRequest> {
+  async buildSendRequest(tx: Tx, m: Row, p: Row, settings: BrandSettingsExt, now: Date, notBefore?: Date): Promise<SendRequest> {
     const oo = await one(tx, sql`select opted_out, at from contact_opt_outs where phone_hash = ${p.phone_hash}`);
     const optedOutAt: Date | null = oo?.opted_out ? new Date(oo.at) : p.opted_out_at ? new Date(p.opted_out_at) : null;
     let assignedAccountId: string | null = null;
@@ -280,7 +284,17 @@ export class OutboundService {
     }
     const bodyText = messageText(this.crypto, m);
     let message: OutboundMessage = { kind: "text", text: bodyText, previewUrl: false };
-    if (m.template_id && m.category !== "service") {
+    if (m.bm_template_id && m.category !== "service") {
+      // Modelo da BM do dono: so sai se estiver APROVADO na Meta. Variaveis vazias viram "-" (a Meta recusa parametro vazio).
+      const t = await one(tx, sql`select name, language, status, variables, url_button_var from wa_bm_templates where id = ${m.bm_template_id}`);
+      if (!t || t.status !== "approved") throw new Error(`modelo da BM nao aprovado (${t?.status ?? "inexistente"})`);
+      const vars = messageVariables(this.crypto, m);
+      message = {
+        kind: "template", name: t.name, language: t.language,
+        bodyParams: (t.variables as string[]).map((k) => ({ type: "text" as const, text: (vars[k] || "-").slice(0, 1024) })),
+        buttons: t.url_button_var && vars[t.url_button_var] ? [{ index: 0, subType: "url" as const, param: vars[t.url_button_var]! }] : [],
+      };
+    } else if (m.template_id && m.category !== "service") {
       const t = await one(tx, sql`select meta, media from message_templates where id = ${m.template_id}`);
       const meta = t?.meta?.[m.locale ?? ""] as { name?: string; language?: string; params?: string[]; urlButtonVar?: string } | undefined;
       if (meta?.name && meta.language) {
@@ -316,6 +330,7 @@ export class OutboundService {
       ...(m.campaign_id ? { campaignId: m.campaign_id } : {}),
       ...(m.run_id ? { journeyRunId: m.run_id } : {}),
       ...(m.expires_at ? { expiresAt: new Date(m.expires_at).toISOString() } : {}),
+      ...(notBefore ? { notBefore: notBefore.toISOString() } : {}),
       createdAt: new Date(m.created_at).toISOString(),
     };
   }
@@ -324,11 +339,18 @@ export class OutboundService {
    * Despacha para o gateway (fila wa-send) as mensagens cujo horario chegou. Reconfere supressoes; expiradas viram "expirada".
    * WA_DISPATCH=0 desliga (mensagens ficam "na_fila").
    */
-  async dispatchDue(tenantId: string, now: Date = clockNow(), limit = 500): Promise<{ sent: number; suppressed: number; failed: number; expired: number }> {
+  async dispatchDue(
+    tenantId: string, now: Date = clockNow(), limit = 500,
+    /** BM de disparo: despacha SO estas mensagens (ja escolhidas pelo ritmo), cada uma pelo numero e horario indicados. */
+    paced?: Map<string, { accountId: string; notBefore: Date }>,
+  ): Promise<{ sent: number; suppressed: number; failed: number; expired: number }> {
     const out = { sent: 0, suppressed: 0, failed: 0, expired: 0 };
     if (process.env.WA_DISPATCH === "0") return out;
-    const due = await this.db.withTenant(tenantId, (tx) =>
-      rows(tx, sql`select id from outbound_messages where status = 'na_fila' and scheduled_for <= ${now} order by scheduled_for limit ${limit}`));
+    // O despachante geral nunca toca nas mensagens de campanha por BM (paced): elas saem so pelo ritmo da campanha.
+    const due = paced
+      ? [...paced.keys()].map((id) => ({ id }))
+      : await this.db.withTenant(tenantId, (tx) =>
+          rows(tx, sql`select id from outbound_messages where status = 'na_fila' and not paced and scheduled_for <= ${now} order by scheduled_for limit ${limit}`));
     for (const d of due) {
       let req: SendRequest | null = null;
       try {
@@ -348,8 +370,11 @@ export class OutboundService {
             out.suppressed++;
             return null;
           }
-          const r = await this.buildSendRequest(tx, m, p, b!.settings, now);
-          await tx.execute(sql`update outbound_messages set status = 'despachada', status_rank = 1, dispatched_at = ${now}, status_at = ${now} where id = ${m.id}`);
+          const slot = paced?.get(m.id);
+          const r = await this.buildSendRequest(tx, { ...m, ...(slot ? { account_id: slot.accountId } : {}) }, p, b!.settings, now, slot?.notBefore);
+          await tx.execute(sql`
+            update outbound_messages set status = 'despachada', status_rank = 1, dispatched_at = ${now}, status_at = ${now},
+                   account_id = coalesce(${slot?.accountId ?? null}::uuid, account_id) where id = ${m.id}`);
           return r;
         });
         if (!req) continue;

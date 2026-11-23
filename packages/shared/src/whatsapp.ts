@@ -237,7 +237,42 @@ export function effectiveOptInKeywords(p: BrandPolicy): string[] {
   return [...MANDATORY_OPT_IN_KEYWORDS, ...p.extraOptInKeywords];
 }
 
+
+// ---------------------------------------------------------------------------
+// BM de disparo (WhatsApp Business Account do proprio dono): conectar, sincronizar numeros/modelos, criar modelo
+// ---------------------------------------------------------------------------
+
+/** Credenciais da BM, sempre CRIPTOGRAFADAS (mesmo formato de `accessTokenEnc` das contas). `simulated` = BM de demonstracao (nao fala com a Meta). */
+const bmRef = {
+  tenantId: z.string().uuid(),
+  brandId: z.string().uuid(),
+  bmId: z.string().min(1),
+  wabaId: z.string().regex(/^\d{5,30}$/),
+  accessTokenEnc: z.string().min(1),
+  apiVersion: z.string().regex(/^v\d{1,3}\.\d{1,2}$/).default("v23.0"),
+  simulated: z.boolean().default(false),
+};
+
+export const BM_TEMPLATE_CATEGORIES = ["MARKETING", "UTILITY"] as const;
+export const BM_TEMPLATE_LANGUAGES = ["pt_BR", "en", "zh_CN"] as const;
+export type BmTemplateCategory = (typeof BM_TEMPLATE_CATEGORIES)[number];
+export type BmTemplateLanguage = (typeof BM_TEMPLATE_LANGUAGES)[number];
+
+export const bmSyncCommandSchema = z.object({ type: z.literal("bm.sync"), ...bmRef });
+export const bmTemplateCreateCommandSchema = z.object({
+  type: z.literal("bm.template.create"),
+  ...bmRef,
+  /** Id do modelo no CRM (volta no evento). */
+  templateId: z.string().min(1),
+  name: z.string().regex(/^[a-z0-9_]{1,512}$/),
+  language: z.enum(BM_TEMPLATE_LANGUAGES),
+  category: z.enum(BM_TEMPLATE_CATEGORIES),
+  components: z.array(z.record(z.unknown())).min(1).max(8),
+});
+
 export const controlCommandSchema = z.discriminatedUnion("type", [
+  bmSyncCommandSchema,
+  bmTemplateCreateCommandSchema,
   z.object({ type: z.literal("account.upsert"), account: accountConfigSchema }),
   z.object({ type: z.literal("account.remove"), accountId: z.string() }),
   z.object({ type: z.literal("brand.policy"), tenantId: z.string().uuid(), brandId: z.string().uuid(), policy: brandPolicyPatchSchema }),
@@ -309,6 +344,26 @@ export interface AccountHealth {
   updatedAt: string;
 }
 
+
+export interface BmPhoneNumber {
+  phoneNumberId: string;
+  /** E.164 */
+  phoneNumber: string;
+  verifiedName: string | null;
+  quality: QualityRating;
+  messagingTier: string | null;
+  status: AccountStatus;
+}
+export interface BmTemplateInfo {
+  id: string | null;
+  name: string;
+  language: string;
+  status: string;
+  category: string;
+  components: unknown;
+  reason: string | null;
+}
+
 interface Base {
   /** ID unico do evento (para a API deduplicar). */
   eventId: string;
@@ -368,6 +423,23 @@ export type GatewayEvent =
       /** "disabled" = numero desligado pelo dono; "removed" = numero removido. */
       reason: "disabled" | "removed";
     })
+
+  /** Resultado de `bm.sync`: token validado e numeros/modelos da WABA. `ok:false` = token invalido/sem permissao (o erro vem sem segredo). */
+  | (Base & {
+      type: "bm.synced";
+      bmId: string;
+      ok: boolean;
+      error?: string;
+      errorCode?: string;
+      name: string | null;
+      phoneNumbers: BmPhoneNumber[];
+      /** null = nao foi possivel listar os modelos (os numeros continuam validos). */
+      templates: BmTemplateInfo[] | null;
+    })
+  /** Resultado de `bm.template.create`: enviado para aprovacao da Meta (PENDING) ou recusado na hora (ok:false + motivo). */
+  | (Base & { type: "bm.template_submitted"; bmId: string; templateId: string; ok: boolean; metaTemplateId?: string; status?: string; error?: string; errorCode?: string })
+  /** Webhook `message_template_status_update` (a WABA aponta a BM; o API acha o modelo por nome + idioma). */
+  | (Base & { type: "bm.template_status"; wabaId: string; name: string; language: string; metaTemplateId: string | null; status: string; reason: string | null })
   | (Base & {
       type: "templates.synced";
       accountId: string;

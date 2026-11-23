@@ -9,8 +9,8 @@
  * Apostas: a Meta so permite mensagens de apostas com autorizacao por escrito e em paises permitidos.
  * A aprovacao e do operador; este codigo nao contorna nenhuma restricao.
  */
-import type { AccountConfig, AccountStatus, OutboundMessage, QualityRating } from "../contract.js";
-import { ProviderError, type Provider, type ProviderContext, type ProviderEvent, type ProviderSendInput, type ProviderSendResult, type TemplateInfo } from "./types.js";
+import type { AccountConfig, AccountStatus, BmPhoneNumber, BmTemplateInfo, OutboundMessage, QualityRating } from "../contract.js";
+import { ProviderError, type BmCredentials, type BmSyncResult, type Provider, type ProviderContext, type ProviderEvent, type ProviderSendInput, type ProviderSendResult, type TemplateInfo } from "./types.js";
 
 export const GRAPH_BASE = "https://graph.facebook.com";
 
@@ -54,9 +54,9 @@ export function buildCloudPayload(to: string, message: OutboundMessage): Json {
 }
 
 /** Classifica erros da Graph API (codigos documentados pela Meta). */
-export function classifyCloudError(httpStatus: number, err: { code?: number; error_subcode?: number; message?: string; error_data?: { details?: string } } | undefined, retryAfterHeader?: string | null): ProviderError {
+export function classifyCloudError(httpStatus: number, err: { code?: number; error_subcode?: number; message?: string; error_user_msg?: string; error_data?: { details?: string } } | undefined, retryAfterHeader?: string | null): ProviderError {
   const code = err?.code;
-  const msg = `${err?.message ?? `HTTP ${httpStatus}`}${err?.error_data?.details ? ` — ${err.error_data.details}` : ""}`;
+  const msg = `${err?.error_user_msg ?? err?.message ?? `HTTP ${httpStatus}`}${err?.error_data?.details ? ` — ${err.error_data.details}` : ""}`;
   const retryAfterMs = retryAfterHeader && Number(retryAfterHeader) > 0 ? Number(retryAfterHeader) * 1000 : undefined;
   const c = String(code ?? httpStatus);
   switch (code) {
@@ -95,6 +95,16 @@ export function classifyCloudError(httpStatus: number, err: { code?: number; err
   if (httpStatus === 429) return new ProviderError(msg, c, true, "account", null, retryAfterMs ?? 60_000);
   if (httpStatus >= 500) return new ProviderError(msg, c, true, "request", null, retryAfterMs);
   return new ProviderError(msg, c, false, "request");
+}
+
+/** Status do numero na Meta -> status do CRM. */
+export function mapPhoneStatus(raw: unknown): AccountStatus {
+  const st = String(raw ?? "CONNECTED").toUpperCase();
+  return st === "BANNED" ? "banned" : st === "RESTRICTED" || st === "FLAGGED" ? "restricted" : st === "DISCONNECTED" || st === "UNPAIRED" || st === "UNVERIFIED" ? "disconnected" : "connected";
+}
+export function mapQuality(raw: unknown): QualityRating {
+  const q = String(raw ?? "UNKNOWN").toUpperCase();
+  return (["GREEN", "YELLOW", "RED"].includes(q) ? q : "UNKNOWN") as QualityRating;
 }
 
 const QUALITY_EVENTS: Record<string, QualityRating> = { FLAGGED: "YELLOW", DOWNGRADE: "RED", UNFLAGGED: "GREEN", UPGRADE: "GREEN", ONBOARDING: "GREEN" };
@@ -165,6 +175,18 @@ export function parseCloudWebhook(
         if (!accountId) continue;
         const q = QUALITY_EVENTS[String(v.event)] ?? "UNKNOWN";
         out.push({ type: "account", accountId, quality: q, messagingTier: (v.current_limit as string | undefined) ?? null, detail: `quality_update:${String(v.event)}` });
+      } else if (ch.field === "message_template_status_update") {
+        // entry.id = WABA. Um evento por modelo; accountId so identifica a casa e o app que assinou (W-1).
+        const waba = String(entry.id ?? "");
+        const accountId = accountsByWaba(waba)[0];
+        const name = String(v.message_template_name ?? "");
+        if (!accountId || !name) continue;
+        const reason = (v.reason as string | undefined) ?? ((v.other_info as Json | undefined)?.description as string | undefined) ?? null;
+        out.push({
+          type: "template", accountId, wabaId: waba, name, language: String(v.message_template_language ?? ""),
+          metaTemplateId: v.message_template_id !== undefined ? String(v.message_template_id) : null,
+          status: String(v.event ?? "PENDING"), reason: reason && reason !== "NONE" ? reason : null,
+        });
       } else if (ch.field === "account_update") {
         const ev = String(v.event ?? "");
         let status: AccountStatus | null = null;
@@ -193,8 +215,11 @@ export class CloudApiProvider implements Provider {
     return account.cloud;
   }
 
-  private async call(account: AccountConfig, path: string, init: { method: string; body?: Json }): Promise<Json> {
-    const c = this.cloud(account);
+  private call(account: AccountConfig, path: string, init: { method: string; body?: Json }): Promise<Json> {
+    return this.callWith(this.cloud(account), path, init);
+  }
+
+  private async callWith(c: { accessTokenEnc: string; apiVersion: string }, path: string, init: { method: string; body?: Json }): Promise<Json> {
     const token = this.ctx.decrypt(c.accessTokenEnc);
     let res: Response;
     try {
@@ -236,13 +261,7 @@ export class CloudApiProvider implements Provider {
   async refreshInfo(account: AccountConfig): Promise<{ quality?: QualityRating; messagingTier?: string | null; status?: AccountStatus }> {
     const c = this.cloud(account);
     const j = await this.call(account, `${c.phoneNumberId}?fields=quality_rating,messaging_limit_tier,status,name_status`, { method: "GET" });
-    const q = String(j.quality_rating ?? "UNKNOWN").toUpperCase();
-    const st = String(j.status ?? "CONNECTED").toUpperCase();
-    return {
-      quality: (["GREEN", "YELLOW", "RED"].includes(q) ? q : "UNKNOWN") as QualityRating,
-      messagingTier: (j.messaging_limit_tier as string | undefined) ?? null,
-      status: st === "BANNED" ? "banned" : st === "RESTRICTED" || st === "FLAGGED" ? "restricted" : st === "DISCONNECTED" ? "disconnected" : "connected",
-    };
+    return { quality: mapQuality(j.quality_rating), messagingTier: (j.messaging_limit_tier as string | undefined) ?? null, status: mapPhoneStatus(j.status) };
   }
 
   async send(input: ProviderSendInput): Promise<ProviderSendResult> {
@@ -266,6 +285,55 @@ export class CloudApiProvider implements Provider {
       path = (j.paging as Json | undefined)?.next && after ? `${c.wabaId}/message_templates?fields=name,language,status,category,components&limit=200&after=${encodeURIComponent(after)}` : null;
     }
     return out;
+  }
+
+  // ------------------------------------------------------------------ BM de disparo (WABA do proprio dono)
+
+  /** Valida o token (leitura da WABA), lista os numeros e os modelos. Falha de token/permissao sobe como ProviderError (nao ha numeros sem token valido). */
+  async bmSync(bm: BmCredentials): Promise<BmSyncResult> {
+    const waba = await this.callWith(bm, `${bm.wabaId}?fields=id,name`, { method: "GET" });
+    if (String(waba.id ?? bm.wabaId) !== bm.wabaId) throw new ProviderError("a Meta devolveu outra WABA para este token", "waba_mismatch", false, "account", "disconnected");
+    const phoneNumbers: BmPhoneNumber[] = [];
+    let path: string | null = `${bm.wabaId}/phone_numbers?fields=id,display_phone_number,verified_name,quality_rating,messaging_limit_tier,status&limit=100`;
+    for (let page = 0; path && page < 20; page++) {
+      const j = await this.callWith(bm, path, { method: "GET" });
+      for (const n of (j.data as Json[] | undefined) ?? []) {
+        const digits = String(n.display_phone_number ?? "").replace(/\D/g, "");
+        if (!/^\d{5,30}$/.test(String(n.id)) || digits.length < 6 || digits.length > 15) continue;
+        phoneNumbers.push({
+          phoneNumberId: String(n.id), phoneNumber: `+${digits}`, verifiedName: (n.verified_name as string | undefined) ?? null,
+          quality: mapQuality(n.quality_rating), messagingTier: (n.messaging_limit_tier as string | undefined) ?? null, status: mapPhoneStatus(n.status),
+        });
+      }
+      const after = ((j.paging as Json | undefined)?.cursors as Json | undefined)?.after as string | undefined;
+      path = (j.paging as Json | undefined)?.next && after ? `${bm.wabaId}/phone_numbers?fields=id,display_phone_number,verified_name,quality_rating,messaging_limit_tier,status&limit=100&after=${encodeURIComponent(after)}` : null;
+    }
+    let templates: BmTemplateInfo[] | null = [];
+    try {
+      let tp: string | null = `${bm.wabaId}/message_templates?fields=id,name,language,status,category,components,rejected_reason&limit=200`;
+      for (let page = 0; tp && page < 50; page++) {
+        const j = await this.callWith(bm, tp, { method: "GET" });
+        for (const t of (j.data as Json[] | undefined) ?? []) {
+          const reason = t.rejected_reason as string | undefined;
+          templates.push({
+            id: t.id !== undefined ? String(t.id) : null, name: String(t.name), language: String(t.language), status: String(t.status),
+            category: String(t.category), components: t.components ?? [], reason: reason && reason !== "NONE" ? reason : null,
+          });
+        }
+        const after = ((j.paging as Json | undefined)?.cursors as Json | undefined)?.after as string | undefined;
+        tp = (j.paging as Json | undefined)?.next && after ? `${bm.wabaId}/message_templates?fields=id,name,language,status,category,components,rejected_reason&limit=200&after=${encodeURIComponent(after)}` : null;
+      }
+    } catch {
+      templates = null; // numeros valem mesmo sem a lista de modelos
+    }
+    return { name: (waba.name as string | undefined) ?? null, phoneNumbers, templates };
+  }
+
+  /** POST /{waba}/message_templates: o modelo nasce PENDING; aprovacao/recusa chega por sync e pelo webhook message_template_status_update. */
+  async bmCreateTemplate(bm: BmCredentials, t: { name: string; language: string; category: string; components: unknown[] }): Promise<{ metaTemplateId: string; status: string }> {
+    const j = await this.callWith(bm, `${bm.wabaId}/message_templates`, { method: "POST", body: { name: t.name, language: t.language, category: t.category, components: t.components } });
+    if (!j.id) throw new ProviderError("resposta da Meta sem id do modelo", "no_template_id", true, "request");
+    return { metaTemplateId: String(j.id), status: String(j.status ?? "PENDING") };
   }
 
   async close(): Promise<void> {}

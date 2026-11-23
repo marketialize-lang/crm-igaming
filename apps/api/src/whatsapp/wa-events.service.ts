@@ -7,6 +7,7 @@ import { CryptoService } from "../common/crypto.service.js";
 import { AuditService } from "../audit/audit.service.js";
 import { RealtimeService } from "../realtime/realtime.service.js";
 import { WaBusService } from "./wa-bus.service.js";
+import { applyBmEvent, guardAccount } from "./bm-events.js";
 import { config } from "../config.js";
 import { evaluateHarm, harmKeywordIn, harmSettingsOf, type HarmOutcome } from "../money/harm.js";
 
@@ -97,6 +98,7 @@ export class WaEventsService implements OnModuleInit {
   private async apply(tx: Tx, ev: GatewayEvent, after: (() => void)[]): Promise<void> {
     const { tenantId, brandId } = ev;
     const at = new Date(ev.at ?? Date.now());
+    if (await applyBmEvent(tx, ev, { audit: this.audit, realtime: this.realtime, bus: this.bus }, after)) return;
     switch (ev.type) {
       case "message.status": {
         if (!UUID.test(ev.requestId)) return;
@@ -212,6 +214,8 @@ export class WaEventsService implements OnModuleInit {
                  messaging_tier = coalesce(${ev.messagingTier ?? null}, messaging_tier), last_error = ${ev.detail?.slice(0, 500) ?? null}, updated_at = now()
           where id = ${ev.accountId} and brand_id = ${brandId} returning id, label`);
         if (!r) return;
+        // BM de disparo: numero em VERMELHO ou restringido/banido pausa as campanhas que o usam (e avisa). Nunca troca de numero/BM.
+        await guardAccount(tx, { audit: this.audit, realtime: this.realtime, bus: this.bus }, tenantId, brandId, ev.accountId, ev.status, ev.quality, after);
         if (ev.status === "restricted" || ev.status === "banned") {
           await this.audit.log(tx, tenantId, null, "wa.account_restricted", { type: "wa_account", id: ev.accountId }, { status: ev.status });
           after.push(() => this.realtime.emitAdmins(tenantId, { type: "audit.alert", action: `wa.account_${ev.status}`, by: r.label, at: at.toISOString() }));
@@ -228,6 +232,7 @@ export class WaEventsService implements OnModuleInit {
                  messaging_tier = coalesce(${h.messagingTier}, messaging_tier), updated_at = now()
           where id = ${h.accountId} and brand_id = ${brandId} returning id`);
         if (!acc) return;
+        await guardAccount(tx, { audit: this.audit, realtime: this.realtime, bus: this.bus }, tenantId, brandId, h.accountId, h.status, h.quality, after);
         await tx.execute(sql`
           insert into wa_account_health_daily (tenant_id, brand_id, account_id, date, sent, delivered, read, failed, replies, quality, status, updated_at)
           values (${tenantId}, ${brandId}, ${h.accountId}, ${(h.updatedAt ?? at.toISOString()).slice(0, 10)}::date, ${h.sentToday}, ${h.deliveredToday},

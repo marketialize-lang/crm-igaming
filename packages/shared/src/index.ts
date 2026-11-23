@@ -6,3 +6,4 @@ export * from "./signature.js";
 export * from "./phone.js";
 export * from "./whatsapp.js";
 export * from "./crypto.js";
+export * from "./whatsapp-bm.js";

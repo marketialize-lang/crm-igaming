@@ -42,6 +42,9 @@ import { WaBusService } from "./whatsapp/wa-bus.service.js";
 import { WaEventsService } from "./whatsapp/wa-events.service.js";
 import { WaService } from "./whatsapp/wa.service.js";
 import { WaController } from "./whatsapp/wa.controller.js";
+import { BmController } from "./whatsapp/bm.controller.js";
+import { BmService } from "./whatsapp/bm.service.js";
+import { BmCampaignsService } from "./automation/bm-campaigns.service.js";
 import { JourneysController, JourneysService } from "./automation/journeys.service.js";
 import { TeamsController, TeamsService } from "./automation/teams.service.js";
 import { CampaignsController, CampaignsService } from "./automation/campaigns.service.js";
@@ -79,6 +82,7 @@ import { MoneyController } from "./money/money.controller.js";
     VendorTrialsController,
     BonusController,
     WaController,
+    BmController,
     JourneysController,
     TeamsController,
     CampaignsController,
@@ -115,6 +119,8 @@ import { MoneyController } from "./money/money.controller.js";
     WaBusService,
     WaEventsService,
     WaService,
+    BmService,
+    BmCampaignsService,
     JourneysService,
     TeamsService,
     CampaignsService,
