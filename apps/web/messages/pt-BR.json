@@ -35,7 +35,8 @@
     "queue": "Fila do dia",
     "money": "Dinheiro",
     "reports": "Relatório diário",
-    "teamCommission": "Comissão da equipe"
+    "teamCommission": "Comissão da equipe",
+    "channels": "Canais"
   },
   "login": {
     "titleA": "Entrar no",
@@ -800,7 +801,8 @@
       "message": "Escreva o texto de cada mensagem (pelo menos um idioma).",
       "temperature": "Escolha a(s) temperatura(s) do gatilho.",
       "pending": "Depósito pendente: no máximo 1 mensagem e sem bônus.",
-      "vars": "Alguma mensagem usa '{bonus}' ou '{link}' sem bônus/link escolhido."
+      "vars": "Alguma mensagem usa '{bonus}' ou '{link}' sem bônus/link escolhido.",
+      "freeOnly": "Somente canais grátis: inclua e-mail, notificação web ou pop-up."
     },
     "pause": {
       "button": "Pausar tudo · {brand}",
@@ -898,7 +900,8 @@
         "name": "Dê um nome para a campanha.",
         "audience": "Escolha pelo menos uma coluna.",
         "template": "Escolha o modelo de mensagem.",
-        "when": "Escolha uma data futura."
+        "when": "Escolha uma data futura.",
+        "freeOnly": "Somente canais grátis: inclua e-mail, notificação web ou pop-up."
       },
       "link": "Link da oferta",
       "linkHint": "Opcional. Entra no lugar de '{link}' como link rastreado (cliques no relatório).",
@@ -1904,7 +1907,9 @@
         "bm": "Escolha a BM.",
         "numbers": "Escolha ao menos um número.",
         "template": "Escolha um modelo aprovado.",
-        "audience": "Escolha ao menos uma coluna do público."
+        "audience": "Escolha ao menos uma coluna do público.",
+        "freeOnly": "Somente canais grátis: inclua e-mail, notificação web ou pop-up.",
+        "channelBody": "Informe o texto dos canais grátis (ou escolha um modelo de e-mail)."
       }
     },
     "pricing": {
@@ -1921,7 +1926,10 @@
       "errRow": "Cada linha precisa de país (BR, PH… ou *) e preço entre 0 e 100.",
       "saved": "Tabela salva. As estimativas de campanhas em rascunho foram invalidadas.",
       "addRow": "Adicionar linha",
-      "save": "Salvar preços"
+      "save": "Salvar preços",
+      "defaultTitle": "Tabela de preços padrão da Meta",
+      "defaultNotice": "Tabela padrão da Meta (1/10/2026, em USD) preenchida automaticamente. Confira a tabela oficial da Meta.",
+      "defaultHint": "Ajuste os valores e salve para usar a sua tabela."
     },
     "tpl": {
       "intro": "Modelos precisam ser aprovados pela Meta antes de qualquer disparo. Crie aqui e acompanhe o status.",
@@ -1958,6 +1966,23 @@
       "approvalNote": "Ao enviar, o modelo fica \"Em análise\" até a Meta aprovar ou recusar (o motivo aparece na lista).",
       "preview": "Prévia",
       "submit": "Enviar para aprovação"
+    },
+    "progress": {
+      "sent": "enviadas",
+      "delivered": "Entregues",
+      "read": "Lidas",
+      "failed": "Falhas",
+      "queued": "Na fila",
+      "expired": "Expiradas",
+      "suppressed": "Suprimidas",
+      "eta": "Término previsto",
+      "etaSoon": "menos de 1 min",
+      "etaMin": "{n} min",
+      "etaHours": "{n} h",
+      "etaDays": "{n} d",
+      "noEta": "Sem previsão",
+      "done": "Concluído",
+      "paused": "Pausada"
     }
   },
   "eco": {
@@ -2122,6 +2147,163 @@
       "ledger": "Extrato",
       "topupTitle": "Recarregar {c}",
       "configTitle": "Preço e alerta de {c}"
+    }
+  },
+  "channels": {
+    "titleA": "Canais de",
+    "titleB": "envio",
+    "subtitle": "E-mail, notificação web e pop-up de {brand}: canais grátis, sem custo de mensagem.",
+    "tabs": {
+      "email": "E-mail",
+      "push": "Notificação web",
+      "popup": "Pop-up no site",
+      "report": "Relatório por canal"
+    },
+    "names": {
+      "webpush": "Notificação web",
+      "email": "E-mail",
+      "popup": "Pop-up no site",
+      "whatsapp": "WhatsApp"
+    },
+    "email": {
+      "smtp": "SMTP e remetente",
+      "smtpDesc": "Servidor que envia os e-mails da casa. O rodapé de descadastro é sempre anexado.",
+      "usable": "Pronto para enviar",
+      "notUsable": "Configuração incompleta",
+      "enabled": "Canal ligado",
+      "mode": {
+        "instance": "SMTP da instalação",
+        "brand": "SMTP próprio da casa"
+      },
+      "instanceHint": "Usa o SMTP configurado pelo administrador da instalação. Basta informar o remetente.",
+      "instanceMissing": "A instalação não tem SMTP configurado. Escolha o SMTP próprio da casa.",
+      "host": "Servidor (host)",
+      "port": "Porta",
+      "secure": "Conexão segura (TLS)",
+      "user": "Usuário",
+      "password": "Senha",
+      "passwordKept": "Já existe uma senha salva. Deixe em branco para mantê-la.",
+      "fromName": "Nome do remetente",
+      "fromEmail": "E-mail do remetente",
+      "replyTo": "Responder para",
+      "unsubNote": "Cada e-mail leva o link de descadastro no idioma do jogador e os cabeçalhos List-Unsubscribe (um clique).",
+      "save": "Salvar",
+      "test": "Testar envio",
+      "testTo": "Enviar teste para…",
+      "testSend": "Enviar teste",
+      "testHint": "Salve a configuração antes de testar.",
+      "testOk": "Teste enviado para {to}.",
+      "testFail": "O servidor não aceitou o e-mail de teste."
+    },
+    "templates": {
+      "title": "Modelos de e-mail",
+      "desc": "Um modelo por casa, com assunto e corpo em português, inglês e chinês. Use nas réguas e campanhas.",
+      "new": "Novo modelo",
+      "empty": "Nenhum modelo ainda.",
+      "inactive": "Inativo",
+      "edit": "Editar",
+      "delete": "Excluir",
+      "deleteConfirm": "Excluir o modelo \"{name}\"? Réguas e campanhas que o usam passam a usar o texto do passo.",
+      "cancel": "Cancelar",
+      "editTitle": "Editar modelo",
+      "name": "Nome do modelo",
+      "active": "Ativo",
+      "subject": "Assunto",
+      "html": "Corpo (HTML)",
+      "htmlHint": "Opcional se houver texto simples.",
+      "text": "Corpo (texto simples)",
+      "textHint": "Usado quando o HTML está vazio e como alternativa em leitores de e-mail simples.",
+      "vars": "Variáveis (clique para inserir)",
+      "footerNote": "O rodapé de descadastro é adicionado automaticamente.",
+      "preview": "Prévia",
+      "previewFooter": "Rodapé de descadastro (automático)",
+      "previewNote": "Prévia com dados de exemplo no idioma selecionado.",
+      "save": "Salvar modelo",
+      "errors": {
+        "name": "Dê um nome ao modelo.",
+        "incomplete": "Idioma {lang}: informe o assunto e o corpo (HTML ou texto).",
+        "empty": "Preencha ao menos um idioma."
+      }
+    },
+    "push": {
+      "title": "Notificação web",
+      "desc": "Avisos no navegador do jogador (Web Push), mesmo com o site fechado. Exige o SDK no site da casa.",
+      "enabled": "Canal ligado",
+      "ttl": "Validade (segundos)",
+      "ttlHint": "Quanto tempo o serviço de push guarda a mensagem se o aparelho estiver desligado (60 a 2.419.200).",
+      "icon": "Ícone (URL)",
+      "iconHint": "Opcional. Imagem quadrada, https.",
+      "vapid": "Chave pública VAPID",
+      "vapidHint": "Gerada automaticamente pela instalação. O SDK a busca sozinho; você só precisa dela para conferência.",
+      "save": "Salvar",
+      "install": "Instalar no site",
+      "installDesc": "Passo a passo para o desenvolvedor da casa.",
+      "readme": "Guia completo do SDK",
+      "step1": "Rode o build do SDK (pnpm --filter @crm/site-sdk build) e publique crm-site.js e, na raiz do site, crm-sw.js.",
+      "step2": "No servidor da casa, gere o token do jogador (HMAC com o segredo da chave de integração) ao fazer login ou cadastro.",
+      "step3": "Inclua o script e inicie o SDK com a chave pública da casa.",
+      "step4": "Peça a permissão logo depois do cadastro, ou em um botão \"Ativar avisos\". Nunca ao abrir a página.",
+      "tokenPh": "token gerado pelo servidor",
+      "secretNote": "O segredo da chave de integração nunca vai para o navegador: só o servidor da casa assina o token."
+    },
+    "popup": {
+      "title": "Pop-up no site",
+      "desc": "Mensagem exibida dentro do site da casa quando o jogador volta a navegar. Exige o SDK no site.",
+      "enabled": "Canal ligado",
+      "ttl": "Validade (horas)",
+      "ttlHint": "Depois desse prazo o pop-up pendente deixa de ser exibido (1 a 720).",
+      "sdkNote": "O pop-up usa o visual básico do SDK (título, texto e botão com link rastreado). Para um visual próprio, use o gancho onPopup do SDK.",
+      "save": "Salvar",
+      "preview": "Aparência",
+      "sampleTitle": "Seu bônus está esperando",
+      "sampleBody": "Ana, entre agora e aproveite 100% no próximo depósito.",
+      "sampleButton": "Ver oferta",
+      "previewNote": "Exemplo ilustrativo do pop-up básico."
+    },
+    "report": {
+      "desc": "Resultado de cada canal: enviados, abertos, cliques e quem depositou depois do envio.",
+      "lastDays": "{n} dias",
+      "channel": "Canal",
+      "sent": "Enviados",
+      "delivered": "Entregues",
+      "opened": "Abertos/exibidos",
+      "clicked": "Clicados",
+      "suppressed": "Suprimidos",
+      "failed": "Falhas",
+      "deposited": "Depositaram",
+      "cost": "Custo",
+      "free": "Grátis (0)",
+      "empty": "Ainda não há envios por canal.",
+      "window": "Depositaram em até {n} dias após o envio.",
+      "windowSub": "em até {n} dias",
+      "freeSub": "canais grátis",
+      "byChannel": "Por canal",
+      "hideByChannel": "Ocultar por canal"
+    },
+    "picker": {
+      "title": "Canais de envio",
+      "freeOnly": "Somente canais grátis",
+      "freeOnlyHint": "O WhatsApp pago fica de fora: só e-mail, notificação web e pop-up.",
+      "hint": "Vale o primeiro canal que servir para o jogador. Arraste ou use as setas para ordenar.",
+      "legacy": "Nenhum canal escolhido: o envio usa só o WhatsApp.",
+      "paid": "pago",
+      "free": "grátis",
+      "off": "desligado na casa",
+      "up": "Subir",
+      "down": "Descer",
+      "remove": "Remover canal",
+      "subject": "Assunto / título (e-mail, notificação e pop-up)",
+      "subjectPh": "Seu bônus chegou",
+      "subjectHint": "Por idioma. Sem ele, usa o nome da casa.",
+      "emailTemplate": "Modelo de e-mail",
+      "noEmailTemplate": "Usar o texto da mensagem",
+      "noTemplates": "Nenhum modelo de e-mail criado.",
+      "goChannels": "Criar em Canais",
+      "text": "Texto dos canais grátis (opcional)",
+      "textRequired": "Texto dos canais grátis",
+      "textPh": "Olá {nome}, temos uma oferta para você: {link}",
+      "textHint": "Sem texto próprio, os canais grátis usam o texto da mensagem.",
+      "textHintBm": "O WhatsApp usa o modelo da BM; escreva aqui o texto dos outros canais (ou escolha um modelo de e-mail)."
     }
   }
 }

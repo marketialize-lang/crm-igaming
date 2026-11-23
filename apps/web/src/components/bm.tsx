@@ -4,12 +4,13 @@ import { useTranslations } from "next-intl";
 import { useEffect, useMemo, useState } from "react";
 import { AlertTriangle, ArrowLeft, Calculator, Pause, Play, Plus, RefreshCw, Send, Trash2, Plug, FlaskConical, Info } from "lucide-react";
 import { BM_VARIABLES, TEMPERATURES } from "@crm/shared/browser";
-import { bmApi, ds, type Bm, type BmCampaign, type BmCategory, type BmDashboard, type BmEstimate, type BmLanguage, type BmPricing, type BmStatus, type BmTemplate, type BmTemplateStatus } from "@/lib/data";
+import { bmApi, ds, type Bm, type BmCampaign, type BmCategory, type BmDashboard, type BmEstimate, type BmLanguage, type BmProgress, type BmPricing, type BmStatus, type BmTemplate, type BmTemplateStatus } from "@/lib/data";
 import { useApp } from "@/components/providers";
 import { Modal, Skeleton, TempBadge } from "@/components/ui";
 import { Field, Pill, QueryError, Stat, previewText, useBrandFilter, type Tone } from "@/components/p2";
 import { dateTime, num } from "@/lib/format";
 import { cn } from "@/lib/cn";
+import { ChannelPicker, EMPTY_CHANNELS, channelsError, channelsPayload, type ChannelsFormValue } from "@/components/channels";
 import { DEFAULT_SMART, SmartOptionsField, smartPayload } from "@/components/wa-economy";
 
 const BM_STATUS_TONE: Record<BmStatus, Tone> = { connected: "green", connecting: "yellow", error: "red" };
@@ -318,7 +319,7 @@ function BmDashboardView({ bm }: { bm: Bm }) {
         <h3 className="text-sm font-semibold">{t("campaignsTitle")}</h3>
         {d.campaigns.length === 0 && <p className="text-sm text-muted">{t("campaignsEmpty")}</p>}
         {d.campaigns.map((c) => (
-          <div key={c.id} className="flex flex-wrap items-center justify-between gap-2 border-b border-line/40 pb-2 text-sm last:border-0">
+          <div key={c.id} className="flex flex-wrap items-center justify-between gap-x-2 gap-y-2 border-b border-line/40 pb-3 text-sm last:border-0">
             <div>
               <span className="font-medium">{c.name}</span>
               {c.pauseReason && (
@@ -328,11 +329,46 @@ function BmDashboardView({ bm }: { bm: Bm }) {
               )}
             </div>
             <Pill tone={CAMPAIGN_TONE[c.status] ?? "gray"}>{t(`cstatus.${CAMPAIGN_STATUSES.includes(c.status) ? c.status : "rascunho"}`)}</Pill>
+            {c.progress && <CampaignProgress p={c.progress} paused={c.status === "pausada"} />}
           </div>
         ))}
       </div>
 
       <PricingEditor key={JSON.stringify(d.bm.pricing)} bm={d.bm} />
+    </div>
+  );
+}
+
+/** Barra de progresso do disparo: enviadas/total, entregues, lidas, falhas e previsao de termino. */
+function CampaignProgress({ p, paused }: { p: BmProgress; paused: boolean }) {
+  const t = useTranslations("bm.progress");
+  const { locale, chinese } = useApp();
+  const n = (v: number) => num(v, locale, chinese);
+  const pct = Math.max(0, Math.min(100, Math.round(p.sentPct)));
+  const eta = p.etaMinutes === null || p.etaMinutes === undefined ? null : p.etaMinutes < 1 ? t("etaSoon") : p.etaMinutes < 90 ? t("etaMin", { n: Math.round(p.etaMinutes) }) : p.etaMinutes < 2880 ? t("etaHours", { n: Math.round(p.etaMinutes / 60) }) : t("etaDays", { n: Math.round(p.etaMinutes / 1440) });
+  const done = p.total > 0 && p.queued === 0 && p.sent >= p.total - p.suppressed - p.failed - p.expired;
+  return (
+    <div className="w-full basis-full">
+      <div className="mb-1 flex flex-wrap items-center justify-between gap-2 text-xs">
+        <span className="tabular-nums">
+          <b>{n(p.sent)}</b> / {n(p.total)} <span className="text-muted">{t("sent")} ({pct}%)</span>
+        </span>
+        <span className="text-muted">
+          {done ? t("done") : paused ? t("paused") : eta ? `${t("eta")}: ${eta}${p.etaAt ? ` · ${dateTime(p.etaAt, locale)}` : ""}` : t("noEta")}
+        </span>
+      </div>
+      <div className="h-2 overflow-hidden rounded-full bg-white/10" role="progressbar" aria-valuenow={pct} aria-valuemin={0} aria-valuemax={100}>
+        <div className={cn("h-full rounded-full transition-all", paused ? "bg-yellow-400" : "bg-accent")} style={{ width: `${pct}%` }} />
+      </div>
+      <div className="mt-1.5 flex flex-wrap gap-x-4 gap-y-0.5 text-[11px] text-muted">
+        <span>{t("delivered")}: <b className="text-white">{n(p.delivered)}</b></span>
+        <span>{t("read")}: <b className="text-white">{n(p.read)}</b></span>
+        <span>{t("failed")}: <b className={p.failed > 0 ? "text-red-300" : "text-white"}>{n(p.failed)}</b></span>
+        {p.queued > 0 && <span>{t("queued")}: <b className="text-white">{n(p.queued)}</b></span>}
+        {p.expired > 0 && <span>{t("expired")}: <b className="text-white">{n(p.expired)}</b></span>}
+        {p.suppressed > 0 && <span>{t("suppressed")}: <b className="text-white">{n(p.suppressed)}</b></span>}
+      </div>
+      {p.etaReason && !done && <div className="mt-1 text-[11px] text-yellow-200">{p.etaReason}</div>}
     </div>
   );
 }
@@ -380,6 +416,16 @@ function PricingEditor({ bm }: { bm: Bm }) {
   const manage = can("settings.manage");
   return (
     <div className="card space-y-3 p-5">
+      {(bm.pricing.isDefault || bm.pricingNotice) && (
+        <div className="flex items-start gap-2 rounded-xl border border-yellow-500/30 bg-yellow-500/10 px-3 py-2 text-sm text-yellow-100">
+          <AlertTriangle size={15} className="mt-0.5 shrink-0" />
+          <div>
+            <b>{t("defaultTitle")}</b>
+            <p className="text-xs">{bm.pricingNotice || t("defaultNotice")}</p>
+            <p className="mt-1 text-[11px] opacity-80">{t("defaultHint")}</p>
+          </div>
+        </div>
+      )}
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
           <h3 className="text-sm font-semibold">{t("title")}</h3>
@@ -702,6 +748,7 @@ export function BmCampaignModal({ defaultBrand, onClose }: { defaultBrand: strin
   const [controlPct, setControlPct] = useState(10);
   const [maxPerSecond, setMaxPerSecond] = useState(5);
   const [smart, setSmart] = useState(DEFAULT_SMART);
+  const [multi, setMulti] = useState<ChannelsFormValue>(EMPTY_CHANNELS);
   const [campaignId, setCampaignId] = useState<string | null>(null);
   const [est, setEst] = useState<BmEstimate | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -717,7 +764,7 @@ export function BmCampaignModal({ defaultBrand, onClose }: { defaultBrand: strin
 
   // Qualquer mudanca invalida a estimativa: e preciso estimar de novo antes de disparar.
   const accKey = accountIds.join(",");
-  useEffect(() => setEst(null), [name, bmId, accKey, templateId, temps, source, bonusId, linkUrl, controlPct, maxPerSecond, smart]);
+  useEffect(() => setEst(null), [name, bmId, accKey, templateId, temps, source, bonusId, linkUrl, controlPct, maxPerSecond, smart, multi]);
 
   const toggleTemp = (k: string) => setTemps((s) => (s.includes(k) ? s.filter((x) => x !== k) : [...s, k]));
   const toggleAcc = (id: string) => setAccountIds((s) => (s.includes(id) ? s.filter((x) => x !== id) : [...s, id]));
@@ -729,6 +776,8 @@ export function BmCampaignModal({ defaultBrand, onClose }: { defaultBrand: strin
     if (!accountIds.length) return setError(t("errors.numbers"));
     if (!templateId) return setError(t("errors.template"));
     if (!temps.length) return setError(t("errors.audience"));
+    const ce = channelsError(multi, { bodyRequired: true });
+    if (ce) return setError(t(`errors.${ce === "body" ? "channelBody" : "freeOnly"}`));
     setBusy(true);
     try {
       const body = {
@@ -738,6 +787,7 @@ export function BmCampaignModal({ defaultBrand, onClose }: { defaultBrand: strin
         linkUrl: linkUrl.trim() || null,
         controlPct,
         smart: smartPayload(smart),
+        multi: channelsPayload(multi, { body: true }),
         bm: { bmId, accountIds, templateId, maxPerSecond },
       };
       let id = campaignId;
@@ -895,6 +945,7 @@ export function BmCampaignModal({ defaultBrand, onClose }: { defaultBrand: strin
               <span className="w-12 text-right font-display text-2xl leading-none text-accent">{controlPct}%</span>
             </div>
           </div>
+          <ChannelPicker brandId={brandId} value={multi} onChange={setMulti} bodyMode="required" />
           <SmartOptionsField value={smart} onChange={setSmart} />
         </div>
 

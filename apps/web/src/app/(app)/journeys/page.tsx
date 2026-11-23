@@ -5,6 +5,7 @@ import { useMemo, useState } from "react";
 import { ArrowDown, ArrowUp, BookOpen, Clock, GitBranch, History, ListChecks, Pause, Pencil, Play, Plus, Send, Tag, Trash2, UserPlus, Workflow, Zap } from "lucide-react";
 import { TEMPERATURES, type Temperature } from "@crm/shared/browser";
 import {
+  channelsApi,
   ds,
   JOURNEY_TRIGGERS,
   TEMPLATE_LANGS,
@@ -21,6 +22,7 @@ import { useApp } from "@/components/providers";
 import { Modal, PageTitle, Skeleton, TempBadge } from "@/components/ui";
 import { Field, Pill, QueryError, ReadOnlyNote, useBrandFilter, type Tone } from "@/components/p2";
 import { useUnits } from "@/components/player-card";
+import { ChannelPicker, ChannelsReportTable, channelsFrom, channelsPayload, channelsError, type ChannelsFormValue } from "@/components/channels";
 import { SmartOptionsField, smartFrom, smartPayload } from "@/components/wa-economy";
 import { dateTime, duration, money, num, percent } from "@/lib/format";
 import { cn } from "@/lib/cn";
@@ -190,6 +192,7 @@ function JourneyList({ onEdit }: { onEdit: (j: Journey) => void }) {
             <Mini label={t("converted")} value={j.stats ? percent(j.stats.entered ? j.stats.converted / j.stats.entered : null, locale, 0) : "—"} />
             <Mini label={t("revenue")} value={j.stats ? money(j.stats.revenueBase, baseCurrency, locale, { chinese, compact: true }) : "—"} />
           </div>
+          <JourneyChannels id={j.id} />
           <div className="flex flex-wrap justify-end gap-2 border-t border-line/60 pt-3">
             <button className="btn-ghost px-3 py-1.5 text-xs" onClick={() => onEdit(j)} disabled={!manage}>
               <Pencil size={13} /> {t("edit")}
@@ -206,6 +209,21 @@ function JourneyList({ onEdit }: { onEdit: (j: Journey) => void }) {
           </div>
         </div>
       ))}
+    </div>
+  );
+}
+
+/** Relatorio por canal da regua (abre sob demanda). */
+function JourneyChannels({ id }: { id: string }) {
+  const t = useTranslations("channels.report");
+  const [open, setOpen] = useState(false);
+  const q = useQuery({ queryKey: ["journey-channels", id], queryFn: () => channelsApi.journeyReport(id), enabled: open, retry: false });
+  return (
+    <div>
+      <button type="button" className="text-xs text-muted underline-offset-2 hover:text-white hover:underline" onClick={() => setOpen((o) => !o)}>
+        {open ? t("hideByChannel") : t("byChannel")}
+      </button>
+      {open && <ChannelsReportTable q={q} className="mt-2" />}
     </div>
   );
 }
@@ -356,6 +374,7 @@ function JourneyEditor({ journey, draft, brandId, onClose }: { journey: Journey 
       return (/\{(bonus|codigo_bonus)\}/.test(all) && !m.bonusId) || (/\{link\}/.test(all) && !m.linkUrl);
     });
     if (gap) return setError(t("errors.vars"));
+    if (msgs.some((m) => channelsError(channelsFrom(m)))) return setError(t("errors.freeOnly"));
     setBusy(true);
     try {
       await ds.saveJourney({ id: journey?.id, brandId, name: name.trim(), definition: { trigger, steps, smart: smartPayload(smart) }, libraryKey: journey?.libraryKey ?? draft?.key ?? null });
@@ -572,6 +591,12 @@ function MessageEditor({ step, brandId, onChange }: { step: Extract<JourneyStep,
   const [lang, setLang] = useState<TemplateLang>("pt-BR");
   const body = step.body[lang] ?? "";
   const all = Object.values(step.body).join(" ");
+  const multi = channelsFrom(step);
+  const setMulti = (v: ChannelsFormValue) => {
+    const rest: Record<string, unknown> = { ...step };
+    for (const k of ["channels", "freeOnly", "subject", "emailTemplateId"]) delete rest[k];
+    onChange({ ...(rest as unknown as typeof step), ...channelsPayload(v) });
+  };
   const missing = [...(/\{(bonus|codigo_bonus)\}/.test(all) && !step.bonusId ? ["{bonus}"] : []), ...(/\{link\}/.test(all) && !step.linkUrl ? ["{link}"] : [])];
   return (
     <div className="space-y-2">
@@ -623,6 +648,7 @@ function MessageEditor({ step, brandId, onChange }: { step: Extract<JourneyStep,
       <label className="flex items-center gap-2 text-[11px] text-muted">
         <input type="checkbox" checked={!!step.informational} onChange={(e) => onChange({ ...step, informational: e.target.checked || undefined })} /> {t("informational")}
       </label>
+      <ChannelPicker brandId={brandId} value={multi} onChange={setMulti} />
     </div>
   );
 }

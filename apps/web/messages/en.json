@@ -35,7 +35,8 @@
     "queue": "Daily queue",
     "money": "Money",
     "reports": "Daily report",
-    "teamCommission": "Team commission"
+    "teamCommission": "Team commission",
+    "channels": "Channels"
   },
   "login": {
     "titleA": "Sign in to",
@@ -800,7 +801,8 @@
       "message": "Write the text of each message (at least one language).",
       "temperature": "Choose the trigger temperature(s).",
       "pending": "Pending deposit: at most 1 message and no bonus.",
-      "vars": "A message uses '{bonus}' or '{link}' without a bonus/link set."
+      "vars": "A message uses '{bonus}' or '{link}' without a bonus/link set.",
+      "freeOnly": "Free channels only: include email, web notification or pop-up."
     },
     "pause": {
       "button": "Pause all · {brand}",
@@ -898,7 +900,8 @@
         "name": "Give the campaign a name.",
         "audience": "Choose at least one column.",
         "template": "Choose a message template.",
-        "when": "Choose a future date."
+        "when": "Choose a future date.",
+        "freeOnly": "Free channels only: include email, web notification or pop-up."
       },
       "link": "Offer link",
       "linkHint": "Optional. Replaces '{link}' with a tracked link (clicks in the report).",
@@ -1904,7 +1907,9 @@
         "bm": "Pick the BM.",
         "numbers": "Pick at least one number.",
         "template": "Pick an approved template.",
-        "audience": "Pick at least one audience column."
+        "audience": "Pick at least one audience column.",
+        "freeOnly": "Free channels only: include email, web notification or pop-up.",
+        "channelBody": "Provide the free channels text (or pick an email template)."
       }
     },
     "pricing": {
@@ -1921,7 +1926,10 @@
       "errRow": "Each row needs a country (BR, PH… or *) and a price between 0 and 100.",
       "saved": "Table saved. Draft campaign estimates were invalidated.",
       "addRow": "Add row",
-      "save": "Save prices"
+      "save": "Save prices",
+      "defaultTitle": "Meta default price table",
+      "defaultNotice": "Meta's default table (Oct 1, 2026, in USD) was filled in automatically. Check Meta's official table.",
+      "defaultHint": "Adjust the values and save to use your own table."
     },
     "tpl": {
       "intro": "Templates must be approved by Meta before any broadcast. Create them here and track the status.",
@@ -1958,6 +1966,23 @@
       "approvalNote": "Once submitted, the template stays \"Pending\" until Meta approves or rejects it (the reason shows in the list).",
       "preview": "Preview",
       "submit": "Submit for approval"
+    },
+    "progress": {
+      "sent": "sent",
+      "delivered": "Delivered",
+      "read": "Read",
+      "failed": "Failed",
+      "queued": "Queued",
+      "expired": "Expired",
+      "suppressed": "Suppressed",
+      "eta": "Expected finish",
+      "etaSoon": "under 1 min",
+      "etaMin": "{n} min",
+      "etaHours": "{n} h",
+      "etaDays": "{n} d",
+      "noEta": "No estimate",
+      "done": "Finished",
+      "paused": "Paused"
     }
   },
   "eco": {
@@ -2122,6 +2147,163 @@
       "ledger": "Statement",
       "topupTitle": "Top up {c}",
       "configTitle": "Price and alert for {c}"
+    }
+  },
+  "channels": {
+    "titleA": "Sending",
+    "titleB": "channels",
+    "subtitle": "Email, web notification and on-site pop-up for {brand}: free channels, no message cost.",
+    "tabs": {
+      "email": "Email",
+      "push": "Web notification",
+      "popup": "On-site pop-up",
+      "report": "Report by channel"
+    },
+    "names": {
+      "webpush": "Web notification",
+      "email": "Email",
+      "popup": "On-site pop-up",
+      "whatsapp": "WhatsApp"
+    },
+    "email": {
+      "smtp": "SMTP and sender",
+      "smtpDesc": "Server that sends the brand's emails. The unsubscribe footer is always appended.",
+      "usable": "Ready to send",
+      "notUsable": "Incomplete setup",
+      "enabled": "Channel on",
+      "mode": {
+        "instance": "Installation SMTP",
+        "brand": "Brand's own SMTP"
+      },
+      "instanceHint": "Uses the SMTP set up by the installation administrator. Just fill in the sender.",
+      "instanceMissing": "This installation has no SMTP configured. Choose the brand's own SMTP.",
+      "host": "Server (host)",
+      "port": "Port",
+      "secure": "Secure connection (TLS)",
+      "user": "User",
+      "password": "Password",
+      "passwordKept": "A password is already saved. Leave blank to keep it.",
+      "fromName": "Sender name",
+      "fromEmail": "Sender email",
+      "replyTo": "Reply to",
+      "unsubNote": "Every email carries the unsubscribe link in the player's language and one-click List-Unsubscribe headers.",
+      "save": "Save",
+      "test": "Test sending",
+      "testTo": "Send test to…",
+      "testSend": "Send test",
+      "testHint": "Save the settings before testing.",
+      "testOk": "Test sent to {to}.",
+      "testFail": "The server did not accept the test email."
+    },
+    "templates": {
+      "title": "Email templates",
+      "desc": "One template per brand, with subject and body in Portuguese, English and Chinese. Use them in journeys and campaigns.",
+      "new": "New template",
+      "empty": "No templates yet.",
+      "inactive": "Inactive",
+      "edit": "Edit",
+      "delete": "Delete",
+      "deleteConfirm": "Delete the template \"{name}\"? Journeys and campaigns using it will fall back to the step text.",
+      "cancel": "Cancel",
+      "editTitle": "Edit template",
+      "name": "Template name",
+      "active": "Active",
+      "subject": "Subject",
+      "html": "Body (HTML)",
+      "htmlHint": "Optional if you provide plain text.",
+      "text": "Body (plain text)",
+      "textHint": "Used when the HTML is empty and as a fallback for plain-text mail readers.",
+      "vars": "Variables (click to insert)",
+      "footerNote": "The unsubscribe footer is added automatically.",
+      "preview": "Preview",
+      "previewFooter": "Unsubscribe footer (automatic)",
+      "previewNote": "Preview with sample data in the selected language.",
+      "save": "Save template",
+      "errors": {
+        "name": "Name the template.",
+        "incomplete": "Language {lang}: provide the subject and a body (HTML or text).",
+        "empty": "Fill in at least one language."
+      }
+    },
+    "push": {
+      "title": "Web notification",
+      "desc": "Browser alerts for the player (Web Push), even when the site is closed. Requires the SDK on the brand's site.",
+      "enabled": "Channel on",
+      "ttl": "Time to live (seconds)",
+      "ttlHint": "How long the push service keeps the message if the device is off (60 to 2,419,200).",
+      "icon": "Icon (URL)",
+      "iconHint": "Optional. Square image, https.",
+      "vapid": "VAPID public key",
+      "vapidHint": "Generated automatically by the installation. The SDK fetches it by itself; it is shown here for checking only.",
+      "save": "Save",
+      "install": "Install on the site",
+      "installDesc": "Step by step for the brand's developer.",
+      "readme": "Full SDK guide",
+      "step1": "Build the SDK (pnpm --filter @crm/site-sdk build) and publish crm-site.js and, at the site root, crm-sw.js.",
+      "step2": "On the brand's server, generate the player token (HMAC with the integration key secret) on login or sign-up.",
+      "step3": "Include the script and start the SDK with the brand's public key.",
+      "step4": "Ask for permission right after sign-up, or on an \"Enable alerts\" button. Never on page load.",
+      "tokenPh": "token generated by the server",
+      "secretNote": "The integration key secret never goes to the browser: only the brand's server signs the token."
+    },
+    "popup": {
+      "title": "On-site pop-up",
+      "desc": "Message shown inside the brand's site when the player browses again. Requires the SDK on the site.",
+      "enabled": "Channel on",
+      "ttl": "Time to live (hours)",
+      "ttlHint": "After this period a pending pop-up is no longer shown (1 to 720).",
+      "sdkNote": "The pop-up uses the SDK's basic look (title, text and a tracked-link button). For your own look, use the SDK's onPopup hook.",
+      "save": "Save",
+      "preview": "Appearance",
+      "sampleTitle": "Your bonus is waiting",
+      "sampleBody": "Ana, come back now and get 100% on your next deposit.",
+      "sampleButton": "See offer",
+      "previewNote": "Illustrative example of the basic pop-up."
+    },
+    "report": {
+      "desc": "Result of each channel: sent, opened, clicks and who deposited after the send.",
+      "lastDays": "{n} days",
+      "channel": "Channel",
+      "sent": "Sent",
+      "delivered": "Delivered",
+      "opened": "Opened/shown",
+      "clicked": "Clicked",
+      "suppressed": "Suppressed",
+      "failed": "Failed",
+      "deposited": "Deposited",
+      "cost": "Cost",
+      "free": "Free (0)",
+      "empty": "No sends by channel yet.",
+      "window": "Deposits within {n} days after the send.",
+      "windowSub": "within {n} days",
+      "freeSub": "free channels",
+      "byChannel": "By channel",
+      "hideByChannel": "Hide by channel"
+    },
+    "picker": {
+      "title": "Sending channels",
+      "freeOnly": "Free channels only",
+      "freeOnlyHint": "Paid WhatsApp is left out: only email, web notification and pop-up.",
+      "hint": "The first channel that works for the player is used. Drag or use the arrows to reorder.",
+      "legacy": "No channel chosen: sending uses WhatsApp only.",
+      "paid": "paid",
+      "free": "free",
+      "off": "off for this brand",
+      "up": "Move up",
+      "down": "Move down",
+      "remove": "Remove channel",
+      "subject": "Subject / title (email, notification and pop-up)",
+      "subjectPh": "Your bonus has arrived",
+      "subjectHint": "Per language. Without it, the brand name is used.",
+      "emailTemplate": "Email template",
+      "noEmailTemplate": "Use the message text",
+      "noTemplates": "No email templates created.",
+      "goChannels": "Create in Channels",
+      "text": "Free channels text (optional)",
+      "textRequired": "Free channels text",
+      "textPh": "Hi {nome}, we have an offer for you: {link}",
+      "textHint": "Without its own text, free channels use the message text.",
+      "textHintBm": "WhatsApp uses the BM template; write the text for the other channels here (or pick an email template)."
     }
   }
 }

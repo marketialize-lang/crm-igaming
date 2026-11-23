@@ -291,7 +291,7 @@ export const fase2Api: F2 = {
     const c = await req<ApiCampaign>("POST", `/brands/${input.brandId}/campaigns`, {
       name: input.name,
       filters: { temperature: input.temperatures, ...(input.source ? { source: input.source } : {}) },
-      message: { body: tpl.bodies, templateId: tpl.id, bonusId: input.bonusId, linkUrl: input.linkUrl ?? null },
+      message: { body: tpl.bodies, templateId: tpl.id, bonusId: input.bonusId, linkUrl: input.linkUrl ?? null, ...(input.multi ?? {}) },
       controlPct: input.controlPct,
       scheduledFor: input.scheduledAt,
       ...(input.smart ? { smart: input.smart } : {}),

@@ -35,7 +35,8 @@
     "queue": "今日待办",
     "money": "资金",
     "reports": "日报",
-    "teamCommission": "提成"
+    "teamCommission": "提成",
+    "channels": "渠道"
   },
   "login": {
     "titleA": "登录",
@@ -800,7 +801,8 @@
       "message": "请填写每条消息的内容（至少一种语言）。",
       "temperature": "请选择触发的热度。",
       "pending": "待支付订单：最多 1 条消息且不送彩金。",
-      "vars": "有消息使用了 '{bonus}' 或 '{link}'，但未设置彩金/链接。"
+      "vars": "有消息使用了 '{bonus}' 或 '{link}'，但未设置彩金/链接。",
+      "freeOnly": "仅免费渠道：请包含邮件、网页通知或弹窗。"
     },
     "pause": {
       "button": "全部暂停 · {brand}",
@@ -898,7 +900,8 @@
         "name": "请填写活动名称。",
         "audience": "请至少选择一列。",
         "template": "请选择消息模板。",
-        "when": "请选择未来的时间。"
+        "when": "请选择未来的时间。",
+        "freeOnly": "仅免费渠道：请包含邮件、网页通知或弹窗。"
       },
       "link": "优惠链接",
       "linkHint": "可选。替换 '{link}' 为可追踪链接（点击计入报告）。",
@@ -1904,7 +1907,9 @@
         "bm": "请选择 BM。",
         "numbers": "请至少选择一个号码。",
         "template": "请选择已通过的模板。",
-        "audience": "请至少选择一个受众列。"
+        "audience": "请至少选择一个受众列。",
+        "freeOnly": "仅免费渠道：请包含邮件、网页通知或弹窗。",
+        "channelBody": "请填写免费渠道文本（或选择邮件模板）。"
       }
     },
     "pricing": {
@@ -1921,7 +1926,10 @@
       "errRow": "每行需要国家（BR、PH… 或 *）和 0 到 100 之间的价格。",
       "saved": "价格表已保存，草稿群发的预估已失效。",
       "addRow": "添加行",
-      "save": "保存价格"
+      "save": "保存价格",
+      "defaultTitle": "Meta 默认价格表",
+      "defaultNotice": "已自动填入 Meta 默认价格表（2026/10/1，美元）。请核对 Meta 官方价格表。",
+      "defaultHint": "调整数值并保存即可使用您自己的价格表。"
     },
     "tpl": {
       "intro": "模板需先通过 Meta 审核才能群发。在此创建并跟踪状态。",
@@ -1958,6 +1966,23 @@
       "approvalNote": "提交后模板为「审核中」，直到 Meta 通过或拒绝（原因会显示在列表中）。",
       "preview": "预览",
       "submit": "提交审核"
+    },
+    "progress": {
+      "sent": "已发送",
+      "delivered": "已送达",
+      "read": "已读",
+      "failed": "失败",
+      "queued": "排队中",
+      "expired": "已过期",
+      "suppressed": "已抑制",
+      "eta": "预计完成",
+      "etaSoon": "不到 1 分钟",
+      "etaMin": "{n} 分钟",
+      "etaHours": "{n} 小时",
+      "etaDays": "{n} 天",
+      "noEta": "暂无预估",
+      "done": "已完成",
+      "paused": "已暂停"
     }
   },
   "eco": {
@@ -2122,6 +2147,163 @@
       "ledger": "流水",
       "topupTitle": "为 {c} 充值",
       "configTitle": "{c} 的价格与提醒"
+    }
+  },
+  "channels": {
+    "titleA": "发送",
+    "titleB": "渠道",
+    "subtitle": "{brand} 的邮件、网页通知和站内弹窗：免费渠道，无消息费用。",
+    "tabs": {
+      "email": "邮件",
+      "push": "网页通知",
+      "popup": "站内弹窗",
+      "report": "渠道报表"
+    },
+    "names": {
+      "webpush": "网页通知",
+      "email": "邮件",
+      "popup": "站内弹窗",
+      "whatsapp": "WhatsApp"
+    },
+    "email": {
+      "smtp": "SMTP 与发件人",
+      "smtpDesc": "发送品牌邮件的服务器。退订页脚始终会附加。",
+      "usable": "可发送",
+      "notUsable": "配置不完整",
+      "enabled": "渠道已开启",
+      "mode": {
+        "instance": "系统 SMTP",
+        "brand": "品牌自有 SMTP"
+      },
+      "instanceHint": "使用系统管理员配置的 SMTP，只需填写发件人。",
+      "instanceMissing": "系统未配置 SMTP，请选择品牌自有 SMTP。",
+      "host": "服务器（主机）",
+      "port": "端口",
+      "secure": "安全连接 (TLS)",
+      "user": "用户名",
+      "password": "密码",
+      "passwordKept": "已保存密码，留空则保持不变。",
+      "fromName": "发件人名称",
+      "fromEmail": "发件人邮箱",
+      "replyTo": "回复至",
+      "unsubNote": "每封邮件都带有玩家语言的退订链接和一键退订 (List-Unsubscribe) 头。",
+      "save": "保存",
+      "test": "测试发送",
+      "testTo": "发送测试到…",
+      "testSend": "发送测试",
+      "testHint": "测试前请先保存设置。",
+      "testOk": "测试邮件已发送到 {to}。",
+      "testFail": "服务器未接受测试邮件。"
+    },
+    "templates": {
+      "title": "邮件模板",
+      "desc": "每个品牌一套模板，含葡语、英语、中文的主题和正文，可用于流程和活动。",
+      "new": "新建模板",
+      "empty": "暂无模板。",
+      "inactive": "已停用",
+      "edit": "编辑",
+      "delete": "删除",
+      "deleteConfirm": "删除模板“{name}”？使用它的流程和活动将改用步骤中的文本。",
+      "cancel": "取消",
+      "editTitle": "编辑模板",
+      "name": "模板名称",
+      "active": "启用",
+      "subject": "主题",
+      "html": "正文 (HTML)",
+      "htmlHint": "若提供纯文本则可不填。",
+      "text": "正文（纯文本）",
+      "textHint": "HTML 为空时使用，也作为纯文本邮件客户端的备选。",
+      "vars": "变量（点击插入）",
+      "footerNote": "退订页脚会自动添加。",
+      "preview": "预览",
+      "previewFooter": "退订页脚（自动）",
+      "previewNote": "使用所选语言的示例数据预览。",
+      "save": "保存模板",
+      "errors": {
+        "name": "请填写模板名称。",
+        "incomplete": "语言 {lang}：请填写主题和正文（HTML 或文本）。",
+        "empty": "至少填写一种语言。"
+      }
+    },
+    "push": {
+      "title": "网页通知",
+      "desc": "即使网站已关闭，也能通过浏览器提醒玩家 (Web Push)。需要在品牌网站安装 SDK。",
+      "enabled": "渠道已开启",
+      "ttl": "有效期（秒）",
+      "ttlHint": "设备关机时推送服务保留消息的时长（60 至 2,419,200）。",
+      "icon": "图标 (URL)",
+      "iconHint": "可选。方形图片，https。",
+      "vapid": "VAPID 公钥",
+      "vapidHint": "由系统自动生成。SDK 会自行获取，此处仅供核对。",
+      "save": "保存",
+      "install": "安装到网站",
+      "installDesc": "给品牌开发人员的步骤说明。",
+      "readme": "完整 SDK 指南",
+      "step1": "构建 SDK (pnpm --filter @crm/site-sdk build)，发布 crm-site.js，并将 crm-sw.js 放在网站根目录。",
+      "step2": "在品牌服务器上，于玩家登录或注册时生成玩家令牌（使用集成密钥的 HMAC）。",
+      "step3": "引入脚本，并用品牌公钥初始化 SDK。",
+      "step4": "在注册完成后立即请求权限，或通过“开启提醒”按钮。切勿在打开页面时请求。",
+      "tokenPh": "服务器生成的令牌",
+      "secretNote": "集成密钥的 secret 绝不能发送到浏览器：只有品牌服务器签发令牌。"
+    },
+    "popup": {
+      "title": "站内弹窗",
+      "desc": "玩家再次浏览时在品牌网站内显示的消息。需要在网站安装 SDK。",
+      "enabled": "渠道已开启",
+      "ttl": "有效期（小时）",
+      "ttlHint": "超过该时间后，待显示的弹窗不再展示（1 至 720）。",
+      "sdkNote": "弹窗使用 SDK 的基础样式（标题、文本和带追踪链接的按钮）。如需自定义样式，请使用 SDK 的 onPopup 钩子。",
+      "save": "保存",
+      "preview": "外观",
+      "sampleTitle": "您的奖金在等您",
+      "sampleBody": "Ana，现在回来，下次充值即享 100%。",
+      "sampleButton": "查看优惠",
+      "previewNote": "基础弹窗的示意图。"
+    },
+    "report": {
+      "desc": "各渠道结果：发送、打开、点击，以及发送后充值的人数。",
+      "lastDays": "{n} 天",
+      "channel": "渠道",
+      "sent": "已发送",
+      "delivered": "已送达",
+      "opened": "打开/展示",
+      "clicked": "点击",
+      "suppressed": "已抑制",
+      "failed": "失败",
+      "deposited": "已充值",
+      "cost": "费用",
+      "free": "免费 (0)",
+      "empty": "暂无按渠道的发送记录。",
+      "window": "发送后 {n} 天内的充值。",
+      "windowSub": "{n} 天内",
+      "freeSub": "免费渠道",
+      "byChannel": "按渠道",
+      "hideByChannel": "隐藏按渠道"
+    },
+    "picker": {
+      "title": "发送渠道",
+      "freeOnly": "仅免费渠道",
+      "freeOnlyHint": "不使用付费 WhatsApp：仅邮件、网页通知和弹窗。",
+      "hint": "使用第一个对该玩家可用的渠道。可拖动或用箭头调整顺序。",
+      "legacy": "未选择渠道：仅通过 WhatsApp 发送。",
+      "paid": "付费",
+      "free": "免费",
+      "off": "该品牌未开启",
+      "up": "上移",
+      "down": "下移",
+      "remove": "移除渠道",
+      "subject": "主题 / 标题（邮件、通知和弹窗）",
+      "subjectPh": "您的奖金已到账",
+      "subjectHint": "按语言填写。留空则使用品牌名称。",
+      "emailTemplate": "邮件模板",
+      "noEmailTemplate": "使用消息文本",
+      "noTemplates": "尚未创建邮件模板。",
+      "goChannels": "前往渠道页创建",
+      "text": "免费渠道文本（可选）",
+      "textRequired": "免费渠道文本",
+      "textPh": "你好 {nome}，我们为你准备了优惠：{link}",
+      "textHint": "未单独填写时，免费渠道使用消息文本。",
+      "textHintBm": "WhatsApp 使用 BM 模板；请在此填写其他渠道的文本（或选择邮件模板）。"
     }
   }
 }

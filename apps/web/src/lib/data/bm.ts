@@ -1,6 +1,8 @@
 "use client";
 /** BM de disparo (WABA do proprio dono): conectar, painel, modelos, precos e campanhas. So API real (rotas em apps/api/src/whatsapp/bm.controller.ts). */
 import { req } from "./http";
+import type { MultiChannelFields } from "./channels";
+import type { LangText } from "./types";
 
 export type BmStatus = "connecting" | "connected" | "error";
 export type BmQuality = "GREEN" | "YELLOW" | "RED" | "UNKNOWN";
@@ -9,6 +11,7 @@ export type BmLanguage = "pt_BR" | "en" | "zh_CN";
 export type BmTemplateStatus = "pending" | "approved" | "rejected" | "paused" | "disabled";
 export type BmRates = Record<string, number>;
 export interface BmPricing {
+  isDefault?: boolean;
   currency?: string;
   rates?: { marketing?: BmRates; utility?: BmRates };
 }
@@ -26,6 +29,8 @@ export interface Bm {
   /** O token nunca volta da API: so este indicador. */
   hasAccessToken: boolean;
   pricing: BmPricing;
+  /** Preenchido quando a tabela e a padrao da Meta (conferir a oficial). */
+  pricingNotice?: string | null;
   createdAt: string;
   numbers?: number;
   templates?: number;
@@ -82,12 +87,26 @@ export interface BmAlert {
   templateId?: string;
   campaignId?: string;
 }
+export interface BmProgress {
+  total: number;
+  sent: number;
+  delivered: number;
+  read: number;
+  failed: number;
+  expired: number;
+  queued: number;
+  suppressed: number;
+  sentPct: number;
+  etaMinutes: number | null;
+  etaAt: string | null;
+  etaReason: string | null;
+}
 export interface BmDashboard {
   bm: Bm;
   numbers: BmNumber[];
   totals: { numbers: number; healthy: number; capacityToday: number; sentToday: number; remainingToday: number };
   templates: { pending: number; approved: number; rejected: number; paused: number; disabled: number; items: BmTemplate[] };
-  campaigns: { id: string; name: string; status: string; pauseReason: string | null; pausedAt: string | null; numbers: number }[];
+  campaigns: { id: string; name: string; status: string; pauseReason: string | null; pausedAt: string | null; numbers: number; progress?: BmProgress }[];
   alerts: BmAlert[];
   generatedAt: string;
 }
@@ -97,6 +116,7 @@ export interface BmCampaignInput {
   filters: { temperature?: string[]; source?: string };
   bonusId?: string | null;
   linkUrl?: string | null;
+  multi?: MultiChannelFields & { channelBody?: LangText };
   controlPct: number;
   scheduledFor?: string | null;
   smart?: { prioritizeFreeWindows?: boolean; onlyExpectedReturn?: { enabled: boolean; factor?: number } };
@@ -139,11 +159,11 @@ export const bmApi = {
   createTemplate: (id: string, input: BmTemplateInput) => req<BmTemplate>("POST", `/wa/bms/${id}/templates`, input),
   syncTemplates: (id: string) => req<{ ok: boolean }>("POST", `/wa/bms/${id}/templates/sync`),
   createCampaign: (input: BmCampaignInput) => {
-    const { brandId, ...rest } = input;
-    return req<BmCampaign>("POST", `/brands/${brandId}/campaigns`, { ...rest, message: { bonusId: input.bonusId ?? null, linkUrl: input.linkUrl ?? null } });
+    const { brandId, multi, ...rest } = input;
+    return req<BmCampaign>("POST", `/brands/${brandId}/campaigns`, { ...rest, message: { bonusId: input.bonusId ?? null, linkUrl: input.linkUrl ?? null, ...(multi ?? {}) } });
   },
   update: (id: string, patch: Omit<BmCampaignInput, "brandId" | "scheduledFor">) =>
-    req<BmCampaign>("PATCH", `/campaigns/${id}`, { name: patch.name, filters: patch.filters, message: { bonusId: patch.bonusId ?? null, linkUrl: patch.linkUrl ?? null }, bm: patch.bm, controlPct: patch.controlPct, ...(patch.smart ? { smart: patch.smart } : {}) }),
+    req<BmCampaign>("PATCH", `/campaigns/${id}`, { name: patch.name, filters: patch.filters, message: { bonusId: patch.bonusId ?? null, linkUrl: patch.linkUrl ?? null, ...(patch.multi ?? {}) }, bm: patch.bm, controlPct: patch.controlPct, ...(patch.smart ? { smart: patch.smart } : {}) }),
   estimate: (id: string) => req<BmEstimate & { campaign: BmCampaign }>("POST", `/campaigns/${id}/estimate`),
   send: (id: string) => req<BmCampaign>("POST", `/campaigns/${id}/send`),
   pause: (id: string) => req<BmCampaign>("POST", `/campaigns/${id}/pause`),
