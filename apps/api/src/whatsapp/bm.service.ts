@@ -252,15 +252,15 @@ export class BmService {
       const alerts: BmAlert[] = [];
       if (bm.status === "error") alerts.push({ level: "critical", code: "bm_error", message: `BM com erro: ${bm.last_error ?? "token invalido ou sem permissao"}. Gere um novo token e re-sincronize.` });
       else if (bm.last_error) alerts.push({ level: "warning", code: "bm_note", message: String(bm.last_error) });
-      if (automationOf(brand!.settings).paused) alerts.push({ level: "critical", code: "brand_paused", message: "Casa pausada (Pausar tudo): nenhum disparo sai ate retomar." });
+      if (automationOf(brand!.settings).paused) alerts.push({ level: "critical", code: "brand_paused", message: "Casa pausada (Pausar tudo): nenhum disparo sai até retomar." });
       for (const n of numbers) {
         const tag = n.phoneNumber;
         if (n.status === "banned") alerts.push({ level: "critical", code: "number_banned", message: `${tag}: conta banida pela Meta.`, accountId: n.accountId });
-        else if (n.status === "restricted") alerts.push({ level: "critical", code: "number_restricted", message: `${tag}: conta restringida pela Meta; o disparo por ele esta parado.`, accountId: n.accountId });
+        else if (n.status === "restricted") alerts.push({ level: "critical", code: "number_restricted", message: `${tag}: conta restringida pela Meta; o disparo por ele está parado.`, accountId: n.accountId });
         else if (n.status !== "connected") alerts.push({ level: "warning", code: "number_offline", message: `${tag}: ${n.status}.`, accountId: n.accountId });
-        if (n.quality === "RED") alerts.push({ level: "critical", code: "quality_red", message: `${tag}: qualidade VERMELHA. As campanhas que usam este numero foram pausadas.`, accountId: n.accountId });
-        else if (n.quality === "YELLOW") alerts.push({ level: "warning", code: "quality_yellow", message: `${tag}: qualidade AMARELA. Reduza a frequencia e revise os modelos.`, accountId: n.accountId });
-        if (n.healthy && n.effectiveLimit > 0 && n.sentToday / n.effectiveLimit >= 0.8) alerts.push({ level: "info", code: "near_limit", message: `${tag}: ${n.sentToday} de ${n.effectiveLimit} mensagens do limite diario usadas.`, accountId: n.accountId });
+        if (n.quality === "RED") alerts.push({ level: "critical", code: "quality_red", message: `${tag}: qualidade VERMELHA. As campanhas que usam este número foram pausadas.`, accountId: n.accountId });
+        else if (n.quality === "YELLOW") alerts.push({ level: "warning", code: "quality_yellow", message: `${tag}: qualidade AMARELA. Reduza a frequência e revise os modelos.`, accountId: n.accountId });
+        if (n.healthy && n.effectiveLimit > 0 && n.sentToday / n.effectiveLimit >= 0.8) alerts.push({ level: "info", code: "near_limit", message: `${tag}: ${n.sentToday} de ${n.effectiveLimit} mensagens do limite diário usadas.`, accountId: n.accountId });
       }
       for (const t of templates) {
         if (t.status === "rejected") alerts.push({ level: "warning", code: "template_rejected", message: `Modelo ${t.name} (${t.language}) recusado${t.reason ? `: ${t.reason}` : ""}.`, templateId: t.id });
@@ -269,7 +269,7 @@ export class BmService {
       }
       for (const c of campaigns) if (c.status === "pausada") alerts.push({ level: "critical", code: "campaign_paused", message: `Campanha "${c.name}" pausada: ${c.pause_reason ?? "sem motivo registrado"}. Resolva e retome manualmente.`, campaignId: c.id });
       const pricing = bm.pricing as { rates?: Record<string, unknown> };
-      if (!pricing?.rates || !Object.keys(pricing.rates).length) alerts.push({ level: "info", code: "pricing_missing", message: "Tabela de precos nao configurada: a estimativa de custo das campanhas fica incompleta e o disparo e bloqueado." });
+      if (!pricing?.rates || !Object.keys(pricing.rates).length) alerts.push({ level: "info", code: "pricing_missing", message: "Tabela de preços não configurada: a estimativa de custo das campanhas fica incompleta e o disparo é bloqueado." });
       const order = { critical: 0, warning: 1, info: 2 } as const;
       alerts.sort((a, b) => order[a.level] - order[b.level]);
       const healthy = numbers.filter((n) => n.healthy);

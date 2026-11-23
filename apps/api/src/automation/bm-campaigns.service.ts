@@ -32,13 +32,7 @@ export type CampaignBm = z.infer<typeof campaignBmSchema>;
 
 export interface BmRefs { bm: Row; accounts: Row[]; template: Row; locale: string; body: Record<string, string>; category: "marketing" | "utility" }
 
-/** Preco por mensagem: pais especifico, senao "*". null = sem preco configurado. */
-export function priceFor(pricing: Row | null | undefined, category: "marketing" | "utility", country: string | null): number | null {
-  const rates = (pricing?.rates?.[category] ?? {}) as Record<string, number>;
-  const c = country ? country.toUpperCase() : "*";
-  const v = rates[c] ?? rates["*"];
-  return typeof v === "number" ? v : null;
-}
+export { priceFor } from "../whatsapp/pricing.js";
 
 @Injectable()
 export class BmCampaignsService {
@@ -83,6 +77,8 @@ export class BmCampaignsService {
     if (automationOf(brand!.settings).paused) throw conflict("brand_paused", "a casa esta pausada (Pausar tudo)");
     const bad = refs.accounts.find((a) => numberIsBlocking(a.status, a.quality));
     if (bad) throw conflict("number_blocked", `o numero ${bad.phone_number} esta com qualidade vermelha ou conta restringida: retire-o da campanha`);
+    const wallet = await one(tx, sql`select enabled, balance_usd from wa_wallets where tenant_id = ${c.tenant_id}`);
+    if (wallet?.enabled && Number(wallet.balance_usd) <= 0) throw conflict("wallet_empty", "carteira de creditos sem saldo: peca uma recarga ao vendedor");
     if (!refs.accounts.some((a) => isHealthyNumber({ status: a.status, quality: a.quality, enabled: a.enabled }))) throw conflict("no_healthy_number", "nenhum dos numeros esta saudavel (conectado, qualidade verde ou amarela)");
   }
 
@@ -165,9 +161,11 @@ export class BmCampaignsService {
       const slotsOut = new Map<string, { accountId: string; notBefore: Date }>();
       if (budget > 0) {
         const cands = await rows(tx, sql`
-          select m.id, p.country from outbound_messages m join players p on p.id = m.player_id
+          select m.id, p.country, wc.account_id as conv_account, wc.fep_expires_at as fep_until from outbound_messages m join players p on p.id = m.player_id
+          left join wa_conversations wc on wc.brand_id = m.brand_id and wc.phone_hash = m.phone_hash
           where m.campaign_id = ${id} and m.paced and m.status = 'na_fila' and m.scheduled_for <= ${now}
-          order by m.scheduled_for, m.id limit ${budget * 2 + 20}`);
+          -- "Priorizar janelas gratis": quem tem janela de 72h aberta sai primeiro (a que fecha antes vai na frente).
+          order by ${c.smart?.prioritizeFreeWindows ? sql`(wc.fep_expires_at is null or wc.fep_expires_at <= ${now}), wc.fep_expires_at,` : sql``} m.scheduled_for, m.id limit ${budget * 2 + 20}`);
         const order = healthy.map((a) => a.id as string);
         for (const m of cands) {
           if (slotsOut.size >= budget) break;
@@ -175,7 +173,9 @@ export class BmCampaignsService {
           if (quietUntil(now, playerTimezone(m.country, settings), automationOf(settings).quietHours)) continue;
           // Mais capacidade livre primeiro; empate pela ordem fixa dos numeros.
           let best: string | null = null;
-          for (const aid of order) if ((remaining.get(aid) ?? 0) > 0 && (best === null || remaining.get(aid)! > remaining.get(best)!)) best = aid;
+          // "Priorizar janelas gratis": a janela de 72h e do numero em que o jogador chegou; usa esse numero (se saudavel e com capacidade).
+          if (c.smart?.prioritizeFreeWindows && m.conv_account && m.fep_until && new Date(m.fep_until).getTime() > now.getTime() && (remaining.get(m.conv_account) ?? 0) > 0) best = m.conv_account;
+          if (best === null) for (const aid of order) if ((remaining.get(aid) ?? 0) > 0 && (best === null || remaining.get(aid)! > remaining.get(best)!)) best = aid;
           if (!best) break;
           remaining.set(best, remaining.get(best)! - 1);
           slotsOut.set(m.id, { accountId: best, notBefore: new Date(start + Math.floor((slotsOut.size * 1000) / mps)) });
@@ -190,7 +190,18 @@ export class BmCampaignsService {
     if (!plan) return { dispatched: 0, paused: false, completed: false };
     if (plan.paused) return { dispatched: 0, paused: true, completed: false };
     let dispatched = 0;
-    if (plan.slots.size) dispatched = (await this.outbound.dispatchDue(tenantId, now, plan.slots.size, plan.slots)).sent;
+    if (plan.slots.size) {
+      const r = await this.outbound.dispatchDue(tenantId, now, plan.slots.size, plan.slots);
+      dispatched = r.sent;
+      // Carteira sem saldo para a proxima mensagem: a campanha pausa (retoma por uma pessoa, depois da recarga).
+      if (r.walletBlocked > 0) {
+        await this.db.withTenant(tenantId, async (tx) => {
+          const c = await one(tx, sql`select * from campaigns where id = ${id} and status = 'enviando' for update`);
+          if (c) await this.pauseTx(tx, c, "carteira de creditos sem saldo", "wallet_empty", [], null);
+        });
+        return { dispatched, paused: true, completed: false };
+      }
+    }
     const completed = await this.db.withTenant(tenantId, async (tx) => {
       const left = await one(tx, sql`select count(*)::int as n from outbound_messages where campaign_id = ${id} and paced and status = 'na_fila'`);
       if ((left?.n ?? 0) > 0) return false;

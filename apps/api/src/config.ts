@@ -79,6 +79,8 @@ export const config = {
    * Em producao no modo hosted_trial a API nao sobe sem ele (bootstrap).
    */
   trialVendorTenantId: process.env.TRIAL_VENDOR_TENANT_ID ?? "",
+  /** Carteira de creditos (modo revenda): tenant do vendedor da instancia (recarrega e configura qualquer carteira). Vazio = o dono de cada instancia/tenant. */
+  walletVendorTenantId: process.env.WALLET_VENDOR_TENANT_ID ?? "",
   /** Casa de demonstracao (sem licenca): maximo de jogadores. */
   demoMaxPlayers: Number(process.env.DEMO_MAX_PLAYERS ?? 2000),
   /** Envio de e-mail: smtp | log (so mostra no log; dev) | memory (testes). */

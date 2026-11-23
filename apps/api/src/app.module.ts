@@ -43,6 +43,10 @@ import { WaEventsService } from "./whatsapp/wa-events.service.js";
 import { WaService } from "./whatsapp/wa.service.js";
 import { WaController } from "./whatsapp/wa.controller.js";
 import { BmController } from "./whatsapp/bm.controller.js";
+import { CostService } from "./whatsapp/cost.service.js";
+import { WalletService } from "./whatsapp/wallet.service.js";
+import { FreeWindowsService } from "./whatsapp/free-windows.service.js";
+import { CostController } from "./whatsapp/cost.controller.js";
 import { BmService } from "./whatsapp/bm.service.js";
 import { BmCampaignsService } from "./automation/bm-campaigns.service.js";
 import { JourneysController, JourneysService } from "./automation/journeys.service.js";
@@ -66,6 +70,7 @@ import { MoneyController } from "./money/money.controller.js";
   controllers: [
     AuthController,
     BrandsController,
+    CostController,
     IntegrationsController,
     IngestController,
     PlayersController,
@@ -121,6 +126,9 @@ import { MoneyController } from "./money/money.controller.js";
     WaService,
     BmService,
     BmCampaignsService,
+    CostService,
+    WalletService,
+    FreeWindowsService,
     JourneysService,
     TeamsService,
     CampaignsService,

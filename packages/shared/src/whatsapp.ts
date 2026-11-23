@@ -372,6 +372,15 @@ interface Base {
   brandId: string;
 }
 
+/** Origem de anuncio (referral da Meta). `ctwaClid` identifica o clique; `sourceId` e o ID do anuncio/post. */
+export interface InboundReferral {
+  ctwaClid: string | null;
+  sourceId: string | null;
+  sourceType: string | null;
+  headline: string | null;
+  campaignId?: string | null;
+}
+
 export type GatewayEvent =
   | (Base & {
       type: "message.status";
@@ -387,6 +396,8 @@ export type GatewayEvent =
       retryAt?: string;
       campaignId?: string;
       journeyRunId?: string;
+      /** Webhook da Meta (`pricing`): cobranca real da mensagem. Ausente quando o provedor nao informa. */
+      pricing?: { billable: boolean; category: string; model?: string | null };
     })
   | (Base & {
       type: "message.inbound";
@@ -401,6 +412,8 @@ export type GatewayEvent =
       replyToRequestId: string | null;
       isOptOut: boolean;
       isOptIn: boolean;
+      /** Anuncio Click-to-WhatsApp / CTA que originou a conversa (webhook `referral`). Sem celular nem texto. */
+      referral?: InboundReferral;
     })
   | (Base & { type: "contact.opt_out"; phone: string; accountId: string | null; keyword: string; source: "whatsapp" | "control" })
   | (Base & { type: "contact.opt_in_request"; phone: string; accountId: string; keyword: string })

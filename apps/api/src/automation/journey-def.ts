@@ -9,6 +9,7 @@
  */
 import { z } from "zod";
 import { TEMPERATURES } from "@crm/shared";
+import { smartSchema } from "./smart.js";
 
 export const TRIGGERS = [
   "cadastro",
@@ -59,7 +60,7 @@ export const triggerSchema = z.object({
 });
 
 export const journeyDefinitionSchema = z
-  .object({ trigger: triggerSchema, steps: z.array(stepSchema).min(1).max(30) })
+  .object({ trigger: triggerSchema, steps: z.array(stepSchema).min(1).max(30), smart: smartSchema.optional() })
   .superRefine((d, ctx) => {
     if (d.trigger.type === "temperatura" && !d.trigger.to?.length) {
       ctx.addIssue({ code: z.ZodIssueCode.custom, path: ["trigger", "to"], message: "informe a(s) coluna(s) de destino" });

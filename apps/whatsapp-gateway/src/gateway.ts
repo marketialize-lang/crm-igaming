@@ -370,6 +370,7 @@ export class Gateway {
         status: e.status,
         ...(e.errorCode ? { errorCode: e.errorCode } : {}),
         ...(e.errorDetail ? { errorDetail: e.errorDetail } : {}),
+        ...(e.pricing ? { pricing: e.pricing } : {}),
         ...(ref.campaignId ? { campaignId: ref.campaignId } : {}),
         ...(ref.journeyRunId ? { journeyRunId: ref.journeyRunId } : {}),
       });
@@ -404,6 +405,7 @@ export class Gateway {
         replyToRequestId: replyRef?.requestId ?? null,
         isOptOut: Boolean(optOutKw),
         isOptIn: Boolean(optInKw),
+        ...(e.referral ? { referral: e.referral } : {}),
       });
       // Pedido de volta NAO reativa sozinho: a API registra o novo consentimento e manda contact.optin.
       if (optInKw) await this.d.emit({ type: "contact.opt_in_request", eventId: `optin:${e.providerMessageId}`, at: e.at.toISOString(), tenantId: account.tenantId, brandId: account.brandId, phone: e.fromPhone, accountId: account.id, keyword: optInKw });
@@ -535,6 +537,15 @@ export class Gateway {
         try {
           const r = await p.bmCreateTemplate({ wabaId: cmd.wabaId, accessTokenEnc: cmd.accessTokenEnc, apiVersion: cmd.apiVersion }, { name: cmd.name, language: cmd.language, category: cmd.category, components: cmd.components });
           await this.d.emit({ type: "bm.template_submitted", ...base, ok: true, metaTemplateId: r.metaTemplateId, status: r.status });
+          if (cmd.simulated) {
+            // BM de demonstracao: imita o webhook message_template_status_update da Meta (aprovacao alguns segundos depois do envio).
+            const ev = { type: "bm.template_status" as const, tenantId: cmd.tenantId, brandId: cmd.brandId, wabaId: cmd.wabaId, name: cmd.name, language: cmd.language, metaTemplateId: r.metaTemplateId, status: "APPROVED", reason: null };
+            const h = setTimeout(() => {
+              const at2 = new Date();
+              this.d.emit({ ...ev, eventId: `tplst:${cmd.wabaId}:${cmd.name}:${cmd.language}:sim:${at2.getTime()}`, at: at2.toISOString() }).catch(() => {});
+            }, 3000);
+            h.unref?.();
+          }
         } catch (e) {
           const pe = e as ProviderError;
           if (pe instanceof ProviderError && pe.retryable) throw e;

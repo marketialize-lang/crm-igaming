@@ -64,7 +64,7 @@ export class ProcessorService {
         const brand = await one(tx, sql`select settings from brands where id = ${raw.brand_id}`);
         const settings = brand!.settings as BrandSettingsExt;
         const ev = raw.payload as Ev;
-        const { playerId, created } = await this.ensurePlayer(tx, tenantId, raw.brand_id, ev.player_id, ev.type === "cadastro");
+        const { playerId, created } = await this.ensurePlayer(tx, tenantId, raw.brand_id, ev.player_id, ev.type === "cadastro", ev, settings);
         await this.apply(tx, tenantId, raw.brand_id, playerId, ev, settings);
         const recompute = await this.stats.recompute(tx, playerId, settings);
         await tx.execute(sql`update events_raw set status = 'processed', processed_at = now(), error = null where id = ${rawId}`);
@@ -105,7 +105,7 @@ export class ProcessorService {
       const brand = await one(tx, sql`select settings from brands where id = ${first.brand_id}`);
       const settings = brand!.settings as BrandSettingsExt;
       const hasRegistration = pending.some((r) => (r.payload as Ev).type === "cadastro");
-      const { playerId, created } = await this.ensurePlayer(tx, tenantId, first.brand_id, first.player_ext_id, hasRegistration);
+      const { playerId, created } = await this.ensurePlayer(tx, tenantId, first.brand_id, first.player_ext_id, hasRegistration, pending.map((r) => r.payload as Ev).find((e) => e.type === "cadastro"), settings);
       const events: ProcessedEvent[] = [];
       for (const raw of pending) {
         const ev = raw.payload as Ev;
@@ -132,9 +132,20 @@ export class ProcessorService {
     );
   }
 
-  private async ensurePlayer(tx: Tx, tenantId: string, brandId: string, extId: string, isRegistration: boolean): Promise<{ playerId: string; created: boolean }> {
+  private async ensurePlayer(tx: Tx, tenantId: string, brandId: string, extId: string, isRegistration: boolean, ev?: Ev, settings?: BrandSettingsExt): Promise<{ playerId: string; created: boolean }> {
     const found = await one(tx, sql`select id from players where brand_id = ${brandId} and external_id = ${extId}`);
     if (found) return { playerId: found.id, created: false };
+    // Contato que escreveu antes (robo de primeira resposta): o cadastro com o mesmo celular adota o contato em vez de duplicar.
+    if (isRegistration && ev) {
+      const rawPhone = payloadPhone(this.crypto, ev);
+      const e164 = rawPhone ? normalizePhone(rawPhone, ev.country ?? settings?.countries?.[0] ?? null) : null;
+      if (e164) {
+        const adopted = await one(tx, sql`
+          update players set external_id = ${extId}, updated_at = now()
+          where brand_id = ${brandId} and phone_hash = ${this.crypto.lookupHash(e164)} and external_id like 'wa:%' and incomplete returning id`);
+        if (adopted) return { playerId: adopted.id, created: true };
+      }
+    }
     // Evento antes do cadastro: cria jogador "esqueleto" (incompleto), completado quando o cadastro chegar.
     const r = await one(tx, sql`
       insert into players (tenant_id, brand_id, external_id, incomplete, temperature, temperature_since)

@@ -1,4 +1,5 @@
 /** Interface unica de provedor de WhatsApp. Implementacoes: cloud (oficial), simulated (demo/testes) e plugin (servico externo). */
+import type { InboundReferral } from "@crm/shared";
 import type { AccountConfig, AccountStatus, BmPhoneNumber, BmTemplateInfo, OutboundMessage, QualityRating } from "../contract.js";
 
 export interface ProviderSendInput {
@@ -33,7 +34,7 @@ export class ProviderError extends Error {
 }
 
 export type ProviderEvent =
-  | { type: "status"; accountId: string; providerMessageId: string; status: "sent" | "delivered" | "read" | "failed"; at: Date; errorCode?: string; errorDetail?: string }
+  | { type: "status"; accountId: string; providerMessageId: string; status: "sent" | "delivered" | "read" | "failed"; at: Date; errorCode?: string; errorDetail?: string; pricing?: { billable: boolean; category: string; model?: string | null } }
   | {
       type: "inbound";
       accountId: string;
@@ -43,6 +44,8 @@ export type ProviderEvent =
       mediaType: "image" | "video" | "audio" | "document" | "sticker" | "location" | "button" | "interactive" | null;
       replyToProviderMessageId: string | null;
       at: Date;
+      /** Anuncio Click-to-WhatsApp / CTA (webhook `referral`). */
+      referral?: InboundReferral;
     }
   | { type: "account"; accountId: string; status?: AccountStatus; quality?: QualityRating; messagingTier?: string | null; detail?: string | null }
   | { type: "qr"; accountId: string; qr: string; expiresAt: Date }

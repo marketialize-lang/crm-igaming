@@ -133,6 +133,10 @@ export function parseCloudWebhook(
           const status = String(s.status);
           if (!["sent", "delivered", "read", "failed"].includes(status)) continue;
           const err = ((s.errors as Json[] | undefined) ?? [])[0] as { code?: number; title?: string; message?: string; error_data?: { details?: string } } | undefined;
+          const pr = s.pricing as { billable?: unknown; category?: unknown; pricing_model?: unknown } | undefined;
+          const pricing = pr && typeof pr.category === "string"
+            ? { billable: pr.billable === true, category: pr.category.toLowerCase(), model: typeof pr.pricing_model === "string" ? pr.pricing_model : null }
+            : undefined;
           out.push({
             type: "status",
             accountId,
@@ -140,6 +144,7 @@ export function parseCloudWebhook(
             status: status as "sent" | "delivered" | "read" | "failed",
             at: new Date(Number(s.timestamp) * 1000 || Date.now()),
             ...(err ? { errorCode: String(err.code ?? ""), errorDetail: [err.title ?? err.message, err.error_data?.details].filter(Boolean).join(" — ") } : {}),
+            ...(pricing ? { pricing } : {}),
           });
         }
         for (const m of (v.messages as Json[] | undefined) ?? []) {
@@ -158,6 +163,9 @@ export function parseCloudWebhook(
             mediaType = type as InboundMedia;
             text = ((m[type] as Json)?.caption as string | undefined) ?? null;
           }
+          const rf = m.referral as { ctwa_clid?: unknown; source_id?: unknown; source_type?: unknown; headline?: unknown } | undefined;
+          const str = (v: unknown) => (typeof v === "string" && v ? v.slice(0, 300) : null);
+          const referral = rf && typeof rf === "object" ? { ctwaClid: str(rf.ctwa_clid), sourceId: str(rf.source_id), sourceType: str(rf.source_type), headline: str(rf.headline) } : undefined;
           out.push({
             type: "inbound",
             accountId,
@@ -167,6 +175,7 @@ export function parseCloudWebhook(
             mediaType,
             replyToProviderMessageId: ((m.context as Json | undefined)?.id as string | undefined) ?? null,
             at: new Date(Number(m.timestamp) * 1000 || Date.now()),
+            ...(referral && (referral.ctwaClid || referral.sourceId) ? { referral } : {}),
           });
         }
       } else if (ch.field === "phone_number_quality_update") {

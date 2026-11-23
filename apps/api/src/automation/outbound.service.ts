@@ -9,6 +9,9 @@ import { LinksService } from "../links/links.service.js";
 import { CryptoService } from "../common/crypto.service.js";
 import { playerTimezone } from "../common/countries.js";
 import { WaBusService } from "../whatsapp/wa-bus.service.js";
+import { CostService, costSettingsOf } from "../whatsapp/cost.service.js";
+import { WalletService } from "../whatsapp/wallet.service.js";
+import { FreeWindowsService } from "../whatsapp/free-windows.service.js";
 
 const HOUR = 3_600_000;
 
@@ -29,6 +32,10 @@ export const SUPPRESSION_REASONS = [
   // Fase 4: risco de dano nivel 2 / trava (ofertas da regua), cacador de bonus (bonus automaticos), VIP que ignora a automacao.
   "cacador_bonus",
   "vip_contato_humano",
+  // Custos: "so marketing com retorno esperado", carteira sem preco, modo "somente janelas gratis" sem franquia.
+  "sem_retorno_esperado",
+  "preco_indefinido",
+  "franquia_esgotada",
 ] as const;
 export type SuppressionReason = (typeof SUPPRESSION_REASONS)[number];
 
@@ -61,6 +68,8 @@ export interface QueueMessageInput {
   paced?: boolean;
   bmTemplateId?: string | null;
   now?: Date;
+  /** Supressao extra decidida por quem enfileira (ex.: "so marketing com retorno esperado"); so vale se nenhuma supressao padrao se aplicou. */
+  extraSuppression?: SuppressionReason;
 }
 
 export interface QueueMessageResult {
@@ -154,7 +163,47 @@ export class OutboundService {
     private readonly links: LinksService,
     private readonly crypto: CryptoService,
     private readonly bus: WaBusService,
+    private readonly costs: CostService,
+    private readonly wallet: WalletService,
+    private readonly windows: FreeWindowsService,
   ) {}
+
+  /**
+   * Custo e janelas antes de enviar: classifica (gratis 72h / franquia / utilidade / marketing), aplica o modo "somente janelas gratis"
+   * (espera a janela do jogador), cobra a carteira (modo revenda) e registra o custo esperado. Nunca afrouxa uma supressao.
+   */
+  private async costGate(tx: Tx, m: Row, p: Row, settings: unknown, now: Date, accountId: string | null, notifies: (() => void)[]):
+    Promise<{ action: "go"; m: Row } | { action: "hold" } | { action: "wallet" } | { action: "suppress"; reason: SuppressionReason }> {
+    const cs = costSettingsOf(settings);
+    const freeOk = (k: string) => k === "free_fep" || k === "free_service";
+    const released = !!(await one(tx, sql`select 1 from wa_window_queue where message_id = ${m.id} and status = 'liberada'`));
+    let mm = m;
+    let d = await this.costs.decide(tx, m, p, cs, now, accountId);
+    // Janela aberta pelo jogador: a resposta sai como texto livre de atendimento (gratis dentro da franquia), nao como modelo cobrado.
+    if ((cs.freeOnly.enabled || released) && !freeOk(d.decision.klass) && m.category !== "service") {
+      const d2 = await this.costs.decide(tx, m, p, cs, now, accountId, { category: "service", isTemplate: false });
+      if (d2.decision.klass === "free_service") {
+        d = d2;
+        mm = { ...m, category: "service", bm_template_id: null, template_id: null };
+      }
+    }
+    if (cs.freeOnly.enabled && !freeOk(d.decision.klass)) {
+      if (m.category === "service") return { action: "suppress", reason: "franquia_esgotada" };
+      return { action: "hold" };
+    }
+    const acc = accountId ?? d.loaded.conv?.account_id ?? null;
+    let sale = 0;
+    const w = await this.wallet.get(tx, m.tenant_id);
+    if (w?.enabled) {
+      const price = this.wallet.price(w, { free: d.decision.free, category: d.decision.chargeCategory, country: p.country ?? null, metaCostUsd: d.listUsd });
+      if (price === null) return { action: "suppress", reason: "preco_indefinido" };
+      const r = await this.wallet.debit(tx, w, m, price, { category: d.decision.chargeCategory, country: p.country ?? null, costClass: d.decision.klass, metaCostUsd: d.listUsd }, notifies);
+      if (!r.ok) return { action: "wallet" };
+      sale = price;
+    }
+    await this.costs.record(tx, m, p, d, acc, sale, cs, notifies);
+    return { action: "go", m: mm };
+  }
 
   /** Verifica as supressoes sempre ativas. Retorna motivo, ou "adiar ate X" para o silencio. */
   async checkSuppression(
@@ -206,7 +255,8 @@ export class OutboundService {
     const category: MessageCategory = input.category ?? (input.sourceType === "manual" ? "service" : "marketing");
     const p = await one(tx, sql`select * from players where id = ${input.playerId}`);
     if (!p) throw new Error("jogador nao encontrado");
-    const sup = await this.checkSuppression(tx, p, { ...input, category }, now);
+    let sup = await this.checkSuppression(tx, p, { ...input, category }, now);
+    if (!sup.reason && input.extraSuppression) sup = { reason: input.extraSuppression, deferUntil: null };
     const locale = pickLocale(input.body, p.language, input.settings.defaultLocale);
     const bonus = input.bonusId ? await one(tx, sql`select * from bonus_catalog where id = ${input.bonusId}`) : null;
     const lastDep = p.last_deposit_at
@@ -343,8 +393,8 @@ export class OutboundService {
     tenantId: string, now: Date = clockNow(), limit = 500,
     /** BM de disparo: despacha SO estas mensagens (ja escolhidas pelo ritmo), cada uma pelo numero e horario indicados. */
     paced?: Map<string, { accountId: string; notBefore: Date }>,
-  ): Promise<{ sent: number; suppressed: number; failed: number; expired: number }> {
-    const out = { sent: 0, suppressed: 0, failed: 0, expired: 0 };
+  ): Promise<{ sent: number; suppressed: number; failed: number; expired: number; held: number; walletBlocked: number }> {
+    const out = { sent: 0, suppressed: 0, failed: 0, expired: 0, held: 0, walletBlocked: 0 };
     if (process.env.WA_DISPATCH === "0") return out;
     // O despachante geral nunca toca nas mensagens de campanha por BM (paced): elas saem so pelo ritmo da campanha.
     const due = paced
@@ -353,6 +403,7 @@ export class OutboundService {
           rows(tx, sql`select id from outbound_messages where status = 'na_fila' and not paced and scheduled_for <= ${now} order by scheduled_for limit ${limit}`));
     for (const d of due) {
       let req: SendRequest | null = null;
+      const notifies: (() => void)[] = [];
       try {
         req = await this.db.withTenant(tenantId, async (tx) => {
           const m = await one(tx, sql`select * from outbound_messages where id = ${d.id} and status = 'na_fila' for update skip locked`);
@@ -371,21 +422,38 @@ export class OutboundService {
             return null;
           }
           const slot = paced?.get(m.id);
-          const r = await this.buildSendRequest(tx, { ...m, ...(slot ? { account_id: slot.accountId } : {}) }, p, b!.settings, now, slot?.notBefore);
+          const gate = await this.costGate(tx, m, p, b!.settings, now, slot?.accountId ?? m.account_id ?? null, notifies);
+          if (gate.action === "hold") {
+            await this.windows.hold(tx, m, p, costSettingsOf(b!.settings).freeOnly.ttlDays, now);
+            out.held++;
+            return null;
+          }
+          if (gate.action === "wallet") {
+            out.walletBlocked++;
+            return null;
+          }
+          if (gate.action === "suppress") {
+            await tx.execute(sql`update outbound_messages set status = 'suprimida', suppression_reason = ${gate.reason} where id = ${m.id}`);
+            out.suppressed++;
+            return null;
+          }
+          const r = await this.buildSendRequest(tx, { ...gate.m, ...(slot ? { account_id: slot.accountId } : {}) }, p, b!.settings, now, slot?.notBefore);
           await tx.execute(sql`
             update outbound_messages set status = 'despachada', status_rank = 1, dispatched_at = ${now}, status_at = ${now},
                    account_id = coalesce(${slot?.accountId ?? null}::uuid, account_id) where id = ${m.id}`);
           return r;
         });
+        for (const f of notifies) { try { f(); } catch { /* alerta nao derruba o envio */ } }
         if (!req) continue;
         await this.bus.send(req);
         out.sent++;
       } catch (e) {
         out.failed++;
         this.log.warn(`envio ${d.id} falhou: ${(e as Error).message}`);
-        await this.db.withTenant(tenantId, (tx) =>
-          tx.execute(sql`update outbound_messages set status = 'falhou', status_rank = 3, failed_reason = ${String((e as Error).message).slice(0, 300)} where id = ${d.id}`),
-        );
+        await this.db.withTenant(tenantId, async (tx) => {
+          await tx.execute(sql`update outbound_messages set status = 'falhou', status_rank = 3, failed_reason = ${String((e as Error).message).slice(0, 300)} where id = ${d.id}`);
+          await this.wallet.refund(tx, tenantId, d.id, "envio falhou antes de sair");
+        });
       }
     }
     return out;
@@ -395,7 +463,13 @@ export class OutboundService {
   async dispatchAll(now: Date = clockNow()): Promise<number> {
     const tenants = await this.db.rawRows<{ id: string }>(sql`select id from scheduler_tenant_ids()`);
     let n = 0;
-    for (const t of tenants) n += (await this.dispatchDue(t.id, now)).sent;
+    for (const t of tenants) {
+      await this.windows.expire(t.id, now).catch(() => 0);
+      // Quem tem janela aberta e mensagem esperando (silencio acabou, franquia voltou): libera uma por pessoa.
+      const rel = await this.windows.sweep(t.id, now).catch(() => []);
+      if (rel.length) n += (await this.dispatchDue(t.id, now, rel.length, new Map(rel.map((r) => [r.messageId, { accountId: r.accountId, notBefore: now }])))).sent;
+      n += (await this.dispatchDue(t.id, now)).sent;
+    }
     return n;
   }
 }
