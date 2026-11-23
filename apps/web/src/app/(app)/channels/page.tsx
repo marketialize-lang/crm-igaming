@@ -498,7 +498,7 @@ function PushTab({ brandId, cfg }: { brandId: string; cfg: ChannelsConfig }) {
           <div className="absolute right-2 top-2">
             <CopyButton text={snippet} />
           </div>
-          <pre className="max-h-[360px] overflow-auto rounded-xl border border-line bg-black/50 p-4 text-[12px] leading-relaxed text-[#d7dae0]">
+          <pre className="max-h-[360px] overflow-auto rounded-xl border border-line bg-black/50 px-4 pb-4 pt-12 text-[12px] leading-relaxed text-[#d7dae0]">
             <code>{snippet}</code>
           </pre>
         </div>
