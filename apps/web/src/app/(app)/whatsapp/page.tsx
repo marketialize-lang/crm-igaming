@@ -11,24 +11,25 @@ import { Field, Pill, QueryError, ReadOnlyNote, Stat, previewText, useBrandFilte
 import { dateTime, num, percent } from "@/lib/format";
 import { cn } from "@/lib/cn";
 import { QrImage } from "@/components/qr";
+import { BmSection } from "@/components/bm";
 
 const RISK_TERMS_VERSION = "qr-2026-11";
 
 export default function WhatsAppPage() {
   const t = useTranslations("wa");
-  const [tab, setTab] = useState<"accounts" | "templates">("accounts");
+  const [tab, setTab] = useState<"accounts" | "templates" | "bms">("accounts");
   return (
     <div>
       <PageTitle title={t("titleA")} accent={t("titleB")} subtitle={t("subtitle")} />
       <ReadOnlyNote />
       <div className="mb-5 inline-flex rounded-xl border border-line bg-panel p-0.5" role="tablist">
-        {(["accounts", "templates"] as const).map((k) => (
+        {(["accounts", "templates", "bms"] as const).map((k) => (
           <button key={k} role="tab" aria-selected={tab === k} onClick={() => setTab(k)} className={cn("rounded-lg px-4 py-1.5 text-sm", tab === k ? "bg-white text-black" : "text-muted hover:text-white")}>
             {t(`tabs.${k}`)}
           </button>
         ))}
       </div>
-      {tab === "accounts" ? <Accounts /> : <Templates />}
+      {tab === "accounts" ? <Accounts /> : tab === "templates" ? <Templates /> : <BmSection />}
     </div>
   );
 }

@@ -557,7 +557,8 @@
     "subtitle": "Números da casa, modelos de mensagem e a saúde de cada número",
     "tabs": {
       "accounts": "Números",
-      "templates": "Modelos de mensagem"
+      "templates": "Modelos de mensagem",
+      "bms": "BMs de disparo"
     },
     "accountsIntro": "Conecte os números de cada casa. As regras de proteção (opt-out, horário de silêncio e limite por pessoa) valem para todos e não podem ser desligadas.",
     "connect": "Conectar número",
@@ -823,7 +824,8 @@
       "scheduled": "Agendada",
       "running": "Enviando",
       "done": "Concluída",
-      "cancelled": "Cancelada"
+      "cancelled": "Cancelada",
+      "paused": "Pausada"
     },
     "kpi": {
       "campaigns": "Campanhas",
@@ -900,7 +902,8 @@
       "linkHint": "Opcional. Entra no lugar de '{link}' como link rastreado (cliques no relatório).",
       "missingVars": "O modelo usa {vars}, mas falta escolher o valor: a mensagem sairia com um espaço vazio. Escolha o bônus / informe o link."
     },
-    "pp": "{v} p.p."
+    "pp": "{v} p.p.",
+    "newBm": "Nova campanha pela BM"
   },
   "inbox": {
     "titleA": "Caixa de",
@@ -1767,6 +1770,192 @@
       "atendente": "Atendente",
       "organico": "Orgânico",
       "nao_elegivel": "Não elegível"
+    }
+  },
+  "bm": {
+    "intro": "Conecte o Business Manager (BM) da sua própria WhatsApp Business Account para disparar em volume com números e modelos aprovados pela Meta. O token fica criptografado no servidor e nunca é exibido de novo.",
+    "connect": "Conectar BM",
+    "status": {
+      "connected": "Conectada",
+      "connecting": "Conectando",
+      "error": "Com erro"
+    },
+    "demoTag": "Demonstração",
+    "lastSync": "Última sincronização",
+    "numbersCount": "{n} números",
+    "templatesCount": "{n} modelos",
+    "openPanel": "Abrir painel",
+    "resync": "Re-sincronizar",
+    "remove": "Remover",
+    "removeConfirm": "Remover a BM \"{name}\"? Os números e modelos dela deixam de aparecer no CRM.",
+    "empty": "Nenhuma BM conectada ainda.",
+    "brand": "Casa",
+    "name": "Nome da BM",
+    "namePh": "Ex.: BM principal",
+    "wabaHint": "Só dígitos. Está em Business Manager > Contas do WhatsApp.",
+    "token": "Token de acesso",
+    "tokenHint": "Token de usuário do sistema. Enviado uma vez e nunca mais exibido.",
+    "demo": "BM de demonstração",
+    "demoHint": "Simulada: nenhuma mensagem real é enviada e não precisa de token.",
+    "connectSubmit": "Conectar",
+    "back": "Voltar",
+    "tabs": {
+      "dashboard": "Painel",
+      "templates": "Modelos"
+    },
+    "level": {
+      "critical": "Crítico",
+      "warning": "Atenção",
+      "info": "Info"
+    },
+    "totals": {
+      "numbers": "Números saudáveis",
+      "healthySub": "conectados com qualidade verde/amarela",
+      "sent": "Enviados hoje",
+      "ofCapacity": "de {n} de capacidade",
+      "remaining": "Restante hoje",
+      "remainingSub": "nos números saudáveis",
+      "templates": "Modelos aprovados",
+      "templatesSub": "{p} em análise · {r} recusados"
+    },
+    "num": {
+      "number": "Número",
+      "quality": "Qualidade",
+      "tier": "Tier",
+      "sentToday": "Enviados hoje / limite",
+      "healthy": "Saudável",
+      "yes": "Sim",
+      "no": "Não",
+      "empty": "Nenhum número importado ainda. Re-sincronize a BM."
+    },
+    "quality": {
+      "GREEN": "Verde",
+      "YELLOW": "Amarela",
+      "RED": "Vermelha",
+      "UNKNOWN": "Desconhecida"
+    },
+    "campaignsTitle": "Campanhas em andamento",
+    "campaignsEmpty": "Nenhuma campanha ativa nesta BM.",
+    "pausedReason": "Motivo da pausa",
+    "cstatus": {
+      "rascunho": "Rascunho",
+      "agendada": "Agendada",
+      "enviando": "Enviando",
+      "pausada": "Pausada",
+      "concluida": "Concluída",
+      "cancelada": "Cancelada"
+    },
+    "campaign": {
+      "status": {
+        "rascunho": "Rascunho",
+        "agendada": "Agendada",
+        "enviando": "Enviando",
+        "pausada": "Pausada",
+        "concluida": "Concluída",
+        "cancelada": "Cancelada"
+      },
+      "listTitle": "Campanhas pela BM",
+      "pausedReason": "Motivo da pausa",
+      "noReason": "sem motivo registrado",
+      "estimated": "Estimativa: {total} para {n} mensagens",
+      "needEstimate": "Calcule a estimativa de custo antes de disparar.",
+      "missingRates": "sem preço para: {c}",
+      "estimate": "Estimar custo",
+      "send": "Disparar",
+      "pause": "Pausar",
+      "resume": "Retomar",
+      "title": "Nova campanha pela BM",
+      "name": "Nome da campanha",
+      "namePh": "Ex.: Reativação 7 dias",
+      "brand": "Casa",
+      "bm": "BM",
+      "pickBm": "Escolha a BM",
+      "numbers": "Números (só os saudáveis)",
+      "remaining": "restam {n} hoje",
+      "noHealthy": "Nenhum número saudável nesta BM: a campanha não sairia.",
+      "onlyHealthy": "Números vermelhos, restritos ou desconectados não aparecem.",
+      "template": "Modelo aprovado",
+      "pickTemplate": "Escolha o modelo",
+      "speed": "Velocidade máxima (msg/s)",
+      "speedHint": "1 a 80, somando todos os números.",
+      "audience": "Público",
+      "anySource": "Qualquer origem",
+      "audienceSize": "~{n} jogadores",
+      "bonus": "Bônus (opcional)",
+      "noBonus": "Sem bônus",
+      "link": "Link (opcional)",
+      "control": "Grupo de controle",
+      "estimateTitle": "Estimativa de custo",
+      "estimateRequired": "Clique em \"Estimar custo\". O botão Disparar só libera depois, e qualquer mudança exige estimar de novo.",
+      "upperBound": "Valor máximo: mensagens suprimidas na hora do envio não são cobradas.",
+      "est": {
+        "audience": "Público",
+        "control": "Controle",
+        "billable": "Mensagens cobradas",
+        "today": "Capacidade hoje",
+        "days": "Dias necessários",
+        "minutes": "Minutos na velocidade máx."
+      },
+      "noRate": "sem preço",
+      "errors": {
+        "name": "Dê um nome à campanha.",
+        "bm": "Escolha a BM.",
+        "numbers": "Escolha ao menos um número.",
+        "template": "Escolha um modelo aprovado.",
+        "audience": "Escolha ao menos uma coluna do público."
+      }
+    },
+    "pricing": {
+      "title": "Tabela de preços",
+      "hint": "Preço por mensagem, por categoria e país (\"*\" vale para os países sem preço próprio). Base da estimativa de custo; sem ela o disparo é bloqueado.",
+      "currency": "Moeda",
+      "marketing": "Marketing",
+      "utility": "Utilidade",
+      "country": "País",
+      "rate": "Preço por mensagem",
+      "ratePh": "Preço por mensagem",
+      "removeRow": "Remover linha",
+      "errCurrency": "Moeda com 3 letras (ex.: USD, BRL).",
+      "errRow": "Cada linha precisa de país (BR, PH… ou *) e preço entre 0 e 100.",
+      "saved": "Tabela salva. As estimativas de campanhas em rascunho foram invalidadas.",
+      "addRow": "Adicionar linha",
+      "save": "Salvar preços"
+    },
+    "tpl": {
+      "intro": "Modelos precisam ser aprovados pela Meta antes de qualquer disparo. Crie aqui e acompanhe o status.",
+      "sync": "Sincronizar status",
+      "new": "Novo modelo",
+      "name": "Nome",
+      "category": "Categoria",
+      "language": "Idioma",
+      "status": "Status",
+      "reason": "Motivo",
+      "cat": {
+        "MARKETING": "Marketing",
+        "UTILITY": "Utilidade"
+      },
+      "lang": {
+        "pt_BR": "Português (BR)",
+        "en": "Inglês",
+        "zh_CN": "Chinês (simplificado)"
+      },
+      "st": {
+        "pending": "Em análise",
+        "approved": "Aprovado",
+        "rejected": "Recusado",
+        "paused": "Pausado pela Meta",
+        "disabled": "Desativado"
+      },
+      "empty": "Nenhum modelo ainda.",
+      "nameRule": "Nome só com minúsculas, números e _ (até 120).",
+      "bodyRequired": "Escreva o corpo da mensagem.",
+      "body": "Corpo da mensagem",
+      "bodyHint": "Use variáveis do CRM entre chaves, ex.: '{nome}'. A Meta recebe como '{{1}}', '{{2}}'…",
+      "bodyPh": "Oi '{nome}', seu bônus de '{bonus}' está esperando por você!",
+      "examplesHint": "A Meta exige um exemplo para cada variável.",
+      "approvalNote": "Ao enviar, o modelo fica \"Em análise\" até a Meta aprovar ou recusar (o motivo aparece na lista).",
+      "preview": "Prévia",
+      "submit": "Enviar para aprovação"
     }
   }
 }

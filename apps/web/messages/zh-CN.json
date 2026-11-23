@@ -557,7 +557,8 @@
     "subtitle": "各站点的号码、消息模板和号码健康度",
     "tabs": {
       "accounts": "号码",
-      "templates": "消息模板"
+      "templates": "消息模板",
+      "bms": "群发商务管理平台 (BM)"
     },
     "accountsIntro": "为每个站点连接号码。保护规则（退订、免打扰时段、每人每日上限）对所有号码生效，无法关闭。",
     "connect": "连接号码",
@@ -823,7 +824,8 @@
       "scheduled": "已排期",
       "running": "发送中",
       "done": "已完成",
-      "cancelled": "已取消"
+      "cancelled": "已取消",
+      "paused": "已暂停"
     },
     "kpi": {
       "campaigns": "营销活动",
@@ -900,7 +902,8 @@
       "linkHint": "可选。替换 '{link}' 为可追踪链接（点击计入报告）。",
       "missingVars": "模板使用了 {vars}，但尚未设置对应内容：消息会出现空白。请选择彩金 / 填写链接。"
     },
-    "pp": "{v} 个百分点"
+    "pp": "{v} 个百分点",
+    "newBm": "通过 BM 新建群发"
   },
   "inbox": {
     "titleA": "对话",
@@ -1767,6 +1770,192 @@
       "atendente": "客服",
       "organico": "自然充值",
       "nao_elegivel": "不符合条件"
+    }
+  },
+  "bm": {
+    "intro": "连接您自己的 WhatsApp 商务账号的商务管理平台 (BM)，使用 Meta 审核通过的号码和模板进行大规模群发。令牌加密保存，不会再次显示。",
+    "connect": "连接 BM",
+    "status": {
+      "connected": "已连接",
+      "connecting": "连接中",
+      "error": "异常"
+    },
+    "demoTag": "演示",
+    "lastSync": "上次同步",
+    "numbersCount": "{n} 个号码",
+    "templatesCount": "{n} 个模板",
+    "openPanel": "打开面板",
+    "resync": "重新同步",
+    "remove": "移除",
+    "removeConfirm": "确定移除 BM「{name}」？其号码和模板将不再显示在 CRM 中。",
+    "empty": "尚未连接任何 BM。",
+    "brand": "品牌",
+    "name": "BM 名称",
+    "namePh": "例如：主 BM",
+    "wabaHint": "仅数字。位于商务管理平台 > WhatsApp 账号。",
+    "token": "访问令牌",
+    "tokenHint": "系统用户令牌。仅提交一次，之后不再显示。",
+    "demo": "演示 BM",
+    "demoHint": "模拟：不会发送真实消息，也无需令牌。",
+    "connectSubmit": "连接",
+    "back": "返回",
+    "tabs": {
+      "dashboard": "面板",
+      "templates": "模板"
+    },
+    "level": {
+      "critical": "严重",
+      "warning": "警告",
+      "info": "提示"
+    },
+    "totals": {
+      "numbers": "健康号码",
+      "healthySub": "已连接且质量为绿/黄",
+      "sent": "今日已发送",
+      "ofCapacity": "容量 {n}",
+      "remaining": "今日剩余",
+      "remainingSub": "健康号码合计",
+      "templates": "已通过模板",
+      "templatesSub": "审核中 {p} · 已拒绝 {r}"
+    },
+    "num": {
+      "number": "号码",
+      "quality": "质量",
+      "tier": "等级",
+      "sentToday": "今日已发 / 上限",
+      "healthy": "健康",
+      "yes": "是",
+      "no": "否",
+      "empty": "尚未导入号码，请重新同步 BM。"
+    },
+    "quality": {
+      "GREEN": "绿色",
+      "YELLOW": "黄色",
+      "RED": "红色",
+      "UNKNOWN": "未知"
+    },
+    "campaignsTitle": "进行中的群发",
+    "campaignsEmpty": "此 BM 暂无进行中的群发。",
+    "pausedReason": "暂停原因",
+    "cstatus": {
+      "rascunho": "草稿",
+      "agendada": "已排期",
+      "enviando": "发送中",
+      "pausada": "已暂停",
+      "concluida": "已完成",
+      "cancelada": "已取消"
+    },
+    "campaign": {
+      "status": {
+        "rascunho": "草稿",
+        "agendada": "已排期",
+        "enviando": "发送中",
+        "pausada": "已暂停",
+        "concluida": "已完成",
+        "cancelada": "已取消"
+      },
+      "listTitle": "BM 群发",
+      "pausedReason": "暂停原因",
+      "noReason": "未记录原因",
+      "estimated": "预估：{n} 条消息共 {total}",
+      "needEstimate": "发送前请先计算成本预估。",
+      "missingRates": "缺少价格：{c}",
+      "estimate": "预估成本",
+      "send": "群发",
+      "pause": "暂停",
+      "resume": "继续",
+      "title": "通过 BM 新建群发",
+      "name": "群发名称",
+      "namePh": "例如：7 天唤醒",
+      "brand": "品牌",
+      "bm": "商务管理平台 (BM)",
+      "pickBm": "选择 BM",
+      "numbers": "号码（仅健康号码）",
+      "remaining": "今日剩余 {n}",
+      "noHealthy": "此 BM 没有健康号码，群发无法发出。",
+      "onlyHealthy": "红色、受限或断开的号码不会显示。",
+      "template": "已通过模板",
+      "pickTemplate": "选择模板",
+      "speed": "最大速度（条/秒）",
+      "speedHint": "1 到 80，所有号码合计。",
+      "audience": "受众",
+      "anySource": "任意来源",
+      "audienceSize": "约 {n} 名玩家",
+      "bonus": "奖金（可选）",
+      "noBonus": "无奖金",
+      "link": "链接（可选）",
+      "control": "对照组",
+      "estimateTitle": "成本预估",
+      "estimateRequired": "请点击「预估成本」。之后才能群发，任何修改都需重新预估。",
+      "upperBound": "此为上限：发送时被抑制的消息不计费。",
+      "est": {
+        "audience": "受众",
+        "control": "对照组",
+        "billable": "计费消息",
+        "today": "今日容量",
+        "days": "所需天数",
+        "minutes": "最大速度所需分钟"
+      },
+      "noRate": "无价格",
+      "errors": {
+        "name": "请填写群发名称。",
+        "bm": "请选择 BM。",
+        "numbers": "请至少选择一个号码。",
+        "template": "请选择已通过的模板。",
+        "audience": "请至少选择一个受众列。"
+      }
+    },
+    "pricing": {
+      "title": "价格表",
+      "hint": "按类别和国家设置每条消息价格（「*」适用于未单独定价的国家）。用于成本预估；未设置则无法群发。",
+      "currency": "币种",
+      "marketing": "营销",
+      "utility": "实用",
+      "country": "国家",
+      "rate": "每条价格",
+      "ratePh": "每条价格",
+      "removeRow": "删除行",
+      "errCurrency": "请输入 3 位币种代码（如 USD、BRL）。",
+      "errRow": "每行需要国家（BR、PH… 或 *）和 0 到 100 之间的价格。",
+      "saved": "价格表已保存，草稿群发的预估已失效。",
+      "addRow": "添加行",
+      "save": "保存价格"
+    },
+    "tpl": {
+      "intro": "模板需先通过 Meta 审核才能群发。在此创建并跟踪状态。",
+      "sync": "同步状态",
+      "new": "新建模板",
+      "name": "名称",
+      "category": "类别",
+      "language": "语言",
+      "status": "状态",
+      "reason": "原因",
+      "cat": {
+        "MARKETING": "营销",
+        "UTILITY": "实用"
+      },
+      "lang": {
+        "pt_BR": "葡萄牙语 (巴西)",
+        "en": "英语",
+        "zh_CN": "简体中文"
+      },
+      "st": {
+        "pending": "审核中",
+        "approved": "已通过",
+        "rejected": "已拒绝",
+        "paused": "已被暂停",
+        "disabled": "已停用"
+      },
+      "empty": "暂无模板。",
+      "nameRule": "名称仅限小写字母、数字和下划线（最多 120）。",
+      "bodyRequired": "请填写消息正文。",
+      "body": "消息正文",
+      "bodyHint": "使用花括号变量，如 '{nome}'。提交给 Meta 时会转为 '{{1}}'、'{{2}}'…",
+      "bodyPh": "你好 '{nome}'，你的 '{bonus}' 奖金正等着你！",
+      "examplesHint": "Meta 要求为每个变量提供示例。",
+      "approvalNote": "提交后模板为「审核中」，直到 Meta 通过或拒绝（原因会显示在列表中）。",
+      "preview": "预览",
+      "submit": "提交审核"
     }
   }
 }

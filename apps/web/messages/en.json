@@ -557,7 +557,8 @@
     "subtitle": "Each brand's numbers, message templates and number health",
     "tabs": {
       "accounts": "Numbers",
-      "templates": "Message templates"
+      "templates": "Message templates",
+      "bms": "Broadcast BMs"
     },
     "accountsIntro": "Connect each brand's numbers. Protection rules (opt-out, quiet hours and per-person limit) apply to all of them and cannot be turned off.",
     "connect": "Connect number",
@@ -823,7 +824,8 @@
       "scheduled": "Scheduled",
       "running": "Sending",
       "done": "Done",
-      "cancelled": "Cancelled"
+      "cancelled": "Cancelled",
+      "paused": "Paused"
     },
     "kpi": {
       "campaigns": "Campaigns",
@@ -900,7 +902,8 @@
       "linkHint": "Optional. Replaces '{link}' with a tracked link (clicks in the report).",
       "missingVars": "The template uses {vars} but no value is set: the message would go out with a gap. Pick the bonus / enter the link."
     },
-    "pp": "{v} pp"
+    "pp": "{v} pp",
+    "newBm": "New campaign via BM"
   },
   "inbox": {
     "titleA": "Shared",
@@ -1767,6 +1770,192 @@
       "atendente": "Agent",
       "organico": "Organic",
       "nao_elegivel": "Not eligible"
+    }
+  },
+  "bm": {
+    "intro": "Connect your own WhatsApp Business Account's Business Manager (BM) to broadcast at volume with Meta-approved numbers and templates. The token is stored encrypted and is never shown again.",
+    "connect": "Connect BM",
+    "status": {
+      "connected": "Connected",
+      "connecting": "Connecting",
+      "error": "Error"
+    },
+    "demoTag": "Demo",
+    "lastSync": "Last sync",
+    "numbersCount": "{n} numbers",
+    "templatesCount": "{n} templates",
+    "openPanel": "Open dashboard",
+    "resync": "Re-sync",
+    "remove": "Remove",
+    "removeConfirm": "Remove BM \"{name}\"? Its numbers and templates will no longer appear in the CRM.",
+    "empty": "No BM connected yet.",
+    "brand": "Brand",
+    "name": "BM name",
+    "namePh": "e.g. Main BM",
+    "wabaHint": "Digits only. Found in Business Manager > WhatsApp accounts.",
+    "token": "Access token",
+    "tokenHint": "System user token. Sent once and never displayed again.",
+    "demo": "Demo BM",
+    "demoHint": "Simulated: no real message is sent and no token is needed.",
+    "connectSubmit": "Connect",
+    "back": "Back",
+    "tabs": {
+      "dashboard": "Dashboard",
+      "templates": "Templates"
+    },
+    "level": {
+      "critical": "Critical",
+      "warning": "Warning",
+      "info": "Info"
+    },
+    "totals": {
+      "numbers": "Healthy numbers",
+      "healthySub": "connected with green/yellow quality",
+      "sent": "Sent today",
+      "ofCapacity": "of {n} capacity",
+      "remaining": "Remaining today",
+      "remainingSub": "across healthy numbers",
+      "templates": "Approved templates",
+      "templatesSub": "{p} pending · {r} rejected"
+    },
+    "num": {
+      "number": "Number",
+      "quality": "Quality",
+      "tier": "Tier",
+      "sentToday": "Sent today / limit",
+      "healthy": "Healthy",
+      "yes": "Yes",
+      "no": "No",
+      "empty": "No numbers imported yet. Re-sync the BM."
+    },
+    "quality": {
+      "GREEN": "Green",
+      "YELLOW": "Yellow",
+      "RED": "Red",
+      "UNKNOWN": "Unknown"
+    },
+    "campaignsTitle": "Active campaigns",
+    "campaignsEmpty": "No active campaign on this BM.",
+    "pausedReason": "Pause reason",
+    "cstatus": {
+      "rascunho": "Draft",
+      "agendada": "Scheduled",
+      "enviando": "Sending",
+      "pausada": "Paused",
+      "concluida": "Done",
+      "cancelada": "Cancelled"
+    },
+    "campaign": {
+      "status": {
+        "rascunho": "Draft",
+        "agendada": "Scheduled",
+        "enviando": "Sending",
+        "pausada": "Paused",
+        "concluida": "Done",
+        "cancelada": "Cancelled"
+      },
+      "listTitle": "BM campaigns",
+      "pausedReason": "Pause reason",
+      "noReason": "no reason recorded",
+      "estimated": "Estimate: {total} for {n} messages",
+      "needEstimate": "Calculate the cost estimate before sending.",
+      "missingRates": "no price for: {c}",
+      "estimate": "Estimate cost",
+      "send": "Send",
+      "pause": "Pause",
+      "resume": "Resume",
+      "title": "New campaign via BM",
+      "name": "Campaign name",
+      "namePh": "e.g. 7-day reactivation",
+      "brand": "Brand",
+      "bm": "BM",
+      "pickBm": "Pick a BM",
+      "numbers": "Numbers (healthy only)",
+      "remaining": "{n} left today",
+      "noHealthy": "No healthy number on this BM: the campaign would not go out.",
+      "onlyHealthy": "Red, restricted or disconnected numbers are hidden.",
+      "template": "Approved template",
+      "pickTemplate": "Pick a template",
+      "speed": "Max speed (msg/s)",
+      "speedHint": "1 to 80, across all numbers.",
+      "audience": "Audience",
+      "anySource": "Any source",
+      "audienceSize": "~{n} players",
+      "bonus": "Bonus (optional)",
+      "noBonus": "No bonus",
+      "link": "Link (optional)",
+      "control": "Control group",
+      "estimateTitle": "Cost estimate",
+      "estimateRequired": "Click \"Estimate cost\". Send unlocks only afterwards, and any change requires a new estimate.",
+      "upperBound": "Upper bound: messages suppressed at send time are not charged.",
+      "est": {
+        "audience": "Audience",
+        "control": "Control",
+        "billable": "Billable messages",
+        "today": "Capacity today",
+        "days": "Days needed",
+        "minutes": "Minutes at max speed"
+      },
+      "noRate": "no price",
+      "errors": {
+        "name": "Name the campaign.",
+        "bm": "Pick the BM.",
+        "numbers": "Pick at least one number.",
+        "template": "Pick an approved template.",
+        "audience": "Pick at least one audience column."
+      }
+    },
+    "pricing": {
+      "title": "Price table",
+      "hint": "Price per message by category and country (\"*\" applies to countries without their own price). Basis for the cost estimate; without it sending is blocked.",
+      "currency": "Currency",
+      "marketing": "Marketing",
+      "utility": "Utility",
+      "country": "Country",
+      "rate": "Price per message",
+      "ratePh": "Price per message",
+      "removeRow": "Remove row",
+      "errCurrency": "3-letter currency (e.g. USD, BRL).",
+      "errRow": "Each row needs a country (BR, PH… or *) and a price between 0 and 100.",
+      "saved": "Table saved. Draft campaign estimates were invalidated.",
+      "addRow": "Add row",
+      "save": "Save prices"
+    },
+    "tpl": {
+      "intro": "Templates must be approved by Meta before any broadcast. Create them here and track the status.",
+      "sync": "Sync status",
+      "new": "New template",
+      "name": "Name",
+      "category": "Category",
+      "language": "Language",
+      "status": "Status",
+      "reason": "Reason",
+      "cat": {
+        "MARKETING": "Marketing",
+        "UTILITY": "Utility"
+      },
+      "lang": {
+        "pt_BR": "Portuguese (BR)",
+        "en": "English",
+        "zh_CN": "Chinese (Simplified)"
+      },
+      "st": {
+        "pending": "Pending",
+        "approved": "Approved",
+        "rejected": "Rejected",
+        "paused": "Paused by Meta",
+        "disabled": "Disabled"
+      },
+      "empty": "No templates yet.",
+      "nameRule": "Name with lowercase letters, numbers and _ only (up to 120).",
+      "bodyRequired": "Write the message body.",
+      "body": "Message body",
+      "bodyHint": "Use CRM variables in braces, e.g. '{nome}'. Meta receives them as '{{1}}', '{{2}}'…",
+      "bodyPh": "Hi '{nome}', your '{bonus}' bonus is waiting for you!",
+      "examplesHint": "Meta requires an example for each variable.",
+      "approvalNote": "Once submitted, the template stays \"Pending\" until Meta approves or rejects it (the reason shows in the list).",
+      "preview": "Preview",
+      "submit": "Submit for approval"
     }
   }
 }

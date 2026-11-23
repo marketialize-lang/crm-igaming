@@ -323,7 +323,7 @@ export interface Campaign {
   id: string;
   brandId: string;
   name: string;
-  status: "draft" | "scheduled" | "running" | "done" | "cancelled";
+  status: "draft" | "scheduled" | "running" | "paused" | "done" | "cancelled";
   audience: { temperatures: Temperature[]; source?: string | null; size: number | null };
   templateId: string | null;
   bonusId: string | null;

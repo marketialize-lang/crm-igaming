@@ -10,8 +10,9 @@ import { Modal, PageTitle, Skeleton, TempBadge } from "@/components/ui";
 import { Field, Pill, QueryError, ReadOnlyNote, Stat, previewText, useBrandFilter, type Tone } from "@/components/p2";
 import { dateTime, money, num } from "@/lib/format";
 import { cn } from "@/lib/cn";
+import { BmCampaignModal, BmCampaignsPanel } from "@/components/bm";
 
-const statusTone: Record<Campaign["status"], Tone> = { draft: "gray", scheduled: "blue", running: "orange", done: "green", cancelled: "gray" };
+const statusTone: Record<Campaign["status"], Tone> = { draft: "gray", scheduled: "blue", running: "orange", paused: "red", done: "green", cancelled: "gray" };
 const SOURCES = ["", "influencer", "ad", "organic"] as const;
 
 export default function CampaignsPage() {
@@ -21,6 +22,7 @@ export default function CampaignsPage() {
   const q = useQuery({ queryKey: ["campaigns", brandId], queryFn: () => ds.listCampaigns(brandId) });
   const [selected, setSelected] = useState<string | null>(null);
   const [creating, setCreating] = useState<Temperature[] | null>(null);
+  const [creatingBm, setCreatingBm] = useState(false);
   const list = q.data ?? [];
   const current = list.find((c) => c.id === selected) ?? list.find((c) => c.report) ?? null;
 
@@ -42,9 +44,14 @@ export default function CampaignsPage() {
         accent={t("titleB")}
         subtitle={t("subtitle")}
         actions={
-          <button className="btn-primary" onClick={() => setCreating([])} disabled={!can("settings.manage")}>
-            <Plus size={15} /> {t("new")}
-          </button>
+          <div className="flex flex-wrap gap-2">
+            <button className="btn-ghost" onClick={() => setCreatingBm(true)} disabled={!can("settings.manage")}>
+              <Plus size={15} /> {t("newBm")}
+            </button>
+            <button className="btn-primary" onClick={() => setCreating([])} disabled={!can("settings.manage")}>
+              <Plus size={15} /> {t("new")}
+            </button>
+          </div>
         }
       />
       <ReadOnlyNote />
@@ -108,6 +115,8 @@ export default function CampaignsPage() {
           {current && <Report c={current} />}
         </div>
       )}
+      <BmCampaignsPanel />
+      {creatingBm && <BmCampaignModal defaultBrand={brandId ?? brands[0]?.id ?? ""} onClose={() => setCreatingBm(false)} />}
       {creating && <CampaignWizard initialTemps={creating} defaultBrand={brandId ?? brands[0]?.id ?? ""} onClose={() => setCreating(null)} />}
     </div>
   );
