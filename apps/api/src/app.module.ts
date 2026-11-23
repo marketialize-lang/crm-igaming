@@ -64,10 +64,17 @@ import { DailyQueueService } from "./money/daily-queue.service.js";
 import { TeamCommissionService } from "./money/team-commission.service.js";
 import { ReportsService } from "./money/reports.service.js";
 import { MoneyController } from "./money/money.controller.js";
+import { ChannelsService } from "./channels/channels.service.js";
+import { ChannelsController } from "./channels/channels.controller.js";
+import { SiteController } from "./channels/site.controller.js";
+import { TrackController } from "./channels/track.controller.js";
 
 @Module({
   imports: [ThrottlerModule.forRoot([{ name: "default", ttl: 60_000, limit: Number(process.env.API_RATE_PER_MINUTE ?? 1200) }])],
   controllers: [
+    ChannelsController,
+    SiteController,
+    TrackController,
     AuthController,
     BrandsController,
     CostController,
@@ -140,6 +147,7 @@ import { MoneyController } from "./money/money.controller.js";
     DailyQueueService,
     TeamCommissionService,
     ReportsService,
+    ChannelsService,
     { provide: APP_GUARD, useClass: ThrottlerGuard },
     { provide: APP_GUARD, useClass: AuthGuard },
     { provide: APP_GUARD, useClass: PlanGuard },

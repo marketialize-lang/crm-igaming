@@ -222,6 +222,12 @@ describe("BM de disparo", () => {
     assert.equal(s0.status, 409);
     assert.equal(s0.body.error.code, "estimate_required");
 
+    // ao conectar, a BM ja vem com a tabela padrao da Meta (1/10/2026); o dono pode esvaziar
+    const bm0 = (await api(ctx.url, owner, `/wa/bms/${bmId}`)).body;
+    assert.equal(bm0.pricing.isDefault, true);
+    assert.match(bm0.pricingNotice, /confira a tabela oficial da Meta/i);
+    assert.equal((await api(ctx.url, owner, `/wa/bms/${bmId}/pricing`, { method: "PUT", body: JSON.stringify({ currency: "USD", rates: {} }) })).status, 200);
+
     // sem tabela de precos: estimativa lista os paises sem preco e o disparo e bloqueado
     const e0 = await api(ctx.url, owner, `/campaigns/${campaignId}/estimate`, { method: "POST" });
     assert.equal(e0.status, 200, JSON.stringify(e0.body));
@@ -301,6 +307,12 @@ describe("BM de disparo", () => {
     assert.ok(d.alerts.some((a: any) => a.code === "quality_yellow" && a.accountId === accB));
     assert.ok(d.alerts.some((a: any) => a.code === "near_limit"));
     assert.equal(d.campaigns[0].status, "enviando");
+    // progresso da campanha no painel: enviados/total, entregues, lidos, falhas e ETA (sobrou 4, capacidade de hoje esgotada -> amanha)
+    const pg = d.campaigns[0].progress;
+    assert.deepEqual([pg.total, pg.sent, pg.queued, pg.suppressed, pg.failed, pg.delivered, pg.read], [10, 6, 4, 2, 0, 0, 0]);
+    assert.equal(pg.sentPct, 60);
+    assert.equal(pg.etaMinutes, 1440);
+    assert.ok(pg.etaAt && pg.etaReason === null);
 
     // 25h depois a capacidade volta: o restante sai e a campanha conclui
     const t3 = await bmc.tickCampaign(ctx.a.tenantId, campaignId, new Date(NOON.getTime() + 25 * 3_600_000));

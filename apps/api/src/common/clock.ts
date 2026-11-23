@@ -76,4 +76,7 @@ export async function initClock(getRedis?: () => Promise<{ set: (...a: any[]) =>
 /** Somente testes. */
 export function configureClockForTests(s: Partial<ClockState>): void {
   state = { ...state, ...s };
+  // Os testes geram `occurred_at` relativo a este relogio (helpers.ago): com o relogio congelado em "meio-dia", usar a hora real
+  // faria eventos de "30 min atras" cairem no futuro depois das 15:30 UTC e quebrar a suite conforme a hora do dia.
+  (globalThis as { __crmTestNow?: () => Date }).__crmTestNow = () => now();
 }

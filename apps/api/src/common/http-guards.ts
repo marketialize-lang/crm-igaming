@@ -3,6 +3,8 @@ import { config } from "../config.js";
 
 export const CSRF_HEADER = "x-crm-request";
 const INGEST_PATH = "/api/v1/events";
+/** API publica do site da casa (navegador do jogador): autenticada por chave + token HMAC, sem cookie, entao fora do CSRF e com CORS aberto. */
+export const SITE_API_PREFIX = "/api/v1/public/";
 const MUTATING = new Set(["POST", "PUT", "PATCH", "DELETE"]);
 
 /** Origens aceitas (painel + WS_ALLOWED_ORIGINS). */
@@ -38,7 +40,7 @@ function err(res: Response, status: number, code: string, message: string) {
 export function csrfGuard() {
   return (req: Request, res: Response, next: NextFunction) => {
     // /api/v1/internal/*: servico-a-servico (Bearer), nunca publicado pelo proxy e sem cookie — fora do CSRF.
-    if (!MUTATING.has(req.method) || req.path === INGEST_PATH || !req.path.startsWith("/api/") || req.path.startsWith("/api/v1/internal/")) return next();
+    if (!MUTATING.has(req.method) || req.path.startsWith(SITE_API_PREFIX) || req.path === INGEST_PATH || !req.path.startsWith("/api/") || req.path.startsWith("/api/v1/internal/")) return next();
     const len = Number(req.headers["content-length"] ?? 0);
     const hasBody = len > 0 || !!req.headers["transfer-encoding"];
     if (hasBody && !req.is("application/json")) return err(res, 415, "unsupported_media_type", "envie o corpo como application/json");
@@ -58,4 +60,23 @@ function safeOrigin(u: string): string | undefined {
   } catch {
     return undefined;
   }
+}
+
+/**
+ * CORS da API publica do site (/api/v1/public/*): qualquer origem, sem credenciais (a autenticacao e o token do jogador
+ * no cabecalho, nunca cookie). Responde o preflight OPTIONS.
+ */
+export function siteCors() {
+  return (req: Request, res: Response, next: NextFunction) => {
+    if (!req.path.startsWith(SITE_API_PREFIX)) return next();
+    res.setHeader("Access-Control-Allow-Origin", "*");
+    res.setHeader("Access-Control-Allow-Methods", "GET, POST, OPTIONS");
+    res.setHeader("Access-Control-Allow-Headers", "Content-Type, Authorization, X-Brand-Key");
+    res.setHeader("Access-Control-Max-Age", "600");
+    if (req.method === "OPTIONS") {
+      res.status(204).end();
+      return;
+    }
+    next();
+  };
 }

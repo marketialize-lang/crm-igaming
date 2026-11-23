@@ -261,7 +261,14 @@ export class QueueService implements OnModuleInit, OnModuleDestroy {
 
   async dispatchMessages(): Promise<number> {
     const { OutboundService } = await import("../automation/outbound.service.js");
-    return this.moduleRef.get(OutboundService, { strict: false }).dispatchAll();
+    const n = await this.moduleRef.get(OutboundService, { strict: false }).dispatchAll();
+    // Canais gratuitos (e-mail, Web Push): mesmo ciclo do despacho do WhatsApp.
+    const { ChannelsService } = await import("../channels/channels.service.js");
+    const free = await this.moduleRef.get(ChannelsService, { strict: false }).dispatchAll().catch((e: Error) => {
+      this.log.warn(`canais gratuitos: ${e.message}`);
+      return 0;
+    });
+    return n + free;
   }
 
   async ping(): Promise<boolean> {

@@ -9,6 +9,7 @@ import { CurrentUser, RequirePermission, type AuthedRequest } from "../auth/perm
 import { badRequest, iso, notFound, parseBody } from "../common/http.js";
 import { now as clockNow } from "../common/clock.js";
 import { OutboundService } from "./outbound.service.js";
+import { ChannelsService } from "../channels/channels.service.js";
 import { TeamsService } from "./teams.service.js";
 import { journeyDefinitionSchema, type Condition, type JourneyDefinition, type Step, type TriggerType } from "./journey-def.js";
 import { CostService, costSettingsOf } from "../whatsapp/cost.service.js";
@@ -66,6 +67,7 @@ export class JourneysService {
     private readonly outbound: OutboundService,
     private readonly costs: CostService,
     private readonly teams: TeamsService,
+    private readonly channels: ChannelsService,
   ) {}
 
   // ------------------------------------------------------------------ cadastro e versoes
@@ -133,6 +135,7 @@ export class JourneysService {
 
   private async assertBonuses(tx: Tx, brandId: string, def: JourneyDefinition) {
     for (const s of def.steps) {
+      if (s.type === "mensagem" && s.emailTemplateId) await this.channels.assertTemplate(tx, brandId, s.emailTemplateId);
       if (s.type === "mensagem" && s.bonusId) {
         const bo = await one(tx, sql`select 1 from bonus_catalog where id = ${s.bonusId} and brand_id = ${brandId} and active`);
         if (!bo) throw badRequest("bonus invalido ou inativo para esta casa");
@@ -331,14 +334,18 @@ export class JourneysService {
           const gate = def.smart?.onlyExpectedReturn?.enabled && !pending && !step.informational && p.phone_hash
             ? await this.costs.returnGate(tx, { brandId: run.brand_id, tenantId, p, smart: def.smart, settings, now, category: "marketing" })
             : null;
-          const queued = await this.outbound.queueMessage(tx, {
-            ...(gate?.block ? { extraSuppression: "sem_retorno_esperado" as const } : {}),
+          const common = {
             tenantId, brandId: run.brand_id, settings, playerId: p.id, body: step.body, bonusId: step.bonusId ?? null, linkUrl: step.linkUrl ?? null,
-            templateId: step.templateId ?? null, sourceType: "journey", sourceId: run.journey_id, runId: run.id,
-            category: pending || step.informational ? "utility" : "marketing", informational: !!step.informational,
+            sourceType: "journey" as const, sourceId: run.journey_id, runId: run.id,
+            category: (pending || step.informational ? "utility" : "marketing") as "utility" | "marketing", informational: !!step.informational,
             // Deposito pendente: vale 30 min e nao e adiado pelo silencio (passou, perdeu o sentido).
             deferrable: !pending, expiresInMinutes: pending ? 30 : undefined, now,
-          });
+          };
+          const extra = gate?.block ? { extraSuppression: "sem_retorno_esperado" as const } : {};
+          // Multicanal: primeiro canal disponivel da lista (ex.: Web Push -> E-mail -> WhatsApp BM pago); sem lista, so WhatsApp como antes.
+          const queued = step.channels?.length
+            ? await this.channels.queueMulti(tx, { ...common, channels: step.channels, freeOnly: step.freeOnly, subject: step.subject, emailTemplateId: step.emailTemplateId ?? null, wa: { ...extra, templateId: step.templateId ?? null } })
+            : await this.outbound.queueMessage(tx, { ...extra, ...common, templateId: step.templateId ?? null });
           if (gate?.block && queued.reason === "sem_retorno_esperado") await this.costs.recordSkipped(tx, { tenantId, brandId: run.brand_id, campaignId: null, messageId: queued.messageId, country: p.country ?? null, gate });
         } else if (step.type === "tarefa") {
           await tx.execute(sql`

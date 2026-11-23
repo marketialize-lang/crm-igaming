@@ -82,14 +82,14 @@ export class LinksService {
 
   async create(
     tx: Tx,
-    p: { tenantId: string; brandId: string; target: string; playerId?: string | null; messageId?: string | null; campaignId?: string | null; runId?: string | null; code?: string },
+    p: { tenantId: string; brandId: string; target: string; playerId?: string | null; messageId?: string | null; campaignId?: string | null; runId?: string | null; code?: string; channelMessageId?: string | null },
   ): Promise<{ id: string; code: string; url: string }> {
     const target = assertAllowedTarget(p.target, await allowedLinkHosts(tx, p.brandId));
     const code = p.code ?? newLinkCode();
     const r = await tx.execute(sql`
-      insert into tracked_links (tenant_id, brand_id, code, target_url, player_id, message_id, campaign_id, run_id, created_at)
+      insert into tracked_links (tenant_id, brand_id, code, target_url, player_id, message_id, campaign_id, run_id, created_at, channel_message_id)
       values (${p.tenantId}, ${p.brandId}, ${code}, ${target}, ${p.playerId ?? null}, ${p.messageId ?? null}, ${p.campaignId ?? null},
-              ${p.runId ?? null}, ${clockNow()})
+              ${p.runId ?? null}, ${clockNow()}, ${p.channelMessageId ?? null})
       returning id`);
     return { id: (r.rows[0] as any).id, code, url: this.publicUrl(code) };
   }
@@ -102,7 +102,7 @@ export class LinksService {
     const at = clockNow();
     const ok = await this.db.withTenant(l.tenant_id, async (tx) => {
       // F3-5: confere de novo no clique (links antigos ou dominio removido da lista): fora da lista, nao redireciona.
-      const brand = (await tx.execute(sql`select brand_id from tracked_links where id = ${l.id}`)).rows[0] as { brand_id: string } | undefined;
+      const brand = (await tx.execute(sql`select brand_id, channel_message_id from tracked_links where id = ${l.id}`)).rows[0] as { brand_id: string; channel_message_id: string | null } | undefined;
       try {
         assertAllowedTarget(l.target_url, brand ? await allowedLinkHosts(tx, brand.brand_id) : []);
       } catch {
@@ -115,6 +115,11 @@ export class LinksService {
       await tx.execute(sql`
         update tracked_links set clicks = clicks + 1, first_clicked_at = coalesce(first_clicked_at, ${at}), last_clicked_at = ${at}
         where id = ${l.id}`);
+      // Canais gratuitos (e-mail, Web Push, pop-up): o clique no link rastreado vira "clicado" da mensagem.
+      if (brand?.channel_message_id) {
+        await tx.execute(sql`
+          update channel_messages set clicked_at = coalesce(clicked_at, ${at}), opened_at = coalesce(opened_at, ${at}) where id = ${brand.channel_message_id}`);
+      }
       return true;
     });
     return ok ? l.target_url : null;

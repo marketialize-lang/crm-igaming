@@ -30,9 +30,10 @@ import { MoneyService } from "./money/money.service.js";
 import { DailyQueueService } from "./money/daily-queue.service.js";
 import { TeamCommissionService } from "./money/team-commission.service.js";
 import { ReportsService } from "./money/reports.service.js";
+import { ChannelsService } from "./channels/channels.service.js";
 
 /** Modulo do processo worker: so filas e agendador (sem HTTP nem WebSocket). */
 @Module({
-  providers: [DbService, CryptoService, AuditService, BrandsService, StatsService, ProcessorService, QueueService, RealtimeService, PlayersService, SecurityService, LinksService, OutboundService, LicenseService, WaBusService, WaEventsService, WaService, BmService, BmCampaignsService, CostService, WalletService, FreeWindowsService, JourneysService, TeamsService, CampaignsService, CommissionService, CapiBusService, PixelService, MoneyService, DailyQueueService, TeamCommissionService, ReportsService],
+  providers: [DbService, CryptoService, AuditService, BrandsService, StatsService, ProcessorService, QueueService, RealtimeService, PlayersService, SecurityService, LinksService, OutboundService, LicenseService, WaBusService, WaEventsService, WaService, BmService, BmCampaignsService, CostService, WalletService, FreeWindowsService, JourneysService, TeamsService, CampaignsService, CommissionService, CapiBusService, PixelService, MoneyService, DailyQueueService, TeamCommissionService, ReportsService, ChannelsService],
 })
 export class WorkerModule {}

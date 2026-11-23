@@ -83,7 +83,8 @@ export async function sendEvents(
   return { status: r.status, body: (await r.json()) as any };
 }
 
-export const ago = (minutes: number) => new Date(Date.now() - minutes * 60_000).toISOString();
+/** `minutes` antes de "agora" — no relogio do motor quando um teste o congelou (configureClockForTests), senao a hora real. */
+export const ago = (minutes: number) => new Date(((globalThis as { __crmTestNow?: () => Date }).__crmTestNow?.() ?? new Date()).getTime() - minutes * 60_000).toISOString();
 export const daysAgo = (d: number) => ago(d * 1440);
 let n = 0;
 export const uid = (p = "e") => `${p}-${Date.now().toString(36)}-${++n}`;

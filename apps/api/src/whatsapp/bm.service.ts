@@ -13,6 +13,7 @@ import { allowedBrand } from "../auth/permissions.js";
 import { now as clockNow } from "../common/clock.js";
 import { WaBusService } from "./wa-bus.service.js";
 import { WaService } from "./wa.service.js";
+import { defaultWaPricing } from "./default-pricing.js";
 
 const UUID = /^[0-9a-f-]{36}$/i;
 
@@ -50,13 +51,65 @@ export const bmTemplateCreateSchema = z.object({
 
 export const bmView = (r: Row, extra: Record<string, unknown> = {}) => ({
   id: r.id, brandId: r.brand_id, name: r.name, wabaId: r.waba_id, apiVersion: r.api_version, simulated: r.simulated, status: r.status, lastError: r.last_error ?? null,
-  lastSyncedAt: iso(r.last_synced_at), hasAccessToken: !!r.access_token_enc, pricing: r.pricing ?? {}, createdAt: iso(r.created_at), updatedAt: iso(r.updated_at), ...extra,
+  lastSyncedAt: iso(r.last_synced_at), hasAccessToken: !!r.access_token_enc, pricing: r.pricing ?? {}, pricingNotice: r.pricing?.isDefault ? (r.pricing.notice ?? null) : null, createdAt: iso(r.created_at), updatedAt: iso(r.updated_at), ...extra,
 });
 
 export const bmTemplateView = (r: Row) => ({
   id: r.id, bmId: r.bm_id, name: r.name, language: r.language, category: r.category, status: r.status, reason: r.reason ?? null, variables: r.variables ?? [],
   components: r.components, metaTemplateId: r.meta_template_id ?? null, origin: r.origin, submittedAt: iso(r.submitted_at), statusAt: iso(r.status_at), createdAt: iso(r.created_at),
 });
+
+/** Velocidade padrao de uma campanha de BM (mensagens/segundo); igual a BM_DEFAULT_PER_SECOND de bm-campaigns.service (nao importado: evita ciclo). */
+const DEFAULT_PER_SECOND = 5;
+
+export interface CampaignProgress {
+  /** Mensagens que ainda vao sair ou sairam (exclui suprimidas e canceladas). */
+  total: number; sent: number; delivered: number; read: number; failed: number; expired: number; queued: number; suppressed: number;
+  sentPct: number;
+  /** Minutos ate terminar de enviar (estimativa: ritmo por segundo + limite diario dos numeros; ignora o silencio). null = sem previsao (ver etaReason). */
+  etaMinutes: number | null; etaAt: string | null; etaReason: "paused" | "scheduled" | "no_healthy_number" | null;
+}
+
+/** Progresso das campanhas da BM: enviados/total, entregues, lidos, falhas e ETA. */
+export async function campaignProgress(tx: Tx, campaigns: Row[], numbers: ReturnType<typeof accountCapacityView>[], now: Date): Promise<Map<string, CampaignProgress>> {
+  const out = new Map<string, CampaignProgress>();
+  if (!campaigns.length) return out;
+  const agg = await rows(tx, sql`
+    select campaign_id,
+           count(*) filter (where status not in ('suprimida','cancelada'))::int as total,
+           count(*) filter (where status in ('despachada','enviada','entregue','lida'))::int as sent,
+           count(*) filter (where delivered_at is not null or status in ('entregue','lida'))::int as delivered,
+           count(*) filter (where read_at is not null or status = 'lida')::int as read,
+           count(*) filter (where status in ('falhou','bloqueada'))::int as failed,
+           count(*) filter (where status = 'expirada')::int as expired,
+           count(*) filter (where status in ('na_fila','aguardando_janela'))::int as queued,
+           count(*) filter (where status = 'suprimida')::int as suppressed
+    from outbound_messages where campaign_id = any(${arr(campaigns.map((c) => c.id))}::uuid[]) group by 1`);
+  for (const c of campaigns) {
+    const a: Row = agg.find((x) => x.campaign_id === c.id) ?? { total: 0, sent: 0, delivered: 0, read: 0, failed: 0, expired: 0, queued: 0, suppressed: 0 };
+    const mine = numbers.filter((n) => (c.bm_account_ids ?? []).includes(n.accountId) && n.healthy);
+    const perDay = mine.reduce((s, n) => s + n.effectiveLimit, 0);
+    const availableToday = mine.reduce((s, n) => s + n.remaining, 0);
+    const mps = Math.max(c.max_per_second ?? DEFAULT_PER_SECOND, 1);
+    let etaMinutes: number | null = null;
+    let etaReason: CampaignProgress["etaReason"] = null;
+    if (c.status === "pausada") etaReason = "paused";
+    else if (c.status === "agendada") etaReason = "scheduled";
+    else if (a.queued === 0) etaMinutes = 0;
+    else if (!mine.length || perDay <= 0) etaReason = "no_healthy_number";
+    else {
+      const today = Math.min(a.queued, availableToday);
+      const rest = a.queued - today;
+      etaMinutes = Math.ceil(today / mps / 60) + (rest > 0 ? Math.ceil(rest / perDay) * 1440 : 0);
+    }
+    out.set(c.id, {
+      total: a.total, sent: a.sent, delivered: a.delivered, read: a.read, failed: a.failed, expired: a.expired, queued: a.queued, suppressed: a.suppressed,
+      sentPct: a.total ? Math.round((a.sent / a.total) * 1000) / 10 : 0,
+      etaMinutes, etaAt: etaMinutes === null ? null : new Date(now.getTime() + etaMinutes * 60_000).toISOString(), etaReason,
+    });
+  }
+  return out;
+}
 
 export interface BmAlert { level: "critical" | "warning" | "info"; code: string; message: string; accountId?: string; templateId?: string; campaignId?: string }
 
@@ -134,8 +187,9 @@ export class BmService {
       let r: Row | undefined;
       try {
         r = await one(tx, sql`
-          insert into wa_business_accounts (tenant_id, brand_id, name, waba_id, access_token_enc, api_version, simulated, created_by)
-          values (${user.tenantId}, ${brandId}, ${b.name}, ${b.wabaId}, ${this.crypto.encrypt(b.accessToken ?? "simulado")}, ${b.apiVersion ?? "v23.0"}, ${simulated}, ${user.id})
+          insert into wa_business_accounts (tenant_id, brand_id, name, waba_id, access_token_enc, api_version, simulated, created_by, pricing)
+          values (${user.tenantId}, ${brandId}, ${b.name}, ${b.wabaId}, ${this.crypto.encrypt(b.accessToken ?? "simulado")}, ${b.apiVersion ?? "v23.0"}, ${simulated}, ${user.id},
+                  ${JSON.stringify(defaultWaPricing())}::jsonb)
           returning *`);
       } catch (e) {
         if (String((e as Error).message + (e as { cause?: Error }).cause?.message).includes("wa_business_accounts_waba_uq")) throw new ApiException(HttpStatus.CONFLICT, "waba_in_use", "esta WABA ja esta conectada");
@@ -247,7 +301,8 @@ export class BmService {
       const used = await accountUsage(tx, accs.map((a) => a.id), now);
       const numbers = accs.map((a) => accountCapacityView(a, used.get(a.id) ?? 0));
       const templates = await rows(tx, sql`select * from wa_bm_templates where bm_id = ${id} order by name, language`);
-      const campaigns = await rows(tx, sql`select id, name, status, pause_reason, paused_at, bm_account_ids from campaigns where bm_id = ${id} and status in ('agendada','enviando','pausada') order by created_at desc`);
+      const campaigns = await rows(tx, sql`select id, name, status, pause_reason, paused_at, bm_account_ids, max_per_second, started_at from campaigns where bm_id = ${id} and status in ('agendada','enviando','pausada') order by created_at desc`);
+      const progress = await campaignProgress(tx, campaigns, numbers, now);
       const brand = await one(tx, sql`select settings from brands where id = ${bm.brand_id}`);
       const alerts: BmAlert[] = [];
       if (bm.status === "error") alerts.push({ level: "critical", code: "bm_error", message: `BM com erro: ${bm.last_error ?? "token invalido ou sem permissao"}. Gere um novo token e re-sincronize.` });
@@ -269,6 +324,7 @@ export class BmService {
       }
       for (const c of campaigns) if (c.status === "pausada") alerts.push({ level: "critical", code: "campaign_paused", message: `Campanha "${c.name}" pausada: ${c.pause_reason ?? "sem motivo registrado"}. Resolva e retome manualmente.`, campaignId: c.id });
       const pricing = bm.pricing as { rates?: Record<string, unknown> };
+      if ((pricing as { isDefault?: boolean })?.isDefault) alerts.push({ level: "info", code: "pricing_default", message: "Tabela de preços padrão da Meta (1/10/2026, em USD) preenchida automaticamente: confira a tabela oficial da Meta e ajuste os valores se necessário." });
       if (!pricing?.rates || !Object.keys(pricing.rates).length) alerts.push({ level: "info", code: "pricing_missing", message: "Tabela de preços não configurada: a estimativa de custo das campanhas fica incompleta e o disparo é bloqueado." });
       const order = { critical: 0, warning: 1, info: 2 } as const;
       alerts.sort((a, b) => order[a.level] - order[b.level]);
@@ -279,7 +335,7 @@ export class BmService {
         numbers,
         totals: { numbers: numbers.length, healthy: healthy.length, capacityToday: healthy.reduce((s, n) => s + n.effectiveLimit, 0), sentToday: numbers.reduce((s, n) => s + n.sentToday, 0), remainingToday: healthy.reduce((s, n) => s + n.remaining, 0) },
         templates: { pending: count("pending"), approved: count("approved"), rejected: count("rejected"), paused: count("paused"), disabled: count("disabled"), items: templates.map(bmTemplateView) },
-        campaigns: campaigns.map((c) => ({ id: c.id, name: c.name, status: c.status, pauseReason: c.pause_reason ?? null, pausedAt: iso(c.paused_at), numbers: (c.bm_account_ids ?? []).length })),
+        campaigns: campaigns.map((c) => ({ id: c.id, name: c.name, status: c.status, pauseReason: c.pause_reason ?? null, pausedAt: iso(c.paused_at), numbers: (c.bm_account_ids ?? []).length, progress: progress.get(c.id)! })),
         alerts,
         generatedAt: now.toISOString(),
       };

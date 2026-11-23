@@ -11,6 +11,8 @@ import { badRequest, iso, notFound, parseBody } from "../common/http.js";
 import { now as clockNow } from "../common/clock.js";
 import { buildWhere } from "../players/players.service.js";
 import { OutboundService } from "./outbound.service.js";
+import { ChannelsService } from "../channels/channels.service.js";
+import { multiChannelFields, refineChannels } from "./journey-def.js";
 import { smartSchema } from "./smart.js";
 import { CostService } from "../whatsapp/cost.service.js";
 import { BM_DEFAULT_PER_SECOND, BM_MESSAGE_TTL_MINUTES, BmCampaignsService, campaignBmSchema, priceFor } from "./bm-campaigns.service.js";
@@ -35,15 +37,20 @@ export const campaignFiltersSchema = z.object({
   daysSinceLastDepositMax: z.number().min(0).max(3650).optional(),
 }).strict();
 
+/** Texto dos canais gratis (e-mail, Web Push, pop-up) quando a campanha usa um modelo de BM no WhatsApp. */
+const channelBodySchema = z.record(z.string().min(2).max(10), z.string().max(4000)).optional();
+
 const messageSchema = z.object({
   body: z.record(z.string().min(2).max(10), z.string().max(4000)).refine((b) => Object.values(b).some((t) => t.trim()), "mensagem vazia"),
   bonusId: z.string().uuid().nullable().optional(),
   linkUrl: z.string().url().max(2000).nullable().optional(),
   templateId: z.string().uuid().nullable().optional(),
-});
+  ...multiChannelFields,
+  channelBody: channelBodySchema,
+}).superRefine(refineChannels);
 
-/** Campanha por BM: o texto vem do modelo aprovado; so bonus e link opcionais. */
-const bmMessageSchema = z.object({ bonusId: z.string().uuid().nullable().optional(), linkUrl: z.string().url().max(2000).nullable().optional() });
+/** Campanha por BM: o texto vem do modelo aprovado; so bonus e link opcionais (e o texto dos canais gratis, se houver). */
+const bmMessageSchema = z.object({ bonusId: z.string().uuid().nullable().optional(), linkUrl: z.string().url().max(2000).nullable().optional(), ...multiChannelFields, channelBody: channelBodySchema }).superRefine(refineChannels);
 
 const createBase = z.object({
   smart: smartSchema.default({}),
@@ -84,7 +91,7 @@ function systemUser(tenantId: string): SessionUser {
 export class CampaignsService {
   private readonly log = new Logger("Campaigns");
 
-  constructor(private readonly db: DbService, private readonly audit: AuditService, private readonly brands: BrandsService, private readonly outbound: OutboundService, private readonly bmc: BmCampaignsService, private readonly costs: CostService) {}
+  constructor(private readonly db: DbService, private readonly audit: AuditService, private readonly brands: BrandsService, private readonly outbound: OutboundService, private readonly bmc: BmCampaignsService, private readonly costs: CostService, private readonly channels: ChannelsService) {}
 
   private where(user: SessionUser, brandId: string, f: z.infer<typeof campaignFiltersSchema>, extra: SQL[] = []): SQL {
     const now = clockNow();
@@ -103,6 +110,17 @@ export class CampaignsService {
     if (!c) throw notFound("campanha");
     await this.brands.getBrand(tx, c.brand_id, user);
     return c;
+  }
+
+  /** Multicanal: sem texto para os canais gratis, WhatsApp ausente numa campanha de BM e "so gratis" com BM nao fazem sentido. */
+  private async assertChannels(tx: Tx, brandId: string, m: Record<string, any>, hasBm: boolean) {
+    if (!m.channels?.length) return;
+    if (hasBm && !m.channels.includes("whatsapp")) throw badRequest("campanha de BM precisa do canal whatsapp na lista de canais");
+    if (hasBm && m.freeOnly) throw badRequest("\"somente canais gratis\" nao combina com BM de disparo (paga)");
+    if (m.channels.some((c: string) => c !== "whatsapp") && !Object.values((hasBm ? m.channelBody : m.channelBody ?? m.body) ?? {}).some((t) => String(t).trim()) && !m.emailTemplateId) {
+      throw badRequest(hasBm ? "informe channelBody: o texto dos canais gratis (o WhatsApp usa o modelo da BM)" : "mensagem vazia");
+    }
+    if (m.emailTemplateId) await this.channels.assertTemplate(tx, brandId, m.emailTemplateId);
   }
 
   private async assertRefs(tx: Tx, brandId: string, m: z.infer<typeof messageSchema>) {
@@ -128,6 +146,7 @@ export class CampaignsService {
       // Campanha por BM: o corpo vem do modelo aprovado (a mensagem so carrega bonus/link).
       const message = refs ? { ...b.message, body: refs.body, templateId: null } : (b.message as z.infer<typeof messageSchema>);
       if (!refs) await this.assertRefs(tx, brandId, message as z.infer<typeof messageSchema>);
+      await this.assertChannels(tx, brandId, message, !!refs);
       const r = await one(tx, sql`
         insert into campaigns (tenant_id, brand_id, name, status, filters, message, control_pct, scheduled_for, created_by, bm_id, bm_account_ids, bm_template_id, max_per_second, smart)
         values (${user.tenantId}, ${brandId}, ${b.name}, 'rascunho', ${JSON.stringify(b.filters)}::jsonb, ${JSON.stringify(message)}::jsonb,
@@ -148,6 +167,7 @@ export class CampaignsService {
       const refs = bmNow ? await this.bmc.resolveRefs(tx, c.brand_id, bmNow) : null;
       if (!refs && b.message) await this.assertRefs(tx, c.brand_id, b.message as z.infer<typeof messageSchema>);
       const message = refs ? { ...(c.message ?? {}), ...(b.message ?? {}), body: refs.body, templateId: null } : (b.message ?? c.message);
+      await this.assertChannels(tx, c.brand_id, message, !!refs);
       // Mudou publico, modelo, numeros ou ritmo: a estimativa de custo antiga deixa de valer.
       const r = await one(tx, sql`
         update campaigns set name = ${b.name ?? c.name}, filters = ${JSON.stringify(b.filters ?? c.filters)}::jsonb,
@@ -230,16 +250,27 @@ export class CampaignsService {
               bmTemplateId: bm?.template.id ?? null, templateCategory: bm?.template.category ?? null, pricing: bm?.bm.pricing ?? null,
             });
           }
-          const m = await this.outbound.queueMessage(tx, {
+          const msg = c!.message as Record<string, any>;
+          const wa = {
             ...(gate?.block ? { extraSuppression: "sem_retorno_esperado" as const } : {}),
-            tenantId: user.tenantId, brandId: c!.brand_id, settings, playerId: p.id, body: c!.message.body, bonusId: c!.message.bonusId ?? null,
-            linkUrl: c!.message.linkUrl ?? null, templateId: bm ? null : c!.message.templateId ?? null, sourceType: "campaign", sourceId: id, campaignId: id,
-            category: bm ? bm.category : "marketing", deferrable: true, now,
+            templateId: bm ? null : msg.templateId ?? null,
             // BM de disparo: a mensagem sai pelo ritmo da campanha (numero por capacidade, teto por segundo), nunca pelo despachante geral.
-            ...(bm ? { body: bm.body, paced: true, bmTemplateId: bm.template.id, expiresInMinutes: BM_MESSAGE_TTL_MINUTES } : {}),
-          });
+            ...(bm ? { body: bm.body, category: bm.category, paced: true, bmTemplateId: bm.template.id, expiresInMinutes: BM_MESSAGE_TTL_MINUTES } : {}),
+          };
+          const m = msg.channels?.length
+            ? await this.channels.queueMulti(tx, {
+                tenantId: user.tenantId, brandId: c!.brand_id, settings, playerId: p.id, channels: msg.channels, freeOnly: msg.freeOnly,
+                body: (bm ? msg.channelBody : msg.channelBody ?? msg.body) ?? {}, subject: msg.subject, emailTemplateId: msg.emailTemplateId ?? null,
+                bonusId: msg.bonusId ?? null, linkUrl: msg.linkUrl ?? null, sourceType: "campaign", sourceId: id, campaignId: id,
+                category: bm ? bm.category : "marketing", deferrable: true, now, wa,
+              })
+            : await this.outbound.queueMessage(tx, {
+                tenantId: user.tenantId, brandId: c!.brand_id, settings, playerId: p.id, body: msg.body, bonusId: msg.bonusId ?? null,
+                linkUrl: msg.linkUrl ?? null, sourceType: "campaign", sourceId: id, campaignId: id, category: bm ? bm.category : "marketing", deferrable: true, now, ...wa,
+                templateId: wa.templateId,
+              });
           await tx.execute(sql`update campaign_recipients set message_id = ${m.messageId} where campaign_id = ${id} and player_id = ${p.id}`);
-          if (gate?.block && m.reason === "sem_retorno_esperado") await this.costs.recordSkipped(tx, { tenantId: user.tenantId, brandId: c!.brand_id, campaignId: id, messageId: m.messageId, country: null, gate });
+          if (gate?.block && m.reason === "sem_retorno_esperado" && !("channel" in m && m.channel !== "whatsapp")) await this.costs.recordSkipped(tx, { tenantId: user.tenantId, brandId: c!.brand_id, campaignId: id, messageId: m.messageId, country: null, gate });
           if (m.status === "na_fila") out.queued++;
           else out.suppressed++;
         }
@@ -248,6 +279,7 @@ export class CampaignsService {
       });
       if (n < 500) break;
     }
+    if (out.queued) await this.channels.dispatchDue(user.tenantId).catch((e) => this.log.warn(`campanha ${id}: canais gratis: ${(e as Error).message}`));
     if (bm) {
       // Campanha de BM continua "enviando" ate o ritmo despachar tudo (ou pausar/cancelar).
       await this.bmc.tickCampaign(user.tenantId, id, now).catch((e) => this.log.warn(`campanha ${id}: ${(e as Error).message}`));
@@ -351,6 +383,7 @@ export class CampaignsService {
       const c = await this.load(tx, user, id);
       if (c.status === "cancelada") return view(c);
       await tx.execute(sql`update outbound_messages set status = 'cancelada' where campaign_id = ${id} and status = 'na_fila'`);
+      await this.channels.cancelCampaign(tx, id);
       const r = await one(tx, sql`update campaigns set status = 'cancelada', completed_at = coalesce(completed_at, ${clockNow()}) where id = ${id} returning *`);
       await this.audit.log(tx, user.tenantId, user, "campaign.cancel", { type: "campaign", id }, {});
       return view(r!);
@@ -413,6 +446,7 @@ export class CampaignsService {
         test, control, upliftPp: uplift, incrementalDepositedBase: incremental,
         messages: { byStatus, suppressed, delivered, read, replied },
         links: { clicks: clicks?.clicks ?? 0, uniqueClickers: clicks?.clickers ?? 0 },
+        channels: (await this.channels.report(tx, { campaignId: id }, windowDays)).channels,
       };
     });
   }

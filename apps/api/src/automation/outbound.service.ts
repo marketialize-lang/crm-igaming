@@ -36,6 +36,12 @@ export const SUPPRESSION_REASONS = [
   "sem_retorno_esperado",
   "preco_indefinido",
   "franquia_esgotada",
+  // Canais gratuitos (e-mail, Web Push, pop-up): canal indisponivel para a pessoa ou desligado na casa.
+  "sem_email",
+  "sem_push",
+  "sem_presenca_site",
+  "canal_desativado",
+  "sem_canal_disponivel",
 ] as const;
 export type SuppressionReason = (typeof SUPPRESSION_REASONS)[number];
 
@@ -108,7 +114,7 @@ export function messageVariables(crypto: CryptoService, m: Row): Record<string, 
   return m.variables_enc ? JSON.parse(crypto.decrypt(m.variables_enc)) : ((m.variables ?? {}) as Record<string, string>);
 }
 
-function pickLocale(body: Record<string, string>, playerLang: string | null, fallback: string): string {
+export function pickLocale(body: Record<string, string>, playerLang: string | null, fallback: string): string {
   const keys = Object.keys(body).filter((k) => body[k]?.trim());
   if (!keys.length) return fallback;
   const lang = (playerLang ?? "").toLowerCase();
@@ -118,6 +124,21 @@ function pickLocale(body: Record<string, string>, playerLang: string | null, fal
   if (prefix) return prefix;
   if (keys.includes(fallback)) return fallback;
   return keys[0]!;
+}
+
+/** Variaveis de mensagem do jogador: {nome} {bonus} {codigo_bonus} {valor_ultimo_deposito} {dias_sem_depositar} (compartilhado entre os canais). */
+export async function playerVariables(tx: Tx, p: Row, bonusId: string | null, now: Date): Promise<Record<string, string>> {
+  const bonus = bonusId ? await one(tx, sql`select * from bonus_catalog where id = ${bonusId}`) : null;
+  const lastDep = p.last_deposit_at
+    ? await one(tx, sql`select amount, currency from transactions where player_id = ${p.id} and kind = 'deposit' and status = 'confirmado' order by occurred_at desc limit 1`)
+    : null;
+  return {
+    nome: (p.name ?? "").split(" ")[0] ?? "",
+    bonus: bonus?.value ?? "",
+    codigo_bonus: bonus?.code ?? "",
+    valor_ultimo_deposito: lastDep ? `${Number(lastDep.amount).toFixed(2)} ${lastDep.currency}` : "",
+    dias_sem_depositar: p.last_deposit_at ? String(Math.floor((now.getTime() - new Date(p.last_deposit_at).getTime()) / 86_400_000)) : "",
+  };
 }
 
 export function render(template: string, vars: Record<string, string>): string {
@@ -238,7 +259,11 @@ export class OutboundService {
         select count(*)::int as n from outbound_messages
         where phone_hash = ${p.phone_hash} and category <> 'service'
           and status in ('na_fila','despachada','enviada','entregue','lida') and scheduled_for > ${new Date(now.getTime() - 24 * HOUR)}`);
-      if ((c?.n ?? 0) >= limit) return { reason: "limite_diario", deferUntil: null };
+      // O limite soma TODOS os canais: mensagens de e-mail / Web Push / pop-up da mesma pessoa tambem contam.
+      const cc = await one(tx, sql`
+        select count(*)::int as n from channel_messages
+        where player_id = ${p.id} and category <> 'service' and status in ('na_fila','enviada','entregue') and scheduled_for > ${new Date(now.getTime() - 24 * HOUR)}`);
+      if ((c?.n ?? 0) + (cc?.n ?? 0) >= limit) return { reason: "limite_diario", deferUntil: null };
       const tz = playerTimezone(p.country, input.settings);
       const until = quietUntil(now, tz, auto.quietHours);
       if (until) return input.deferrable ? { reason: null, deferUntil: until } : { reason: "silencio", deferUntil: null };
@@ -258,17 +283,7 @@ export class OutboundService {
     let sup = await this.checkSuppression(tx, p, { ...input, category }, now);
     if (!sup.reason && input.extraSuppression) sup = { reason: input.extraSuppression, deferUntil: null };
     const locale = pickLocale(input.body, p.language, input.settings.defaultLocale);
-    const bonus = input.bonusId ? await one(tx, sql`select * from bonus_catalog where id = ${input.bonusId}`) : null;
-    const lastDep = p.last_deposit_at
-      ? await one(tx, sql`select amount, currency from transactions where player_id = ${p.id} and kind = 'deposit' and status = 'confirmado' order by occurred_at desc limit 1`)
-      : null;
-    const vars: Record<string, string> = {
-      nome: (p.name ?? "").split(" ")[0] ?? "",
-      bonus: bonus?.value ?? "",
-      codigo_bonus: bonus?.code ?? "",
-      valor_ultimo_deposito: lastDep ? `${Number(lastDep.amount).toFixed(2)} ${lastDep.currency}` : "",
-      dias_sem_depositar: p.last_deposit_at ? String(Math.floor((now.getTime() - new Date(p.last_deposit_at).getTime()) / 86_400_000)) : "",
-    };
+    const vars = await playerVariables(tx, p, input.bonusId ?? null, now);
     const msgId = (await one(tx, sql`select gen_random_uuid() as id`))!.id as string;
     if (input.linkUrl && !sup.reason) {
       const link = await this.links.create(tx, {
