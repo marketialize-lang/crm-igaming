@@ -1,0 +1,70 @@
+WEBVTT
+
+1
+00:00:00.450 --> 00:00:01.538
+Pixel da Meta.
+
+2
+00:00:01.818 --> 00:00:06.170
+Envie cadastros e depósitos para a Conversions API e otimize os anúncios.
+
+3
+00:00:07.583 --> 00:00:12.639
+O Pixel da Meta envia cadastros e depósitos do seu servidor para a Conversions API.
+
+4
+00:00:12.919 --> 00:00:16.354
+Assim os anúncios otimizam por quem deposita de verdade.
+
+5
+00:00:16.634 --> 00:00:20.559
+Tudo roda do servidor, então bloqueadores de rastreio não atrapalham.
+
+6
+00:00:21.983 --> 00:00:27.509
+No Gerenciador de Eventos da Meta, copie o ID do conjunto de dados e gere o token de acesso.
+
+7
+00:00:27.789 --> 00:00:29.581
+Cole os dois aqui e salve.
+
+8
+00:00:31.017 --> 00:00:35.091
+Escolha quais eventos enviar: cadastro, primeiro depósito e depósito.
+
+9
+00:00:36.517 --> 00:00:42.618
+Ligue o modo teste, informe o código de teste da Meta e use os botões de testar cadastro e depósito.
+
+10
+00:00:42.898 --> 00:00:45.138
+Confira que os eventos aparecem lá.
+
+11
+00:00:46.583 --> 00:00:50.743
+Depois desligue o modo teste e acompanhe a qualidade da correspondência.
+
+12
+00:00:51.023 --> 00:00:53.093
+Se o token expirar, o painel avisa.
+
+13
+00:00:54.517 --> 00:00:58.399
+Com os depósitos chegando à Meta, o algoritmo aprende quem vale a pena.
+
+14
+00:00:58.679 --> 00:01:02.199
+Combine isso com campanhas e acompanhe o custo por depositante.
+
+15
+00:01:03.617 --> 00:01:06.710
+Os dados do jogador vão com hash, nunca em texto aberto.
+
+16
+00:01:06.990 --> 00:01:09.721
+Menores e autoexcluídos nunca são enviados.
+
+17
+00:01:10.001 --> 00:01:13.457
+Anúncio só para maiores de idade e dentro das regras da Meta.
+

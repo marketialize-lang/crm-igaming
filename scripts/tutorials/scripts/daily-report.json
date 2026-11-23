@@ -1,0 +1,129 @@
+{
+ "id": "daily-report",
+ "scenes": [
+  {
+   "kind": "title"
+  },
+  {
+   "kind": "screen",
+   "route": "/reports",
+   "actions": [
+    {
+     "wait": 800
+    }
+   ],
+   "highlight": "[data-tour=report-body]",
+   "narration": {
+    "pt-BR": "O relatório diário resume ontem em poucos números, com a variação sobre o dia anterior. Quem não abre o painel todo dia continua por dentro. É a forma mais rápida de a diretoria saber como foi o dia.",
+    "en": "The daily report sums up yesterday in a few numbers, with the change from the day before. Anyone who does not open the panel daily stays informed. It is the fastest way for management to know how the day went.",
+    "zh-CN": "日报用几个数字概括昨天,并附带与前一天的变化。即使不是每天打开面板,也能掌握情况。这是管理层最快了解昨天情况的方式。"
+   }
+  },
+  {
+   "kind": "screen",
+   "route": "/reports",
+   "actions": [
+    {
+     "wait": 800
+    }
+   ],
+   "highlight": "[data-tour=report-body]",
+   "narration": {
+    "pt-BR": "Escolha a casa ou todas e leia os números de ontem com as variações.",
+    "en": "Pick one brand or all of them and read yesterday's numbers with the changes.",
+    "zh-CN": "选择单个站点或全部站点,查看昨天的数据和变化。"
+   }
+  },
+  {
+   "kind": "screen",
+   "route": "/reports",
+   "actions": [
+    {
+     "wait": 800
+    }
+   ],
+   "highlight": "[data-tour=report-body]",
+   "narration": {
+    "pt-BR": "Clique em copiar para pegar o texto pronto e mandar por WhatsApp ou e-mail para a diretoria.",
+    "en": "Click copy to grab the ready-made text and send it to management by WhatsApp or email.",
+    "zh-CN": "点击复制,拿到现成的文字,通过 WhatsApp 或邮件发给管理层。"
+   }
+  },
+  {
+   "kind": "screen",
+   "route": "/reports",
+   "actions": [
+    {
+     "wait": 800
+    },
+    {
+     "scroll": "[data-tour=report-subs]"
+    }
+   ],
+   "highlight": "[data-tour=report-subs]",
+   "narration": {
+    "pt-BR": "Em Assinaturas, escolha o horário e quem recebe. O envio respeita o fuso de cada pessoa.",
+    "en": "In Subscriptions, choose the time and who receives it. Delivery respects each person's time zone.",
+    "zh-CN": "在「订阅」里选择发送时间和接收人。发送会按每个人所在的时区进行。"
+   }
+  },
+  {
+   "kind": "screen",
+   "route": "/reports",
+   "actions": [
+    {
+     "wait": 800
+    },
+    {
+     "scroll": "[data-tour=report-history]"
+    }
+   ],
+   "highlight": "[data-tour=report-history]",
+   "narration": {
+    "pt-BR": "O histórico guarda cada relatório, e você compara com dias anteriores.",
+    "en": "The history keeps every report so you can compare with earlier days.",
+    "zh-CN": "历史记录会保存每一份日报,方便与之前的日期对比。"
+   }
+  },
+  {
+   "kind": "screen",
+   "route": "/",
+   "actions": [
+    {
+     "wait": 800
+    }
+   ],
+   "highlight": "[data-tour=dash-stats]",
+   "narration": {
+    "pt-BR": "O relatório complementa o painel. No painel você olha o agora, no relatório você registra e compara o dia fechado.",
+    "en": "The report complements the dashboard. On the dashboard you look at now; in the report you record and compare the closed day.",
+    "zh-CN": "日报是数据看板的补充。看板看的是当下,日报则记录并对比已经结束的一天。"
+   }
+  },
+  {
+   "kind": "tips",
+   "bullets": {
+    "pt-BR": [
+     "Gerado todo dia na hora escolhida",
+     "Assinatura respeita o fuso do destinatário",
+     "Em chinês, valores grandes aparecem em 万"
+    ],
+    "en": [
+     "Generated daily at the chosen time",
+     "Subscriptions follow the recipient's time zone",
+     "In Chinese, large values show in 万"
+    ],
+    "zh-CN": [
+     "每天在所选时间自动生成",
+     "订阅按收件人时区发送",
+     "中文界面下大额数字以万显示"
+    ]
+   },
+   "narration": {
+    "pt-BR": "O relatório é gerado todo dia na hora escolhida e fica guardado no histórico. Comece o dia por ele. Um bom relatório curto vale mais que mil gráficos.",
+    "en": "The report is generated daily at the chosen time and kept in the history. Start your day with it. One good short report beats a thousand charts.",
+    "zh-CN": "日报每天在您选择的时间生成,并保存在历史记录里。每天从它开始。一份简短的好日报,胜过一千张图表。"
+   }
+  }
+ ]
+}

@@ -1,0 +1,135 @@
+{
+ "id": "influencers",
+ "scenes": [
+  {
+   "kind": "title"
+  },
+  {
+   "kind": "screen",
+   "route": "/influencers",
+   "actions": [
+    {
+     "wait": 800
+    }
+   ],
+   "highlight": "[data-tour=influencer-ranking]",
+   "narration": {
+    "pt-BR": "Influenciadores trazem jogadores. Com links rastreados, o sistema sabe quem trouxe quem deposita de verdade, sem planilha.",
+    "en": "Influencers bring players. With tracked links, the system knows who brought players who really deposit, no spreadsheet needed.",
+    "zh-CN": "主播会带来会员。有了推广链接追踪,系统就知道谁带来了真正充值的会员,不用再靠表格。"
+   }
+  },
+  {
+   "kind": "screen",
+   "route": "/influencers",
+   "actions": [
+    {
+     "wait": 800
+    },
+    {
+     "click": "[data-tour=influencer-new]"
+    },
+    {
+     "wait": 1000
+    }
+   ],
+   "highlight": null,
+   "narration": {
+    "pt-BR": "Cadastre o influenciador e escolha o acordo: CPA, por depositante, RevShare, participação na receita, ou os dois.",
+    "en": "Register the influencer and choose the deal: CPA per depositor, RevShare for a revenue share, or both.",
+    "zh-CN": "登记主播并选择合作方式:CPA 按首充计佣,负盈利分成,或者两者结合。"
+   }
+  },
+  {
+   "kind": "screen",
+   "route": "/influencers",
+   "actions": [
+    {
+     "wait": 800
+    }
+   ],
+   "highlight": "[data-tour=influencer-ranking]",
+   "narration": {
+    "pt-BR": "Gere um link rastreado e envie a ele. No ranking você acompanha cadastros, primeiros depósitos e receita de cada um.",
+    "en": "Create a tracked link and send it over. In the ranking you follow registrations, first deposits and revenue per person.",
+    "zh-CN": "生成推广链接发给对方。在排行榜里查看每位主播的注册、首充和收入。"
+   }
+  },
+  {
+   "kind": "screen",
+   "route": "/commissions",
+   "actions": [
+    {
+     "wait": 800
+    }
+   ],
+   "highlight": "[data-tour=commission-statement]",
+   "narration": {
+    "pt-BR": "No fim do período, abra os Extratos: pendente, aprovado e pago. Confira antes de pagar.",
+    "en": "At the end of the period, open Statements: pending, approved and paid. Check before paying.",
+    "zh-CN": "周期结束时打开佣金账单:待处理、已批准、已支付。付款前先核对。"
+   }
+  },
+  {
+   "kind": "screen",
+   "route": "/commissions",
+   "actions": [
+    {
+     "wait": 800
+    }
+   ],
+   "highlight": "[data-tour=commission-close]",
+   "narration": {
+    "pt-BR": "Aprove, marque como pago e feche o período. Período fechado não muda; fato atrasado vira ajuste no próximo.",
+    "en": "Approve, mark as paid and close the period. A closed period does not change; a late fact becomes an adjustment in the next one.",
+    "zh-CN": "批准、标记已支付,然后结账。已结账的周期不会再变,迟到的数据会计入下一个周期调整。"
+   }
+  },
+  {
+   "kind": "screen",
+   "route": "/influencers",
+   "actions": [
+    {
+     "wait": 800
+    },
+    {
+     "click": "[data-tour=influencer-tab-unknown]"
+    },
+    {
+     "wait": 800
+    }
+   ],
+   "highlight": "[data-tour=influencer-tab-unknown]",
+   "narration": {
+    "pt-BR": "A aba de origens desconhecidas mostra links sem cadastro, e a de fraude ajuda a revisar suspeitas antes de pagar comissão.",
+    "en": "The unknown sources tab shows links with no registered influencer, and the fraud tab helps you review suspicions before paying commission.",
+    "zh-CN": "「未知来源」标签页会显示尚未登记的推广链接,「风控」标签页则帮您在付佣金前复核可疑情况。"
+   }
+  },
+  {
+   "kind": "tips",
+   "bullets": {
+    "pt-BR": [
+     "Prejuízo do mês anterior abate o RevShare",
+     "Use um subid por canal para achar o melhor jogador",
+     "Exporte o extrato para guardar a prova"
+    ],
+    "en": [
+     "Last month's loss offsets RevShare per the deal",
+     "Use one subid per channel to spot the best source",
+     "Export the statement as proof"
+    ],
+    "zh-CN": [
+     "上月亏损按协议抵扣负盈利分成",
+     "每个渠道用一个 subid,找出最好的来源",
+     "导出账单留作凭证"
+    ]
+   },
+   "narration": {
+    "pt-BR": "Use um subid por canal para saber de onde vem o melhor jogador. E exporte o extrato antes de pagar, para guardar a prova. Pagar só por jogador real protege o seu caixa.",
+    "en": "Use one subid per channel to learn where the best players come from. And export the statement before paying, as proof. Paying only for real players protects your cash.",
+    "zh-CN": "每个渠道用一个 subid,就能知道最好的会员来自哪里。付款前导出账单,留作凭证。只为真实会员付佣金,才能保护您的现金流。"
+   }
+  }
+ ]
+}

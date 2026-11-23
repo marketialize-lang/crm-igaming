@@ -35,14 +35,14 @@ export default function TutorialsPage() {
         help={false}
         actions={
           canWizard ? (
-            <button className="btn-ghost" onClick={() => wizard.open()}>
+            <button className="btn-ghost" data-tour="open-wizard" onClick={() => wizard.open()}>
               <Wand2 size={15} /> {t("openWizard")}
             </button>
           ) : undefined
         }
       />
       <div className="grid gap-5 lg:grid-cols-[320px_1fr]">
-        <nav aria-label={t("list")} className="card max-h-[75vh] space-y-1 overflow-auto p-2 lg:sticky lg:top-20">
+        <nav data-tour="tutorials-list" aria-label={t("list")} className="card max-h-[75vh] space-y-1 overflow-auto p-2 lg:sticky lg:top-20">
           {TUTORIALS.map((x, i) => (
             <button key={x.id} onClick={() => choose(x.id)} aria-current={x.id === openId} className={cn("flex w-full items-start gap-3 rounded-xl px-3 py-2.5 text-left transition", x.id === openId ? "bg-white text-black" : "hover:bg-panel2")}>
               <span className={cn("mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-[11px] font-semibold", x.id === openId ? "bg-black/10" : "bg-panel2 text-muted")}>{i + 1}</span>
@@ -134,7 +134,7 @@ function TutorialVideo({ tut }: { tut: TutorialEntry }) {
 
   if (state === "ready") {
     return (
-      <video key={src} controls preload="metadata" playsInline className="aspect-video w-full rounded-2xl border border-line bg-black" onError={() => setState("missing")}>
+      <video key={src} controls preload="metadata" playsInline poster={src.replace(/\.mp4$/, ".jpg")} className="aspect-video w-full rounded-2xl border border-line bg-black" onError={() => setState("missing")}>
         <source src={src} type="video/mp4" />
         {LOCALES.map((l) => (
           <track key={l} kind="subtitles" src={tut.captions[l]} srcLang={l} label={t(`captions.${l}`)} default={l === locale} />

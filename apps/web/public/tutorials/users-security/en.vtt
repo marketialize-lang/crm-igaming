@@ -1,0 +1,66 @@
+WEBVTT
+
+1
+00:00:00.450 --> 00:00:02.519
+Users and security (2FA).
+
+2
+00:00:02.799 --> 00:00:06.810
+Invite people, set permissions and require two-step verification.
+
+3
+00:00:08.250 --> 00:00:12.367
+Everyone on your team should have their own access and see only what they need.
+
+4
+00:00:12.647 --> 00:00:14.845
+Here you manage who gets into the panel.
+
+5
+00:00:15.125 --> 00:00:19.093
+Anyone who handles money and player data needs controlled access.
+
+6
+00:00:20.517 --> 00:00:25.871
+Click New user, enter name and email, and choose the role and the brands that person can see.
+
+7
+00:00:27.317 --> 00:00:29.194
+Hand over the temporary password.
+
+8
+00:00:29.474 --> 00:00:31.650
+The person must change it on first login.
+
+9
+00:00:33.083 --> 00:00:40.102
+Under Security, turn on two-step verification on your account by scanning the QR code with an authenticator app.
+
+10
+00:00:41.517 --> 00:00:43.607
+Store the recovery codes somewhere safe.
+
+11
+00:00:43.887 --> 00:00:47.045
+Then require verification for all administrators.
+
+12
+00:00:48.483 --> 00:00:51.107
+When someone leaves the company, deactivate them.
+
+13
+00:00:51.387 --> 00:00:54.502
+The history is preserved and access is cut right away.
+
+14
+00:00:55.917 --> 00:00:58.946
+Give each person the smallest role that does the job.
+
+15
+00:00:59.226 --> 00:01:01.999
+When someone leaves, deactivate instead of deleting.
+
+16
+00:01:02.279 --> 00:01:05.586
+Two minutes of security today avoid a big problem later.
+

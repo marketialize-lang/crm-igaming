@@ -87,7 +87,7 @@ export function Shell({ children }: { children: ReactNode }) {
      <OnboardingHost>
       <div className="flex min-h-screen bg-bg">
         {/* menu lateral fino (desktop) */}
-        <aside className="sticky top-0 hidden h-screen w-[72px] shrink-0 flex-col items-center gap-1 border-r border-line/60 py-3 md:flex">
+        <aside data-tour="sidebar" className="sticky top-0 hidden h-screen w-[72px] shrink-0 flex-col items-center gap-1 border-r border-line/60 py-3 md:flex">
           <Link href="/" className="mb-3">
             <Logo size={38} />
           </Link>
@@ -115,7 +115,7 @@ export function Shell({ children }: { children: ReactNode }) {
             <div className="md:hidden">
               <Logo size={32} />
             </div>
-            <button onClick={() => setPaletteOpen(true)} aria-label={t("common.searchPlayers")} className="flex items-center gap-2 rounded-xl border border-line bg-panel px-3 py-2 text-left text-sm text-muted hover:border-[#3a3a44] md:min-w-0 md:max-w-sm md:flex-1">
+            <button data-tour="search-button" onClick={() => setPaletteOpen(true)} aria-label={t("common.searchPlayers")} className="flex items-center gap-2 rounded-xl border border-line bg-panel px-3 py-2 text-left text-sm text-muted hover:border-[#3a3a44] md:min-w-0 md:max-w-sm md:flex-1">
               <Search size={16} className="shrink-0" />
               <span className="hidden truncate md:inline">{t("common.searchPlayers")}</span>
               <kbd className="ml-auto hidden rounded-md border border-line px-1.5 text-[10px] md:inline">Ctrl K</kbd>

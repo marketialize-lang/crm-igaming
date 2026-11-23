@@ -100,8 +100,8 @@ function ItemRow({ it, canReassign, onOutcome, onReassign }: { it: QueueItem; ca
   const done = it.status !== "aberto";
   const detail = reasonDetail(it.reason.args);
   return (
-    <li className="flex flex-wrap items-center gap-x-4 gap-y-2 px-5 py-3">
-      <button className="min-w-[160px] text-left" onClick={() => openPlayer(it.player.id)}>
+    <li className="flex flex-wrap items-center gap-x-4 gap-y-2 px-5 py-3" data-tour="queue-item">
+      <button className="min-w-[160px] text-left" data-tour="queue-player" onClick={() => openPlayer(it.player.id)}>
         <div className="flex items-center gap-2 font-medium">
           {it.player.name ?? it.player.externalId}
           {it.isNew && <Pill tone="blue">{t("new")}</Pill>}
@@ -121,7 +121,7 @@ function ItemRow({ it, canReassign, onOutcome, onReassign }: { it: QueueItem; ca
         {done ? (
           <Pill tone="green"><CheckCircle2 size={12} /> {t(`outcome.${it.status}`)}</Pill>
         ) : (
-          <button className="btn-primary px-3 py-1.5 text-xs" onClick={onOutcome} disabled={!has("queue.read")}>
+          <button className="btn-primary px-3 py-1.5 text-xs" data-tour="queue-outcome" onClick={onOutcome} disabled={!has("queue.read")}>
             {t("registerOutcome")}
           </button>
         )}
@@ -131,7 +131,7 @@ function ItemRow({ it, canReassign, onOutcome, onReassign }: { it: QueueItem; ca
           </Link>
         )}
         {canReassign && (
-          <button className="btn-ghost px-3 py-1.5 text-xs" onClick={onReassign}>
+          <button className="btn-ghost px-3 py-1.5 text-xs" data-tour="queue-reassign" onClick={onReassign}>
             <UserCog size={13} /> {t("reassign")}
           </button>
         )}

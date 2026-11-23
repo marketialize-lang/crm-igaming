@@ -53,7 +53,7 @@ export function LicensePanel() {
   const planTone = license.plan === "licensed" ? "text-emerald-400" : license.plan === "expired" ? "text-red-300" : "text-accent";
   return (
     <div className="grid gap-5 xl:grid-cols-[1.2fr_1fr]">
-      <section className="card space-y-5 p-5">
+      <section className="card space-y-5 p-5" data-tour="license-status">
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div>
             <div className="text-xs uppercase tracking-wide text-muted">{t("plan")}</div>
@@ -150,7 +150,7 @@ export function LicensePanel() {
           </div>
         </div>
 
-        <div className="card space-y-3 p-5">
+        <div className="card space-y-3 p-5" data-tour="license-upload">
           <div className="flex items-center gap-2 font-semibold">
             <Upload size={16} className="text-accent" /> {t("uploadTitle")}
           </div>

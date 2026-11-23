@@ -1,0 +1,70 @@
+WEBVTT
+
+1
+00:00:00.450 --> 00:00:02.925
+Connect your brand (API and webhook).
+
+2
+00:00:03.205 --> 00:00:06.703
+Create the key, send signed events and confirm they arrive.
+
+3
+00:00:08.117 --> 00:00:12.661
+Without a connection, the CRM gets no registrations or deposits.
+
+4
+00:00:12.941 --> 00:00:17.037
+Your platform sends signed events to your server, and that feeds everything.
+
+5
+00:00:18.450 --> 00:00:20.839
+Pick the brand at the top and click New key.
+
+6
+00:00:21.119 --> 00:00:25.301
+Give it a name, like Platform, and limit the allowed IPs if you want.
+
+7
+00:00:26.717 --> 00:00:29.874
+Copy the public key, the secret and the webhook address.
+
+8
+00:00:30.154 --> 00:00:33.290
+The secret is shown only once, so store it somewhere safe.
+
+9
+00:00:34.717 --> 00:00:38.237
+Hand those three items and the event contract to your developer.
+
+10
+00:00:38.517 --> 00:00:40.266
+You can send a test event from here.
+
+11
+00:00:41.683 --> 00:00:42.835
+Events land here.
+
+12
+00:00:43.115 --> 00:00:47.041
+If any are rejected, check the platform server clock and the signature.
+
+13
+00:00:48.483 --> 00:00:53.390
+In the key list you see which ones are active and can revoke one without affecting the others.
+
+14
+00:00:53.670 --> 00:00:55.846
+That is why you use one key per system.
+
+15
+00:00:57.283 --> 00:00:58.862
+Create one key per system.
+
+16
+00:00:59.142 --> 00:01:04.155
+A repeated event does not duplicate, because each identifier is accepted once.
+
+17
+00:01:04.435 --> 00:01:08.915
+When the first event arrives, the live indicator confirms everything is working.
+

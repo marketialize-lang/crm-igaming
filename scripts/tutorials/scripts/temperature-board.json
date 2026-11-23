@@ -1,0 +1,141 @@
+{
+ "id": "temperature-board",
+ "scenes": [
+  {
+   "kind": "title"
+  },
+  {
+   "kind": "screen",
+   "route": "/board",
+   "actions": [
+    {
+     "wait": 800
+    }
+   ],
+   "highlight": "[data-tour=board-col-quente]",
+   "narration": {
+    "pt-BR": "O Kanban mostra quem está pegando fogo e quem está esfriando. Os cards mudam de coluna sozinhos, conforme o jogador deposita ou fica parado.",
+    "en": "The board shows who is on fire and who is cooling off. Cards move between columns on their own as players deposit or go quiet.",
+    "zh-CN": "看板让您一眼看出谁火爆、谁在变冷。会员充值或久未充值时,卡片会自动换列。"
+   }
+  },
+  {
+   "kind": "screen",
+   "route": "/board",
+   "actions": [
+    {
+     "wait": 800
+    }
+   ],
+   "highlight": "[data-tour=board-col-frio]",
+   "narration": {
+    "pt-BR": "Cada coluna mostra a quantidade de jogadores, o total depositado e o dinheiro em risco. Foque primeiro onde o risco é maior.",
+    "en": "Each column shows player count, total deposited and money at risk. Focus first where the risk is highest.",
+    "zh-CN": "每一列都显示会员人数、累计充值和风险金额。先处理风险最大的那一列。"
+   }
+  },
+  {
+   "kind": "screen",
+   "route": "/board",
+   "actions": [
+    {
+     "wait": 800
+    },
+    {
+     "click": "[data-tour=board-filter]"
+    },
+    {
+     "wait": 800
+    }
+   ],
+   "highlight": "[data-tour=board-filter]",
+   "narration": {
+    "pt-BR": "Use os filtros de temperatura e a busca para achar um jogador ou um grupo específico.",
+    "en": "Use the temperature filters and the search to find a specific player or group.",
+    "zh-CN": "用热度筛选和搜索,快速找到某位会员或某一群会员。"
+   }
+  },
+  {
+   "kind": "screen",
+   "route": "/board",
+   "actions": [
+    {
+     "wait": 800
+    },
+    {
+     "click": "[data-tour=board-card]"
+    },
+    {
+     "wait": 1000
+    }
+   ],
+   "highlight": "[data-tour=player-drawer]",
+   "narration": {
+    "pt-BR": "Clique em um card para abrir a ficha do jogador e ver a história completa antes de falar com ele.",
+    "en": "Click a card to open the player card and see the full story before you talk to them.",
+    "zh-CN": "点击卡片即可打开会员档案,联系前先看完整的历史。"
+   }
+  },
+  {
+   "kind": "screen",
+   "route": "/settings",
+   "actions": [
+    {
+     "wait": 800
+    }
+   ],
+   "highlight": "[data-tour=temperature-rules]",
+   "narration": {
+    "pt-BR": "Se o ciclo de jogo da sua casa for diferente, ajuste os dias de cada temperatura aqui. Os dias precisam crescer: quente, morno, frio.",
+    "en": "If your brand has a different play cycle, adjust the days for each temperature here. Days must grow: hot, warm, cold.",
+    "zh-CN": "如果您站点的游戏周期不同,可以在这里调整各热度的天数。天数必须递增:热、温、冷。"
+   }
+  },
+  {
+   "kind": "screen",
+   "route": "/board",
+   "actions": [
+    {
+     "wait": 800
+    },
+    {
+     "click": "[data-tour=board-view]"
+    },
+    {
+     "wait": 800
+    }
+   ],
+   "highlight": "[data-tour=board-view]",
+   "narration": {
+    "pt-BR": "Prefere uma tabela? Troque para a visão em lista, filtre e exporte a lista de jogadores quando precisar.",
+    "en": "Prefer a table? Switch to list view, filter it and export the player list whenever you need.",
+    "zh-CN": "更习惯表格?切换到列表视图,筛选后还可以随时导出会员名单。"
+   }
+  },
+  {
+   "kind": "tips",
+   "bullets": {
+    "pt-BR": [
+     "Dias crescentes: Quente < Morno < Frio",
+     "Quem caiu de Quente para Morno é o melhor momento de oferta",
+     "Para agir numa coluna inteira, crie uma campanha"
+    ],
+    "en": [
+     "Increasing days: Hot < Warm < Cold",
+     "A drop from Hot to Warm is the best moment for an offer",
+     "To act on a whole column, create a campaign"
+    ],
+    "zh-CN": [
+     "天数递增:热 < 温 < 冷",
+     "刚从热降到温,是发优惠的最佳时机",
+     "要对整列行动,请创建营销活动"
+    ]
+   },
+   "narration": {
+    "pt-BR": "O melhor momento para uma oferta é logo depois que o jogador cai de quente para morno. Para uma coluna inteira, crie uma campanha. Olhe o Kanban toda manhã: leva dois minutos e mostra onde está o dinheiro.",
+    "en": "The best moment for an offer is right after a player drops from hot to warm. For a whole column, create a campaign. Check the board every morning: it takes two minutes and shows where the money is.",
+    "zh-CN": "最佳时机是会员刚从热降到温的时候。要对整列行动,请创建营销活动。每天早上看一眼看板,只要两分钟,就知道钱在哪里。"
+   }
+  }
+ ]
+}

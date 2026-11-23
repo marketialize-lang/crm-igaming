@@ -1,0 +1,126 @@
+{
+ "id": "license-updates",
+ "scenes": [
+  {
+   "kind": "title"
+  },
+  {
+   "kind": "screen",
+   "route": "/settings?tab=license",
+   "actions": [
+    {
+     "wait": 1000
+    }
+   ],
+   "highlight": "[data-tour=license-status]",
+   "narration": {
+    "pt-BR": "A licença libera o uso no seu servidor, e as atualizações trazem melhorias e correções. Aqui você vê a versão instalada e até quando tem direito a atualizar.",
+    "en": "The license unlocks use on your server, and updates bring improvements and fixes. Here you see the installed version and how long you can update.",
+    "zh-CN": "授权允许您在自己的服务器上使用系统,更新则带来改进和修复。这里能看到已安装版本和可更新的截止日期。"
+   }
+  },
+  {
+   "kind": "screen",
+   "route": "/settings?tab=license",
+   "actions": [
+    {
+     "wait": 1000
+    }
+   ],
+   "highlight": "[data-tour=license-status]",
+   "narration": {
+    "pt-BR": "Copie o ID da instalação e envie ao vendedor para receber o arquivo de licença.",
+    "en": "Copy the installation ID and send it to the seller to receive your license file.",
+    "zh-CN": "复制安装 ID,发给卖方,以获取授权文件。"
+   }
+  },
+  {
+   "kind": "screen",
+   "route": "/settings?tab=license",
+   "actions": [
+    {
+     "wait": 1000
+    },
+    {
+     "scroll": "[data-tour=license-upload]"
+    }
+   ],
+   "highlight": "[data-tour=license-upload]",
+   "narration": {
+    "pt-BR": "Carregue o arquivo de licença ou cole o conteúdo. Sem licença, o sistema roda em modo demonstração ou teste.",
+    "en": "Upload the license file or paste its content. Without a license, the system runs in demo or trial mode.",
+    "zh-CN": "上传授权文件,或粘贴其内容。没有授权时,系统以演示或试用模式运行。"
+   }
+  },
+  {
+   "kind": "screen",
+   "route": "/settings?tab=license",
+   "actions": [
+    {
+     "wait": 1000
+    }
+   ],
+   "highlight": "[data-tour=license-status]",
+   "narration": {
+    "pt-BR": "Para atualizar, baixe o pacote e rode no servidor o script update, apontando para o arquivo.",
+    "en": "To update, download the package and run the update script on the server, pointing to the file.",
+    "zh-CN": "更新时,下载更新包,在服务器上运行更新脚本并指向该文件。"
+   }
+  },
+  {
+   "kind": "screen",
+   "route": "/settings?tab=license",
+   "actions": [
+    {
+     "wait": 1000
+    }
+   ],
+   "highlight": "[data-tour=license-status]",
+   "narration": {
+    "pt-BR": "O script faz backup, aplica, migra, reinicia e confere. Se falhar, ele volta sozinho. Dá para desfazer depois com a opção de rollback.",
+    "en": "The script backs up, applies, migrates, restarts and checks. If it fails, it rolls back by itself. You can undo later with the rollback option.",
+    "zh-CN": "脚本会自动备份、应用、迁移、重启并检查。失败时自动恢复。之后也可以用回滚选项撤销。"
+   }
+  },
+  {
+   "kind": "screen",
+   "route": "/settings?tab=license",
+   "actions": [
+    {
+     "wait": 1000
+    }
+   ],
+   "highlight": "[data-tour=license-status]",
+   "narration": {
+    "pt-BR": "Como não há suporte do vendedor, planeje a atualização num horário calmo, com o backup à mão.",
+    "en": "Since there is no seller support, plan the update for a quiet hour, with the backup at hand.",
+    "zh-CN": "由于卖方不提供支持,请在业务清淡的时段更新,并提前备好备份。"
+   }
+  },
+  {
+   "kind": "tips",
+   "bullets": {
+    "pt-BR": [
+     "Rode antes com dry-run para só conferir o pacote",
+     "Copie os backups para fora do servidor",
+     "Leia o guia de atualização para a restauração manual"
+    ],
+    "en": [
+     "Run with dry-run first to only check the package",
+     "Copy backups off the server",
+     "Read the update guide for manual restore"
+    ],
+    "zh-CN": [
+     "先加 dry-run 参数,只检查更新包",
+     "把备份复制到服务器之外",
+     "手动恢复请阅读更新指南"
+    ]
+   },
+   "narration": {
+    "pt-BR": "Rode antes com dry-run para só conferir o pacote. E copie os backups também para fora do servidor. Anote a versão instalada antes de cada atualização.",
+    "en": "Run with dry-run first to only check the package. And copy the backups off the server too. Note the installed version before each update.",
+    "zh-CN": "先加 dry-run 参数,只检查更新包。并且把备份也复制到服务器之外。每次更新之前,先记下当前版本。"
+   }
+  }
+ ]
+}

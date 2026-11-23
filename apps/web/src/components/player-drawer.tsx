@@ -38,7 +38,7 @@ export function PlayerDrawer({ playerId, onClose }: { playerId: string | null; o
   if (!playerId) return null;
   return (
     <div className="fixed inset-0 z-50 flex justify-end bg-black/50 backdrop-blur-[2px]" onClick={onClose}>
-      <aside className="h-full w-full max-w-xl overflow-y-auto border-l border-line bg-bg animate-slidein" onClick={(e) => e.stopPropagation()} aria-label={t("title")}>
+      <aside data-tour="player-drawer" className="h-full w-full max-w-xl overflow-y-auto border-l border-line bg-bg animate-slidein" onClick={(e) => e.stopPropagation()} aria-label={t("title")}>
         {!q.data ? (
           <div className="space-y-3 p-6">
             <Skeleton className="h-10 w-2/3" />
@@ -119,7 +119,7 @@ function Detail({ p, onClose }: { p: PlayerDetail; onClose: () => void }) {
           <span className="flex items-center gap-1">
             {phone ?? p.phoneMasked ?? "—"}
             {!phone && p.phoneMasked && can("players.read_full_phone") && (
-              <button onClick={reveal} className="ml-1 inline-flex items-center gap-1 rounded-md border border-line px-1.5 py-0.5 text-[10px] hover:text-white" title={t("revealHelp")}>
+              <button data-tour="player-reveal" onClick={reveal} className="ml-1 inline-flex items-center gap-1 rounded-md border border-line px-1.5 py-0.5 text-[10px] hover:text-white" title={t("revealHelp")}>
                 <Eye size={11} /> {t("revealPhone")}
               </button>
             )}
@@ -129,7 +129,7 @@ function Detail({ p, onClose }: { p: PlayerDetail; onClose: () => void }) {
 
       <div className="flex gap-1 border-b border-line/60 px-5 pt-3" role="tablist">
         {(["profile", "chat"] as const).map((k) => (
-          <button key={k} role="tab" aria-selected={tab === k} onClick={() => setTab(k)} className={cn("-mb-px flex items-center gap-1.5 border-b-2 px-3 pb-2 text-sm", tab === k ? "border-accent text-white" : "border-transparent text-muted hover:text-white")}>
+          <button key={k} role="tab" data-tour={`player-tab-${k}`} aria-selected={tab === k} onClick={() => setTab(k)} className={cn("-mb-px flex items-center gap-1.5 border-b-2 px-3 pb-2 text-sm", tab === k ? "border-accent text-white" : "border-transparent text-muted hover:text-white")}>
             {k === "chat" && <MessagesSquare size={14} />}
             {t(`tabs.${k}`)}
           </button>
@@ -140,7 +140,7 @@ function Detail({ p, onClose }: { p: PlayerDetail; onClose: () => void }) {
       ) : (
       <div className="space-y-5 p-5">
         {/* 4 numeros grandes */}
-        <div className="grid grid-cols-2 gap-3">
+        <div className="grid grid-cols-2 gap-3" data-tour="player-stats">
           <Big label={t("totalDeposited")} value={money(p.totalDeposited.amount, cur, locale, { chinese })} accent />
           <Big label={t("depositCount")} value={String(p.depositCount)} />
           <Big label={t("ttfd")} value={duration(p.timeToFirstDepositSec, units)} />
@@ -148,7 +148,7 @@ function Detail({ p, onClose }: { p: PlayerDetail; onClose: () => void }) {
         </div>
 
         {/* ritmo pessoal */}
-        <div className={cn("rounded-2xl border p-4", rhythmState === "late" ? "border-accent/40 bg-accent/10" : "border-line bg-panel")}>
+        <div data-tour="player-rhythm" className={cn("rounded-2xl border p-4", rhythmState === "late" ? "border-accent/40 bg-accent/10" : "border-line bg-panel")}>
           <div className="text-xs uppercase tracking-wide text-muted">{t("rhythm")}</div>
           {p.avgIntervalDays === null ? (
             <p className="mt-1 text-sm">{t("rhythmUnknown")}</p>
@@ -234,7 +234,7 @@ function Detail({ p, onClose }: { p: PlayerDetail; onClose: () => void }) {
 
         {/* linha do tempo */}
         <div>
-          <h3 className="mb-3 font-display text-xl leading-none">{t("timeline")}</h3>
+          <h3 data-tour="player-timeline" className="mb-3 font-display text-xl leading-none">{t("timeline")}</h3>
           <Timeline items={p.timeline} currency={cur} />
         </div>
       </div>

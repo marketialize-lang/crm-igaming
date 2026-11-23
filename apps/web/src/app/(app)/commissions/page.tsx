@@ -62,11 +62,11 @@ export default function CommissionsPage() {
         subtitle={t("subtitle")}
         actions={
           isClosed ? (
-            <button className="btn-ghost" onClick={() => f3.payoutsCsv(brandId!, current!)} disabled={!can("influencers.pay") || count("aprovado") === 0}>
+            <button className="btn-ghost" data-tour="commission-close" onClick={() => f3.payoutsCsv(brandId!, current!)} disabled={!can("influencers.pay") || count("aprovado") === 0}>
               <Download size={15} /> {t("payouts")}
             </button>
           ) : (
-            <button className="btn-primary" onClick={() => setConfirmClose(true)} disabled={!can("influencers.approve") || !current || current === periods.data?.open.period}>
+            <button className="btn-primary" data-tour="commission-close" onClick={() => setConfirmClose(true)} disabled={!can("influencers.approve") || !current || current === periods.data?.open.period}>
               <Lock size={15} /> {t("close", { p: current ?? "" })}
             </button>
           )
@@ -94,7 +94,7 @@ export default function CommissionsPage() {
       {(periods.isLoading || st.isLoading) && <Skeleton className="h-60" />}
       {st.error && <QueryError error={st.error} />}
       {st.data && (
-        <div className="card overflow-x-auto">
+        <div className="card overflow-x-auto" data-tour="commission-statement">
           <table className="w-full min-w-[900px] text-sm">
             <thead>
               <tr className="border-b border-line/60 text-left text-[11px] uppercase tracking-wide text-muted">

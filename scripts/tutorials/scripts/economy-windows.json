@@ -1,0 +1,141 @@
+{
+ "id": "economy-windows",
+ "scenes": [
+  {
+   "kind": "title"
+  },
+  {
+   "kind": "screen",
+   "route": "/whatsapp",
+   "actions": [
+    {
+     "wait": 800
+    },
+    {
+     "click": "[data-tour=wa-tab-economy]"
+    },
+    {
+     "wait": 1000
+    }
+   ],
+   "highlight": "[data-tour=eco-cards]",
+   "narration": {
+    "pt-BR": "Mensagem paga custa dinheiro. Mensagem dentro de uma janela gratuita da Meta não custa. Aqui você manda o sistema priorizar as janelas grátis. Menos gasto por mensagem, sem perder conversa.",
+    "en": "A paid message costs money. A message inside a free Meta window does not. Here you tell the system to prioritize free windows. Lower cost per message, without losing conversations.",
+    "zh-CN": "付费消息要花钱,而 Meta 免费窗口内的消息不收费。在这里让系统优先使用免费窗口。每条消息成本更低,沟通也不会减少。"
+   }
+  },
+  {
+   "kind": "screen",
+   "route": "/whatsapp",
+   "actions": [
+    {
+     "wait": 800
+    },
+    {
+     "click": "[data-tour=wa-tab-economy]"
+    },
+    {
+     "wait": 1000
+    }
+   ],
+   "highlight": "[data-tour=eco-cards]",
+   "narration": {
+    "pt-BR": "Ligue Priorizar janelas grátis: quem tem janela aberta, de vinte e quatro ou setenta e duas horas, recebe primeiro.",
+    "en": "Turn on Prioritize free windows: players with an open window, 24 or 72 hours, get served first.",
+    "zh-CN": "开启「优先免费窗口」:拥有 24 小时或 72 小时有效窗口的会员优先收到消息。"
+   }
+  },
+  {
+   "kind": "screen",
+   "route": "/whatsapp",
+   "actions": [
+    {
+     "wait": 800
+    },
+    {
+     "click": "[data-tour=wa-tab-economy]"
+    },
+    {
+     "wait": 1000
+    }
+   ],
+   "highlight": "[data-tour=eco-cards]",
+   "narration": {
+    "pt-BR": "Para gasto zero, ligue Enviar somente em janelas grátis. O resto espera a janela abrir e sai sozinho.",
+    "en": "For zero spend, turn on Send only in free windows. The rest waits for a window to open and goes out on its own.",
+    "zh-CN": "想零花费,就开启「只在免费窗口内发送」。其余消息会等窗口开启后自动发出。"
+   }
+  },
+  {
+   "kind": "screen",
+   "route": "/whatsapp",
+   "actions": [
+    {
+     "wait": 800
+    },
+    {
+     "click": "[data-tour=wa-tab-economy]"
+    },
+    {
+     "wait": 1000
+    },
+    {
+     "scroll": "[data-tour=eco-report]"
+    }
+   ],
+   "highlight": "[data-tour=eco-report]",
+   "narration": {
+    "pt-BR": "Acompanhe a economia acumulada e o saldo de mensagens pagas antes de campanhas grandes.",
+    "en": "Follow the accumulated savings and the paid message balance before big campaigns.",
+    "zh-CN": "大型活动之前,先看累计节省金额和付费消息余额。"
+   }
+  },
+  {
+   "kind": "screen",
+   "route": "/whatsapp",
+   "actions": [
+    {
+     "wait": 800
+    },
+    {
+     "click": "[data-tour=wa-tab-economy]"
+    },
+    {
+     "wait": 1000
+    }
+   ],
+   "highlight": "[data-tour=eco-cards]",
+   "narration": {
+    "pt-BR": "Nas réguas de cadastro e primeiro depósito, deixe a mensagem esperar a janela grátis do jogador, quando ela existir. Muitas vezes a espera vale a economia.",
+    "en": "In the registration and first deposit flows, let the message wait for the player's free window, when there is one. Often the wait is worth the savings.",
+    "zh-CN": "在注册和首充流程里,如果会员有免费窗口,就让消息等到窗口再发。多数时候,等一等就能省下一笔钱。"
+   }
+  },
+  {
+   "kind": "tips",
+   "bullets": {
+    "pt-BR": [
+     "Anúncio de clique para WhatsApp abre janela de 72h",
+     "Resposta do jogador abre janela de 24h",
+     "Cheque o saldo antes de campanhas grandes"
+    ],
+    "en": [
+     "Click-to-WhatsApp ads open a 72h window",
+     "A player reply opens a 24h window",
+     "Check the balance before big campaigns"
+    ],
+    "zh-CN": [
+     "点击跳转 WhatsApp 的广告会开启 72 小时窗口",
+     "会员回复会开启 24 小时窗口",
+     "大型活动前先检查余额"
+    ]
+   },
+   "narration": {
+    "pt-BR": "Anúncio de clique para WhatsApp abre uma janela grátis de setenta e duas horas. Quando o jogador responde, abre outra de vinte e quatro: aproveite para conversar. Mensagem paga que não sai é devolvida ao saldo.",
+    "en": "Click-to-WhatsApp ads open a free 72-hour window. When the player replies, a 24-hour window opens: use it to talk. A paid message that does not go out is refunded to your balance.",
+    "zh-CN": "点击跳转 WhatsApp 的广告会开启 72 小时免费窗口。会员回复后又会开启 24 小时窗口,趁机沟通。未发出的付费消息会退回余额。"
+   }
+  }
+ ]
+}

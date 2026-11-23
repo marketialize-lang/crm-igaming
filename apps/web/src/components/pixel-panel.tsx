@@ -88,7 +88,7 @@ function PixelForm({ brandId, cfg }: { brandId: string; cfg: MetaPixelConfig }) 
 
   return (
     <form onSubmit={save} className="grid gap-5 xl:grid-cols-[1.3fr_1fr]">
-      <section className="card space-y-4 p-5">
+      <section className="card space-y-4 p-5" data-tour="pixel-config">
         <div className="flex items-start justify-between gap-3">
           <div>
             <h2 className="font-display text-3xl leading-none">

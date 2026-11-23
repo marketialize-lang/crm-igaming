@@ -1,0 +1,123 @@
+{
+ "id": "meta-pixel",
+ "scenes": [
+  {
+   "kind": "title"
+  },
+  {
+   "kind": "screen",
+   "route": "/settings?tab=pixel",
+   "actions": [
+    {
+     "wait": 1000
+    }
+   ],
+   "highlight": "[data-tour=pixel-config]",
+   "narration": {
+    "pt-BR": "O Pixel da Meta envia cadastros e depósitos do seu servidor para a Conversions API. Assim os anúncios otimizam por quem deposita de verdade. Tudo roda do servidor, então bloqueadores de rastreio não atrapalham.",
+    "en": "The Meta Pixel sends registrations and deposits from your server to the Conversions API. That way ads optimize for people who really deposit. It all runs from the server, so tracking blockers do not get in the way.",
+    "zh-CN": "Meta 像素把注册和充值从您的服务器发送到转化 API,让广告针对真正充值的会员优化。一切都由服务器发送,所以屏蔽追踪的工具不会影响。"
+   }
+  },
+  {
+   "kind": "screen",
+   "route": "/settings?tab=pixel",
+   "actions": [
+    {
+     "wait": 1000
+    }
+   ],
+   "highlight": "[data-tour=pixel-config]",
+   "narration": {
+    "pt-BR": "No Gerenciador de Eventos da Meta, copie o ID do conjunto de dados e gere o token de acesso. Cole os dois aqui e salve.",
+    "en": "In Meta Events Manager, copy the dataset ID and generate the access token. Paste both here and save.",
+    "zh-CN": "在 Meta 事件管理工具里复制数据集 ID,并生成访问令牌。把两项粘贴到这里并保存。"
+   }
+  },
+  {
+   "kind": "screen",
+   "route": "/settings?tab=pixel",
+   "actions": [
+    {
+     "wait": 1000
+    }
+   ],
+   "highlight": "[data-tour=pixel-config]",
+   "narration": {
+    "pt-BR": "Escolha quais eventos enviar: cadastro, primeiro depósito e depósito.",
+    "en": "Choose which events to send: registration, first deposit and deposit.",
+    "zh-CN": "选择要发送的事件:注册、首充和充值。"
+   }
+  },
+  {
+   "kind": "screen",
+   "route": "/settings?tab=pixel",
+   "actions": [
+    {
+     "wait": 1000
+    }
+   ],
+   "highlight": "[data-tour=pixel-config]",
+   "narration": {
+    "pt-BR": "Ligue o modo teste, informe o código de teste da Meta e use os botões de testar cadastro e depósito. Confira que os eventos aparecem lá.",
+    "en": "Turn on test mode, enter Meta's test code and use the test registration and deposit buttons. Confirm the events show up there.",
+    "zh-CN": "开启测试模式,填写 Meta 的测试代码,使用测试注册和测试充值按钮,并确认事件已出现在 Meta 里。"
+   }
+  },
+  {
+   "kind": "screen",
+   "route": "/settings?tab=pixel",
+   "actions": [
+    {
+     "wait": 1000
+    }
+   ],
+   "highlight": "[data-tour=pixel-config]",
+   "narration": {
+    "pt-BR": "Depois desligue o modo teste e acompanhe a qualidade da correspondência. Se o token expirar, o painel avisa.",
+    "en": "Then turn test mode off and watch the match quality. If the token expires, the panel tells you.",
+    "zh-CN": "之后关闭测试模式,关注匹配质量。如果令牌过期,面板会提示。"
+   }
+  },
+  {
+   "kind": "screen",
+   "route": "/campaigns",
+   "actions": [
+    {
+     "wait": 800
+    }
+   ],
+   "highlight": "[data-tour=campaign-list]",
+   "narration": {
+    "pt-BR": "Com os depósitos chegando à Meta, o algoritmo aprende quem vale a pena. Combine isso com campanhas e acompanhe o custo por depositante.",
+    "en": "With deposits reaching Meta, the algorithm learns who is worth it. Combine that with campaigns and watch the cost per depositor.",
+    "zh-CN": "充值数据传到 Meta 后,算法会学会哪些人更有价值。再配合营销活动,观察每位充值会员的获取成本。"
+   }
+  },
+  {
+   "kind": "tips",
+   "bullets": {
+    "pt-BR": [
+     "Dados do jogador seguem com hash, nunca em texto aberto",
+     "Menores, autoexcluídos e eventos históricos não são enviados",
+     "Token expirou? Gere outro na Meta"
+    ],
+    "en": [
+     "Player data is hashed, never sent in clear text",
+     "Minors, self-excluded players and historical events are never sent",
+     "Token expired? Generate a new one in Meta"
+    ],
+    "zh-CN": [
+     "会员数据经哈希处理,不会明文发送",
+     "未成年人、已自我排除会员和历史事件不会发送",
+     "令牌过期?在 Meta 重新生成"
+    ]
+   },
+   "narration": {
+    "pt-BR": "Os dados do jogador vão com hash, nunca em texto aberto. Menores e autoexcluídos nunca são enviados. Anúncio só para maiores de idade e dentro das regras da Meta.",
+    "en": "Player data goes hashed, never in clear text. Minors and self-excluded players are never sent. Ads only for adults and within Meta's rules.",
+    "zh-CN": "会员数据经过哈希处理,不会以明文发送。未成年人和已自我排除的会员永远不会被发送。广告只投给成年人,并遵守 Meta 的规则。"
+   }
+  }
+ ]
+}

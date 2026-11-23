@@ -1,0 +1,141 @@
+{
+ "id": "journeys",
+ "scenes": [
+  {
+   "kind": "title"
+  },
+  {
+   "kind": "screen",
+   "route": "/journeys",
+   "actions": [
+    {
+     "wait": 800
+    }
+   ],
+   "highlight": "[data-tour=journey-new]",
+   "narration": {
+    "pt-BR": "Uma régua é uma sequência automática: gatilho, espera, condição e ação. Ela cuida do jogador no momento certo, todo dia, sem ninguém precisar lembrar.",
+    "en": "A flow is an automatic sequence: trigger, wait, condition and action. It looks after the player at the right moment every day, with nobody having to remember.",
+    "zh-CN": "自动化流程是一套自动序列:触发、等待、条件、动作。它每天在合适的时机照顾会员,不需要任何人记得。"
+   }
+  },
+  {
+   "kind": "screen",
+   "route": "/journeys",
+   "actions": [
+    {
+     "wait": 800
+    },
+    {
+     "click": "[data-tour=journey-tab-library]"
+    },
+    {
+     "wait": 800
+    }
+   ],
+   "highlight": "[data-tour=journey-template]",
+   "narration": {
+    "pt-BR": "Para começar rápido, abra a biblioteca e escolha um modelo pronto, como lembrar quem cadastrou e não depositou.",
+    "en": "To start fast, open the library and pick a ready-made template, like a reminder for players who registered and did not deposit.",
+    "zh-CN": "想快速上手,就打开模板库,选一个现成的流程,比如提醒已注册但未充值的会员。"
+   }
+  },
+  {
+   "kind": "screen",
+   "route": "/journeys",
+   "actions": [
+    {
+     "wait": 800
+    },
+    {
+     "click": "[data-tour=journey-tab-library]"
+    },
+    {
+     "wait": 800
+    }
+   ],
+   "highlight": "[data-tour=journey-use-template]",
+   "narration": {
+    "pt-BR": "Clique em Usar esta régua. Depois você ajusta o gatilho, as esperas e a condição, como já depositou?",
+    "en": "Click Use this flow. Then adjust the trigger, the waits and the condition, such as did they already deposit?",
+    "zh-CN": "点击「使用此流程」,再调整触发条件、等待时间和判断条件,例如是否已经充值。"
+   }
+  },
+  {
+   "kind": "screen",
+   "route": "/journeys",
+   "actions": [
+    {
+     "wait": 800
+    },
+    {
+     "click": "[data-tour=journey-new]"
+    },
+    {
+     "wait": 1000
+    }
+   ],
+   "highlight": null,
+   "narration": {
+    "pt-BR": "Em cada passo, escolha o canal: WhatsApp ou os canais grátis. Escreva o texto nos três idiomas com as variáveis de nome e bônus.",
+    "en": "In each step, choose the channel: WhatsApp or the free channels. Write the text in the three languages using the name and bonus variables.",
+    "zh-CN": "每一步选择渠道:WhatsApp 或免费渠道。用姓名、彩金等变量,用三种语言写好文案。"
+   }
+  },
+  {
+   "kind": "screen",
+   "route": "/journeys",
+   "actions": [
+    {
+     "wait": 800
+    }
+   ],
+   "highlight": "[data-tour=journey-tab-mine]",
+   "narration": {
+    "pt-BR": "Ative a régua e acompanhe quantos jogadores entraram, receberam e depositaram. Dá para pausar a qualquer momento.",
+    "en": "Turn the flow on and follow how many players entered, received and deposited. You can pause it at any time.",
+    "zh-CN": "启用流程后,可以查看进入、收到消息和充值的人数。随时都能暂停。"
+   }
+  },
+  {
+   "kind": "screen",
+   "route": "/journeys",
+   "actions": [
+    {
+     "wait": 800
+    }
+   ],
+   "highlight": "[data-tour=journey-tab-mine]",
+   "narration": {
+    "pt-BR": "Pause ou ative cada régua quando quiser, e use o botão de pausar tudo se precisar parar os envios de uma casa na hora.",
+    "en": "Pause or activate each flow whenever you want, and use pause all if you need to stop a brand's sending right away.",
+    "zh-CN": "每个流程都可以随时暂停或启用;如果需要立刻停止某个站点的发送,可以使用「全部暂停」。"
+   }
+  },
+  {
+   "kind": "tips",
+   "bullets": {
+    "pt-BR": [
+     "Há silêncio noturno: nada sai de madrugada",
+     "Existe limite diário de mensagens por pessoa",
+     "Comece com uma régua e meça por uma semana"
+    ],
+    "en": [
+     "Quiet hours apply: nothing goes out overnight",
+     "There is a daily message cap per person",
+     "Start with one flow and measure for a week"
+    ],
+    "zh-CN": [
+     "有夜间静默:凌晨不会发送",
+     "每人每天有消息数量上限",
+     "先做一个流程,观察一周"
+    ]
+   },
+   "narration": {
+    "pt-BR": "O sistema respeita o silêncio noturno e um limite diário de mensagens por pessoa. Comece com uma régua só e meça por uma semana. Mensagem demais cansa o jogador: poucas réguas bem pensadas vencem muitas.",
+    "en": "The system respects quiet hours and a daily message cap per person. Start with one flow and measure for a week. Too many messages tire the player: a few well-planned flows beat many.",
+    "zh-CN": "系统遵守夜间静默,并限制每人每天的消息数。先做一个流程,观察一周。消息太多会让会员反感:少而精的流程,胜过一大堆流程。"
+   }
+  }
+ ]
+}

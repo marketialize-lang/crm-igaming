@@ -32,7 +32,7 @@ export default function InfluencersPage() {
         accent={t("titleB")}
         subtitle={t("subtitle")}
         actions={
-          <button className="btn-primary" onClick={() => setCreating({})} disabled={!can("influencers.manage")}>
+          <button className="btn-primary" data-tour="influencer-new" onClick={() => setCreating({})} disabled={!can("influencers.manage")}>
             <Plus size={15} /> {t("new")}
           </button>
         }
@@ -40,7 +40,7 @@ export default function InfluencersPage() {
       {notice && <p className="mb-4 rounded-xl border border-emerald-500/40 bg-emerald-500/10 px-3 py-2 text-sm text-emerald-200">{notice}</p>}
       <div className="mb-5 inline-flex rounded-xl border border-line bg-panel p-0.5" role="tablist">
         {(["ranking", "unknown", "fraud"] as const).map((k) => (
-          <button key={k} role="tab" aria-selected={tab === k} onClick={() => setTab(k)} className={cn("flex items-center gap-1.5 rounded-lg px-4 py-1.5 text-sm", tab === k ? "bg-white text-black" : "text-muted hover:text-white")}>
+          <button key={k} role="tab" data-tour={`influencer-tab-${k}`} aria-selected={tab === k} onClick={() => setTab(k)} className={cn("flex items-center gap-1.5 rounded-lg px-4 py-1.5 text-sm", tab === k ? "bg-white text-black" : "text-muted hover:text-white")}>
             {t(`tabs.${k}`)}
             {k === "unknown" && (unknownQ.data?.length ?? 0) > 0 && <span className="rounded-full bg-accent px-1.5 text-[10px] font-bold text-black">{unknownQ.data!.length}</span>}
           </button>
@@ -101,7 +101,7 @@ function Ranking() {
       {q.isLoading && <Skeleton className="h-60" />}
       {q.error && <QueryError error={q.error} />}
       {q.data && (
-        <div className="card overflow-x-auto">
+        <div className="card overflow-x-auto" data-tour="influencer-ranking">
           <table className="w-full min-w-[1000px] text-sm">
             <thead>
               <tr className="border-b border-line/60 text-left text-[11px] uppercase tracking-wide text-muted">

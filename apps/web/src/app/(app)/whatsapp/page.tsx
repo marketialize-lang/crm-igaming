@@ -27,7 +27,7 @@ export default function WhatsAppPage() {
       <ReadOnlyNote />
       <div className="mb-5 inline-flex rounded-xl border border-line bg-panel p-0.5" role="tablist">
         {tabs.map((k) => (
-          <button key={k} role="tab" aria-selected={tab === k} onClick={() => setTab(k)} className={cn("rounded-lg px-4 py-1.5 text-sm", tab === k ? "bg-white text-black" : "text-muted hover:text-white")}>
+          <button key={k} role="tab" data-tour={`wa-tab-${k}`} aria-selected={tab === k} onClick={() => setTab(k)} className={cn("rounded-lg px-4 py-1.5 text-sm", tab === k ? "bg-white text-black" : "text-muted hover:text-white")}>
             {t(`tabs.${k}`)}
           </button>
         ))}

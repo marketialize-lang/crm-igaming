@@ -1,0 +1,129 @@
+{
+ "id": "getting-started",
+ "scenes": [
+  {
+   "kind": "title"
+  },
+  {
+   "kind": "screen",
+   "route": "/",
+   "actions": [
+    {
+     "wait": 800
+    }
+   ],
+   "highlight": "[data-tour=dash-stats]",
+   "narration": {
+    "pt-BR": "Este CRM junta tudo o que a sua casa sabe de cada jogador e age para trazer o dinheiro de volta. Aqui no painel você vê o dia em números.",
+    "en": "This CRM gathers everything your brand knows about each player and acts to bring the money back. The dashboard shows your day in numbers.",
+    "zh-CN": "这套 CRM 汇总站点掌握的每位会员的信息,并自动行动,把资金拉回来。数据看板用几个数字告诉您今天的情况。"
+   }
+  },
+  {
+   "kind": "screen",
+   "route": "/integrations",
+   "actions": [
+    {
+     "wait": 800
+    }
+   ],
+   "highlight": "[data-tour=api-keys]",
+   "narration": {
+    "pt-BR": "Primeiro passo: conectar a casa. Gere uma chave de API e peça ao programador da plataforma para enviar os eventos. Sem eventos, o painel fica vazio.",
+    "en": "Step one: connect your brand. Create an API key and ask your platform developer to send the events. Without events, the panel stays empty.",
+    "zh-CN": "第一步是接入站点。生成 API密钥,请平台开发人员发送事件。没有事件,面板就是空的。"
+   }
+  },
+  {
+   "kind": "screen",
+   "route": "/board",
+   "actions": [
+    {
+     "wait": 800
+    }
+   ],
+   "highlight": "[data-tour=board-filter]",
+   "narration": {
+    "pt-BR": "Quando os eventos chegarem, os jogadores aparecem no Kanban, separados por temperatura. É daqui que você decide em quem agir.",
+    "en": "Once events arrive, players show up on the board, split by temperature. This is where you decide who to act on.",
+    "zh-CN": "事件到达后,会员会按热度出现在看板上。您从这里判断该联系谁。"
+   }
+  },
+  {
+   "kind": "screen",
+   "route": "/journeys",
+   "actions": [
+    {
+     "wait": 800
+    },
+    {
+     "click": "[data-tour=journey-tab-library]"
+    },
+    {
+     "wait": 800
+    }
+   ],
+   "highlight": "[data-tour=journey-template]",
+   "narration": {
+    "pt-BR": "Ative uma régua simples, como lembrar quem cadastrou e não depositou. Comece com uma só e meça por uma semana.",
+    "en": "Turn on one simple flow, like a reminder for players who registered but did not deposit. Start with one and measure for a week.",
+    "zh-CN": "开启一个简单的自动化流程,例如提醒已注册但未充值的会员。先只做一个,观察一周。"
+   }
+  },
+  {
+   "kind": "screen",
+   "route": "/queue",
+   "actions": [
+    {
+     "wait": 800
+    }
+   ],
+   "highlight": "[data-tour=queue-item]",
+   "narration": {
+    "pt-BR": "Todo dia, comece pela Fila do dia e feche com o Relatório diário. Essa rotina simples já mantém a operação em dia.",
+    "en": "Every day, start with the Daily queue and finish with the Daily report. That simple routine keeps your operation on track.",
+    "zh-CN": "每天先看今日待办,最后看日报。这个简单的习惯就能让运营保持有序。"
+   }
+  },
+  {
+   "kind": "screen",
+   "route": "/tutorials",
+   "actions": [
+    {
+     "wait": 800
+    }
+   ],
+   "highlight": "[data-tour=tutorials-list]",
+   "narration": {
+    "pt-BR": "Aqui em Tutoriais você encontra um vídeo e um guia de cada função, na ordem certa. Se travar em alguma tela, volte aqui antes de mexer no que não conhece.",
+    "en": "Here in Tutorials you find a video and a guide for each feature, in the right order. If you get stuck on a screen, come back here before touching what you do not know.",
+    "zh-CN": "在「教程」里,每个功能都有视频和图文指南,并按合适的顺序排列。在某个页面卡住时,先回到这里,不要乱动不熟悉的设置。"
+   }
+  },
+  {
+   "kind": "tips",
+   "bullets": {
+    "pt-BR": [
+     "Use o botão ? no topo de cada página",
+     "Teste com poucos jogadores antes de disparar para todos",
+     "Troque o idioma no seletor do topo"
+    ],
+    "en": [
+     "Use the ? button at the top of each page",
+     "Test with a few players before sending to everyone",
+     "Switch language from the top selector"
+    ],
+    "zh-CN": [
+     "每个页面顶部的「?」按钮打开对应教程",
+     "先用少量会员测试,再群发",
+     "可在顶部切换语言"
+    ]
+   },
+   "narration": {
+    "pt-BR": "Dica: o botão de interrogação abre o tutorial de cada tela. Teste com poucos jogadores antes de disparar para todos. Em trinta minutos, conectar, olhar o Kanban e ativar uma régua já é um ótimo começo.",
+    "en": "Tip: the question mark button opens the tutorial for each screen. Test with a few players before sending to everyone. In thirty minutes, connecting, checking the board and turning on one flow is already a great start.",
+    "zh-CN": "小提示:页面顶部的问号会打开对应教程。先用少量会员测试,再向所有人群发。半小时内完成接入、查看看板、开启一个流程,就是很好的开始。"
+   }
+  }
+ ]
+}

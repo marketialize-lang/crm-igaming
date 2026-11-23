@@ -45,7 +45,7 @@ export default function UsersPage() {
         accent={t("titleB")}
         subtitle={t("subtitle")}
         actions={
-          <button className="btn-primary" onClick={() => setOpen(true)} disabled={!manage}>
+          <button className="btn-primary" data-tour="user-new" onClick={() => setOpen(true)} disabled={!manage}>
             <Plus size={15} /> {t("add")}
           </button>
         }
@@ -61,7 +61,7 @@ export default function UsersPage() {
           </div>
         ))}
       </div>
-      <div className="card overflow-x-auto">
+      <div className="card overflow-x-auto" data-tour="user-list">
         <table className="w-full min-w-[720px] text-sm">
           <thead>
             <tr className="border-b border-line/60 text-left text-[11px] uppercase tracking-wide text-muted">

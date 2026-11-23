@@ -1,0 +1,62 @@
+WEBVTT
+
+1
+00:00:00.450 --> 00:00:02.925
+Free channels: email, push and pop-up.
+
+2
+00:00:03.205 --> 00:00:06.917
+Set up email, web push and the pop-up with the site SDK.
+
+3
+00:00:08.350 --> 00:00:13.214
+Email, browser notifications and on-site pop-ups have no per-message cost.
+
+4
+00:00:13.494 --> 00:00:15.862
+They suit anything that does not need WhatsApp.
+
+5
+00:00:16.142 --> 00:00:19.833
+Use these channels for anything that does not need an immediate reply.
+
+6
+00:00:21.250 --> 00:00:27.778
+For email, use the installation SMTP or the brand's own, fill in the sender, save and send a test.
+
+7
+00:00:29.217 --> 00:00:31.179
+For web push, turn the channel on.
+
+8
+00:00:31.459 --> 00:00:35.491
+The player must accept notifications on the site before receiving any.
+
+9
+00:00:36.917 --> 00:00:41.674
+For the pop-up, turn the channel on and set how many hours the message stays available.
+
+10
+00:00:43.117 --> 00:00:49.666
+For pop-ups and push, ask your developer to add the SDK to your site pages, following these instructions.
+
+11
+00:00:51.083 --> 00:00:53.835
+In flows and campaigns, choose the channel order.
+
+12
+00:00:54.115 --> 00:00:56.419
+Tick free only to never spend on WhatsApp.
+
+13
+00:00:57.850 --> 00:01:01.071
+The pop-up only shows when the player returns to the site.
+
+14
+00:01:01.351 --> 00:01:05.554
+For email, set up SPF and DKIM so it does not land in spam.
+
+15
+00:01:05.834 --> 00:01:08.629
+Start with email: it is the simplest to set up.
+

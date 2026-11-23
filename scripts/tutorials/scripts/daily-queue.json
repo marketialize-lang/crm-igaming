@@ -1,0 +1,132 @@
+{
+ "id": "daily-queue",
+ "scenes": [
+  {
+   "kind": "title"
+  },
+  {
+   "kind": "screen",
+   "route": "/queue",
+   "actions": [
+    {
+     "wait": 800
+    }
+   ],
+   "highlight": "[data-tour=queue-item]",
+   "narration": {
+    "pt-BR": "A fila do dia diz à equipe quem contatar hoje, em ordem de dinheiro em jogo. Cada atendente abre a fila e começa pelo topo. Assim ninguém perde tempo decidindo por onde começar.",
+    "en": "The daily queue tells your team who to contact today, ordered by money at stake. Each agent opens the queue and starts at the top. That way nobody wastes time deciding where to start.",
+    "zh-CN": "今日待办告诉团队今天该联系谁,按涉及金额排序。每位客服打开待办,从最上面开始。这样没有人需要浪费时间去决定从哪里开始。"
+   }
+  },
+  {
+   "kind": "screen",
+   "route": "/queue",
+   "actions": [
+    {
+     "wait": 800
+    },
+    {
+     "click": "[data-tour=queue-player]"
+    },
+    {
+     "wait": 1000
+    }
+   ],
+   "highlight": "[data-tour=player-drawer]",
+   "narration": {
+    "pt-BR": "Clique no jogador para abrir a ficha e ver por que ele está na fila.",
+    "en": "Click the player to open the card and see why they are in the queue.",
+    "zh-CN": "点击会员打开档案,看看他为什么出现在待办里。"
+   }
+  },
+  {
+   "kind": "screen",
+   "route": "/queue",
+   "actions": [
+    {
+     "wait": 800
+    }
+   ],
+   "highlight": "[data-tour=queue-outcome]",
+   "narration": {
+    "pt-BR": "Fale com ele pelo WhatsApp ou ofereça um bônus, e depois registre o resultado do contato.",
+    "en": "Talk to them on WhatsApp or offer a bonus, then log the result of the contact.",
+    "zh-CN": "通过 WhatsApp 联系,或发放彩金,然后登记联系结果。"
+   }
+  },
+  {
+   "kind": "screen",
+   "route": "/queue",
+   "actions": [
+    {
+     "wait": 800
+    }
+   ],
+   "highlight": "[data-tour=queue-reassign]",
+   "narration": {
+    "pt-BR": "Se precisar, use Reatribuir para passar o jogador a outro atendente.",
+    "en": "If needed, use Reassign to hand the player to another agent.",
+    "zh-CN": "需要的话,用「重新分配」把会员转给其他客服。"
+   }
+  },
+  {
+   "kind": "screen",
+   "route": "/queue",
+   "actions": [
+    {
+     "wait": 800
+    }
+   ],
+   "highlight": "[data-tour=queue-item]",
+   "narration": {
+    "pt-BR": "No fim do dia, veja o que sobrou e o que virou depósito. Isso fecha o ciclo de acompanhamento.",
+    "en": "At the end of the day, see what is left and what became a deposit. That closes the follow-up loop.",
+    "zh-CN": "当天结束时,看看还剩多少、有多少转成了充值。这样跟进就形成了闭环。"
+   }
+  },
+  {
+   "kind": "screen",
+   "route": "/queue",
+   "actions": [
+    {
+     "wait": 800
+    },
+    {
+     "scroll": "[data-tour=queue-item]"
+    }
+   ],
+   "highlight": "[data-tour=queue-item]",
+   "narration": {
+    "pt-BR": "A lista vem em seções por motivo, e cada item mostra o dinheiro em jogo. Comece pelo topo e vá descendo.",
+    "en": "The list comes in sections by reason, and each item shows the money at stake. Start at the top and work down.",
+    "zh-CN": "待办按原因分成几个分组,每一项都显示涉及金额。从最上面开始,往下处理。"
+   }
+  },
+  {
+   "kind": "tips",
+   "bullets": {
+    "pt-BR": [
+     "Com divisão automática, cada um vê só a sua parte",
+     "VIPs ficam na fila para contato humano",
+     "Combine a fila com o relatório diário"
+    ],
+    "en": [
+     "With auto-split, each agent sees only their share",
+     "VIPs stay in the queue for human contact",
+     "Pair the queue with the daily report"
+    ],
+    "zh-CN": [
+     "开启自动分配后,每人只看自己的部分",
+     "VIP 会员留在待办里,由人工联系",
+     "把待办和日报结合使用"
+    ]
+   },
+   "narration": {
+    "pt-BR": "Com a divisão automática, cada atendente vê só a sua parte. Os VIPs ficam na fila para contato humano. Registrar o resultado de cada contato melhora a fila de amanhã.",
+    "en": "With automatic split, each agent sees only their share. VIPs stay in the queue for human contact. Logging each contact result improves tomorrow's queue.",
+    "zh-CN": "开启自动分配后,每位客服只看自己负责的部分。VIP 会员留在待办里,由人工联系。登记每次联系的结果,明天的待办会更准。"
+   }
+  }
+ ]
+}

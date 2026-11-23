@@ -83,7 +83,7 @@ function BoardPage() {
         subtitle={t("subtitle")}
         actions={
           <>
-            <div className="flex rounded-xl border border-line bg-panel p-0.5">
+            <div className="flex rounded-xl border border-line bg-panel p-0.5" data-tour="board-view">
               <button onClick={() => setView("kanban")} className={cn("flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold", view === "kanban" ? "bg-white text-black" : "text-muted")}>
                 <Columns3 size={14} /> {t("kanban")}
               </button>
@@ -101,9 +101,9 @@ function BoardPage() {
       <div className="mb-4 flex flex-wrap items-center gap-2">
         <div className="relative w-full sm:w-72">
           <Search size={15} className="absolute left-3 top-1/2 -translate-y-1/2 text-muted" />
-          <input className="input pl-9" placeholder={t("searchPlaceholder")} value={qInput} onChange={(e) => setQInput(e.target.value)} />
+          <input className="input pl-9" data-tour="board-search" placeholder={t("searchPlaceholder")} value={qInput} onChange={(e) => setQInput(e.target.value)} />
         </div>
-        <div className="flex flex-wrap gap-1.5">
+        <div className="flex flex-wrap gap-1.5" data-tour="board-filter">
           {BOARD_ORDER.map((x) => (
             <button
               key={x}
@@ -358,7 +358,7 @@ function Column({
 
   return (
     <section ref={setNodeRef} className={cn("flex w-[86vw] shrink-0 snap-start flex-col rounded-card border bg-panel transition sm:w-[300px]", isOver ? "border-accent/70 bg-[#1b1b20]" : "border-line/60")}>
-      <header className="rounded-t-card border-b border-line/60 p-3" style={{ background: `linear-gradient(180deg, ${color}26, transparent)` }}>
+      <header className="rounded-t-card border-b border-line/60 p-3" data-tour={`board-col-${col.temperature}`} style={{ background: `linear-gradient(180deg, ${color}26, transparent)` }}>
         <div className="flex items-center gap-2">
           <span className="text-lg" aria-hidden>
             {TEMPERATURE_ICONS[col.temperature]}
@@ -401,7 +401,7 @@ function Column({
 function DraggableCard({ card, flash, onOpen, onMove, hidden }: { card: PlayerCard; flash: boolean; onOpen: () => void; onMove: (to: Temperature, lock: boolean) => void; hidden: boolean }) {
   const { setNodeRef, listeners, attributes } = useDraggable({ id: card.id, data: { card } });
   return (
-    <div ref={setNodeRef} {...listeners} {...attributes} className={cn("touch-pan-y", hidden && "opacity-30")}>
+    <div ref={setNodeRef} {...listeners} {...attributes} data-tour="board-card" className={cn("touch-pan-y", hidden && "opacity-30")}>
       <PlayerCardView card={card} flash={flash} onOpen={onOpen} onMove={onMove} />
     </div>
   );
@@ -454,7 +454,7 @@ function PlayerList({ filters }: { filters: PlayerFilters }) {
                 </tr>
               ))}
             {rows.map((c) => (
-              <tr key={c.id} onClick={() => openPlayer(c.id)} className="cursor-pointer border-b border-line/40 hover:bg-panel2">
+              <tr key={c.id} data-tour="board-list-row" onClick={() => openPlayer(c.id)} className="cursor-pointer border-b border-line/40 hover:bg-panel2">
                 <td className="px-4 py-2.5">
                   <div className="font-medium">{c.name ?? c.externalId}</div>
                   <div className="text-[11px] text-muted">{c.phoneMasked ?? "—"}</div>

@@ -30,11 +30,15 @@ CRM **self-hosted, white-label e vitalício** para donos de casas de apostas, ve
 - Atualização: `docs/ATUALIZACAO.md`
 - Conectar a casa (para o programador da plataforma): `docs/CONTRATO-DE-EVENTOS-V1.md`
 - Checklist de produção: `docs/CHECKLIST-PRODUCAO.md`
+- BM de disparo (WhatsApp oficial): `docs/BM-DISPARO.md` (en: `docs/en/BM-BROADCAST.md`, 中文: `docs/zh/BM-BROADCAST.md`)
+- Canais grátis (e-mail, notificação, pop-up): `docs/CANAIS-GRATIS.md` (en/中文: `FREE-CHANNELS.md`)
+- Código do site (SDK e token do jogador): `docs/SDK-DO-SITE.md` (en/中文: `SITE-SDK.md`)
+- Tutoriais em vídeo (pt/en/中文) dentro do painel, em **Tutoriais**; para regravar: `scripts/tutorials/build-all.sh`
 - Desenvolvimento local: README de cada app
 
 ## Qualidade (v1.0)
 
-268+ testes automatizados (API 123, gateway 46, comissão 55, meta-capi 25, simulador 15, shared 13), QA de ponta a ponta com 110 mil eventos, 3 auditorias de segurança. Relatórios em `docs/avaliacao/`.
+370 testes automatizados (API 199, gateway 56, comissão 55, meta-capi 25, simulador 15, shared 13, site-sdk 7), QA de ponta a ponta com 110 mil eventos, 3 auditorias de segurança. Relatórios em `docs/avaliacao/`.
 
 ## Licença
 

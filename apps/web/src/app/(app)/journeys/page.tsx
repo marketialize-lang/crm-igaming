@@ -77,7 +77,7 @@ export default function JourneysPage() {
         accent={t("titleB")}
         subtitle={t("subtitle")}
         actions={
-          <button className="btn-primary" onClick={() => setEditing({ journey: null })} disabled={!manage}>
+          <button className="btn-primary" data-tour="journey-new" onClick={() => setEditing({ journey: null })} disabled={!manage}>
             <Plus size={15} /> {t("new")}
           </button>
         }
@@ -86,7 +86,7 @@ export default function JourneysPage() {
       <PauseAll />
       <div className="mb-5 inline-flex rounded-xl border border-line bg-panel p-0.5" role="tablist">
         {(["mine", "library"] as const).map((k) => (
-          <button key={k} role="tab" aria-selected={tab === k} onClick={() => setTab(k)} className={cn("rounded-lg px-4 py-1.5 text-sm", tab === k ? "bg-white text-black" : "text-muted hover:text-white")}>
+          <button key={k} role="tab" data-tour={`journey-tab-${k}`} aria-selected={tab === k} onClick={() => setTab(k)} className={cn("rounded-lg px-4 py-1.5 text-sm", tab === k ? "bg-white text-black" : "text-muted hover:text-white")}>
             {t(`tabs.${k}`)}
           </button>
         ))}
@@ -308,14 +308,14 @@ function Library({ onUse }: { onUse: (d: JourneyTemplate) => void }) {
   return (
     <div className="grid gap-4 md:grid-cols-2 2xl:grid-cols-3">
       {q.data?.map((d) => (
-        <div key={d.key} className="card flex flex-col gap-3 p-5">
+        <div key={d.key} data-tour="journey-template" className="card flex flex-col gap-3 p-5">
           <div className="flex items-center gap-2 font-semibold">
             <BookOpen size={16} className="text-accent" /> {pick(d.name, locale)}
           </div>
           <p className="text-xs text-muted">{pick(d.description, locale)}</p>
           <MiniFlow def={d.definition} />
           <div className="mt-auto flex justify-end pt-2">
-            <button className="btn-primary px-3 py-1.5 text-xs" onClick={() => onUse(d)} disabled={!can("settings.manage")}>
+            <button className="btn-primary px-3 py-1.5 text-xs" data-tour="journey-use-template" onClick={() => onUse(d)} disabled={!can("settings.manage")}>
               <Plus size={13} /> {t("useTemplate")}
             </button>
           </div>

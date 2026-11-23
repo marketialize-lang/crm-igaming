@@ -1,0 +1,70 @@
+WEBVTT
+
+1
+00:00:00.450 --> 00:00:01.474
+Meta Pixel.
+
+2
+00:00:01.754 --> 00:00:07.215
+Send registrations and deposits to the Conversions API and optimize your ads.
+
+3
+00:00:08.650 --> 00:00:14.559
+The Meta Pixel sends registrations and deposits from your server to the Conversions API.
+
+4
+00:00:14.839 --> 00:00:18.082
+That way ads optimize for people who really deposit.
+
+5
+00:00:18.362 --> 00:00:22.330
+It all runs from the server, so tracking blockers do not get in the way.
+
+6
+00:00:23.750 --> 00:00:28.849
+In Meta Events Manager, copy the dataset ID and generate the access token.
+
+7
+00:00:29.129 --> 00:00:30.686
+Paste both here and save.
+
+8
+00:00:32.117 --> 00:00:36.789
+Choose which events to send: registration, first deposit and deposit.
+
+9
+00:00:38.217 --> 00:00:43.998
+Turn on test mode, enter Meta's test code and use the test registration and deposit buttons.
+
+10
+00:00:44.278 --> 00:00:45.921
+Confirm the events show up there.
+
+11
+00:00:47.350 --> 00:00:50.102
+Then turn test mode off and watch the match quality.
+
+12
+00:00:50.382 --> 00:00:52.985
+If the token expires, the panel tells you.
+
+13
+00:00:54.417 --> 00:00:58.171
+With deposits reaching Meta, the algorithm learns who is worth it.
+
+14
+00:00:58.451 --> 00:01:01.907
+Combine that with campaigns and watch the cost per depositor.
+
+15
+00:01:03.350 --> 00:01:06.017
+Player data goes hashed, never in clear text.
+
+16
+00:01:06.297 --> 00:01:09.241
+Minors and self-excluded players are never sent.
+
+17
+00:01:09.521 --> 00:01:12.187
+Ads only for adults and within Meta's rules.
+

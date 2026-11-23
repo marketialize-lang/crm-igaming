@@ -109,11 +109,11 @@ function EconomyBrand({ brandId }: { brandId: string }) {
   if (q.error || !q.data) return <QueryError error={q.error} />;
   return (
     <>
-      <div className="grid gap-5 xl:grid-cols-2">
+      <div className="grid gap-5 xl:grid-cols-2" data-tour="eco-cards">
         <FreeOnlyCard brandId={brandId} initial={q.data.freeOnly} />
         <BotCard brandId={brandId} initial={q.data.bot.texts} initialEnabled={q.data.bot.enabled} />
       </div>
-      <h3 className="font-display text-2xl leading-none">{t("report.title")}</h3>
+      <h3 className="font-display text-2xl leading-none" data-tour="eco-report">{t("report.title")}</h3>
       <EconomyReport brandId={brandId} />
     </>
   );

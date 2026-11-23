@@ -106,7 +106,7 @@ function ReportView({ r, onBack }: { r: DailyReport; onBack?: () => void }) {
   const k = r.kpis;
   const scopeName = r.scopeLabel || (r.scope === "brand" ? brands.find((b) => b.id === r.scopeId)?.name : null) || t(`scopes.${r.scope}`);
   return (
-    <div className="space-y-5">
+    <div className="space-y-5" data-tour="report-body">
       <div className="flex flex-wrap items-center gap-2 text-sm text-muted">
         <Pill tone="orange">{dateDay(r.date, locale)}</Pill>
         <Pill tone="gray">{scopeName}</Pill>
@@ -149,7 +149,7 @@ function History({ onOpen }: { onOpen: (r: DailyReport) => void }) {
   const { locale } = useApp();
   const q = useQuery({ queryKey: ["report-history"], queryFn: () => api4.reportHistory() });
   return (
-    <div className="card p-4">
+    <div className="card p-4" data-tour="report-history">
       <h3 className="mb-2 font-display text-xl">{t("history")}</h3>
       {q.isLoading ? <Skeleton className="h-24" /> : q.error ? <QueryError error={q.error} /> : (q.data?.items.length ?? 0) === 0 ? <Empty>{t("noHistory")}</Empty> : (
         <ul className="max-h-80 divide-y divide-line/40 overflow-auto text-sm">
@@ -184,7 +184,7 @@ function Subscriptions() {
   const del = useMutation({ mutationFn: (id: string) => api4.unsubscribe(id), onSuccess: refresh });
   const canAdd = scope === "all" || scope === "agent" || !!scopeId;
   return (
-    <div className="card p-4">
+    <div className="card p-4" data-tour="report-subs">
       <h3 className="mb-1 font-display text-xl">{t("subs")}</h3>
       <p className="mb-3 text-xs text-muted">{t("subsHint")}</p>
       {q.error ? <QueryError error={q.error} /> : (q.data ?? []).length === 0 ? <Empty>{t("noSubs")}</Empty> : (

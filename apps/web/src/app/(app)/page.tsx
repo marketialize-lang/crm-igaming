@@ -56,7 +56,7 @@ export default function DashboardPage() {
         <>
           {/* Linha 1: 4 numeros + barras */}
           <div className="grid gap-4 xl:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)]">
-            <div className="grid grid-cols-2 gap-4">
+            <div className="grid grid-cols-2 gap-4" data-tour="dash-stats">
               <Stat highlight icon={<Wallet size={16} />} label={t("depositsToday")} value={m(d.depositsToday.value)} delta={d.depositsToday.deltaPct} hint={t("vsYesterday")} />
               <Stat icon={<Flame size={16} />} label={t("ftdToday")} value={num(d.ftdToday.value, locale, chinese)} delta={d.ftdToday.deltaPct} hint={t("vsYesterday")} />
               <Stat icon={<Users2 size={16} />} label={t("registrationsToday")} value={num(d.registrationsToday.value, locale, chinese)} delta={d.registrationsToday.deltaPct} hint={t("vsYesterday")} />
@@ -88,7 +88,7 @@ export default function DashboardPage() {
 
           {/* Linha 2: dinheiro em risco, pendentes, 2o deposito, temperatura */}
           <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
-            <div className="card relative overflow-hidden p-5">
+            <div className="card relative overflow-hidden p-5" data-tour="dash-risk">
               <div className="pointer-events-none absolute -right-10 -top-10 h-40 w-40 rounded-full bg-accent/25 blur-3xl" />
               <div className="mb-2 flex items-center gap-2 text-sm text-muted">
                 <AlertTriangle size={16} className="text-accent" /> {t("revenueAtRisk")}
@@ -115,7 +115,7 @@ export default function DashboardPage() {
 
             <SecondDeposit d={d} />
 
-            <div className="card p-5">
+            <div className="card p-5" data-tour="dash-temperature">
               <h2 className="font-display text-2xl leading-none">{t("temperature")}</h2>
               <div className="flex items-center gap-2">
                 <div className="h-32 w-32 shrink-0">
@@ -188,7 +188,7 @@ export default function DashboardPage() {
                   </div>
                 </div>
               )}
-              <div className="card p-5">
+              <div className="card p-5" data-tour="dash-live-feed">
                 <h2 className="mb-3 flex items-center gap-2 font-display text-2xl leading-none">
                   <Radio size={18} className="text-accent" /> {t("liveFeed")}
                 </h2>

@@ -1,0 +1,159 @@
+{
+ "id": "money",
+ "scenes": [
+  {
+   "kind": "title"
+  },
+  {
+   "kind": "screen",
+   "route": "/money",
+   "actions": [
+    {
+     "wait": 800
+    },
+    {
+     "click": "[data-tour=money-tab-conc]"
+    },
+    {
+     "wait": 800
+    }
+   ],
+   "highlight": "[data-tour=money-tab-conc]",
+   "narration": {
+    "pt-BR": "A camada de dinheiro mostra onde ele entra, onde vaza e quem sustenta a casa. Você decide com número, não com intuição. Vale abrir esta tela uma vez por semana, com calma.",
+    "en": "The money layer shows where it comes in, where it leaks and who carries the brand. You decide with numbers, not gut feeling. It is worth opening this screen once a week, calmly.",
+    "zh-CN": "资金页面显示钱从哪里来、从哪里流失、谁在支撑站点。您靠数字决策,而不是凭感觉。建议每周花点时间,静下心来看一次这个页面。"
+   }
+  },
+  {
+   "kind": "screen",
+   "route": "/money",
+   "actions": [
+    {
+     "wait": 800
+    },
+    {
+     "click": "[data-tour=money-tab-conc]"
+    },
+    {
+     "wait": 800
+    }
+   ],
+   "highlight": "[data-tour=money-tab-conc]",
+   "narration": {
+    "pt-BR": "Em Concentração, veja quanto da receita vem de poucos jogadores. Concentração alta é risco.",
+    "en": "In Concentration, see how much revenue comes from a few players. High concentration is a risk.",
+    "zh-CN": "在「集中度」里查看有多少收入来自少数会员。集中度高就是风险。"
+   }
+  },
+  {
+   "kind": "screen",
+   "route": "/money",
+   "actions": [
+    {
+     "wait": 800
+    },
+    {
+     "click": "[data-tour=money-tab-bonus]"
+    },
+    {
+     "wait": 800
+    }
+   ],
+   "highlight": "[data-tour=money-tab-bonus]",
+   "narration": {
+    "pt-BR": "Na Saúde do bônus, confira quanto foi dado, quanto cumpriu o rollover e quanto virou prejuízo.",
+    "en": "In Bonus health, check how much was given, how much met the wagering requirement and how much turned into loss.",
+    "zh-CN": "在「彩金健康度」里查看发放了多少、完成了多少流水,以及有多少变成了亏损。"
+   }
+  },
+  {
+   "kind": "screen",
+   "route": "/money",
+   "actions": [
+    {
+     "wait": 800
+    },
+    {
+     "click": "[data-tour=money-tab-pay]"
+    },
+    {
+     "wait": 800
+    }
+   ],
+   "highlight": "[data-tour=money-tab-pay]",
+   "narration": {
+    "pt-BR": "Em Pagamentos, compare os gateways e veja onde depósito falha ou fica pendente. Pendente demais costuma ser problema do gateway.",
+    "en": "In Payments, compare gateways and see where deposits fail or stay pending. Too many pending usually means a gateway problem.",
+    "zh-CN": "在「支付」里对比各支付通道,看哪里充值失败或一直待支付。待支付太多,多半是通道的问题。"
+   }
+  },
+  {
+   "kind": "screen",
+   "route": "/money",
+   "actions": [
+    {
+     "wait": 800
+    },
+    {
+     "click": "[data-tour=money-tab-cohort]"
+    },
+    {
+     "wait": 800
+    }
+   ],
+   "highlight": "[data-tour=money-tab-cohort]",
+   "narration": {
+    "pt-BR": "No Cohort, veja a retenção de um, sete e trinta dias por mês de cadastro. Jogo responsável e Alertas fecham a análise.",
+    "en": "In Cohort, see day 1, 7 and 30 retention by registration month. Responsible gaming and Alerts complete the picture.",
+    "zh-CN": "在「留存分组」里按注册月份查看次日、7日和30日留存。负责任游戏和预警让分析更完整。"
+   }
+  },
+  {
+   "kind": "screen",
+   "route": "/money",
+   "actions": [
+    {
+     "wait": 800
+    },
+    {
+     "click": "[data-tour=money-tab-wd]"
+    },
+    {
+     "wait": 800
+    }
+   ],
+   "highlight": "[data-tour=money-tab-wd]",
+   "narration": {
+    "pt-BR": "Em Saques, acompanhe pedidos, prazos e picos. Saque lento corrói a confiança do jogador.",
+    "en": "In Withdrawals, follow requests, lead times and peaks. Slow payouts erode player trust.",
+    "zh-CN": "在「提款」里查看提款申请、处理时长和高峰期。出款慢会损害会员的信任。"
+   }
+  },
+  {
+   "kind": "tips",
+   "bullets": {
+    "pt-BR": [
+     "Compare cohorts de campanhas diferentes",
+     "Depósito pendente demais: olhe o gateway",
+     "Valores na moeda da casa e na moeda base"
+    ],
+    "en": [
+     "Compare cohorts from different campaigns",
+     "Too many pending deposits: check the gateway",
+     "Values show in brand and base currency"
+    ],
+    "zh-CN": [
+     "对比不同活动的留存分组",
+     "待支付订单过多:检查支付通道",
+     "金额按站点币种和基础币种显示"
+    ]
+   },
+   "narration": {
+    "pt-BR": "Compare cohorts de campanhas diferentes para ver qual traz jogador que fica. E acompanhe sempre o jogo responsável. Olhe a aba de jogo responsável toda semana.",
+    "en": "Compare cohorts from different campaigns to see which brings players who stay. And always keep an eye on responsible gaming. Check the responsible gaming tab every week.",
+    "zh-CN": "对比不同活动的留存分组,看哪个带来的会员更持久。同时也要持续关注负责任游戏。每周都要看一下负责任游戏标签页。"
+   }
+  }
+ ]
+}

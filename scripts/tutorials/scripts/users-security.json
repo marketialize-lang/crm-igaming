@@ -1,0 +1,129 @@
+{
+ "id": "users-security",
+ "scenes": [
+  {
+   "kind": "title"
+  },
+  {
+   "kind": "screen",
+   "route": "/users",
+   "actions": [
+    {
+     "wait": 800
+    }
+   ],
+   "highlight": "[data-tour=user-list]",
+   "narration": {
+    "pt-BR": "Cada pessoa da equipe deve ter o seu acesso e ver só o que precisa. Aqui você gerencia quem entra no painel. Quem mexe com dinheiro e dados de jogadores precisa de acesso controlado.",
+    "en": "Everyone on your team should have their own access and see only what they need. Here you manage who gets into the panel. Anyone who handles money and player data needs controlled access.",
+    "zh-CN": "团队里每个人都应有自己的账号,只看工作需要的内容。在这里管理谁能进入面板。接触资金和会员数据的人,必须有受控的权限。"
+   }
+  },
+  {
+   "kind": "screen",
+   "route": "/users",
+   "actions": [
+    {
+     "wait": 800
+    },
+    {
+     "click": "[data-tour=user-new]"
+    },
+    {
+     "wait": 1000
+    }
+   ],
+   "highlight": null,
+   "narration": {
+    "pt-BR": "Clique em Novo usuário, informe nome e e-mail, escolha o papel e as casas que a pessoa pode ver.",
+    "en": "Click New user, enter name and email, and choose the role and the brands that person can see.",
+    "zh-CN": "点击「新增用户」,填写姓名和邮箱,选择角色以及可查看的站点。"
+   }
+  },
+  {
+   "kind": "screen",
+   "route": "/users",
+   "actions": [
+    {
+     "wait": 800
+    }
+   ],
+   "highlight": "[data-tour=user-list]",
+   "narration": {
+    "pt-BR": "Entregue a senha temporária. A pessoa será obrigada a trocá-la no primeiro acesso.",
+    "en": "Hand over the temporary password. The person must change it on first login.",
+    "zh-CN": "把临时密码交给对方。对方首次登录时必须修改密码。"
+   }
+  },
+  {
+   "kind": "screen",
+   "route": "/settings?tab=security",
+   "actions": [
+    {
+     "wait": 1000
+    }
+   ],
+   "highlight": "[data-tour=security-2fa]",
+   "narration": {
+    "pt-BR": "Em Segurança, ative a verificação em duas etapas na sua conta lendo o QR Code com um aplicativo autenticador.",
+    "en": "Under Security, turn on two-step verification on your account by scanning the QR code with an authenticator app.",
+    "zh-CN": "在「安全」里,用验证器应用扫描二维码,为您的账号开启两步验证。"
+   }
+  },
+  {
+   "kind": "screen",
+   "route": "/settings?tab=security",
+   "actions": [
+    {
+     "wait": 1000
+    }
+   ],
+   "highlight": "[data-tour=security-2fa]",
+   "narration": {
+    "pt-BR": "Guarde os códigos de recuperação em lugar seguro. Depois, exija a verificação de todos os administradores.",
+    "en": "Store the recovery codes somewhere safe. Then require verification for all administrators.",
+    "zh-CN": "把恢复码保存在安全的地方。之后可以要求所有管理员都启用验证。"
+   }
+  },
+  {
+   "kind": "screen",
+   "route": "/users",
+   "actions": [
+    {
+     "wait": 800
+    }
+   ],
+   "highlight": "[data-tour=user-new]",
+   "narration": {
+    "pt-BR": "Quem sai da empresa, desative. O histórico fica preservado e o acesso é cortado na hora.",
+    "en": "When someone leaves the company, deactivate them. The history is preserved and access is cut right away.",
+    "zh-CN": "有人离职时,直接停用账号。历史记录会保留,权限立刻收回。"
+   }
+  },
+  {
+   "kind": "tips",
+   "bullets": {
+    "pt-BR": [
+     "Dê a cada pessoa o menor papel que resolve",
+     "Desative, não apague, quem saiu",
+     "Só o dono desliga a exigência de 2FA"
+    ],
+    "en": [
+     "Give each person the smallest role that works",
+     "Deactivate, do not delete, people who leave",
+     "Only the owner can turn off the 2FA requirement"
+    ],
+    "zh-CN": [
+     "给每个人满足工作的最小角色",
+     "离职人员请停用,不要删除",
+     "只有所有者能关闭 2FA 强制要求"
+    ]
+   },
+   "narration": {
+    "pt-BR": "Dê a cada pessoa o menor papel que resolve o trabalho. Quem saiu da empresa, desative em vez de apagar. Dois minutos de segurança hoje evitam um grande problema depois.",
+    "en": "Give each person the smallest role that does the job. When someone leaves, deactivate instead of deleting. Two minutes of security today avoid a big problem later.",
+    "zh-CN": "给每个人满足工作所需的最小角色。离职的人请停用,而不是删除。今天花两分钟做好安全,可以避免日后的大麻烦。"
+   }
+  }
+ ]
+}

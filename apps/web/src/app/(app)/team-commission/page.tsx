@@ -56,7 +56,7 @@ export default function TeamCommissionPage() {
             {d.naoElegivel && <Stat label={t("notEligible")} value={d.naoElegivel.count} sub={fmt.money(d.naoElegivel.totalBase, true)} />}
           </div>
 
-          <div className="card overflow-x-auto">
+          <div className="card overflow-x-auto" data-tour="team-commission-table">
             <table className="w-full min-w-[820px] text-sm">
               <thead>
                 <tr className="border-b border-line/60 text-left text-[11px] uppercase tracking-wide text-muted">
@@ -88,7 +88,7 @@ export default function TeamCommissionPage() {
 
           {manager && (
             <div className="card p-4">
-              <h3 className="mb-2 font-display text-xl">{t("rules")}</h3>
+              <h3 className="mb-2 font-display text-xl" data-tour="team-commission-rules">{t("rules")}</h3>
               {teams.size === 0 ? <Empty>{t("noTeams")}</Empty> : (
                 <ul className="divide-y divide-line/40 text-sm">
                   {[...teams.values()].map((tm) => (

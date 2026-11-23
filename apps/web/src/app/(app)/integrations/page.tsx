@@ -67,7 +67,7 @@ function ApiKeys({ brandId }: { brandId: string }) {
     },
   });
   return (
-    <div className="card p-5">
+    <div className="card p-5" data-tour="api-keys">
       <div className="mb-4 flex items-center justify-between gap-2">
         <div>
           <h2 className="flex items-center gap-2 font-display text-2xl leading-none">
@@ -75,7 +75,7 @@ function ApiKeys({ brandId }: { brandId: string }) {
           </h2>
           <p className="mt-1 text-xs text-muted">{t("apiKeysDesc")}</p>
         </div>
-        <button className="btn-primary" onClick={() => setOpen(true)} disabled={!can("apikeys.manage")}>
+        <button className="btn-primary" data-tour="api-new-key" onClick={() => setOpen(true)} disabled={!can("apikeys.manage")}>
           <Plus size={15} /> {t("newKey")}
         </button>
       </div>
@@ -182,7 +182,7 @@ function WebhookInfo() {
   const t = useTranslations("integrations");
   const url = useWebhookUrl();
   return (
-    <div className="card p-5">
+    <div className="card p-5" data-tour="webhook-url">
       <h2 className="flex items-center gap-2 font-display text-2xl leading-none">
         <Webhook size={18} className="text-accent" /> {t("webhook")}
       </h2>
@@ -289,7 +289,7 @@ function ConnectionTest({ brandId }: { brandId: string }) {
     },
   });
   return (
-    <div className="card p-5">
+    <div className="card p-5" data-tour="api-test">
       <h2 className="font-display text-2xl leading-none">{t("test")}</h2>
       <p className="mb-3 mt-1 text-xs text-muted">{t("testDesc")}</p>
       <textarea className="input h-44 font-mono text-xs" value={text} onChange={(e) => setText(e.target.value)} spellCheck={false} />
@@ -329,7 +329,7 @@ function EventsLog({ brandId }: { brandId: string }) {
   const rows = q.data?.pages.flatMap((p) => p.items) ?? [];
   const color: Record<string, string> = { accepted: "bg-up/15 text-up", processed: "bg-up/15 text-up", duplicate: "bg-white/10 text-muted", rejected: "bg-down/15 text-down", failed: "bg-down/15 text-down" };
   return (
-    <div className="card overflow-hidden">
+    <div className="card overflow-hidden" data-tour="events-log">
       <div className="flex flex-wrap items-center justify-between gap-2 p-5 pb-3">
         <div>
           <h2 className="font-display text-2xl leading-none">{t("eventsLog")}</h2>

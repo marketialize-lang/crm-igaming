@@ -1,0 +1,62 @@
+WEBVTT
+
+1
+00:00:00.450 --> 00:00:01.837
+License and updates.
+
+2
+00:00:02.117 --> 00:00:07.493
+Install the license, see the version and update on your own, with backup and automatic rollback.
+
+3
+00:00:08.917 --> 00:00:13.567
+The license unlocks use on your server, and updates bring improvements and fixes.
+
+4
+00:00:13.847 --> 00:00:17.197
+Here you see the installed version and how long you can update.
+
+5
+00:00:18.617 --> 00:00:23.438
+Copy the installation ID and send it to the seller to receive your license file.
+
+6
+00:00:24.883 --> 00:00:27.614
+Upload the license file or paste its content.
+
+7
+00:00:27.894 --> 00:00:31.414
+Without a license, the system runs in demo or trial mode.
+
+8
+00:00:32.850 --> 00:00:38.013
+To update, download the package and run the update script on the server, pointing to the file.
+
+9
+00:00:39.450 --> 00:00:42.906
+The script backs up, applies, migrates, restarts and checks.
+
+10
+00:00:43.186 --> 00:00:45.383
+If it fails, it rolls back by itself.
+
+11
+00:00:45.663 --> 00:00:47.861
+You can undo later with the rollback option.
+
+12
+00:00:49.283 --> 00:00:54.361
+Since there is no seller support, plan the update for a quiet hour, with the backup at hand.
+
+13
+00:00:55.783 --> 00:00:58.706
+Run with dry-run first to only check the package.
+
+14
+00:00:58.986 --> 00:01:01.034
+And copy the backups off the server too.
+
+15
+00:01:01.314 --> 00:01:03.874
+Note the installed version before each update.
+

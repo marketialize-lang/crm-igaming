@@ -45,7 +45,7 @@ export function SecurityPanel() {
     <div className="space-y-5">
     {required && !enabled && <p className="rounded-xl border border-accent/50 bg-accent/10 px-4 py-3 text-sm text-[#ffd2b0]">{t("requiredBanner")}</p>}
     <div className="grid gap-5 xl:grid-cols-[1.2fr_1fr]">
-      <section className="card space-y-5 p-5">
+      <section className="card space-y-5 p-5" data-tour="security-2fa">
         <div className="flex items-start gap-3">
           <div className={cn("flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl", enabled ? "bg-emerald-500/15 text-emerald-300" : "bg-accent/15 text-accent")}>
             {enabled ? <ShieldCheck size={22} /> : <Smartphone size={22} />}

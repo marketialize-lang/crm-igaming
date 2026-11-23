@@ -1,0 +1,62 @@
+WEBVTT
+
+1
+00:00:00.450 --> 00:00:01.773
+Automation flows.
+
+2
+00:00:02.053 --> 00:00:05.807
+Build sequences that act on their own when a player changes status.
+
+3
+00:00:07.250 --> 00:00:11.495
+A flow is an automatic sequence: trigger, wait, condition and action.
+
+4
+00:00:11.775 --> 00:00:16.383
+It looks after the player at the right moment every day, with nobody having to remember.
+
+5
+00:00:17.817 --> 00:00:25.646
+To start fast, open the library and pick a ready-made template, like a reminder for players who registered and did not deposit.
+
+6
+00:00:27.083 --> 00:00:28.299
+Click Use this flow.
+
+7
+00:00:28.579 --> 00:00:33.273
+Then adjust the trigger, the waits and the condition, such as did they already deposit?
+
+8
+00:00:34.717 --> 00:00:38.237
+In each step, choose the channel: WhatsApp or the free channels.
+
+9
+00:00:38.517 --> 00:00:42.826
+Write the text in the three languages using the name and bonus variables.
+
+10
+00:00:44.250 --> 00:00:48.709
+Turn the flow on and follow how many players entered, received and deposited.
+
+11
+00:00:48.989 --> 00:00:50.610
+You can pause it at any time.
+
+12
+00:00:52.050 --> 00:00:58.535
+Pause or activate each flow whenever you want, and use pause all if you need to stop a brand's sending right away.
+
+13
+00:00:59.950 --> 00:01:04.046
+The system respects quiet hours and a daily message cap per person.
+
+14
+00:01:04.326 --> 00:01:06.545
+Start with one flow and measure for a week.
+
+15
+00:01:06.825 --> 00:01:10.921
+Too many messages tire the player: a few well-planned flows beat many.
+

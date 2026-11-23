@@ -37,7 +37,7 @@ export default function ChannelsPage() {
       <BrandTabs />
       <div className="inline-flex flex-wrap rounded-xl border border-line bg-panel p-0.5" role="tablist">
         {TABS.map(({ k, icon: Icon }) => (
-          <button key={k} role="tab" aria-selected={tab === k} onClick={() => setTab(k)} className={cn("flex items-center gap-2 rounded-lg px-4 py-1.5 text-sm", tab === k ? "bg-white text-black" : "text-muted hover:text-white")}>
+          <button key={k} role="tab" data-tour={`channels-tab-${k}`} aria-selected={tab === k} onClick={() => setTab(k)} className={cn("flex items-center gap-2 rounded-lg px-4 py-1.5 text-sm", tab === k ? "bg-white text-black" : "text-muted hover:text-white")}>
             <Icon size={14} /> {t(`tabs.${k}`)}
           </button>
         ))}
@@ -117,7 +117,7 @@ function EmailConfigCard({ brandId, cfg }: { brandId: string; cfg: ChannelsConfi
     onError: (x) => setTestMsg({ ok: false, text: errMsg(x) }),
   });
   return (
-    <div className="card space-y-4 p-5">
+    <div className="card space-y-4 p-5" data-tour="email-smtp">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
           <h2 className="flex items-center gap-2 font-display text-2xl leading-none">
@@ -443,7 +443,7 @@ function PushTab({ brandId, cfg }: { brandId: string; cfg: ChannelsConfig }) {
   const manage = can("settings.manage");
   return (
     <div className="grid gap-5 xl:grid-cols-2">
-      <div className="card space-y-4 p-5">
+      <div className="card space-y-4 p-5" data-tour="push-config">
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div>
             <h2 className="flex items-center gap-2 font-display text-2xl leading-none">
@@ -479,7 +479,7 @@ function PushTab({ brandId, cfg }: { brandId: string; cfg: ChannelsConfig }) {
         </div>
       </div>
 
-      <div className="card space-y-3 p-5">
+      <div className="card space-y-3 p-5" data-tour="sdk-install">
         <div className="flex flex-wrap items-start justify-between gap-2">
           <div>
             <h2 className="font-display text-2xl leading-none">{t("install")}</h2>

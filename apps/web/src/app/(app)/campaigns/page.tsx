@@ -50,7 +50,7 @@ export default function CampaignsPage() {
             <button className="btn-ghost" onClick={() => setCreatingBm(true)} disabled={!can("settings.manage")}>
               <Plus size={15} /> {t("newBm")}
             </button>
-            <button className="btn-primary" onClick={() => setCreating([])} disabled={!can("settings.manage")}>
+            <button className="btn-primary" data-tour="campaign-new" onClick={() => setCreating([])} disabled={!can("settings.manage")}>
               <Plus size={15} /> {t("new")}
             </button>
           </div>
@@ -68,7 +68,7 @@ export default function CampaignsPage() {
       {q.error && <QueryError error={q.error} />}
       {q.data && (
         <div className="grid gap-5 2xl:grid-cols-[1.25fr_1fr]">
-          <div className="card overflow-x-auto">
+          <div className="card overflow-x-auto" data-tour="campaign-list">
             <table className="w-full min-w-[760px] text-sm">
               <thead>
                 <tr className="border-b border-line/60 text-left text-[11px] uppercase tracking-wide text-muted">

@@ -1,0 +1,153 @@
+{
+ "id": "bm-broadcast",
+ "scenes": [
+  {
+   "kind": "title"
+  },
+  {
+   "kind": "screen",
+   "route": "/whatsapp",
+   "actions": [
+    {
+     "wait": 800
+    }
+   ],
+   "highlight": "[data-tour=wa-tab-bms]",
+   "narration": {
+    "pt-BR": "Para disparar em volume pelo WhatsApp oficial, você usa o Business Manager da sua própria conta. O CRM só organiza: a conta e o gasto são seus.",
+    "en": "To send at volume on official WhatsApp, you use the Business Manager of your own account. The CRM only organizes: the account and the spend are yours.",
+    "zh-CN": "要通过官方 WhatsApp 大规模发送,需要用您自己账号的 Business Manager。CRM 只负责编排,账号和费用都归您。"
+   }
+  },
+  {
+   "kind": "screen",
+   "route": "/whatsapp",
+   "actions": [
+    {
+     "wait": 800
+    },
+    {
+     "click": "[data-tour=wa-tab-bms]"
+    },
+    {
+     "wait": 1000
+    }
+   ],
+   "highlight": "[data-tour=bm-connect]",
+   "narration": {
+    "pt-BR": "No Meta Business, tenha um BM com uma conta do WhatsApp Business verificada. Aqui, conecte o BM com o token de acesso do sistema.",
+    "en": "In Meta Business, have a BM with a verified WhatsApp Business account. Here, connect the BM with the system access token.",
+    "zh-CN": "在 Meta Business 里准备好带有已验证 WhatsApp Business 账号的 BM。然后在这里用系统访问令牌连接它。"
+   }
+  },
+  {
+   "kind": "screen",
+   "route": "/whatsapp",
+   "actions": [
+    {
+     "wait": 800
+    },
+    {
+     "click": "[data-tour=wa-tab-bms]"
+    },
+    {
+     "wait": 1000
+    }
+   ],
+   "highlight": "[data-tour=bm-list]",
+   "narration": {
+    "pt-BR": "Depois de conectar, confira os números do BM e a qualidade de cada um.",
+    "en": "After connecting, check the BM's numbers and the quality of each one.",
+    "zh-CN": "连接后,检查 BM 下的号码以及各自的质量评级。"
+   }
+  },
+  {
+   "kind": "screen",
+   "route": "/whatsapp",
+   "actions": [
+    {
+     "wait": 800
+    },
+    {
+     "click": "[data-tour=wa-tab-templates]"
+    },
+    {
+     "wait": 1000
+    }
+   ],
+   "highlight": "[data-tour=wa-tab-templates]",
+   "narration": {
+    "pt-BR": "Cadastre os modelos de mensagem e espere a aprovação da Meta. Só modelo aprovado pode ser usado.",
+    "en": "Register your message templates and wait for Meta's approval. Only approved templates can be used.",
+    "zh-CN": "登记消息模板,等待 Meta 审核通过。只有通过审核的模板才能使用。"
+   }
+  },
+  {
+   "kind": "screen",
+   "route": "/campaigns",
+   "actions": [
+    {
+     "wait": 800
+    },
+    {
+     "click": "[data-tour=campaign-new]"
+    },
+    {
+     "wait": 1000
+    }
+   ],
+   "highlight": null,
+   "narration": {
+    "pt-BR": "Use o modelo aprovado numa campanha ou régua, e acompanhe qualidade e custo na mesma tela.",
+    "en": "Use the approved template in a campaign or flow, and follow quality and cost on the same screen.",
+    "zh-CN": "在营销活动或自动化流程中使用已通过的模板,并在同一页面跟踪质量和费用。"
+   }
+  },
+  {
+   "kind": "screen",
+   "route": "/whatsapp",
+   "actions": [
+    {
+     "wait": 800
+    },
+    {
+     "click": "[data-tour=wa-tab-accounts]"
+    },
+    {
+     "wait": 1000
+    }
+   ],
+   "highlight": "[data-tour=wa-tab-accounts]",
+   "narration": {
+    "pt-BR": "Na aba de números você acompanha cada conta conectada e o status dela. Lembre: o token e o segredo do app da Meta ficam no arquivo de ambiente do servidor.",
+    "en": "In the numbers tab you follow each connected account and its status. Remember: the Meta token and app secret live in the server's environment file.",
+    "zh-CN": "在「号码」标签页可以查看每个已连接的账号及其状态。请记住:Meta 的令牌和应用密钥要填在服务器的环境配置文件里。"
+   }
+  },
+  {
+   "kind": "tips",
+   "bullets": {
+    "pt-BR": [
+     "Opcional: sem WhatsApp, use os canais grátis",
+     "Número com qualidade baixa perde limite de envio",
+     "Envie só para quem aceitou receber"
+    ],
+    "en": [
+     "Optional: without WhatsApp, use the free channels",
+     "Low-quality numbers lose sending limits",
+     "Send only to players who opted in"
+    ],
+    "zh-CN": [
+     "可选步骤:不用 WhatsApp 就用免费渠道",
+     "质量低的号码会被降低发送额度",
+     "只发给同意接收的会员"
+    ]
+   },
+   "narration": {
+    "pt-BR": "Esta etapa é opcional. Números com qualidade baixa perdem limite de envio, então fale só com quem aceitou receber. Respeite as regras da Meta: sem opt-in, sem disparo.",
+    "en": "This step is optional. Low-quality numbers lose their sending limit, so message only players who opted in. Follow Meta's rules: no opt-in, no broadcast.",
+    "zh-CN": "这一步是可选的。质量低的号码会被降低发送额度,所以只联系同意接收的会员。遵守 Meta 的规则:没有同意接收,就不要群发。"
+   }
+  }
+ ]
+}

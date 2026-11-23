@@ -1,0 +1,62 @@
+WEBVTT
+
+1
+00:00:00.450 --> 00:00:02.242
+Broadcast BM (WhatsApp).
+
+2
+00:00:02.522 --> 00:00:05.957
+Connect your Business Manager and send Meta-approved templates.
+
+3
+00:00:07.383 --> 00:00:12.546
+To send at volume on official WhatsApp, you use the Business Manager of your own account.
+
+4
+00:00:12.826 --> 00:00:16.922
+The CRM only organizes: the account and the spend are yours.
+
+5
+00:00:18.350 --> 00:00:22.553
+In Meta Business, have a BM with a verified WhatsApp Business account.
+
+6
+00:00:22.833 --> 00:00:25.990
+Here, connect the BM with the system access token.
+
+7
+00:00:27.417 --> 00:00:31.235
+After connecting, check the BM's numbers and the quality of each one.
+
+8
+00:00:32.650 --> 00:00:36.042
+Register your message templates and wait for Meta's approval.
+
+9
+00:00:36.322 --> 00:00:38.327
+Only approved templates can be used.
+
+10
+00:00:39.750 --> 00:00:45.382
+Use the approved template in a campaign or flow, and follow quality and cost on the same screen.
+
+11
+00:00:46.817 --> 00:00:50.529
+In the numbers tab you follow each connected account and its status.
+
+12
+00:00:50.809 --> 00:00:55.182
+Remember: the Meta token and app secret live in the server's environment file.
+
+13
+00:00:56.617 --> 00:00:57.961
+This step is optional.
+
+14
+00:00:58.241 --> 00:01:03.233
+Low-quality numbers lose their sending limit, so message only players who opted in.
+
+15
+00:01:03.513 --> 00:01:06.627
+Follow Meta's rules: no opt-in, no broadcast.
+

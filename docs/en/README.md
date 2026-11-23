@@ -5,7 +5,9 @@
 | [EVENT-CONTRACT-V1.md](EVENT-CONTRACT-V1.md) | The platform developer: how to send events to the CRM (signature, fields, examples) |
 | [INSTALLATION.md](INSTALLATION.md) | The operator / sysadmin: installing on a VPS with Cloudflare Tunnel and R2 backups |
 | [UPDATING.md](UPDATING.md) | The operator / sysadmin: updating without support, with backup and automatic rollback |
-
+| [BM-BROADCAST.md](BM-BROADCAST.md) | The operator: broadcast on official WhatsApp via your own BM, with templates and cost estimate |
+| [FREE-CHANNELS.md](FREE-CHANNELS.md) | The operator: email, web push and pop-up (no per-message cost) |
+| [SITE-SDK.md](SITE-SDK.md) | The brand's developer: site script, player token, web push and pop-up |
 
 Code examples (PHP, Node.js, Python, Java, Go): [`../exemplos/`](../exemplos/).
 The Portuguese versions are the source of truth: [`../CONTRATO-DE-EVENTOS-V1.md`](../CONTRATO-DE-EVENTOS-V1.md), [`../INSTALACAO.md`](../INSTALACAO.md).

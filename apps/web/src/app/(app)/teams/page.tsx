@@ -33,7 +33,7 @@ export default function TeamsPage() {
         subtitle={t("subtitle")}
         actions={
           <>
-            <button className="btn-ghost" onClick={() => setCreating("conversion")} disabled={!manage}>
+            <button className="btn-ghost" data-tour="team-new" onClick={() => setCreating("conversion")} disabled={!manage}>
               <Plus size={15} /> {t("newTeam")}
             </button>
             <button className="btn-ghost" onClick={() => setTransfer(true)} disabled={!manage}>
@@ -77,7 +77,7 @@ function TeamCard({ team, onEdit }: { team: Team; onEdit: () => void }) {
   const showContacts = team.members.some((m) => m.contactedToday !== null);
 
   return (
-    <section className="card space-y-5 p-5">
+    <section className="card space-y-5 p-5" data-tour="team-card">
       <div className="flex items-start justify-between gap-3">
         <div className="flex items-center gap-3">
           <div className={cn("flex h-12 w-12 items-center justify-center rounded-2xl", team.kind === "conversion" ? "bg-accent/15 text-accent" : "bg-emerald-500/15 text-emerald-300")}>

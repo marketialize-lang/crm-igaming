@@ -114,7 +114,7 @@ function BrandSettingsPanel() {
 
       <div className="grid gap-5 xl:grid-cols-2">
         {/* regras de temperatura */}
-        <div className="card p-5 xl:row-span-2">
+        <div className="card p-5 xl:row-span-2" data-tour="temperature-rules">
           <h2 className="flex items-center gap-2 font-display text-2xl leading-none">
             <Thermometer size={18} className="text-accent" /> {t("temperatureRules")}
           </h2>
@@ -301,7 +301,7 @@ export default function SettingsPage() {
       <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
       <div className="inline-flex rounded-xl border border-line bg-panel p-0.5" role="tablist">
         {TABS.map((k) => (
-          <button key={k} role="tab" aria-selected={tab === k} onClick={() => choose(k)} className={cn("rounded-lg px-4 py-1.5 text-sm", tab === k ? "bg-white text-black" : "text-muted hover:text-white")}>
+          <button key={k} role="tab" data-tour={`settings-tab-${k}`} aria-selected={tab === k} onClick={() => choose(k)} className={cn("rounded-lg px-4 py-1.5 text-sm", tab === k ? "bg-white text-black" : "text-muted hover:text-white")}>
             {t(`tabs.${k}`)}
           </button>
         ))}

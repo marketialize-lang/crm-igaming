@@ -69,14 +69,14 @@ export function BmSection() {
     <div className="space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <p className="max-w-2xl text-sm text-muted">{t("intro")}</p>
-        <button className="btn-primary" onClick={() => setOpen(true)} disabled={!manage}>
+        <button className="btn-primary" data-tour="bm-connect" onClick={() => setOpen(true)} disabled={!manage}>
           <Plus size={15} /> {t("connect")}
         </button>
       </div>
       <ErrorBox msg={error} />
       {q.isLoading && <Skeleton className="h-40" />}
       {q.error && <QueryError error={q.error} />}
-      <div className="grid gap-4 md:grid-cols-2 2xl:grid-cols-3">
+      <div className="grid gap-4 md:grid-cols-2 2xl:grid-cols-3" data-tour="bm-list">
         {q.data?.map((b) => (
           <div key={b.id} className="card space-y-3 p-5">
             <div className="flex items-start justify-between gap-3">

@@ -1,0 +1,123 @@
+{
+ "id": "team-commission",
+ "scenes": [
+  {
+   "kind": "title"
+  },
+  {
+   "kind": "screen",
+   "route": "/teams",
+   "actions": [
+    {
+     "wait": 800
+    }
+   ],
+   "highlight": "[data-tour=team-card]",
+   "narration": {
+    "pt-BR": "Equipes organizam quem atende quem. A comissão da equipe mostra, no mês, quanto cada atendente ganha pela regra da própria equipe. Isso motiva a equipe e evita discussão no fechamento do mês.",
+    "en": "Teams organize who serves whom. Team commission shows, for the month, what each agent earns under their own team's rule. This motivates the team and avoids arguments at month end.",
+    "zh-CN": "团队决定谁负责哪些会员。团队提成则显示本月每位客服按所在团队规则能拿多少。这样既能激励团队,也能避免月底结算时的争议。"
+   }
+  },
+  {
+   "kind": "screen",
+   "route": "/teams",
+   "actions": [
+    {
+     "wait": 800
+    }
+   ],
+   "highlight": "[data-tour=team-new]",
+   "narration": {
+    "pt-BR": "Crie a equipe de Conversão, para quem ainda não depositou, e a de Manutenção, para quem já deposita.",
+    "en": "Create the Conversion team, for players who have not deposited, and the Maintenance team, for those who already do.",
+    "zh-CN": "创建转化组,负责尚未充值的会员;再创建维护组,负责已经在充值的会员。"
+   }
+  },
+  {
+   "kind": "screen",
+   "route": "/teams",
+   "actions": [
+    {
+     "wait": 800
+    }
+   ],
+   "highlight": "[data-tour=team-card]",
+   "narration": {
+    "pt-BR": "Adicione os atendentes e, se quiser, ligue a divisão automática dos jogadores.",
+    "en": "Add the agents and, if you want, turn on automatic player split.",
+    "zh-CN": "添加客服,需要的话开启会员自动分配。"
+   }
+  },
+  {
+   "kind": "screen",
+   "route": "/team-commission",
+   "actions": [
+    {
+     "wait": 800
+    }
+   ],
+   "highlight": "[data-tour=team-commission-rules]",
+   "narration": {
+    "pt-BR": "Defina a regra de cada equipe: por primeiro depósito, por valor depositado ou escalonada.",
+    "en": "Set each team's rule: per first deposit, per amount deposited or tiered.",
+    "zh-CN": "设置每个团队的提成规则:按首充、按充值金额或阶梯式。"
+   }
+  },
+  {
+   "kind": "screen",
+   "route": "/team-commission",
+   "actions": [
+    {
+     "wait": 800
+    }
+   ],
+   "highlight": "[data-tour=team-commission-table]",
+   "narration": {
+    "pt-BR": "Veja a prévia mensal por atendente. No fechamento, aprove os valores e libere o pagamento.",
+    "en": "See the monthly preview per agent. At close, approve the amounts and release payment.",
+    "zh-CN": "查看每位客服的月度预览。月底结算时审核金额并放行发放。"
+   }
+  },
+  {
+   "kind": "screen",
+   "route": "/team-commission",
+   "actions": [
+    {
+     "wait": 800
+    }
+   ],
+   "highlight": "[data-tour=team-commission-table]",
+   "narration": {
+    "pt-BR": "O atendente vê só a própria comissão. Quem tem permissão de aprovação vê todos e libera o pagamento.",
+    "en": "Agents see only their own commission. Whoever has approval permission sees everyone and releases payment.",
+    "zh-CN": "客服只能看到自己的提成。有审批权限的人可以看到所有人,并放行发放。"
+   }
+  },
+  {
+   "kind": "tips",
+   "bullets": {
+    "pt-BR": [
+     "A prévia usa os mesmos fatos dos extratos",
+     "Atendente vê só a própria comissão",
+     "Revise as regras antes do mês, não no meio"
+    ],
+    "en": [
+     "The preview uses the same facts as the statements",
+     "Agents see only their own commission",
+     "Review rules before the month, not mid-month"
+    ],
+    "zh-CN": [
+     "预览与佣金账单使用同样的数据",
+     "客服只能看到自己的提成",
+     "月初前检查规则,不要月中修改"
+    ]
+   },
+   "narration": {
+    "pt-BR": "Revise as regras antes de o mês começar, não no meio dele. Assim ninguém discute no fechamento. Regra clara e prévia visível motivam a equipe.",
+    "en": "Review the rules before the month starts, not in the middle. That way nobody argues at close. A clear rule and a visible preview motivate the team.",
+    "zh-CN": "请在月初之前检查规则,不要在月中改动。这样结算时就不会有争议。规则清晰、预览可见,团队才有动力。"
+   }
+  }
+ ]
+}

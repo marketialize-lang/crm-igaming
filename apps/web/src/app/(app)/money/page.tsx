@@ -18,7 +18,7 @@ export default function MoneyPage() {
       <PageTitle title={t("titleA")} accent={t("titleB")} subtitle={t("subtitle")} />
       <div className="mb-5 flex gap-1 overflow-x-auto border-b border-line/60">
         {TABS.map((k) => (
-          <button key={k} onClick={() => setTab(k)} className={cn("whitespace-nowrap border-b-2 px-4 py-2.5 text-sm font-medium transition", tab === k ? "border-accent text-accent" : "border-transparent text-muted hover:text-white")}>
+          <button key={k} data-tour={`money-tab-${k}`} onClick={() => setTab(k)} className={cn("whitespace-nowrap border-b-2 px-4 py-2.5 text-sm font-medium transition", tab === k ? "border-accent text-accent" : "border-transparent text-muted hover:text-white")}>
             {t(`tabs.${k}`)}
           </button>
         ))}

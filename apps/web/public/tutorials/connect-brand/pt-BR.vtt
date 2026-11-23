@@ -1,0 +1,70 @@
+WEBVTT
+
+1
+00:00:00.450 --> 00:00:02.519
+Conectar a casa (API e webhook).
+
+2
+00:00:02.799 --> 00:00:06.447
+Gerar a chave, enviar eventos assinados e conferir que chegaram.
+
+3
+00:00:07.883 --> 00:00:11.339
+Sem conexão, o CRM não recebe cadastro nem depósito.
+
+4
+00:00:11.619 --> 00:00:16.590
+A plataforma da casa envia eventos assinados para o seu servidor, e isso alimenta tudo.
+
+5
+00:00:18.017 --> 00:00:20.683
+Escolha a casa no topo e clique em Nova chave.
+
+6
+00:00:20.963 --> 00:00:24.441
+Dê um nome, por exemplo Plataforma, e limite os IPs se quiser.
+
+7
+00:00:25.883 --> 00:00:29.083
+Copie a chave pública, o segredo e o endereço do webhook.
+
+8
+00:00:29.363 --> 00:00:33.097
+O segredo aparece uma única vez, então guarde em lugar seguro.
+
+9
+00:00:34.517 --> 00:00:38.570
+Entregue essas três informações e o contrato de eventos ao programador.
+
+10
+00:00:38.850 --> 00:00:41.431
+Você pode enviar um evento de teste daqui.
+
+11
+00:00:42.850 --> 00:00:44.343
+Aqui chegam os eventos.
+
+12
+00:00:44.623 --> 00:00:49.338
+Se algum for recusado, confira o relógio do servidor da plataforma e a assinatura.
+
+13
+00:00:50.783 --> 00:00:56.053
+Na lista de chaves você vê quais estão ativas e pode revogar uma sem afetar as outras.
+
+14
+00:00:56.333 --> 00:00:58.231
+Por isso, uma chave por sistema.
+
+15
+00:00:59.650 --> 00:01:01.399
+Gere uma chave por sistema.
+
+16
+00:01:01.679 --> 00:01:05.989
+Evento repetido não duplica, porque cada identificador entra uma vez só.
+
+17
+00:01:06.269 --> 00:01:10.770
+Quando o primeiro evento chegar, o indicador ao vivo confirma que está tudo certo.
+
