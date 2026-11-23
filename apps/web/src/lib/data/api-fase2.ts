@@ -135,7 +135,7 @@ async function fullJourney(id: string, users?: UserLite[]): Promise<Journey> {
 }
 
 // ---------------------------------------------------------------- campanhas
-const C_STATUS: Record<string, Campaign["status"]> = { rascunho: "draft", agendada: "scheduled", enviando: "running", concluida: "done", cancelada: "cancelled" };
+const C_STATUS: Record<string, Campaign["status"]> = { rascunho: "draft", agendada: "scheduled", enviando: "running", pausada: "paused", concluida: "done", cancelada: "cancelled" };
 interface ApiCampaign { id: string; brandId: string; name: string; status: string; filters: { temperature?: Temperature[]; source?: string }; message: { templateId?: string | null; bonusId?: string | null }; controlPct: number; scheduledFor: string | null; startedAt: string | null; createdAt: string }
 interface ApiReport {
   windowDays: number;
@@ -148,7 +148,7 @@ interface ApiReport {
 async function toCampaign(c: ApiCampaign): Promise<Campaign> {
   const status = C_STATUS[c.status] ?? "draft";
   let report: Campaign["report"] = null;
-  if (status === "running" || status === "done") {
+  if (status === "running" || status === "paused" || status === "done") {
     const r = await req<ApiReport>("GET", `/campaigns/${c.id}/report?days=7`).catch(() => null);
     if (r)
       report = {
@@ -291,9 +291,10 @@ export const fase2Api: F2 = {
     const c = await req<ApiCampaign>("POST", `/brands/${input.brandId}/campaigns`, {
       name: input.name,
       filters: { temperature: input.temperatures, ...(input.source ? { source: input.source } : {}) },
-      message: { body: tpl.bodies, templateId: tpl.id, bonusId: input.bonusId, linkUrl: input.linkUrl ?? null },
+      message: { body: tpl.bodies, templateId: tpl.id, bonusId: input.bonusId, linkUrl: input.linkUrl ?? null, ...(input.multi ?? {}) },
       controlPct: input.controlPct,
       scheduledFor: input.scheduledAt,
+      ...(input.smart ? { smart: input.smart } : {}),
     });
     const sent = await req<ApiCampaign>("POST", `/campaigns/${c.id}/send`);
     return toCampaign(sent);

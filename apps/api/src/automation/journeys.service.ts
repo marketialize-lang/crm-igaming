@@ -9,8 +9,11 @@ import { CurrentUser, RequirePermission, type AuthedRequest } from "../auth/perm
 import { badRequest, iso, notFound, parseBody } from "../common/http.js";
 import { now as clockNow } from "../common/clock.js";
 import { OutboundService } from "./outbound.service.js";
+import { ChannelsService } from "../channels/channels.service.js";
 import { TeamsService } from "./teams.service.js";
 import { journeyDefinitionSchema, type Condition, type JourneyDefinition, type Step, type TriggerType } from "./journey-def.js";
+import { CostService, costSettingsOf } from "../whatsapp/cost.service.js";
+import { clipToFreeWindow } from "@crm/shared";
 import { JOURNEY_LIBRARY } from "./journey-library.js";
 import type { ProcessOutcome } from "../engine/processor.service.js";
 import type { RecomputeResult } from "../engine/stats.service.js";
@@ -62,7 +65,9 @@ export class JourneysService {
     private readonly audit: AuditService,
     private readonly brands: BrandsService,
     private readonly outbound: OutboundService,
+    private readonly costs: CostService,
     private readonly teams: TeamsService,
+    private readonly channels: ChannelsService,
   ) {}
 
   // ------------------------------------------------------------------ cadastro e versoes
@@ -130,6 +135,7 @@ export class JourneysService {
 
   private async assertBonuses(tx: Tx, brandId: string, def: JourneyDefinition) {
     for (const s of def.steps) {
+      if (s.type === "mensagem" && s.emailTemplateId) await this.channels.assertTemplate(tx, brandId, s.emailTemplateId);
       if (s.type === "mensagem" && s.bonusId) {
         const bo = await one(tx, sql`select 1 from bonus_catalog where id = ${s.bonusId} and brand_id = ${brandId} and active`);
         if (!bo) throw badRequest("bonus invalido ou inativo para esta casa");
@@ -311,7 +317,12 @@ export class JourneysService {
         const step = def.steps[i] as Step | undefined;
         if (!step) return this.finish(tx, run.id, "concluida", null, now, i);
         if (step.type === "esperar") {
-          const at = new Date(now.getTime() + step.minutes * 60_000);
+          let at = new Date(now.getTime() + step.minutes * 60_000);
+          // "Priorizar janelas gratis" (boas-vindas / 1o deposito): a oferta cai antes da janela de 72h fechar.
+          if (def.smart?.prioritizeFreeWindows && (def.trigger.type === "cadastro" || def.trigger.type === "primeiro_deposito") && p.phone_hash) {
+            const l = await this.costs.load(tx, { brandId: run.brand_id, phoneHash: p.phone_hash, category: "marketing", isTemplate: true, now, accountId: null, cs: costSettingsOf(settings) });
+            at = clipToFreeWindow(at, l.ctx);
+          }
           await tx.execute(sql`update journey_runs set status = 'aguardando', step_index = ${i + 1}, next_at = ${at}, updated_at = ${now} where id = ${run.id}`);
           return;
         }
@@ -319,13 +330,23 @@ export class JourneysService {
           if (!(await this.check(tx, step.check, run, p, now))) return this.finish(tx, run.id, "saiu", `condicao:${step.check.type}`, now, i);
         } else if (step.type === "mensagem") {
           const pending = def.trigger.type === "deposito_iniciado";
-          await this.outbound.queueMessage(tx, {
+          // "So marketing com retorno esperado": oferta paga a quem nao compensa e suprimida (informativas e utilidade nunca).
+          const gate = def.smart?.onlyExpectedReturn?.enabled && !pending && !step.informational && p.phone_hash
+            ? await this.costs.returnGate(tx, { brandId: run.brand_id, tenantId, p, smart: def.smart, settings, now, category: "marketing" })
+            : null;
+          const common = {
             tenantId, brandId: run.brand_id, settings, playerId: p.id, body: step.body, bonusId: step.bonusId ?? null, linkUrl: step.linkUrl ?? null,
-            templateId: step.templateId ?? null, sourceType: "journey", sourceId: run.journey_id, runId: run.id,
-            category: pending || step.informational ? "utility" : "marketing", informational: !!step.informational,
+            sourceType: "journey" as const, sourceId: run.journey_id, runId: run.id,
+            category: (pending || step.informational ? "utility" : "marketing") as "utility" | "marketing", informational: !!step.informational,
             // Deposito pendente: vale 30 min e nao e adiado pelo silencio (passou, perdeu o sentido).
             deferrable: !pending, expiresInMinutes: pending ? 30 : undefined, now,
-          });
+          };
+          const extra = gate?.block ? { extraSuppression: "sem_retorno_esperado" as const } : {};
+          // Multicanal: primeiro canal disponivel da lista (ex.: Web Push -> E-mail -> WhatsApp BM pago); sem lista, so WhatsApp como antes.
+          const queued = step.channels?.length
+            ? await this.channels.queueMulti(tx, { ...common, channels: step.channels, freeOnly: step.freeOnly, subject: step.subject, emailTemplateId: step.emailTemplateId ?? null, wa: { ...extra, templateId: step.templateId ?? null } })
+            : await this.outbound.queueMessage(tx, { ...extra, ...common, templateId: step.templateId ?? null });
+          if (gate?.block && queued.reason === "sem_retorno_esperado") await this.costs.recordSkipped(tx, { tenantId, brandId: run.brand_id, campaignId: null, messageId: queued.messageId, country: p.country ?? null, gate });
         } else if (step.type === "tarefa") {
           await tx.execute(sql`
             insert into player_tasks (tenant_id, brand_id, player_id, title, due_at, assignee_id, source_type, source_id, created_at)

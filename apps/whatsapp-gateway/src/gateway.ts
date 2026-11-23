@@ -81,6 +81,11 @@ export class Gateway {
       await this.status(req, "blocked", { reason: "invalid_request", errorDetail: detail });
       return { kind: "blocked", reason: "invalid_request", detail };
     }
+    // notBefore (ritmo das campanhas por BM): adia sem reservar o requestId nem gastar limite; as regras rodam so na hora de enviar.
+    if (req.notBefore) {
+      const nb = new Date(req.notBefore);
+      if (nb.getTime() > this.now().getTime()) return { kind: "defer", until: nb, reason: "quiet_hours" };
+    }
     const { store } = this.d;
     if (!(await store.claimRequest(req.requestId))) return { kind: "duplicate" };
     let plan: SendPlan | { outcome: SendOutcome };
@@ -365,6 +370,7 @@ export class Gateway {
         status: e.status,
         ...(e.errorCode ? { errorCode: e.errorCode } : {}),
         ...(e.errorDetail ? { errorDetail: e.errorDetail } : {}),
+        ...(e.pricing ? { pricing: e.pricing } : {}),
         ...(ref.campaignId ? { campaignId: ref.campaignId } : {}),
         ...(ref.journeyRunId ? { journeyRunId: ref.journeyRunId } : {}),
       });
@@ -399,6 +405,7 @@ export class Gateway {
         replyToRequestId: replyRef?.requestId ?? null,
         isOptOut: Boolean(optOutKw),
         isOptIn: Boolean(optInKw),
+        ...(e.referral ? { referral: e.referral } : {}),
       });
       // Pedido de volta NAO reativa sozinho: a API registra o novo consentimento e manda contact.optin.
       if (optInKw) await this.d.emit({ type: "contact.opt_in_request", eventId: `optin:${e.providerMessageId}`, at: e.at.toISOString(), tenantId: account.tenantId, brandId: account.brandId, phone: e.fromPhone, accountId: account.id, keyword: optInKw });
@@ -421,6 +428,11 @@ export class Gateway {
           await this.d.emit({ type: "brand.marketing_paused", eventId: randomUUID(), at: at.toISOString(), tenantId: account.tenantId, brandId: account.brandId, reason, accountId: account.id });
         }
       }
+      return;
+    }
+    if (e.type === "template") {
+      // Webhook message_template_status_update: a API acha o modelo por WABA + nome + idioma.
+      await this.d.emit({ type: "bm.template_status", eventId: `tplst:${e.wabaId}:${e.name}:${e.language}:${e.status}:${at.getTime()}`, at: at.toISOString(), tenantId: account.tenantId, brandId: account.brandId, wabaId: e.wabaId, name: e.name, language: e.language, metaTemplateId: e.metaTemplateId, status: e.status, reason: e.reason });
       return;
     }
     if (e.type === "qr") {
@@ -496,6 +508,51 @@ export class Gateway {
       case "contact.optin":
         await store.clearOptOut(cmd.tenantId, this.d.personKey(cmd.tenantId, cmd.phone));
         return;
+      case "bm.sync": {
+        // BM de disparo: valida o token e lista numeros/modelos. O gateway nao guarda a BM (a API e a fonte da verdade).
+        const base = { eventId: randomUUID(), at, tenantId: cmd.tenantId, brandId: cmd.brandId, bmId: cmd.bmId };
+        const p = this.d.providers.get(cmd.simulated ? "simulated" : "cloud");
+        if (!p?.bmSync) {
+          await this.d.emit({ type: "bm.synced", ...base, ok: false, error: "provedor da Cloud API nao instalado neste gateway", errorCode: "no_provider", name: null, phoneNumbers: [], templates: null });
+          return;
+        }
+        try {
+          const r = await p.bmSync({ wabaId: cmd.wabaId, accessTokenEnc: cmd.accessTokenEnc, apiVersion: cmd.apiVersion });
+          await this.d.emit({ type: "bm.synced", ...base, ok: true, name: r.name, phoneNumbers: r.phoneNumbers, templates: r.templates });
+        } catch (e) {
+          const pe = e as ProviderError;
+          // Erro transitorio (rede, 5xx, limite): deixa a fila tentar de novo. Token invalido/sem permissao: informa a API (sem segredo).
+          if (pe instanceof ProviderError && pe.retryable) throw e;
+          await this.d.emit({ type: "bm.synced", ...base, ok: false, error: String(pe.message).slice(0, 300), errorCode: pe.code ?? "error", name: null, phoneNumbers: [], templates: null });
+        }
+        return;
+      }
+      case "bm.template.create": {
+        const base = { eventId: randomUUID(), at, tenantId: cmd.tenantId, brandId: cmd.brandId, bmId: cmd.bmId, templateId: cmd.templateId };
+        const p = this.d.providers.get(cmd.simulated ? "simulated" : "cloud");
+        if (!p?.bmCreateTemplate) {
+          await this.d.emit({ type: "bm.template_submitted", ...base, ok: false, error: "provedor da Cloud API nao instalado neste gateway", errorCode: "no_provider" });
+          return;
+        }
+        try {
+          const r = await p.bmCreateTemplate({ wabaId: cmd.wabaId, accessTokenEnc: cmd.accessTokenEnc, apiVersion: cmd.apiVersion }, { name: cmd.name, language: cmd.language, category: cmd.category, components: cmd.components });
+          await this.d.emit({ type: "bm.template_submitted", ...base, ok: true, metaTemplateId: r.metaTemplateId, status: r.status });
+          if (cmd.simulated) {
+            // BM de demonstracao: imita o webhook message_template_status_update da Meta (aprovacao alguns segundos depois do envio).
+            const ev = { type: "bm.template_status" as const, tenantId: cmd.tenantId, brandId: cmd.brandId, wabaId: cmd.wabaId, name: cmd.name, language: cmd.language, metaTemplateId: r.metaTemplateId, status: "APPROVED", reason: null };
+            const h = setTimeout(() => {
+              const at2 = new Date();
+              this.d.emit({ ...ev, eventId: `tplst:${cmd.wabaId}:${cmd.name}:${cmd.language}:sim:${at2.getTime()}`, at: at2.toISOString() }).catch(() => {});
+            }, 3000);
+            h.unref?.();
+          }
+        } catch (e) {
+          const pe = e as ProviderError;
+          if (pe instanceof ProviderError && pe.retryable) throw e;
+          await this.d.emit({ type: "bm.template_submitted", ...base, ok: false, error: String(pe.message).slice(0, 500), errorCode: pe.code ?? "error" });
+        }
+        return;
+      }
       case "templates.sync": {
         const a = await store.getAccount(cmd.accountId);
         const p = a ? this.d.providers.get(a.provider) : undefined;

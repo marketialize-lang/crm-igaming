@@ -35,7 +35,8 @@
     "queue": "今日待办",
     "money": "资金",
     "reports": "日报",
-    "teamCommission": "提成"
+    "teamCommission": "提成",
+    "channels": "渠道"
   },
   "login": {
     "titleA": "登录",
@@ -557,7 +558,10 @@
     "subtitle": "各站点的号码、消息模板和号码健康度",
     "tabs": {
       "accounts": "号码",
-      "templates": "消息模板"
+      "templates": "消息模板",
+      "bms": "群发商务管理平台 (BM)",
+      "economy": "节省",
+      "wallet": "钱包"
     },
     "accountsIntro": "为每个站点连接号码。保护规则（退订、免打扰时段、每人每日上限）对所有号码生效，无法关闭。",
     "connect": "连接号码",
@@ -797,7 +801,8 @@
       "message": "请填写每条消息的内容（至少一种语言）。",
       "temperature": "请选择触发的热度。",
       "pending": "待支付订单：最多 1 条消息且不送彩金。",
-      "vars": "有消息使用了 '{bonus}' 或 '{link}'，但未设置彩金/链接。"
+      "vars": "有消息使用了 '{bonus}' 或 '{link}'，但未设置彩金/链接。",
+      "freeOnly": "仅免费渠道：请包含邮件、网页通知或弹窗。"
     },
     "pause": {
       "button": "全部暂停 · {brand}",
@@ -823,7 +828,8 @@
       "scheduled": "已排期",
       "running": "发送中",
       "done": "已完成",
-      "cancelled": "已取消"
+      "cancelled": "已取消",
+      "paused": "已暂停"
     },
     "kpi": {
       "campaigns": "营销活动",
@@ -894,13 +900,15 @@
         "name": "请填写活动名称。",
         "audience": "请至少选择一列。",
         "template": "请选择消息模板。",
-        "when": "请选择未来的时间。"
+        "when": "请选择未来的时间。",
+        "freeOnly": "仅免费渠道：请包含邮件、网页通知或弹窗。"
       },
       "link": "优惠链接",
       "linkHint": "可选。替换 '{link}' 为可追踪链接（点击计入报告）。",
       "missingVars": "模板使用了 {vars}，但尚未设置对应内容：消息会出现空白。请选择彩金 / 填写链接。"
     },
-    "pp": "{v} 个百分点"
+    "pp": "{v} 个百分点",
+    "newBm": "通过 BM 新建群发"
   },
   "inbox": {
     "titleA": "对话",
@@ -1767,6 +1775,535 @@
       "atendente": "客服",
       "organico": "自然充值",
       "nao_elegivel": "不符合条件"
+    }
+  },
+  "bm": {
+    "intro": "连接您自己的 WhatsApp 商务账号的商务管理平台 (BM)，使用 Meta 审核通过的号码和模板进行大规模群发。令牌加密保存，不会再次显示。",
+    "connect": "连接 BM",
+    "status": {
+      "connected": "已连接",
+      "connecting": "连接中",
+      "error": "异常"
+    },
+    "demoTag": "演示",
+    "lastSync": "上次同步",
+    "numbersCount": "{n} 个号码",
+    "templatesCount": "{n} 个模板",
+    "openPanel": "打开面板",
+    "resync": "重新同步",
+    "remove": "移除",
+    "removeConfirm": "确定移除 BM「{name}」？其号码和模板将不再显示在 CRM 中。",
+    "empty": "尚未连接任何 BM。",
+    "brand": "品牌",
+    "name": "BM 名称",
+    "namePh": "例如：主 BM",
+    "wabaHint": "仅数字。位于商务管理平台 > WhatsApp 账号。",
+    "token": "访问令牌",
+    "tokenHint": "系统用户令牌。仅提交一次，之后不再显示。",
+    "demo": "演示 BM",
+    "demoHint": "模拟：不会发送真实消息，也无需令牌。",
+    "connectSubmit": "连接",
+    "back": "返回",
+    "tabs": {
+      "dashboard": "面板",
+      "templates": "模板"
+    },
+    "level": {
+      "critical": "严重",
+      "warning": "警告",
+      "info": "提示"
+    },
+    "totals": {
+      "numbers": "健康号码",
+      "healthySub": "已连接且质量为绿/黄",
+      "sent": "今日已发送",
+      "ofCapacity": "容量 {n}",
+      "remaining": "今日剩余",
+      "remainingSub": "健康号码合计",
+      "templates": "已通过模板",
+      "templatesSub": "审核中 {p} · 已拒绝 {r}"
+    },
+    "num": {
+      "number": "号码",
+      "quality": "质量",
+      "tier": "等级",
+      "sentToday": "今日已发 / 上限",
+      "healthy": "健康",
+      "yes": "是",
+      "no": "否",
+      "empty": "尚未导入号码，请重新同步 BM。"
+    },
+    "quality": {
+      "GREEN": "绿色",
+      "YELLOW": "黄色",
+      "RED": "红色",
+      "UNKNOWN": "未知"
+    },
+    "campaignsTitle": "进行中的群发",
+    "campaignsEmpty": "此 BM 暂无进行中的群发。",
+    "pausedReason": "暂停原因",
+    "cstatus": {
+      "rascunho": "草稿",
+      "agendada": "已排期",
+      "enviando": "发送中",
+      "pausada": "已暂停",
+      "concluida": "已完成",
+      "cancelada": "已取消"
+    },
+    "campaign": {
+      "status": {
+        "rascunho": "草稿",
+        "agendada": "已排期",
+        "enviando": "发送中",
+        "pausada": "已暂停",
+        "concluida": "已完成",
+        "cancelada": "已取消"
+      },
+      "listTitle": "BM 群发",
+      "pausedReason": "暂停原因",
+      "noReason": "未记录原因",
+      "estimated": "预估：{n} 条消息共 {total}",
+      "needEstimate": "发送前请先计算成本预估。",
+      "missingRates": "缺少价格：{c}",
+      "estimate": "预估成本",
+      "send": "群发",
+      "pause": "暂停",
+      "resume": "继续",
+      "title": "通过 BM 新建群发",
+      "name": "群发名称",
+      "namePh": "例如：7 天唤醒",
+      "brand": "品牌",
+      "bm": "商务管理平台 (BM)",
+      "pickBm": "选择 BM",
+      "numbers": "号码（仅健康号码）",
+      "remaining": "今日剩余 {n}",
+      "noHealthy": "此 BM 没有健康号码，群发无法发出。",
+      "onlyHealthy": "红色、受限或断开的号码不会显示。",
+      "template": "已通过模板",
+      "pickTemplate": "选择模板",
+      "speed": "最大速度（条/秒）",
+      "speedHint": "1 到 80，所有号码合计。",
+      "audience": "受众",
+      "anySource": "任意来源",
+      "audienceSize": "约 {n} 名玩家",
+      "bonus": "奖金（可选）",
+      "noBonus": "无奖金",
+      "link": "链接（可选）",
+      "control": "对照组",
+      "estimateTitle": "成本预估",
+      "estimateRequired": "请点击「预估成本」。之后才能群发，任何修改都需重新预估。",
+      "upperBound": "此为上限：发送时被抑制的消息不计费。",
+      "est": {
+        "audience": "受众",
+        "control": "对照组",
+        "billable": "计费消息",
+        "today": "今日容量",
+        "days": "所需天数",
+        "minutes": "最大速度所需分钟"
+      },
+      "noRate": "无价格",
+      "errors": {
+        "name": "请填写群发名称。",
+        "bm": "请选择 BM。",
+        "numbers": "请至少选择一个号码。",
+        "template": "请选择已通过的模板。",
+        "audience": "请至少选择一个受众列。",
+        "freeOnly": "仅免费渠道：请包含邮件、网页通知或弹窗。",
+        "channelBody": "请填写免费渠道文本（或选择邮件模板）。"
+      }
+    },
+    "pricing": {
+      "title": "价格表",
+      "hint": "按类别和国家设置每条消息价格（「*」适用于未单独定价的国家）。用于成本预估；未设置则无法群发。",
+      "currency": "币种",
+      "marketing": "营销",
+      "utility": "实用",
+      "country": "国家",
+      "rate": "每条价格",
+      "ratePh": "每条价格",
+      "removeRow": "删除行",
+      "errCurrency": "请输入 3 位币种代码（如 USD、BRL）。",
+      "errRow": "每行需要国家（BR、PH… 或 *）和 0 到 100 之间的价格。",
+      "saved": "价格表已保存，草稿群发的预估已失效。",
+      "addRow": "添加行",
+      "save": "保存价格",
+      "defaultTitle": "Meta 默认价格表",
+      "defaultNotice": "已自动填入 Meta 默认价格表（2026/10/1，美元）。请核对 Meta 官方价格表。",
+      "defaultHint": "调整数值并保存即可使用您自己的价格表。"
+    },
+    "tpl": {
+      "intro": "模板需先通过 Meta 审核才能群发。在此创建并跟踪状态。",
+      "sync": "同步状态",
+      "new": "新建模板",
+      "name": "名称",
+      "category": "类别",
+      "language": "语言",
+      "status": "状态",
+      "reason": "原因",
+      "cat": {
+        "MARKETING": "营销",
+        "UTILITY": "实用"
+      },
+      "lang": {
+        "pt_BR": "葡萄牙语 (巴西)",
+        "en": "英语",
+        "zh_CN": "简体中文"
+      },
+      "st": {
+        "pending": "审核中",
+        "approved": "已通过",
+        "rejected": "已拒绝",
+        "paused": "已被暂停",
+        "disabled": "已停用"
+      },
+      "empty": "暂无模板。",
+      "nameRule": "名称仅限小写字母、数字和下划线（最多 120）。",
+      "bodyRequired": "请填写消息正文。",
+      "body": "消息正文",
+      "bodyHint": "使用花括号变量，如 '{nome}'。提交给 Meta 时会转为 '{{1}}'、'{{2}}'…",
+      "bodyPh": "你好 '{nome}'，你的 '{bonus}' 奖金正等着你！",
+      "examplesHint": "Meta 要求为每个变量提供示例。",
+      "approvalNote": "提交后模板为「审核中」，直到 Meta 通过或拒绝（原因会显示在列表中）。",
+      "preview": "预览",
+      "submit": "提交审核"
+    },
+    "progress": {
+      "sent": "已发送",
+      "delivered": "已送达",
+      "read": "已读",
+      "failed": "失败",
+      "queued": "排队中",
+      "expired": "已过期",
+      "suppressed": "已抑制",
+      "eta": "预计完成",
+      "etaSoon": "不到 1 分钟",
+      "etaMin": "{n} 分钟",
+      "etaHours": "{n} 小时",
+      "etaDays": "{n} 天",
+      "noEta": "暂无预估",
+      "done": "已完成",
+      "paused": "已暂停"
+    }
+  },
+  "eco": {
+    "intro": "控制 WhatsApp 的费用：用好 Meta 的免费窗口，暂缓会产生费用的消息，并查看节省的金额。",
+    "brand": "品牌",
+    "noBrand": "没有可用的品牌。",
+    "smart": {
+      "title": "智能发送",
+      "free": "优先使用免费窗口",
+      "freeHint": "已开启免费窗口（24小时客服窗口或72小时广告窗口）的玩家优先收到消息，其余玩家随后发送。",
+      "freeHintJourney": "注册和首充时，如果玩家有免费窗口，消息会等待该窗口。",
+      "ret": "仅发送有预期回报的营销消息",
+      "retHint": "付费营销消息只有在玩家的预期价值（风险收入或平均客单价）高于成本乘以系数时才会发送。免费消息始终发送。",
+      "factor": "系数",
+      "factorHint": "预期价值需高于成本的 {f} 倍"
+    },
+    "freeOnly": {
+      "title": "仅限免费窗口",
+      "on": "已开启",
+      "off": "已关闭",
+      "toggle": "只在免费窗口内发送",
+      "explain1": "开启后：只有当玩家已开启窗口时系统才会发送消息，即玩家主动给你发过消息（客服窗口，24小时），或来自广告并已得到回复（免费，72小时）。",
+      "explain2": "其余消息不会立即发送：它们会等待窗口开启，玩家互动后自动发出。",
+      "explain3": "如果在队列有效期内窗口一直没有开启，消息将过期且不发送，不产生任何费用。",
+      "allowance": "每个号码的每月额度",
+      "allowanceHint": "每个号码每月的免费客服回复数（默认 1,000）。达到 80% 和 100% 时会提醒。",
+      "ttl": "队列有效期（天）",
+      "ttlHint": "消息等待窗口多久后过期（1 到 60 天）。",
+      "saved": "已保存。",
+      "errors": {
+        "allowance": "额度必须是 1 到 100,000 之间的整数。",
+        "ttl": "有效期必须为 1 到 60 天。"
+      }
+    },
+    "bot": {
+      "title": "首次回复机器人",
+      "on": "已开启",
+      "off": "已关闭",
+      "toggle": "自动回复第一条消息",
+      "explain": "玩家第一次发消息时，机器人会发送一条客服提示（不含优惠）。这会开启窗口，让等待中的消息得以发出。",
+      "lang": {
+        "pt-BR": "葡萄牙语文本",
+        "en": "英语文本",
+        "zh-CN": "中文文本"
+      },
+      "hint": "机器人会使用玩家的语言。可以用 '{nome}' 表示玩家姓名。",
+      "saved": "已保存。",
+      "errors": {
+        "empty": "请填写全部 3 种语言的文本。"
+      }
+    },
+    "report": {
+      "title": "节省报告",
+      "days": "{n} 天",
+      "free": "免费发送",
+      "freeSub": "占已发送总数的 {p}%",
+      "paid": "付费发送",
+      "paidSub": "共发送 {n} 条",
+      "awaiting": "等待窗口",
+      "awaitingSub": "已有 {n} 条从队列放出",
+      "expired": "无窗口已过期",
+      "expiredSub": "未发送，无费用",
+      "allowanceTitle": "各号码已用客服额度（本月）",
+      "allowanceSub": "额度：每个号码 {n}",
+      "number": "号码",
+      "used": "已用",
+      "remaining": "剩余",
+      "noNumbers": "该品牌没有已连接的号码。"
+    },
+    "cost": {
+      "title": "费用",
+      "estimated": "预估",
+      "expected": "预期",
+      "actual": "实际",
+      "freeMsgs": "免费消息",
+      "paidMsgs": "付费消息",
+      "priced": "已有 Meta 实际费用",
+      "savings": "总节省",
+      "byFree": "来自免费窗口",
+      "byReturn": "来自无预期回报（{n} 条未发送）",
+      "mismatch": "有 {n} 条消息的计费类别与预期不同。"
+    },
+    "windows": {
+      "title": "WhatsApp 窗口",
+      "service": "客服 24小时",
+      "serviceSub": "玩家发消息之后",
+      "fep": "免费 72小时",
+      "fepSub": "广告并已回复",
+      "open": "已开启",
+      "closed": "已关闭",
+      "pending": "等待回复",
+      "noneOpen": "没有开启的窗口：营销消息将会收费。",
+      "leftLabel": "剩余",
+      "since": "自 {at}",
+      "origin": "来源",
+      "adId": "广告",
+      "adCampaign": "广告活动",
+      "firstTouch": "首次接触"
+    }
+  },
+  "wallet": {
+    "intro": "用于支付已发送消息的美元余额。每条付费消息在发送时扣费，未发出则退回。",
+    "introVendor": "管理每个客户的余额和消息价格。",
+    "empty": "余额为零：充值前付费发送已被阻止。",
+    "low": "余额不足：{b}（提醒线 {l}）。请充值，以免发送中断。",
+    "balance": "余额",
+    "lowAt": "低于 {l} 时提醒",
+    "price": "消息价格",
+    "priceSub": "Meta 成本乘以倍数",
+    "topup": "充值",
+    "config": "设置价格",
+    "ledger": {
+      "title": "流水",
+      "when": "日期",
+      "kind": "类型",
+      "detail": "详情",
+      "amount": "金额",
+      "balance": "变动后余额",
+      "empty": "暂无记录。",
+      "kinds": {
+        "topup": "充值",
+        "debit": "扣费",
+        "refund": "退款",
+        "adjust": "调整"
+      }
+    },
+    "topupModal": {
+      "title": "钱包充值",
+      "amount": "金额（美元）",
+      "note": "备注（可选）",
+      "confirm": "确认充值",
+      "errors": {
+        "amount": "请输入大于零的金额。"
+      }
+    },
+    "configModal": {
+      "title": "钱包设置",
+      "enabled": "启用钱包（按消息收费）",
+      "multiplier": "价格倍数",
+      "multiplierHint": "售价 = Meta 成本 x 倍数（可以小于 1）。",
+      "low": "低余额提醒（美元）",
+      "lowHint": "余额等于或低于该值时提醒。",
+      "fixedNote": "各国家的固定价格保持不变。",
+      "errors": {
+        "multiplier": "倍数必须在 0 到 100 之间。",
+        "low": "请输入有效的提醒金额。"
+      }
+    },
+    "vendor": {
+      "title": "客户钱包",
+      "hint": "为每个客户充值并设置价格。",
+      "client": "客户",
+      "status": "钱包",
+      "balance": "余额",
+      "price": "价格",
+      "actions": "操作",
+      "empty": "暂无客户。",
+      "lowTag": "余额不足",
+      "on": "已启用",
+      "off": "已关闭",
+      "topup": "充值",
+      "ledger": "流水",
+      "topupTitle": "为 {c} 充值",
+      "configTitle": "{c} 的价格与提醒"
+    }
+  },
+  "channels": {
+    "titleA": "发送",
+    "titleB": "渠道",
+    "subtitle": "{brand} 的邮件、网页通知和站内弹窗：免费渠道，无消息费用。",
+    "tabs": {
+      "email": "邮件",
+      "push": "网页通知",
+      "popup": "站内弹窗",
+      "report": "渠道报表"
+    },
+    "names": {
+      "webpush": "网页通知",
+      "email": "邮件",
+      "popup": "站内弹窗",
+      "whatsapp": "WhatsApp"
+    },
+    "email": {
+      "smtp": "SMTP 与发件人",
+      "smtpDesc": "发送品牌邮件的服务器。退订页脚始终会附加。",
+      "usable": "可发送",
+      "notUsable": "配置不完整",
+      "enabled": "渠道已开启",
+      "mode": {
+        "instance": "系统 SMTP",
+        "brand": "品牌自有 SMTP"
+      },
+      "instanceHint": "使用系统管理员配置的 SMTP，只需填写发件人。",
+      "instanceMissing": "系统未配置 SMTP，请选择品牌自有 SMTP。",
+      "host": "服务器（主机）",
+      "port": "端口",
+      "secure": "安全连接 (TLS)",
+      "user": "用户名",
+      "password": "密码",
+      "passwordKept": "已保存密码，留空则保持不变。",
+      "fromName": "发件人名称",
+      "fromEmail": "发件人邮箱",
+      "replyTo": "回复至",
+      "unsubNote": "每封邮件都带有玩家语言的退订链接和一键退订 (List-Unsubscribe) 头。",
+      "save": "保存",
+      "test": "测试发送",
+      "testTo": "发送测试到…",
+      "testSend": "发送测试",
+      "testHint": "测试前请先保存设置。",
+      "testOk": "测试邮件已发送到 {to}。",
+      "testFail": "服务器未接受测试邮件。"
+    },
+    "templates": {
+      "title": "邮件模板",
+      "desc": "每个品牌一套模板，含葡语、英语、中文的主题和正文，可用于流程和活动。",
+      "new": "新建模板",
+      "empty": "暂无模板。",
+      "inactive": "已停用",
+      "edit": "编辑",
+      "delete": "删除",
+      "deleteConfirm": "删除模板“{name}”？使用它的流程和活动将改用步骤中的文本。",
+      "cancel": "取消",
+      "editTitle": "编辑模板",
+      "name": "模板名称",
+      "active": "启用",
+      "subject": "主题",
+      "html": "正文 (HTML)",
+      "htmlHint": "若提供纯文本则可不填。",
+      "text": "正文（纯文本）",
+      "textHint": "HTML 为空时使用，也作为纯文本邮件客户端的备选。",
+      "vars": "变量（点击插入）",
+      "footerNote": "退订页脚会自动添加。",
+      "preview": "预览",
+      "previewFooter": "退订页脚（自动）",
+      "previewNote": "使用所选语言的示例数据预览。",
+      "save": "保存模板",
+      "errors": {
+        "name": "请填写模板名称。",
+        "incomplete": "语言 {lang}：请填写主题和正文（HTML 或文本）。",
+        "empty": "至少填写一种语言。"
+      }
+    },
+    "push": {
+      "title": "网页通知",
+      "desc": "即使网站已关闭，也能通过浏览器提醒玩家 (Web Push)。需要在品牌网站安装 SDK。",
+      "enabled": "渠道已开启",
+      "ttl": "有效期（秒）",
+      "ttlHint": "设备关机时推送服务保留消息的时长（60 至 2,419,200）。",
+      "icon": "图标 (URL)",
+      "iconHint": "可选。方形图片，https。",
+      "vapid": "VAPID 公钥",
+      "vapidHint": "由系统自动生成。SDK 会自行获取，此处仅供核对。",
+      "save": "保存",
+      "install": "安装到网站",
+      "installDesc": "给品牌开发人员的步骤说明。",
+      "readme": "完整 SDK 指南",
+      "step1": "构建 SDK (pnpm --filter @crm/site-sdk build)，发布 crm-site.js，并将 crm-sw.js 放在网站根目录。",
+      "step2": "在品牌服务器上，于玩家登录或注册时生成玩家令牌（使用集成密钥的 HMAC）。",
+      "step3": "引入脚本，并用品牌公钥初始化 SDK。",
+      "step4": "在注册完成后立即请求权限，或通过“开启提醒”按钮。切勿在打开页面时请求。",
+      "tokenPh": "服务器生成的令牌",
+      "secretNote": "集成密钥的 secret 绝不能发送到浏览器：只有品牌服务器签发令牌。"
+    },
+    "popup": {
+      "title": "站内弹窗",
+      "desc": "玩家再次浏览时在品牌网站内显示的消息。需要在网站安装 SDK。",
+      "enabled": "渠道已开启",
+      "ttl": "有效期（小时）",
+      "ttlHint": "超过该时间后，待显示的弹窗不再展示（1 至 720）。",
+      "sdkNote": "弹窗使用 SDK 的基础样式（标题、文本和带追踪链接的按钮）。如需自定义样式，请使用 SDK 的 onPopup 钩子。",
+      "save": "保存",
+      "preview": "外观",
+      "sampleTitle": "您的奖金在等您",
+      "sampleBody": "Ana，现在回来，下次充值即享 100%。",
+      "sampleButton": "查看优惠",
+      "previewNote": "基础弹窗的示意图。"
+    },
+    "report": {
+      "desc": "各渠道结果：发送、打开、点击，以及发送后充值的人数。",
+      "lastDays": "{n} 天",
+      "channel": "渠道",
+      "sent": "已发送",
+      "delivered": "已送达",
+      "opened": "打开/展示",
+      "clicked": "点击",
+      "suppressed": "已抑制",
+      "failed": "失败",
+      "deposited": "已充值",
+      "cost": "费用",
+      "free": "免费 (0)",
+      "empty": "暂无按渠道的发送记录。",
+      "window": "发送后 {n} 天内的充值。",
+      "windowSub": "{n} 天内",
+      "freeSub": "免费渠道",
+      "byChannel": "按渠道",
+      "hideByChannel": "隐藏按渠道"
+    },
+    "picker": {
+      "title": "发送渠道",
+      "freeOnly": "仅免费渠道",
+      "freeOnlyHint": "不使用付费 WhatsApp：仅邮件、网页通知和弹窗。",
+      "hint": "使用第一个对该玩家可用的渠道。可拖动或用箭头调整顺序。",
+      "legacy": "未选择渠道：仅通过 WhatsApp 发送。",
+      "paid": "付费",
+      "free": "免费",
+      "off": "该品牌未开启",
+      "up": "上移",
+      "down": "下移",
+      "remove": "移除渠道",
+      "subject": "主题 / 标题（邮件、通知和弹窗）",
+      "subjectPh": "您的奖金已到账",
+      "subjectHint": "按语言填写。留空则使用品牌名称。",
+      "emailTemplate": "邮件模板",
+      "noEmailTemplate": "使用消息文本",
+      "noTemplates": "尚未创建邮件模板。",
+      "goChannels": "前往渠道页创建",
+      "text": "免费渠道文本（可选）",
+      "textRequired": "免费渠道文本",
+      "textPh": "你好 {nome}，我们为你准备了优惠：{link}",
+      "textHint": "未单独填写时，免费渠道使用消息文本。",
+      "textHintBm": "WhatsApp 使用 BM 模板；请在此填写其他渠道的文本（或选择邮件模板）。"
     }
   }
 }

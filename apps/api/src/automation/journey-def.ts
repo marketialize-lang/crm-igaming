@@ -9,6 +9,8 @@
  */
 import { z } from "zod";
 import { TEMPERATURES } from "@crm/shared";
+import { smartSchema } from "./smart.js";
+import { channelsSchema } from "../channels/channel-names.js";
 
 export const TRIGGERS = [
   "cadastro",
@@ -20,6 +22,25 @@ export const TRIGGERS = [
   "ritmo_atrasado",
 ] as const;
 export type TriggerType = (typeof TRIGGERS)[number];
+
+/**
+ * Multicanal: canais em ordem de preferencia (ex.: ["webpush","email","whatsapp"]); o primeiro disponivel para a pessoa envia.
+ * Sem `channels` o passo usa so o WhatsApp (comportamento anterior). `freeOnly` tira o WhatsApp pago da lista.
+ */
+export const multiChannelFields = {
+  channels: channelsSchema.optional(),
+  freeOnly: z.boolean().optional(),
+  /** Assunto do e-mail / titulo da notificacao e do pop-up, por idioma. */
+  subject: z.record(z.string().min(2).max(10), z.string().max(200)).optional(),
+  /** Modelo de e-mail da casa (3 idiomas); sem ele, o e-mail usa o texto do passo. */
+  emailTemplateId: z.string().uuid().nullable().optional(),
+};
+export function refineChannels(v: { channels?: string[]; freeOnly?: boolean; emailTemplateId?: string | null }, ctx: z.RefinementCtx) {
+  if (v.freeOnly && v.channels && !v.channels.some((c) => c !== "whatsapp")) {
+    ctx.addIssue({ code: z.ZodIssueCode.custom, path: ["channels"], message: "somente canais gratis: inclua e-mail, webpush ou popup" });
+  }
+  if (v.emailTemplateId && !v.channels?.includes("email")) ctx.addIssue({ code: z.ZodIssueCode.custom, path: ["emailTemplateId"], message: "modelo de e-mail exige o canal email" });
+}
 
 const body = z.record(z.string().min(2).max(10), z.string().max(2000)).refine((b) => Object.values(b).some((t) => t.trim()), "mensagem vazia");
 
@@ -45,6 +66,7 @@ export const stepSchema = z.discriminatedUnion("type", [
     linkUrl: z.string().url().max(2000).nullable().optional(),
     /** Informativa (ex.: "saque pago"): nao e oferta; trava de risco nao bloqueia. */
     informational: z.boolean().optional(),
+    ...multiChannelFields,
   }),
   z.object({ type: z.literal("tarefa"), title: z.string().min(1).max(200), dueMinutes: z.number().int().min(0).max(60 * 24 * 30).optional() }),
   z.object({ type: z.literal("atribuir"), mode: z.enum(["roleta", "usuario"]), userId: z.string().uuid().optional(), queue: z.enum(["conversao", "manutencao"]).optional() }),
@@ -59,11 +81,14 @@ export const triggerSchema = z.object({
 });
 
 export const journeyDefinitionSchema = z
-  .object({ trigger: triggerSchema, steps: z.array(stepSchema).min(1).max(30) })
+  .object({ trigger: triggerSchema, steps: z.array(stepSchema).min(1).max(30), smart: smartSchema.optional() })
   .superRefine((d, ctx) => {
     if (d.trigger.type === "temperatura" && !d.trigger.to?.length) {
       ctx.addIssue({ code: z.ZodIssueCode.custom, path: ["trigger", "to"], message: "informe a(s) coluna(s) de destino" });
     }
+    d.steps.forEach((st, i) => {
+      if (st.type === "mensagem") refineChannels(st, { ...ctx, addIssue: (x) => ctx.addIssue({ ...x, path: ["steps", i, ...(x.path ?? [])] }) } as z.RefinementCtx);
+    });
     if (d.trigger.type === "deposito_iniciado") {
       const msgs = d.steps.filter((s) => s.type === "mensagem");
       if (msgs.length > 1) ctx.addIssue({ code: z.ZodIssueCode.custom, path: ["steps"], message: "deposito pendente: no maximo 1 mensagem" });

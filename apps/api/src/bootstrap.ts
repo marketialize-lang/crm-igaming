@@ -6,7 +6,7 @@ import cookieParser from "cookie-parser";
 import { AppModule } from "./app.module.js";
 import { assertDeploymentConfig, config } from "./config.js";
 import { RedisIoAdapter } from "./realtime/redis-io.adapter.js";
-import { csrfGuard, jsonBodies } from "./common/http-guards.js";
+import { csrfGuard, jsonBodies, siteCors } from "./common/http-guards.js";
 
 /** Cria a aplicacao (usado pelo main e pelos testes). */
 export async function createApp(opts: { logger?: boolean } = {}): Promise<NestExpressApplication> {
@@ -18,6 +18,7 @@ export async function createApp(opts: { logger?: boolean } = {}): Promise<NestEx
   });
   app.set("trust proxy", config.trustProxy);
   app.disable("x-powered-by");
+  app.use(siteCors());
   app.use(jsonBodies());
   app.use(cookieParser());
   app.use(csrfGuard());
@@ -27,7 +28,15 @@ export async function createApp(opts: { logger?: boolean } = {}): Promise<NestEx
     res.setHeader("Cache-Control", "no-store");
     next();
   });
-  app.setGlobalPrefix("api/v1", { exclude: [{ path: "r/:code", method: RequestMethod.GET }] });
+  app.setGlobalPrefix("api/v1", {
+    exclude: [
+      { path: "r/:code", method: RequestMethod.GET },
+      // Links publicos dos e-mails: pixel de abertura e descadastro.
+      { path: "e/o/:token", method: RequestMethod.GET },
+      { path: "e/u/:token", method: RequestMethod.GET },
+      { path: "e/u/:token", method: RequestMethod.POST },
+    ],
+  });
   if (!config.inlineQueue) {
     // Adaptador Redis: o worker separado (ou outra instancia) publica, esta API entrega aos navegadores.
     const adapter = new RedisIoAdapter(app);

@@ -252,6 +252,27 @@ Permissões: `queue.read` (agente), `teams.manage` (gerente), `dashboard.read`, 
 
 Jogo responsável: 2 sinais em 7 dias = nível 2 (ofertas da régua pausadas); 3+ sinais ou palavra de dano = nível 3 (toda oferta suprimida, inclusive campanha manual; jogador vai só para a seção 7). Baleia precoce: percentis nos 15 primeiros dias (pesos 40/25/20/15, limiar p97 ou 0,75 com população pequena). Alertas rodam no worker (`MoneyService.runChecks`, ≤ 1x/min).
 
+## BM de disparo (`src/whatsapp/bm.*`, `src/automation/bm-campaigns.service.ts`, migração `0013_bm_disparo.sql`)
+
+O dono conecta o Business Manager (WABA) próprio de uma casa e dispara campanhas em volume com números e modelos aprovados pela Meta. O token de usuário do sistema fica criptografado (`access_token_enc`) e nunca volta nas respostas. Tudo exige `settings.manage` (leitura para quem enxerga a casa). A BM de demonstração (`simulated: true`) não precisa de token, não fala com a Meta e só existe com o provedor simulado (`DEMO_MODE=1` ou `WA_ENABLE_SIMULATED=1` no gateway).
+
+| Rota | Uso |
+|---|---|
+| `GET/POST /brands/:brandId/wa/bms` | Lista / conecta a BM `{name, wabaId, accessToken? , apiVersion?, simulated?}`; a conexão enfileira `bm.sync` no gateway |
+| `GET/PATCH/DELETE /wa/bms/:id` | Detalhe, renomear/trocar token, remover |
+| `POST /wa/bms/:id/sync` | Re-sincroniza números (qualidade, tier) e modelos |
+| `PUT /wa/bms/:id/pricing` | Tabela de preços por mensagem `{currency, rates:{marketing:{"*":0.35,"BR":0.3}, utility:{…}}}`; sem ela o disparo é bloqueado |
+| `GET /wa/bms/:id/dashboard` | Números saudáveis, enviados hoje/capacidade, modelos por status, campanhas em andamento e alertas |
+| `GET/POST /wa/bms/:id/templates` | Lista / cria modelo (`name`, `language`, `category`, `body`, exemplos das variáveis) e envia para aprovação |
+| `POST /wa/bms/:id/templates/sync` | Atualiza o status dos modelos na Meta |
+| `POST /brands/:id/campaigns` (com `bm: {bmId, accountIds, templateId, maxPerSecond}`) | Cria a campanha pela BM (rascunho) |
+| `POST /campaigns/:id/estimate` | Estimativa de custo (teto), capacidade e dias necessários; **obrigatória antes de disparar** e invalidada por qualquer edição |
+| `POST /campaigns/:id/send`, `/pause`, `/resume`, `/cancel` | Dispara, pausa, retoma (pode retirar números, nunca trocar de BM) e cancela |
+
+Fluxo: conectar BM → (gateway importa números e modelos) → salvar preços → criar modelo → aprovação da Meta (no simulado, aprovado ~3 s depois do envio, imitando o webhook `message_template_status_update`) → criar campanha (público por temperatura/origem, números saudáveis, modelo aprovado, velocidade 1 a 80 msg/s, grupo de controle) → estimar custo → disparar. O agendador (1x/min) despacha lotes respeitando o menor entre o limite do dono e o tier da Meta, só por números saudáveis da mesma BM, com silêncio por fuso do jogador. A campanha pausa sozinha (com motivo) se o modelo deixar de estar aprovado, a casa for pausada ou o número ficar vermelho/restrito/banido; retomar exige uma pessoa. Mensagens suprimidas na hora (sem celular, opt-out, trava de risco) não são cobradas. Eventos do gateway: `bm.synced`, `bm.template_submitted`, `bm.template_status`.
+
+Demo com relógio acelerado: o ritmo (msg/s) segue o relógio da demo, então a campanha termina em segundos reais; jogadores `DEMO-xxx` não têm hash de celular e saem suprimidos (`sem_celular`), use públicos vindos do simulador (Novo/Congelado).
+
 ## Pendências conhecidas
 
 - Particionamento mensal de `events_raw`: adiado para a Fase 5. Hoje a tabela é única, com índices.
@@ -263,3 +284,24 @@ Jogo responsável: 2 sinais em 7 dias = nível 2 (ofertas da régua pausadas); 3
 - Influenciadores: PDF do extrato (pt/en/zh, marca da casa, hash no rodapé) ainda não existe — há CSV com o hash. Portal do influenciador (contestação pelo próprio influenciador) fica para depois. O cálculo lê o histórico completo dos jogadores ligados a cada prévia/fechamento (materializar fatos por período na Fase 5). NGR por jogador não entra no extrato (só o do influenciador). O módulo não está restrito à licença `influencers_advanced` (decisão do diretor).
 - Pixel: a tela de saúde usa o log local; a saúde do próprio serviço (`/internal/health` do meta-capi) ainda não é consultada.
 - A normalização de celular usa a tabela `DIAL_CODES` do shared (números sem `+` de países fora da tabela são descartados).
+
+## Canais gratuitos, multicanal e BM (migração 0015)
+
+Além do WhatsApp, a casa pode falar com o jogador por **e-mail**, **notificação web (Web Push)** e **pop-up no site**, sem custo de mensagem. Os três nascem **desligados** por casa. SDK do site e passo a passo do dev da casa: `apps/site-sdk/README.md`.
+
+**Configuração (permissão `settings.manage`)**
+- `GET brands/:brandId/channels` · `PUT brands/:brandId/channels/email` `{ enabled, mode: "instance"|"brand", host, port, secure, user, password, fromName, fromEmail, replyTo }` (senha só de escrita, criptografada; `instance` usa `SMTP_URL`/`SMTP_*` da instância; host interno é recusado) · `POST .../channels/email/test` `{ to }` · `PUT .../channels/push` `{ enabled, ttlSeconds, iconUrl }` · `PUT .../channels/popup` `{ enabled, ttlHours }`.
+- Modelos de e-mail (3 idiomas, variáveis `{nome} {bonus} {codigo_bonus} {link} {valor_ultimo_deposito} {dias_sem_depositar} {unsubscribe_url}`): `GET|POST brands/:brandId/email-templates`, `PATCH|DELETE email-templates/:id`, corpo `{ name, content: { "pt-BR": { subject, html?, text? }, "en": {...}, "zh-CN": {...} } }`. O **rodapé de descadastro é sempre anexado** (no idioma do e-mail), com cabeçalhos `List-Unsubscribe` + one-click.
+- Chaves VAPID: uma por instância (geradas e gravadas, a privada criptografada; ou `VAPID_PUBLIC_KEY`/`VAPID_PRIVATE_KEY`/`VAPID_SUBJECT`).
+
+**Régua e campanha multicanal**: o passo `mensagem` (e `message` da campanha) aceita `channels` (ordem de preferência, ex.: `["webpush","email","whatsapp"]`), `freeOnly` (tira o WhatsApp pago), `subject` (assunto/título por idioma), `emailTemplateId` e, na campanha de BM, `channelBody` (texto dos canais grátis). Vale o **primeiro canal que serve** (inscrição push, e-mail + `marketing_consent.email`, presença no site em 30 dias, canal ligado, sem opt-out do canal). Supressões globais (autoexclusão, menor, trava de risco, casa pausada, silêncio, **limite diário somando todos os canais**) valem para qualquer canal. Web Push sem inscrição válida (410) cai para o próximo canal.
+
+**Relatório por canal** (enviados, entregues, abertos/exibidos, clicados, suprimidos, falhas, depositaram na janela, custo): `GET campaigns/:id/channels-report?days=7`, `GET journeys/:id/channels-report`, `GET brands/:brandId/channels/report?days=30&window=7` (o `GET campaigns/:id/report` também traz `channels`).
+
+**Links públicos** (fora de `/api/v1`; o proxy deve encaminhar `/e/*` como já faz com `/r/*`): `GET /e/o/:token` pixel de abertura · `GET /e/u/:token` página de descadastro (não descadastra) · `POST /e/u/:token` descadastra (botão e one-click). O clique em `/r/:code` marca "clicado".
+
+**API pública do site** (`/api/v1/public/site/*`, CORS aberto, `X-Brand-Key` + token do jogador assinado com HMAC pela casa): `config`, `push/subscribe`, `push/unsubscribe`, `optout`, `popup/next`, `track`. Formato do token e rotas: `apps/site-sdk/README.md`.
+
+**BM**: ao conectar, `pricing` vem com a **tabela padrão da Meta de 1/10/2026 (USD)** (`isDefault`, `pricingNotice` e alerta `pricing_default`: "confira a tabela oficial da Meta"); editável em `PUT wa/bms/:id/pricing`. `GET wa/bms/:id/dashboard` traz `campaigns[].progress` = `{ total, sent, delivered, read, failed, expired, queued, suppressed, sentPct, etaMinutes, etaAt, etaReason }`.
+
+Variáveis: `CHANNELS_DISPATCH=0` desliga o envio dos canais grátis, `PUSH_ALLOWED_HOSTS` (extras além dos serviços de push conhecidos), `SITE_RATE_PER_MINUTE` (padrão 120 por chave+IP).

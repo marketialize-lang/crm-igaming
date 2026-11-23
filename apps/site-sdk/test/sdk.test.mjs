@@ -1,0 +1,115 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { createHmac } from "node:crypto";
+import { readFile } from "node:fs/promises";
+import { signPlayerToken } from "../server/sign-token.mjs";
+import "../src/crm-site.js";
+
+const CrmSite = globalThis.CrmSite;
+
+test("token do jogador: mesmo formato que a API do CRM valida", () => {
+  const t = signPlayerToken({ secret: "seg", publicKey: "pk", playerId: "j-1", ttlSeconds: 600 });
+  const [payload, sig] = t.split(".");
+  const d = JSON.parse(Buffer.from(payload, "base64url").toString());
+  assert.equal(d.p, "j-1");
+  assert.ok(d.e > Date.now() / 1000 && d.e <= Date.now() / 1000 + 601);
+  assert.equal(sig, createHmac("sha256", "seg").update(`site-player.v1:pk:${payload}`).digest("base64url"));
+});
+
+test("urlBase64ToUint8Array converte a chave VAPID (65 bytes)", () => {
+  const key = "BEl62iUYgUivxIkv69yViEuiBIa-Ib9-SkvMeAtA3LFgDzkrxZJjSgSnfckjBJuBkr3qBUYIHBQFLXYp5Nksh8U";
+  const u8 = CrmSite._internal.urlBase64ToUint8Array(key);
+  assert.equal(u8.length, 65);
+  assert.equal(u8[0], 0x04);
+});
+
+function fakeApi(routes, calls) {
+  return async (url, init) => {
+    const path = new URL(url).pathname.replace("/api/v1/public/site", "");
+    calls.push({ path, method: init.method, headers: init.headers, body: init.body ? JSON.parse(init.body) : null });
+    const r = routes[`${init.method} ${path}`];
+    const out = typeof r === "function" ? r() : r;
+    return { ok: (out?.status ?? 200) < 400, status: out?.status ?? 200, json: async () => out?.body ?? out };
+  };
+}
+
+test("init manda a chave publica; pop-up usa o token do jogador, mostra uma vez e marca exibida/clicada", async () => {
+  const calls = [];
+  const shown = [];
+  const fetch = fakeApi({
+    "GET /config": { push: { enabled: false }, popup: { enabled: true }, vapidPublicKey: null },
+    "GET /popup/next": { message: { id: "m1", title: "Oi", body: "Corpo", url: "https://crm/r/abc", token: "evt.tok", lang: "en" } },
+    "POST /track": { ok: true },
+  }, calls);
+  const r = await CrmSite.init({ apiUrl: "https://crm.test/api/v1/", brandKey: "pk_1", playerToken: "TOKEN", fetch, env: {}, onPopup: (m, h) => { shown.push(m); h.shown(); h.clicked(); } });
+  assert.deepEqual(r, { push: false, popup: true });
+  await new Promise((res) => setTimeout(res, 20));
+  assert.equal(calls[0].path, "/config");
+  assert.equal(calls[0].headers["x-brand-key"], "pk_1");
+  assert.equal(calls[0].headers.authorization, undefined, "config so precisa da chave publica");
+  const next = calls.find((c) => c.path === "/popup/next");
+  assert.equal(next.headers.authorization, "Bearer TOKEN");
+  assert.equal(shown.length, 1);
+  assert.deepEqual(calls.filter((c) => c.path === "/track").map((c) => c.body), [{ token: "evt.tok", event: "shown" }, { token: "evt.tok", event: "clicked" }]);
+});
+
+test("requestPush: respeita permissao negada / sem suporte / canal desligado e nunca pede permissao sem suporte", async () => {
+  const calls = [];
+  const fetch = fakeApi({ "GET /config": { push: { enabled: true }, popup: { enabled: false }, vapidPublicKey: "BEl62iUYgUivxIkv69yViEuiBIa-Ib9-SkvMeAtA3LFgDzkrxZJjSgSnfckjBJuBkr3qBUYIHBQFLXYp5Nksh8U" } }, calls);
+  await CrmSite.init({ apiUrl: "https://crm.test/api/v1", brandKey: "pk", playerToken: "T", fetch, env: {} });
+  assert.equal(await CrmSite.requestPush(), "unsupported");
+  const env = { navigator: { serviceWorker: {} }, PushManager: {}, Notification: { permission: "denied", requestPermission: async () => assert.fail("nao deve pedir") } };
+  await CrmSite.init({ apiUrl: "https://crm.test/api/v1", brandKey: "pk", playerToken: "T", fetch, env });
+  assert.equal(await CrmSite.requestPush(), "denied");
+});
+
+test("requestPush: pede permissao, registra o service worker com ?api= e envia a inscricao (com nova tentativa se o cadastro ainda esta na fila)", async () => {
+  const calls = [];
+  let tries = 0;
+  const fetch = fakeApi({
+    "GET /config": { push: { enabled: true }, popup: { enabled: false }, vapidPublicKey: "BEl62iUYgUivxIkv69yViEuiBIa-Ib9-SkvMeAtA3LFgDzkrxZJjSgSnfckjBJuBkr3qBUYIHBQFLXYp5Nksh8U" },
+    "POST /push/subscribe": () => (++tries < 2 ? { status: 404, body: { error: { code: "player_not_found", message: "x" } } } : { status: 201, body: { ok: true } }),
+  }, calls);
+  let registered = "";
+  const sub = { endpoint: "https://fcm.googleapis.com/fcm/send/x", toJSON: () => ({ endpoint: "https://fcm.googleapis.com/fcm/send/x", keys: { p256dh: "a", auth: "b" } }) };
+  const env = {
+    navigator: { userAgent: "UA", language: "pt-BR", serviceWorker: { register: async (u) => { registered = u; return { pushManager: { getSubscription: async () => null, subscribe: async () => sub } }; }, ready: Promise.resolve() } },
+    PushManager: {}, Notification: { permission: "default", requestPermission: async () => "granted" },
+  };
+  const realSetTimeout = globalThis.setTimeout;
+  globalThis.setTimeout = (fn) => realSetTimeout(fn, 0);
+  try {
+    await CrmSite.init({ apiUrl: "https://crm.test/api/v1", brandKey: "pk", playerToken: "T", fetch, env });
+    assert.equal(await CrmSite.requestPush(), "subscribed");
+  } finally {
+    globalThis.setTimeout = realSetTimeout;
+  }
+  assert.equal(registered, "/crm-sw.js?api=" + encodeURIComponent("https://crm.test/api/v1"));
+  assert.equal(tries, 2);
+  assert.deepEqual(calls.filter((c) => c.path === "/push/subscribe").at(-1).body.subscription.keys, { p256dh: "a", auth: "b" });
+});
+
+test("service worker: exibe a notificacao, registra exibida/clicada e abre o link rastreado", async () => {
+  const src = await readFile(new URL("../src/crm-sw.js", import.meta.url), "utf8");
+  const listeners = {};
+  const fetched = [];
+  const shownNotifs = [];
+  const self = {
+    location: { href: "https://casa.example/crm-sw.js?api=https%3A%2F%2Fcrm.test%2Fapi%2Fv1", origin: "https://casa.example", hostname: "casa.example" },
+    addEventListener: (n, f) => { listeners[n] = f; },
+    registration: { showNotification: async (title, o) => { shownNotifs.push({ title, o }); } },
+    clients: { claim: async () => {}, matchAll: async () => [], openWindow: async (u) => { self.opened = u; } },
+    skipWaiting() {},
+  };
+  new Function("self", "fetch", "URL", src)(self, async (u, i) => { fetched.push({ u, body: JSON.parse(i.body) }); }, URL);
+  let p;
+  listeners.push({ data: { json: () => ({ id: "m1", title: "Oferta", body: "Corpo", url: "https://crm.test/r/abc", evt: "TOK" }) }, waitUntil: (x) => { p = x; } });
+  await p;
+  assert.equal(shownNotifs[0].title, "Oferta");
+  assert.deepEqual(fetched[0], { u: "https://crm.test/api/v1/public/site/track", body: { token: "TOK", event: "shown" } });
+  const n = { close() {}, data: shownNotifs[0].o.data };
+  listeners.notificationclick({ notification: n, waitUntil: (x) => { p = x; } });
+  await p;
+  assert.equal(self.opened, "https://crm.test/r/abc");
+  assert.deepEqual(fetched[1].body, { token: "TOK", event: "clicked" });
+});

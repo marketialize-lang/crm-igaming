@@ -1,3 +1,4 @@
+import type { MultiChannelFields } from "./channels";
 import type {
   ApiKeyCreated,
   ApiKeySummary,
@@ -285,13 +286,15 @@ export type JourneyCondition =
 export type JourneyStep =
   | { type: "esperar"; minutes: number }
   | { type: "condicao"; check: JourneyCondition }
-  | { type: "mensagem"; body: LangText; templateId?: string | null; bonusId?: string | null; linkUrl?: string | null; informational?: boolean }
+  | { type: "mensagem"; body: LangText; templateId?: string | null; bonusId?: string | null; linkUrl?: string | null; informational?: boolean } & MultiChannelFields
   | { type: "tarefa"; title: string; dueMinutes?: number }
   | { type: "atribuir"; mode: "roleta" | "usuario"; userId?: string; queue?: "conversao" | "manutencao" }
   | { type: "tag"; add?: string[]; remove?: string[] };
 export interface JourneyDefinition {
   trigger: { type: JourneyTriggerType; to?: Temperature[] };
   steps: JourneyStep[];
+  /** Disparo inteligente: prioriza janelas gratis / so envia marketing com retorno esperado. */
+  smart?: { prioritizeFreeWindows?: boolean; onlyExpectedReturn?: { enabled: boolean; factor?: number } };
 }
 export interface Journey {
   id: string;
@@ -323,7 +326,7 @@ export interface Campaign {
   id: string;
   brandId: string;
   name: string;
-  status: "draft" | "scheduled" | "running" | "done" | "cancelled";
+  status: "draft" | "scheduled" | "running" | "paused" | "done" | "cancelled";
   audience: { temperatures: Temperature[]; source?: string | null; size: number | null };
   templateId: string | null;
   bonusId: string | null;
@@ -361,6 +364,9 @@ export interface CampaignInput {
   linkUrl?: string | null;
   controlPct: number;
   scheduledAt: string | null;
+  smart?: { prioritizeFreeWindows?: boolean; onlyExpectedReturn?: { enabled: boolean; factor?: number } };
+  /** Multicanal (canais em ordem, so gratis, assunto, modelo de e-mail) e texto dos canais gratis. */
+  multi?: MultiChannelFields & { channelBody?: LangText };
 }
 
 // ---------- conversas e equipes ----------

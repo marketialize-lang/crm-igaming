@@ -100,13 +100,12 @@ export function Skeleton({ className }: { className?: string }) {
 
 export function Toggle({ checked, onChange, label }: { checked: boolean; onChange: (v: boolean) => void; label?: ReactNode }) {
   return (
-    <label className="inline-flex cursor-pointer items-center gap-3 text-sm">
+    <label className="inline-flex cursor-pointer items-center gap-3 text-sm" onClick={() => onChange(!checked)}>
       <span
         role="switch"
         aria-checked={checked}
         tabIndex={0}
-        onKeyDown={(e) => (e.key === " " || e.key === "Enter") && onChange(!checked)}
-        onClick={() => onChange(!checked)}
+        onKeyDown={(e) => (e.key === " " || e.key === "Enter") && (e.preventDefault(), onChange(!checked))}
         className={cn("relative h-6 w-11 rounded-full transition", checked ? "bg-accent" : "bg-line")}
       >
         <span className={cn("absolute top-0.5 h-5 w-5 rounded-full bg-white transition", checked ? "left-[22px]" : "left-0.5")} />

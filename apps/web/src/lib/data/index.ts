@@ -9,3 +9,6 @@ export const USE_MOCKS = process.env.NEXT_PUBLIC_USE_MOCKS === "1" && mockSource
 export const ds: DataSource = USE_MOCKS && mockSource ? mockSource : apiSource;
 export * from "./types";
 export * from "./fase4";
+export * from "./bm";
+export * from "./cost";
+export * from "./channels";

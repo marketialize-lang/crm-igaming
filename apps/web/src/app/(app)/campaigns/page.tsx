@@ -4,14 +4,17 @@ import { useTranslations } from "next-intl";
 import { useEffect, useMemo, useState } from "react";
 import { CalendarClock, FlaskConical, Megaphone, Plus, Send, ShieldCheck, TrendingUp, Users } from "lucide-react";
 import { TEMPERATURES, TEMPERATURE_COLORS, type Temperature } from "@crm/shared/browser";
-import { ds, type Campaign } from "@/lib/data";
+import { channelsApi, ds, type Campaign } from "@/lib/data";
+import { ChannelPicker, ChannelsReportTable, EMPTY_CHANNELS, channelsError, channelsPayload, type ChannelsFormValue } from "@/components/channels";
 import { useApp } from "@/components/providers";
 import { Modal, PageTitle, Skeleton, TempBadge } from "@/components/ui";
 import { Field, Pill, QueryError, ReadOnlyNote, Stat, previewText, useBrandFilter, type Tone } from "@/components/p2";
 import { dateTime, money, num } from "@/lib/format";
 import { cn } from "@/lib/cn";
+import { BmCampaignModal, BmCampaignsPanel } from "@/components/bm";
+import { CampaignCost, DEFAULT_SMART, SmartOptionsField, smartPayload } from "@/components/wa-economy";
 
-const statusTone: Record<Campaign["status"], Tone> = { draft: "gray", scheduled: "blue", running: "orange", done: "green", cancelled: "gray" };
+const statusTone: Record<Campaign["status"], Tone> = { draft: "gray", scheduled: "blue", running: "orange", paused: "red", done: "green", cancelled: "gray" };
 const SOURCES = ["", "influencer", "ad", "organic"] as const;
 
 export default function CampaignsPage() {
@@ -21,6 +24,7 @@ export default function CampaignsPage() {
   const q = useQuery({ queryKey: ["campaigns", brandId], queryFn: () => ds.listCampaigns(brandId) });
   const [selected, setSelected] = useState<string | null>(null);
   const [creating, setCreating] = useState<Temperature[] | null>(null);
+  const [creatingBm, setCreatingBm] = useState(false);
   const list = q.data ?? [];
   const current = list.find((c) => c.id === selected) ?? list.find((c) => c.report) ?? null;
 
@@ -42,9 +46,14 @@ export default function CampaignsPage() {
         accent={t("titleB")}
         subtitle={t("subtitle")}
         actions={
-          <button className="btn-primary" onClick={() => setCreating([])} disabled={!can("settings.manage")}>
-            <Plus size={15} /> {t("new")}
-          </button>
+          <div className="flex flex-wrap gap-2">
+            <button className="btn-ghost" onClick={() => setCreatingBm(true)} disabled={!can("settings.manage")}>
+              <Plus size={15} /> {t("newBm")}
+            </button>
+            <button className="btn-primary" onClick={() => setCreating([])} disabled={!can("settings.manage")}>
+              <Plus size={15} /> {t("new")}
+            </button>
+          </div>
         }
       />
       <ReadOnlyNote />
@@ -108,6 +117,8 @@ export default function CampaignsPage() {
           {current && <Report c={current} />}
         </div>
       )}
+      <BmCampaignsPanel />
+      {creatingBm && <BmCampaignModal defaultBrand={brandId ?? brands[0]?.id ?? ""} onClose={() => setCreatingBm(false)} />}
       {creating && <CampaignWizard initialTemps={creating} defaultBrand={brandId ?? brands[0]?.id ?? ""} onClose={() => setCreating(null)} />}
     </div>
   );
@@ -181,10 +192,24 @@ function Report({ c }: { c: Campaign }) {
         {r.notSent !== undefined && <Row k={t("notSent")} v={num(r.notSent, locale, chinese)} />}
         <Row k={t("incremental")} v={r.incrementalBase !== null ? <b className={Number(r.incrementalBase) >= 0 ? "text-up" : "text-down"}>{money(r.incrementalBase, baseCurrency, locale, { chinese })}</b> : "—"} />
       </div>
+      <CampaignChannels id={c.id} />
+      <CampaignCost campaignId={c.id} enabled={c.status === "running" || c.status === "paused" || c.status === "done"} />
       <p className="flex items-start gap-2 text-[11px] text-muted">
         <TrendingUp size={14} className="mt-0.5 shrink-0 text-accent" />
         {t("explain")}
       </p>
+    </div>
+  );
+}
+
+/** Relatorio por canal da campanha. */
+function CampaignChannels({ id }: { id: string }) {
+  const t = useTranslations("channels.report");
+  const q = useQuery({ queryKey: ["campaign-channels", id], queryFn: () => channelsApi.campaignReport(id), retry: false });
+  return (
+    <div>
+      <h4 className="mb-2 text-[11px] uppercase tracking-wide text-muted">{t("byChannel")}</h4>
+      <ChannelsReportTable q={q} />
     </div>
   );
 }
@@ -218,6 +243,8 @@ function CampaignWizard({ initialTemps, defaultBrand, onClose }: { initialTemps:
   const [controlPct, setControlPct] = useState(10);
   const [when, setWhen] = useState<"now" | "later">("now");
   const [at, setAt] = useState("");
+  const [smart, setSmart] = useState(DEFAULT_SMART);
+  const [multi, setMulti] = useState<ChannelsFormValue>(EMPTY_CHANNELS);
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
 
@@ -247,9 +274,10 @@ function CampaignWizard({ initialTemps, defaultBrand, onClose }: { initialTemps:
     if (!templateId) return setError(t("errors.template"));
     if (when === "later" && (!at || Date.parse(at) < Date.now())) return setError(t("errors.when"));
     if (missingVars.length) return setError(t("missingVars", { vars: missingVars.map((v) => `{${v}}`).join(", ") }));
+    if (channelsError(multi)) return setError(t("errors.freeOnly"));
     setBusy(true);
     try {
-      await ds.createCampaign({ brandId, name: name.trim(), temperatures: temps, source: source || null, templateId, bonusId: bonusId || null, linkUrl: linkUrl.trim() || null, controlPct, scheduledAt: when === "later" ? new Date(at).toISOString() : null });
+      await ds.createCampaign({ brandId, name: name.trim(), temperatures: temps, source: source || null, templateId, bonusId: bonusId || null, linkUrl: linkUrl.trim() || null, controlPct, scheduledAt: when === "later" ? new Date(at).toISOString() : null, smart: smartPayload(smart), multi: channelsPayload(multi, { body: true }) });
       qc.invalidateQueries({ queryKey: ["campaigns"] });
       onClose();
     } catch (e) {
@@ -351,6 +379,8 @@ function CampaignWizard({ initialTemps, defaultBrand, onClose }: { initialTemps:
               {when === "later" && <input className="input w-auto" type="datetime-local" value={at} onChange={(e) => setAt(e.target.value)} />}
             </div>
           </div>
+          <ChannelPicker brandId={brandId} value={multi} onChange={setMulti} bodyMode="optional" />
+          <SmartOptionsField value={smart} onChange={setSmart} />
           {missingVars.length > 0 && <p className="rounded-xl border border-yellow-500/40 bg-yellow-500/10 p-3 text-[11px] text-yellow-100">{t("missingVars", { vars: missingVars.map((v) => `{${v}}`).join(", ") })}</p>}
           <p className="flex items-start gap-2 rounded-xl border border-line p-3 text-[11px] text-muted">
             <ShieldCheck size={14} className="mt-0.5 shrink-0 text-accent" /> {t("rules")}

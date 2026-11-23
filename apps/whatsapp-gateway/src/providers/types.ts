@@ -1,5 +1,6 @@
 /** Interface unica de provedor de WhatsApp. Implementacoes: cloud (oficial), simulated (demo/testes) e plugin (servico externo). */
-import type { AccountConfig, AccountStatus, OutboundMessage, QualityRating } from "../contract.js";
+import type { InboundReferral } from "@crm/shared";
+import type { AccountConfig, AccountStatus, BmPhoneNumber, BmTemplateInfo, OutboundMessage, QualityRating } from "../contract.js";
 
 export interface ProviderSendInput {
   requestId: string;
@@ -33,7 +34,7 @@ export class ProviderError extends Error {
 }
 
 export type ProviderEvent =
-  | { type: "status"; accountId: string; providerMessageId: string; status: "sent" | "delivered" | "read" | "failed"; at: Date; errorCode?: string; errorDetail?: string }
+  | { type: "status"; accountId: string; providerMessageId: string; status: "sent" | "delivered" | "read" | "failed"; at: Date; errorCode?: string; errorDetail?: string; pricing?: { billable: boolean; category: string; model?: string | null } }
   | {
       type: "inbound";
       accountId: string;
@@ -43,9 +44,13 @@ export type ProviderEvent =
       mediaType: "image" | "video" | "audio" | "document" | "sticker" | "location" | "button" | "interactive" | null;
       replyToProviderMessageId: string | null;
       at: Date;
+      /** Anuncio Click-to-WhatsApp / CTA (webhook `referral`). */
+      referral?: InboundReferral;
     }
   | { type: "account"; accountId: string; status?: AccountStatus; quality?: QualityRating; messagingTier?: string | null; detail?: string | null }
-  | { type: "qr"; accountId: string; qr: string; expiresAt: Date };
+  | { type: "qr"; accountId: string; qr: string; expiresAt: Date }
+  /** Webhook message_template_status_update (accountId = uma conta da WABA, so para identificar casa e autorizacao do app). */
+  | { type: "template"; accountId: string; wabaId: string; name: string; language: string; metaTemplateId: string | null; status: string; reason: string | null };
 
 export interface TemplateInfo {
   name: string;
@@ -53,6 +58,19 @@ export interface TemplateInfo {
   status: string;
   category: string;
   components: unknown;
+}
+
+/** Credenciais da BM (WABA) ja descriptografaveis pelo provedor. */
+export interface BmCredentials {
+  wabaId: string;
+  accessTokenEnc: string;
+  apiVersion: string;
+}
+export interface BmSyncResult {
+  name: string | null;
+  phoneNumbers: BmPhoneNumber[];
+  /** null = nao deu para listar os modelos (os numeros continuam validos). */
+  templates: BmTemplateInfo[] | null;
 }
 
 export interface ProviderContext {
@@ -74,6 +92,10 @@ export interface Provider {
   logout?(accountId: string): Promise<void>;
   send(input: ProviderSendInput): Promise<ProviderSendResult>;
   syncTemplates?(account: AccountConfig): Promise<TemplateInfo[]>;
+  /** BM de disparo: valida o token, lista os numeros e os modelos da WABA. */
+  bmSync?(bm: BmCredentials): Promise<BmSyncResult>;
+  /** BM de disparo: envia um modelo novo para aprovacao da Meta. */
+  bmCreateTemplate?(bm: BmCredentials, t: { name: string; language: string; category: string; components: unknown[] }): Promise<{ metaTemplateId: string; status: string }>;
   /** Qualidade/limite atuais (Cloud API). */
   refreshInfo?(account: AccountConfig): Promise<{ quality?: QualityRating; messagingTier?: string | null; status?: AccountStatus }>;
   close(): Promise<void>;

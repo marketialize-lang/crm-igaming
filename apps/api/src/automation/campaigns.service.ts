@@ -2,7 +2,7 @@ import { Body, Controller, Get, HttpCode, Injectable, Logger, Param, Patch, Post
 import { sql, type SQL } from "drizzle-orm";
 import { z } from "zod";
 import { TEMPERATURES, type PlayerFilters, type SessionUser } from "@crm/shared";
-import { DbService, one, rows, type Row, type Tx } from "../db/db.service.js";
+import { DbService, arr, one, rows, type Row, type Tx } from "../db/db.service.js";
 import { AuditService } from "../audit/audit.service.js";
 import { BrandsService, type BrandSettingsExt } from "../brands/brands.service.js";
 import { CurrentUser, RequirePermission } from "../auth/permissions.js";
@@ -11,6 +11,12 @@ import { badRequest, iso, notFound, parseBody } from "../common/http.js";
 import { now as clockNow } from "../common/clock.js";
 import { buildWhere } from "../players/players.service.js";
 import { OutboundService } from "./outbound.service.js";
+import { ChannelsService } from "../channels/channels.service.js";
+import { multiChannelFields, refineChannels } from "./journey-def.js";
+import { smartSchema } from "./smart.js";
+import { CostService } from "../whatsapp/cost.service.js";
+import { BM_DEFAULT_PER_SECOND, BM_MESSAGE_TTL_MINUTES, BmCampaignsService, campaignBmSchema, priceFor } from "./bm-campaigns.service.js";
+import { bmTemplateView } from "../whatsapp/bm.service.js";
 
 const UUID = /^[0-9a-f-]{36}$/i;
 
@@ -31,29 +37,46 @@ export const campaignFiltersSchema = z.object({
   daysSinceLastDepositMax: z.number().min(0).max(3650).optional(),
 }).strict();
 
+/** Texto dos canais gratis (e-mail, Web Push, pop-up) quando a campanha usa um modelo de BM no WhatsApp. */
+const channelBodySchema = z.record(z.string().min(2).max(10), z.string().max(4000)).optional();
+
 const messageSchema = z.object({
   body: z.record(z.string().min(2).max(10), z.string().max(4000)).refine((b) => Object.values(b).some((t) => t.trim()), "mensagem vazia"),
   bonusId: z.string().uuid().nullable().optional(),
   linkUrl: z.string().url().max(2000).nullable().optional(),
   templateId: z.string().uuid().nullable().optional(),
-});
+  ...multiChannelFields,
+  channelBody: channelBodySchema,
+}).superRefine(refineChannels);
 
-const createSchema = z.object({
+/** Campanha por BM: o texto vem do modelo aprovado; so bonus e link opcionais (e o texto dos canais gratis, se houver). */
+const bmMessageSchema = z.object({ bonusId: z.string().uuid().nullable().optional(), linkUrl: z.string().url().max(2000).nullable().optional(), ...multiChannelFields, channelBody: channelBodySchema }).superRefine(refineChannels);
+
+const createBase = z.object({
+  smart: smartSchema.default({}),
   name: z.string().trim().min(1).max(120),
   filters: campaignFiltersSchema.default({}),
-  message: messageSchema,
+  message: messageSchema.or(bmMessageSchema),
+  /** BM de disparo: BM + numeros + modelo + ritmo. Sem isso, a campanha usa os numeros da casa como antes. */
+  bm: campaignBmSchema.optional(),
   /** % do publico que NAO recebe (grupo de controle) para medir o efeito real. */
   controlPct: z.number().int().min(0).max(50).default(10),
   scheduledFor: z.string().datetime({ offset: true }).nullable().optional(),
 });
+const createSchema = createBase.superRefine((v, ctx) => {
+  if (!v.bm && !("body" in v.message)) ctx.addIssue({ code: z.ZodIssueCode.custom, path: ["message", "body"], message: "mensagem vazia" });
+});
 const patchSchema = z.object({
-  name: z.string().trim().min(1).max(120), filters: campaignFiltersSchema, message: messageSchema,
+  name: z.string().trim().min(1).max(120), filters: campaignFiltersSchema, message: messageSchema.or(bmMessageSchema), bm: campaignBmSchema, smart: smartSchema,
   controlPct: z.number().int().min(0).max(50), scheduledFor: z.string().datetime({ offset: true }).nullable(),
 }).partial();
+const resumeSchema = z.object({ dropAccountIds: z.array(z.string().uuid()).max(50).default([]) });
 
 const view = (r: Row) => ({
   id: r.id, brandId: r.brand_id, name: r.name, status: r.status, filters: r.filters, message: r.message, controlPct: r.control_pct,
   scheduledFor: iso(r.scheduled_for), startedAt: iso(r.started_at), completedAt: iso(r.completed_at), createdBy: r.created_by, createdAt: iso(r.created_at),
+  bm: r.bm_id ? { bmId: r.bm_id, accountIds: r.bm_account_ids ?? [], templateId: r.bm_template_id, maxPerSecond: r.max_per_second ?? BM_DEFAULT_PER_SECOND } : null,
+  smart: r.smart ?? {}, pauseReason: r.pause_reason ?? null, pausedAt: iso(r.paused_at), estimate: r.estimate ?? null, estimatedAt: iso(r.estimated_at),
 });
 
 function systemUser(tenantId: string): SessionUser {
@@ -68,7 +91,7 @@ function systemUser(tenantId: string): SessionUser {
 export class CampaignsService {
   private readonly log = new Logger("Campaigns");
 
-  constructor(private readonly db: DbService, private readonly audit: AuditService, private readonly brands: BrandsService, private readonly outbound: OutboundService) {}
+  constructor(private readonly db: DbService, private readonly audit: AuditService, private readonly brands: BrandsService, private readonly outbound: OutboundService, private readonly bmc: BmCampaignsService, private readonly costs: CostService, private readonly channels: ChannelsService) {}
 
   private where(user: SessionUser, brandId: string, f: z.infer<typeof campaignFiltersSchema>, extra: SQL[] = []): SQL {
     const now = clockNow();
@@ -87,6 +110,17 @@ export class CampaignsService {
     if (!c) throw notFound("campanha");
     await this.brands.getBrand(tx, c.brand_id, user);
     return c;
+  }
+
+  /** Multicanal: sem texto para os canais gratis, WhatsApp ausente numa campanha de BM e "so gratis" com BM nao fazem sentido. */
+  private async assertChannels(tx: Tx, brandId: string, m: Record<string, any>, hasBm: boolean) {
+    if (!m.channels?.length) return;
+    if (hasBm && !m.channels.includes("whatsapp")) throw badRequest("campanha de BM precisa do canal whatsapp na lista de canais");
+    if (hasBm && m.freeOnly) throw badRequest("\"somente canais gratis\" nao combina com BM de disparo (paga)");
+    if (m.channels.some((c: string) => c !== "whatsapp") && !Object.values((hasBm ? m.channelBody : m.channelBody ?? m.body) ?? {}).some((t) => String(t).trim()) && !m.emailTemplateId) {
+      throw badRequest(hasBm ? "informe channelBody: o texto dos canais gratis (o WhatsApp usa o modelo da BM)" : "mensagem vazia");
+    }
+    if (m.emailTemplateId) await this.channels.assertTemplate(tx, brandId, m.emailTemplateId);
   }
 
   private async assertRefs(tx: Tx, brandId: string, m: z.infer<typeof messageSchema>) {
@@ -108,11 +142,15 @@ export class CampaignsService {
   create(user: SessionUser, brandId: string, b: z.infer<typeof createSchema>) {
     return this.db.withTenant(user.tenantId, async (tx) => {
       await this.brands.getBrand(tx, brandId, user);
-      await this.assertRefs(tx, brandId, b.message);
+      const refs = b.bm ? await this.bmc.resolveRefs(tx, brandId, b.bm) : null;
+      // Campanha por BM: o corpo vem do modelo aprovado (a mensagem so carrega bonus/link).
+      const message = refs ? { ...b.message, body: refs.body, templateId: null } : (b.message as z.infer<typeof messageSchema>);
+      if (!refs) await this.assertRefs(tx, brandId, message as z.infer<typeof messageSchema>);
+      await this.assertChannels(tx, brandId, message, !!refs);
       const r = await one(tx, sql`
-        insert into campaigns (tenant_id, brand_id, name, status, filters, message, control_pct, scheduled_for, created_by)
-        values (${user.tenantId}, ${brandId}, ${b.name}, 'rascunho', ${JSON.stringify(b.filters)}::jsonb, ${JSON.stringify(b.message)}::jsonb,
-                ${b.controlPct}, ${b.scheduledFor ?? null}, ${user.id})
+        insert into campaigns (tenant_id, brand_id, name, status, filters, message, control_pct, scheduled_for, created_by, bm_id, bm_account_ids, bm_template_id, max_per_second, smart)
+        values (${user.tenantId}, ${brandId}, ${b.name}, 'rascunho', ${JSON.stringify(b.filters)}::jsonb, ${JSON.stringify(message)}::jsonb,
+                ${b.controlPct}, ${b.scheduledFor ?? null}, ${user.id}, ${b.bm?.bmId ?? null}, ${arr(b.bm?.accountIds ?? [])}::uuid[], ${b.bm?.templateId ?? null}, ${b.bm?.maxPerSecond ?? null}, ${JSON.stringify(b.smart ?? {})}::jsonb)
         returning *`);
       await this.audit.log(tx, user.tenantId, user, "campaign.create", { type: "campaign", id: r!.id }, { brandId, name: b.name });
       return view(r!);
@@ -123,11 +161,20 @@ export class CampaignsService {
     return this.db.withTenant(user.tenantId, async (tx) => {
       const c = await this.load(tx, user, id);
       if (c.status !== "rascunho" && c.status !== "agendada") throw badRequest("campanha ja enviada nao pode ser editada");
-      if (b.message) await this.assertRefs(tx, c.brand_id, b.message);
+      if (b.bm && !c.bm_id) throw badRequest("campanha criada sem BM nao pode virar campanha de BM (crie outra)");
+      if (c.bm_id && b.message && "body" in b.message) throw badRequest("campanha de BM usa o texto do modelo");
+      const bmNow = c.bm_id ? (b.bm ?? { bmId: c.bm_id, accountIds: c.bm_account_ids, templateId: c.bm_template_id, maxPerSecond: c.max_per_second ?? BM_DEFAULT_PER_SECOND }) : null;
+      const refs = bmNow ? await this.bmc.resolveRefs(tx, c.brand_id, bmNow) : null;
+      if (!refs && b.message) await this.assertRefs(tx, c.brand_id, b.message as z.infer<typeof messageSchema>);
+      const message = refs ? { ...(c.message ?? {}), ...(b.message ?? {}), body: refs.body, templateId: null } : (b.message ?? c.message);
+      await this.assertChannels(tx, c.brand_id, message, !!refs);
+      // Mudou publico, modelo, numeros ou ritmo: a estimativa de custo antiga deixa de valer.
       const r = await one(tx, sql`
         update campaigns set name = ${b.name ?? c.name}, filters = ${JSON.stringify(b.filters ?? c.filters)}::jsonb,
-               message = ${JSON.stringify(b.message ?? c.message)}::jsonb, control_pct = ${b.controlPct ?? c.control_pct},
-               scheduled_for = ${b.scheduledFor !== undefined ? b.scheduledFor : c.scheduled_for}
+               message = ${JSON.stringify(message)}::jsonb, control_pct = ${b.controlPct ?? c.control_pct},
+               scheduled_for = ${b.scheduledFor !== undefined ? b.scheduledFor : c.scheduled_for},
+               bm_account_ids = ${arr(bmNow?.accountIds ?? [])}::uuid[], bm_template_id = ${bmNow?.templateId ?? null}, max_per_second = ${bmNow?.maxPerSecond ?? null},
+               smart = ${JSON.stringify(b.smart ?? c.smart ?? {})}::jsonb, estimate = null, estimated_at = null
         where id = ${id} returning *`);
       return view(r!);
     });
@@ -158,6 +205,7 @@ export class CampaignsService {
     const c = await this.db.withTenant(user.tenantId, async (tx) => {
       const c = await this.load(tx, user, id);
       if (c.status !== "rascunho" && c.status !== "agendada") throw badRequest("campanha ja enviada ou cancelada");
+      if (c.bm_id) await this.bmc.assertReadyToSend(tx, c);
       if (c.scheduled_for && new Date(c.scheduled_for).getTime() > clockNow().getTime()) {
         const r = await one(tx, sql`update campaigns set status = 'agendada' where id = ${id} returning *`);
         await this.audit.log(tx, user.tenantId, user, "campaign.schedule", { type: "campaign", id }, { at: iso(c.scheduled_for) });
@@ -177,6 +225,7 @@ export class CampaignsService {
     const out = { recipients: 0, queued: 0, suppressed: 0 };
     const c = await this.db.withTenant(user.tenantId, (tx) => one(tx, sql`select * from campaigns where id = ${id}`));
     const now = clockNow();
+    const bm = c!.bm_id ? await this.db.withTenant(user.tenantId, (tx) => this.bmc.resolveRefs(tx, c!.brand_id, { bmId: c!.bm_id, accountIds: c!.bm_account_ids, templateId: c!.bm_template_id, maxPerSecond: c!.max_per_second ?? BM_DEFAULT_PER_SECOND })) : null;
     let last = "00000000-0000-0000-0000-000000000000";
     for (;;) {
       const n = await this.db.withTenant(user.tenantId, async (tx) => {
@@ -192,12 +241,36 @@ export class CampaignsService {
             on conflict do nothing returning player_id`);
           out.recipients++;
           if (!ins || grp === "controle") continue;
-          const m = await this.outbound.queueMessage(tx, {
-            tenantId: user.tenantId, brandId: c!.brand_id, settings, playerId: p.id, body: c!.message.body, bonusId: c!.message.bonusId ?? null,
-            linkUrl: c!.message.linkUrl ?? null, templateId: c!.message.templateId ?? null, sourceType: "campaign", sourceId: id, campaignId: id,
-            category: "marketing", deferrable: true, now,
-          });
+          // "So marketing com retorno esperado": mensagem paga a quem nao compensa e suprimida (registrada, com o custo evitado).
+          let gate: Awaited<ReturnType<CostService["returnGate"]>> | null = null;
+          if (c!.smart?.onlyExpectedReturn?.enabled) {
+            const full = await one(tx, sql`select * from players where id = ${p.id}`);
+            gate = await this.costs.returnGate(tx, {
+              brandId: c!.brand_id, tenantId: user.tenantId, p: full!, smart: c!.smart, settings, now, category: bm ? bm.category : "marketing",
+              bmTemplateId: bm?.template.id ?? null, templateCategory: bm?.template.category ?? null, pricing: bm?.bm.pricing ?? null,
+            });
+          }
+          const msg = c!.message as Record<string, any>;
+          const wa = {
+            ...(gate?.block ? { extraSuppression: "sem_retorno_esperado" as const } : {}),
+            templateId: bm ? null : msg.templateId ?? null,
+            // BM de disparo: a mensagem sai pelo ritmo da campanha (numero por capacidade, teto por segundo), nunca pelo despachante geral.
+            ...(bm ? { body: bm.body, category: bm.category, paced: true, bmTemplateId: bm.template.id, expiresInMinutes: BM_MESSAGE_TTL_MINUTES } : {}),
+          };
+          const m = msg.channels?.length
+            ? await this.channels.queueMulti(tx, {
+                tenantId: user.tenantId, brandId: c!.brand_id, settings, playerId: p.id, channels: msg.channels, freeOnly: msg.freeOnly,
+                body: (bm ? msg.channelBody : msg.channelBody ?? msg.body) ?? {}, subject: msg.subject, emailTemplateId: msg.emailTemplateId ?? null,
+                bonusId: msg.bonusId ?? null, linkUrl: msg.linkUrl ?? null, sourceType: "campaign", sourceId: id, campaignId: id,
+                category: bm ? bm.category : "marketing", deferrable: true, now, wa,
+              })
+            : await this.outbound.queueMessage(tx, {
+                tenantId: user.tenantId, brandId: c!.brand_id, settings, playerId: p.id, body: msg.body, bonusId: msg.bonusId ?? null,
+                linkUrl: msg.linkUrl ?? null, sourceType: "campaign", sourceId: id, campaignId: id, category: bm ? bm.category : "marketing", deferrable: true, now, ...wa,
+                templateId: wa.templateId,
+              });
           await tx.execute(sql`update campaign_recipients set message_id = ${m.messageId} where campaign_id = ${id} and player_id = ${p.id}`);
+          if (gate?.block && m.reason === "sem_retorno_esperado" && !("channel" in m && m.channel !== "whatsapp")) await this.costs.recordSkipped(tx, { tenantId: user.tenantId, brandId: c!.brand_id, campaignId: id, messageId: m.messageId, country: null, gate });
           if (m.status === "na_fila") out.queued++;
           else out.suppressed++;
         }
@@ -206,8 +279,87 @@ export class CampaignsService {
       });
       if (n < 500) break;
     }
+    if (out.queued) await this.channels.dispatchDue(user.tenantId).catch((e) => this.log.warn(`campanha ${id}: canais gratis: ${(e as Error).message}`));
+    if (bm) {
+      // Campanha de BM continua "enviando" ate o ritmo despachar tudo (ou pausar/cancelar).
+      await this.bmc.tickCampaign(user.tenantId, id, now).catch((e) => this.log.warn(`campanha ${id}: ${(e as Error).message}`));
+      return out;
+    }
     await this.db.withTenant(user.tenantId, (tx) => tx.execute(sql`update campaigns set status = 'concluida', completed_at = ${clockNow()} where id = ${id}`));
     if (out.queued) await this.outbound.dispatchDue(user.tenantId).catch(() => undefined);
+    return out;
+  }
+
+  /**
+   * Estimativa de custo (campanha de BM): destinatarios do grupo de teste que ainda podem receber (com opt-in, sem autoexclusao
+   * nem trava de risco), por pais, vezes a tabela de precos do dono. E um TETO: limite por pessoa, silencio e menor de idade
+   * suprimem mais na hora do envio. Guarda o resultado na campanha (o disparo exige uma estimativa em dia).
+   */
+  estimate(user: SessionUser, id: string) {
+    return this.db.withTenant(user.tenantId, async (tx) => {
+      const c = await this.load(tx, user, id);
+      if (!c.bm_id) throw badRequest("a estimativa de custo e para campanhas de BM");
+      if (c.status !== "rascunho" && c.status !== "agendada") throw badRequest("campanha ja iniciada");
+      const refs = await this.bmc.resolveRefs(tx, c.brand_id, { bmId: c.bm_id, accountIds: c.bm_account_ids, templateId: c.bm_template_id, maxPerSecond: c.max_per_second ?? BM_DEFAULT_PER_SECOND });
+      const base = this.where(user, c.brand_id, c.filters);
+      const total = await one(tx, sql`
+        select count(*)::int as audience, count(*) filter (where abs(hashtext(${c.id}::text || p.id::text)) % 100 < ${c.control_pct})::int as control from players p ${base}`);
+      const eligible = await rows(tx, sql`
+        select p.country, count(*)::int as n from players p ${this.where(user, c.brand_id, c.filters, [
+          sql`abs(hashtext(${c.id}::text || p.id::text)) % 100 >= ${c.control_pct}`, sql`p.phone_hash is not null`,
+          sql`coalesce((p.marketing_consent->>'whatsapp')::boolean, false)`, sql`p.opted_out_at is null`, sql`not p.self_excluded`, sql`not (coalesce(p.rg_hold_until > now(), false) or p.rg_level >= 3)`,
+        ])} group by 1 order by 2 desc`);
+      const pricing = refs.bm.pricing as { currency?: string; rates?: Record<string, unknown> };
+      const byCountry = eligible.map((e) => {
+        const rate = priceFor(pricing, refs.category, e.country);
+        return { country: e.country ?? "*", recipients: e.n as number, rate, cost: rate === null ? null : Math.round(rate * e.n * 100) / 100 };
+      });
+      const missingRates = byCountry.filter((x) => x.rate === null).map((x) => x.country);
+      const billable = byCountry.reduce((s, x) => s + x.recipients, 0);
+      const costTotal = Math.round(byCountry.reduce((s, x) => s + (x.cost ?? 0), 0) * 100) / 100;
+      const caps = await this.bmc.capacity(tx, refs.accounts, clockNow());
+      const healthy = caps.filter((x) => x.healthy);
+      const dailyCapacity = healthy.reduce((s, x) => s + x.remaining, 0);
+      const perDay = healthy.reduce((s, x) => s + x.effectiveLimit, 0);
+      const mps = c.max_per_second ?? BM_DEFAULT_PER_SECOND;
+      const est = {
+        category: refs.category, currency: pricing.currency ?? null, upperBound: true,
+        audience: total!.audience, control: total!.control, test: total!.audience - total!.control, billable,
+        byCountry, total: costTotal, missingRates,
+        capacity: {
+          numbers: caps, healthyNumbers: healthy.length, availableToday: dailyCapacity, perDay, maxPerSecond: mps,
+          daysNeeded: perDay > 0 ? Math.max(1, Math.ceil(billable / perDay)) : null, minutesAtCeiling: Math.ceil(billable / mps / 60),
+        },
+        generatedAt: clockNow().toISOString(),
+      };
+      const r = await one(tx, sql`update campaigns set estimate = ${JSON.stringify(est)}::jsonb, estimated_at = ${clockNow()} where id = ${id} returning *`);
+      await this.audit.log(tx, user.tenantId, user, "campaign.estimate", { type: "campaign", id }, { billable, total: costTotal, missing: missingRates.length });
+      return { ...est, campaign: view(r!), template: bmTemplateView(refs.template) };
+    });
+  }
+
+  /** Custo da campanha: estimado, esperado, real (webhook), mensagens gratis e economia. */
+  costReport(user: SessionUser, id: string) {
+    return this.db.withTenant(user.tenantId, async (tx) => this.costs.campaignReport(tx, await this.load(tx, user, id)));
+  }
+
+  pause(user: SessionUser, id: string) {
+    return this.db.withTenant(user.tenantId, async (tx) => {
+      const c = await this.load(tx, user, id);
+      if (!c.bm_id) throw badRequest("so campanhas de BM podem ser pausadas");
+      await this.bmc.pause(tx, user, c);
+      return view((await one(tx, sql`select * from campaigns where id = ${id}`))!);
+    });
+  }
+
+  async resume(user: SessionUser, id: string, dropAccountIds: string[]) {
+    const out = await this.db.withTenant(user.tenantId, async (tx) => {
+      const c = await this.load(tx, user, id);
+      if (!c.bm_id) throw badRequest("so campanhas de BM podem ser retomadas");
+      await this.bmc.resume(tx, user, c, dropAccountIds);
+      return view((await one(tx, sql`select * from campaigns where id = ${id}`))!);
+    });
+    await this.bmc.tickCampaign(user.tenantId, id).catch((e) => this.log.warn(`campanha ${id}: ${(e as Error).message}`));
     return out;
   }
 
@@ -231,6 +383,7 @@ export class CampaignsService {
       const c = await this.load(tx, user, id);
       if (c.status === "cancelada") return view(c);
       await tx.execute(sql`update outbound_messages set status = 'cancelada' where campaign_id = ${id} and status = 'na_fila'`);
+      await this.channels.cancelCampaign(tx, id);
       const r = await one(tx, sql`update campaigns set status = 'cancelada', completed_at = coalesce(completed_at, ${clockNow()}) where id = ${id} returning *`);
       await this.audit.log(tx, user.tenantId, user, "campaign.cancel", { type: "campaign", id }, {});
       return view(r!);
@@ -293,6 +446,7 @@ export class CampaignsService {
         test, control, upliftPp: uplift, incrementalDepositedBase: incremental,
         messages: { byStatus, suppressed, delivered, read, replied },
         links: { clicks: clicks?.clicks ?? 0, uniqueClickers: clicks?.clickers ?? 0 },
+        channels: (await this.channels.report(tx, { campaignId: id }, windowDays)).channels,
       };
     });
   }
@@ -338,6 +492,35 @@ export class CampaignsController {
   @RequirePermission("settings.manage")
   send(@CurrentUser() u: SessionUser, @Param("id") id: string) {
     return this.c.send(u, id);
+  }
+
+  /** Campanha de BM: estimativa de custo (tabela de precos do dono) e capacidade dos numeros. Obrigatoria antes de disparar. */
+  @Post("campaigns/:id/estimate")
+  @HttpCode(200)
+  @RequirePermission("settings.manage")
+  estimate(@CurrentUser() u: SessionUser, @Param("id") id: string) {
+    return this.c.estimate(u, id);
+  }
+
+  @Get("campaigns/:id/cost-report")
+  @RequirePermission("players.read")
+  costReport(@CurrentUser() u: SessionUser, @Param("id") id: string) {
+    return this.c.costReport(u, id);
+  }
+
+  @Post("campaigns/:id/pause")
+  @HttpCode(200)
+  @RequirePermission("settings.manage")
+  pause(@CurrentUser() u: SessionUser, @Param("id") id: string) {
+    return this.c.pause(u, id);
+  }
+
+  /** Retomar depois de pausa (manual ou automatica). Corpo opcional: { dropAccountIds } para retirar numeros com problema. */
+  @Post("campaigns/:id/resume")
+  @HttpCode(200)
+  @RequirePermission("settings.manage")
+  resume(@CurrentUser() u: SessionUser, @Param("id") id: string, @Body() body: unknown) {
+    return this.c.resume(u, id, parseBody(resumeSchema, body ?? {}).dropAccountIds);
   }
 
   @Post("campaigns/:id/cancel")

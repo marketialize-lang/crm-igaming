@@ -5,7 +5,7 @@
  */
 import { randomUUID } from "node:crypto";
 import type { AccountConfig } from "../contract.js";
-import { ProviderError, type Provider, type ProviderContext, type ProviderSendInput, type ProviderSendResult } from "./types.js";
+import { ProviderError, type BmCredentials, type BmSyncResult, type Provider, type ProviderContext, type ProviderSendInput, type ProviderSendResult } from "./types.js";
 
 class Rng {
   private s: number;
@@ -49,6 +49,23 @@ export class SimulatedProvider implements Provider {
     this.connected.add(account.id);
     this.rngs.set(account.id, new Rng(account.simulated?.seed ?? Date.now()));
     this.ctx.emit({ type: "account", accountId: account.id, status: "connected", quality: "GREEN", messagingTier: "SIMULATED", detail: "simulador" });
+  }
+
+  /** BM de demonstracao: dois numeros fixos (saudaveis, tier simulado), sem modelos. Nunca fala com a Meta. */
+  async bmSync(bm: BmCredentials): Promise<BmSyncResult> {
+    const base = bm.wabaId.slice(0, 26);
+    const tail = bm.wabaId.slice(-6).padStart(6, "0");
+    return {
+      name: `BM simulada ${bm.wabaId.slice(-4)}`,
+      phoneNumbers: [1, 2].map((i) => ({
+        phoneNumberId: `${base}0${i}`, phoneNumber: `+551190${tail}${i}`, verifiedName: `Simulado ${i}`, quality: "GREEN" as const, messagingTier: "SIMULATED", status: "connected" as const,
+      })),
+      templates: [],
+    };
+  }
+
+  async bmCreateTemplate(_bm: BmCredentials, t: { name: string }): Promise<{ metaTemplateId: string; status: string }> {
+    return { metaTemplateId: `sim-${t.name}-${randomUUID().slice(0, 8)}`, status: "PENDING" };
   }
 
   async disconnect(accountId: string): Promise<void> {

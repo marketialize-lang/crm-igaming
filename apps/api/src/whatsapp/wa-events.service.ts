@@ -7,7 +7,13 @@ import { CryptoService } from "../common/crypto.service.js";
 import { AuditService } from "../audit/audit.service.js";
 import { RealtimeService } from "../realtime/realtime.service.js";
 import { WaBusService } from "./wa-bus.service.js";
+import { applyBmEvent, guardAccount } from "./bm-events.js";
 import { config } from "../config.js";
+import { CostService } from "./cost.service.js";
+import { WalletService } from "./wallet.service.js";
+import { FreeWindowsService } from "./free-windows.service.js";
+import { OutboundService } from "../automation/outbound.service.js";
+import type { BrandSettingsExt } from "../brands/brands.service.js";
 import { evaluateHarm, harmKeywordIn, harmSettingsOf, type HarmOutcome } from "../money/harm.js";
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
@@ -69,6 +75,10 @@ export class WaEventsService implements OnModuleInit {
     private readonly audit: AuditService,
     private readonly realtime: RealtimeService,
     private readonly bus: WaBusService,
+    private readonly costs: CostService,
+    private readonly wallet: WalletService,
+    private readonly windows: FreeWindowsService,
+    private readonly outbound: OutboundService,
   ) {}
 
   onModuleInit() {
@@ -97,6 +107,7 @@ export class WaEventsService implements OnModuleInit {
   private async apply(tx: Tx, ev: GatewayEvent, after: (() => void)[]): Promise<void> {
     const { tenantId, brandId } = ev;
     const at = new Date(ev.at ?? Date.now());
+    if (await applyBmEvent(tx, ev, { audit: this.audit, realtime: this.realtime, bus: this.bus }, after)) return;
     switch (ev.type) {
       case "message.status": {
         if (!UUID.test(ev.requestId)) return;
@@ -131,6 +142,18 @@ export class WaEventsService implements OnModuleInit {
           await tx.execute(sql`
             insert into contact_log (tenant_id, brand_id, player_id, user_id, channel, direction, message_id, at)
             select ${tenantId}, ${brandId}, player_id, sent_by, 'whatsapp', 'saida', id, ${at} from outbound_messages where id = ${ev.requestId}`);
+          // Resposta da empresa em ate 24h ao anuncio (CTWA/CTA): abre a janela gratis de 72h.
+          await this.costs.openFepOnReply(tx, brandId, r.phone_hash, at);
+        }
+        // Mensagem que nao saiu: devolve o debito da carteira (modo revenda).
+        if (r && (r.status === "falhou" || r.status === "bloqueada" || r.status === "expirada")) await this.wallet.refund(tx, tenantId, r.id, `status ${r.status}`);
+        // Custo REAL (webhook `pricing`): independe da ordem dos status; marketing nunca vira utilidade.
+        if (ev.pricing && UUID.test(ev.requestId)) {
+          const a = await this.costs.recordActual(tx, ev.requestId, ev.pricing, at);
+          if (a) {
+            const w = await this.wallet.get(tx, tenantId);
+            if (w?.enabled) await this.wallet.adjust(tx, tenantId, ev.requestId, this.wallet.price(w, { free: !ev.pricing.billable, category: a.category ?? a.row.charge_category, country: a.row.country ?? null, metaCostUsd: a.actualUsd }));
+          }
         }
         if (r) after.push(() => this.realtime.emitRaw(tenantId, brandId, { type: "wa.message_status", brandId, messageId: r.id, playerId: r.player_id, status: r.status }));
         return;
@@ -172,6 +195,25 @@ export class WaEventsService implements OnModuleInit {
                   ${ev.text ? this.crypto.encrypt(ev.text.slice(0, 8000)) : null}, ${ev.mediaType}, ${replyTo}, ${!!ev.isOptOut}, ${!!ev.isOptIn}, ${at}, ${conv!.id})
           on conflict (tenant_id, provider_message_id) do nothing returning id`);
         if (!inserted) return;
+        if (ev.referral) await this.costs.recordReferral(tx, { brandId, conversationId: conv!.id, playerId: player?.id ?? null, referral: ev.referral, at });
+        // O jogador abriu uma janela: libera UMA mensagem que esperava por ela (a de maior prioridade); o envio sai depois do commit.
+        const rel = await this.windows.releaseOne(tx, brandId, phoneHash, at);
+        if (rel?.accountId) {
+          const slot = new Map([[rel.messageId, { accountId: rel.accountId, notBefore: at }]]);
+          after.push(() => { this.outbound.dispatchDue(tenantId, at, 1, slot).catch(() => undefined); });
+        }
+        // Robo de primeira resposta (numero desconhecido; opt-out so com novo opt-in explicito).
+        const plan = await this.windows.botPlan(tx, { tenantId, brandId, fromPhone: ev.fromPhone, phoneHash, conversationId: conv!.id, isOptOut: !!ev.isOptOut, isOptIn: !!ev.isOptIn, settings: brandSettings, at });
+        if (plan && accountId) {
+          const q = await this.outbound.queueMessage(tx, {
+            tenantId, brandId, settings: brandSettings as BrandSettingsExt, playerId: plan.playerId, body: plan.body, sourceType: "system", category: "service",
+            deferrable: false, informational: true, accountId, conversationId: conv!.id, now: at,
+          });
+          if (q.status === "na_fila") {
+            const slot = new Map([[q.messageId, { accountId, notBefore: at }]]);
+            after.push(() => { this.outbound.dispatchDue(tenantId, at, 1, slot).catch(() => undefined); });
+          }
+        }
         if (replyTo) await tx.execute(sql`update outbound_messages set replied_at = coalesce(replied_at, ${at}) where id = ${replyTo}`);
         if (player) {
           await tx.execute(sql`
@@ -212,6 +254,8 @@ export class WaEventsService implements OnModuleInit {
                  messaging_tier = coalesce(${ev.messagingTier ?? null}, messaging_tier), last_error = ${ev.detail?.slice(0, 500) ?? null}, updated_at = now()
           where id = ${ev.accountId} and brand_id = ${brandId} returning id, label`);
         if (!r) return;
+        // BM de disparo: numero em VERMELHO ou restringido/banido pausa as campanhas que o usam (e avisa). Nunca troca de numero/BM.
+        await guardAccount(tx, { audit: this.audit, realtime: this.realtime, bus: this.bus }, tenantId, brandId, ev.accountId, ev.status, ev.quality, after);
         if (ev.status === "restricted" || ev.status === "banned") {
           await this.audit.log(tx, tenantId, null, "wa.account_restricted", { type: "wa_account", id: ev.accountId }, { status: ev.status });
           after.push(() => this.realtime.emitAdmins(tenantId, { type: "audit.alert", action: `wa.account_${ev.status}`, by: r.label, at: at.toISOString() }));
@@ -228,6 +272,7 @@ export class WaEventsService implements OnModuleInit {
                  messaging_tier = coalesce(${h.messagingTier}, messaging_tier), updated_at = now()
           where id = ${h.accountId} and brand_id = ${brandId} returning id`);
         if (!acc) return;
+        await guardAccount(tx, { audit: this.audit, realtime: this.realtime, bus: this.bus }, tenantId, brandId, h.accountId, h.status, h.quality, after);
         await tx.execute(sql`
           insert into wa_account_health_daily (tenant_id, brand_id, account_id, date, sent, delivered, read, failed, replies, quality, status, updated_at)
           values (${tenantId}, ${brandId}, ${h.accountId}, ${(h.updatedAt ?? at.toISOString()).slice(0, 10)}::date, ${h.sentToday}, ${h.deliveredToday},
