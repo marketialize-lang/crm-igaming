@@ -558,7 +558,9 @@
     "tabs": {
       "accounts": "Números",
       "templates": "Modelos de mensagem",
-      "bms": "BMs de disparo"
+      "bms": "BMs de disparo",
+      "economy": "Economia",
+      "wallet": "Carteira"
     },
     "accountsIntro": "Conecte os números de cada casa. As regras de proteção (opt-out, horário de silêncio e limite por pessoa) valem para todos e não podem ser desligadas.",
     "connect": "Conectar número",
@@ -1956,6 +1958,170 @@
       "approvalNote": "Ao enviar, o modelo fica \"Em análise\" até a Meta aprovar ou recusar (o motivo aparece na lista).",
       "preview": "Prévia",
       "submit": "Enviar para aprovação"
+    }
+  },
+  "eco": {
+    "intro": "Controle quanto o WhatsApp custa: aproveite as janelas gratuitas da Meta, segure o que geraria custo e acompanhe a economia.",
+    "brand": "Casa",
+    "noBrand": "Nenhuma casa disponível.",
+    "smart": {
+      "title": "Disparo inteligente",
+      "free": "Priorizar janelas grátis",
+      "freeHint": "Quem está com janela grátis aberta (atendimento 24h ou anúncio 72h) recebe primeiro; os demais seguem depois.",
+      "freeHintJourney": "No cadastro e no primeiro depósito, a mensagem espera a janela grátis do jogador quando ela existe.",
+      "ret": "Só enviar marketing com retorno esperado",
+      "retHint": "Mensagem paga de marketing só sai se o valor esperado do jogador (receita em risco ou ticket médio) superar o custo vezes o fator. Mensagens grátis sempre saem.",
+      "factor": "Fator",
+      "factorHint": "valor esperado deve ser maior que {f}x o custo"
+    },
+    "freeOnly": {
+      "title": "Somente janelas grátis",
+      "on": "Ligado",
+      "off": "Desligado",
+      "toggle": "Enviar somente em janelas grátis",
+      "explain1": "Ligado: o sistema só envia mensagem quando o jogador abriu uma janela, ou seja, quando ele escreveu para você (atendimento, 24h) ou veio de um anúncio e foi respondido (grátis, 72h).",
+      "explain2": "O resto não é enviado agora: fica aguardando a janela abrir e sai automaticamente quando o jogador interagir.",
+      "explain3": "Se a janela não abrir até a validade da fila, a mensagem vence sem ser enviada e nada é cobrado.",
+      "allowance": "Franquia mensal por número",
+      "allowanceHint": "Respostas de atendimento grátis por número a cada mês (padrão 1.000). Avisamos a 80% e 100%.",
+      "ttl": "Validade da fila (dias)",
+      "ttlHint": "Quanto tempo a mensagem espera pela janela antes de vencer (1 a 60).",
+      "saved": "Salvo.",
+      "errors": {
+        "allowance": "A franquia deve ser um número inteiro entre 1 e 100.000.",
+        "ttl": "A validade deve ser de 1 a 60 dias."
+      }
+    },
+    "bot": {
+      "title": "Robô de primeira resposta",
+      "on": "Ligado",
+      "off": "Desligado",
+      "toggle": "Responder automaticamente a primeira mensagem",
+      "explain": "Quando um jogador escreve pela primeira vez, o robô manda um aviso de atendimento (sem oferta). Isso abre a janela e permite enviar as mensagens que estavam aguardando.",
+      "lang": {
+        "pt-BR": "Texto em português",
+        "en": "Texto em inglês",
+        "zh-CN": "Texto em chinês"
+      },
+      "hint": "O robô usa o idioma do jogador. Você pode usar '{nome}' para o nome dele.",
+      "saved": "Salvo.",
+      "errors": {
+        "empty": "Preencha o texto nos 3 idiomas."
+      }
+    },
+    "report": {
+      "title": "Relatório de economia",
+      "days": "{n} dias",
+      "free": "Enviadas grátis",
+      "freeSub": "{p}% do total enviado",
+      "paid": "Enviadas pagas",
+      "paidSub": "de {n} enviadas",
+      "awaiting": "Aguardando janela",
+      "awaitingSub": "{n} já liberadas da fila",
+      "expired": "Vencidas sem janela",
+      "expiredSub": "Não enviadas, sem custo",
+      "allowanceTitle": "Franquia de atendimento usada por número (mês atual)",
+      "allowanceSub": "Franquia: {n} por número",
+      "number": "Número",
+      "used": "Usada",
+      "remaining": "Restante",
+      "noNumbers": "Nenhum número conectado nesta casa."
+    },
+    "cost": {
+      "title": "Custo",
+      "estimated": "Estimado",
+      "expected": "Esperado",
+      "actual": "Real",
+      "freeMsgs": "Mensagens grátis",
+      "paidMsgs": "Mensagens pagas",
+      "priced": "Com custo real da Meta",
+      "savings": "Economia total",
+      "byFree": "Por janelas grátis",
+      "byReturn": "Por falta de retorno esperado ({n} não enviadas)",
+      "mismatch": "{n} mensagens foram cobradas em categoria diferente da esperada."
+    },
+    "windows": {
+      "title": "Janelas de WhatsApp",
+      "service": "Atendimento 24h",
+      "serviceSub": "Após o jogador escrever",
+      "fep": "Grátis 72h",
+      "fepSub": "Anúncio com resposta",
+      "open": "Aberta",
+      "closed": "Fechada",
+      "pending": "Aguardando resposta",
+      "noneOpen": "Nenhuma janela aberta: mensagens de marketing seriam cobradas.",
+      "leftLabel": "restante",
+      "since": "Desde {at}",
+      "origin": "Origem",
+      "adId": "Anúncio",
+      "adCampaign": "Campanha do anúncio",
+      "firstTouch": "Primeiro contato"
+    }
+  },
+  "wallet": {
+    "intro": "Saldo em dólar para pagar as mensagens enviadas. Cada mensagem paga é debitada no envio e devolvida se não sair.",
+    "introVendor": "Gerencie o saldo e o preço das mensagens de cada cliente.",
+    "empty": "Saldo zerado: os envios pagos estão bloqueados até a próxima recarga.",
+    "low": "Saldo baixo: {b} (alerta em {l}). Recarregue para não interromper os envios.",
+    "balance": "Saldo",
+    "lowAt": "Alerta abaixo de {l}",
+    "price": "Preço da mensagem",
+    "priceSub": "Custo da Meta vezes o multiplicador",
+    "topup": "Recarregar",
+    "config": "Configurar preço",
+    "ledger": {
+      "title": "Extrato",
+      "when": "Data",
+      "kind": "Tipo",
+      "detail": "Detalhe",
+      "amount": "Valor",
+      "balance": "Saldo após",
+      "empty": "Nenhum lançamento ainda.",
+      "kinds": {
+        "topup": "Recarga",
+        "debit": "Débito",
+        "refund": "Estorno",
+        "adjust": "Ajuste"
+      }
+    },
+    "topupModal": {
+      "title": "Recarregar carteira",
+      "amount": "Valor (US$)",
+      "note": "Observação (opcional)",
+      "confirm": "Confirmar recarga",
+      "errors": {
+        "amount": "Informe um valor maior que zero."
+      }
+    },
+    "configModal": {
+      "title": "Configurar carteira",
+      "enabled": "Carteira ligada (cobrar por mensagem)",
+      "multiplier": "Multiplicador do preço",
+      "multiplierHint": "Preço de venda = custo da Meta x multiplicador (pode ser menor que 1).",
+      "low": "Alerta de saldo baixo (US$)",
+      "lowHint": "Avisa quando o saldo ficar igual ou abaixo deste valor.",
+      "fixedNote": "Preços fixos por país continuam como estão.",
+      "errors": {
+        "multiplier": "O multiplicador deve estar entre 0 e 100.",
+        "low": "Informe um valor de alerta válido."
+      }
+    },
+    "vendor": {
+      "title": "Carteiras dos clientes",
+      "hint": "Recarregue o saldo e defina o preço de cada cliente.",
+      "client": "Cliente",
+      "status": "Carteira",
+      "balance": "Saldo",
+      "price": "Preço",
+      "actions": "Ações",
+      "empty": "Nenhum cliente ainda.",
+      "lowTag": "Saldo baixo",
+      "on": "Ligada",
+      "off": "Desligada",
+      "topup": "Recarga",
+      "ledger": "Extrato",
+      "topupTitle": "Recarregar {c}",
+      "configTitle": "Preço e alerta de {c}"
     }
   }
 }

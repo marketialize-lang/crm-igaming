@@ -99,6 +99,7 @@ export interface BmCampaignInput {
   linkUrl?: string | null;
   controlPct: number;
   scheduledFor?: string | null;
+  smart?: { prioritizeFreeWindows?: boolean; onlyExpectedReturn?: { enabled: boolean; factor?: number } };
   bm: { bmId: string; accountIds: string[]; templateId: string; maxPerSecond: number };
 }
 /** Campanha de BM como a API devolve (estados em portugues). */
@@ -142,7 +143,7 @@ export const bmApi = {
     return req<BmCampaign>("POST", `/brands/${brandId}/campaigns`, { ...rest, message: { bonusId: input.bonusId ?? null, linkUrl: input.linkUrl ?? null } });
   },
   update: (id: string, patch: Omit<BmCampaignInput, "brandId" | "scheduledFor">) =>
-    req<BmCampaign>("PATCH", `/campaigns/${id}`, { name: patch.name, filters: patch.filters, message: { bonusId: patch.bonusId ?? null, linkUrl: patch.linkUrl ?? null }, bm: patch.bm, controlPct: patch.controlPct }),
+    req<BmCampaign>("PATCH", `/campaigns/${id}`, { name: patch.name, filters: patch.filters, message: { bonusId: patch.bonusId ?? null, linkUrl: patch.linkUrl ?? null }, bm: patch.bm, controlPct: patch.controlPct, ...(patch.smart ? { smart: patch.smart } : {}) }),
   estimate: (id: string) => req<BmEstimate & { campaign: BmCampaign }>("POST", `/campaigns/${id}/estimate`),
   send: (id: string) => req<BmCampaign>("POST", `/campaigns/${id}/send`),
   pause: (id: string) => req<BmCampaign>("POST", `/campaigns/${id}/pause`),

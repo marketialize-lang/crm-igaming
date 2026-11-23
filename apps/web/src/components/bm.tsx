@@ -10,6 +10,7 @@ import { Modal, Skeleton, TempBadge } from "@/components/ui";
 import { Field, Pill, QueryError, Stat, previewText, useBrandFilter, type Tone } from "@/components/p2";
 import { dateTime, num } from "@/lib/format";
 import { cn } from "@/lib/cn";
+import { DEFAULT_SMART, SmartOptionsField, smartPayload } from "@/components/wa-economy";
 
 const BM_STATUS_TONE: Record<BmStatus, Tone> = { connected: "green", connecting: "yellow", error: "red" };
 const QUALITY_TONE: Record<string, Tone> = { GREEN: "green", YELLOW: "yellow", RED: "red" };
@@ -700,6 +701,7 @@ export function BmCampaignModal({ defaultBrand, onClose }: { defaultBrand: strin
   const [linkUrl, setLinkUrl] = useState("");
   const [controlPct, setControlPct] = useState(10);
   const [maxPerSecond, setMaxPerSecond] = useState(5);
+  const [smart, setSmart] = useState(DEFAULT_SMART);
   const [campaignId, setCampaignId] = useState<string | null>(null);
   const [est, setEst] = useState<BmEstimate | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -715,7 +717,7 @@ export function BmCampaignModal({ defaultBrand, onClose }: { defaultBrand: strin
 
   // Qualquer mudanca invalida a estimativa: e preciso estimar de novo antes de disparar.
   const accKey = accountIds.join(",");
-  useEffect(() => setEst(null), [name, bmId, accKey, templateId, temps, source, bonusId, linkUrl, controlPct, maxPerSecond]);
+  useEffect(() => setEst(null), [name, bmId, accKey, templateId, temps, source, bonusId, linkUrl, controlPct, maxPerSecond, smart]);
 
   const toggleTemp = (k: string) => setTemps((s) => (s.includes(k) ? s.filter((x) => x !== k) : [...s, k]));
   const toggleAcc = (id: string) => setAccountIds((s) => (s.includes(id) ? s.filter((x) => x !== id) : [...s, id]));
@@ -735,6 +737,7 @@ export function BmCampaignModal({ defaultBrand, onClose }: { defaultBrand: strin
         bonusId: bonusId || null,
         linkUrl: linkUrl.trim() || null,
         controlPct,
+        smart: smartPayload(smart),
         bm: { bmId, accountIds, templateId, maxPerSecond },
       };
       let id = campaignId;
@@ -892,6 +895,7 @@ export function BmCampaignModal({ defaultBrand, onClose }: { defaultBrand: strin
               <span className="w-12 text-right font-display text-2xl leading-none text-accent">{controlPct}%</span>
             </div>
           </div>
+          <SmartOptionsField value={smart} onChange={setSmart} />
         </div>
 
         <div className="space-y-3">

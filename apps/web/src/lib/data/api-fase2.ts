@@ -294,6 +294,7 @@ export const fase2Api: F2 = {
       message: { body: tpl.bodies, templateId: tpl.id, bonusId: input.bonusId, linkUrl: input.linkUrl ?? null },
       controlPct: input.controlPct,
       scheduledFor: input.scheduledAt,
+      ...(input.smart ? { smart: input.smart } : {}),
     });
     const sent = await req<ApiCampaign>("POST", `/campaigns/${c.id}/send`);
     return toCampaign(sent);

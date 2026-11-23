@@ -10,6 +10,7 @@ import { ds } from "@/lib/data";
 import { useApp } from "./providers";
 import { TempBadge, Skeleton } from "./ui";
 import { SourceIcon, useUnits } from "./player-card";
+import { PlayerWindows } from "./wa-economy";
 import { money, duration, dateTime, sinceSeconds } from "@/lib/format";
 import { cn } from "@/lib/cn";
 
@@ -163,6 +164,9 @@ function Detail({ p, onClose }: { p: PlayerDetail; onClose: () => void }) {
             <Mini label={t("pendingDeposits")} value={String(p.pendingDeposits)} />
           </div>
         </div>
+
+        {/* janelas de WhatsApp abertas (atendimento 24h / gratis 72h) e origem do anuncio */}
+        <PlayerWindows playerId={p.id} />
 
         {/* historico de temperatura */}
         <div>

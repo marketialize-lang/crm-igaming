@@ -292,6 +292,8 @@ export type JourneyStep =
 export interface JourneyDefinition {
   trigger: { type: JourneyTriggerType; to?: Temperature[] };
   steps: JourneyStep[];
+  /** Disparo inteligente: prioriza janelas gratis / so envia marketing com retorno esperado. */
+  smart?: { prioritizeFreeWindows?: boolean; onlyExpectedReturn?: { enabled: boolean; factor?: number } };
 }
 export interface Journey {
   id: string;
@@ -361,6 +363,7 @@ export interface CampaignInput {
   linkUrl?: string | null;
   controlPct: number;
   scheduledAt: string | null;
+  smart?: { prioritizeFreeWindows?: boolean; onlyExpectedReturn?: { enabled: boolean; factor?: number } };
 }
 
 // ---------- conversas e equipes ----------

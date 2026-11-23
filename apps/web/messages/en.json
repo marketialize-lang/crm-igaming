@@ -558,7 +558,9 @@
     "tabs": {
       "accounts": "Numbers",
       "templates": "Message templates",
-      "bms": "Broadcast BMs"
+      "bms": "Broadcast BMs",
+      "economy": "Savings",
+      "wallet": "Wallet"
     },
     "accountsIntro": "Connect each brand's numbers. Protection rules (opt-out, quiet hours and per-person limit) apply to all of them and cannot be turned off.",
     "connect": "Connect number",
@@ -1956,6 +1958,170 @@
       "approvalNote": "Once submitted, the template stays \"Pending\" until Meta approves or rejects it (the reason shows in the list).",
       "preview": "Preview",
       "submit": "Submit for approval"
+    }
+  },
+  "eco": {
+    "intro": "Control what WhatsApp costs: use Meta's free windows, hold back what would cost money and track the savings.",
+    "brand": "Brand",
+    "noBrand": "No brand available.",
+    "smart": {
+      "title": "Smart sending",
+      "free": "Prioritize free windows",
+      "freeHint": "Players with a free window open (24h service or 72h ad window) get their message first; the rest follow.",
+      "freeHintJourney": "On sign-up and first deposit, the message waits for the player's free window when there is one.",
+      "ret": "Only send marketing with expected return",
+      "retHint": "A paid marketing message only goes out if the player's expected value (revenue at risk or average ticket) exceeds the cost times the factor. Free messages always go out.",
+      "factor": "Factor",
+      "factorHint": "expected value must be above {f}x the cost"
+    },
+    "freeOnly": {
+      "title": "Free windows only",
+      "on": "On",
+      "off": "Off",
+      "toggle": "Send only inside free windows",
+      "explain1": "On: the system only sends a message when the player has opened a window, meaning they wrote to you (service, 24h) or came from an ad and got a reply (free, 72h).",
+      "explain2": "Everything else is not sent now: it waits for the window to open and goes out automatically when the player interacts.",
+      "explain3": "If no window opens before the queue validity ends, the message expires unsent and nothing is charged.",
+      "allowance": "Monthly allowance per number",
+      "allowanceHint": "Free service replies per number each month (default 1,000). We warn at 80% and 100%.",
+      "ttl": "Queue validity (days)",
+      "ttlHint": "How long a message waits for a window before it expires (1 to 60).",
+      "saved": "Saved.",
+      "errors": {
+        "allowance": "The allowance must be a whole number from 1 to 100,000.",
+        "ttl": "Validity must be 1 to 60 days."
+      }
+    },
+    "bot": {
+      "title": "First-reply bot",
+      "on": "On",
+      "off": "Off",
+      "toggle": "Automatically answer the first message",
+      "explain": "When a player writes for the first time, the bot sends a service notice (no offer). This opens the window and lets the waiting messages go out.",
+      "lang": {
+        "pt-BR": "Text in Portuguese",
+        "en": "Text in English",
+        "zh-CN": "Text in Chinese"
+      },
+      "hint": "The bot uses the player's language. You can use '{nome}' for their name.",
+      "saved": "Saved.",
+      "errors": {
+        "empty": "Fill in the text in all 3 languages."
+      }
+    },
+    "report": {
+      "title": "Savings report",
+      "days": "{n} days",
+      "free": "Sent free",
+      "freeSub": "{p}% of all sent",
+      "paid": "Sent paid",
+      "paidSub": "of {n} sent",
+      "awaiting": "Waiting for window",
+      "awaitingSub": "{n} already released from the queue",
+      "expired": "Expired without window",
+      "expiredSub": "Not sent, no cost",
+      "allowanceTitle": "Service allowance used per number (current month)",
+      "allowanceSub": "Allowance: {n} per number",
+      "number": "Number",
+      "used": "Used",
+      "remaining": "Remaining",
+      "noNumbers": "No number connected to this brand."
+    },
+    "cost": {
+      "title": "Cost",
+      "estimated": "Estimated",
+      "expected": "Expected",
+      "actual": "Actual",
+      "freeMsgs": "Free messages",
+      "paidMsgs": "Paid messages",
+      "priced": "With actual Meta cost",
+      "savings": "Total savings",
+      "byFree": "From free windows",
+      "byReturn": "From no expected return ({n} not sent)",
+      "mismatch": "{n} messages were billed in a different category than expected."
+    },
+    "windows": {
+      "title": "WhatsApp windows",
+      "service": "Service 24h",
+      "serviceSub": "After the player writes",
+      "fep": "Free 72h",
+      "fepSub": "Ad with a reply",
+      "open": "Open",
+      "closed": "Closed",
+      "pending": "Awaiting reply",
+      "noneOpen": "No window open: marketing messages would be charged.",
+      "leftLabel": "left",
+      "since": "Since {at}",
+      "origin": "Source",
+      "adId": "Ad",
+      "adCampaign": "Ad campaign",
+      "firstTouch": "First touch"
+    }
+  },
+  "wallet": {
+    "intro": "Dollar balance that pays for the messages sent. Each paid message is debited on send and refunded if it does not go out.",
+    "introVendor": "Manage the balance and the message price of each client.",
+    "empty": "Balance is zero: paid sends are blocked until the next top-up.",
+    "low": "Low balance: {b} (alert at {l}). Top up so sending is not interrupted.",
+    "balance": "Balance",
+    "lowAt": "Alert below {l}",
+    "price": "Message price",
+    "priceSub": "Meta cost times the multiplier",
+    "topup": "Top up",
+    "config": "Set price",
+    "ledger": {
+      "title": "Statement",
+      "when": "Date",
+      "kind": "Type",
+      "detail": "Detail",
+      "amount": "Amount",
+      "balance": "Balance after",
+      "empty": "No entries yet.",
+      "kinds": {
+        "topup": "Top-up",
+        "debit": "Debit",
+        "refund": "Refund",
+        "adjust": "Adjustment"
+      }
+    },
+    "topupModal": {
+      "title": "Top up wallet",
+      "amount": "Amount (US$)",
+      "note": "Note (optional)",
+      "confirm": "Confirm top-up",
+      "errors": {
+        "amount": "Enter an amount greater than zero."
+      }
+    },
+    "configModal": {
+      "title": "Wallet settings",
+      "enabled": "Wallet on (charge per message)",
+      "multiplier": "Price multiplier",
+      "multiplierHint": "Sale price = Meta cost x multiplier (can be below 1).",
+      "low": "Low-balance alert (US$)",
+      "lowHint": "Alerts when the balance is at or below this value.",
+      "fixedNote": "Fixed per-country prices stay as they are.",
+      "errors": {
+        "multiplier": "The multiplier must be between 0 and 100.",
+        "low": "Enter a valid alert value."
+      }
+    },
+    "vendor": {
+      "title": "Client wallets",
+      "hint": "Top up the balance and set the price for each client.",
+      "client": "Client",
+      "status": "Wallet",
+      "balance": "Balance",
+      "price": "Price",
+      "actions": "Actions",
+      "empty": "No clients yet.",
+      "lowTag": "Low balance",
+      "on": "On",
+      "off": "Off",
+      "topup": "Top up",
+      "ledger": "Statement",
+      "topupTitle": "Top up {c}",
+      "configTitle": "Price and alert for {c}"
     }
   }
 }

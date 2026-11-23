@@ -21,6 +21,7 @@ import { useApp } from "@/components/providers";
 import { Modal, PageTitle, Skeleton, TempBadge } from "@/components/ui";
 import { Field, Pill, QueryError, ReadOnlyNote, useBrandFilter, type Tone } from "@/components/p2";
 import { useUnits } from "@/components/player-card";
+import { SmartOptionsField, smartFrom, smartPayload } from "@/components/wa-economy";
 import { dateTime, duration, money, num, percent } from "@/lib/format";
 import { cn } from "@/lib/cn";
 
@@ -323,6 +324,7 @@ function JourneyEditor({ journey, draft, brandId, onClose }: { journey: Journey 
   const [trigger, setTrigger] = useState<JourneyDefinition["trigger"]>(structuredClone(base.trigger));
   const [rows, setRows] = useState<Row[]>(() => base.steps.map((s) => ({ uid: uid(), step: structuredClone(s) })));
   const [adding, setAdding] = useState<number | null>(null);
+  const [smart, setSmart] = useState(() => smartFrom(base.smart));
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
 
@@ -356,7 +358,7 @@ function JourneyEditor({ journey, draft, brandId, onClose }: { journey: Journey 
     if (gap) return setError(t("errors.vars"));
     setBusy(true);
     try {
-      await ds.saveJourney({ id: journey?.id, brandId, name: name.trim(), definition: { trigger, steps }, libraryKey: journey?.libraryKey ?? draft?.key ?? null });
+      await ds.saveJourney({ id: journey?.id, brandId, name: name.trim(), definition: { trigger, steps, smart: smartPayload(smart) }, libraryKey: journey?.libraryKey ?? draft?.key ?? null });
       qc.invalidateQueries({ queryKey: ["journeys"] });
       onClose();
     } catch (e) {
@@ -390,6 +392,8 @@ function JourneyEditor({ journey, draft, brandId, onClose }: { journey: Journey 
               {trigger.type === "deposito_iniciado" && <p className="text-[11px] text-yellow-100/80">{t("pendingRule")}</p>}
             </div>
           </div>
+
+          <SmartOptionsField value={smart} onChange={setSmart} journey />
 
           <div>
             {rows.map((r, i) => (
