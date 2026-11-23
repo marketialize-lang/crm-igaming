@@ -12,3 +12,4 @@ export * from "./fase4";
 export * from "./bm";
 export * from "./cost";
 export * from "./channels";
+export * from "./onboarding";

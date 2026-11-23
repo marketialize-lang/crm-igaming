@@ -13,6 +13,7 @@ import { TrialService } from "./trial.service.js";
 import { AuthService } from "../auth/auth.service.js";
 import { setSessionCookie } from "../auth/auth.controller.js";
 import { config } from "../config.js";
+import { appVersion } from "../common/version.js";
 
 const installSchema = z.object({ key: z.string().min(20).max(8000) });
 const extendSchema = z.object({ days: z.number().int().min(1).max(60).default(7) });
@@ -23,11 +24,11 @@ export class LicenseController {
 
   /** Status do plano para o painel: dias restantes, somente leitura, limites. */
   @Get("plan/status")
-  async status(@CurrentUser() user: SessionUser): Promise<Entitlement & { brandsUsed: number; installationId?: string; trialStatus: "active" | "expired" | null }> {
+  async status(@CurrentUser() user: SessionUser): Promise<Entitlement & { brandsUsed: number; installationId?: string; trialStatus: "active" | "expired" | null; version: string }> {
     const e = await this.license.entitlement(user.tenantId);
     const c = await this.db.withTenant(user.tenantId, (tx) => one(tx, sql`select count(*) filter (where not is_demo)::int as n from brands`));
-    const out: Entitlement & { brandsUsed: number; installationId?: string; trialStatus: "active" | "expired" | null } = {
-      ...e, brandsUsed: c?.n ?? 0, trialStatus: e.plan === "trial" ? (e.readOnly ? "expired" : "active") : null,
+    const out: Entitlement & { brandsUsed: number; installationId?: string; trialStatus: "active" | "expired" | null; version: string } = {
+      ...e, version: appVersion(), brandsUsed: c?.n ?? 0, trialStatus: e.plan === "trial" ? (e.readOnly ? "expired" : "active") : null,
     };
     if (user.role === "owner" && config.deploymentMode === "self_hosted") out.installationId = await this.license.installationId();
     return out;

@@ -12,6 +12,7 @@ import { Delta, Skeleton } from "@/components/ui";
 import { money, num, percent, duration, dateShort } from "@/lib/format";
 import { cn } from "@/lib/cn";
 import { LiveFeed } from "@/components/live-feed";
+import { HelpButton } from "@/components/help-button";
 
 export default function DashboardPage() {
   const t = useTranslations("dashboard");
@@ -41,6 +42,7 @@ export default function DashboardPage() {
             <span className="relative inline-flex h-2 w-2 rounded-full bg-up" />
           </span>
           {t("live")} · {t("baseCurrency", { cur })}
+          <HelpButton />
         </div>
       </div>
 

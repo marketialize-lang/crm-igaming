@@ -29,6 +29,14 @@ export class ChannelsController {
     return this.ch.sendTest(u, brandId, parseBody(z.object({ to: z.string().email().max(254) }), body).to);
   }
 
+  /** V11-8: revoga os tokens do site de um jogador (devolve a nova versao a assinar). */
+  @Post("brands/:brandId/channels/site-tokens/:externalId/revoke")
+  @HttpCode(200)
+  @RequirePermission("settings.manage")
+  revokeTokens(@Req() req: AuthedRequest, @Param("brandId") brandId: string, @Param("externalId") externalId: string) {
+    return this.ch.revokeSiteTokens(req.user, brandId, externalId, req.ip);
+  }
+
   @Put("brands/:brandId/channels/push")
   @RequirePermission("settings.manage")
   push(@Req() req: AuthedRequest, @Param("brandId") brandId: string, @Body() body: unknown) {

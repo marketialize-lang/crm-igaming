@@ -113,3 +113,13 @@ test("service worker: exibe a notificacao, registra exibida/clicada e abre o lin
   assert.equal(self.opened, "https://crm.test/r/abc");
   assert.deepEqual(fetched[1].body, { token: "TOK", event: "clicked" });
 });
+
+test("V11-8: signPlayerToken inclui a versao de revogacao so quando > 0 e o TTL padrao e 24h", async () => {
+  const { signPlayerToken } = await import("../server/sign-token.mjs");
+  const dec = (t) => JSON.parse(Buffer.from(t.split(".")[0], "base64url").toString());
+  const now = Math.floor(Date.now() / 1000);
+  const a = dec(signPlayerToken({ secret: "s", publicKey: "pk", playerId: "j" }));
+  assert.equal(a.v, undefined);
+  assert.ok(a.e - now >= 24 * 3600 - 2 && a.e - now <= 24 * 3600 + 2);
+  assert.equal(dec(signPlayerToken({ secret: "s", publicKey: "pk", playerId: "j", version: 3 })).v, 3);
+});

@@ -45,6 +45,7 @@ interface Entitlement {
   licenseError: string | null;
   brandsUsed: number;
   installationId?: string;
+  version?: string;
 }
 function toLicense(e: Entitlement): LicenseStatus {
   const plan: LicenseStatus["plan"] = e.readOnly ? "expired" : e.plan === "trial" ? "trial" : e.plan === "demo" ? "demo" : "licensed";
@@ -65,6 +66,7 @@ function toLicense(e: Entitlement): LicenseStatus {
     installationId: e.installationId,
     licenseError: e.licenseError,
     hosted: e.mode === "hosted_trial",
+    version: e.version,
   };
 }
 

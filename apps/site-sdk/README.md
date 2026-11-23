@@ -27,7 +27,7 @@ payload = base64url( JSON{ "p": "<player_id>", "e": <expira em, segundos unix> }
 token   = payload + "." + base64url( HMAC_SHA256( segredo, "site-player.v1:" + chavePublica + ":" + payload ) )
 ```
 - `player_id` = o **mesmo** `player_id` que a casa envia nos eventos ao CRM.
-- Validade máxima de 7 dias (recomendado: 1 a 24 horas, renovado a cada login).
+- Validade máxima de 24 horas (padrão da API, `SITE_TOKEN_TTL_SEC`; renove a cada login). Revogação: `POST /brands/:id/channels/site-tokens/:playerId/revoke` devolve a nova `version`; assine com ela (`signPlayerToken({ ..., version })`).
 - O token só vale para a chave pública da casa. Token adulterado, vencido ou de outra casa recebe `401`.
 
 Node: `import { signPlayerToken } from "./sign-token.mjs"; signPlayerToken({ secret, publicKey, playerId, ttlSeconds: 86400 })`

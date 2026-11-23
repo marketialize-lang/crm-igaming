@@ -1,5 +1,9 @@
 # 部署安装 —— 分步指南
 
+> **系统如何运作:** 您获得**源代码**,并安装在**自己的服务器**上。数据由您自己掌控,**卖方不提供技术支持**:因此面板内置了首次配置向导、视频与文字教程(「教程」菜单),以及带自动回滚的更新脚本(`infra/update.sh`,见 [`UPDATING.md`](UPDATING.md))。
+>
+> **7 天试用** = **安装在您自己服务器上的试用授权**,安装步骤与下文完全相同;收到正式授权后,在 *设置 > 授权与更新* 中上传即可,无需重装。「托管免费试用」模式(`install.sh --trial`,见 [`../OPERACAO-TRIAL.md`](../OPERACAO-TRIAL.md))是**可选项,并非主要模式**:仅供希望在自有基础设施上提供演示的卖方使用,买家无需关注。
+
 预计用时：**30 分钟**。需要准备：
 
 - 一台 **Linux 服务器**（VPS）：2 核 CPU、4 GB 内存、40 GB 硬盘（Ubuntu 22.04 或 24.04）。任意云厂商都可以（Hetzner、DigitalOcean、Vultr、AWS Lightsail……）。站点多、量大时建议 4 核 8 GB。
@@ -117,7 +121,7 @@ docker compose -f infra/docker-compose.yml --env-file .env ps
 docker compose -f infra/docker-compose.yml --env-file .env logs -f api
 
 # 升级到新版本
-git pull && ./infra/install.sh
+./infra/update.sh package.tar.gz        # 或:./infra/update.sh --git(更新指南:docs/zh/UPDATING.md;失败时自动回滚)
 
 # 停止所有服务（数据会保留）
 docker compose -f infra/docker-compose.yml --env-file .env down

@@ -1,5 +1,9 @@
 # Installation — step by step
 
+> **How the system works:** you receive the **source code** and install it on **your own server**. Your data stays with you and there is **no vendor support**: that is why the panel ships a first-setup assistant, video and text tutorials (*Tutorials* menu) and an update script with automatic rollback (`infra/update.sh`, see [`UPDATING.md`](UPDATING.md)).
+>
+> **The 7-day trial** = a **trial license installed on your own server**, following the same steps below; when you receive the final license you load it under *Settings > License and updates*, with no reinstall. The "hosted free trial" mode (`install.sh --trial`, see [`../OPERACAO-TRIAL.md`](../OPERACAO-TRIAL.md)) is **optional and not the main model**: it only serves a vendor who wants to offer a demo on their own infrastructure. Buyers do not need it.
+
 Estimated time: **30 minutes**. You will need:
 
 - A **Linux server** (VPS) with 2 vCPU, 4 GB RAM and 40 GB disk (Ubuntu 22.04 or 24.04). Any provider works (Hetzner, DigitalOcean, Vultr, AWS Lightsail…). For many brands and high volume: 4 vCPU and 8 GB.
@@ -116,8 +120,8 @@ docker compose -f infra/docker-compose.yml --env-file .env ps
 # Follow the API logs
 docker compose -f infra/docker-compose.yml --env-file .env logs -f api
 
-# Update to a new version of the code
-git pull && ./infra/install.sh
+# Update to a new version (automatic backup, migration, health check, rolls back by itself on failure)
+./infra/update.sh package.tar.gz        # or: ./infra/update.sh --git   (guide: docs/en/UPDATING.md)
 
 # Stop everything (data is kept)
 docker compose -f infra/docker-compose.yml --env-file .env down

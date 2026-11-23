@@ -4,6 +4,7 @@ import { sql } from "drizzle-orm";
 import { DbService } from "../db/db.service.js";
 import { QueueService } from "../queue/queue.service.js";
 import { Public } from "../auth/permissions.js";
+import { appVersion } from "../common/version.js";
 import { clockInfo } from "../common/clock.js";
 
 @Controller("health")
@@ -16,7 +17,7 @@ export class HealthController {
   async health() {
     const db = await this.db.rawRows(sql`select 1 as ok`).then(() => true).catch(() => false);
     const redis = await this.queue.ping();
-    return { ok: db && redis, db, redis, clock: clockInfo() };
+    return { ok: db && redis, db, redis, version: appVersion(), clock: clockInfo() };
   }
 }
 

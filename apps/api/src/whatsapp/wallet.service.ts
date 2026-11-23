@@ -30,10 +30,16 @@ const view = (w: Row): WalletRow => ({
 export class WalletService {
   constructor(private readonly db: DbService, private readonly audit: AuditService, private readonly realtime: RealtimeService) {}
 
-  /** So o vendedor/dono da instancia mexe no dinheiro: com WALLET_VENDOR_TENANT_ID, o dono do tenant vendedor; sem ele, o dono do proprio tenant. */
+  /** Falha fechada: so o dono do tenant vendedor (WALLET_VENDOR_TENANT_ID) mexe no dinheiro; sem a variavel, ninguem. */
   assertAdmin(user: SessionUser): void {
-    if (user.role !== "owner") throw forbidden("so o dono/vendedor da instancia");
-    if (config.walletVendorTenantId && config.walletVendorTenantId !== user.tenantId) throw forbidden("so o vendedor da instancia");
+    const vendor = config.walletVendorTenantId;
+    if (!vendor || user.role !== "owner" || vendor !== user.tenantId) throw forbidden("so o vendedor da instancia");
+  }
+
+  /** Recarga/config: vendedor, nunca na propria carteira (V11-1). */
+  private assertCanManage(user: SessionUser, target: string): void {
+    this.assertAdmin(user);
+    if (target === user.tenantId) throw forbidden("o vendedor nao altera a propria carteira");
   }
 
   async get(tx: Tx, tenantId: string): Promise<Row | undefined> {
@@ -50,20 +56,20 @@ export class WalletService {
   }
 
   async configure(user: SessionUser, tenantId: string, b: z.infer<typeof walletConfigSchema>, ip?: string): Promise<WalletRow> {
-    this.assertAdmin(user);
+    this.assertCanManage(user, tenantId);
     return this.db.withTenant(tenantId, async (tx) => {
       const w = await this.ensure(tx, tenantId);
       const pr = { ...(w.pricing ?? {}), ...(b.multiplier !== undefined ? { multiplier: b.multiplier } : {}), ...(b.fixed !== undefined ? { fixed: b.fixed } : {}) };
       const r = await one(tx, sql`
         update wa_wallets set enabled = ${b.enabled ?? w.enabled}, pricing = ${JSON.stringify(pr)}::jsonb, low_balance_usd = ${b.lowBalanceUsd ?? w.low_balance_usd},
                low_alerted_at = null, updated_at = now() where tenant_id = ${tenantId} returning *`);
-      await this.audit.log(tx, user.tenantId, user, "wallet.config", { type: "tenant", id: tenantId }, { target: tenantId, enabled: r!.enabled, pricing: pr, lowBalanceUsd: Number(r!.low_balance_usd) }, ip);
+      await this.audit.log(tx, tenantId, user, "wallet.config", { type: "tenant", id: tenantId }, { target: tenantId, enabled: r!.enabled, pricing: pr, lowBalanceUsd: Number(r!.low_balance_usd) }, ip);
       return view(r!);
     });
   }
 
   async topup(user: SessionUser, tenantId: string, b: z.infer<typeof walletTopupSchema>, ip?: string) {
-    this.assertAdmin(user);
+    this.assertCanManage(user, tenantId);
     return this.db.withTenant(tenantId, async (tx) => {
       await this.ensure(tx, tenantId);
       const w = await one(tx, sql`update wa_wallets set balance_usd = balance_usd + ${b.amountUsd}, low_alerted_at = case when balance_usd + ${b.amountUsd} > low_balance_usd then null else low_alerted_at end, updated_at = now()
@@ -71,7 +77,7 @@ export class WalletService {
       const l = await one(tx, sql`
         insert into wa_wallet_ledger (tenant_id, kind, amount_usd, balance_after_usd, note, by_user, by_name)
         values (${tenantId}, 'topup', ${b.amountUsd}, ${w!.balance_usd}, ${b.note ?? null}, ${user.id}, ${user.name}) returning id`);
-      await this.audit.log(tx, user.tenantId, user, "wallet.topup", { type: "tenant", id: tenantId }, { target: tenantId, amountUsd: b.amountUsd, balanceAfterUsd: Number(w!.balance_usd), ledgerId: l!.id, note: b.note ?? null }, ip);
+      await this.audit.log(tx, tenantId, user, "wallet.topup", { type: "tenant", id: tenantId }, { target: tenantId, amountUsd: b.amountUsd, balanceAfterUsd: Number(w!.balance_usd), ledgerId: l!.id, note: b.note ?? null }, ip);
       return { balanceUsd: Number(w!.balance_usd), ledgerId: l!.id };
     });
   }
@@ -130,10 +136,19 @@ export class WalletService {
     if (!d) return;
     const diff = round6(-Number(d.amount_usd) - newSale); // > 0: devolve
     if (Math.abs(diff) < 0.000001) return;
-    const w = await one(tx, sql`update wa_wallets set balance_usd = greatest(0, balance_usd + ${diff}), updated_at = now() where tenant_id = ${tenantId} returning balance_usd`);
+    const cur = await one(tx, sql`select balance_usd from wa_wallets where tenant_id = ${tenantId} for update`);
+    // Debito extra sem saldo: o saldo nunca fica negativo, mas a diferenca nao pago e registrada no extrato como divida (V11-9).
+    const applied = diff < 0 ? Math.max(diff, -Number(cur?.balance_usd ?? 0)) : diff;
+    const unpaid = round6(diff - applied);
+    const w = await one(tx, sql`update wa_wallets set balance_usd = balance_usd + ${applied}, updated_at = now() where tenant_id = ${tenantId} returning balance_usd`);
     await tx.execute(sql`
       insert into wa_wallet_ledger (tenant_id, kind, amount_usd, balance_after_usd, message_id, campaign_id, category, country, cost_class, note)
-      values (${tenantId}, 'adjust', ${diff}, ${w!.balance_usd}, ${messageId}, ${d.campaign_id}, ${d.category}, ${d.country}, ${d.cost_class}, 'custo real da Meta')`);
+      values (${tenantId}, 'adjust', ${applied}, ${w!.balance_usd}, ${messageId}, ${d.campaign_id}, ${d.category}, ${d.country}, ${d.cost_class}, 'custo real da Meta')`);
+    if (unpaid < 0) {
+      await tx.execute(sql`
+        insert into wa_wallet_ledger (tenant_id, kind, amount_usd, balance_after_usd, message_id, campaign_id, category, country, cost_class, note)
+        values (${tenantId}, 'adjust', ${unpaid}, ${w!.balance_usd}, ${messageId}, ${d.campaign_id}, ${d.category}, ${d.country}, ${d.cost_class}, 'debito extra sem saldo (divida)')`);
+    }
     await tx.execute(sql`update wa_message_costs set sale_price_usd = ${newSale} where message_id = ${messageId}`);
     await this.audit.log(tx, tenantId, null, "wallet.adjust", { type: "message", id: messageId }, { diffUsd: diff });
   }

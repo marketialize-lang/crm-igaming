@@ -209,6 +209,8 @@ export interface LicenseStatus {
   licenseError?: string | null;
   /** Instancia de teste hospedada do vendedor (so nela existe o painel "Testes gratis"). */
   hosted?: boolean;
+  /** Versao do sistema instalada neste servidor (para atualizar com infra/update.sh). */
+  version?: string;
 }
 
 // ---------------------------------------------------------------------------

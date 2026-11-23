@@ -13,6 +13,7 @@ import { configureClockForTests } from "../src/common/clock.js";
 let ctx: TestCtx;
 let owner: string;
 let agent: string;
+let vendor: string; // dono do tenant B = vendedor da instancia (WALLET_VENDOR_TENANT_ID)
 let brand: { id: string; publicKey: string; secret: string };
 let bus: import("../src/whatsapp/wa-bus.service.js").WaBusService;
 let events: import("../src/whatsapp/wa-events.service.js").WaEventsService;
@@ -69,6 +70,9 @@ before(async () => {
   const a = ctx.a.users.find((u) => u.role === "agent")!;
   owner = await login(ctx.url, o.email, o.password);
   agent = await login(ctx.url, a.email, a.password);
+  process.env.WALLET_VENDOR_TENANT_ID = ctx.b.tenantId;
+  const vo = ctx.b.users.find((u) => u.role === "owner")!;
+  vendor = await login(ctx.url, vo.email, vo.password);
   brand = ctx.a.brands[0]!;
   bus = ctx.app.get((await import("../src/whatsapp/wa-bus.service.js")).WaBusService);
   events = ctx.app.get((await import("../src/whatsapp/wa-events.service.js")).WaEventsService);
@@ -368,11 +372,11 @@ describe("carteira de creditos (modo revenda)", () => {
     assert.equal(Number((await cost(m0.id)).sale_price_usd), 0);
     assert.equal((await api(ctx.url, agent, `/wa/wallet/topup`, { method: "POST", body: JSON.stringify({ amountUsd: 10 }) })).status, 403);
     assert.equal((await api(ctx.url, agent, `/wa/wallet/config`, { method: "PUT", body: JSON.stringify({ enabled: true }) })).status, 403);
-    assert.equal((await api(ctx.url, owner, `/wa/wallet/topup`, { method: "POST", body: JSON.stringify({ amountUsd: -5 }) })).status, 400);
-    const t = await api(ctx.url, owner, `/wa/wallet/topup`, { method: "POST", body: JSON.stringify({ amountUsd: 10, note: "pix 50" }) });
+    assert.equal((await api(ctx.url, vendor, `/vendor/wallets/${ctx.a.tenantId}/topup`, { method: "POST", body: JSON.stringify({ amountUsd: -5 }) })).status, 400);
+    const t = await api(ctx.url, vendor, `/vendor/wallets/${ctx.a.tenantId}/topup`, { method: "POST", body: JSON.stringify({ amountUsd: 10, note: "pix 50" }) });
     assert.equal(t.status, 200);
     assert.equal(t.body.balanceUsd, 10);
-    const cfg = await api(ctx.url, owner, `/wa/wallet/config`, { method: "PUT", body: JSON.stringify({ enabled: true, multiplier: 0.5, lowBalanceUsd: 9.97 }) });
+    const cfg = await api(ctx.url, vendor, `/vendor/wallets/${ctx.a.tenantId}/config`, { method: "PUT", body: JSON.stringify({ enabled: true, multiplier: 0.5, lowBalanceUsd: 9.97 }) });
     assert.equal(cfg.status, 200, JSON.stringify(cfg.body));
     const acts = (await q(`select action from audit_log where action like 'wallet.%'`)).map((x) => x.action);
     assert.ok(acts.includes("wallet.topup") && acts.includes("wallet.config"));
@@ -400,7 +404,7 @@ describe("carteira de creditos (modo revenda)", () => {
     assert.equal(l.find((x) => x.kind === "adjust" && x.messageId === m2.id)!.amountUsd, 0.03125);
     assert.equal((await w()).balanceUsd, 10);
     // preco fixo por categoria/pais sobrepoe o multiplicador
-    await api(ctx.url, owner, `/wa/wallet/config`, { method: "PUT", body: JSON.stringify({ fixed: { marketing: { BR: 0.2 } } }) });
+    await api(ctx.url, vendor, `/vendor/wallets/${ctx.a.tenantId}/config`, { method: "PUT", body: JSON.stringify({ fixed: { marketing: { BR: 0.2 } } }) });
     const p3 = await mkPlayer();
     const m3 = await send(p3);
     assert.equal(Number((await cost(m3.id)).sale_price_usd), 0.2);
@@ -408,7 +412,7 @@ describe("carteira de creditos (modo revenda)", () => {
   });
 
   test("sem saldo nao dispara: a mensagem fica na fila (nada sai) e sai depois da recarga", async () => {
-    await api(ctx.url, owner, `/wa/wallet/config`, { method: "PUT", body: JSON.stringify({ fixed: { marketing: { BR: 50 } } }) });
+    await api(ctx.url, vendor, `/vendor/wallets/${ctx.a.tenantId}/config`, { method: "PUT", body: JSON.stringify({ fixed: { marketing: { BR: 50 } } }) });
     const p = await mkPlayer();
     const settings = (await q(`select settings from brands where id = $1`, [brand.id]))[0].settings;
     const r = await dbs.withTenant(ctx.a.tenantId, (tx) => outbound.queueMessage(tx, { tenantId: ctx.a.tenantId, brandId: brand.id, settings, playerId: p.id, body: { "pt-BR": "Oi {nome}, temos uma novidade para voce hoje." }, sourceType: "journey", category: "marketing", deferrable: true, bmTemplateId: tplId, now: NOON }));
@@ -416,7 +420,7 @@ describe("carteira de creditos (modo revenda)", () => {
     assert.deepEqual([out.sent, out.walletBlocked], [0, 1]);
     assert.equal((await msgStatus(r.messageId)).status, "na_fila");
     assert.ok(!bus.sent.some((x) => x.requestId === r.messageId));
-    await api(ctx.url, owner, `/wa/wallet/topup`, { method: "POST", body: JSON.stringify({ amountUsd: 100 }) });
+    await api(ctx.url, vendor, `/vendor/wallets/${ctx.a.tenantId}/topup`, { method: "POST", body: JSON.stringify({ amountUsd: 100 }) });
     assert.equal((await outbound.dispatchDue(ctx.a.tenantId, NOON)).sent, 1);
     assert.equal((await w()).balanceUsd, 109.8 - 50);
     // campanha de BM nao dispara com carteira zerada
@@ -429,5 +433,108 @@ describe("carteira de creditos (modo revenda)", () => {
     const s = await api(ctx.url, owner, `/campaigns/${c.body.id}/send`, { method: "POST" });
     assert.equal(s.status, 409);
     assert.equal(s.body.error.code, "wallet_empty");
+  });
+});
+
+describe("V11-1/V11-9: carteira falha fechada e debito extra registrado", () => {
+  const post = (c: string, path: string, body: unknown, method = "POST") => api(ctx.url, c, path, { method, body: JSON.stringify(body) });
+  test("dono de tenant nunca recarrega a propria carteira nem muda o proprio multiplicador; vendor so para o tenant vendedor", async () => {
+    assert.equal((await post(owner, `/wa/wallet/topup`, { amountUsd: 1000 })).status, 403);
+    assert.equal((await post(owner, `/wa/wallet/config`, { enabled: true, multiplier: 0 }, "PUT")).status, 403);
+    assert.equal((await post(vendor, `/wa/wallet/topup`, { amountUsd: 1000 })).status, 403, "nem o vendedor na propria carteira");
+    assert.equal((await post(vendor, `/vendor/wallets/${ctx.b.tenantId}/topup`, { amountUsd: 5 })).status, 403);
+    assert.equal((await api(ctx.url, owner, `/vendor/wallets/${ctx.b.tenantId}`)).status, 403);
+    assert.equal((await api(ctx.url, owner, `/vendor/wallets/${ctx.a.tenantId}`)).status, 403);
+    assert.equal((await post(owner, `/vendor/wallets/${ctx.a.tenantId}/topup`, { amountUsd: 5 })).status, 403);
+    assert.equal((await post(owner, `/vendor/wallets/${ctx.b.tenantId}/config`, { multiplier: 0 }, "PUT")).status, 403);
+    assert.equal((await api(ctx.url, vendor, `/vendor/wallets/${ctx.a.tenantId}`)).status, 200);
+  });
+  test("sem WALLET_VENDOR_TENANT_ID tudo fica desligado", async () => {
+    const saved = process.env.WALLET_VENDOR_TENANT_ID;
+    delete process.env.WALLET_VENDOR_TENANT_ID;
+    try {
+      assert.equal((await post(owner, `/wa/wallet/topup`, { amountUsd: 10 })).status, 403);
+      assert.equal((await post(vendor, `/vendor/wallets/${ctx.a.tenantId}/topup`, { amountUsd: 10 })).status, 403);
+      assert.equal((await api(ctx.url, vendor, `/vendor/wallets/${ctx.a.tenantId}`)).status, 403);
+    } finally { process.env.WALLET_VENDOR_TENANT_ID = saved; }
+  });
+  test("debito extra sem saldo vira linha no extrato (saldo nunca negativo)", async () => {
+    await post(vendor, `/vendor/wallets/${ctx.a.tenantId}/config`, { enabled: true, multiplier: 1, fixed: { marketing: { BR: 0.2 } } }, "PUT");
+    await post(vendor, `/vendor/wallets/${ctx.a.tenantId}/topup`, { amountUsd: 10 });
+    const p = await mkPlayer();
+    const m = await send(p);
+    assert.ok((await q(`select 1 from wa_wallet_ledger where message_id = $1 and kind = 'debit'`, [m.id])).length, "debitou");
+    await q(`update wa_wallets set balance_usd = 0 where tenant_id = $1`, [ctx.a.tenantId]);
+    await dbs.withTenant(ctx.a.tenantId, async (tx) => {
+      const wallet = (await import("../src/whatsapp/wallet.service.js")).WalletService;
+      await ctx.app.get(wallet).adjust(tx, ctx.a.tenantId, m.id, 5);
+    });
+    const rows = await q(`select amount_usd, balance_after_usd, note from wa_wallet_ledger where message_id = $1 and kind = 'adjust' order by created_at, id`, [m.id]);
+    assert.ok(rows.some((r) => /divida/.test(r.note) && Number(r.amount_usd) < 0), JSON.stringify(rows));
+    assert.equal(Number((await q(`select balance_usd from wa_wallets where tenant_id = $1`, [ctx.a.tenantId]))[0].balance_usd), 0);
+  });
+});
+
+describe("V11-2/V11-3: robo com teto e adocao do contato esqueleto", () => {
+  const ph = (n: number) => `+5511977${String(70000 + n)}`;
+  test("V11-2: teto por casa/hora; estourou = nao cria jogador nem responde, pausa e alerta; numero so recebe uma resposta", async () => {
+    await api(ctx.url, owner, `/brands/${brand.id}/wa/bot`, { method: "PUT", body: JSON.stringify({ enabled: true }) });
+    await q(`delete from audit_log where action in ('wa.bot_first_reply','wa.bot_paused')`);
+    process.env.WA_BOT_MAX_PER_HOUR = "2";
+    try {
+      const before = bus.sent.length;
+      for (let i = 1; i <= 4; i++) await inbound({ phone: ph(i) }, {});
+      await new Promise((r) => setTimeout(r, 150));
+      const cr = ctx.app.get((await import("../src/common/crypto.service.js")).CryptoService);
+      const made = await q(`select count(*)::int n from players where brand_id = $1 and phone_hash = any($2::text[])`, [brand.id, [1, 2, 3, 4].map((i) => cr.lookupHash(ph(i)))]);
+      assert.equal(made[0].n, 2, "so 2 contatos esqueleto na hora");
+      assert.equal(bus.sent.length - before, 2, "so 2 respostas do robo");
+      assert.equal((await q(`select count(*)::int n from audit_log where action = 'wa.bot_paused'`))[0].n, 1, "pausa/alerta uma vez");
+      // o mesmo numero escrevendo de novo nao recebe outra resposta
+      await inbound({ phone: ph(1) }, {});
+      await new Promise((r) => setTimeout(r, 60));
+      assert.equal(bus.sent.length - before, 2);
+    } finally { delete process.env.WA_BOT_MAX_PER_HOUR; }
+  });
+
+  const skeleton = async (phone: string) => {
+    await q(`delete from audit_log where action = 'wa.bot_first_reply'`);
+    await inbound({ phone }, {});
+    const crypto = ctx.app.get((await import("../src/common/crypto.service.js")).CryptoService);
+    const [sk] = await q(`select * from players where brand_id = $1 and phone_hash = $2 and external_id like 'wa:%'`, [brand.id, crypto.lookupHash(phone)]);
+    assert.ok(sk, "esqueleto criado");
+    return sk;
+  };
+  const register = (phone: string, extra: Record<string, unknown> = {}) => {
+    const ext = "adopt-" + uid("a");
+    return sendEvents(ctx.url, brand, { event_id: uid(), type: "cadastro", occurred_at: at(-60).toISOString(), player_id: ext, name: "Atacante", phone, country: "BR", ...extra }).then(() => ext);
+  };
+
+  test("V11-3: adota so o contato recente e sem vinculo; a origem do esqueleto fica e o consentimento do payload nao vale", async () => {
+    const phone = "+5511988830001";
+    const sk = await skeleton(phone);
+    const ext = await register(phone, { ref_id: "INF-0042", coupon: "CUPOM1", utm_source: "x", marketing_consent: { whatsapp: true } });
+    const [p] = await q(`select * from players where id = $1`, [sk.id]);
+    assert.equal(p.external_id, ext, "adotou");
+    assert.equal(p.influencer_id, null);
+    assert.equal(p.ref_id, null);
+    assert.deepEqual([p.source_type, p.source_label], ["organic", "whatsapp"], "origem do esqueleto");
+    assert.notEqual(p.marketing_consent?.whatsapp, true, "consentimento nao vem do payload do cadastro adotante");
+    assert.equal((await q(`select count(*)::int n from audit_log where action = 'player.skeleton_adopted' and target_id = $1`, [sk.id]))[0].n, 1);
+  });
+  test("V11-3: contato com vinculo de influenciador/consentimento proprio, ou antigo demais, nao e adotado", async () => {
+    for (const [i, prep] of [
+      [2, `update players set ref_id = 'INF-1' where id = $1`],
+      [3, `update players set marketing_consent = '{"whatsapp": true}'::jsonb where id = $1`],
+      [4, `update players set created_at = now() - interval '3 hours' where id = $1`],
+    ] as const) {
+      const phone = `+551198883000${i}`;
+      const sk = await skeleton(phone);
+      await q(prep, [sk.id]);
+      const ext = await register(phone);
+      const [orig] = await q(`select external_id from players where id = $1`, [sk.id]);
+      assert.ok(orig.external_id.startsWith("wa:"), `caso ${i}: esqueleto intacto`);
+      assert.equal((await q(`select count(*)::int n from players where brand_id = $1 and external_id = $2`, [brand.id, ext]))[0].n, 1, `caso ${i}: cadastro virou jogador novo`);
+    }
   });
 });

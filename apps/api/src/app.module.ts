@@ -67,11 +67,13 @@ import { MoneyController } from "./money/money.controller.js";
 import { ChannelsService } from "./channels/channels.service.js";
 import { ChannelsController } from "./channels/channels.controller.js";
 import { SiteController } from "./channels/site.controller.js";
+import { OnboardingController } from "./onboarding/onboarding.controller.js";
 import { TrackController } from "./channels/track.controller.js";
 
 @Module({
   imports: [ThrottlerModule.forRoot([{ name: "default", ttl: 60_000, limit: Number(process.env.API_RATE_PER_MINUTE ?? 1200) }])],
   controllers: [
+    OnboardingController,
     ChannelsController,
     SiteController,
     TrackController,

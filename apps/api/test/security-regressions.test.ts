@@ -148,7 +148,12 @@ describe("regressoes de seguranca", () => {
     try {
       await db.query(`select set_config('app.tenant_id', $1, false)`, [ctx.a.tenantId]);
       await assert.rejects(db.query(`delete from tenants where id = $1`, [ctx.a.tenantId]), /permission denied/);
-      await assert.rejects(db.query(`update tenants set name = 'x' where id = $1`, [ctx.a.tenantId]), /permission denied/);
+      // 0016: so name/base_currency/settings sao editaveis (assistente); id e created_at seguem bloqueados.
+      await assert.rejects(db.query(`update tenants set id = gen_random_uuid() where id = $1`, [ctx.a.tenantId]), /permission denied/);
+      await assert.rejects(db.query(`update tenants set created_at = now() where id = $1`, [ctx.a.tenantId]), /permission denied/);
+      // RLS: mesmo com a coluna liberada, nao alcanca outro tenant.
+      const other = await db.query(`update tenants set name = 'x' where id <> $1`, [ctx.a.tenantId]);
+      assert.equal(other.rowCount, 0);
       await assert.rejects(db.query(`delete from players`), /permission denied/);
     } finally {
       await db.end();

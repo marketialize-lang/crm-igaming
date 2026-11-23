@@ -1,5 +1,9 @@
 # Instalação — passo a passo
 
+> **Como o sistema funciona:** você recebe o **código-fonte** e instala no **seu próprio servidor**. Seus dados ficam com você e **não há suporte do vendedor**: por isso o painel traz um assistente de primeira configuração, tutoriais em vídeo e texto (menu *Tutoriais*) e um script de atualização com volta automática (`infra/update.sh`, ver [`ATUALIZACAO.md`](ATUALIZACAO.md)).
+>
+> **Teste de 7 dias** = uma **licença de teste instalada no seu servidor**, com o mesmo passo a passo abaixo; ao receber a licença definitiva você a carrega em *Configurações > Licença e atualizações*, sem reinstalar. O modo "teste grátis hospedado" (`install.sh --trial`, ver [`OPERACAO-TRIAL.md`](OPERACAO-TRIAL.md)) é **opcional e não é o modelo principal**: serve só ao vendedor que quer oferecer uma demonstração na própria infraestrutura. Quem compra não precisa dele.
+
 Tempo estimado: **30 minutos**. Você vai precisar de:
 
 - Um **servidor Linux** (VPS) com 2 vCPU, 4 GB de RAM e 40 GB de disco (Ubuntu 22.04 ou 24.04). Qualquer provedor serve (Hetzner, DigitalOcean, Vultr, AWS Lightsail…). Para muitas casas e muito volume: 4 vCPU e 8 GB.
@@ -99,8 +103,9 @@ Para uma instalação **só de demonstração** (relógio acelerado e dados de e
 
 1. Abra `https://crm.suacasa.com`.
 2. Entre com o usuário administrador mostrado no final da instalação e **troque a senha**.
-3. Crie a sua casa em **Configurações → Casas** (nome, moeda, fuso, idioma).
-4. Em **Integrações → Chaves de API**, gere a chave e entregue ao desenvolvedor da plataforma junto com o guia [`CONTRATO-DE-EVENTOS-V1.md`](CONTRATO-DE-EVENTOS-V1.md).
+3. O **assistente de primeira configuração** abre sozinho e guia o resto: idioma, empresa e moeda base, primeira casa (país, moeda, fuso), licença (carregar o arquivo ou seguir em modo demonstração), chave de API com a URL do webhook e o link do contrato, teste de conexão ao vivo, WhatsApp/BM e canais grátis (opcionais) e convite da equipe. Você pode fechar e retomar depois: o progresso fica salvo.
+4. Entregue ao desenvolvedor da plataforma a chave, o segredo, a URL do webhook e o guia [`CONTRATO-DE-EVENTOS-V1.md`](CONTRATO-DE-EVENTOS-V1.md).
+5. Dúvidas sobre qualquer tela: botão **?** no topo da página ou menu **Tutoriais**.
 
 ---
 
@@ -152,8 +157,8 @@ docker compose -f infra/docker-compose.yml --env-file .env ps
 # Ver os registros da API
 docker compose -f infra/docker-compose.yml --env-file .env logs -f api
 
-# Atualizar para uma versão nova do código
-git pull && ./infra/install.sh
+# Atualizar para uma versão nova (backup automático, migração, verificação e volta sozinha se falhar)
+./infra/update.sh pacote.tar.gz        # ou: ./infra/update.sh --git   (guia: docs/ATUALIZACAO.md)
 
 # Parar tudo (os dados ficam guardados)
 docker compose -f infra/docker-compose.yml --env-file .env down

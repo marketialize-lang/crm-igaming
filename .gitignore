@@ -13,3 +13,6 @@ dump.rdb
 scripts/qa/out/
 .next-dev/
 *.tsbuildinfo
+
+# backups automaticos do infra/update.sh (contem dados: nunca versionar)
+backups/

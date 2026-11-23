@@ -1,0 +1,493 @@
+{
+  "version": 1,
+  "locales": [
+    "pt-BR",
+    "en",
+    "zh-CN"
+  ],
+  "note": "Para publicar um video: copie <id>/<locale>.mp4 e <id>/<locale>.vtt (legendas WebVTT) para esta pasta; o painel mostra 'video em breve' enquanto o arquivo nao existir. / To publish a video, drop <id>/<locale>.mp4 and <id>/<locale>.vtt (WebVTT captions) in this folder; the panel shows 'video coming soon' until the file exists. / 发布视频:将 <id>/<locale>.mp4 与 <id>/<locale>.vtt(WebVTT字幕)放入此文件夹;文件不存在时面板显示「视频即将上线」。",
+  "tutorials": [
+    {
+      "id": "getting-started",
+      "icon": "Rocket",
+      "routes": [],
+      "title": {
+        "pt-BR": "Primeiros passos",
+        "en": "Getting started",
+        "zh-CN": "快速上手"
+      },
+      "summary": {
+        "pt-BR": "Visão geral do painel e o que fazer nos primeiros 30 minutos.",
+        "en": "A tour of the panel and what to do in your first 30 minutes.",
+        "zh-CN": "面板导览,以及前30分钟该做什么。"
+      },
+      "video": {
+        "pt-BR": "/tutorials/getting-started/pt-BR.mp4",
+        "en": "/tutorials/getting-started/en.mp4",
+        "zh-CN": "/tutorials/getting-started/zh-CN.mp4"
+      },
+      "captions": {
+        "pt-BR": "/tutorials/getting-started/pt-BR.vtt",
+        "en": "/tutorials/getting-started/en.vtt",
+        "zh-CN": "/tutorials/getting-started/zh-CN.vtt"
+      }
+    },
+    {
+      "id": "connect-brand",
+      "icon": "Plug",
+      "routes": [
+        "/integrations"
+      ],
+      "title": {
+        "pt-BR": "Conectar a casa (API e webhook)",
+        "en": "Connect your brand (API and webhook)",
+        "zh-CN": "接入站点(API与回调地址)"
+      },
+      "summary": {
+        "pt-BR": "Gerar a chave, enviar eventos assinados e conferir que chegaram.",
+        "en": "Create the key, send signed events and confirm they arrive.",
+        "zh-CN": "生成密钥、发送签名事件并确认已送达。"
+      },
+      "video": {
+        "pt-BR": "/tutorials/connect-brand/pt-BR.mp4",
+        "en": "/tutorials/connect-brand/en.mp4",
+        "zh-CN": "/tutorials/connect-brand/zh-CN.mp4"
+      },
+      "captions": {
+        "pt-BR": "/tutorials/connect-brand/pt-BR.vtt",
+        "en": "/tutorials/connect-brand/en.vtt",
+        "zh-CN": "/tutorials/connect-brand/zh-CN.vtt"
+      }
+    },
+    {
+      "id": "temperature-board",
+      "icon": "Columns3",
+      "routes": [
+        "/board"
+      ],
+      "title": {
+        "pt-BR": "Kanban de temperatura",
+        "en": "Temperature board",
+        "zh-CN": "热度看板"
+      },
+      "summary": {
+        "pt-BR": "Entenda as colunas, as regras de temperatura e como agir em cada uma.",
+        "en": "Understand the columns, the temperature rules and what to do in each one.",
+        "zh-CN": "了解各列、热度规则以及每列该怎么做。"
+      },
+      "video": {
+        "pt-BR": "/tutorials/temperature-board/pt-BR.mp4",
+        "en": "/tutorials/temperature-board/en.mp4",
+        "zh-CN": "/tutorials/temperature-board/zh-CN.mp4"
+      },
+      "captions": {
+        "pt-BR": "/tutorials/temperature-board/pt-BR.vtt",
+        "en": "/tutorials/temperature-board/en.vtt",
+        "zh-CN": "/tutorials/temperature-board/zh-CN.vtt"
+      }
+    },
+    {
+      "id": "player-card",
+      "icon": "UserRound",
+      "routes": [],
+      "title": {
+        "pt-BR": "Ficha do jogador",
+        "en": "Player card",
+        "zh-CN": "会员档案"
+      },
+      "summary": {
+        "pt-BR": "Trajetória completa: cadastro, depósitos, tempo sem depositar e conversa.",
+        "en": "The full journey: registration, deposits, time since last deposit and chat.",
+        "zh-CN": "完整轨迹:注册、充值、未充值天数与会话。"
+      },
+      "video": {
+        "pt-BR": "/tutorials/player-card/pt-BR.mp4",
+        "en": "/tutorials/player-card/en.mp4",
+        "zh-CN": "/tutorials/player-card/zh-CN.mp4"
+      },
+      "captions": {
+        "pt-BR": "/tutorials/player-card/pt-BR.vtt",
+        "en": "/tutorials/player-card/en.vtt",
+        "zh-CN": "/tutorials/player-card/zh-CN.vtt"
+      }
+    },
+    {
+      "id": "dashboard-risk",
+      "icon": "LayoutDashboard",
+      "routes": [
+        "/"
+      ],
+      "title": {
+        "pt-BR": "Dashboard e receita em risco",
+        "en": "Dashboard and revenue at risk",
+        "zh-CN": "仪表盘与风险收入"
+      },
+      "summary": {
+        "pt-BR": "Leia os números do dia e saiba quanto dinheiro está esfriando.",
+        "en": "Read today's numbers and see how much money is going cold.",
+        "zh-CN": "查看今日数据,了解有多少收入正在流失。"
+      },
+      "video": {
+        "pt-BR": "/tutorials/dashboard-risk/pt-BR.mp4",
+        "en": "/tutorials/dashboard-risk/en.mp4",
+        "zh-CN": "/tutorials/dashboard-risk/zh-CN.mp4"
+      },
+      "captions": {
+        "pt-BR": "/tutorials/dashboard-risk/pt-BR.vtt",
+        "en": "/tutorials/dashboard-risk/en.vtt",
+        "zh-CN": "/tutorials/dashboard-risk/zh-CN.vtt"
+      }
+    },
+    {
+      "id": "journeys",
+      "icon": "Workflow",
+      "routes": [
+        "/journeys"
+      ],
+      "title": {
+        "pt-BR": "Réguas automáticas",
+        "en": "Automation flows",
+        "zh-CN": "自动化流程"
+      },
+      "summary": {
+        "pt-BR": "Crie sequências que agem sozinhas quando o jogador muda de situação.",
+        "en": "Build sequences that act on their own when a player changes status.",
+        "zh-CN": "创建在会员状态变化时自动执行的流程。"
+      },
+      "video": {
+        "pt-BR": "/tutorials/journeys/pt-BR.mp4",
+        "en": "/tutorials/journeys/en.mp4",
+        "zh-CN": "/tutorials/journeys/zh-CN.mp4"
+      },
+      "captions": {
+        "pt-BR": "/tutorials/journeys/pt-BR.vtt",
+        "en": "/tutorials/journeys/en.vtt",
+        "zh-CN": "/tutorials/journeys/zh-CN.vtt"
+      }
+    },
+    {
+      "id": "campaigns-control",
+      "icon": "Megaphone",
+      "routes": [
+        "/campaigns"
+      ],
+      "title": {
+        "pt-BR": "Campanhas e grupo de controle",
+        "en": "Campaigns and control group",
+        "zh-CN": "营销活动与对照组"
+      },
+      "summary": {
+        "pt-BR": "Dispare para uma coluna e meça o dinheiro que a campanha realmente trouxe.",
+        "en": "Send to a column and measure the money the campaign really brought in.",
+        "zh-CN": "向某一列群发,并衡量活动真正带来的收入。"
+      },
+      "video": {
+        "pt-BR": "/tutorials/campaigns-control/pt-BR.mp4",
+        "en": "/tutorials/campaigns-control/en.mp4",
+        "zh-CN": "/tutorials/campaigns-control/zh-CN.mp4"
+      },
+      "captions": {
+        "pt-BR": "/tutorials/campaigns-control/pt-BR.vtt",
+        "en": "/tutorials/campaigns-control/en.vtt",
+        "zh-CN": "/tutorials/campaigns-control/zh-CN.vtt"
+      }
+    },
+    {
+      "id": "bm-broadcast",
+      "icon": "MessageCircle",
+      "routes": [
+        "/whatsapp"
+      ],
+      "title": {
+        "pt-BR": "BM de disparo (WhatsApp)",
+        "en": "Broadcast BM (WhatsApp)",
+        "zh-CN": "群发BM(WhatsApp)"
+      },
+      "summary": {
+        "pt-BR": "Conecte o seu Business Manager e dispare modelos aprovados pela Meta.",
+        "en": "Connect your Business Manager and send Meta-approved templates.",
+        "zh-CN": "连接您的Business Manager并发送Meta审核通过的模板。"
+      },
+      "video": {
+        "pt-BR": "/tutorials/bm-broadcast/pt-BR.mp4",
+        "en": "/tutorials/bm-broadcast/en.mp4",
+        "zh-CN": "/tutorials/bm-broadcast/zh-CN.mp4"
+      },
+      "captions": {
+        "pt-BR": "/tutorials/bm-broadcast/pt-BR.vtt",
+        "en": "/tutorials/bm-broadcast/en.vtt",
+        "zh-CN": "/tutorials/bm-broadcast/zh-CN.vtt"
+      }
+    },
+    {
+      "id": "economy-windows",
+      "icon": "PiggyBank",
+      "routes": [],
+      "title": {
+        "pt-BR": "Economia e janelas grátis",
+        "en": "Savings and free windows",
+        "zh-CN": "节省成本与免费窗口"
+      },
+      "summary": {
+        "pt-BR": "Pague menos por mensagem aproveitando as janelas gratuitas da Meta.",
+        "en": "Pay less per message by using Meta's free windows.",
+        "zh-CN": "利用Meta免费窗口,降低每条消息成本。"
+      },
+      "video": {
+        "pt-BR": "/tutorials/economy-windows/pt-BR.mp4",
+        "en": "/tutorials/economy-windows/en.mp4",
+        "zh-CN": "/tutorials/economy-windows/zh-CN.mp4"
+      },
+      "captions": {
+        "pt-BR": "/tutorials/economy-windows/pt-BR.vtt",
+        "en": "/tutorials/economy-windows/en.vtt",
+        "zh-CN": "/tutorials/economy-windows/zh-CN.vtt"
+      }
+    },
+    {
+      "id": "free-channels",
+      "icon": "Radio",
+      "routes": [
+        "/channels"
+      ],
+      "title": {
+        "pt-BR": "Canais grátis: e-mail, notificação e pop-up",
+        "en": "Free channels: email, push and pop-up",
+        "zh-CN": "免费渠道:邮件、通知与弹窗"
+      },
+      "summary": {
+        "pt-BR": "Configure o e-mail, a notificação web e o pop-up com o SDK do site.",
+        "en": "Set up email, web push and the pop-up with the site SDK.",
+        "zh-CN": "配置邮件、网页通知,以及基于站点SDK的弹窗。"
+      },
+      "video": {
+        "pt-BR": "/tutorials/free-channels/pt-BR.mp4",
+        "en": "/tutorials/free-channels/en.mp4",
+        "zh-CN": "/tutorials/free-channels/zh-CN.mp4"
+      },
+      "captions": {
+        "pt-BR": "/tutorials/free-channels/pt-BR.vtt",
+        "en": "/tutorials/free-channels/en.vtt",
+        "zh-CN": "/tutorials/free-channels/zh-CN.vtt"
+      }
+    },
+    {
+      "id": "influencers",
+      "icon": "Star",
+      "routes": [
+        "/influencers",
+        "/commissions"
+      ],
+      "title": {
+        "pt-BR": "Influenciadores e comissões",
+        "en": "Influencers and commissions",
+        "zh-CN": "主播与佣金"
+      },
+      "summary": {
+        "pt-BR": "Links rastreados, acordos, extratos e pagamento de comissão.",
+        "en": "Tracked links, deals, statements and commission payouts.",
+        "zh-CN": "追踪链接、协议、佣金账单与佣金发放。"
+      },
+      "video": {
+        "pt-BR": "/tutorials/influencers/pt-BR.mp4",
+        "en": "/tutorials/influencers/en.mp4",
+        "zh-CN": "/tutorials/influencers/zh-CN.mp4"
+      },
+      "captions": {
+        "pt-BR": "/tutorials/influencers/pt-BR.vtt",
+        "en": "/tutorials/influencers/en.vtt",
+        "zh-CN": "/tutorials/influencers/zh-CN.vtt"
+      }
+    },
+    {
+      "id": "meta-pixel",
+      "icon": "Target",
+      "routes": [
+        "/settings?tab=pixel"
+      ],
+      "title": {
+        "pt-BR": "Pixel da Meta",
+        "en": "Meta Pixel",
+        "zh-CN": "Meta像素"
+      },
+      "summary": {
+        "pt-BR": "Envie cadastros e depósitos para a Conversions API e otimize os anúncios.",
+        "en": "Send registrations and deposits to the Conversions API and optimize your ads.",
+        "zh-CN": "把注册和充值发送到转化API,优化广告投放。"
+      },
+      "video": {
+        "pt-BR": "/tutorials/meta-pixel/pt-BR.mp4",
+        "en": "/tutorials/meta-pixel/en.mp4",
+        "zh-CN": "/tutorials/meta-pixel/zh-CN.mp4"
+      },
+      "captions": {
+        "pt-BR": "/tutorials/meta-pixel/pt-BR.vtt",
+        "en": "/tutorials/meta-pixel/en.vtt",
+        "zh-CN": "/tutorials/meta-pixel/zh-CN.vtt"
+      }
+    },
+    {
+      "id": "daily-queue",
+      "icon": "ListChecks",
+      "routes": [
+        "/queue"
+      ],
+      "title": {
+        "pt-BR": "Fila do dia",
+        "en": "Daily queue",
+        "zh-CN": "今日待办"
+      },
+      "summary": {
+        "pt-BR": "Quem contatar hoje, por ordem de dinheiro em jogo.",
+        "en": "Who to contact today, ordered by money at stake.",
+        "zh-CN": "今天该联系谁,按涉及金额排序。"
+      },
+      "video": {
+        "pt-BR": "/tutorials/daily-queue/pt-BR.mp4",
+        "en": "/tutorials/daily-queue/en.mp4",
+        "zh-CN": "/tutorials/daily-queue/zh-CN.mp4"
+      },
+      "captions": {
+        "pt-BR": "/tutorials/daily-queue/pt-BR.vtt",
+        "en": "/tutorials/daily-queue/en.vtt",
+        "zh-CN": "/tutorials/daily-queue/zh-CN.vtt"
+      }
+    },
+    {
+      "id": "money",
+      "icon": "Banknote",
+      "routes": [
+        "/money"
+      ],
+      "title": {
+        "pt-BR": "Dinheiro: concentração, bônus, pagamentos, saques e cohort",
+        "en": "Money: concentration, bonus, payments, withdrawals and cohort",
+        "zh-CN": "资金:集中度、彩金、支付、提款与同期群"
+      },
+      "summary": {
+        "pt-BR": "Os painéis financeiros para decidir com números.",
+        "en": "The financial panels for deciding with numbers.",
+        "zh-CN": "用数据决策的财务面板。"
+      },
+      "video": {
+        "pt-BR": "/tutorials/money/pt-BR.mp4",
+        "en": "/tutorials/money/en.mp4",
+        "zh-CN": "/tutorials/money/zh-CN.mp4"
+      },
+      "captions": {
+        "pt-BR": "/tutorials/money/pt-BR.vtt",
+        "en": "/tutorials/money/en.vtt",
+        "zh-CN": "/tutorials/money/zh-CN.vtt"
+      }
+    },
+    {
+      "id": "daily-report",
+      "icon": "FileBarChart",
+      "routes": [
+        "/reports"
+      ],
+      "title": {
+        "pt-BR": "Relatório diário",
+        "en": "Daily report",
+        "zh-CN": "日报"
+      },
+      "summary": {
+        "pt-BR": "Os números de ontem com variação e o texto pronto para enviar.",
+        "en": "Yesterday's numbers with changes and a ready-to-send text.",
+        "zh-CN": "昨日数据、变化幅度以及可直接发送的文字。"
+      },
+      "video": {
+        "pt-BR": "/tutorials/daily-report/pt-BR.mp4",
+        "en": "/tutorials/daily-report/en.mp4",
+        "zh-CN": "/tutorials/daily-report/zh-CN.mp4"
+      },
+      "captions": {
+        "pt-BR": "/tutorials/daily-report/pt-BR.vtt",
+        "en": "/tutorials/daily-report/en.vtt",
+        "zh-CN": "/tutorials/daily-report/zh-CN.vtt"
+      }
+    },
+    {
+      "id": "team-commission",
+      "icon": "Coins",
+      "routes": [
+        "/team-commission",
+        "/teams"
+      ],
+      "title": {
+        "pt-BR": "Equipe e 提成 (comissão da equipe)",
+        "en": "Team and 提成 (team commission)",
+        "zh-CN": "团队与提成"
+      },
+      "summary": {
+        "pt-BR": "Equipes, filas e a prévia mensal de comissão por atendente.",
+        "en": "Teams, queues and the monthly commission preview per agent.",
+        "zh-CN": "团队、队列以及每位客服的月度提成预览。"
+      },
+      "video": {
+        "pt-BR": "/tutorials/team-commission/pt-BR.mp4",
+        "en": "/tutorials/team-commission/en.mp4",
+        "zh-CN": "/tutorials/team-commission/zh-CN.mp4"
+      },
+      "captions": {
+        "pt-BR": "/tutorials/team-commission/pt-BR.vtt",
+        "en": "/tutorials/team-commission/en.vtt",
+        "zh-CN": "/tutorials/team-commission/zh-CN.vtt"
+      }
+    },
+    {
+      "id": "users-security",
+      "icon": "Users",
+      "routes": [
+        "/users"
+      ],
+      "title": {
+        "pt-BR": "Usuários e segurança (2FA)",
+        "en": "Users and security (2FA)",
+        "zh-CN": "用户与安全(2FA)"
+      },
+      "summary": {
+        "pt-BR": "Convide pessoas, defina permissões e exija verificação em 2 etapas.",
+        "en": "Invite people, set permissions and require two-step verification.",
+        "zh-CN": "邀请成员、设置权限并强制两步验证。"
+      },
+      "video": {
+        "pt-BR": "/tutorials/users-security/pt-BR.mp4",
+        "en": "/tutorials/users-security/en.mp4",
+        "zh-CN": "/tutorials/users-security/zh-CN.mp4"
+      },
+      "captions": {
+        "pt-BR": "/tutorials/users-security/pt-BR.vtt",
+        "en": "/tutorials/users-security/en.vtt",
+        "zh-CN": "/tutorials/users-security/zh-CN.vtt"
+      }
+    },
+    {
+      "id": "license-updates",
+      "icon": "FileKey2",
+      "routes": [
+        "/settings?tab=license"
+      ],
+      "title": {
+        "pt-BR": "Licença e atualizações",
+        "en": "License and updates",
+        "zh-CN": "授权与更新"
+      },
+      "summary": {
+        "pt-BR": "Instale a licença, veja a versão e atualize sozinho, com backup e volta automática.",
+        "en": "Install the license, see the version and update on your own, with backup and automatic rollback.",
+        "zh-CN": "安装授权、查看版本并自行更新,自带备份与自动回滚。"
+      },
+      "video": {
+        "pt-BR": "/tutorials/license-updates/pt-BR.mp4",
+        "en": "/tutorials/license-updates/en.mp4",
+        "zh-CN": "/tutorials/license-updates/zh-CN.mp4"
+      },
+      "captions": {
+        "pt-BR": "/tutorials/license-updates/pt-BR.vtt",
+        "en": "/tutorials/license-updates/en.vtt",
+        "zh-CN": "/tutorials/license-updates/zh-CN.vtt"
+      }
+    }
+  ]
+}

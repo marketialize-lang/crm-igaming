@@ -3,7 +3,7 @@
  * com token HMAC, 410), pop-up no site, multicanal em reguas/campanhas (ordem, "somente gratis", limite diario somando canais)
  * e relatorio por canal. Transportes (SMTP / servico de push) sao trocados por falsos.
  */
-import { after, before, describe, test } from "node:test";
+import { after, before, beforeEach, describe, test } from "node:test";
 import assert from "node:assert/strict";
 import { setup, login, api, sendEvents, ago, uid, ownerQuery, type TestCtx } from "./helpers.js";
 import { signPlayerToken, verifyPlayerToken, signEventToken, verifyEventToken } from "../src/channels/site-token.js";
@@ -91,7 +91,7 @@ describe("pecas puras", () => {
   test("token do jogador: assinado pelo servidor da casa; adulterado, de outra chave, expirado ou longo demais e recusado", () => {
     const now = Math.floor(Date.now() / 1000);
     const t = signPlayerToken("segredo", "pk_1", "jogador-1", now + 600);
-    assert.deepEqual(verifyPlayerToken("segredo", "pk_1", t, now), { ok: true, externalId: "jogador-1" });
+    assert.deepEqual(verifyPlayerToken("segredo", "pk_1", t, now), { ok: true, externalId: "jogador-1", version: 0 });
     assert.equal(verifyPlayerToken("outro", "pk_1", t, now).ok, false);
     assert.equal(verifyPlayerToken("segredo", "pk_2", t, now).ok, false, "o token vale so para a chave publica da casa");
     const [payload, sig] = t.split(".");
@@ -160,10 +160,10 @@ describe("configuracao e modelos", () => {
     // trocar so o remetente mantem a senha
     const e2 = await api(ctx.url, owner, `/brands/${brand.id}/channels/email`, { method: "PUT", body: JSON.stringify({ enabled: true, mode: "brand", host: "smtp.casa.example", fromName: "Casa X", fromEmail: "contato@casa.example" }) });
     assert.equal(e2.body.email.hasPassword, true);
-    const test = await api(ctx.url, owner, `/brands/${brand.id}/channels/email/test`, { method: "POST", body: JSON.stringify({ to: "dono@casa.example" }) });
+    const test = await api(ctx.url, owner, `/brands/${brand.id}/channels/email/test`, { method: "POST", body: JSON.stringify({ to: ctx.a.users.find((u) => u.role === "owner")!.email }) });
     assert.equal(test.status, 200);
     const sent = mails.at(-1)!;
-    assert.deepEqual([sent.to, sent.smtp?.host, sent.smtp?.pass, sent.from], ["dono@casa.example", "smtp.casa.example", "s3cr3t", '"Casa X" <contato@casa.example>']);
+    assert.deepEqual([sent.to, sent.smtp?.host, sent.smtp?.pass, sent.from], [ctx.a.users.find((u) => u.role === "owner")!.email, "smtp.casa.example", "s3cr3t", '"Casa X" <contato@casa.example>']);
     assert.equal((await api(ctx.url, owner, `/brands/${brand.id}/channels/push`, { method: "PUT", body: JSON.stringify({ enabled: true }) })).body.push.enabled, true);
     assert.equal((await api(ctx.url, owner, `/brands/${brand.id}/channels/popup`, { method: "PUT", body: JSON.stringify({ enabled: true, ttlHours: 24 }) })).body.popup.ttlHours, 24);
   });
@@ -305,6 +305,7 @@ describe("e-mail", () => {
 });
 
 describe("Web Push e pop-up (API publica do site)", () => {
+  beforeEach(async () => { await q(`delete from push_subscriptions`); });
   const ENDPOINT = "https://fcm.googleapis.com/fcm/send/abc123";
   const subBody = (endpoint = ENDPOINT) => JSON.stringify({ subscription: { endpoint, keys: { p256dh: "BNcRdreALRFXTkOOUHK1EtK2wtaz5Ry4YfYCA_0QTpQtUbVlUls0VJXg7A8u-Ts1XbjhazAkj7I99e8QcYP7DkM", auth: "tBHItJI5svbpez7KI4CCXg" } }, userAgent: "UA", language: "pt-BR" });
 
@@ -381,9 +382,9 @@ describe("Web Push e pop-up (API publica do site)", () => {
     const left = await q(`select endpoint_enc from push_subscriptions where player_id = $1`, [p.id]);
     assert.deepEqual(left.map((s) => crypto.decrypt(s.endpoint_enc)), ["https://fcm.googleapis.com/fcm/send/ok"], "so a expirada (410) foi removida");
     // agora o unico navegador tambem expira: falha no push e cai para o e-mail
-    pushFail = { "https://fcm.googleapis.com/fcm/send/ok": 404 };
+    pushFail = { "https://fcm.googleapis.com/fcm/send/ok2": 404 };
     const p2 = await mk();
-    await site("/push/subscribe", { method: "POST", headers: hdr(tokenFor(p2.external_id)), body: subBody("https://fcm.googleapis.com/fcm/send/ok") });
+    await site("/push/subscribe", { method: "POST", headers: hdr(tokenFor(p2.external_id)), body: subBody("https://fcm.googleapis.com/fcm/send/ok2") });
     const r2 = await multi(p2.id, { channels: ["webpush", "email"] });
     const mark = mails.length;
     await dispatch();
@@ -564,5 +565,91 @@ describe("tabela de precos da BM e progresso da campanha", () => {
     const edit = await api(ctx.url, owner, `/wa/bms/${r.body.id}/pricing`, { method: "PUT", body: JSON.stringify({ currency: "USD", rates: { marketing: { "*": 0.07, BR: 0.07 } } }) });
     assert.equal(edit.body.pricing.rates.marketing.BR, 0.07);
     assert.equal(edit.body.pricingNotice, null, "depois de editada nao e mais a tabela padrao");
+  });
+});
+
+describe("V11: regressoes de seguranca dos canais", () => {
+  const FCM = (n: string) => `https://fcm.googleapis.com/fcm/send/v11-${n}`;
+  const keys = { p256dh: "BNcRdreALRFXTkOOUHK1EtK2wtaz5Ry4YfYCA_0QTpQtUbVlUls0VJXg7A8u-Ts1XbjhazAkj7I99e8QcYP7DkM", auth: "tBHItJI5svbpez7KI4CCXg" };
+  const subscribe = (token: string, endpoint: string) => site("/push/subscribe", { method: "POST", headers: hdr(token), body: JSON.stringify({ subscription: { endpoint, keys } }) });
+  const ownerEmail = () => ctx.a.users.find((u) => u.role === "owner")!.email;
+  before(async () => { await api(ctx.url, owner, `/brands/${brand.id}/channels/push`, { method: "PUT", body: JSON.stringify({ enabled: true }) }); });
+
+  test("V11-4: SMTP interno, IPv6/mapeado/CGNAT/metadados e portas fora da lista sao recusados", async () => {
+    for (const host of ["127.1", "2130706433", "localhost.", "100.64.0.1", "100.100.100.200", "192.0.0.192", "168.63.129.16", "[::1]", "::ffff:127.0.0.1", "fd00::1", "fe80::1"]) {
+      const r = await api(ctx.url, owner, `/brands/${brand.id}/channels/email`, { method: "PUT", body: JSON.stringify({ enabled: true, mode: "brand", host, port: 587, fromEmail: "a@casa.example" }) });
+      assert.equal(r.status, 400, host);
+    }
+    assert.equal((await api(ctx.url, owner, `/brands/${brand.id}/channels/email`, { method: "PUT", body: JSON.stringify({ enabled: true, mode: "brand", host: "smtp.casa.example", port: 6379, fromEmail: "a@casa.example" }) })).status, 400, "porta 6379");
+  });
+
+  test("V11-5: no maximo 5 inscricoes por jogador (descarta as mais antigas) e envio em paralelo", async () => {
+    const p = await mk();
+    for (let i = 1; i <= 8; i++) { assert.equal((await subscribe(tokenFor(p.external_id), FCM(`cap${i}`))).status, 201); await new Promise((r) => setTimeout(r, 5)); }
+    const subs = await q(`select endpoint_enc from push_subscriptions where player_id = $1`, [p.id]);
+    assert.equal(subs.length, 5);
+    const ends = subs.map((s) => crypto.decrypt(s.endpoint_enc)).sort();
+    assert.deepEqual(ends, [4, 5, 6, 7, 8].map((i) => FCM(`cap${i}`)).sort(), "ficam as mais recentes");
+    // envio concorrente: 5 inscricoes lentas terminam bem antes do tempo serial
+    const orig = T.channelTransports.sendPush;
+    let running = 0, peak = 0;
+    T.channelTransports.sendPush = async () => { running++; peak = Math.max(peak, running); await new Promise((r) => setTimeout(r, 80)); running--; return { statusCode: 201 }; };
+    try {
+      await multi(p.id, { channels: ["webpush"] });
+      const t0 = Date.now();
+      assert.equal((await dispatch()).sent, 1);
+      assert.ok(peak > 1, `paralelo (pico ${peak})`);
+      assert.ok(peak <= 4, "concorrencia limitada");
+      assert.ok(Date.now() - t0 < 5 * 80, "mais rapido que o envio em serie");
+    } finally { T.channelTransports.sendPush = orig; }
+  });
+
+  test("V11-10: endpoint ja inscrito nao muda de jogador (409) e continua no dono original", async () => {
+    const a = await mk();
+    const b = await mk();
+    assert.equal((await subscribe(tokenFor(a.external_id), FCM("own"))).status, 201);
+    const r = await subscribe(tokenFor(b.external_id), FCM("own"));
+    assert.equal(r.status, 409);
+    assert.equal((await q(`select count(*)::int n from push_subscriptions where player_id = $1`, [b.id]))[0].n, 0);
+    assert.equal((await q(`select count(*)::int n from push_subscriptions where player_id = $1`, [a.id]))[0].n, 1);
+    assert.equal((await subscribe(tokenFor(a.external_id), FCM("own"))).status, 201, "o dono pode renovar");
+  });
+
+  test("V11-6: limite do site por chave+IP (antes de qualquer consulta ao banco)", async () => {
+    process.env.SITE_RATE_PER_MINUTE = "5";
+    try {
+      const many: number[] = [];
+      for (let i = 0; i < 40; i++) many.push((await site("/config", { headers: { "x-brand-key": `pk_aleatoria_${i}_${Date.now()}` } })).status);
+      assert.ok(many.includes(429), "o teto por IP vale mesmo trocando a chave a cada requisicao");
+      assert.equal(many.at(-1), 429);
+    } finally { delete process.env.SITE_RATE_PER_MINUTE; }
+  });
+
+  test("V11-7: e-mail de teste so para usuario da casa; remetente da instancia e fixo", async () => {
+    assert.equal((await api(ctx.url, owner, `/brands/${brand.id}/channels/email`, { method: "PUT", body: JSON.stringify({ enabled: true, mode: "instance", fromEmail: "ceo@banco.example" }) })).status, 200);
+    const bad = await api(ctx.url, owner, `/brands/${brand.id}/channels/email/test`, { method: "POST", body: JSON.stringify({ to: "vitima@externo.example" }) });
+    assert.equal(bad.status, 400);
+    const mark = mails.length;
+    const ok = await api(ctx.url, owner, `/brands/${brand.id}/channels/email/test`, { method: "POST", body: JSON.stringify({ to: ownerEmail() }) });
+    assert.equal(ok.status, 200, JSON.stringify(ok.body));
+    const sent = mails.slice(mark)[0]!;
+    assert.ok(!sent.from.includes("banco.example"), sent.from);
+    assert.ok(sent.from.includes((await import("../src/config.js")).config.mailFrom), sent.from);
+  });
+
+  test("V11-8: token vale no maximo 24h e e revogado por versao", async () => {
+    const now = Math.floor(Date.now() / 1000);
+    assert.equal(verifyPlayerToken("s", "pk", signPlayerToken("s", "pk", "x", now + 2 * 86_400), now).ok, false, "2 dias recusado");
+    assert.equal(verifyPlayerToken("s", "pk", signPlayerToken("s", "pk", "x", now + 23 * 3600), now).ok, true);
+    const p = await mk();
+    assert.equal((await site("/push/unsubscribe", { method: "POST", headers: hdr(tokenFor(p.external_id)), body: JSON.stringify({ endpoint: FCM("rev") }) })).status, 200);
+    const rev = await api(ctx.url, owner, `/brands/${brand.id}/channels/site-tokens/${p.external_id}/revoke`, { method: "POST" });
+    assert.equal(rev.status, 200, JSON.stringify(rev.body));
+    assert.equal(rev.body.version, 1);
+    const old = await site("/push/unsubscribe", { method: "POST", headers: hdr(tokenFor(p.external_id)), body: JSON.stringify({ endpoint: FCM("rev") }) });
+    assert.equal(old.status, 401, "token antigo revogado");
+    const fresh = signPlayerToken(brand.secret, brand.publicKey, p.external_id, now + 600, 1);
+    assert.equal((await site("/push/unsubscribe", { method: "POST", headers: hdr(fresh), body: JSON.stringify({ endpoint: FCM("rev") }) })).status, 200);
+    assert.equal((await api(ctx.url, agent, `/brands/${brand.id}/channels/site-tokens/${p.external_id}/revoke`, { method: "POST" })).status, 403);
   });
 });

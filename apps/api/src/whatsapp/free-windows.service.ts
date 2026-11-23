@@ -10,6 +10,7 @@ import { playerTimezone } from "../common/countries.js";
 import { quietUntil } from "../automation/outbound.service.js";
 import { guessDialCode } from "../engine/processor.service.js";
 import { costSettingsOf, CostService } from "./cost.service.js";
+import { config } from "../config.js";
 
 const HOUR = 3_600_000;
 const DAY = 24 * HOUR;
@@ -157,13 +158,24 @@ export class FreeWindowsService {
     if ((n?.n ?? 0) > 1) return null;
     const oo = await one(tx, sql`select opted_out from contact_opt_outs where phone_hash = ${o.phoneHash}`);
     if (oo?.opted_out && !o.isOptIn) return null;
+    // V11-2: teto de contatos novos/respostas do robo por casa, por hora e por dia (pausa automatica + alerta).
+    const lim = await one(tx, sql`
+      select count(*) filter (where at > now() - interval '1 hour')::int as h, count(*)::int as d from audit_log
+      where tenant_id = ${o.tenantId} and action = 'wa.bot_first_reply' and at > now() - interval '1 day' and details->>'brandId' = ${o.brandId}`);
+    if ((lim?.h ?? 0) >= config.botMaxPerHour || (lim?.d ?? 0) >= config.botMaxPerDay) {
+      const al = await one(tx, sql`select 1 from audit_log where tenant_id = ${o.tenantId} and action = 'wa.bot_paused' and at > now() - interval '1 hour' and details->>'brandId' = ${o.brandId} limit 1`);
+      if (!al) await this.audit.log(tx, o.tenantId, null, "wa.bot_paused", { type: "brand", id: o.brandId }, { brandId: o.brandId, perHour: lim?.h ?? 0, perDay: lim?.d ?? 0 });
+      return null;
+    }
+    // Uma resposta por numero e janela: se ja houve resposta do robo a este numero nas ultimas 24h (mesmo sem jogador), nao responde de novo.
+    if (await one(tx, sql`select 1 from audit_log where tenant_id = ${o.tenantId} and action = 'wa.bot_first_reply' and at > now() - interval '24 hours' and details->>'phoneHash' = ${o.phoneHash} limit 1`)) return null;
     const dial = guessDialCode(o.fromPhone);
     const sk = await one(tx, sql`
       insert into players (tenant_id, brand_id, external_id, incomplete, temperature, temperature_since, phone_enc, phone_hash, phone_last4, phone_cc, source_type, source_label)
       values (${o.tenantId}, ${o.brandId}, ${"wa:" + o.phoneHash.slice(0, 24)}, true, 'novo', ${o.at}, ${this.crypto.encrypt(o.fromPhone)}, ${o.phoneHash}, ${o.fromPhone.slice(-4)}, ${dial}, 'organic', 'whatsapp')
       on conflict (brand_id, external_id) do update set updated_at = now() returning id`);
     await tx.execute(sql`update wa_conversations set player_id = coalesce(player_id, ${sk!.id}) where id = ${o.conversationId}`);
-    await this.audit.log(tx, o.tenantId, null, "wa.bot_first_reply", { type: "player", id: sk!.id }, { conversationId: o.conversationId, explicitOptIn: o.isOptIn });
+    await this.audit.log(tx, o.tenantId, null, "wa.bot_first_reply", { type: "player", id: sk!.id }, { conversationId: o.conversationId, explicitOptIn: o.isOptIn, brandId: o.brandId, phoneHash: o.phoneHash });
     return { playerId: sk!.id, body: bot.texts };
   }
 

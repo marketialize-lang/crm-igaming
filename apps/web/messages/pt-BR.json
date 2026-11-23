@@ -36,7 +36,8 @@
     "money": "Dinheiro",
     "reports": "Relatório diário",
     "teamCommission": "Comissão da equipe",
-    "channels": "Canais"
+    "channels": "Canais",
+    "tutorials": "Tutoriais"
   },
   "login": {
     "titleA": "Entrar no",
@@ -358,7 +359,7 @@
     "cloneSubmit": "Clonar",
     "tabs": {
       "brand": "Casa",
-      "license": "Licença",
+      "license": "Licença e atualizações",
       "security": "Segurança",
       "pixel": "Pixel da Meta"
     }
@@ -527,7 +528,16 @@
       "ai_assist": "IA: tradução e resumo das conversas",
       "quality": "Qualidade do atendimento",
       "cross_brand": "Visão entre casas (mesmo jogador em várias casas)"
-    }
+    },
+    "updateTitle": "Versão e atualizações",
+    "installedVersion": "Versão instalada",
+    "updateText": "Sem suporte do vendedor: o script faz backup, migra, confere a saúde e volta sozinho se algo falhar. Rode no servidor onde o sistema está instalado.",
+    "cmd": {
+      "update": "Atualizar (pacote .tar.gz)",
+      "rollback": "Desfazer a última atualização"
+    },
+    "updateGuide": "Guia de atualização",
+    "updateTutorial": "Ver o tutorial"
   },
   "expired": {
     "titleA": "Seu teste",
@@ -2304,6 +2314,116 @@
       "textPh": "Olá {nome}, temos uma oferta para você: {link}",
       "textHint": "Sem texto próprio, os canais grátis usam o texto da mensagem.",
       "textHintBm": "O WhatsApp usa o modelo da BM; escreva aqui o texto dos outros canais (ou escolha um modelo de e-mail)."
+    }
+  },
+  "tutorials": {
+    "titleA": "Tutoriais",
+    "titleB": "e guias",
+    "subtitle": "Vídeo e passo a passo de cada funcionalidade. Tudo se explica sozinho, sem precisar de suporte.",
+    "list": "Lista de tutoriais",
+    "openWizard": "Assistente de configuração",
+    "helpHere": "Ajuda sobre esta página",
+    "why": "Por que usar",
+    "how": "Como usar",
+    "steps": "Passo a passo",
+    "tips": "Dicas",
+    "videoSoon": "Vídeo em breve",
+    "videoSoonText": "O vídeo deste tutorial ainda não foi publicado. O guia em texto abaixo já explica tudo.",
+    "noVideoSupport": "Seu navegador não reproduz este vídeo.",
+    "captions": {
+      "pt-BR": "Português",
+      "en": "English",
+      "zh-CN": "中文"
+    }
+  },
+  "onboarding": {
+    "title": "Primeira configuração",
+    "bannerTitle": "Primeira configuração: {done} de {total} etapas",
+    "bannerText": "Termine para o sistema começar a receber dados.",
+    "resume": "Continuar",
+    "stepOf": "Etapa {n} de {total}",
+    "later": "Continuar depois",
+    "back": "Voltar",
+    "next": "Continuar",
+    "skip": "Pular por enquanto",
+    "skipWait": "Avançar sem esperar",
+    "optional": "opcional",
+    "alreadyDone": "Já configurei",
+    "openNow": "Abrir agora",
+    "finish": "Concluir",
+    "steps": {
+      "language": "Idioma",
+      "company": "Empresa e moeda base",
+      "brand": "Primeira casa",
+      "license": "Licença",
+      "apikey": "Chave de API e webhook",
+      "connection": "Testar a conexão",
+      "whatsapp": "WhatsApp / BM",
+      "channels": "Canais grátis",
+      "team": "Convidar a equipe",
+      "done": "Concluído"
+    },
+    "status": {
+      "done": "feito",
+      "skipped": "pulado",
+      "pending": "pendente"
+    },
+    "language": {
+      "text": "Escolha o idioma do painel. Você pode trocar quando quiser no seletor do topo."
+    },
+    "company": {
+      "text": "Dados da sua empresa. A moeda base é a usada nos totais de todas as casas (cada casa tem a sua própria moeda).",
+      "name": "Nome da empresa",
+      "currency": "Moeda base",
+      "currencyHint": "Use a moeda em que você acompanha o resultado do grupo.",
+      "save": "Salvar e continuar"
+    },
+    "brand": {
+      "text": "Cadastre a primeira casa de apostas. País, moeda e fuso definem como datas e valores aparecem.",
+      "exists": "Casa pronta: {name}. Você pode criar outras depois, em Configurações.",
+      "name": "Nome da casa",
+      "country": "País",
+      "currency": "Moeda",
+      "timezone": "Fuso horário",
+      "create": "Criar casa"
+    },
+    "license": {
+      "text": "Carregue o arquivo de licença que você recebeu. Se ainda não tem, siga em modo demonstração: dá para conhecer tudo e carregar a licença depois.",
+      "current": "Plano atual: {plan}",
+      "demo": "Seguir em modo demonstração",
+      "demoHint": "O teste de 7 dias também é uma licença de teste instalada no seu servidor."
+    },
+    "apikey": {
+      "text": "A plataforma da casa usa esta chave para enviar eventos assinados a este servidor. Entregue ao programador a chave pública, o segredo, a URL do webhook e o contrato de eventos.",
+      "generate": "Gerar chave de API",
+      "another": "Gerar outra chave",
+      "hasKey": "Já existe uma chave. Gere outra só se precisar ver o segredo de novo.",
+      "needBrand": "Crie a casa primeiro.",
+      "contract": "Contrato de eventos (para o programador)"
+    },
+    "connection": {
+      "text": "Peça ao programador para enviar um evento de teste. Esta tela confirma assim que o primeiro evento chegar.",
+      "waiting": "Aguardando o primeiro evento…",
+      "received": "Conexão funcionando: evento recebido!",
+      "live": "Verificando ao vivo a cada poucos segundos.",
+      "count": "{n} evento(s) recebido(s)",
+      "last": "último em {date}",
+      "rejected": "{n} evento(s) recusado(s). Confira a assinatura (HMAC), o relógio do servidor da plataforma e o contrato de eventos.",
+      "hint": "Sem programador agora? Avance e volte depois: o assistente guarda o seu progresso."
+    },
+    "whatsapp": {
+      "text": "Opcional. Conecte o WhatsApp oficial (Business Manager) para disparar em volume. Sem ele, os canais grátis continuam funcionando."
+    },
+    "channels": {
+      "text": "Opcional. Ligue e-mail, notificação no navegador e pop-up no site: canais sem custo por mensagem."
+    },
+    "team": {
+      "text": "Opcional. Convide atendentes e gerentes, cada um com o seu papel, e peça a todos que ativem o 2FA."
+    },
+    "done": {
+      "text": "Tudo pronto. Confira o resumo e conclua. Você pode reabrir o assistente a qualquer momento em Tutoriais.",
+      "demoNote": "Você está em modo demonstração ou teste: carregue a licença quando receber, em Configurações > Licença e atualizações.",
+      "tutorials": "Ver os tutoriais"
     }
   }
 }

@@ -1,0 +1,147 @@
+/** infra/update.sh com um "docker" falso: sucesso, rollback (saude, migracao), recusa de downgrade, pacote inseguro e --dry-run. */
+import { before, describe, test } from "node:test";
+import assert from "node:assert/strict";
+import { spawnSync } from "node:child_process";
+import { chmodSync, cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { fileURLToPath } from "node:url";
+
+const SCRIPT = fileURLToPath(new URL("../../../../infra/update.sh", import.meta.url));
+
+const DOCKER_STUB = `#!/bin/bash
+echo "$*" >> "$STUB_LOG"
+a="$*"
+case "$a" in
+  "compose version"*) exit 0 ;;
+  *"run --rm migrate"*) [ "$STUB_MIGRATE_FAIL" = 1 ] && exit 1; exit 0 ;;
+  *"pg_dump"*) echo "DUMPDATA"; exit 0 ;;
+  *"pg_restore --list"*) cat >/dev/null; exit 0 ;;
+  *"pg_restore"*) cat >/dev/null; echo "RESTORED" >> "$STUB_LOG"; exit 0 ;;
+  *"select name from _migrations"*) printf '%s\\n' $STUB_APPLIED; exit 0 ;;
+  *"wget"*)
+    v=$(sed -n 's/.*"version": *"\\([^"]*\\)".*/\\1/p' "$CRM_ROOT/apps/api/package.json" | head -1)
+    if [ "$v" = 2.0.0 ] && [ "$STUB_NEW_UNHEALTHY" = 1 ]; then exit 1; fi
+    echo '{"ok":true}'; exit 0 ;;
+esac
+exit 0
+`;
+
+function mkRoot(): string {
+  const root = mkdtempSync(join(tmpdir(), "crm-upd-root-"));
+  for (const d of ["apps/api/src", "apps/api/drizzle", "infra"]) mkdirSync(join(root, d), { recursive: true });
+  writeFileSync(join(root, "apps/api/package.json"), '{ "name": "@crm/api", "version": "1.0.0" }\n');
+  writeFileSync(join(root, "apps/api/src/old.ts"), "old\n");
+  writeFileSync(join(root, "apps/api/drizzle/0001_a.sql"), "select 1;\n");
+  writeFileSync(join(root, "infra/docker-compose.yml"), "name: crm\n");
+  writeFileSync(join(root, ".env"), "OWNER_DB_PASSWORD=secret\n");
+  return root;
+}
+
+function mkPackage(): string {
+  const dir = mkdtempSync(join(tmpdir(), "crm-upd-pkg-"));
+  const src = join(dir, "crm-2.0.0");
+  for (const d of ["apps/api/src", "apps/api/drizzle", "infra"]) mkdirSync(join(src, d), { recursive: true });
+  writeFileSync(join(src, "apps/api/package.json"), '{ "name": "@crm/api", "version": "2.0.0" }\n');
+  writeFileSync(join(src, "apps/api/src/new.ts"), "new\n");
+  writeFileSync(join(src, "apps/api/drizzle/0001_a.sql"), "select 1;\n");
+  writeFileSync(join(src, "apps/api/drizzle/0002_b.sql"), "select 2;\n");
+  writeFileSync(join(src, "infra/docker-compose.yml"), "name: crm\n");
+  const out = join(dir, "crm-2.0.0.tar.gz");
+  assert.equal(spawnSync("tar", ["-czf", out, "-C", dir, "crm-2.0.0"]).status, 0);
+  return out;
+}
+
+let bin: string;
+before(() => {
+  bin = mkdtempSync(join(tmpdir(), "crm-upd-bin-"));
+  writeFileSync(join(bin, "docker"), DOCKER_STUB);
+  chmodSync(join(bin, "docker"), 0o755);
+});
+
+function run(root: string, args: string[], env: Record<string, string> = {}) {
+  mkdirSync(join(root, "infra"), { recursive: true });
+  cpSync(SCRIPT, join(root, "infra/update.sh"));
+  const log = join(root, "docker.log");
+  writeFileSync(log, "");
+  const r = spawnSync("bash", [join(root, "infra/update.sh"), ...args], {
+    encoding: "utf8",
+    env: { ...process.env, PATH: `${bin}:${process.env.PATH}`, CRM_ROOT: root, STUB_LOG: log, STUB_APPLIED: "0001_a.sql", UPDATE_HEALTH_SLEEP: "0", UPDATE_HEALTH_TRIES: "2", UPDATE_LANG: "en", ...env },
+  });
+  return { status: r.status, out: r.stdout + r.stderr, log: readFileSync(log, "utf8") };
+}
+const version = (root: string) => /"version": "([^"]+)"/.exec(readFileSync(join(root, "apps/api/package.json"), "utf8"))![1];
+const backups = (root: string) => (existsSync(join(root, "backups")) ? readdirSync(join(root, "backups")) : []);
+
+describe("infra/update.sh", () => {
+  test("sucesso: backup, aplica pacote, migra, reinicia e confere a saude; preserva .env", () => {
+    const root = mkRoot();
+    const r = run(root, [mkPackage(), "--yes"]);
+    assert.equal(r.status, 0, r.out);
+    assert.equal(version(root), "2.0.0");
+    assert.ok(existsSync(join(root, "apps/api/src/new.ts")));
+    assert.ok(!existsSync(join(root, "apps/api/src/old.ts")), "arquivo removido na versao nova nao fica para tras");
+    assert.ok(existsSync(join(root, "apps/api/drizzle/0002_b.sql")));
+    assert.equal(readFileSync(join(root, ".env"), "utf8"), "OWNER_DB_PASSWORD=secret\n");
+    const names = backups(root);
+    const dump = names.find((n) => /^db-.*-v1\.0\.0\.dump$/.test(n));
+    assert.ok(dump, `backup do banco: ${names}`);
+    assert.equal(readFileSync(join(root, "backups", dump!), "utf8").trim(), "DUMPDATA");
+    assert.ok(names.some((n) => /^code-.*\.tar\.gz$/.test(n)));
+    assert.ok(r.log.indexOf("pg_dump") < r.log.indexOf("run --rm migrate"), "backup antes da migracao");
+    assert.ok(r.log.indexOf("run --rm migrate") < r.log.indexOf("up -d"), "migra antes de reiniciar");
+    assert.ok(!r.log.includes("RESTORED"));
+  });
+
+  test("rollback automatico quando a saude falha: restaura codigo e banco", () => {
+    const root = mkRoot();
+    const r = run(root, [mkPackage(), "--yes"], { STUB_NEW_UNHEALTHY: "1" });
+    assert.equal(r.status, 1, r.out);
+    assert.equal(version(root), "1.0.0");
+    assert.ok(existsSync(join(root, "apps/api/src/old.ts")));
+    assert.ok(!existsSync(join(root, "apps/api/src/new.ts")));
+    assert.ok(!existsSync(join(root, "apps/api/drizzle/0002_b.sql")) || readFileSync(join(root, "apps/api/drizzle/0001_a.sql"), "utf8") === "select 1;\n");
+    assert.match(r.log, /drop schema public cascade/);
+    assert.match(r.log, /RESTORED/);
+    assert.match(r.out, /Rolled back/);
+  });
+
+  test("rollback automatico quando a migracao falha", () => {
+    const root = mkRoot();
+    const r = run(root, [mkPackage(), "--yes"], { STUB_MIGRATE_FAIL: "1" });
+    assert.equal(r.status, 1, r.out);
+    assert.equal(version(root), "1.0.0");
+    assert.match(r.log, /RESTORED/);
+  });
+
+  test("recusa pacote mais antigo que o banco (migracao desconhecida) sem alterar nada", () => {
+    const root = mkRoot();
+    const r = run(root, [mkPackage(), "--yes"], { STUB_APPLIED: "0001_a.sql 0003_c.sql" });
+    assert.equal(r.status, 2, r.out);
+    assert.equal(version(root), "1.0.0");
+    assert.equal(backups(root).filter((n) => n.endsWith(".dump")).length, 0);
+  });
+
+  test("recusa pacote com caminho inseguro e hash errado", () => {
+    const root = mkRoot();
+    const dir = mkdtempSync(join(tmpdir(), "crm-upd-evil-"));
+    writeFileSync(join(dir, "x"), "x");
+    const evil = join(dir, "evil.tar.gz");
+    assert.equal(spawnSync("tar", ["-czf", evil, "-C", dir, "--transform", "s,^,../,", "x"]).status, 0);
+    const r = run(root, [evil, "--yes"]);
+    assert.equal(r.status, 2, r.out);
+    assert.match(r.out, /unsafe paths/);
+    const h = run(root, [mkPackage(), "--yes", "--sha256", "0".repeat(64)]);
+    assert.equal(h.status, 2, h.out);
+    assert.match(h.out, /hash mismatch/i);
+    assert.equal(version(root), "1.0.0");
+  });
+
+  test("--dry-run nao altera nada", () => {
+    const root = mkRoot();
+    const r = run(root, [mkPackage(), "--dry-run"]);
+    assert.equal(r.status, 0, r.out);
+    assert.equal(version(root), "1.0.0");
+    assert.ok(!r.log.includes("pg_dump"));
+  });
+});

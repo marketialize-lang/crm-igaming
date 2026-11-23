@@ -3,8 +3,9 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { createContext, useCallback, useContext, useEffect, useState, type ReactNode } from "react";
-import { Columns3, LayoutDashboard, LogOut, Plug, Search, Settings2, Users, ChevronDown, Check, Building2, MessageCircle, MessagesSquare, Gift, Workflow, Megaphone, UsersRound, FlaskConical, Star, Receipt, ListChecks, Banknote, FileBarChart, Coins, Radio } from "lucide-react";
+import { Columns3, LayoutDashboard, LogOut, Plug, Search, Settings2, Users, ChevronDown, Check, Building2, MessageCircle, MessagesSquare, Gift, Workflow, Megaphone, UsersRound, FlaskConical, Star, Receipt, ListChecks, Banknote, FileBarChart, Coins, Radio, GraduationCap } from "lucide-react";
 import { TrialBanner } from "./trial-banner";
+import { OnboardingBanner, OnboardingHost } from "./onboarding-wizard";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useApp } from "./providers";
 import { LocaleSwitcher } from "./locale-switcher";
@@ -34,6 +35,7 @@ const NAV = [
   { href: "/whatsapp", icon: MessageCircle, key: "whatsapp" },
   { href: "/teams", icon: UsersRound, key: "teams" },
   { href: "/integrations", icon: Plug, key: "integrations" },
+  { href: "/tutorials", icon: GraduationCap, key: "tutorials" },
   { href: "/settings", icon: Settings2, key: "settings" },
   { href: "/users", icon: Users, key: "users" },
 ] as const;
@@ -82,6 +84,7 @@ export function Shell({ children }: { children: ReactNode }) {
 
   return (
     <PlayerCtx.Provider value={{ openPlayer }}>
+     <OnboardingHost>
       <div className="flex min-h-screen bg-bg">
         {/* menu lateral fino (desktop) */}
         <aside className="sticky top-0 hidden h-screen w-[72px] shrink-0 flex-col items-center gap-1 border-r border-line/60 py-3 md:flex">
@@ -127,6 +130,7 @@ export function Shell({ children }: { children: ReactNode }) {
             </div>
           </header>
           <TrialBanner />
+          <OnboardingBanner />
           <main className="min-w-0 flex-1 px-4 pb-24 pt-5 md:px-6 md:pb-8">{children}</main>
         </div>
 
@@ -145,6 +149,7 @@ export function Shell({ children }: { children: ReactNode }) {
       </div>
       <PlayerDrawer playerId={playerId} onClose={() => setPlayerId(null)} />
       <CommandPalette open={paletteOpen} onClose={() => setPaletteOpen(false)} onPick={(id) => setPlayerId(id)} />
+     </OnboardingHost>
     </PlayerCtx.Provider>
   );
 }

@@ -4,6 +4,7 @@ import { X, ArrowUpRight, ArrowDownRight, Copy, Check } from "lucide-react";
 import { useEffect, useState, type ReactNode } from "react";
 import { TEMPERATURE_COLORS, TEMPERATURE_ICONS, type Temperature } from "@crm/shared/browser";
 import { cn } from "@/lib/cn";
+import { HelpButton } from "./help-button";
 
 export function TempBadge({ t, size = "sm" }: { t: Temperature; size?: "sm" | "md" }) {
   const tr = useTranslations("temp");
@@ -57,7 +58,8 @@ export function Modal({ open, onClose, title, children, wide }: { open: boolean;
   );
 }
 
-export function PageTitle({ title, accent, subtitle, actions }: { title: string; accent?: string; subtitle?: string; actions?: ReactNode }) {
+/** `help`: id do tutorial do "?" (padrao: o da pagina atual); false esconde o botao. */
+export function PageTitle({ title, accent, subtitle, actions, help }: { title: string; accent?: string; subtitle?: string; actions?: ReactNode; help?: string | false }) {
   return (
     <div className="page-title mb-5 flex flex-wrap items-end justify-between gap-3">
       <div>
@@ -66,7 +68,10 @@ export function PageTitle({ title, accent, subtitle, actions }: { title: string;
         </h1>
         {subtitle && <p className="page-title-sub mt-1.5 text-sm text-muted">{subtitle}</p>}
       </div>
-      {actions && <div className="flex flex-wrap items-center gap-2">{actions}</div>}
+      <div className="flex flex-wrap items-center gap-2">
+        {actions}
+        {help !== false && <HelpButton tutorial={help || undefined} />}
+      </div>
     </div>
   );
 }

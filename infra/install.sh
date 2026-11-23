@@ -13,7 +13,8 @@
 #   --demo          SO DEMONSTRACAO: relogio acelerado (DEMO_MODE=1), dados de demonstracao e simulador
 #   --whatsapp-qr   liga o plugin OPCIONAL de WhatsApp por QR Code (viola os termos do WhatsApp; leia o NOTICE)
 #   --trial         instancia de TESTE GRATIS do vendedor (perfil saas-trial; ver docs/OPERACAO-TRIAL.md)
-#   --vendor-tenant UUID   com --trial: tenant do vendedor (grava TRIAL_VENDOR_TENANT_ID; sem ele o painel do vendedor fica desligado)
+#   --revenda       modo revenda (carteira de creditos): exige --vendor-tenant UUID e grava WALLET_VENDOR_TENANT_ID; sem --revenda a carteira fica DESLIGADA
+#   --vendor-tenant UUID   com --trial/--revenda: tenant do vendedor (grava TRIAL_VENDOR_TENANT_ID; sem ele o painel do vendedor fica desligado)
 #
 # Seguro para rodar de novo: nao sobrescreve segredos do .env (sao gerados uma unica vez).
 set -euo pipefail
@@ -33,6 +34,7 @@ DEMO=""
 WAQR=""
 TRIAL=""
 VENDOR_TENANT=""
+RESELLER=""
 while [ $# -gt 0 ]; do
   case "$1" in
     --tunnel) TUNNEL="${2:?informe o token}"; MODE=tunnel; shift ;;
@@ -44,6 +46,7 @@ while [ $# -gt 0 ]; do
     --demo) DEMO=1 ;;
     --whatsapp-qr) WAQR=1 ;;
     --trial) TRIAL=1 ;;
+    --revenda) RESELLER=1 ;;
     --vendor-tenant) VENDOR_TENANT="${2:?informe o UUID do tenant do vendedor}"; shift ;;
     --seed-demo) DEMO=1 ;; # compatibilidade: dados de demonstracao so existem no modo demonstracao
     -h|--help) sed -n '2,20p' "$0"; exit 0 ;;
@@ -204,6 +207,14 @@ if [ "$WAQR" = 1 ]; then
   if [ -t 0 ]; then read -r -p "Digite ACEITO para ligar mesmo assim: " ans || true; [ "${ans:-}" = "ACEITO" ] || die "plugin de QR nao ligado"; fi
   setenv WA_PLUGINS qr; setenv PLUGIN_ENABLED 1
   ok "Plugin de QR ligado (cada numero ainda exige o aceite de risco no painel)"
+fi
+if [ "$RESELLER" = 1 ]; then
+  UUID_RE='^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$'
+  [[ "$VENDOR_TENANT" =~ $UUID_RE ]] || die "--revenda exige --vendor-tenant UUID (tenant do vendedor da carteira)"
+  setenv WALLET_VENDOR_TENANT_ID "$VENDOR_TENANT"
+  ok "Modo revenda: so o dono do tenant $VENDOR_TENANT recarrega/configura carteiras"
+else
+  setenv WALLET_VENDOR_TENANT_ID ""
 fi
 if [ "$TRIAL" = 1 ]; then
   setenv TRIAL_MODE 1

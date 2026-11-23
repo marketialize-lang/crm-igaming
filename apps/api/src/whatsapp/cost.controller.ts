@@ -100,12 +100,14 @@ export class CostController {
   @Post("vendor/wallets/:tenantId/topup")
   @HttpCode(200)
   vendorTopup(@Req() req: AuthedRequest, @Param("tenantId") tenantId: string, @Body() body: unknown) {
+    this.wallet.assertAdmin(req.user);
     if (!UUID.test(tenantId)) throw notFound("tenant");
     return this.wallet.topup(req.user, tenantId, parseBody(walletTopupSchema, body), req.ip);
   }
 
   @Put("vendor/wallets/:tenantId/config")
   vendorConfig(@Req() req: AuthedRequest, @Param("tenantId") tenantId: string, @Body() body: unknown) {
+    this.wallet.assertAdmin(req.user);
     if (!UUID.test(tenantId)) throw notFound("tenant");
     return this.wallet.configure(req.user, tenantId, parseBody(walletConfigSchema, body), req.ip);
   }

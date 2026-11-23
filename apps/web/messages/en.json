@@ -36,7 +36,8 @@
     "money": "Money",
     "reports": "Daily report",
     "teamCommission": "Team commission",
-    "channels": "Channels"
+    "channels": "Channels",
+    "tutorials": "Tutorials"
   },
   "login": {
     "titleA": "Sign in to",
@@ -358,7 +359,7 @@
     "cloneSubmit": "Clone",
     "tabs": {
       "brand": "Brand",
-      "license": "License",
+      "license": "License and updates",
       "security": "Security",
       "pixel": "Meta Pixel"
     }
@@ -527,7 +528,16 @@
       "ai_assist": "AI: conversation translation and summaries",
       "quality": "Support quality review",
       "cross_brand": "Cross-brand view (same player across brands)"
-    }
+    },
+    "updateTitle": "Version and updates",
+    "installedVersion": "Installed version",
+    "updateText": "No vendor support needed: the script backs up, migrates, checks health and rolls back by itself if anything fails. Run it on the server where the system is installed.",
+    "cmd": {
+      "update": "Update (.tar.gz package)",
+      "rollback": "Undo the last update"
+    },
+    "updateGuide": "Update guide",
+    "updateTutorial": "Watch the tutorial"
   },
   "expired": {
     "titleA": "Your trial",
@@ -2304,6 +2314,116 @@
       "textPh": "Hi {nome}, we have an offer for you: {link}",
       "textHint": "Without its own text, free channels use the message text.",
       "textHintBm": "WhatsApp uses the BM template; write the text for the other channels here (or pick an email template)."
+    }
+  },
+  "tutorials": {
+    "titleA": "Tutorials",
+    "titleB": "and guides",
+    "subtitle": "A video and a step-by-step guide for each feature. Everything explains itself, no support needed.",
+    "list": "Tutorial list",
+    "openWizard": "Setup assistant",
+    "helpHere": "Help for this page",
+    "why": "Why use it",
+    "how": "How to use it",
+    "steps": "Step by step",
+    "tips": "Tips",
+    "videoSoon": "Video coming soon",
+    "videoSoonText": "This tutorial's video has not been published yet. The written guide below already covers everything.",
+    "noVideoSupport": "Your browser cannot play this video.",
+    "captions": {
+      "pt-BR": "Português",
+      "en": "English",
+      "zh-CN": "中文"
+    }
+  },
+  "onboarding": {
+    "title": "First setup",
+    "bannerTitle": "First setup: {done} of {total} steps",
+    "bannerText": "Finish so the system can start receiving data.",
+    "resume": "Continue",
+    "stepOf": "Step {n} of {total}",
+    "later": "Continue later",
+    "back": "Back",
+    "next": "Continue",
+    "skip": "Skip for now",
+    "skipWait": "Move on without waiting",
+    "optional": "optional",
+    "alreadyDone": "I have set it up",
+    "openNow": "Open now",
+    "finish": "Finish",
+    "steps": {
+      "language": "Language",
+      "company": "Company and base currency",
+      "brand": "First brand",
+      "license": "License",
+      "apikey": "API key and webhook",
+      "connection": "Test the connection",
+      "whatsapp": "WhatsApp / BM",
+      "channels": "Free channels",
+      "team": "Invite your team",
+      "done": "All set"
+    },
+    "status": {
+      "done": "done",
+      "skipped": "skipped",
+      "pending": "pending"
+    },
+    "language": {
+      "text": "Choose the panel language. You can change it any time in the selector at the top."
+    },
+    "company": {
+      "text": "Your company details. The base currency is used for totals across all brands (each brand has its own currency).",
+      "name": "Company name",
+      "currency": "Base currency",
+      "currencyHint": "Use the currency in which you follow the group's results.",
+      "save": "Save and continue"
+    },
+    "brand": {
+      "text": "Register your first betting brand. Country, currency and time zone set how dates and amounts are shown.",
+      "exists": "Brand ready: {name}. You can create more later in Settings.",
+      "name": "Brand name",
+      "country": "Country",
+      "currency": "Currency",
+      "timezone": "Time zone",
+      "create": "Create brand"
+    },
+    "license": {
+      "text": "Load the license file you received. If you do not have it yet, continue in demo mode: you can explore everything and load the license later.",
+      "current": "Current plan: {plan}",
+      "demo": "Continue in demo mode",
+      "demoHint": "The 7-day trial is also a trial license installed on your own server."
+    },
+    "apikey": {
+      "text": "The brand's platform uses this key to send signed events to this server. Give your developer the public key, the secret, the webhook URL and the event contract.",
+      "generate": "Generate API key",
+      "another": "Generate another key",
+      "hasKey": "A key already exists. Generate another only if you need to see a secret again.",
+      "needBrand": "Create the brand first.",
+      "contract": "Event contract (for your developer)"
+    },
+    "connection": {
+      "text": "Ask your developer to send a test event. This screen confirms as soon as the first event arrives.",
+      "waiting": "Waiting for the first event…",
+      "received": "Connection working: event received!",
+      "live": "Checking live every few seconds.",
+      "count": "{n} event(s) received",
+      "last": "latest at {date}",
+      "rejected": "{n} event(s) rejected. Check the signature (HMAC), the platform server clock and the event contract.",
+      "hint": "No developer available now? Move on and come back later: the assistant keeps your progress."
+    },
+    "whatsapp": {
+      "text": "Optional. Connect official WhatsApp (Business Manager) to send in volume. Without it, the free channels keep working."
+    },
+    "channels": {
+      "text": "Optional. Turn on email, browser notifications and the on-site pop-up: channels with no per-message cost."
+    },
+    "team": {
+      "text": "Optional. Invite agents and managers, each with their own role, and ask everyone to turn on 2FA."
+    },
+    "done": {
+      "text": "All set. Check the summary and finish. You can reopen the assistant any time under Tutorials.",
+      "demoNote": "You are in demo or trial mode: load the license when you receive it, under Settings > License and updates.",
+      "tutorials": "Browse the tutorials"
     }
   }
 }

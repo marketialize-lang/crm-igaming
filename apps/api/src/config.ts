@@ -79,8 +79,19 @@ export const config = {
    * Em producao no modo hosted_trial a API nao sobe sem ele (bootstrap).
    */
   trialVendorTenantId: process.env.TRIAL_VENDOR_TENANT_ID ?? "",
-  /** Carteira de creditos (modo revenda): tenant do vendedor da instancia (recarrega e configura qualquer carteira). Vazio = o dono de cada instancia/tenant. */
-  walletVendorTenantId: process.env.WALLET_VENDOR_TENANT_ID ?? "",
+  /** Carteira de creditos (modo revenda): tenant do vendedor da instancia (recarrega e configura qualquer carteira). Vazio = rotas de vendedor e recarga DESLIGADAS (falha fechada). */
+  get walletVendorTenantId(): string { return process.env.WALLET_VENDOR_TENANT_ID ?? ""; },
+  /** V11-2: robo de primeira resposta, por casa. Teto de contatos esqueleto novos e de respostas por hora e por dia (tambem lidos na hora, para teste). */
+  get botMaxPerHour(): number { return Number(process.env.WA_BOT_MAX_PER_HOUR ?? 200); },
+  get botMaxPerDay(): number { return Number(process.env.WA_BOT_MAX_PER_DAY ?? 1000); },
+  /** V11-6: limite do site (chave+IP) por minuto, no Redis. */
+  get siteRatePerMinute(): number { return Number(process.env.SITE_RATE_PER_MINUTE ?? 120); },
+  /** V11-8: validade padrao do token do jogador (segundos). */
+  get siteTokenDefaultTtlSec(): number { return Number(process.env.SITE_TOKEN_TTL_SEC ?? 86_400); },
+  /** V11-5: maximo de inscricoes de push por jogador. */
+  get pushMaxPerPlayer(): number { return Number(process.env.PUSH_MAX_PER_PLAYER ?? 5); },
+  /** V11-3: janela (minutos) em que um cadastro pode adotar a conversa esqueleta do mesmo celular. */
+  get skeletonAdoptWindowMin(): number { return Number(process.env.SKELETON_ADOPT_WINDOW_MIN ?? 30); },
   /** Casa de demonstracao (sem licenca): maximo de jogadores. */
   demoMaxPlayers: Number(process.env.DEMO_MAX_PLAYERS ?? 2000),
   /** Envio de e-mail: smtp | log (so mostra no log; dev) | memory (testes). */

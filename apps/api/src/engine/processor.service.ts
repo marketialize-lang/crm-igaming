@@ -11,10 +11,18 @@ import { DbService, arr, one, rows, type Tx } from "../db/db.service.js";
 import { CryptoService } from "../common/crypto.service.js";
 import { StatsService, rateToBase, type RecomputeResult } from "./stats.service.js";
 import { rgOf, type BrandSettingsExt } from "../brands/brands.service.js";
+import { config } from "../config.js";
 import { applyAttribution } from "../influencers/linking.js";
 import { payloadDeviceHash, payloadDocumentHmac, payloadEmail, payloadIpHash, payloadPhone } from "../ingest/pii.js";
 
 type Ev = CrmEvent & Record<string, any>;
+
+/** Cadastro que adotou um contato esqueleto: a origem do esqueleto fica e o consentimento nao vem do payload (V11-3). */
+function stripAdoptedClaims(ev: Ev): Ev {
+  const o: any = { ...ev, __adopted: true };
+  for (const k of ["marketing_consent", "ref_id", "ref_sub", "ref", "sub_id", "coupon", "utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term", "ad_id", "adset_id", "campaign_id", "fbp", "fbc", "fbclid"]) delete o[k];
+  return o;
+}
 
 export interface ProcessedEvent {
   type: string;
@@ -64,8 +72,8 @@ export class ProcessorService {
         const brand = await one(tx, sql`select settings from brands where id = ${raw.brand_id}`);
         const settings = brand!.settings as BrandSettingsExt;
         const ev = raw.payload as Ev;
-        const { playerId, created } = await this.ensurePlayer(tx, tenantId, raw.brand_id, ev.player_id, ev.type === "cadastro", ev, settings);
-        await this.apply(tx, tenantId, raw.brand_id, playerId, ev, settings);
+        const { playerId, created, adopted } = await this.ensurePlayer(tx, tenantId, raw.brand_id, ev.player_id, ev.type === "cadastro", ev, settings);
+        await this.apply(tx, tenantId, raw.brand_id, playerId, adopted && ev.type === "cadastro" ? stripAdoptedClaims(ev) : ev, settings);
         const recompute = await this.stats.recompute(tx, playerId, settings);
         await tx.execute(sql`update events_raw set status = 'processed', processed_at = now(), error = null where id = ${rawId}`);
         const fresh = raw.fresh && !raw.historical;
@@ -105,10 +113,11 @@ export class ProcessorService {
       const brand = await one(tx, sql`select settings from brands where id = ${first.brand_id}`);
       const settings = brand!.settings as BrandSettingsExt;
       const hasRegistration = pending.some((r) => (r.payload as Ev).type === "cadastro");
-      const { playerId, created } = await this.ensurePlayer(tx, tenantId, first.brand_id, first.player_ext_id, hasRegistration, pending.map((r) => r.payload as Ev).find((e) => e.type === "cadastro"), settings);
+      const { playerId, created, adopted } = await this.ensurePlayer(tx, tenantId, first.brand_id, first.player_ext_id, hasRegistration, pending.map((r) => r.payload as Ev).find((e) => e.type === "cadastro"), settings);
       const events: ProcessedEvent[] = [];
       for (const raw of pending) {
-        const ev = raw.payload as Ev;
+        let ev = raw.payload as Ev;
+        if (adopted && ev.type === "cadastro") ev = stripAdoptedClaims(ev);
         await this.apply(tx, tenantId, first.brand_id, playerId, ev, settings);
         events.push({
           type: ev.type, fresh: raw.fresh && !raw.historical, transactionId: (ev as any).transaction_id ?? null, occurredAt: new Date(ev.occurred_at),
@@ -132,7 +141,7 @@ export class ProcessorService {
     );
   }
 
-  private async ensurePlayer(tx: Tx, tenantId: string, brandId: string, extId: string, isRegistration: boolean, ev?: Ev, settings?: BrandSettingsExt): Promise<{ playerId: string; created: boolean }> {
+  private async ensurePlayer(tx: Tx, tenantId: string, brandId: string, extId: string, isRegistration: boolean, ev?: Ev, settings?: BrandSettingsExt): Promise<{ playerId: string; created: boolean; adopted?: boolean }> {
     const found = await one(tx, sql`select id from players where brand_id = ${brandId} and external_id = ${extId}`);
     if (found) return { playerId: found.id, created: false };
     // Contato que escreveu antes (robo de primeira resposta): o cadastro com o mesmo celular adota o contato em vez de duplicar.
@@ -140,10 +149,14 @@ export class ProcessorService {
       const rawPhone = payloadPhone(this.crypto, ev);
       const e164 = rawPhone ? normalizePhone(rawPhone, ev.country ?? settings?.countries?.[0] ?? null) : null;
       if (e164) {
+        // V11-3: so adota contato recente, sem vinculo de influenciador e sem consentimento proprio (digitar o celular alheio nao rende a conversa de outra pessoa).
         const adopted = await one(tx, sql`
           update players set external_id = ${extId}, updated_at = now()
-          where brand_id = ${brandId} and phone_hash = ${this.crypto.lookupHash(e164)} and external_id like 'wa:%' and incomplete returning id`);
-        if (adopted) return { playerId: adopted.id, created: true };
+          where brand_id = ${brandId} and phone_hash = ${this.crypto.lookupHash(e164)} and external_id like 'wa:%' and incomplete
+            and influencer_id is null and ref_id is null and marketing_consent = '{}'::jsonb
+            and created_at > now() - make_interval(mins => ${config.skeletonAdoptWindowMin}) returning id`);
+        if (adopted) await tx.execute(sql`insert into audit_log (tenant_id, action, target_type, target_id, details) values (${tenantId}, 'player.skeleton_adopted', 'player', ${adopted.id}, ${JSON.stringify({ brandId, externalId: extId })}::jsonb)`);
+        if (adopted) return { playerId: adopted.id, created: true, adopted: true };
       }
     }
     // Evento antes do cadastro: cria jogador "esqueleto" (incompleto), completado quando o cadastro chegar.
@@ -272,7 +285,9 @@ export class ProcessorService {
     // Indicacao (ref_id/cupom) e tratada em applyAttribution (primeiro vinculo vale); aqui so anuncio/organico.
     let sourceType: string | null = null;
     let sourceLabel: string | null = null;
-    if (ev.ref_id) {
+    if (ev.__adopted) {
+      sourceType = null; // contato adotado: a origem do esqueleto fica
+    } else if (ev.ref_id) {
       sourceType = null;
     } else if (ev.ad_id || ev.fbclid || ev.utm_source) {
       sourceType = "ad";

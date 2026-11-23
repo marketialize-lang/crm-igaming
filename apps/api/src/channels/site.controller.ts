@@ -21,7 +21,7 @@ const subscribeSchema = z.object({
 export class SiteController {
   constructor(private readonly ch: ChannelsService) {}
 
-  private async auth(req: Request, needPlayer: true): Promise<{ tenantId: string; brandId: string; externalId: string }>;
+  private async auth(req: Request, needPlayer: true): Promise<{ tenantId: string; brandId: string; externalId: string; tokenVersion: number }>;
   private async auth(req: Request, needPlayer: false): Promise<{ tenantId: string; brandId: string }>;
   private async auth(req: Request, needPlayer: boolean) {
     const pub = String(req.headers["x-brand-key"] ?? "") || undefined;
@@ -30,7 +30,7 @@ export class SiteController {
     const bearer = /^Bearer (.+)$/.exec(String(req.headers.authorization ?? ""));
     const c = verifyPlayerToken(k.secret, pub!, bearer?.[1]);
     if (!c.ok) throw new ApiException(401, `token_${c.reason}`, "token do jogador invalido ou expirado");
-    return { tenantId: k.tenantId, brandId: k.brandId, externalId: c.externalId };
+    return { tenantId: k.tenantId, brandId: k.brandId, externalId: c.externalId, tokenVersion: c.version };
   }
 
   /** Configuracao para o SDK: chave publica VAPID e quais canais estao ligados. So precisa da chave da casa. */

@@ -36,7 +36,8 @@
     "money": "资金",
     "reports": "日报",
     "teamCommission": "提成",
-    "channels": "渠道"
+    "channels": "渠道",
+    "tutorials": "教程"
   },
   "login": {
     "titleA": "登录",
@@ -358,7 +359,7 @@
     "cloneSubmit": "克隆",
     "tabs": {
       "brand": "站点",
-      "license": "授权",
+      "license": "授权与更新",
       "security": "安全",
       "pixel": "Meta 像素"
     }
@@ -527,7 +528,16 @@
       "ai_assist": "AI：对话翻译与摘要",
       "quality": "客服质检",
       "cross_brand": "跨站点视图（同一会员在多个站点）"
-    }
+    },
+    "updateTitle": "版本与更新",
+    "installedVersion": "已安装版本",
+    "updateText": "无需卖方支持:脚本会自动备份、迁移、检查健康状态,出现问题时自动回滚。请在安装系统的服务器上运行。",
+    "cmd": {
+      "update": "更新(.tar.gz 包)",
+      "rollback": "撤销上次更新"
+    },
+    "updateGuide": "更新指南",
+    "updateTutorial": "查看教程"
   },
   "expired": {
     "titleA": "您的试用",
@@ -2304,6 +2314,116 @@
       "textPh": "你好 {nome}，我们为你准备了优惠：{link}",
       "textHint": "未单独填写时，免费渠道使用消息文本。",
       "textHintBm": "WhatsApp 使用 BM 模板；请在此填写其他渠道的文本（或选择邮件模板）。"
+    }
+  },
+  "tutorials": {
+    "titleA": "教程",
+    "titleB": "与指南",
+    "subtitle": "每个功能都有视频和分步指南。系统可自我说明,无需技术支持。",
+    "list": "教程列表",
+    "openWizard": "配置向导",
+    "helpHere": "本页帮助",
+    "why": "为什么要用",
+    "how": "如何使用",
+    "steps": "分步操作",
+    "tips": "小贴士",
+    "videoSoon": "视频即将上线",
+    "videoSoonText": "本教程的视频尚未发布。下方的文字指南已涵盖全部内容。",
+    "noVideoSupport": "您的浏览器无法播放此视频。",
+    "captions": {
+      "pt-BR": "Português",
+      "en": "English",
+      "zh-CN": "中文"
+    }
+  },
+  "onboarding": {
+    "title": "首次配置",
+    "bannerTitle": "首次配置:已完成 {done}/{total} 步",
+    "bannerText": "完成后系统即可开始接收数据。",
+    "resume": "继续",
+    "stepOf": "第 {n} 步,共 {total} 步",
+    "later": "稍后继续",
+    "back": "上一步",
+    "next": "继续",
+    "skip": "暂时跳过",
+    "skipWait": "不等待,继续下一步",
+    "optional": "可选",
+    "alreadyDone": "我已配置",
+    "openNow": "立即打开",
+    "finish": "完成",
+    "steps": {
+      "language": "语言",
+      "company": "公司与基础币种",
+      "brand": "第一个站点",
+      "license": "授权",
+      "apikey": "API密钥与回调地址",
+      "connection": "测试连接",
+      "whatsapp": "WhatsApp / BM",
+      "channels": "免费渠道",
+      "team": "邀请团队",
+      "done": "配置完成"
+    },
+    "status": {
+      "done": "已完成",
+      "skipped": "已跳过",
+      "pending": "待办"
+    },
+    "language": {
+      "text": "选择面板语言。之后可随时在顶部的选择器中切换。"
+    },
+    "company": {
+      "text": "填写公司信息。基础币种用于汇总所有站点的合计(每个站点有各自的币种)。",
+      "name": "公司名称",
+      "currency": "基础币种",
+      "currencyHint": "请选择您查看集团业绩所用的币种。",
+      "save": "保存并继续"
+    },
+    "brand": {
+      "text": "登记第一个站点。国家、币种和时区决定日期与金额的显示方式。",
+      "exists": "站点已就绪:{name}。之后可在「设置」中创建更多站点。",
+      "name": "站点名称",
+      "country": "国家",
+      "currency": "币种",
+      "timezone": "时区",
+      "create": "创建站点"
+    },
+    "license": {
+      "text": "上传您收到的授权文件。如果还没有,可先以演示模式继续:可以先体验全部功能,之后再上传授权。",
+      "current": "当前方案:{plan}",
+      "demo": "以演示模式继续",
+      "demoHint": "7 天试用同样是安装在您自己服务器上的试用授权。"
+    },
+    "apikey": {
+      "text": "站点平台使用此密钥向本服务器发送签名事件。请把公钥、密钥(secret)、回调地址和事件契约交给开发人员。",
+      "generate": "生成 API 密钥",
+      "another": "再生成一个密钥",
+      "hasKey": "已存在密钥。仅在需要再次查看密钥(secret)时才重新生成。",
+      "needBrand": "请先创建站点。",
+      "contract": "事件契约(交给开发人员)"
+    },
+    "connection": {
+      "text": "请开发人员发送一个测试事件。第一个事件一到达,此页面就会确认。",
+      "waiting": "正在等待第一个事件…",
+      "received": "连接正常:已收到事件!",
+      "live": "每隔几秒实时检查一次。",
+      "count": "已收到 {n} 个事件",
+      "last": "最近一次:{date}",
+      "rejected": "有 {n} 个事件被拒绝。请检查签名(HMAC)、平台服务器时间和事件契约。",
+      "hint": "暂时找不到开发人员?可先继续,稍后回来:向导会保存您的进度。"
+    },
+    "whatsapp": {
+      "text": "可选。连接官方 WhatsApp(Business Manager)以进行大规模群发。不连接时,免费渠道照常可用。"
+    },
+    "channels": {
+      "text": "可选。开启邮件、浏览器通知和站内弹窗:无单条消息费用的渠道。"
+    },
+    "team": {
+      "text": "可选。邀请客服和经理,并分配各自的角色,同时请所有人开启 2FA。"
+    },
+    "done": {
+      "text": "一切就绪。请查看概览并完成。随时可在「教程」中重新打开向导。",
+      "demoNote": "您目前处于演示或试用模式:收到授权后,请在 设置 > 授权与更新 中上传。",
+      "tutorials": "查看教程"
     }
   }
 }

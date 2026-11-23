@@ -12,6 +12,7 @@ import { LOCALE_OPTIONS } from "@/i18n/config";
 import { LicensePanel } from "@/components/license-panel";
 import { SecurityPanel } from "@/components/security-panel";
 import { PixelPanel } from "@/components/pixel-panel";
+import { HelpButton } from "@/components/help-button";
 import { cn } from "@/lib/cn";
 
 const CURRENCIES = ["USD", "BRL", "INR", "PHP", "MXN", "EUR", "USDT", "IDR", "VND", "THB", "MYR", "NGN", "KES", "ARS", "CLP", "COP", "PEN", "BDT", "PKR"];
@@ -280,6 +281,7 @@ function BrandSettingsPanel() {
 /** Configuracoes: aba da casa (regras, moeda, white-label), Seguranca (2FA) e Licenca (plano, casas, modulos, arquivo de licenca). */
 const TABS = ["brand", "pixel", "security", "license"] as const;
 type Tab = (typeof TABS)[number];
+const HELP_BY_TAB: Record<Tab, string> = { brand: "temperature-board", pixel: "meta-pixel", security: "users-security", license: "license-updates" };
 export default function SettingsPage() {
   const t = useTranslations("settings");
   const [tab, setTab] = useState<Tab>("brand");
@@ -296,12 +298,15 @@ export default function SettingsPage() {
   }
   return (
     <div>
-      <div className="mb-4 inline-flex rounded-xl border border-line bg-panel p-0.5" role="tablist">
+      <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
+      <div className="inline-flex rounded-xl border border-line bg-panel p-0.5" role="tablist">
         {TABS.map((k) => (
           <button key={k} role="tab" aria-selected={tab === k} onClick={() => choose(k)} className={cn("rounded-lg px-4 py-1.5 text-sm", tab === k ? "bg-white text-black" : "text-muted hover:text-white")}>
             {t(`tabs.${k}`)}
           </button>
         ))}
+      </div>
+      <HelpButton tutorial={HELP_BY_TAB[tab]} />
       </div>
       {tab === "brand" ? <BrandSettingsPanel /> : tab === "pixel" ? <PixelPanel /> : tab === "security" ? <SecurityPanel /> : <LicensePanel />}
     </div>

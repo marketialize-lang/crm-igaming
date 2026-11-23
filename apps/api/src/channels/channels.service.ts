@@ -1,8 +1,9 @@
 import { HttpStatus, Injectable, Logger } from "@nestjs/common";
 import { sql } from "drizzle-orm";
+import { Redis } from "ioredis";
 import { createHash } from "node:crypto";
-import { lookup } from "node:dns/promises";
 import { isIP } from "node:net";
+import { isPrivateHost, resolveSafeIp } from "../common/net-guard.js";
 import nodemailer, { type Transporter } from "nodemailer";
 import { generateVAPIDKeys, sendNotification } from "web-push";
 import { z } from "zod";
@@ -34,6 +35,7 @@ export const FREE_CHANNELS: readonly FreeChannel[] = ["webpush", "popup", "email
 /** Pop-up so e candidato a quem foi visto no site nestes dias. */
 export const POPUP_PRESENCE_DAYS = 30;
 export const PUSH_MAX_FAILURES = 5;
+const PUSH_CONCURRENCY = 4;
 
 /** Motivos que so dizem "este canal nao serve para esta pessoa": o proximo canal da lista e tentado. */
 const CHANNEL_LEVEL = new Set<SuppressionReason>(["sem_email", "sem_push", "sem_presenca_site", "canal_desativado", "opt_out", "sem_opt_in", "sem_celular", "atendimento_aberto"]);
@@ -50,7 +52,7 @@ export interface PushOptions { ttl: number; urgency: "low" | "normal" | "high" }
 export interface Vapid { subject: string; publicKey: string; privateKey: string }
 
 const transporters = new Map<string, Transporter>();
-async function defaultSendMail(job: MailJob): Promise<{ accepted: boolean; id?: string }> {
+export async function defaultSendMail(job: MailJob): Promise<{ accepted: boolean; id?: string }> {
   if (config.mailTransport === "memory") {
     channelTransports.outbox.push(job);
     return { accepted: true, id: `memory-${channelTransports.outbox.length}` };
@@ -59,12 +61,17 @@ async function defaultSendMail(job: MailJob): Promise<{ accepted: boolean; id?: 
     new Logger("ChannelMail").log(`[e-mail para ${job.to}] ${job.subject}`);
     return { accepted: true };
   }
-  const key = job.smtp ? JSON.stringify(job.smtp) : "global";
+  // V11-4: resolve TODOS os enderecos AGORA, valida e conecta no IP verificado (sem janela para rebinding).
+  let ip: string | undefined;
+  if (job.smtp && (config.isProd || process.env.SMTP_ALLOW_PRIVATE !== "1")) {
+    ip = await resolveSafeIp(job.smtp.host).catch(() => { throw new Error("servidor SMTP indisponivel"); });
+  }
+  const key = job.smtp ? JSON.stringify({ ...job.smtp, ip }) : "global";
   let t = transporters.get(key);
   if (!t) {
     if (!job.smtp && !config.smtpUrl) throw new Error("SMTP nao configurado (instancia sem SMTP_URL e casa sem SMTP proprio)");
     t = job.smtp
-      ? nodemailer.createTransport({ host: job.smtp.host, port: job.smtp.port, secure: job.smtp.secure, auth: job.smtp.user ? { user: job.smtp.user, pass: job.smtp.pass ?? "" } : undefined })
+      ? nodemailer.createTransport({ host: ip ?? job.smtp.host, port: job.smtp.port, secure: job.smtp.secure, tls: { servername: job.smtp.host }, auth: job.smtp.user ? { user: job.smtp.user, pass: job.smtp.pass ?? "" } : undefined })
       : nodemailer.createTransport(config.smtpUrl);
     if (transporters.size > 50) transporters.clear();
     transporters.set(key, t);
@@ -79,6 +86,7 @@ async function defaultSendPush(sub: PushTarget, payload: string, o: PushOptions,
 }
 
 /** Pontos de troca: producao usa SMTP/web-push de verdade; os testes substituem. */
+const SMTP_PORTS = [25, 465, 587, 2525];
 export const channelTransports = {
   sendMail: defaultSendMail as (job: MailJob) => Promise<{ accepted: boolean; id?: string }>,
   /** Lanca erro com `statusCode` quando o servico de push recusa (404/410 = inscricao expirada). */
@@ -143,16 +151,6 @@ interface BrandCfg {
   popup: Row & { enabled?: boolean; ttlHours?: number };
 }
 
-function isPrivateHost(h: string): boolean {
-  const x = h.toLowerCase();
-  if (x === "localhost" || x.endsWith(".localhost") || x.endsWith(".internal") || x.endsWith(".local")) return true;
-  if (isIP(x) === 4) {
-    const [a, b] = x.split(".").map(Number) as [number, number];
-    return a === 10 || a === 127 || a === 0 || (a === 172 && b >= 16 && b <= 31) || (a === 192 && b === 168) || (a === 169 && b === 254);
-  }
-  return isIP(x) === 6 && (x === "::1" || x.startsWith("fc") || x.startsWith("fd") || x.startsWith("fe80"));
-}
-
 export interface MultiInput {
   tenantId: string;
   brandId: string;
@@ -189,7 +187,6 @@ type PlanInput = Omit<MultiInput, "tenantId" | "brandId" | "settings" | "playerI
 export class ChannelsService {
   private readonly log = new Logger("Channels");
   private vapidCache: Vapid | null = null;
-  private readonly siteHits = new Map<string, number[]>();
 
   constructor(
     private readonly db: DbService,
@@ -265,7 +262,8 @@ export class ChannelsService {
   async putEmail(user: SessionUser, brandId: string, b: z.infer<typeof emailConfigSchema>, ip?: string) {
     if (b.mode === "brand" && b.host && (config.isProd || process.env.SMTP_ALLOW_PRIVATE !== "1")) {
       if (isPrivateHost(b.host)) throw badRequest("o servidor SMTP nao pode ser um endereco interno");
-      if (config.isProd && !isIP(b.host)) await lookup(b.host).then((r) => { if (isPrivateHost(r.address)) throw badRequest("o servidor SMTP resolve para um endereco interno"); }, () => { throw badRequest("nao foi possivel resolver o servidor SMTP"); });
+      if (b.port !== undefined && !SMTP_PORTS.includes(b.port)) throw badRequest("porta SMTP nao permitida (use 25, 465, 587 ou 2525)");
+      if (config.isProd) await resolveSafeIp(b.host).catch(() => { throw badRequest("servidor SMTP invalido ou interno"); });
     }
     const cur = (await this.db.withTenant(user.tenantId, async (tx) => {
       await this.brands.getBrand(tx, brandId, user);
@@ -286,7 +284,7 @@ export class ChannelsService {
   }
 
   private fromHeader(e: BrandCfg["email"], brandName: string): string {
-    const addr = e.mode === "brand" ? e.fromEmail : (e.fromEmail ?? config.mailFrom);
+    const addr = e.mode === "brand" ? e.fromEmail : config.mailFrom; // modo instancia: remetente fixo (nao e rele com remetente forjado)
     const name = (e.fromName ?? brandName).replace(/["\r\n<>]/g, "");
     return `"${name}" <${addr}>`;
   }
@@ -302,6 +300,8 @@ export class ChannelsService {
       const brand = await this.brands.getBrand(tx, brandId, user);
       return { cfg: await this.loadCfg(tx, brandId), brand };
     });
+    const isHouseUser = await this.db.withTenant(user.tenantId, (tx) => one(tx, sql`select 1 from users where tenant_id = ${user.tenantId} and active and lower(email) = lower(${to})`));
+    if (!isHouseUser) throw badRequest("o e-mail de teste so pode ir para um usuario da casa");
     if (!this.emailUsable({ ...cfg.email, enabled: true })) throw badRequest("configure o SMTP da casa (ou o SMTP da instancia) antes de testar");
     const name = String((brand as any).name ?? "CRM");
     const mail = buildEmail({ content: { subject: `Teste de e-mail (${name})`, text: "Este e um e-mail de teste do CRM. Se voce o recebeu, o SMTP esta funcionando." }, locale: "pt-BR", vars: {}, brandName: name, unsubscribeUrl: `${config.publicBaseUrl.replace(/\/$/, "")}/e/u/teste` });
@@ -309,7 +309,7 @@ export class ChannelsService {
       const r = await channelTransports.sendMail({ from: this.fromHeader(cfg.email, name), to, subject: mail.subject, text: mail.text, html: mail.html, headers: {}, replyTo: cfg.email.replyTo, smtp: this.smtpOf(cfg.email) });
       return { ok: r.accepted };
     } catch (e) {
-      throw new ApiException(HttpStatus.BAD_GATEWAY, "smtp_error", `falha ao enviar: ${String((e as Error).message).slice(0, 200)}`);
+      throw new ApiException(HttpStatus.BAD_GATEWAY, "smtp_error", "falha ao enviar o e-mail de teste: confira o servidor SMTP, a porta e as credenciais");
     }
   }
 
@@ -638,7 +638,7 @@ export class ChannelsService {
     const v = await this.vapid();
     let accepted = 0;
     let lastErr = "sem inscricao valida";
-    for (const s of subs) {
+    const sendOne = async (s: Row) => {
       try {
         const keys = JSON.parse(this.crypto.decrypt(s.keys_enc));
         await channelTransports.sendPush({ endpoint: this.crypto.decrypt(s.endpoint_enc), keys }, payload, { ttl: cfg.push.ttlSeconds ?? 86_400, urgency: "normal" }, v);
@@ -656,7 +656,10 @@ export class ChannelsService {
           }
         });
       }
-    }
+    };
+    // Envio em paralelo, com concorrencia limitada (uma inscricao lenta nao segura as outras).
+    const queue = subs.slice(0, config.pushMaxPerPlayer);
+    await Promise.all(Array.from({ length: Math.min(PUSH_CONCURRENCY, queue.length) }, async () => { for (let s = queue.shift(); s; s = queue.shift()) await sendOne(s); }));
     if (accepted > 0) {
       await this.db.withTenant(tenantId, (tx) => tx.execute(sql`update channel_messages set status = 'enviada', sent_at = ${now} where id = ${m.id}`));
       return "sent";
@@ -684,16 +687,33 @@ export class ChannelsService {
   /** Chave publica -> casa e segredo. Limita requisicoes por chave+IP. */
   async siteKey(publicKey: string | undefined, ip: string): Promise<{ tenantId: string; brandId: string; secret: string }> {
     if (!publicKey || publicKey.length > 200) throw new ApiException(HttpStatus.UNAUTHORIZED, "missing_key", "cabecalho X-Brand-Key ausente");
-    const k = `${publicKey}|${ip}`;
-    const t = Date.now();
-    const hits = (this.siteHits.get(k) ?? []).filter((x) => t - x < 60_000);
-    hits.push(t);
-    this.siteHits.set(k, hits);
-    if (this.siteHits.size > 20_000) this.siteHits.clear();
-    if (hits.length > Number(process.env.SITE_RATE_PER_MINUTE ?? 120)) throw new ApiException(HttpStatus.TOO_MANY_REQUESTS, "rate_limited", "muitas requisicoes");
+    // V11-6: limite no Redis (compartilhado entre processos), por IP ANTES de consultar o banco e por chave+IP.
+    const limit = config.siteRatePerMinute;
+    if ((await this.hit(`site:ip:${ip}`)) > limit * 5 || (await this.hit(`site:k:${publicKey}|${ip}`)) > limit) throw new ApiException(HttpStatus.TOO_MANY_REQUESTS, "rate_limited", "muitas requisicoes");
     const [key] = await this.db.rawRows<Row>(sql`select * from ingest_api_key(${publicKey})`);
     if (!key || key.revoked_at) throw new ApiException(HttpStatus.UNAUTHORIZED, "invalid_key", "chave invalida ou revogada");
     return { tenantId: key.tenant_id, brandId: key.brand_id, secret: this.crypto.decrypt(key.secret_enc) };
+  }
+
+  private redis: Redis | null = null;
+  private memHits = new Map<string, { n: number; at: number }>();
+  /** Contador por minuto (Redis; memoria so com fila inline/teste ou se o Redis cair). */
+  private async hit(key: string): Promise<number> {
+    if (!config.inlineQueue) {
+      try {
+        if (!this.redis) { this.redis = new Redis(config.redisUrl, { maxRetriesPerRequest: 1, enableOfflineQueue: false }); this.redis.on("error", () => undefined); }
+        const k = `crm:rl:${key}:${Math.floor(Date.now() / 60_000)}`;
+        const n = await this.redis.incr(k);
+        if (n === 1) await this.redis.expire(k, 90);
+        return n;
+      } catch { /* cai para a memoria */ }
+    }
+    const t = Date.now();
+    const cur = this.memHits.get(key);
+    const e = cur && t - cur.at < 60_000 ? { n: cur.n + 1, at: cur.at } : { n: 1, at: t };
+    this.memHits.set(key, e);
+    if (this.memHits.size > 20_000) this.memHits.clear();
+    return e.n;
   }
 
   async siteConfig(tenantId: string, brandId: string) {
@@ -701,9 +721,10 @@ export class ChannelsService {
     return { vapidPublicKey: cfg.push.enabled ? (await this.vapid()).publicKey : null, push: { enabled: !!cfg.push.enabled }, popup: { enabled: !!cfg.popup.enabled } };
   }
 
-  private async sitePlayer(tx: Tx, brandId: string, externalId: string): Promise<Row> {
+  private async sitePlayer(tx: Tx, brandId: string, externalId: string, tokenVersion = 0): Promise<Row> {
     const p = await one(tx, sql`select * from players where brand_id = ${brandId} and external_id = ${externalId}`);
     if (!p) throw new ApiException(HttpStatus.NOT_FOUND, "player_not_found", "jogador ainda nao existe no CRM (o cadastro pode estar na fila): tente de novo em instantes");
+    if (tokenVersion < Number(p.site_token_version ?? 0)) throw new ApiException(HttpStatus.UNAUTHORIZED, "token_revoked", "token do jogador revogado");
     return p;
   }
   private async touchPresence(tx: Tx, tenantId: string, brandId: string, playerId: string, now: Date) {
@@ -712,19 +733,38 @@ export class ChannelsService {
       on conflict (player_id) do update set last_seen_at = excluded.last_seen_at`);
   }
 
-  async siteSubscribe(a: { tenantId: string; brandId: string }, externalId: string, b: { subscription: { endpoint: string; keys: { p256dh: string; auth: string } }; userAgent?: string; language?: string }) {
+  /** V11-8: revoga os tokens do site de um jogador (sobe a versao minima). Devolve a nova versao: o servidor da casa passa a assinar com ela. */
+  async revokeSiteTokens(user: SessionUser, brandId: string, externalId: string, ip?: string): Promise<{ version: number }> {
+    return this.db.withTenant(user.tenantId, async (tx) => {
+      await this.brands.getBrand(tx, brandId, user);
+      const r = await one(tx, sql`update players set site_token_version = site_token_version + 1 where brand_id = ${brandId} and external_id = ${externalId} returning id, site_token_version`);
+      if (!r) throw new ApiException(HttpStatus.NOT_FOUND, "player_not_found", "jogador nao encontrado");
+      await this.audit.log(tx, user.tenantId, user, "channels.site_tokens_revoked", { type: "player", id: r.id }, { version: r.site_token_version }, ip);
+      return { version: Number(r.site_token_version) };
+    });
+  }
+
+  async siteSubscribe(a: { tenantId: string; brandId: string; tokenVersion?: number }, externalId: string, b: { subscription: { endpoint: string; keys: { p256dh: string; auth: string } }; userAgent?: string; language?: string }) {
     if (!isAllowedPushEndpoint(b.subscription.endpoint)) throw badRequest("servico de push nao suportado");
     const now = clockNow();
     return this.db.withTenant(a.tenantId, async (tx) => {
       const cfg = await this.loadCfg(tx, a.brandId);
       if (!cfg.push.enabled) throw new ApiException(HttpStatus.CONFLICT, "channel_disabled", "notificacoes web desativadas para esta casa");
-      const p = await this.sitePlayer(tx, a.brandId, externalId);
+      const p = await this.sitePlayer(tx, a.brandId, externalId, a.tokenVersion);
       const hash = createHash("sha256").update(b.subscription.endpoint).digest("hex");
       await tx.execute(sql`
         insert into push_subscriptions (tenant_id, brand_id, player_id, endpoint_hash, endpoint_enc, keys_enc, user_agent, language, created_at, last_seen_at)
         values (${a.tenantId}, ${a.brandId}, ${p.id}, ${hash}, ${this.crypto.encrypt(b.subscription.endpoint)}, ${this.crypto.encrypt(JSON.stringify(b.subscription.keys))},
                 ${b.userAgent?.slice(0, 300) ?? null}, ${b.language?.slice(0, 10) ?? null}, ${now}, ${now})
-        on conflict (brand_id, endpoint_hash) do update set player_id = excluded.player_id, keys_enc = excluded.keys_enc, language = excluded.language, last_seen_at = ${now}, failure_count = 0, last_error = null`);
+        on conflict (brand_id, endpoint_hash) do nothing`);
+      // V11-10: endpoint ja inscrito nunca muda de jogador sem nova permissao do navegador (que gera outro endpoint).
+      const own = await one(tx, sql`select id, player_id from push_subscriptions where brand_id = ${a.brandId} and endpoint_hash = ${hash}`);
+      if (own && own.player_id !== p.id) throw new ApiException(HttpStatus.CONFLICT, "endpoint_in_use", "esta inscricao pertence a outro jogador: peca a permissao de novo");
+      await tx.execute(sql`update push_subscriptions set keys_enc = ${this.crypto.encrypt(JSON.stringify(b.subscription.keys))}, language = ${b.language?.slice(0, 10) ?? null}, last_seen_at = ${now}, failure_count = 0, last_error = null where id = ${own!.id}`);
+      // V11-5: teto de inscricoes por jogador; descarta as mais antigas.
+      await tx.execute(sql`
+        delete from push_subscriptions where player_id = ${p.id} and id not in (
+          select id from push_subscriptions where player_id = ${p.id} order by last_seen_at desc, created_at desc, id limit ${config.pushMaxPerPlayer})`);
       // Aceitar a permissao do navegador e um ato explicito da pessoa: desfaz um opt-out anterior de Web Push.
       await tx.execute(sql`delete from channel_opt_outs where player_id = ${p.id} and channel = 'webpush'`);
       await this.touchPresence(tx, a.tenantId, a.brandId, p.id, now);
@@ -732,9 +772,9 @@ export class ChannelsService {
     });
   }
 
-  async siteUnsubscribe(a: { tenantId: string; brandId: string }, externalId: string, endpoint: string) {
+  async siteUnsubscribe(a: { tenantId: string; brandId: string; tokenVersion?: number }, externalId: string, endpoint: string) {
     return this.db.withTenant(a.tenantId, async (tx) => {
-      const p = await this.sitePlayer(tx, a.brandId, externalId);
+      const p = await this.sitePlayer(tx, a.brandId, externalId, a.tokenVersion);
       const hash = createHash("sha256").update(endpoint).digest("hex");
       const r = await rows(tx, sql`delete from push_subscriptions where brand_id = ${a.brandId} and player_id = ${p.id} and endpoint_hash = ${hash} returning id`);
       return { ok: true, removed: r.length };
@@ -742,9 +782,9 @@ export class ChannelsService {
   }
 
   /** Opt-out por canal pedido pelo proprio site (central de preferencias). */
-  async siteOptOut(a: { tenantId: string; brandId: string }, externalId: string, channel: FreeChannel) {
+  async siteOptOut(a: { tenantId: string; brandId: string; tokenVersion?: number }, externalId: string, channel: FreeChannel) {
     return this.db.withTenant(a.tenantId, async (tx) => {
-      const p = await this.sitePlayer(tx, a.brandId, externalId);
+      const p = await this.sitePlayer(tx, a.brandId, externalId, a.tokenVersion);
       await this.optOut(tx, a.tenantId, a.brandId, p.id, channel, "site");
       return { ok: true };
     });
@@ -760,10 +800,10 @@ export class ChannelsService {
   }
 
   /** Proxima mensagem de pop-up pendente do jogador (e a marca como entregue ao site: nao volta em outra pagina). */
-  async sitePopupNext(a: { tenantId: string; brandId: string }, externalId: string) {
+  async sitePopupNext(a: { tenantId: string; brandId: string; tokenVersion?: number }, externalId: string) {
     const now = clockNow();
     return this.db.withTenant(a.tenantId, async (tx) => {
-      const p = await this.sitePlayer(tx, a.brandId, externalId);
+      const p = await this.sitePlayer(tx, a.brandId, externalId, a.tokenVersion);
       await this.touchPresence(tx, a.tenantId, a.brandId, p.id, now);
       const b = await one(tx, sql`select settings from brands where id = ${a.brandId}`);
       const cfg = await this.loadCfg(tx, a.brandId);
