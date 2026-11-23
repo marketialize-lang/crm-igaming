@@ -832,7 +832,7 @@ export function BmCampaignModal({ defaultBrand, onClose }: { defaultBrand: strin
           )}
 
           <div className="grid gap-3 sm:grid-cols-2">
-            <Field label={t("template")}>
+            <Field label={t("template")} className="sm:col-span-2">
               <select className="input" value={templateId} onChange={(e) => setTemplateId(e.target.value)} disabled={!bmId}>
                 <option value="">{t("pickTemplate")}</option>
                 {approved.map((x) => (

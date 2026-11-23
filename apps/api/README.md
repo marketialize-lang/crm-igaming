@@ -252,6 +252,27 @@ Permissões: `queue.read` (agente), `teams.manage` (gerente), `dashboard.read`, 
 
 Jogo responsável: 2 sinais em 7 dias = nível 2 (ofertas da régua pausadas); 3+ sinais ou palavra de dano = nível 3 (toda oferta suprimida, inclusive campanha manual; jogador vai só para a seção 7). Baleia precoce: percentis nos 15 primeiros dias (pesos 40/25/20/15, limiar p97 ou 0,75 com população pequena). Alertas rodam no worker (`MoneyService.runChecks`, ≤ 1x/min).
 
+## BM de disparo (`src/whatsapp/bm.*`, `src/automation/bm-campaigns.service.ts`, migração `0013_bm_disparo.sql`)
+
+O dono conecta o Business Manager (WABA) próprio de uma casa e dispara campanhas em volume com números e modelos aprovados pela Meta. O token de usuário do sistema fica criptografado (`access_token_enc`) e nunca volta nas respostas. Tudo exige `settings.manage` (leitura para quem enxerga a casa). A BM de demonstração (`simulated: true`) não precisa de token, não fala com a Meta e só existe com o provedor simulado (`DEMO_MODE=1` ou `WA_ENABLE_SIMULATED=1` no gateway).
+
+| Rota | Uso |
+|---|---|
+| `GET/POST /brands/:brandId/wa/bms` | Lista / conecta a BM `{name, wabaId, accessToken? , apiVersion?, simulated?}`; a conexão enfileira `bm.sync` no gateway |
+| `GET/PATCH/DELETE /wa/bms/:id` | Detalhe, renomear/trocar token, remover |
+| `POST /wa/bms/:id/sync` | Re-sincroniza números (qualidade, tier) e modelos |
+| `PUT /wa/bms/:id/pricing` | Tabela de preços por mensagem `{currency, rates:{marketing:{"*":0.35,"BR":0.3}, utility:{…}}}`; sem ela o disparo é bloqueado |
+| `GET /wa/bms/:id/dashboard` | Números saudáveis, enviados hoje/capacidade, modelos por status, campanhas em andamento e alertas |
+| `GET/POST /wa/bms/:id/templates` | Lista / cria modelo (`name`, `language`, `category`, `body`, exemplos das variáveis) e envia para aprovação |
+| `POST /wa/bms/:id/templates/sync` | Atualiza o status dos modelos na Meta |
+| `POST /brands/:id/campaigns` (com `bm: {bmId, accountIds, templateId, maxPerSecond}`) | Cria a campanha pela BM (rascunho) |
+| `POST /campaigns/:id/estimate` | Estimativa de custo (teto), capacidade e dias necessários; **obrigatória antes de disparar** e invalidada por qualquer edição |
+| `POST /campaigns/:id/send`, `/pause`, `/resume`, `/cancel` | Dispara, pausa, retoma (pode retirar números, nunca trocar de BM) e cancela |
+
+Fluxo: conectar BM → (gateway importa números e modelos) → salvar preços → criar modelo → aprovação da Meta (no simulado, aprovado ~3 s depois do envio, imitando o webhook `message_template_status_update`) → criar campanha (público por temperatura/origem, números saudáveis, modelo aprovado, velocidade 1 a 80 msg/s, grupo de controle) → estimar custo → disparar. O agendador (1x/min) despacha lotes respeitando o menor entre o limite do dono e o tier da Meta, só por números saudáveis da mesma BM, com silêncio por fuso do jogador. A campanha pausa sozinha (com motivo) se o modelo deixar de estar aprovado, a casa for pausada ou o número ficar vermelho/restrito/banido; retomar exige uma pessoa. Mensagens suprimidas na hora (sem celular, opt-out, trava de risco) não são cobradas. Eventos do gateway: `bm.synced`, `bm.template_submitted`, `bm.template_status`.
+
+Demo com relógio acelerado: o ritmo (msg/s) segue o relógio da demo, então a campanha termina em segundos reais; jogadores `DEMO-xxx` não têm hash de celular e saem suprimidos (`sem_celular`), use públicos vindos do simulador (Novo/Congelado).
+
 ## Pendências conhecidas
 
 - Particionamento mensal de `events_raw`: adiado para a Fase 5. Hoje a tabela é única, com índices.
