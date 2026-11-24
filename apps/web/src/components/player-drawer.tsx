@@ -147,6 +147,17 @@ function Detail({ p, onClose }: { p: PlayerDetail; onClose: () => void }) {
           <Big label={t("daysWithout")} value={p.daysSinceLastDeposit === null ? "—" : String(p.daysSinceLastDeposit)} />
         </div>
 
+        {/* Motor 1: lucro real do jogador (so quem tem permissao recebe o campo) */}
+        {p.profit && p.profit.currency && (
+          <div data-tour="player-profit" className="rounded-2xl border border-line bg-panel p-4">
+            <div className="text-[11px] uppercase tracking-wide text-muted">{t("realProfit")}</div>
+            <div className="mt-1 flex items-baseline gap-3">
+              <span className={cn("font-display text-3xl leading-none", Number(p.profit.net30d) < 0 ? "text-red-300" : "text-up")}>{money(p.profit.net30d, p.profit.currency, locale, { chinese })}</span>
+              <span className="text-xs text-muted">{t("realProfit30d")} · {t("realProfitTotal")} {money(p.profit.netTotal, p.profit.currency, locale, { chinese })}</span>
+            </div>
+          </div>
+        )}
+
         {/* ritmo pessoal */}
         <div data-tour="player-rhythm" className={cn("rounded-2xl border p-4", rhythmState === "late" ? "border-accent/40 bg-accent/10" : "border-line bg-panel")}>
           <div className="text-xs uppercase tracking-wide text-muted">{t("rhythm")}</div>

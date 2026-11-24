@@ -60,21 +60,39 @@ import { CapiBusService } from "./meta/capi-bus.service.js";
 import { PixelService } from "./meta/pixel.service.js";
 import { PixelController } from "./meta/pixel.controller.js";
 import { MoneyService } from "./money/money.service.js";
+import { ProfitService } from "./profit/profit.service.js";
+import { CostsService } from "./profit/costs.service.js";
 import { DailyQueueService } from "./money/daily-queue.service.js";
 import { TeamCommissionService } from "./money/team-commission.service.js";
 import { ReportsService } from "./money/reports.service.js";
 import { MoneyController } from "./money/money.controller.js";
+import { ProfitController } from "./profit/profit.controller.js";
+import { LiquidityController } from "./liquidity/liquidity.controller.js";
+import { LiquidityService } from "./liquidity/liquidity.service.js";
+import { UpliftController } from "./uplift/uplift.controller.js";
+import { UpliftService } from "./uplift/uplift.service.js";
+import { FreeRoundsService } from "./uplift/free-rounds.service.js";
+import { OutboundActionsService } from "./uplift/actions.service.js";
 import { ChannelsService } from "./channels/channels.service.js";
 import { ChannelsController } from "./channels/channels.controller.js";
 import { SiteController } from "./channels/site.controller.js";
 import { OnboardingController } from "./onboarding/onboarding.controller.js";
 import { TrackController } from "./channels/track.controller.js";
+import { SmsService } from "./channels/sms/sms.service.js";
+import { SmsController } from "./channels/sms/sms.controller.js";
+import { AiService } from "./ai/ai.service.js";
+import { AiToolsService } from "./ai/ai-tools.js";
+import { AiController } from "./ai/ai.controller.js";
+import { SupportController, SupportService } from "./support/support.service.js";
 
 @Module({
   imports: [ThrottlerModule.forRoot([{ name: "default", ttl: 60_000, limit: Number(process.env.API_RATE_PER_MINUTE ?? 1200) }])],
   controllers: [
     OnboardingController,
     ChannelsController,
+    SmsController,
+    AiController,
+    SupportController,
     SiteController,
     TrackController,
     AuthController,
@@ -104,6 +122,9 @@ import { TrackController } from "./channels/track.controller.js";
     InfluencersController,
     PixelController,
     MoneyController,
+    ProfitController,
+    LiquidityController,
+    UpliftController,
   ],
   providers: [
     DbService,
@@ -146,10 +167,20 @@ import { TrackController } from "./channels/track.controller.js";
     CapiBusService,
     PixelService,
     MoneyService,
+    ProfitService,
+    LiquidityService,
+    UpliftService,
+    FreeRoundsService,
+    OutboundActionsService,
+    CostsService,
     DailyQueueService,
     TeamCommissionService,
     ReportsService,
     ChannelsService,
+    SmsService,
+    AiService,
+    AiToolsService,
+    SupportService,
     { provide: APP_GUARD, useClass: ThrottlerGuard },
     { provide: APP_GUARD, useClass: AuthGuard },
     { provide: APP_GUARD, useClass: PlanGuard },

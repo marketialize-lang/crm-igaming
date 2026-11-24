@@ -24,6 +24,7 @@ import { StatsService, type RecomputeResult } from "../engine/stats.service.js";
 import { RealtimeService } from "../realtime/realtime.service.js";
 import { SecurityService } from "../security/security.service.js";
 import { allowedBrand, can } from "../auth/permissions.js";
+import { playerProfitOf } from "../profit/profit.service.js";
 import { badRequest, decodeCursor, encodeCursor, forbidden, iso, notFound } from "../common/http.js";
 
 const DAY = 86_400_000;
@@ -235,6 +236,7 @@ export class PlayersService {
         email = can(user, "players.read_full_phone") ? plain : maskEmail(plain);
       }
       const cnt = r.deposit_count as number;
+      const profit = can(user, "profit.read") ? await playerProfitOf(tx, id, now) : undefined;
       return {
         ...card,
         email,
@@ -255,6 +257,7 @@ export class PlayersService {
         netDepositedBase: Number(r.net_deposited_base ?? 0).toFixed(2),
         selfExcludedAt: iso(r.self_excluded_true_at),
         kycStatus: r.kyc_status ?? null,
+        ...(profit ? { profit } : {}),
       } as PlayerDetail;
     });
   }
@@ -387,3 +390,4 @@ function summarize(type: string, p: Record<string, any>): string {
     default: return type.replace(/_/g, " ");
   }
 }
+

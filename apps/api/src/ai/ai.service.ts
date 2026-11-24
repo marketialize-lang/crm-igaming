@@ -1,0 +1,401 @@
+import { Injectable } from "@nestjs/common";
+import { sql } from "drizzle-orm";
+import { z } from "zod";
+import type { SessionUser } from "@crm/shared";
+import { DbService, arr, one, rows, type Row, type Tx } from "../db/db.service.js";
+import { CryptoService } from "../common/crypto.service.js";
+import { AuditService } from "../audit/audit.service.js";
+import { ChannelsService } from "../channels/channels.service.js";
+import { DashboardService } from "../dashboard/dashboard.service.js";
+import { allowedBrand } from "../auth/permissions.js";
+import { now as clockNow } from "../common/clock.js";
+import { ApiException, badRequest, iso, notFound } from "../common/http.js";
+import { AI_PROVIDERS, DEFAULT_BASE_URL, DEFAULT_PRICE, MODEL_SUGGESTIONS, AiHttpError, aiTransport, assertBaseUrl, extractJson, type AiProvider } from "./ai-http.js";
+import { AiToolsService, parseToolCall, toolCatalogText } from "./ai-tools.js";
+import { RG_PROMPT, redactPii, rgViolations } from "./rg-guard.js";
+
+export const AI_LANGS = ["pt-BR", "en", "zh-CN"] as const;
+export type AiLang = (typeof AI_LANGS)[number];
+const LANG_NAME: Record<AiLang, string> = { "pt-BR": "Brazilian Portuguese", en: "English", "zh-CN": "Simplified Chinese" };
+const langOf = (v: unknown, fallback: AiLang): AiLang => ((AI_LANGS as readonly string[]).includes(String(v)) ? (v as AiLang) : fallback);
+
+export const AUTONOMY = ["sugerir", "aprovar", "piloto"] as const;
+export type Autonomy = (typeof AUTONOMY)[number];
+
+export const aiSettingsSchema = z.object({
+  enabled: z.boolean().default(true),
+  provider: z.enum(AI_PROVIDERS),
+  model: z.string().trim().min(1).max(100),
+  baseUrl: z.string().trim().max(300).nullish(),
+  /** So escrita: omitido mantem a atual, "" apaga. Nunca devolvida pela API. */
+  apiKey: z.string().max(400).optional(),
+  monthlyCapUsd: z.number().min(0).max(1_000_000),
+  autonomy: z.enum(AUTONOMY).default("aprovar"),
+  pilotDailyCap: z.number().int().min(0).max(1000).default(20),
+  priceInPerMtok: z.number().min(0).max(10_000).nullish(),
+  priceOutPerMtok: z.number().min(0).max(10_000).nullish(),
+}).superRefine((v, ctx) => {
+  if (v.provider === "openai_compat" && !v.baseUrl) ctx.addIssue({ code: "custom", path: ["baseUrl"], message: "informe a base URL do provedor compativel" });
+});
+
+/** Porteiro de envio: o que a IA pode fazer sozinha em cada nivel. Funcao pura (testada). */
+export type SendGate = "allow" | "needs_approval" | "suggest_only" | "cap_reached";
+export function sendGate(autonomy: Autonomy, o: { approved: boolean; autoToday: number; pilotCap: number }): SendGate {
+  if (autonomy === "sugerir") return "suggest_only";
+  if (o.approved) return "allow";
+  if (autonomy === "aprovar") return "needs_approval";
+  return o.autoToday < o.pilotCap ? "allow" : "cap_reached";
+}
+
+export function estimateCostUsd(s: { provider: AiProvider; priceIn?: string | number | null; priceOut?: string | number | null }, inTok: number, outTok: number): number {
+  const d = DEFAULT_PRICE[s.provider];
+  const pin = s.priceIn != null && s.priceIn !== "" ? Number(s.priceIn) : d.in;
+  const pout = s.priceOut != null && s.priceOut !== "" ? Number(s.priceOut) : d.out;
+  return Math.round(((inTok * pin + outTok * pout) / 1_000_000) * 1_000_000) / 1_000_000;
+}
+
+const pseudo = (crypto: CryptoService, playerId: string) => `J-${crypto.lookupHash(`ai:${playerId}`).slice(0, 6)}`;
+
+const SYSTEM_BASE = "You are an assistant inside a CRM for online gambling operators. Reply ONLY with one valid JSON object, no markdown, no commentary. Never invent numbers: use only the data given.";
+
+interface Ctx { user: SessionUser; fn: string; ip?: string }
+
+@Injectable()
+export class AiService {
+  constructor(
+    private readonly db: DbService,
+    private readonly crypto: CryptoService,
+    private readonly audit: AuditService,
+    private readonly tools: AiToolsService,
+    private readonly dash: DashboardService,
+    private readonly channels: ChannelsService,
+  ) {}
+
+  // ---------------------------------------------------------------- configuracao
+
+  private monthStart(): Date {
+    const n = clockNow();
+    return new Date(Date.UTC(n.getUTCFullYear(), n.getUTCMonth(), 1));
+  }
+
+  private async spent(tx: Tx): Promise<number> {
+    const r = await one(tx, sql`select coalesce(sum(cost_usd), 0)::float8 as s from ai_usage where created_at >= ${this.monthStart()}`);
+    return Number(r?.s ?? 0);
+  }
+
+  private view(s: Row | undefined, spent: number) {
+    const cap = Number(s?.monthly_cap_usd ?? 20);
+    const provider = (s?.provider ?? "anthropic") as AiProvider;
+    return {
+      configured: !!s?.api_key_enc && !!s?.model && !!s.enabled,
+      enabled: s?.enabled ?? true,
+      provider,
+      model: s?.model ?? "",
+      baseUrl: s?.base_url ?? null,
+      keyLast4: s?.key_last4 ?? null,
+      hasKey: !!s?.api_key_enc,
+      monthlyCapUsd: cap,
+      spentMonthUsd: Math.round(spent * 1_000_000) / 1_000_000,
+      remainingUsd: Math.max(0, Math.round((cap - spent) * 1_000_000) / 1_000_000),
+      autonomy: (s?.autonomy ?? "aprovar") as Autonomy,
+      pilotDailyCap: Number(s?.pilot_daily_cap ?? 20),
+      priceInPerMtok: s?.price_in_per_mtok != null ? Number(s.price_in_per_mtok) : null,
+      priceOutPerMtok: s?.price_out_per_mtok != null ? Number(s.price_out_per_mtok) : null,
+      defaults: { price: DEFAULT_PRICE[provider], baseUrl: DEFAULT_BASE_URL[provider] },
+      suggestions: MODEL_SUGGESTIONS,
+      costIsEstimate: true as const,
+    };
+  }
+
+  async getSettings(user: SessionUser) {
+    return this.db.withTenant(user.tenantId, async (tx) => this.view(await one(tx, sql`select * from ai_settings where tenant_id = ${user.tenantId}`), await this.spent(tx)));
+  }
+
+  /** Estado minimo para qualquer usuario do painel (decide entre mostrar o painel ou o botao de comprar creditos). */
+  async status(user: SessionUser) {
+    const v = await this.getSettings(user);
+    return { configured: v.configured, autonomy: v.autonomy, remainingUsd: v.remainingUsd, capReached: v.configured && v.remainingUsd <= 0 };
+  }
+
+  async putSettings(user: SessionUser, b: z.infer<typeof aiSettingsSchema>, ip?: string) {
+    if (b.baseUrl) assertBaseUrlOrBad(b.baseUrl);
+    await this.db.withTenant(user.tenantId, async (tx) => {
+      const cur = await one(tx, sql`select api_key_enc, key_last4 from ai_settings where tenant_id = ${user.tenantId}`);
+      let keyEnc: string | null = cur?.api_key_enc ?? null;
+      let last4: string | null = cur?.key_last4 ?? null;
+      if (b.apiKey !== undefined) {
+        const k = b.apiKey.trim();
+        if (!k) { keyEnc = null; last4 = null; }
+        else {
+          if (k.length < 8) throw badRequest("chave muito curta");
+          keyEnc = this.crypto.encrypt(k);
+          last4 = k.slice(-4);
+        }
+      }
+      await tx.execute(sql`
+        insert into ai_settings (tenant_id, enabled, provider, model, base_url, api_key_enc, key_last4, monthly_cap_usd, autonomy, pilot_daily_cap, price_in_per_mtok, price_out_per_mtok, updated_by, updated_at)
+        values (${user.tenantId}, ${b.enabled}, ${b.provider}, ${b.model}, ${b.baseUrl || null}, ${keyEnc}, ${last4}, ${b.monthlyCapUsd}, ${b.autonomy}, ${b.pilotDailyCap},
+                ${b.priceInPerMtok ?? null}, ${b.priceOutPerMtok ?? null}, ${user.id}, now())
+        on conflict (tenant_id) do update set enabled = excluded.enabled, provider = excluded.provider, model = excluded.model, base_url = excluded.base_url,
+          api_key_enc = excluded.api_key_enc, key_last4 = excluded.key_last4, monthly_cap_usd = excluded.monthly_cap_usd, autonomy = excluded.autonomy,
+          pilot_daily_cap = excluded.pilot_daily_cap, price_in_per_mtok = excluded.price_in_per_mtok, price_out_per_mtok = excluded.price_out_per_mtok,
+          updated_by = excluded.updated_by, updated_at = now()`);
+      // Auditoria: nunca a chave; so o que mudou de configuracao.
+      await this.audit.log(tx, user.tenantId, user, "ai.settings", { type: "tenant", id: user.tenantId }, {
+        provider: b.provider, model: b.model, autonomy: b.autonomy, monthlyCapUsd: b.monthlyCapUsd, pilotDailyCap: b.pilotDailyCap, keyChanged: b.apiKey !== undefined, keyLast4: last4,
+      }, ip);
+    });
+    return this.getSettings(user);
+  }
+
+  // ---------------------------------------------------------------- chamada ao provedor (uso, teto, auditoria)
+
+  /** Uma chamada ao modelo: confere configuracao e teto mensal, registra tokens/custo estimado (nunca o texto) e audita. */
+  async complete(c: Ctx, system: string, userMsg: string, maxTokens = 1200): Promise<string> {
+    const { user } = c;
+    const s = await this.db.withTenant(user.tenantId, async (tx) => ({ row: await one(tx, sql`select * from ai_settings where tenant_id = ${user.tenantId}`), spent: await this.spent(tx) }));
+    if (!s.row?.api_key_enc || !s.row.model || !s.row.enabled) throw new ApiException(409, "ai_not_configured", "IA nao configurada: informe sua chave em Configuracoes > IA");
+    if (s.spent >= Number(s.row.monthly_cap_usd)) throw new ApiException(402, "ai_cap_reached", "teto de gasto mensal da IA atingido");
+    const provider = s.row.provider as AiProvider;
+    const baseUrl = s.row.base_url || DEFAULT_BASE_URL[provider];
+    let out: { text: string; inputTokens: number; outputTokens: number } | null = null;
+    let error: string | null = null;
+    let httpStatus = 502;
+    try {
+      out = await aiTransport.call({ provider, baseUrl, apiKey: this.crypto.decrypt(s.row.api_key_enc), model: s.row.model, system, user: userMsg, maxTokens });
+      if (!out.inputTokens) out.inputTokens = Math.ceil((system.length + userMsg.length) / 4);
+      if (!out.outputTokens) out.outputTokens = Math.ceil(out.text.length / 4);
+    } catch (e) {
+      error = e instanceof Error ? e.message.slice(0, 200) : "erro";
+      out = null;
+      if (e instanceof AiHttpError) httpStatus = e.status;
+    }
+    const cost = out ? estimateCostUsd({ provider, priceIn: s.row.price_in_per_mtok, priceOut: s.row.price_out_per_mtok }, out.inputTokens, out.outputTokens) : 0;
+    await this.db.withTenant(user.tenantId, async (tx) => {
+      await tx.execute(sql`
+        insert into ai_usage (tenant_id, user_id, fn, provider, model, input_tokens, output_tokens, cost_usd, ok, error)
+        values (${user.tenantId}, ${user.id}, ${c.fn}, ${provider}, ${s.row!.model}, ${out?.inputTokens ?? 0}, ${out?.outputTokens ?? 0}, ${cost}, ${!!out}, ${error})`);
+      await this.audit.log(tx, user.tenantId, user, `ai.${c.fn}`, { type: "ai" }, { ok: !!out, inputTokens: out?.inputTokens ?? 0, outputTokens: out?.outputTokens ?? 0, costUsd: cost, error }, c.ip);
+    });
+    if (!out) throw new ApiException(httpStatus === 401 ? 502 : httpStatus, "ai_provider_error", error ?? "falha no provedor de IA");
+    return out.text;
+  }
+
+  /** Saida estruturada: JSON validado por zod; uma segunda tentativa se vier invalido. */
+  async structured<S extends z.ZodTypeAny>(c: Ctx, system: string, userMsg: string, schema: S, maxTokens = 1200): Promise<z.output<S>> {
+    let note = "";
+    for (let attempt = 0; attempt < 2; attempt++) {
+      const text = await this.complete(c, system, userMsg + note, maxTokens);
+      try {
+        const r = schema.safeParse(extractJson(text));
+        if (r.success) return r.data;
+        note = `\n\nYour previous reply was invalid JSON for the required shape (${r.error.issues[0]?.path.join(".") || "root"}: ${r.error.issues[0]?.message}). Reply again with ONLY the JSON object.`;
+      } catch {
+        note = "\n\nYour previous reply was not valid JSON. Reply again with ONLY the JSON object.";
+      }
+    }
+    throw new ApiException(502, "ai_bad_output", "a IA devolveu uma resposta fora do formato esperado");
+  }
+
+  async test(user: SessionUser, ip?: string) {
+    const out = z.object({ ok: z.boolean() });
+    const r = await this.structured({ user, fn: "teste", ip }, SYSTEM_BASE, 'Reply with {"ok": true}', out, 50);
+    return { ok: r.ok };
+  }
+
+  async usage(user: SessionUser) {
+    return this.db.withTenant(user.tenantId, async (tx) => ({
+      month: await rows(tx, sql`
+        select fn, count(*)::int as calls, coalesce(sum(input_tokens), 0)::int as input_tokens, coalesce(sum(output_tokens), 0)::int as output_tokens, coalesce(sum(cost_usd), 0)::float8 as cost_usd
+        from ai_usage where created_at >= ${this.monthStart()} group by fn order by 5 desc`),
+      recent: (await rows(tx, sql`select fn, model, input_tokens, output_tokens, cost_usd::float8 as cost_usd, ok, created_at from ai_usage order by created_at desc limit 20`)).map((r) => ({ ...r, created_at: iso(r.created_at) })),
+    }));
+  }
+
+  // ---------------------------------------------------------------- 1. Gerente do dia
+
+  async managerOfDay(user: SessionUser, o: { lang?: string; brandId?: string }, ip?: string) {
+    const lang = langOf(o.lang, user.locale as AiLang);
+    if (o.brandId && !allowedBrand(user, o.brandId)) throw new ApiException(403, "forbidden", "sem acesso a esta casa");
+    const s = await this.dash.summary(user, o.brandId);
+    const brandCond = o.brandId ? sql`brand_id = ${o.brandId}` : user.brandIds === "all" ? sql`true` : sql`brand_id = any(${arr(user.brandIds)}::uuid[])`;
+    const data = await this.db.withTenant(user.tenantId, async (tx) => {
+      const day = clockNow().toISOString().slice(0, 10);
+      const sections = await rows(tx, sql`select section, count(*)::int as itens, count(*) filter (where status = 'aberto')::int as abertos from queue_items where user_id = ${user.id} and day = ${day}::date and ${brandCond} group by section order by section`);
+      const top = await rows(tx, sql`select player_id, brand_id, section, reason_code, value_base::float8 as value_base, offer_allowed from queue_items where user_id = ${user.id} and day = ${day}::date and status = 'aberto' and ${brandCond} order by value_base desc limit 8`);
+      const campaigns = await rows(tx, sql`select name, status from campaigns where ${brandCond} and status in ('agendada','enviando','rascunho') order by created_at desc limit 5`);
+      const players = top.length ? await rows(tx, sql`select id, language from players where id = any(${arr(top.map((t) => t.player_id))}::uuid[])`) : [];
+      return { sections, top, campaigns, players };
+    });
+    const refs = new Map<string, { playerId: string; brandId: string; language: string | null; offerAllowed: boolean }>();
+    const queueTop = data.top.map((t) => {
+      const ref = pseudo(this.crypto, t.player_id);
+      refs.set(ref, { playerId: t.player_id, brandId: t.brand_id, language: data.players.find((p) => p.id === t.player_id)?.language ?? null, offerAllowed: !!t.offer_allowed });
+      return { player: ref, section: t.section, motivo: t.reason_code, valorEmJogo: t.value_base, podeOferta: !!t.offer_allowed };
+    });
+    const context = {
+      moeda: s.baseCurrency, depositosHoje: s.depositsToday, ftdHoje: s.ftdToday, cadastrosHoje: s.registrationsToday, pendentesHoje: s.pendingDepositsToday, receitaEmRisco: s.revenueAtRiskBase,
+      funil: s.funnel, segundoDeposito: s.secondDeposit, temperatura: s.temperatureDistribution, fontes: s.topSources.slice(0, 3),
+      filaDoDia: { secoes: data.sections, topAbertos: queueTop }, campanhas: data.campaigns,
+    };
+    const schema = z.object({
+      summary: z.string().trim().min(1).max(1200),
+      actions: z.array(z.object({
+        title: z.string().trim().min(1).max(160),
+        why: z.string().trim().max(400).default(""),
+        kind: z.enum(["abrir_fila", "revisar_campanha", "contatar_jogador", "criar_campanha", "ajustar_regua", "outro"]).catch("outro"),
+        player: z.string().max(20).optional(),
+        message: z.object({ channel: z.enum(["whatsapp", "email", "sms"]), text: z.string().trim().min(1).max(600) }).optional(),
+      })).default([]),
+    });
+    const system = `${SYSTEM_BASE}\nYou are the "manager of the day". Write in ${LANG_NAME[lang]}.\n${RG_PROMPT}\n` +
+      `Reply as {"summary": string (max 5 short sentences about today), "actions": up to 5 objects {"title": string, "why": string, "kind": one of abrir_fila|revisar_campanha|contatar_jogador|criar_campanha|ajustar_regua|outro, "player"?: the pseudonym id from topAbertos (J-xxxxxx), "message"?: {"channel": "whatsapp"|"email"|"sms", "text": string}}}.\n` +
+      `Only add "message" for contatar_jogador when podeOferta is not required (a care/informational contact is fine). Players are identified only by pseudonyms.`;
+    const out = await this.structured({ user, fn: "gerente_do_dia", ip }, system, JSON.stringify(context), schema, 1500);
+    const settings = await this.getSettings(user);
+    const actions = [];
+    for (const a of out.actions.slice(0, 5)) {
+      const link = { abrir_fila: "/queue", revisar_campanha: "/campaigns", contatar_jogador: "/queue", criar_campanha: "/campaigns", ajustar_regua: "/journeys", outro: null }[a.kind];
+      const item: Record<string, unknown> = { title: a.title, why: a.why, kind: a.kind, link, actionId: null, status: null, blocked: [] as string[] };
+      const ref = a.player ? refs.get(a.player) : undefined;
+      if (a.kind === "contatar_jogador" && a.message && ref) {
+        const v = rgViolations(a.message.text);
+        if (v.length) item.blocked = v;
+        else {
+          const act = await this.proposeSend(user, { playerId: ref.playerId, brandId: ref.brandId, language: ref.language ?? lang, channel: a.message.channel, text: a.message.text, title: a.title }, settings, ip);
+          Object.assign(item, { actionId: act.id, status: act.status, message: { channel: a.message.channel, text: a.message.text } });
+        }
+      }
+      actions.push(item);
+    }
+    return { lang, summary: out.summary, actions, autonomy: settings.autonomy, generatedAt: clockNow().toISOString(), costIsEstimate: true };
+  }
+
+  // ---------------------------------------------------------------- acoes de envio (portao de autonomia)
+
+  private async autoToday(tx: Tx): Promise<number> {
+    const since = new Date(clockNow().getTime() - 24 * 3_600_000);
+    return Number((await one(tx, sql`select count(*)::int as n from ai_actions where automatic and status in ('executada','bloqueada') and decided_at >= ${since}`))?.n ?? 0);
+  }
+
+  private async proposeSend(user: SessionUser, a: { playerId: string; brandId: string; language: string; channel: string; text: string; title: string }, settings: { autonomy: Autonomy; pilotDailyCap: number }, ip?: string) {
+    const id = await this.db.withTenant(user.tenantId, async (tx) => {
+      const r = await one(tx, sql`
+        insert into ai_actions (tenant_id, brand_id, player_id, kind, status, title, payload_enc, created_by)
+        values (${user.tenantId}, ${a.brandId}, ${a.playerId}, 'send_message', 'sugerida', ${a.title}, ${this.crypto.encrypt(JSON.stringify({ channel: a.channel, text: a.text, language: a.language }))}, ${user.id}) returning id`);
+      await this.audit.log(tx, user.tenantId, user, "ai.action_proposed", { type: "ai_action", id: r!.id }, { channel: a.channel, autonomy: settings.autonomy }, ip);
+      return r!.id as string;
+    });
+    if (settings.autonomy === "piloto") {
+      const gate = await this.db.withTenant(user.tenantId, async (tx) => sendGate("piloto", { approved: false, autoToday: await this.autoToday(tx), pilotCap: settings.pilotDailyCap }));
+      if (gate === "allow") return this.decide(user, id, "auto", ip);
+    }
+    return { id, status: "sugerida" as const };
+  }
+
+  /** Aprova (humano) ou executa (piloto) uma acao de envio. Passa por TODAS as supressoes do CRM e pelo filtro de jogo responsavel. */
+  async decide(user: SessionUser, id: string, how: "approve" | "reject" | "auto", ip?: string): Promise<{ id: string; status: string; result?: unknown }> {
+    const settings = await this.getSettings(user);
+    return this.db.withTenant(user.tenantId, async (tx) => {
+      const a = await one(tx, sql`select * from ai_actions where id = ${id} for update`);
+      if (!a || !/^[0-9a-f-]{36}$/i.test(id)) throw notFound("acao");
+      if (a.brand_id && !allowedBrand(user, a.brand_id)) throw notFound("acao");
+      if (a.status !== "sugerida") throw new ApiException(409, "action_already_decided", "acao ja decidida");
+      if (how === "reject") {
+        await tx.execute(sql`update ai_actions set status = 'rejeitada', decided_by = ${user.id}, decided_at = now() where id = ${id}`);
+        await this.audit.log(tx, user.tenantId, user, "ai.action_rejected", { type: "ai_action", id }, {}, ip);
+        return { id, status: "rejeitada" };
+      }
+      const gate = sendGate(settings.autonomy, { approved: how === "approve", autoToday: how === "auto" ? await this.autoToday(tx) : 0, pilotCap: settings.pilotDailyCap });
+      if (gate === "suggest_only") throw new ApiException(409, "autonomy_suggest_only", "nivel 'sugerir': a IA so sugere; envie pelo fluxo normal do CRM");
+      if (gate === "needs_approval" || gate === "cap_reached") throw new ApiException(409, "approval_required", "envio precisa de aprovacao humana");
+      const payload = JSON.parse(this.crypto.decrypt(a.payload_enc)) as { channel: "whatsapp" | "email" | "sms"; text: string; language: string };
+      // Defesa em profundidade: o filtro roda de novo na hora do envio.
+      const viol = rgViolations(payload.text);
+      const automatic = how === "auto";
+      if (viol.length) {
+        await tx.execute(sql`update ai_actions set status = 'bloqueada', automatic = ${automatic}, decided_by = ${user.id}, decided_at = now(), result = ${JSON.stringify({ reason: "jogo_responsavel", violations: viol })}::jsonb where id = ${id}`);
+        await this.audit.log(tx, user.tenantId, user, "ai.action_blocked", { type: "ai_action", id }, { violations: viol }, ip);
+        return { id, status: "bloqueada", result: { violations: viol } };
+      }
+      const brand = await one(tx, sql`select name, settings from brands where id = ${a.brand_id}`);
+      const loc = langOf(payload.language, "pt-BR");
+      const r = await this.channels.queueMulti(tx, {
+        tenantId: user.tenantId, brandId: a.brand_id, settings: brand!.settings, playerId: a.player_id, channels: [payload.channel], body: { [loc]: payload.text },
+        subject: { [loc]: String(brand!.name ?? "") }, sourceType: "manual", category: "marketing", deferrable: true, informational: false,
+      });
+      const sent = r.status !== "suprimida";
+      const status = sent ? "executada" : "bloqueada";
+      await tx.execute(sql`update ai_actions set status = ${status}, automatic = ${automatic}, decided_by = ${user.id}, decided_at = now(), result = ${JSON.stringify({ messageStatus: r.status, reason: r.reason ?? null, channel: r.channel })}::jsonb where id = ${id}`);
+      await this.audit.log(tx, user.tenantId, user, sent ? "ai.action_executed" : "ai.action_blocked", { type: "ai_action", id }, { automatic, channel: r.channel, status: r.status, reason: r.reason ?? null }, ip);
+      return { id, status, result: { messageStatus: r.status, reason: r.reason ?? null } };
+    });
+  }
+
+  async listActions(user: SessionUser) {
+    return this.db.withTenant(user.tenantId, async (tx) =>
+      (await rows(tx, sql`select id, brand_id, kind, status, title, automatic, created_at, decided_at, result from ai_actions order by created_at desc limit 30`))
+        .filter((r) => !r.brand_id || allowedBrand(user, r.brand_id))
+        .map((r) => ({ id: r.id, kind: r.kind, status: r.status, title: r.title, automatic: r.automatic, createdAt: iso(r.created_at), decidedAt: iso(r.decided_at), result: r.result })));
+  }
+
+  // ---------------------------------------------------------------- 2. Pergunte aos dados
+
+  async ask(user: SessionUser, b: { question: string; lang?: string }, ip?: string) {
+    const lang = langOf(b.lang, user.locale as AiLang);
+    const plan = z.object({
+      refuse: z.string().max(300).nullish(),
+      calls: z.array(z.object({ tool: z.string().max(60), args: z.record(z.string(), z.unknown()).nullish() })).max(3).default([]),
+    });
+    const sys1 = `${SYSTEM_BASE}\nYou pick which pre-defined read-only queries answer the user's question. You can NOT write SQL. Allowed queries (use ONLY these names):\n${toolCatalogText()}\n` +
+      `Reply as {"calls": [{"tool": name, "args": {...}}] (max 3), "refuse": string|null}. If no query can answer, return empty calls and a short "refuse" reason in ${LANG_NAME[lang]}.`;
+    const p = await this.structured({ user, fn: "pergunte_aos_dados", ip }, sys1, redactPii(b.question), plan, 500);
+    // Valida TUDO antes de executar qualquer coisa: nome fora da lista = recusa total.
+    const calls = p.calls.map((c) => parseToolCall(c.tool, c.args));
+    if (!calls.length) return { lang, answer: p.refuse || "—", figures: [], tools: [] as string[], refused: true };
+    const results = [];
+    for (const c of calls) results.push({ tool: c.name, args: c.args, data: await this.tools.run(user, c) });
+    const schema = z.object({ answer: z.string().trim().min(1).max(1500), figures: z.array(z.object({ label: z.string().max(80), value: z.string().max(60) })).max(8).default([]) });
+    const sys2 = `${SYSTEM_BASE}\nAnswer the question using ONLY the query results given. Write in ${LANG_NAME[lang]}. Reply as {"answer": string, "figures": [{"label": string, "value": string}] (max 8 key numbers copied from the data)}.`;
+    const r = await this.structured({ user, fn: "pergunte_aos_dados", ip }, sys2, JSON.stringify({ question: redactPii(b.question), results }), schema, 900);
+    return { lang, answer: r.answer, figures: r.figures, tools: calls.map((c) => c.name), refused: false };
+  }
+
+  // ---------------------------------------------------------------- 3. Redator
+
+  async write(user: SessionUser, b: { goal: string; tone: string; channel: "whatsapp" | "email" | "sms" | "push" | "popup"; langs: AiLang[]; offer?: string; subjectNeeded?: boolean }, ip?: string) {
+    const maxLen = b.channel === "sms" ? 300 : b.channel === "push" ? 160 : b.channel === "popup" ? 240 : 600;
+    const schema = z.object({ variants: z.record(z.string(), z.object({ subject: z.string().max(200).optional(), text: z.string().trim().min(1).max(2000) })) });
+    const system = `${SYSTEM_BASE}\nYou write one marketing/CRM message for a licensed betting operator, channel=${b.channel}, tone=${b.tone}. Max ${maxLen} characters per text.\n${RG_PROMPT}\n` +
+      `Reply as {"variants": {${b.langs.map((l) => `"${l}": {"subject"?: string, "text": string}`).join(", ")}}}. Languages: ${b.langs.map((l) => `${l}=${LANG_NAME[l]}`).join("; ")}. Natural wording, not literal translation.`;
+    const userMsg = JSON.stringify({ goal: redactPii(b.goal), offer: b.offer ? redactPii(b.offer) : null });
+    let out = await this.structured({ user, fn: "redator", ip }, system, userMsg, schema, 1400);
+    const check = (o: typeof out) => Object.fromEntries(b.langs.map((l) => [l, rgViolations(`${o.variants[l]?.subject ?? ""}\n${o.variants[l]?.text ?? ""}`)]));
+    let viol = check(out);
+    if (Object.values(viol).some((v) => v.length)) {
+      // Uma nova tentativa com o motivo; o que continuar fora das regras e retido (nao volta texto).
+      out = await this.structured({ user, fn: "redator", ip }, system, `${userMsg}\n\nYour previous draft broke these responsible-gaming rules: ${JSON.stringify(viol)}. Rewrite WITHOUT false urgency, win promises, loss targeting or pressure.`, schema, 1400);
+      viol = check(out);
+    }
+    const variants: Record<string, { subject?: string; text?: string; blocked: string[] }> = {};
+    for (const l of b.langs) {
+      const v = out.variants[l];
+      variants[l] = viol[l]?.length || !v ? { blocked: viol[l] ?? ["sem_texto"] } : { subject: v.subject, text: v.text.slice(0, maxLen), blocked: [] };
+    }
+    return { variants, notice: "rascunho: revise antes de usar" };
+  }
+
+  // ---------------------------------------------------------------- 4. Tradutor
+
+  async translate(user: SessionUser, b: { text: string; target: AiLang; direction: "incoming" | "outgoing" }, ip?: string) {
+    const schema = z.object({ translation: z.string().trim().min(1).max(4000), detected: z.string().max(20).optional() });
+    const system = `${SYSTEM_BASE}\nTranslate the customer-support chat message into ${LANG_NAME[b.target]}. Keep meaning, tone, emojis and {variables}. Do not add anything. Reply as {"translation": string, "detected": language code of the original}.`;
+    const r = await this.structured({ user, fn: "tradutor", ip }, system, JSON.stringify({ text: redactPii(b.text) }), schema, 900);
+    const warnings = b.direction === "outgoing" ? rgViolations(r.translation) : [];
+    return { translation: r.translation, detected: r.detected ?? null, warnings };
+  }
+}
+
+function assertBaseUrlOrBad(u: string) {
+  try { assertBaseUrl(u); } catch (e) { throw badRequest((e as Error).message); }
+}

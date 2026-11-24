@@ -7,6 +7,8 @@
 | [UPDATING.md](UPDATING.md) | 运营方 / 运维:无需支持的更新,含备份与自动回滚 |
 | [BM-BROADCAST.md](BM-BROADCAST.md) | 运营方：通过自己的 BM 使用官方 WhatsApp 群发，含模板与成本预估 |
 | [FREE-CHANNELS.md](FREE-CHANNELS.md) | 运营方：邮件、网页通知和弹窗（无单条消息费用） |
+| [AI.md](AI.md) | 运营方：使用自有密钥的 AI 智能体 |
+| [SMS.md](SMS.md) | 运营方：使用自有服务商的短信 |
 | [SITE-SDK.md](SITE-SDK.md) | 站点开发人员：站点脚本、会员令牌、网页通知与弹窗 |
 
 示例代码（PHP、Node.js、Python、Java、Go）：[`../exemplos/`](../exemplos/)。

@@ -14,6 +14,7 @@
 #   --whatsapp-qr   liga o plugin OPCIONAL de WhatsApp por QR Code (viola os termos do WhatsApp; leia o NOTICE)
 #   --trial         instancia de TESTE GRATIS do vendedor (perfil saas-trial; ver docs/OPERACAO-TRIAL.md)
 #   --revenda       modo revenda (carteira de creditos): exige --vendor-tenant UUID e grava WALLET_VENDOR_TENANT_ID; sem --revenda a carteira fica DESLIGADA
+#   --support-whatsapp N / --support-telegram @u / --support-email E   contato de suporte do vendedor (botao "Falar com o suporte")
 #   --vendor-tenant UUID   com --trial/--revenda: tenant do vendedor (grava TRIAL_VENDOR_TENANT_ID; sem ele o painel do vendedor fica desligado)
 #
 # Seguro para rodar de novo: nao sobrescreve segredos do .env (sao gerados uma unica vez).
@@ -34,6 +35,7 @@ DEMO=""
 WAQR=""
 TRIAL=""
 VENDOR_TENANT=""
+SUPPORT_WA=""; SUPPORT_TG=""; SUPPORT_MAIL=""
 RESELLER=""
 while [ $# -gt 0 ]; do
   case "$1" in
@@ -47,6 +49,9 @@ while [ $# -gt 0 ]; do
     --whatsapp-qr) WAQR=1 ;;
     --trial) TRIAL=1 ;;
     --revenda) RESELLER=1 ;;
+    --support-whatsapp) SUPPORT_WA="${2:?informe o numero}"; shift ;;
+    --support-telegram) SUPPORT_TG="${2:?informe o usuario}"; shift ;;
+    --support-email) SUPPORT_MAIL="${2:?informe o email}"; shift ;;
     --vendor-tenant) VENDOR_TENANT="${2:?informe o UUID do tenant do vendedor}"; shift ;;
     --seed-demo) DEMO=1 ;; # compatibilidade: dados de demonstracao so existem no modo demonstracao
     -h|--help) sed -n '2,20p' "$0"; exit 0 ;;
@@ -140,6 +145,10 @@ else
   # Instalacoes antigas: superusuario separado
   [ -n "$(getenv POSTGRES_SUPERUSER_PASSWORD)" ] || { setenv POSTGRES_SUPERUSER_PASSWORD "$(getenv OWNER_DB_PASSWORD)"; warn "Instalacao antiga: o banco ja existente mantem crm_owner como superusuario. Para separar, veja docs/INSTALACAO.md (secao Seguranca)."; }
 fi
+# Contato de suporte do vendedor (opcional; o dono pode editar depois no painel)
+[ -z "$SUPPORT_WA" ] || setenv SUPPORT_WHATSAPP "$SUPPORT_WA"
+[ -z "$SUPPORT_TG" ] || setenv SUPPORT_TELEGRAM "$SUPPORT_TG"
+[ -z "$SUPPORT_MAIL" ] || setenv SUPPORT_EMAIL "$SUPPORT_MAIL"
 # Segredos que versoes novas precisam (gerados uma unica vez, tambem em instalacoes antigas)
 ensure_secret() { [ -n "$(getenv "$1")" ] || setenv "$1" "$2"; }
 ensure_secret META_VERIFY_TOKEN "$(randpw 24)"

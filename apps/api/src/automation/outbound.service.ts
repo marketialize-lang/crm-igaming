@@ -18,6 +18,9 @@ const HOUR = 3_600_000;
 export type SourceType = "journey" | "campaign" | "manual" | "system";
 
 /** Motivos de supressao (sempre ativos; ordem de verificacao). */
+import { decideOffer } from "../uplift/holdout.js";
+import { enqueueFreeRoundsForOffer } from "../uplift/actions.service.js";
+
 export const SUPPRESSION_REASONS = [
   "casa_pausada",
   "autoexcluido",
@@ -42,6 +45,15 @@ export const SUPPRESSION_REASONS = [
   "sem_presenca_site",
   "canal_desativado",
   "sem_canal_disponivel",
+  // SMS: pais sem preco na tabela de custo da casa.
+  "sem_preco_sms",
+  // Motores 2 e 3 (prova de lucro): jogo responsavel, orcamento, pausa do piloto, supressao por segmento, controle global e local.
+  "jogo_responsavel",
+  "orcamento_esgotado",
+  "automacao_pausada",
+  "supressao_segmento",
+  "holdout_global",
+  "controle_automacao",
 ] as const;
 export type SuppressionReason = (typeof SUPPRESSION_REASONS)[number];
 
@@ -230,7 +242,7 @@ export class OutboundService {
   async checkSuppression(
     tx: Tx,
     p: Row,
-    input: Pick<QueueMessageInput, "tenantId" | "settings" | "sourceType" | "deferrable" | "informational" | "category"> & { bonusId?: string | null },
+    input: Pick<QueueMessageInput, "tenantId" | "settings" | "sourceType" | "deferrable" | "informational" | "category" | "sourceId" | "campaignId"> & { bonusId?: string | null },
     now: Date,
   ): Promise<{ reason: SuppressionReason | null; deferUntil: Date | null }> {
     const auto = automationOf(input.settings);
@@ -264,6 +276,11 @@ export class OutboundService {
         select count(*)::int as n from channel_messages
         where player_id = ${p.id} and category <> 'service' and status in ('na_fila','enviada','entregue') and scheduled_for > ${new Date(now.getTime() - 24 * HOUR)}`);
       if ((c?.n ?? 0) + (cc?.n ?? 0) >= limit) return { reason: "limite_diario", deferUntil: null };
+      // Motores 2 e 3: ofertas de bonus (reguas/campanhas) passam pelo jogo responsavel, orcamento, supressao por segmento e controle (holdout).
+      if (input.bonusId) {
+        const up = await decideOffer(tx, p, { tenantId: input.tenantId, brandId: p.brand_id, sourceType: input.sourceType, sourceId: input.sourceId, campaignId: input.campaignId, bonusId: input.bonusId }, now);
+        if (up) return { reason: up, deferUntil: null };
+      }
       const tz = playerTimezone(p.country, input.settings);
       const until = quietUntil(now, tz, auto.quietHours);
       if (until) return input.deferrable ? { reason: null, deferUntil: until } : { reason: "silencio", deferUntil: null };
@@ -314,6 +331,7 @@ export class OutboundService {
         insert into bonus_offers (tenant_id, brand_id, bonus_id, player_id, source_type, source_id, message_id, offered_at)
         values (${input.tenantId}, ${input.brandId}, ${input.bonusId}, ${p.id}, ${input.sourceType === "manual" ? "manual" : input.sourceType},
                 ${input.sourceId ?? input.campaignId ?? null}, ${msgId}, ${now})`);
+      await enqueueFreeRoundsForOffer(tx, { tenantId: input.tenantId, brandId: input.brandId, playerId: p.id, bonusId: input.bonusId, messageId: msgId });
     }
     return { messageId: msgId, status, reason: sup.reason, scheduledFor };
   }

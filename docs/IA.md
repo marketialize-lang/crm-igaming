@@ -1,0 +1,27 @@
+# Agente de IA (chave própria)
+
+> O sistema roda no **seu servidor**. A IA usa a **sua chave** (BYOK): você paga direto ao provedor.
+
+Menu: **Configurações > IA**.
+
+## Configurar
+1. Provedor: Anthropic, OpenAI ou compatível com OpenAI (informe a URL base). Modelo em texto livre, com sugestões.
+2. Cole a chave. Ela fica criptografada; só os 4 últimos caracteres são exibidos.
+3. Limite mensal estimado: ao atingir, a IA para até o mês seguinte.
+4. Autonomia: `sugerir` (nada é enviado), `aprovar` (padrão: você aprova cada envio) ou `piloto` (envia sozinho até o limite diário).
+5. Clique em **Testar**.
+
+## Funções
+- **Gerente do dia**: resumo e até 5 ações, no seu idioma (início do painel).
+- **Pergunte aos dados**: a IA só escolhe entre consultas seguras de uma lista fechada, com parâmetros validados. Nunca gera SQL.
+- **Escrever com IA**: textos em vários idiomas no editor de mensagens.
+- **Traduzir**: botão nas conversas.
+
+## Garantias
+- Jogo responsável sempre: sem urgência falsa, sem promessa de ganho, sem foco em jogadores perdendo.
+- Nenhum telefone ou e-mail vai ao provedor; só códigos anônimos.
+- Toda saída é validada e registrada na auditoria; uso e custo estimado ficam na tabela de consumo.
+- Sem chave aparece "Quero comprar créditos de IA" (abre o contato de suporte do vendedor).
+
+## Suporte do vendedor
+Definido na instalação (`SUPPORT_WHATSAPP`, `SUPPORT_TELEGRAM`, `SUPPORT_EMAIL` ou `install.sh --support-whatsapp ...`) e editável pelo administrador. Aparece como "Falar com o suporte" no menu.

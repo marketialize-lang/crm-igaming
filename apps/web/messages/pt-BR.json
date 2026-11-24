@@ -37,7 +37,11 @@
     "reports": "Relatório diário",
     "teamCommission": "Comissão da equipe",
     "channels": "Canais",
-    "tutorials": "Tutoriais"
+    "tutorials": "Tutoriais",
+    "profit": "Lucro real",
+    "profitProof": "Prova de lucro",
+    "wastedBonus": "Bônus desperdiçado",
+    "payoutRadar": "Radar de saque"
   },
   "login": {
     "titleA": "Entrar no",
@@ -228,7 +232,10 @@
       "chat": "Conversa"
     },
     "noConversation": "Ainda não há conversa de WhatsApp com este jogador.",
-    "openInbox": "Abrir em Conversas →"
+    "openInbox": "Abrir em Conversas →",
+    "realProfit": "Lucro real",
+    "realProfitTotal": "total",
+    "realProfit30d": "últimos 30 dias"
   },
   "timeline": {
     "cadastro": "Cadastro",
@@ -361,7 +368,8 @@
       "brand": "Casa",
       "license": "Licença e atualizações",
       "security": "Segurança",
-      "pixel": "Pixel da Meta"
+      "pixel": "Pixel da Meta",
+      "costs": "Custos"
     }
   },
   "users": {
@@ -706,7 +714,8 @@
       "cashback": "Cashback",
       "free_spins": "Rodadas grátis",
       "free_bet": "Aposta grátis",
-      "other": "Outro"
+      "other": "Outro",
+      "free_rounds": "Rodadas grátis (jogo do criador)"
     },
     "name": "Nome",
     "namePh": "Ex.: 1º depósito 100%",
@@ -776,7 +785,9 @@
       "depositos_no_maximo": "Tem no máximo N depósitos?",
       "depositos_no_maximo_v": "No máximo {n} depósito(s)?",
       "sem_contato_ha_horas": "Sem contato há N horas?",
-      "sem_contato_ha_horas_v": "Sem contato há {h}h?"
+      "sem_contato_ha_horas_v": "Sem contato há {h}h?",
+      "lucro_real_30d": "Lucro real em 30 dias dentro do intervalo?",
+      "lucro_real_30d_v": "Lucro real 30d entre {min} e {max}?"
     },
     "branch": {
       "yes": "Sim: segue para o próximo passo",
@@ -915,7 +926,18 @@
       },
       "link": "Link da oferta",
       "linkHint": "Opcional. Entra no lugar de '{link}' como link rastreado (cliques no relatório).",
-      "missingVars": "O modelo usa {vars}, mas falta escolher o valor: a mensagem sairia com um espaço vazio. Escolha o bônus / informe o link."
+      "missingVars": "O modelo usa {vars}, mas falta escolher o valor: a mensagem sairia com um espaço vazio. Escolha o bônus / informe o link.",
+      "smsEstimate": {
+        "title": "Custo estimado do SMS",
+        "desc": "Esta campanha usa SMS pago. Confira o custo antes de enviar.",
+        "segments": "Segmentos",
+        "billable": "Destinatários",
+        "total": "Custo estimado",
+        "upperBound": "Teto: quem não puder receber (opt-out, silêncio, limite diário) não gera custo.",
+        "missing": "Sem preço de SMS para: {list}. Preencha a tabela em Canais > SMS.",
+        "discard": "Descartar campanha",
+        "confirm": "Confirmar e enviar"
+      }
     },
     "pp": "{v} p.p.",
     "newBm": "Nova campanha pela BM"
@@ -1673,7 +1695,14 @@
         "saque_vip": "Saque VIP atrasado",
         "saque_sla": "Saque fora do SLA",
         "bonus_prejuizo": "Bônus com prejuízo",
-        "cacador_bonus": "Caçador de bônus"
+        "cacador_bonus": "Caçador de bônus",
+        "jogo_responsavel": "Jogo responsável",
+        "orcamento_esgotado": "Orçamento de bônus esgotado",
+        "automacao_pausada": "Automação pausada pelo piloto",
+        "supressao_segmento": "Segmento sem retorno (supressão)",
+        "holdout_global": "Controle global (holdout)",
+        "controle_automacao": "Grupo de controle da automação",
+        "liquidez_saque": "Liquidez de saque"
       },
       "codes": {
         "whale_cooling": "Jogador de alto valor sem depositar há {hours} h",
@@ -1685,7 +1714,8 @@
         "withdrawal_sla": "Saque fora do prazo ({hours} h)",
         "bonus_loss": "Bônus {bonus} está dando prejuízo",
         "bonus_hunter": "Possível caçador de bônus",
-        "outlier": "Valor fora do padrão para {scope} (população: {population})"
+        "outlier": "Valor fora do padrão para {scope} (população: {population})",
+        "payout_liquidity": "Canal {channel}: saldo cruza o piso em {hours} h (recarga sugerida {suggested} {currency})"
       }
     }
   },
@@ -2167,13 +2197,15 @@
       "email": "E-mail",
       "push": "Notificação web",
       "popup": "Pop-up no site",
-      "report": "Relatório por canal"
+      "report": "Relatório por canal",
+      "sms": "SMS"
     },
     "names": {
       "webpush": "Notificação web",
       "email": "E-mail",
       "popup": "Pop-up no site",
-      "whatsapp": "WhatsApp"
+      "whatsapp": "WhatsApp",
+      "sms": "SMS"
     },
     "email": {
       "smtp": "SMTP e remetente",
@@ -2314,6 +2346,89 @@
       "textPh": "Olá {nome}, temos uma oferta para você: {link}",
       "textHint": "Sem texto próprio, os canais grátis usam o texto da mensagem.",
       "textHintBm": "O WhatsApp usa o modelo da BM; escreva aqui o texto dos outros canais (ou escolha um modelo de e-mail)."
+    },
+    "sms": {
+      "title": "SMS com o seu provedor",
+      "desc": "Use a sua própria conta (Twilio, Vonage ou qualquer API HTTP). O custo é cobrado pelo provedor; aqui você vê a estimativa antes de enviar.",
+      "usable": "Pronto para enviar",
+      "notUsable": "Incompleto ou desligado",
+      "enabled": "Ativo",
+      "providers": {
+        "twilio": "Twilio",
+        "vonage": "Vonage / Nexmo",
+        "http": "HTTP genérico"
+      },
+      "senderId": "Remetente (número ou nome)",
+      "senderHint": "Número E.164 ou nome alfanumérico permitido no país. Não use para enganar quem recebe.",
+      "secretKept": "Já salvo. Deixe em branco para manter.",
+      "messagingService": "Messaging Service SID (opcional)",
+      "messagingServiceHint": "Se informado, substitui o remetente no Twilio.",
+      "headers": "Cabeçalhos (um por linha)",
+      "headersHint": "Ex.: Authorization: Bearer … — ficam cifrados e nunca voltam para a tela.",
+      "headersKept": "Salvos: {names}. Preencher substitui todos.",
+      "bodyTemplate": "Corpo da requisição",
+      "bodyHint": "Use '{to}', '{text}', '{from}' e '{reference}'. Valores são escapados conforme o Content-Type.",
+      "successPath": "Caminho de sucesso (e valor)",
+      "successHint": "Caminho no JSON da resposta (ex.: data.status). Sem valor, basta existir. Vazio = qualquer HTTP 2xx.",
+      "idPath": "Caminho do ID da mensagem",
+      "rulesNote": "Valem as mesmas regras de sempre: opt-in de SMS do jogador, PARAR/STOP, horário de silêncio, limite diário por pessoa (somando todos os canais), autoexclusão e jogo responsável.",
+      "save": "Salvar SMS",
+      "saved": "Salvo ✓",
+      "test": "SMS de teste",
+      "testSend": "Enviar teste",
+      "testHint": "Envia uma mensagem real pela sua conta (gera custo).",
+      "testOk": "Teste aceito pelo provedor.",
+      "testFail": "Provedor recusou: {error}",
+      "webhook": {
+        "title": "Recibos de entrega (webhook assinado)",
+        "desc": "Configure no provedor para receber entregue/falhou e respostas dos jogadores (PARAR/STOP).",
+        "signature": "Cada chamada deve trazer x-timestamp e x-signature = sha256=HMAC(segredo, \"timestamp.corpo\"). Chamadas sem assinatura válida são recusadas.",
+        "showOnce": "Copie agora: o segredo não aparece de novo.",
+        "hasSecret": "Segredo ativo (final …{last4}).",
+        "rotate": "Gerar novo segredo",
+        "generate": "Gerar segredo",
+        "payload": "Corpo JSON com id e status (delivered ou failed) para recibos, ou type=inbound com from e text (ex.: PARAR) para respostas. Também aceita os campos MessageSid/MessageStatus (Twilio) e message-id/status (Vonage)."
+      },
+      "optout": {
+        "title": "Opt-out de SMS",
+        "desc": "Quem responder PARAR, STOP, SAIR… é bloqueado automaticamente. Você também pode bloquear números à mão.",
+        "players": "{n, plural, =0 {Nenhum jogador com opt-out} =1 {1 jogador com opt-out} other {# jogadores com opt-out}}",
+        "add": "Bloquear",
+        "remove": "Remover",
+        "source": {
+          "sms_keyword": "resposta",
+          "manual": "manual",
+          "site": "site",
+          "link": "link"
+        }
+      },
+      "costs": {
+        "title": "Custo por país",
+        "desc": "Preço por segmento de SMS que o seu provedor cobra. Use * para o preço padrão. Sem preço para o país, o SMS não é enviado.",
+        "country": "País",
+        "currency": "Moeda",
+        "price": "Preço por segmento",
+        "addRow": "Adicionar país",
+        "save": "Salvar tabela",
+        "saved": "Tabela salva ✓",
+        "remove": "Remover",
+        "note": "GSM-7: 160 caracteres (153 por parte se maior). Com acento fora da tabela GSM (á, ã, ç…), emoji ou chinês vira UCS-2: 70 (67 por parte)."
+      },
+      "estimate": {
+        "title": "Estimativa de custo",
+        "desc": "Cole o texto e informe quantos destinatários por país para ver segmentos e custo antes de enviar.",
+        "textPh": "Texto do SMS…",
+        "counter": "{enc} · {units} caracteres · {segments} segmento(s) · {per} por segmento",
+        "recipients": "destinatários",
+        "addCountry": "Adicionar país",
+        "button": "Estimar",
+        "segments": "Segmentos",
+        "billable": "Destinatários",
+        "total": "Custo estimado",
+        "missing": "Sem preço para: {list}. Preencha a tabela de custo.",
+        "upperBound": "É um teto: silêncio, opt-out e limites podem reduzir os envios.",
+        "remove": "Remover"
+      }
     }
   },
   "tutorials": {
@@ -2424,6 +2539,594 @@
       "text": "Tudo pronto. Confira o resumo e conclua. Você pode reabrir o assistente a qualquer momento em Tutoriais.",
       "demoNote": "Você está em modo demonstração ou teste: carregue a licença quando receber, em Configurações > Licença e atualizações.",
       "tutorials": "Ver os tutoriais"
+    }
+  },
+  "profit": {
+    "titleA": "Lucro",
+    "titleB": "real",
+    "subtitle": "O que sobra de verdade depois de bônus, royalty dos jogos, taxas de pagamento, imposto e comissões — por jogador, casa, país e jogo.",
+    "period": "Período",
+    "lastDays": "Últimos {n} dias",
+    "country": "País",
+    "allCountries": "Todos os países",
+    "brand": "Casa",
+    "player": "Jogador",
+    "unknownCountry": "Sem país",
+    "withRoyalty": "Com royalty",
+    "withoutRoyalty": "Sem royalty",
+    "recalc": "Recalcular histórico",
+    "recalculating": "Recalculando…",
+    "recalcQueued": "Recálculo enviado ao worker. Atualize em alguns segundos.",
+    "recalcDone": "Histórico recalculado.",
+    "empty": "Sem dados no período. O lucro real é calculado todo dia para o dia anterior; use \"Recalcular histórico\" se a casa acabou de enviar dados.",
+    "perMonth": "/mês",
+    "waterfall": "Do GGR ao lucro real",
+    "waterfallHint": "Cada barra tira uma parte do GGR: bônus, royalty, taxa de pagamento, imposto e comissões.",
+    "step": {
+      "ggr": "GGR",
+      "bonus": "Bônus",
+      "royalty": "Royalty",
+      "payment": "Pagamento",
+      "tax": "Imposto",
+      "commissions": "Comissões",
+      "net": "Lucro real"
+    },
+    "card": {
+      "ggr": "GGR",
+      "stake": "apostado {v}",
+      "royalty": "Royalty dos jogos",
+      "royaltyHint": "pago aos provedores",
+      "royaltyOff": "cenário sem royalty",
+      "royaltyMoved": "com {n}% movido para jogos do criador",
+      "tax": "Imposto",
+      "taxHint": "sobre a base do país",
+      "taxMin": "inclui mínimo mensal {v}",
+      "net": "Lucro real",
+      "margin": "{p}% do GGR",
+      "bonus": "Bônus",
+      "payment": "Taxas de pagamento",
+      "commissions": "Comissões (CPA)"
+    },
+    "migrate": {
+      "title": "Mover para jogos sem royalty",
+      "hint": "Simula mover parte do stake dos jogos que pagam royalty para os jogos do criador do CAIYUAN, mantendo o GGR por stake de cada jogo.",
+      "noCreator": "Cadastre um provedor \"jogos do criador\" em Configurações > Custos para simular.",
+      "label": "Mover {n}% do stake",
+      "gain": "Ganho estimado",
+      "assumption": "Hipótese: o GGR por stake da casa não muda; só o royalty cai. É uma simulação, nada é alterado."
+    },
+    "byCountry": "Por país",
+    "byBrand": "Por casa",
+    "losers": {
+      "title": "Jogadores que dão prejuízo",
+      "hint": "Lucro real negativo no período.",
+      "none": "Nenhum jogador com prejuízo no período.",
+      "apply": "Aplicar tag sem_bonus ({n})",
+      "all": "Selecionar todos",
+      "best": "Melhores"
+    },
+    "tagged": "Tag sem_bonus aplicada a {n} jogador(es).",
+    "games": {
+      "title": "Jogos e royalty",
+      "hint": "Quanto cada jogo rende e quanto custa de royalty no período.",
+      "none": "Sem dados por jogo. Peça à casa para enviar o by_game no resumo diário (contrato v1.1).",
+      "game": "Jogo",
+      "provider": "Provedor",
+      "royaltyPct": "Royalty %",
+      "royaltyCost": "Royalty",
+      "net": "Líquido do jogo",
+      "creatorBadge": "Jogo do criador do CAIYUAN",
+      "defaultRate": "taxa padrão",
+      "prioritize": "Priorizar",
+      "prioritized": "Priorizado",
+      "transparency": "Transparência: os jogos do criador do CAIYUAN têm royalty configurável (padrão 0%). Priorizar apenas destaca o provedor e o usa no cenário de migração; o dono decide e nada muda sozinho."
+    }
+  },
+  "costs": {
+    "intro": "Tabelas usadas no cálculo do lucro real. Provedor desconhecido usa o royalty padrão. Mudanças valem para dias novos; use \"Aplicar ao histórico\" para recalcular os últimos 90 dias.",
+    "saved": "Salvo.",
+    "save": "Salvar",
+    "edit": "Editar",
+    "remove": "Remover",
+    "currency": "Moeda",
+    "applyHistory": "Aplicar ao histórico (90 dias)",
+    "recalcQueued": "Recálculo enviado ao worker.",
+    "recalcDone": "Histórico recalculado.",
+    "defaults": {
+      "title": "Padrões",
+      "hint": "Usados quando não há linha específica.",
+      "royalty": "Royalty padrão (%)",
+      "paymentPct": "Taxa de pagamento padrão (%)",
+      "paymentFixed": "Taxa fixa padrão"
+    },
+    "providers": {
+      "title": "Provedores e royalty",
+      "hint": "Royalty % sobre o GGR dos jogos do provedor. O provedor \"jogos do criador\" pode ter royalty 0.",
+      "provider": "Código",
+      "name": "Nome",
+      "royalty": "Royalty %",
+      "creator": "Jogos do criador",
+      "prioritized": "Priorizado"
+    },
+    "games": {
+      "title": "Jogos (opcional)",
+      "hint": "Liga um game_id a um provedor quando a casa não envia o provedor.",
+      "gameId": "ID do jogo"
+    },
+    "fees": {
+      "title": "Taxas de pagamento",
+      "hint": "Percentual + valor fixo por método e direção. Método * vale para qualquer método.",
+      "method": "Método",
+      "direction": "Direção",
+      "deposit": "Depósito",
+      "withdraw": "Saque",
+      "fixed": "Valor fixo"
+    },
+    "taxes": {
+      "title": "Impostos por país",
+      "hint": "Taxa sobre o GGR ou o stake, com vigência por data. O mínimo mensal vira uma linha fixa por casa/país.",
+      "country": "País",
+      "base": "Base",
+      "rate": "Taxa",
+      "valid": "Vigência",
+      "from": "Vigente desde",
+      "to": "Até (opcional)",
+      "open": "em aberto",
+      "minimum": "Mínimo mensal"
+    }
+  },
+  "support": {
+    "button": "Falar com o suporte",
+    "title": "Suporte",
+    "intro": "Escolha como prefere falar com o suporte.",
+    "whatsapp": "WhatsApp",
+    "telegram": "Telegram",
+    "email": "E-mail",
+    "notConfigured": "O contato do suporte ainda não foi configurado nesta instalação.",
+    "configure": "Configurar contato",
+    "cardTitle": "Suporte do vendedor",
+    "cardDesc": "Contato que aparece no botão \"Falar com o suporte\" e no botão de créditos de IA. Vale para toda a instalação.",
+    "whatsappLabel": "WhatsApp do suporte",
+    "whatsappHint": "Com código do país, ex.: +55 11 99999-0000",
+    "telegramLabel": "Telegram do suporte",
+    "emailLabel": "E-mail do suporte (opcional)",
+    "envNote": "Origem atual: {source}. As variáveis SUPPORT_WHATSAPP, SUPPORT_TELEGRAM e SUPPORT_EMAIL da instalação são o padrão; o que você salvar aqui prevalece.",
+    "source": {
+      "env": "variáveis da instalação",
+      "panel": "painel",
+      "mixed": "painel + variáveis",
+      "none": "não configurado"
+    },
+    "save": "Salvar suporte",
+    "saved": "Salvo ✓"
+  },
+  "ai": {
+    "buyCredits": "Quero comprar créditos de IA",
+    "buyCreditsMsg": "Olá! Quero comprar créditos de IA para o meu CRM.",
+    "notConfigured": "A IA ainda não está ativa. Use a sua própria chave (Anthropic, OpenAI ou compatível) ou fale com o suporte para comprar créditos.",
+    "setupOwnKey": "Configurar minha chave",
+    "errors": {
+      "ai_not_configured": "IA não configurada. Informe a sua chave em Configurações > IA.",
+      "ai_cap_reached": "O teto de gasto mensal da IA foi atingido. Aumente o teto em Configurações > IA.",
+      "tool_not_allowed": "A IA pediu uma consulta que não existe na lista segura. Nada foi executado.",
+      "tool_bad_params": "A IA pediu uma consulta com parâmetros inválidos. Nada foi executado.",
+      "ai_bad_output": "A IA respondeu fora do formato esperado. Tente de novo.",
+      "ai_provider_error": "O provedor de IA recusou ou não respondeu. Confira a chave e o modelo.",
+      "autonomy_suggest_only": "No nível \"sugerir\" a IA só sugere. Envie pelo fluxo normal.",
+      "approval_required": "Este envio precisa de aprovação humana.",
+      "action_already_decided": "Esta ação já foi decidida."
+    },
+    "rules": {
+      "urgencia_falsa": "urgência falsa",
+      "promessa_de_ganho": "promessa de ganho",
+      "mira_perdas": "mira nas perdas",
+      "pressao_ou_vicio": "pressão para jogar",
+      "sem_texto": "sem texto"
+    },
+    "tools": {
+      "resumo_do_dia": "resumo do dia",
+      "depositos_por_dia": "depósitos por dia",
+      "funil": "funil",
+      "jogadores_por_temperatura": "jogadores por temperatura",
+      "receita_em_risco": "receita em risco",
+      "top_fontes": "principais fontes",
+      "fila_do_dia": "fila do dia",
+      "campanhas": "campanhas",
+      "relatorio_canais": "relatório por canal"
+    },
+    "manager": {
+      "title": "Gerente do dia",
+      "desc": "Resumo de hoje e até 5 ações sugeridas, a partir da fila do dia, da receita em risco e das campanhas.",
+      "generate": "Gerar resumo",
+      "refresh": "Atualizar",
+      "capReached": "O teto de gasto mensal da IA foi atingido.",
+      "estimatedCost": "Custo estimado, pode variar.",
+      "autonomy": {
+        "sugerir": "Nível: sugerir",
+        "aprovar": "Nível: aprovar",
+        "piloto": "Nível: piloto"
+      },
+      "kind": {
+        "abrir_fila": "Fila do dia",
+        "revisar_campanha": "Campanha",
+        "contatar_jogador": "Contato",
+        "criar_campanha": "Nova campanha",
+        "ajustar_regua": "Régua",
+        "outro": "Outro"
+      },
+      "open": "Abrir",
+      "blocked": "Mensagem retida pelas regras de jogo responsável: {rules}.",
+      "draft": "Rascunho de mensagem ({channel})",
+      "approve": "Aprovar envio",
+      "reject": "Rejeitar",
+      "suggestOnly": "Nível \"sugerir\": a IA não envia nada.",
+      "status": {
+        "sugerida": "aguardando",
+        "executada": "enviada (passou por todas as regras)",
+        "bloqueada": "não enviada (regras do CRM)",
+        "rejeitada": "rejeitada"
+      }
+    },
+    "ask": {
+      "title": "Pergunte aos dados",
+      "desc": "Pergunte em linguagem natural. A IA só escolhe entre consultas seguras e fixas; nunca escreve SQL.",
+      "placeholder": "Ex.: como foram os depósitos dos últimos 7 dias?",
+      "button": "Perguntar",
+      "used": "Consultas usadas: {tools}"
+    },
+    "write": {
+      "button": "Escrever com IA",
+      "title": "Escrever com IA",
+      "goal": "O que a mensagem deve comunicar?",
+      "goalPh": "Ex.: avisar que chegou um jogo novo, sem pressão",
+      "offer": "Oferta (opcional)",
+      "offerPh": "Ex.: 50 rodadas grátis no jogo X",
+      "tone": "Tom",
+      "tones": {
+        "amigavel": "Amigável",
+        "profissional": "Profissional",
+        "direto": "Direto",
+        "caloroso": "Caloroso",
+        "vip": "VIP"
+      },
+      "languages": "Idiomas",
+      "rules": "A IA segue as regras de jogo responsável: sem urgência falsa, sem prometer ganho, sem mirar perdas.",
+      "generate": "Gerar",
+      "again": "Gerar de novo",
+      "review": "Rascunho feito por IA: revise antes de usar.",
+      "withheld": "retido",
+      "use": "Usar este texto",
+      "blockedBy": "Texto retido pelas regras de jogo responsável: {rules}. Tente de novo ou escreva à mão."
+    },
+    "translate": {
+      "button": "Traduzir",
+      "reply": "Traduzir resposta",
+      "target": "Idioma de destino",
+      "warn": "Atenção às regras de jogo responsável: {rules}."
+    },
+    "settings": {
+      "tab": "IA",
+      "titleA": "Agente de",
+      "titleB": "IA",
+      "subtitle": "Use a sua própria chave. Você escolhe o modelo, o teto de gasto e quanta autonomia a IA tem.",
+      "back": "Configurações",
+      "noPermission": "Só quem gerencia as configurações pode ver esta tela.",
+      "cardTitle": "Chave e modelo",
+      "cardDesc": "A chave fica cifrada no servidor e nunca é exibida de novo; só os 4 últimos caracteres.",
+      "provider": "Provedor",
+      "providers": {
+        "anthropic": "Anthropic",
+        "openai": "OpenAI",
+        "openai_compat": "Compatível com OpenAI"
+      },
+      "model": "Modelo",
+      "modelHint": "Texto livre; as sugestões são só um atalho.",
+      "baseUrl": "Base URL (opcional)",
+      "baseUrlRequired": "Base URL (obrigatória)",
+      "baseUrlHint": "Padrão: {url}",
+      "baseUrlCompatHint": "Endereço https da API compatível, ex.: https://api.exemplo.com/v1",
+      "apiKey": "Chave da API",
+      "keyKept": "Chave salva (final {last4}). Deixe em branco para manter.",
+      "keyHint": "Cole a chave do provedor.",
+      "keyRemove": "Remover chave",
+      "keyWillRemove": "Será removida ao salvar",
+      "keyStored": "Cifrada no servidor (AES-256-GCM). A API nunca a devolve.",
+      "cap": "Teto de gasto mensal (US$)",
+      "capHint": "Ao atingir, a IA para até o mês seguinte. 0 = bloqueada.",
+      "costNote": "O custo é uma estimativa por tokens e pode diferir da fatura do provedor.",
+      "autonomy": "Autonomia",
+      "autonomies": {
+        "sugerir": "Sugerir",
+        "aprovar": "Aprovar",
+        "piloto": "Piloto"
+      },
+      "default": "padrão",
+      "autonomyDesc": {
+        "sugerir": "A IA só mostra sugestões. Nada é enviado por ela.",
+        "aprovar": "A IA prepara mensagens e uma pessoa aprova cada envio.",
+        "piloto": "A IA envia sozinha, dentro de um teto diário. Use com cuidado."
+      },
+      "pilotCap": "Teto diário do piloto (mensagens)",
+      "pilotCapHint": "Depois deste número no dia, volta a pedir aprovação.",
+      "guardNote": "Em qualquer nível valem as regras de jogo responsável e todas as supressões do CRM (opt-out, silêncio, limite diário, autoexclusão). A IA nunca recebe telefone nem e-mail.",
+      "advanced": "Preços por token (avançado)",
+      "priceIn": "Entrada (US$ por 1 milhão de tokens)",
+      "priceOut": "Saída (US$ por 1 milhão de tokens)",
+      "priceHint": "Padrão: {v}",
+      "save": "Salvar",
+      "saved": "Salvo ✓",
+      "test": "Testar conexão",
+      "testOk": "Conexão OK.",
+      "noKeyHelp": "Sem chave própria? Fale com o suporte para comprar créditos de IA.",
+      "usage": "Uso neste mês",
+      "ofCap": "de {cap}",
+      "estimated": "Valores estimados por tokens.",
+      "function": "Função",
+      "calls": "Chamadas",
+      "tokens": "Tokens",
+      "cost": "Custo",
+      "noUsage": "Nenhuma chamada neste mês.",
+      "fn": {
+        "gerente_do_dia": "Gerente do dia",
+        "pergunte_aos_dados": "Pergunte aos dados",
+        "redator": "Redator",
+        "tradutor": "Tradutor",
+        "teste": "Teste"
+      }
+    }
+  },
+  "uplift": {
+    "save": "Salvar",
+    "saved": "Salvo",
+    "on": "Ligada",
+    "off": "Desligada",
+    "runNow": "Recalcular prova agora",
+    "undone": "Desfeito",
+    "kind": {
+      "journey": "Régua",
+      "campaign": "Campanha"
+    },
+    "state": {
+      "aprendendo": "Aprendendo",
+      "provado_lucro": "Provado lucro",
+      "sem_prova": "Sem prova",
+      "prejuizo_provado": "Prejuízo provado"
+    },
+    "cards": {
+      "holdout": "Controle global (holdout)",
+      "holdoutSub": "Nunca recebe bônus automático",
+      "control": "Controle por automação",
+      "controlSub": "Mínimo {min}%",
+      "budget": "Orçamento de bônus do mês",
+      "budgetBlocked": "Esgotado: novas ofertas pausadas",
+      "budgetOk": "Dentro do orçamento",
+      "autoPause": "Auto-pausa",
+      "autoPauseSub": "Só com prejuízo provado e amostra mínima"
+    },
+    "proof": {
+      "titleA": "Prova de",
+      "titleB": "lucro",
+      "subtitle": "Quanto lucro cada automação de bônus realmente gera, medido contra um grupo de controle. Pode olhar todo dia: o intervalo é válido para acompanhamento contínuo.",
+      "empty": "Nenhuma régua ou campanha ativa ainda.",
+      "automation": "Automação",
+      "state": "Estado",
+      "arms": "Tratados / controle",
+      "diff": "Lucro incremental por jogador [intervalo]",
+      "total": "Lucro incremental total",
+      "cost": "Custo de bônus",
+      "roi": "Retorno",
+      "autoPause": "Auto-pausa",
+      "control": "Controle %",
+      "days": "{n} dias",
+      "pausedByAutopilot": "pausada pelo piloto",
+      "belowMin": "abaixo do retorno mínimo",
+      "reallocate": "realocar agora"
+    },
+    "settings": {
+      "title": "Controle, orçamento e piloto automático",
+      "hint": "Tudo ajustável. O controle global fica fixo por jogador (hash estável) e nunca recebe bônus automático.",
+      "off": "sem limite",
+      "autoPause": "Pausar sozinho com prejuízo provado",
+      "creatorPriority": "Priorizar jogos do criador",
+      "globalHoldoutPct": "Controle global % (0-20)",
+      "defaultControlPct": "Controle padrão por automação %",
+      "minControlPct": "Controle mínimo %",
+      "monthlyBudget": "Orçamento mensal de bônus",
+      "minReturn": "Retorno mínimo (lucro incremental / bônus)",
+      "explorationPct": "Exploração mínima %",
+      "variantCapPct": "Teto por variante %",
+      "windowDays": "Janela de medição (dias)",
+      "minDays": "Mínimo de dias",
+      "minPlayersArm": "Mínimo de jogadores por braço",
+      "segMinPlayers": "Mínimo por segmento (por braço)",
+      "winsorPct": "Winsorização das caudas % (VIPs)",
+      "bonusCap30d": "Teto de bônus por jogador em 30 dias",
+      "lossBlockAmount": "Sem bônus após perda de 24h acima de"
+    },
+    "log": {
+      "title": "Registro do piloto automático",
+      "empty": "Nada registrado ainda.",
+      "undo": "Desfazer",
+      "undone": "desfeito",
+      "autopilot": "piloto automático",
+      "owner": "dono",
+      "kind": {
+        "auto_pausa": "Auto-pausa",
+        "realocacao": "Realocação",
+        "supressao": "Supressão",
+        "orcamento": "Orçamento",
+        "configuracao": "Configuração",
+        "desfazer": "Desfeito"
+      }
+    },
+    "class": {
+      "persuadivel": "Persuadível",
+      "compraria_igual": "Compraria igual",
+      "nao_responde": "Não responde",
+      "reage_mal": "Reage mal",
+      "sem_dados": "Sem dados suficientes"
+    },
+    "band": {
+      "baixo": "valor baixo (D1-3)",
+      "medio": "valor médio (D4-7)",
+      "alto": "valor alto (D8-10)"
+    },
+    "waste": {
+      "titleA": "Bônus",
+      "titleB": "desperdiçado",
+      "subtitle": "Quanto do bônus foi para quem compraria igual. Segmentos = temperatura × faixa de valor (lucro real 90d) × país.",
+      "wasted": "Foi para quem compraria igual",
+      "wastedSub": "custo de bônus nesses segmentos",
+      "noResponse": "Sem resposta ao bônus",
+      "reactsBadly": "Reage mal",
+      "persuadable": "Bônus bem usado (persuadíveis)",
+      "persuadableSub": "lucro incremental provado",
+      "stopAll": "Parar bônus para estes segmentos ({n})",
+      "confirm": "Criar regras de supressão para {n} segmentos? Você pode desfazer.",
+      "stopped": "{n} regra(s) criada(s)",
+      "rgNote": "Jogo responsável sempre vem antes: autoexcluídos, risco de dano e perdas nunca entram.",
+      "empty": "Ainda sem dados: precisa de jogadores com bônus e controle na janela.",
+      "segment": "Segmento",
+      "class": "Classe",
+      "arms": "Tratados / controle",
+      "cost": "Custo de bônus",
+      "incremental": "Lucro incremental [intervalo]",
+      "wasteCol": "Desperdício",
+      "suppressed": "bônus parado",
+      "stopOne": "parar bônus",
+      "rules": "Regras de supressão (editáveis)",
+      "noRules": "Nenhuma regra.",
+      "everyone": "todos"
+    },
+    "fr": {
+      "game": "Jogo",
+      "creator": "criador",
+      "rounds": "Rodadas",
+      "valuePerRound": "Valor por rodada",
+      "priorityNote": "★ = jogo do criador (prioridade ligada; você pode desligar em Prova de lucro > Configurações).",
+      "expected": "Custo esperado em {game}: {cost}",
+      "formula": "rodadas × valor × RTP {rtp}% + taxa do provedor {fee}%",
+      "saving": "Economia de {amount} contra {other} ({cost})",
+      "noSaving": "{other} custa {cost}: sem economia"
+    }
+  },
+  "payout": {
+    "titleA": "RADAR DE",
+    "titleB": "SAQUE",
+    "subtitle": "Veja antes se o saldo de cada canal de pagamento vai dar conta dos saques das próximas 24 h e 7 dias.",
+    "rule": "O radar só avisa e sugere. Ele nunca segura, atrasa nem reordena saques: quem paga continua sendo a sua plataforma.",
+    "alert": {
+      "badge": "Liquidez",
+      "text": "O canal {channel} deve cruzar o piso em {hours} h. Recarga sugerida: {topup} (cobre o pior caso até a próxima janela).",
+      "route": "Canais com folga para receber saques: {names}.",
+      "ack": "Marcar como visto"
+    },
+    "stress": {
+      "title": "Cenários de estresse",
+      "hint": "Simulação apenas na tela: não altera nada nos canais nem nos saques.",
+      "promo": "+% de saques (promoção/jackpot)",
+      "offline": "Canais fora do ar (redistribui para os outros)",
+      "reset": "Limpar cenário",
+      "active": "Cenário ativo"
+    },
+    "empty": "Nenhum canal de pagamento cadastrado. Cadastre os canais da casa (PIX, e-wallet, USDT…) para ver a previsão.",
+    "defaults": "Criar canais padrão",
+    "newChannel": "Novo canal",
+    "status": {
+      "ok": "Folgado",
+      "attention": "Atenção",
+      "critical": "Crítico",
+      "noData": "Dados insuficientes",
+      "noBalance": "Informe o saldo",
+      "offline": "Fora do ar (cenário)",
+      "inactive": "Inativo"
+    },
+    "balance": "Saldo",
+    "kind": {
+      "informado": "informado",
+      "evento": "enviado pela plataforma",
+      "estimado": "estimado",
+      "sem_dado": "sem saldo"
+    },
+    "floor": "Piso de alerta",
+    "negative": "estimativa abaixo de zero: confira o saldo",
+    "insufficient": "Dados insuficientes: {days} de {min} dias de histórico. A previsão aparece quando houver {min} dias.",
+    "zeroAt": "Zera (esperado)",
+    "zeroAtP90": "Zera (pior caso, p90)",
+    "noZero": "não zera em 7 dias",
+    "inHours": "em {h} h",
+    "next24h": "Saída prevista 24 h",
+    "next7d": "Saída prevista 7 dias",
+    "suggested": "Recarga sugerida (próx. {h} h)",
+    "route": "Roteamento sugerido: {names}",
+    "pending": "Fila pendente",
+    "overLimit": "{n} saque(s) pendente(s) acima do limite por saque.",
+    "dailyLimit": "{pct}% do limite diário usado nas últimas 24 h.",
+    "topup": "Registrar recarga",
+    "setBalance": "Informar saldo",
+    "edit": "Editar",
+    "note": "Observação",
+    "amount": "Valor",
+    "save": "Salvar",
+    "saved": "Salvo.",
+    "topupHint": "Some ao saldo estimado a partir de agora. Não move dinheiro: só registra a recarga que você fez.",
+    "setBalanceHint": "O saldo informado vira o novo ponto de partida; recargas e saques pagos contam a partir de agora.",
+    "chart": {
+      "title": "{name}: saldo projetado em 7 dias",
+      "hint": "Linha = esperado (média das últimas semanas). Faixa até a linha tracejada = pior caso (p90). Linha amarela = piso.",
+      "exp": "Esperado",
+      "p90": "Pior caso (p90)",
+      "band": "Faixa",
+      "noBalance": "Informe o saldo do canal para ver o gráfico.",
+      "noData": "Sem previsão: dados insuficientes."
+    },
+    "kpi": {
+      "title": "Indicadores por canal (últimos {days} dias)",
+      "channel": "Canal",
+      "median": "Tempo mediano de pagamento",
+      "firstTry": "Sucesso na 1ª tentativa",
+      "queue": "Fila pendente",
+      "redepOnTime": "Redepositou (no prazo)",
+      "redepLate": "Redepositou (atrasado)",
+      "note": "Comparação descritiva, não causal: jogadores pagos dentro e fora do prazo (SLA de saque) que depositaram de novo em 7 dias. Entre parênteses, o número de saques."
+    },
+    "settings": {
+      "title": "Ajustes do radar",
+      "hint": "Tudo é seu para ajustar.",
+      "notify": "Avisar no painel quando o saldo cruzar o piso",
+      "alertHours": "Avisar se cruzar o piso em (horas)",
+      "alertHoursHint": "Janela do alerta.",
+      "windowHours": "Próxima janela de recarga (horas)",
+      "windowHoursHint": "Base do valor sugerido.",
+      "weeks": "Semanas da média móvel",
+      "weeksHint": "De 4 a 8.",
+      "minHistoryDays": "Histórico mínimo (dias)",
+      "minHistoryDaysHint": "Mínimo de 14.",
+      "bigwinThreshold": "Ganho grande (valor)",
+      "bigwinThresholdHint": "Ganho líquido de 2 dias que conta como grande.",
+      "bigwinFactor": "Parte do ganho grande que vira saque",
+      "bigwinFactorHint": "0 desliga o ajuste.",
+      "stressPromoPct": "Cenário padrão de promoção (%)",
+      "stressPromoPctHint": "Atalho do cenário de estresse."
+    },
+    "channel": {
+      "new": "Novo canal de pagamento",
+      "edit": "Editar canal",
+      "brand": "Casa",
+      "name": "Nome",
+      "currency": "Moeda",
+      "methods": "Métodos/gateways dos eventos",
+      "methodsHint": "Separados por vírgula, como chegam em method/gateway dos saques (ex.: pix, gcash).",
+      "country": "País",
+      "floor": "Piso de alerta",
+      "floorHint": "Saldo mínimo que você quer manter.",
+      "perLimit": "Limite por saque",
+      "dailyLimit": "Limite por dia",
+      "limitHint": "Só informativo: o radar não bloqueia saques.",
+      "balance": "Saldo atual",
+      "active": "Canal ativo",
+      "delete": "Excluir canal",
+      "confirmDelete": "Excluir o canal {name}? O histórico de saques não é apagado."
     }
   }
 }

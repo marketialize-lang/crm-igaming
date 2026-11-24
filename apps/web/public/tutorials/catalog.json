@@ -488,6 +488,196 @@
         "en": "/tutorials/license-updates/en.vtt",
         "zh-CN": "/tutorials/license-updates/zh-CN.vtt"
       }
+    },
+    {
+      "id": "real-profit",
+      "icon": "Scale",
+      "routes": [
+        "/profit",
+        "/settings?tab=costs"
+      ],
+      "title": {
+        "pt-BR": "Lucro real",
+        "en": "Real profit",
+        "zh-CN": "真实利润"
+      },
+      "summary": {
+        "pt-BR": "Quanto sobra de verdade depois de bônus, royalty, pagamentos, imposto e comissões.",
+        "en": "What is really left after bonuses, royalties, payments, tax and commissions.",
+        "zh-CN": "扣除红利、版税、支付、税费和佣金之后真正剩下的利润。"
+      },
+      "video": {
+        "pt-BR": "/tutorials/real-profit/pt-BR.mp4",
+        "en": "/tutorials/real-profit/en.mp4",
+        "zh-CN": "/tutorials/real-profit/zh-CN.mp4"
+      },
+      "captions": {
+        "pt-BR": "/tutorials/real-profit/pt-BR.vtt",
+        "en": "/tutorials/real-profit/en.vtt",
+        "zh-CN": "/tutorials/real-profit/zh-CN.vtt"
+      }
+    },
+    {
+      "id": "ai-agent",
+      "icon": "Sparkles",
+      "routes": [
+        "/settings/ai"
+      ],
+      "title": {
+        "pt-BR": "Agente de IA (sua própria chave)",
+        "en": "AI agent (your own key)",
+        "zh-CN": "AI 智能体(自有密钥)"
+      },
+      "summary": {
+        "pt-BR": "Gerente do dia, perguntas aos dados, redator e tradutor, com a sua chave e o seu limite de gasto.",
+        "en": "Daily manager, ask your data, writer and translator, using your own key and spending cap.",
+        "zh-CN": "每日经理、数据问答、文案与翻译,使用您自己的密钥和费用上限。"
+      },
+      "video": {
+        "pt-BR": "/tutorials/ai-agent/pt-BR.mp4",
+        "en": "/tutorials/ai-agent/en.mp4",
+        "zh-CN": "/tutorials/ai-agent/zh-CN.mp4"
+      },
+      "captions": {
+        "pt-BR": "/tutorials/ai-agent/pt-BR.vtt",
+        "en": "/tutorials/ai-agent/en.vtt",
+        "zh-CN": "/tutorials/ai-agent/zh-CN.vtt"
+      }
+    },
+    {
+      "id": "sms",
+      "icon": "MessageSquare",
+      "routes": [
+        "/channels"
+      ],
+      "title": {
+        "pt-BR": "SMS com o seu provedor",
+        "en": "SMS with your own provider",
+        "zh-CN": "使用自有服务商发送短信"
+      },
+      "summary": {
+        "pt-BR": "Conectar Twilio, Vonage ou HTTP próprio, ver o custo antes e respeitar PARAR.",
+        "en": "Connect Twilio, Vonage or your own HTTP gateway, see the cost first and honor STOP.",
+        "zh-CN": "接入 Twilio、Vonage 或自有 HTTP 网关,发送前查看费用并遵守退订。"
+      },
+      "video": {
+        "pt-BR": "/tutorials/sms/pt-BR.mp4",
+        "en": "/tutorials/sms/en.mp4",
+        "zh-CN": "/tutorials/sms/zh-CN.mp4"
+      },
+      "captions": {
+        "pt-BR": "/tutorials/sms/pt-BR.vtt",
+        "en": "/tutorials/sms/en.vtt",
+        "zh-CN": "/tutorials/sms/zh-CN.vtt"
+      }
+    },
+    {
+      "id": "profit-proof",
+      "icon": "ShieldCheck",
+      "routes": [
+        "/profit-proof"
+      ],
+      "title": {
+        "pt-BR": "Prova de lucro",
+        "en": "Profit proof",
+        "zh-CN": "利润验证"
+      },
+      "summary": {
+        "pt-BR": "Prove com grupo de controle quanto lucro cada automação de bônus gera; pausa sozinha as que dão prejuízo.",
+        "en": "Prove with a control group how much profit each bonus automation creates; auto-pauses the losing ones.",
+        "zh-CN": "用对照组证明每个红利自动化带来多少利润；自动暂停亏损者。"
+      },
+      "video": {
+        "pt-BR": "/tutorials/profit-proof/pt-BR.mp4",
+        "en": "/tutorials/profit-proof/en.mp4",
+        "zh-CN": "/tutorials/profit-proof/zh-CN.mp4"
+      },
+      "captions": {
+        "pt-BR": "/tutorials/profit-proof/pt-BR.vtt",
+        "en": "/tutorials/profit-proof/en.vtt",
+        "zh-CN": "/tutorials/profit-proof/zh-CN.vtt"
+      }
+    },
+    {
+      "id": "wasted-bonus",
+      "icon": "Ban",
+      "routes": [
+        "/wasted-bonus"
+      ],
+      "title": {
+        "pt-BR": "Bônus desperdiçado",
+        "en": "Wasted bonus",
+        "zh-CN": "浪费红利"
+      },
+      "summary": {
+        "pt-BR": "Veja em dinheiro quanto bônus foi para quem compraria igual e pare por segmento.",
+        "en": "See in money how much bonus went to people who would buy anyway, and stop it by segment.",
+        "zh-CN": "以金额查看有多少红利发给了本来就会消费的人，并按细分停发。"
+      },
+      "video": {
+        "pt-BR": "/tutorials/wasted-bonus/pt-BR.mp4",
+        "en": "/tutorials/wasted-bonus/en.mp4",
+        "zh-CN": "/tutorials/wasted-bonus/zh-CN.mp4"
+      },
+      "captions": {
+        "pt-BR": "/tutorials/wasted-bonus/pt-BR.vtt",
+        "en": "/tutorials/wasted-bonus/en.vtt",
+        "zh-CN": "/tutorials/wasted-bonus/zh-CN.vtt"
+      }
+    },
+    {
+      "id": "free-rounds",
+      "icon": "Gift",
+      "routes": [
+        "/bonuses"
+      ],
+      "title": {
+        "pt-BR": "Rodadas grátis em jogos do criador",
+        "en": "Free rounds on creator games",
+        "zh-CN": "创作者游戏免费轮次"
+      },
+      "summary": {
+        "pt-BR": "Custo esperado e economia de usar jogo do criador; entrega assinada à plataforma da casa.",
+        "en": "Expected cost and savings of using a creator game; signed delivery to the brand platform.",
+        "zh-CN": "预期成本及使用创作者游戏的节省；向站点平台签名投递。"
+      },
+      "video": {
+        "pt-BR": "/tutorials/free-rounds/pt-BR.mp4",
+        "en": "/tutorials/free-rounds/en.mp4",
+        "zh-CN": "/tutorials/free-rounds/zh-CN.mp4"
+      },
+      "captions": {
+        "pt-BR": "/tutorials/free-rounds/pt-BR.vtt",
+        "en": "/tutorials/free-rounds/en.vtt",
+        "zh-CN": "/tutorials/free-rounds/zh-CN.vtt"
+      }
+    },
+    {
+      "id": "withdrawal-radar",
+      "icon": "Droplets",
+      "routes": [
+        "/withdrawal-radar"
+      ],
+      "title": {
+        "pt-BR": "Radar de saque: liquidez dos canais de pagamento",
+        "en": "Withdrawal radar: payment channel liquidity",
+        "zh-CN": "提款流动性雷达:支付通道余额"
+      },
+      "summary": {
+        "pt-BR": "Preveja quando o saldo de cada canal vai acabar e quanto recarregar, sem mexer nos saques.",
+        "en": "Forecast when each channel's balance runs out and how much to top up, without touching withdrawals.",
+        "zh-CN": "预测各通道余额何时耗尽、应充值多少,且不触碰任何提款。"
+      },
+      "video": {
+        "pt-BR": "/tutorials/withdrawal-radar/pt-BR.mp4",
+        "en": "/tutorials/withdrawal-radar/en.mp4",
+        "zh-CN": "/tutorials/withdrawal-radar/zh-CN.mp4"
+      },
+      "captions": {
+        "pt-BR": "/tutorials/withdrawal-radar/pt-BR.vtt",
+        "en": "/tutorials/withdrawal-radar/en.vtt",
+        "zh-CN": "/tutorials/withdrawal-radar/zh-CN.vtt"
+      }
     }
   ]
 }

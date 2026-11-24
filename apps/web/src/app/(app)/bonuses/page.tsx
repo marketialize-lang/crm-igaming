@@ -8,9 +8,10 @@ import { useApp } from "@/components/providers";
 import { CopyButton, Modal, PageTitle, Skeleton, Toggle } from "@/components/ui";
 import { Field, Pill, QueryError, ReadOnlyNote, Stat, useBrandFilter } from "@/components/p2";
 import { dateTime, money, num, percent } from "@/lib/format";
+import { FreeRoundsFields } from "@/components/uplift";
 import { cn } from "@/lib/cn";
 
-const TYPES: Bonus["type"][] = ["deposit", "cashback", "free_spins", "free_bet", "other"];
+const TYPES: Bonus["type"][] = ["deposit", "cashback", "free_spins", "free_bet", "other", "free_rounds"];
 
 export default function BonusesPage() {
   const t = useTranslations("bonus");
@@ -130,6 +131,7 @@ function BonusEditor({ bonus, defaultBrand, onClose }: { bonus: Bonus | null; de
     validUntil: bonus?.validUntil ? bonus.validUntil.slice(0, 10) : "",
     rules: bonus?.rules ?? "",
     active: bonus?.active ?? true,
+    fr: { gameId: bonus?.freeRounds?.gameId ?? "", rounds: String(bonus?.freeRounds?.rounds ?? 20), valuePerRound: bonus?.freeRounds?.valuePerRound ?? "0.5" },
   });
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
@@ -144,7 +146,8 @@ function BonusEditor({ bonus, defaultBrand, onClose }: { bonus: Bonus | null; de
         brandId: f.brandId,
         name: f.name.trim(),
         type: f.type,
-        value: f.value.trim(),
+        value: f.type === "free_rounds" ? `${f.fr.rounds} x ${f.fr.valuePerRound}` : f.value.trim(),
+        freeRounds: f.type === "free_rounds" ? { gameId: f.fr.gameId, rounds: Number(f.fr.rounds), valuePerRound: f.fr.valuePerRound } : null,
         code: f.code.trim().toUpperCase(),
         validUntil: f.validUntil ? new Date(`${f.validUntil}T23:59:59`).toISOString() : null,
         rules: f.rules.trim(),
@@ -184,9 +187,10 @@ function BonusEditor({ bonus, defaultBrand, onClose }: { bonus: Bonus | null; de
           <Field label={t("name")} className="sm:col-span-2">
             <input className="input" value={f.name} onChange={(e) => setF({ ...f, name: e.target.value })} required maxLength={120} placeholder={t("namePh")} />
           </Field>
-          <Field label={t("value")} hint={t("valueHint")}>
+          {f.type === "free_rounds" && <FreeRoundsFields value={f.fr} onChange={(fr) => setF({ ...f, fr })} />}
+          {f.type !== "free_rounds" && <Field label={t("value")} hint={t("valueHint")}>
             <input className="input" value={f.value} onChange={(e) => setF({ ...f, value: e.target.value })} required maxLength={200} placeholder="100%" />
-          </Field>
+          </Field>}
           <Field label={t("code")} hint={t("codeHint")}>
             <input className="input font-mono uppercase" value={f.code} onChange={(e) => setF({ ...f, code: e.target.value })} maxLength={64} placeholder="BEMVINDO" />
           </Field>

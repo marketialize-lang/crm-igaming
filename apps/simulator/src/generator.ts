@@ -352,6 +352,7 @@ export function generate(opts: SimOptions): SimResult {
             currency,
             category: rng.chance(0.75) ? favoriteCategory : rng.pick(CATEGORIES),
             game_id: `game-${rng.int(1, 40)}`,
+            provider: GAME_CATALOG[rng.int(0, GAME_CATALOG.length - 1)]!.provider,
           });
         }
       }
@@ -374,12 +375,14 @@ export function generate(opts: SimOptions): SimResult {
       const cats = [favoriteCategory, rng.pick(CATEGORIES)];
       const split = rng.float(0.6, 0.9);
       const catStake = [stakeUsd * split, stakeUsd * (1 - split)];
+      const byGame = buildByGame(playerId, date, stakeUsd, payoutUsd, country, currency);
       push(
         reportAt,
         playerId,
         "resumo_apostas",
         {
           date,
+          by_game: byGame,
           bets_count: rng.int(5, 60) * times.length,
           stake: usdToLocal(stakeUsd, country, currency),
           payout: usdToLocal(payoutUsd, country, currency),
@@ -404,6 +407,48 @@ export function generate(opts: SimOptions): SimResult {
     players,
     events,
   };
+}
+
+/** Catalogo de jogos do simulador (v1.1 do contrato): varios provedores, incluindo os jogos do criador do CAIYUAN (royalty 0). */
+export const GAME_CATALOG = [
+  { game_id: "pg-fortune-tiger", provider: "pgsoft", weight: 30 },
+  { game_id: "pg-fortune-ox", provider: "pgsoft", weight: 12 },
+  { game_id: "pp-gates-olympus", provider: "pragmatic", weight: 22 },
+  { game_id: "pp-sweet-bonanza", provider: "pragmatic", weight: 14 },
+  { game_id: "evo-lightning-roulette", provider: "evolution", weight: 10 },
+  { game_id: "cy-crash-dragon", provider: "caiyuan-originals", weight: 8 },
+  { game_id: "cy-lucky-koi", provider: "caiyuan-originals", weight: 4 },
+] as const;
+
+/** Hash deterministico (nao consome o gerador aleatorio: nao altera as sequencias ja existentes). */
+function hash32(s: string): number {
+  let h = 2166136261;
+  for (let i = 0; i < s.length; i++) h = Math.imul(h ^ s.charCodeAt(i), 16777619);
+  return h >>> 0;
+}
+
+/** by_game do resumo diario: 2 a 4 jogos de provedores variados; os pesos somam o stake total. */
+export function buildByGame(playerId: string, date: string, stakeUsd: number, payoutUsd: number, country: CountryProfile, currency: string) {
+  const h = hash32(`${playerId}|${date}`);
+  const n = 2 + (h % 3);
+  const picks: (typeof GAME_CATALOG)[number][] = [];
+  for (let i = 0; i < n; i++) {
+    const g = GAME_CATALOG[hash32(`${playerId}|${date}|${i}`) % GAME_CATALOG.length]!;
+    if (!picks.includes(g)) picks.push(g);
+  }
+  const total = picks.reduce((a, g) => a + g.weight, 0);
+  return picks.map((g, i) => {
+    const share = g.weight / total;
+    const st = stakeUsd * share;
+    const adj = 0.9 + ((hash32(`${playerId}|${date}|p${i}`) % 21) / 100); // 0.90..1.10
+    return {
+      game_id: g.game_id,
+      provider: g.provider,
+      stake: usdToLocal(st, country, currency),
+      payout: usdToLocal(payoutUsd * share * adj, country, currency),
+      bets_count: 3 + (hash32(`${playerId}|${date}|b${i}`) % 30),
+    };
+  });
 }
 
 /** Remove campos internos antes do envio. */

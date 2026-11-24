@@ -13,6 +13,7 @@ import { money, num, percent, duration, dateShort } from "@/lib/format";
 import { cn } from "@/lib/cn";
 import { LiveFeed } from "@/components/live-feed";
 import { HelpButton } from "@/components/help-button";
+import { AskDataBox, ManagerPanel } from "@/components/ai";
 
 export default function DashboardPage() {
   const t = useTranslations("dashboard");
@@ -44,6 +45,11 @@ export default function DashboardPage() {
           {t("live")} · {t("baseCurrency", { cur })}
           <HelpButton />
         </div>
+      </div>
+
+      <div className="grid gap-4 xl:grid-cols-2">
+        <ManagerPanel />
+        <AskDataBox />
       </div>
 
       {!d ? (

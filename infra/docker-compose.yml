@@ -36,6 +36,9 @@ x-api-env: &api-env
   SESSION_SECRET: ${SESSION_SECRET:?}
   PUBLIC_BASE_URL: ${PUBLIC_BASE_URL:-http://localhost:8080}
   BASE_CURRENCY: ${BASE_CURRENCY:-USD}
+  SUPPORT_WHATSAPP: ${SUPPORT_WHATSAPP:-}
+  SUPPORT_TELEGRAM: ${SUPPORT_TELEGRAM:-}
+  SUPPORT_EMAIL: ${SUPPORT_EMAIL:-}
   TRUST_PROXY: "loopback, linklocal, uniquelocal"
   TZ: UTC
   # Licenca da instalacao do cliente (alternativa ao envio pelo painel). Vazio = enviar pelo painel.

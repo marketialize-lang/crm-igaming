@@ -7,7 +7,9 @@ import { AuditService } from "../audit/audit.service.js";
 import { BrandsService, type BrandSettingsExt } from "../brands/brands.service.js";
 import { CurrentUser, RequirePermission } from "../auth/permissions.js";
 import { ROLE_PERMISSIONS } from "../auth/permissions.js";
-import { badRequest, iso, notFound, parseBody } from "../common/http.js";
+import { ApiException, badRequest, iso, notFound, parseBody } from "../common/http.js";
+import { SmsService } from "../channels/sms/sms.service.js";
+import { estimateSms } from "../channels/sms/cost.js";
 import { now as clockNow } from "../common/clock.js";
 import { buildWhere } from "../players/players.service.js";
 import { OutboundService } from "./outbound.service.js";
@@ -17,6 +19,8 @@ import { smartSchema } from "./smart.js";
 import { CostService } from "../whatsapp/cost.service.js";
 import { BM_DEFAULT_PER_SECOND, BM_MESSAGE_TTL_MINUTES, BmCampaignsService, campaignBmSchema, priceFor } from "./bm-campaigns.service.js";
 import { bmTemplateView } from "../whatsapp/bm.service.js";
+import { pickVariant } from "../uplift/stats.js";
+import { loadUpliftSettings } from "../uplift/holdout.js";
 
 const UUID = /^[0-9a-f-]{36}$/i;
 
@@ -91,7 +95,7 @@ function systemUser(tenantId: string): SessionUser {
 export class CampaignsService {
   private readonly log = new Logger("Campaigns");
 
-  constructor(private readonly db: DbService, private readonly audit: AuditService, private readonly brands: BrandsService, private readonly outbound: OutboundService, private readonly bmc: BmCampaignsService, private readonly costs: CostService, private readonly channels: ChannelsService) {}
+  constructor(private readonly db: DbService, private readonly audit: AuditService, private readonly brands: BrandsService, private readonly outbound: OutboundService, private readonly bmc: BmCampaignsService, private readonly costs: CostService, private readonly channels: ChannelsService, private readonly sms: SmsService) {}
 
   private where(user: SessionUser, brandId: string, f: z.infer<typeof campaignFiltersSchema>, extra: SQL[] = []): SQL {
     const now = clockNow();
@@ -102,6 +106,24 @@ export class CampaignsService {
     if (f.daysSinceLastDepositMax !== undefined) conds.push(sql`p.last_deposit_at >= ${new Date(now.getTime() - f.daysSinceLastDepositMax * 86_400_000)}`);
     const pf: PlayerFilters = { ...f, brandId } as PlayerFilters;
     return buildWhere(user, pf, conds);
+  }
+
+  /** A campanha pode gastar com SMS (canal na lista e sem "somente gratis")? Exige estimativa de custo em dia, como a BM. */
+  private smsPaid(msg: Record<string, any> | null | undefined): boolean {
+    return !!msg?.channels?.includes("sms") && !msg.freeOnly;
+  }
+
+  /** Teto do custo de SMS: elegiveis (opt-in de SMS, celular, sem opt-out/lista) por pais x segmentos x preco da tabela do dono. */
+  private async smsEstimate(tx: Tx, user: SessionUser, c: Row) {
+    const msg = c.message as Record<string, any>;
+    const eligible = await rows(tx, sql`
+      select p.country, count(*)::int as n from players p ${this.where(user, c.brand_id, c.filters, [
+        sql`abs(hashtext(${c.id}::text || p.id::text)) % 100 >= ${c.control_pct}`, sql`p.phone_hash is not null`, sql`coalesce((p.marketing_consent->>'sms')::boolean, false)`,
+        sql`not p.self_excluded`, sql`not (coalesce(p.rg_hold_until > now(), false) or p.rg_level >= 3)`,
+        sql`not exists (select 1 from sms_blocklist b where b.brand_id = p.brand_id and b.phone_hash = p.phone_hash)`,
+        sql`not exists (select 1 from channel_opt_outs o where o.player_id = p.id and o.channel = 'sms')`,
+      ])} group by 1 order by 2 desc`);
+    return { ...estimateSms({ texts: (msg.channelBody ?? msg.body ?? {}) as Record<string, string>, recipients: eligible.map((e) => ({ country: e.country ?? null, n: e.n as number })), rates: await this.sms.rates(tx, c.brand_id) }), generatedAt: clockNow().toISOString() };
   }
 
   private async load(tx: Tx, user: SessionUser, id: string): Promise<Row> {
@@ -150,7 +172,7 @@ export class CampaignsService {
       const r = await one(tx, sql`
         insert into campaigns (tenant_id, brand_id, name, status, filters, message, control_pct, scheduled_for, created_by, bm_id, bm_account_ids, bm_template_id, max_per_second, smart)
         values (${user.tenantId}, ${brandId}, ${b.name}, 'rascunho', ${JSON.stringify(b.filters)}::jsonb, ${JSON.stringify(message)}::jsonb,
-                ${b.controlPct}, ${b.scheduledFor ?? null}, ${user.id}, ${b.bm?.bmId ?? null}, ${arr(b.bm?.accountIds ?? [])}::uuid[], ${b.bm?.templateId ?? null}, ${b.bm?.maxPerSecond ?? null}, ${JSON.stringify(b.smart ?? {})}::jsonb)
+                ${Math.max(b.controlPct, (await loadUpliftSettings(tx, user.tenantId)).minControlPct)}, ${b.scheduledFor ?? null}, ${user.id}, ${b.bm?.bmId ?? null}, ${arr(b.bm?.accountIds ?? [])}::uuid[], ${b.bm?.templateId ?? null}, ${b.bm?.maxPerSecond ?? null}, ${JSON.stringify(b.smart ?? {})}::jsonb)
         returning *`);
       await this.audit.log(tx, user.tenantId, user, "campaign.create", { type: "campaign", id: r!.id }, { brandId, name: b.name });
       return view(r!);
@@ -171,7 +193,7 @@ export class CampaignsService {
       // Mudou publico, modelo, numeros ou ritmo: a estimativa de custo antiga deixa de valer.
       const r = await one(tx, sql`
         update campaigns set name = ${b.name ?? c.name}, filters = ${JSON.stringify(b.filters ?? c.filters)}::jsonb,
-               message = ${JSON.stringify(message)}::jsonb, control_pct = ${b.controlPct ?? c.control_pct},
+               message = ${JSON.stringify(message)}::jsonb, control_pct = ${b.controlPct === undefined ? c.control_pct : Math.max(b.controlPct, (await loadUpliftSettings(tx, user.tenantId)).minControlPct)},
                scheduled_for = ${b.scheduledFor !== undefined ? b.scheduledFor : c.scheduled_for},
                bm_account_ids = ${arr(bmNow?.accountIds ?? [])}::uuid[], bm_template_id = ${bmNow?.templateId ?? null}, max_per_second = ${bmNow?.maxPerSecond ?? null},
                smart = ${JSON.stringify(b.smart ?? c.smart ?? {})}::jsonb, estimate = null, estimated_at = null
@@ -205,6 +227,11 @@ export class CampaignsService {
     const c = await this.db.withTenant(user.tenantId, async (tx) => {
       const c = await this.load(tx, user, id);
       if (c.status !== "rascunho" && c.status !== "agendada") throw badRequest("campanha ja enviada ou cancelada");
+      if (this.smsPaid(c.message)) {
+        const sm = c.estimate?.sms;
+        if (!sm || !c.estimated_at) throw new ApiException(409, "estimate_required", "calcule a estimativa de custo (inclui SMS) antes de disparar (POST campaigns/:id/estimate)");
+        if ((sm.missingRates ?? []).length) throw new ApiException(409, "price_table_missing", `tabela de precos de SMS sem valor para: ${(sm.missingRates as string[]).join(", ")}`);
+      }
       if (c.bm_id) await this.bmc.assertReadyToSend(tx, c);
       if (c.scheduled_for && new Date(c.scheduled_for).getTime() > clockNow().getTime()) {
         const r = await one(tx, sql`update campaigns set status = 'agendada' where id = ${id} returning *`);
@@ -223,6 +250,11 @@ export class CampaignsService {
 
   private async execute(user: SessionUser, id: string): Promise<{ recipients: number; queued: number; suppressed: number }> {
     const out = { recipients: 0, queued: 0, suppressed: 0 };
+    // Motor 2: toda campanha tem controle (minimo da casa, padrao 2%), mesmo as criadas antes do ajuste.
+    await this.db.withTenant(user.tenantId, async (tx) => {
+      const min = (await loadUpliftSettings(tx, user.tenantId)).minControlPct;
+      await tx.execute(sql`update campaigns set control_pct = ceil(${min}::numeric) where id = ${id} and control_pct < ${min}`);
+    });
     const c = await this.db.withTenant(user.tenantId, (tx) => one(tx, sql`select * from campaigns where id = ${id}`));
     const now = clockNow();
     const bm = c!.bm_id ? await this.db.withTenant(user.tenantId, (tx) => this.bmc.resolveRefs(tx, c!.brand_id, { bmId: c!.bm_id, accountIds: c!.bm_account_ids, templateId: c!.bm_template_id, maxPerSecond: c!.max_per_second ?? BM_DEFAULT_PER_SECOND })) : null;
@@ -240,6 +272,11 @@ export class CampaignsService {
             insert into campaign_recipients (tenant_id, campaign_id, player_id, grp) values (${user.tenantId}, ${id}, ${p.id}, ${grp})
             on conflict do nothing returning player_id`);
           out.recipients++;
+          // Motor 2: o controle da campanha tambem entra na medicao de lucro incremental (mesmo braco "controle" das reguas).
+          if (ins && grp === "controle") await tx.execute(sql`
+            insert into automation_assignments (tenant_id, brand_id, automation_kind, automation_id, player_id, grp, assigned_on, temperature, country)
+            select ${user.tenantId}, ${c!.brand_id}, 'campaign', ${id}, ${p.id}, 'controle', ${now}::date, temperature, coalesce(country, '') from players where id = ${p.id}
+            on conflict do nothing`);
           if (!ins || grp === "controle") continue;
           // "So marketing com retorno esperado": mensagem paga a quem nao compensa e suprimida (registrada, com o custo evitado).
           let gate: Awaited<ReturnType<CostService["returnGate"]>> | null = null;
@@ -251,6 +288,10 @@ export class CampaignsService {
             });
           }
           const msg = c!.message as Record<string, any>;
+          // Motor 2: variantes de oferta da campanha (Thompson sampling): o jogador recebe a variante sorteada por hash estavel contra os pesos atuais.
+          const vs = await rows(tx, sql`select id, bonus_id, weight::float8 as weight from offer_variants where campaign_id = ${id} and active order by id`);
+          const vid = vs.length ? pickVariant(vs.map((v) => ({ id: v.id as string, weight: v.weight as number })), id, p.id) : null;
+          const bonusId: string | null = (vid ? vs.find((v) => v.id === vid)!.bonus_id : msg.bonusId) ?? null;
           const wa = {
             ...(gate?.block ? { extraSuppression: "sem_retorno_esperado" as const } : {}),
             templateId: bm ? null : msg.templateId ?? null,
@@ -261,11 +302,11 @@ export class CampaignsService {
             ? await this.channels.queueMulti(tx, {
                 tenantId: user.tenantId, brandId: c!.brand_id, settings, playerId: p.id, channels: msg.channels, freeOnly: msg.freeOnly,
                 body: (bm ? msg.channelBody : msg.channelBody ?? msg.body) ?? {}, subject: msg.subject, emailTemplateId: msg.emailTemplateId ?? null,
-                bonusId: msg.bonusId ?? null, linkUrl: msg.linkUrl ?? null, sourceType: "campaign", sourceId: id, campaignId: id,
+                bonusId, linkUrl: msg.linkUrl ?? null, sourceType: "campaign", sourceId: id, campaignId: id,
                 category: bm ? bm.category : "marketing", deferrable: true, now, wa,
               })
             : await this.outbound.queueMessage(tx, {
-                tenantId: user.tenantId, brandId: c!.brand_id, settings, playerId: p.id, body: msg.body, bonusId: msg.bonusId ?? null,
+                tenantId: user.tenantId, brandId: c!.brand_id, settings, playerId: p.id, body: msg.body, bonusId,
                 linkUrl: msg.linkUrl ?? null, sourceType: "campaign", sourceId: id, campaignId: id, category: bm ? bm.category : "marketing", deferrable: true, now, ...wa,
                 templateId: wa.templateId,
               });
@@ -298,8 +339,15 @@ export class CampaignsService {
   estimate(user: SessionUser, id: string) {
     return this.db.withTenant(user.tenantId, async (tx) => {
       const c = await this.load(tx, user, id);
-      if (!c.bm_id) throw badRequest("a estimativa de custo e para campanhas de BM");
+      if (!c.bm_id && !this.smsPaid(c.message)) throw badRequest("a estimativa de custo e para campanhas de BM ou com o canal SMS");
       if (c.status !== "rascunho" && c.status !== "agendada") throw badRequest("campanha ja iniciada");
+      if (!c.bm_id) {
+        const sms = await this.smsEstimate(tx, user, c);
+        const est = { kind: "sms", sms, generatedAt: sms.generatedAt };
+        const r = await one(tx, sql`update campaigns set estimate = ${JSON.stringify(est)}::jsonb, estimated_at = ${clockNow()} where id = ${id} returning *`);
+        await this.audit.log(tx, user.tenantId, user, "campaign.estimate", { type: "campaign", id }, { channel: "sms", billable: sms.billable, totals: sms.totals, missing: sms.missingRates.length });
+        return { ...est, campaign: view(r!), template: null };
+      }
       const refs = await this.bmc.resolveRefs(tx, c.brand_id, { bmId: c.bm_id, accountIds: c.bm_account_ids, templateId: c.bm_template_id, maxPerSecond: c.max_per_second ?? BM_DEFAULT_PER_SECOND });
       const base = this.where(user, c.brand_id, c.filters);
       const total = await one(tx, sql`
@@ -331,6 +379,7 @@ export class CampaignsService {
           daysNeeded: perDay > 0 ? Math.max(1, Math.ceil(billable / perDay)) : null, minutesAtCeiling: Math.ceil(billable / mps / 60),
         },
         generatedAt: clockNow().toISOString(),
+        ...(this.smsPaid(c.message) ? { sms: await this.smsEstimate(tx, user, c) } : {}),
       };
       const r = await one(tx, sql`update campaigns set estimate = ${JSON.stringify(est)}::jsonb, estimated_at = ${clockNow()} where id = ${id} returning *`);
       await this.audit.log(tx, user.tenantId, user, "campaign.estimate", { type: "campaign", id }, { billable, total: costTotal, missing: missingRates.length });

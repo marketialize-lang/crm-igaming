@@ -27,13 +27,19 @@ import { CommissionService } from "./influencers/commission.service.js";
 import { CapiBusService } from "./meta/capi-bus.service.js";
 import { PixelService } from "./meta/pixel.service.js";
 import { MoneyService } from "./money/money.service.js";
+import { ProfitService } from "./profit/profit.service.js";
+import { LiquidityService } from "./liquidity/liquidity.service.js";
+import { UpliftService } from "./uplift/uplift.service.js";
+import { OutboundActionsService } from "./uplift/actions.service.js";
+import { CostsService } from "./profit/costs.service.js";
 import { DailyQueueService } from "./money/daily-queue.service.js";
 import { TeamCommissionService } from "./money/team-commission.service.js";
 import { ReportsService } from "./money/reports.service.js";
 import { ChannelsService } from "./channels/channels.service.js";
+import { SmsService } from "./channels/sms/sms.service.js";
 
 /** Modulo do processo worker: so filas e agendador (sem HTTP nem WebSocket). */
 @Module({
-  providers: [DbService, CryptoService, AuditService, BrandsService, StatsService, ProcessorService, QueueService, RealtimeService, PlayersService, SecurityService, LinksService, OutboundService, LicenseService, WaBusService, WaEventsService, WaService, BmService, BmCampaignsService, CostService, WalletService, FreeWindowsService, JourneysService, TeamsService, CampaignsService, CommissionService, CapiBusService, PixelService, MoneyService, DailyQueueService, TeamCommissionService, ReportsService, ChannelsService],
+  providers: [DbService, CryptoService, AuditService, BrandsService, StatsService, ProcessorService, QueueService, RealtimeService, PlayersService, SecurityService, LinksService, OutboundService, LicenseService, WaBusService, WaEventsService, WaService, BmService, BmCampaignsService, CostService, WalletService, FreeWindowsService, JourneysService, TeamsService, CampaignsService, CommissionService, CapiBusService, PixelService, MoneyService, ProfitService, LiquidityService, UpliftService, OutboundActionsService, CostsService, DailyQueueService, TeamCommissionService, ReportsService, ChannelsService, SmsService],
 })
 export class WorkerModule {}

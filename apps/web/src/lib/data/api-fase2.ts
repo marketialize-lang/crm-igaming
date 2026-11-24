@@ -23,6 +23,7 @@ import {
   type UserLite,
   type WaAccount,
 } from "./types";
+import { SmsEstimatePending, type SmsEstimate } from "./channels";
 
 type F2 = Pick<
   DataSource,
@@ -95,9 +96,9 @@ function toTemplate(t: ApiTemplate): MessageTemplate {
 }
 
 // ---------------------------------------------------------------- bonus
-const BONUS_TYPE_IN: Record<string, Bonus["type"]> = { deposito: "deposit", cashback: "cashback", free_spins: "free_spins", aposta_gratis: "free_bet", outro: "other" };
-const BONUS_TYPE_OUT: Record<Bonus["type"], string> = { deposit: "deposito", cashback: "cashback", free_spins: "free_spins", free_bet: "aposta_gratis", other: "outro" };
-interface BonusView { id: string; brandId: string; name: string; type: string; value: string; code: string | null; validUntil: string | null; rulesText: string | null; active: boolean }
+const BONUS_TYPE_IN: Record<string, Bonus["type"]> = { deposito: "deposit", cashback: "cashback", free_spins: "free_spins", aposta_gratis: "free_bet", outro: "other", rodadas_gratis: "free_rounds" };
+const BONUS_TYPE_OUT: Record<Bonus["type"], string> = { deposit: "deposito", cashback: "cashback", free_spins: "free_spins", free_bet: "aposta_gratis", other: "outro", free_rounds: "rodadas_gratis" };
+interface BonusView { id: string; brandId: string; name: string; type: string; value: string; code: string | null; validUntil: string | null; rulesText: string | null; active: boolean; freeRounds?: { gameId: string; rounds: number; valuePerRound: string } | null }
 interface BonusReport { bonusId: string; offered: number; depositors: number; depositedBase: string }
 async function brandBonuses(brandId: string): Promise<Bonus[]> {
   const [list, report] = await Promise.all([
@@ -107,12 +108,12 @@ async function brandBonuses(brandId: string): Promise<Bonus[]> {
   return list.map((b) => {
     const r = report.find((x) => x.bonusId === b.id);
     return {
-      id: b.id, brandId: b.brandId, name: b.name, type: BONUS_TYPE_IN[b.type] ?? "other", value: b.value, code: b.code ?? "", validUntil: b.validUntil, rules: b.rulesText ?? "", active: b.active,
+      id: b.id, brandId: b.brandId, name: b.name, type: BONUS_TYPE_IN[b.type] ?? "other", value: b.value, code: b.code ?? "", validUntil: b.validUntil, rules: b.rulesText ?? "", active: b.active, freeRounds: b.freeRounds ?? null,
       stats: { offered: r?.offered ?? 0, depositedAfter: r?.depositors ?? 0, revenueBase: r?.depositedBase ?? "0" },
     };
   });
 }
-const bonusBody = (b: Omit<Bonus, "id" | "stats">) => ({ name: b.name, type: BONUS_TYPE_OUT[b.type], value: b.value, code: b.code || null, validUntil: b.validUntil, rulesText: b.rules || null, active: b.active });
+const bonusBody = (b: Omit<Bonus, "id" | "stats">) => ({ name: b.name, type: BONUS_TYPE_OUT[b.type], value: b.value, code: b.code || null, validUntil: b.validUntil, rulesText: b.rules || null, active: b.active, ...(b.type === "free_rounds" ? { freeRounds: b.freeRounds ?? null } : {}) });
 
 // ---------------------------------------------------------------- reguas
 const J_STATUS: Record<string, Journey["status"]> = { ativa: "active", pausada: "paused", rascunho: "draft", arquivada: "archived" };
@@ -296,6 +297,11 @@ export const fase2Api: F2 = {
       scheduledFor: input.scheduledAt,
       ...(input.smart ? { smart: input.smart } : {}),
     });
+    // SMS pago: estimativa de custo antes de enviar (a pagina mostra e pede confirmacao; o servidor tambem exige).
+    if (input.multi?.channels?.includes("sms") && !input.multi.freeOnly) {
+      const est = await req<{ sms: SmsEstimate }>("POST", `/campaigns/${c.id}/estimate`);
+      throw new SmsEstimatePending(c.id, est.sms);
+    }
     const sent = await req<ApiCampaign>("POST", `/campaigns/${c.id}/send`);
     return toCampaign(sent);
   },

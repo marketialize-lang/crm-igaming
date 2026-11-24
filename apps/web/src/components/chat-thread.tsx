@@ -6,6 +6,7 @@ import { Bot, Check, CheckCheck, Clock, Lock, LogOut, SendHorizontal } from "luc
 import { MANDATORY_OPT_OUT_KEYWORDS } from "@crm/shared/browser";
 import { ds, ApiRequestError, type Conversation, type ConversationMessage } from "@/lib/data";
 import { useApp } from "./providers";
+import { TranslateComposer, TranslateIncoming } from "./ai";
 import { dateTime } from "@/lib/format";
 import { cn } from "@/lib/cn";
 
@@ -82,6 +83,7 @@ export function ChatThread({ conversation, className }: { conversation: Conversa
             <SendHorizontal size={16} />
           </button>
         </form>
+        {canSend && <TranslateComposer text={text} onTranslated={setText} />}
         {open && conversation.windowOpenUntil && (
           <p className="mt-1.5 flex items-center gap-1 text-[10px] text-muted">
             <Clock size={11} /> {t("windowUntil", { at: dateTime(conversation.windowOpenUntil, locale) })}
@@ -102,6 +104,7 @@ function Bubble({ m, locale }: { m: ConversationMessage; locale: Parameters<type
       <div className={cn("max-w-[80%] rounded-2xl px-3 py-2 text-sm", out ? "rounded-br-sm bg-[#005c4b] text-white" : "rounded-bl-sm bg-panel2")}>
         {/* texto do jogador sempre como texto (nunca HTML) */}
         <p className="whitespace-pre-line break-words">{m.text}</p>
+        {!out && m.text.trim().length > 1 && <TranslateIncoming text={m.text} />}
         <div className={cn("mt-1 flex items-center justify-end gap-1 text-[10px]", out ? "text-white/60" : "text-muted")}>
           {m.auto && (
             <span className="inline-flex items-center gap-0.5">

@@ -175,6 +175,8 @@ export interface PlayerDetail extends PlayerCard {
   marketingConsent: { whatsapp?: boolean; email?: boolean; sms?: boolean; ads?: boolean };
   timeline: TimelineItem[];
   temperatureHistory: { at: string; temperature: Temperature }[];
+  /** Motor 1 (so com permissao profit.read): lucro real do jogador na moeda base. */
+  profit?: { currency: string | null; net30d: string; ggr30d: string; royalty30d: string; netTotal: string; days: number };
 }
 
 export interface DashboardSummary {

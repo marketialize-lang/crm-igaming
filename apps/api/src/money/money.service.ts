@@ -56,6 +56,7 @@ export function alertCode(a: Row): { code: string; params: Record<string, string
     case "gateway_caiu": return { code: "gateway_down", params: { gateway: d.gateway ?? "" } };
     case "queda_aprovacao": return { code: "approval_drop", params: { gateway: d.gateway ?? "", rate: Math.round((d.approvalRate ?? 0) * 1000) / 10, expected: Math.round((d.sameHour7d ?? 0) * 1000) / 10 } };
     case "saque_vip": return { code: "vip_withdrawal_late", params: { hours: d.hours ?? 0 } };
+    case "liquidez_saque": return { code: "payout_liquidity", params: { channel: d.channel ?? "", hours: d.hours ?? 0, currency: d.currency ?? "", suggested: d.suggestedTopup ?? 0 } };
     case "saque_sla": return { code: "withdrawal_sla", params: { hours: d.hours ?? 0 } };
     case "bonus_prejuizo": return { code: "bonus_loss", params: { bonus: a.bonus_name ?? "", grants: d.grants ?? 0, returnMultiple: d.returnMultiple ?? 0 } };
     case "cacador_bonus": return { code: "bonus_hunter", params: {} };

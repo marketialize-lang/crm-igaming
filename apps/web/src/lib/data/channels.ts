@@ -4,7 +4,7 @@ import { req, qs } from "./http";
 import type { LangText } from "./types";
 
 /** Ordem de preferencia padrao; a lista de um passo/campanha define a ordem real. */
-export const CHANNELS = ["webpush", "email", "popup", "whatsapp"] as const;
+export const CHANNELS = ["webpush", "email", "popup", "sms", "whatsapp"] as const;
 export type Channel = (typeof CHANNELS)[number];
 export const FREE_CHANNELS = ["webpush", "email", "popup"] as const;
 
@@ -30,8 +30,40 @@ export interface EmailConfig {
   instanceSmtpAvailable: boolean;
   usable: boolean;
 }
+export interface SmsConfigView {
+  enabled: boolean;
+  provider: "twilio" | "vonage" | "http";
+  senderId: string;
+  usable: boolean;
+  twilio: { accountSid: string; hasAuthToken: boolean; messagingServiceSid: string; apiBase: string };
+  vonage: { apiKey: string; hasApiSecret: boolean; apiBase: string };
+  http: { url: string; method: "POST" | "PUT" | "GET"; headerNames: string[]; bodyTemplate: string; successPath: string; successValue: string; idPath: string };
+  webhook: { hasSecret: boolean; secretLast4: string | null; path: string };
+}
+export interface SmsConfigInput {
+  enabled: boolean;
+  provider: "twilio" | "vonage" | "http";
+  senderId: string;
+  twilio?: { accountSid: string; authToken?: string; messagingServiceSid?: string; apiBase?: string };
+  vonage?: { apiKey: string; apiSecret?: string; apiBase?: string };
+  http?: { url: string; method: "POST" | "PUT" | "GET"; headers?: Record<string, string>; bodyTemplate: string; successPath?: string; successValue?: string; idPath?: string };
+}
+export interface SmsCostRow { country: string; currency: string; pricePerSegment: number }
+export interface SmsEstimate {
+  upperBound: true;
+  segments: number;
+  encoding: string;
+  billable: number;
+  byCountry: { country: string; recipients: number; segments: number; rate: number | null; currency: string | null; cost: number | null }[];
+  totals: { currency: string; cost: number }[];
+  missingRates: string[];
+  perLanguage?: Record<string, { encoding: string; units: number; segments: number; perSegment: number; remaining: number }>;
+}
+export interface SmsOptOuts { players: number; list: { id: string; ref: string; source: string; at: string }[] }
+
 export interface ChannelsConfig {
   email: EmailConfig;
+  sms: SmsConfigView;
   push: { enabled: boolean; ttlSeconds: number; iconUrl: string | null; vapidPublicKey: string };
   popup: { enabled: boolean; ttlHours: number };
 }
@@ -88,6 +120,13 @@ export interface ChannelsReport {
 /** Variaveis aceitas nos modelos de e-mail. */
 export const EMAIL_VARS = ["nome", "bonus", "codigo_bonus", "link", "valor_ultimo_deposito", "dias_sem_depositar", "unsubscribe_url"] as const;
 
+/** Campanha com SMS pago: criada como rascunho; o envio so acontece depois de o dono ver a estimativa de custo e confirmar. */
+export class SmsEstimatePending extends Error {
+  constructor(readonly campaignId: string, readonly estimate: SmsEstimate) {
+    super("sms_estimate_pending");
+  }
+}
+
 export const channelsApi = {
   config: (brandId: string) => req<ChannelsConfig>("GET", `/brands/${brandId}/channels`),
   putEmail: (brandId: string, b: EmailConfigInput) => req<ChannelsConfig>("PUT", `/brands/${brandId}/channels/email`, b),
@@ -98,6 +137,15 @@ export const channelsApi = {
   createTemplate: (brandId: string, b: EmailTemplateInput) => req<EmailTemplate>("POST", `/brands/${brandId}/email-templates`, b),
   updateTemplate: (id: string, b: Partial<EmailTemplateInput>) => req<EmailTemplate>("PATCH", `/email-templates/${id}`, b),
   deleteTemplate: (id: string) => req<void>("DELETE", `/email-templates/${id}`),
+  putSms: (brandId: string, b: SmsConfigInput) => req<ChannelsConfig>("PUT", `/brands/${brandId}/channels/sms`, b),
+  testSms: (brandId: string, to: string, text?: string) => req<{ ok: boolean; error?: string; segments: number }>("POST", `/brands/${brandId}/channels/sms/test`, { to, ...(text ? { text } : {}) }),
+  smsWebhookSecret: (brandId: string) => req<{ secret: string; path: string }>("POST", `/brands/${brandId}/channels/sms/webhook-secret`),
+  smsCosts: (brandId: string) => req<{ rows: SmsCostRow[] }>("GET", `/brands/${brandId}/channels/sms/costs`),
+  putSmsCosts: (brandId: string, rows: SmsCostRow[]) => req<{ rows: SmsCostRow[] }>("PUT", `/brands/${brandId}/channels/sms/costs`, { rows }),
+  smsEstimate: (brandId: string, texts: Record<string, string>, recipients: { country: string | null; n: number }[]) => req<SmsEstimate>("POST", `/brands/${brandId}/channels/sms/estimate`, { texts, recipients }),
+  smsOptOuts: (brandId: string) => req<SmsOptOuts>("GET", `/brands/${brandId}/channels/sms/optouts`),
+  addSmsOptOut: (brandId: string, phone: string) => req<SmsOptOuts>("POST", `/brands/${brandId}/channels/sms/optouts`, { phone }),
+  removeSmsOptOut: (brandId: string, id: string) => req<SmsOptOuts>("DELETE", `/brands/${brandId}/channels/sms/optouts/${id}`),
   brandReport: (brandId: string, days = 30, window = 7) => req<ChannelsReport>("GET", `/brands/${brandId}/channels/report${qs({ days, window })}`),
   campaignReport: (id: string, days = 7) => req<ChannelsReport>("GET", `/campaigns/${id}/channels-report${qs({ days })}`),
   journeyReport: (id: string, days = 7) => req<ChannelsReport>("GET", `/journeys/${id}/channels-report${qs({ days })}`),

@@ -267,7 +267,9 @@ export interface Bonus {
   id: string;
   brandId: string;
   name: string;
-  type: "deposit" | "cashback" | "free_spins" | "free_bet" | "other";
+  type: "deposit" | "cashback" | "free_spins" | "free_bet" | "other" | "free_rounds";
+  /** Tipo free_rounds (rodadas gratis em jogo de cost_games). */
+  freeRounds?: { gameId: string; rounds: number; valuePerRound: string } | null;
   value: string; // "100%", "50 rodadas", "R$ 20"
   code: string;
   validUntil: string | null;
@@ -284,7 +286,8 @@ export type JourneyCondition =
   | { type: "deposito_pendente" }
   | { type: "temperatura_em"; values: Temperature[] }
   | { type: "depositos_no_maximo"; n: number }
-  | { type: "sem_contato_ha_horas"; hours: number };
+  | { type: "sem_contato_ha_horas"; hours: number }
+  | { type: "lucro_real_30d"; min?: string; max?: string };
 export type JourneyStep =
   | { type: "esperar"; minutes: number }
   | { type: "condicao"; check: JourneyCondition }

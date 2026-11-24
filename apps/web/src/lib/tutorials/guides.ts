@@ -878,6 +878,56 @@ export const GUIDES: Record<string, Record<GuideLocale, Guide>> = {
     },
   },
 
+  "real-profit": {
+    "pt-BR": {
+      why: "O GGR engana: depois de bônus, royalty dos jogos, taxas de pagamento, imposto e comissões, muito jogador \"lucrativo\" dá prejuízo. O Lucro real mostra o que sobra de verdade, por jogador, casa, país e jogo.",
+      how: "Abra Lucro real no menu. Escolha o período e o país, veja a cascata do GGR até o lucro e use o controle deslizante para simular mover jogadores para jogos sem royalty. Os custos ficam em Configurações > Custos.",
+      steps: [
+        "Em Configurações > Custos, confira o royalty de cada provedor, as taxas de pagamento (% + fixo) e o imposto de cada país (com vigência e mínimo mensal).",
+        "Peça à casa para enviar o by_game no resumo diário (contrato v1.1); sem ele, o royalty usa a taxa padrão.",
+        "Em Lucro real, leia os cartões e o gráfico de cascata; alterne \"Com royalty / Sem royalty\" para ver quanto o royalty pesa.",
+        "Arraste \"Mover X% para jogos sem royalty\" para ver o ganho por mês de empurrar o jogo para os jogos do criador do CAIYUAN.",
+        "Na lista \"Jogadores que dão prejuízo\", marque quem quiser e aplique a tag sem_bonus para as réguas pularem essas pessoas.",
+      ],
+      tips: [
+        "Priorizar um provedor é decisão sua: o painel só destaca; nada é trocado sozinho.",
+        "Depois de mudar um custo, use \"Aplicar ao histórico\" para recalcular os últimos 90 dias.",
+        "Nas réguas, a condição \"lucro real 30d\" pula quem está no prejuízo.",
+      ],
+    },
+    en: {
+      why: "GGR is misleading: after bonuses, game royalties, payment fees, tax and commissions, many \"profitable\" players actually lose you money. Real profit shows what is truly left, per player, brand, country and game.",
+      how: "Open Real profit in the menu. Pick the period and country, read the waterfall from GGR to profit and use the slider to simulate moving play to royalty-free games. Costs live under Settings > Costs.",
+      steps: [
+        "Under Settings > Costs, check each provider's royalty, payment fees (% + fixed) and each country's tax (with validity dates and monthly minimum).",
+        "Ask the brand to send by_game in the daily summary (contract v1.1); without it royalty uses the default rate.",
+        "In Real profit, read the cards and the waterfall chart; toggle \"With royalty / Without royalty\" to see how much royalty weighs.",
+        "Drag \"Move X% to royalty-free games\" to see the monthly gain from shifting play to the CAIYUAN creator's games.",
+        "In the \"Players that lose you money\" list, tick who you want and apply the sem_bonus tag so flows skip them.",
+      ],
+      tips: [
+        "Prioritizing a provider is your call: the panel only highlights it; nothing is switched automatically.",
+        "After changing a cost, use \"Apply to history\" to recalculate the last 90 days.",
+        "In flows, the \"real profit 30d\" condition skips players who are at a loss.",
+      ],
+    },
+    "zh-CN": {
+      why: "GGR 会误导:扣掉红利、游戏版税、支付手续费、税费和佣金后,很多「赚钱」的会员其实在亏钱。真实利润按会员、站点、国家和游戏显示真正剩下的钱。",
+      how: "在菜单中打开「真实利润」。选择周期和国家,查看从 GGR 到利润的瀑布图,并用滑块模拟把投注转到零版税游戏。成本在「设置 > 成本」中维护。",
+      steps: [
+        "在「设置 > 成本」中核对每个服务商的版税、支付手续费(百分比+固定)以及各国税费(含有效期和每月最低额)。",
+        "请站点在每日汇总中发送 by_game(合同 v1.1);否则版税按默认费率计算。",
+        "在「真实利润」中查看卡片和瀑布图;切换「含版税 / 不含版税」,看版税占多大比重。",
+        "拖动「转移 X% 到零版税游戏」,查看转到 CAIYUAN 创始人游戏后每月的增收。",
+        "在「亏损会员」列表中勾选对象并打上 sem_bonus 标签,让自动化流程跳过他们。",
+      ],
+      tips: [
+        "是否优先某个服务商由您决定:面板只做突出显示,不会自动切换。",
+        "修改成本后,点击「应用到历史」重算最近 90 天。",
+        "在自动化流程中,「30天真实利润」条件可以跳过亏损会员。",
+      ],
+    },
+  },
   "license-updates": {
     "pt-BR": {
       why: "A licença libera o uso no seu servidor, e as atualizações trazem melhorias e correções. Como não há suporte do vendedor, a atualização é um script que faz backup, migra, confere a saúde e volta sozinho se algo der errado.",
@@ -925,6 +975,281 @@ export const GUIDES: Record<string, Record<GuideLocale, Guide>> = {
         "可先加 --dry-run 参数,仅检查更新包而不做任何更改。",
         "备份保存在服务器的 backups/ 文件夹中,请同时复制一份到服务器之外。",
         "完整步骤和手动恢复请阅读 docs/zh/UPDATING.md。",
+      ],
+    },
+  },
+  "ai-agent": {
+    "pt-BR": {
+      why: "A IA resume o dia, responde perguntas sobre os seus números e escreve mensagens em vários idiomas. Você usa a sua própria chave, então paga direto ao provedor e controla o gasto.",
+      how: "Abra Configurações > IA, escolha o provedor, cole a chave, defina o limite mensal e o nível de autonomia.",
+      steps: [
+        "Escolha Anthropic, OpenAI ou compatível com OpenAI (informe a URL base) e digite o modelo.",
+        "Cole a chave e salve. Ela é guardada criptografada e só os 4 últimos caracteres aparecem.",
+        "Defina o limite mensal estimado e a autonomia: sugerir, aprovar (padrão) ou piloto com limite diário.",
+        "Clique em Testar. Depois use o Gerente do dia no início, Pergunte aos dados e Escrever com IA no editor.",
+        "Sem chave, o botão \"Quero comprar créditos de IA\" abre o contato de suporte.",
+      ],
+      tips: [
+        "Nada vai ao jogador sem a sua aprovação, exceto no modo piloto e dentro do limite diário.",
+        "A IA nunca recebe telefone nem e-mail, só códigos anônimos de jogadores.",
+        "As regras de jogo responsável valem sempre: sem urgência falsa, sem promessa de ganho, sem foco em quem está perdendo.",
+      ],
+    },
+    en: {
+      why: "AI summarizes the day, answers questions about your numbers and writes messages in several languages. You use your own key, so you pay the provider directly and control spending.",
+      how: "Open Settings > AI, pick the provider, paste the key, set the monthly cap and the autonomy level.",
+      steps: [
+        "Choose Anthropic, OpenAI or OpenAI-compatible (enter the base URL) and type the model.",
+        "Paste the key and save. It is stored encrypted and only the last 4 characters are shown.",
+        "Set the estimated monthly cap and autonomy: suggest, approve (default) or pilot with a daily cap.",
+        "Click Test. Then use the Daily manager at the start, Ask your data and Write with AI in the editor.",
+        "With no key, the \"I want to buy AI credits\" button opens the support contact.",
+      ],
+      tips: [
+        "Nothing reaches a player without your approval, except in pilot mode and within the daily cap.",
+        "The AI never receives phone numbers or emails, only anonymous player codes.",
+        "Responsible-gaming rules always apply: no false urgency, no win promises, no targeting players who are losing.",
+      ],
+    },
+    "zh-CN": {
+      why: "AI 可总结当天情况、回答关于数据的问题,并用多种语言撰写消息。使用您自己的密钥,直接向服务商付费并自行控制费用。",
+      how: "打开「设置 > AI」,选择服务商,粘贴密钥,设置月度上限和自主程度。",
+      steps: [
+        "选择 Anthropic、OpenAI 或兼容 OpenAI 的服务(填写基础网址),并输入模型名称。",
+        "粘贴密钥并保存。密钥加密保存,仅显示最后 4 位。",
+        "设置预估月度上限和自主程度:仅建议、需批准(默认)或带每日上限的自动驾驶。",
+        "点击「测试」。然后使用首页的每日经理、数据问答,以及编辑器中的「用 AI 撰写」。",
+        "没有密钥时,「我想购买 AI 额度」按钮会打开客服联系方式。",
+      ],
+      tips: [
+        "未经您批准,任何内容都不会发给会员,自动驾驶模式且在每日上限内除外。",
+        "AI 不会收到手机号或邮箱,只会收到匿名的会员代号。",
+        "负责任博彩规则始终生效:不制造虚假紧迫感、不承诺赢钱、不针对正在亏损的会员。",
+      ],
+    },
+  },
+  sms: {
+    "pt-BR": {
+      why: "O SMS alcança quem não usa WhatsApp ou e-mail. Você usa o seu próprio provedor e vê o custo estimado antes de enviar.",
+      how: "Abra Canais, aba SMS, escolha Twilio, Vonage ou HTTP próprio, cole as credenciais e preencha a tabela de custo por país.",
+      steps: [
+        "Escolha o provedor e informe as credenciais (guardadas criptografadas).",
+        "No HTTP próprio, informe URL, método, cabeçalhos, corpo com '{to}' e '{text}' e o caminho de sucesso.",
+        "Preencha o custo por segmento de cada país. O sistema conta segmentos (GSM-7 ou UCS-2) e estima o gasto.",
+        "Configure o webhook assinado de recibos de entrega no painel do provedor.",
+        "Em campanhas e réguas, inclua SMS e confirme a estimativa antes de enviar.",
+      ],
+      tips: [
+        "Quem responder PARAR ou STOP entra na lista de bloqueio e nunca mais recebe SMS.",
+        "Horário silencioso e limite diário valem também para SMS.",
+        "Acentos e emojis fazem a mensagem usar UCS-2 (70 caracteres por segmento) e custar mais.",
+      ],
+    },
+    en: {
+      why: "SMS reaches players who do not use WhatsApp or email. You use your own provider and see the estimated cost before sending.",
+      how: "Open Channels, SMS tab, pick Twilio, Vonage or your own HTTP gateway, paste the credentials and fill in the per-country cost table.",
+      steps: [
+        "Pick the provider and enter the credentials (stored encrypted).",
+        "For a custom HTTP gateway, set the URL, method, headers, a body with '{to}' and '{text}', and the success path.",
+        "Fill in the cost per segment for each country. The system counts segments (GSM-7 or UCS-2) and estimates spend.",
+        "Set the signed delivery-receipt webhook in your provider's dashboard.",
+        "In campaigns and flows, include SMS and confirm the estimate before sending.",
+      ],
+      tips: [
+        "Anyone who replies STOP goes on the block list and never receives SMS again.",
+        "Quiet hours and the daily cap also apply to SMS.",
+        "Accents and emojis switch the message to UCS-2 (70 characters per segment) and cost more.",
+      ],
+    },
+    "zh-CN": {
+      why: "短信可触达不使用 WhatsApp 或邮箱的会员。使用您自己的服务商,发送前即可看到预估费用。",
+      how: "打开「渠道」的 SMS 标签,选择 Twilio、Vonage 或自有 HTTP 网关,填入凭证并填写各国费用表。",
+      steps: [
+        "选择服务商并填写凭证(加密保存)。",
+        "自有 HTTP 网关需填写网址、方法、请求头、含 '{to}' 与 '{text}' 的请求体,以及成功判断路径。",
+        "填写各国每条分段的费用。系统会统计分段(GSM-7 或 UCS-2)并预估花费。",
+        "在服务商后台配置带签名的送达回执回调地址。",
+        "在活动和流程中加入短信,并在发送前确认费用预估。",
+      ],
+      tips: [
+        "回复 STOP 或「退订」的会员会进入屏蔽名单,不再收到短信。",
+        "静默时段和每日上限同样适用于短信。",
+        "带重音字符或表情的内容会使用 UCS-2(每段 70 字符),费用更高。",
+      ],
+    },
+  },
+  "profit-proof": {
+    "pt-BR": {
+      why: "Bônus que só parece lucrativo custa caro. A Prova de lucro compara quem recebeu a automação com um grupo de controle sorteado e mostra o lucro incremental real, com intervalo de confiança válido para olhar todo dia.",
+      how: "Abra Prova de lucro no menu. Cada régua e campanha mostra o estado: aprendendo, provado lucro, sem prova ou prejuízo provado. Com prejuízo provado e amostra mínima, a automação é pausada sozinha e você é avisado.",
+      steps: [
+        "Em Configurações da própria página, defina o controle global (padrão 5%, de 0 a 20%) e o controle por automação (padrão 10%, mínimo 2%).",
+        "Defina o orçamento mensal de bônus, o retorno mínimo e os mínimos de dias e jogadores por braço.",
+        "Acompanhe a tabela: lucro incremental por jogador com intervalo, custo de bônus e retorno.",
+        "Se uma automação for pausada pelo piloto, veja o registro e use Desfazer para reativar.",
+        "Em campanhas com variantes de oferta, o piloto realoca o tráfego todo dia (Thompson sampling) mantendo exploração mínima de 5%.",
+      ],
+      tips: [
+        "O controle global nunca recebe bônus automático e é fixo por jogador.",
+        "Antes de qualquer modelo, o jogo responsável bloqueia autoexcluídos, risco de dano e gatilhos de perda.",
+        "Depois de Desfazer, o piloto não pausa a mesma automação por 14 dias.",
+      ],
+    },
+    en: {
+      why: "A bonus that merely looks profitable is expensive. Profit proof compares who received the automation against a randomized control group and shows the real incremental profit, with a confidence interval that is valid to check every day.",
+      how: "Open Profit proof in the menu. Each flow and campaign shows its state: learning, profit proven, no proof or loss proven. With a proven loss and the minimum sample, the automation is paused by itself and you are notified.",
+      steps: [
+        "In the page's Settings, set the global holdout (default 5%, 0 to 20%) and the control per automation (default 10%, minimum 2%).",
+        "Set the monthly bonus budget, the minimum return and the minimum days and players per arm.",
+        "Read the table: incremental profit per player with interval, bonus cost and return.",
+        "If the autopilot pauses an automation, check the log and use Undo to reactivate it.",
+        "In campaigns with offer variants, the autopilot reallocates traffic daily (Thompson sampling) keeping at least 5% exploration.",
+      ],
+      tips: [
+        "The global holdout never receives automatic bonuses and is fixed per player.",
+        "Before any model, responsible gaming blocks self-excluded players, harm risk and loss triggers.",
+        "After Undo, the autopilot will not pause the same automation for 14 days.",
+      ],
+    },
+    "zh-CN": {
+      why: "看起来盈利的红利其实很贵。利润验证把收到自动化的玩家与随机对照组比较，显示真实的增量利润，置信区间可每天查看而不失效。",
+      how: "在菜单中打开「利润验证」。每个流程和活动显示状态：学习中、已证明盈利、无证据、已证明亏损。证明亏损且样本达标时，自动化会被自动暂停并通知您。",
+      steps: [
+        "在本页设置中设定全局对照组（默认 5%，0 到 20%）和每个自动化的对照组（默认 10%，最低 2%）。",
+        "设定每月红利预算、最低回报以及每组最少天数和玩家数。",
+        "查看表格：每位玩家的增量利润及区间、红利成本和回报。",
+        "若自动驾驶暂停了某个自动化，查看记录并用「撤销」重新启用。",
+        "对有优惠变体的活动，自动驾驶每天重新分配流量（汤普森采样），并保持至少 5% 探索。",
+      ],
+      tips: [
+        "全局对照组永不接收自动红利，且按玩家固定。",
+        "在任何模型之前，负责任博彩会拦截自我排除、伤害风险和因亏损触发的玩家。",
+        "撤销后，自动驾驶 14 天内不会再次暂停同一自动化。",
+      ],
+    },
+  },
+
+  "wasted-bonus": {
+    "pt-BR": {
+      why: "Parte do bônus vai para quem compraria de qualquer jeito. Este relatório mede, por segmento, o lucro incremental e mostra em dinheiro quanto foi desperdiçado.",
+      how: "Abra Bônus desperdiçado. Cada segmento (temperatura × faixa de valor × país) é classificado: persuadível, compraria igual, não responde, reage mal ou sem dados suficientes.",
+      steps: [
+        "Veja o cartão com o dinheiro que foi para quem compraria igual.",
+        "Confira a tabela: custo de bônus, lucro incremental com intervalo e classe de cada segmento.",
+        "Clique em Parar bônus para estes segmentos (ou em um segmento) para criar regras de supressão.",
+        "Edite ou desligue regras na lista; tudo pode ser desfeito no registro do piloto.",
+      ],
+      tips: ["Segmentos com amostra pequena ficam como sem dados suficientes: nada é parado sem prova.", "O filtro de jogo responsável vale sempre, com ou sem regra."],
+    },
+    en: {
+      why: "Part of the bonus goes to people who would buy anyway. This report measures incremental profit per segment and shows in money how much was wasted.",
+      how: "Open Wasted bonus. Each segment (temperature × value band × country) is classified: persuadable, would buy anyway, no response, reacts badly or not enough data.",
+      steps: [
+        "Read the card with the money that went to people who would buy anyway.",
+        "Check the table: bonus cost, incremental profit with interval and each segment's class.",
+        "Click Stop bonus for these segments (or for one segment) to create suppression rules.",
+        "Edit or turn off rules in the list; everything can be undone in the autopilot log.",
+      ],
+      tips: ["Segments with a small sample stay as not enough data: nothing is stopped without proof.", "The responsible gaming filter always applies, with or without a rule."],
+    },
+    "zh-CN": {
+      why: "一部分红利发给了本来就会消费的人。本报告按细分衡量增量利润，并以金额显示浪费了多少。",
+      how: "打开「浪费红利」。每个细分（温度 × 价值段 × 国家）被分类：可说服、本来就会买、无反应、反应负面或数据不足。",
+      steps: [
+        "查看显示发给本来就会买的人的金额的卡片。",
+        "查看表格：红利成本、带区间的增量利润以及每个细分的类别。",
+        "点击「对这些细分停发红利」（或单个细分）以创建抑制规则。",
+        "在列表中编辑或关闭规则；一切都可在自动驾驶记录中撤销。",
+      ],
+      tips: ["样本小的细分保持「数据不足」：没有证据不会停发。", "负责任博彩过滤始终生效，无论是否有规则。"],
+    },
+  },
+
+  "free-rounds": {
+    "pt-BR": {
+      why: "Rodadas grátis em jogos do criador não pagam taxa de provedor, então custam menos que as mesmas rodadas em jogo de terceiro.",
+      how: "Em Bônus, crie um bônus do tipo Rodadas grátis, escolha o jogo, o número de rodadas e o valor por rodada. A tela mostra o custo esperado e a economia contra um jogo de terceiro.",
+      steps: [
+        "Em Configurações > Custos, cadastre o jogo com o RTP (50% a 99,9%) e a taxa de rodada grátis do provedor (0 para jogos do criador).",
+        "Em Bônus, escolha o tipo Rodadas grátis e o jogo; jogos do criador aparecem com ★ se a prioridade estiver ligada.",
+        "Confira: custo esperado = rodadas × valor × RTP + rodadas × valor × taxa do provedor.",
+        "Cadastre a URL da plataforma da casa para receber a ação assinada conceder_rodadas_gratis (veja o contrato de ações de saída).",
+      ],
+      tips: ["Cada concessão tem chave de idempotência: reenvios não duplicam as rodadas.", "A prioridade dos jogos do criador é transparente e você liga ou desliga."],
+    },
+    en: {
+      why: "Free rounds on creator games pay no provider fee, so they cost less than the same rounds on a third-party game.",
+      how: "Under Bonuses, create a Free rounds bonus, pick the game, number of rounds and value per round. The screen shows the expected cost and the saving against a third-party game.",
+      steps: [
+        "Under Settings > Costs, register the game with its RTP (50% to 99.9%) and the provider's free-round fee (0 for creator games).",
+        "Under Bonuses, pick the Free rounds type and the game; creator games show ★ when priority is on.",
+        "Check: expected cost = rounds × value × RTP + rounds × value × provider fee.",
+        "Register the brand platform URL to receive the signed conceder_rodadas_gratis action (see the outbound actions contract).",
+      ],
+      tips: ["Each grant has an idempotency key: retries never duplicate the rounds.", "Creator-game priority is transparent and you can turn it on or off."],
+    },
+    "zh-CN": {
+      why: "创作者游戏的免费轮次不收供应商费用，因此比第三方游戏的相同轮次成本更低。",
+      how: "在「红利」中创建「免费轮次」类型红利，选择游戏、轮数和每轮金额。页面会显示预期成本以及相对第三方游戏的节省。",
+      steps: [
+        "在「设置 > 成本」中登记游戏的 RTP（50% 到 99.9%）和供应商的免费轮次费用（创作者游戏为 0）。",
+        "在「红利」中选择「免费轮次」类型和游戏；开启优先时创作者游戏显示 ★。",
+        "核对：预期成本 = 轮数 × 金额 × RTP + 轮数 × 金额 × 供应商费用。",
+        "登记站点平台 URL 以接收签名的 conceder_rodadas_gratis 动作（见出站动作合同）。",
+      ],
+      tips: ["每次发放都有幂等键：重试不会重复发放轮次。", "创作者游戏的优先级是透明的，可随时开关。"],
+    },
+  },
+  "withdrawal-radar": {
+    "pt-BR": {
+      why: "Saque que não sai porque o canal ficou sem saldo derruba a confiança do jogador e o redepósito. O radar prevê, por canal, quando o saldo vai chegar ao piso e quanto recarregar para aguentar o pior caso até a próxima janela.",
+      how: "Cadastre os canais da casa (PIX, e-wallet, USDT…), informe o saldo e registre as recargas. O radar só avisa e sugere: nunca segura, atrasa nem reordena saques.",
+      steps: [
+        "Abra o Radar de saque e clique em \"Criar canais padrão\" (ou \"Novo canal\"). Em cada canal, liste os métodos/gateways como chegam nos eventos de saque (ex.: pix, gcash).",
+        "Defina o piso de alerta e informe o saldo atual. Se a plataforma enviar o evento saldo_canal, o saldo se atualiza sozinho; sem ele, o painel estima: último saldo + recargas − saques pagos.",
+        "Leia o card: hora prevista de zerar (esperado e pior caso p90), saída das próximas 24 h e 7 dias e a recarga sugerida.",
+        "Clique em \"Registrar recarga\" assim que recarregar o canal para o saldo estimado acompanhar.",
+        "Teste cenários de estresse: +% de saques numa promoção/jackpot ou um canal fora do ar redistribuindo para os outros.",
+        "Ajuste em \"Ajustes do radar\": janela do alerta, janela de recarga, semanas da média e histórico mínimo (14 dias).",
+      ],
+      tips: [
+        "Com menos de 14 dias de histórico o canal mostra \"dados insuficientes\" e não gera alerta.",
+        "Os indicadores de redepósito comparam quem foi pago no prazo e atrasado: é descritivo, não prova causa.",
+        "Se vários canais cruzarem o piso juntos, use o roteamento sugerido para ver quem tem folga.",
+      ],
+    },
+    en: {
+      why: "A withdrawal that stalls because the channel ran dry hurts player trust and redeposits. The radar forecasts, per channel, when the balance will reach its floor and how much to top up to survive the worst case until the next window.",
+      how: "Add the brand's channels (PIX, e-wallet, USDT…), enter the balance and log top-ups. The radar only warns and suggests: it never holds, delays or reorders withdrawals.",
+      steps: [
+        "Open the Withdrawal radar and click \"Create default channels\" (or \"New channel\"). For each channel, list the methods/gateways as they arrive in withdrawal events (e.g. pix, gcash).",
+        "Set the alert floor and enter the current balance. If the platform sends the saldo_canal event the balance updates itself; without it the panel estimates: last balance + top-ups − paid withdrawals.",
+        "Read the card: expected time to run out (expected and worst-case p90), outflow for the next 24 h and 7 days, and the suggested top-up.",
+        "Click \"Log top-up\" as soon as you fund the channel so the estimate keeps up.",
+        "Try stress scenarios: +% withdrawals during a promotion/jackpot, or a channel going down and spilling into the others.",
+        "Tune \"Radar settings\": alert window, top-up window, moving-average weeks and minimum history (14 days).",
+      ],
+      tips: [
+        "With under 14 days of history a channel shows \"not enough data\" and raises no alert.",
+        "The redeposit indicators compare players paid on time vs late: descriptive, not proof of cause.",
+        "If several channels cross the floor together, use the suggested routing to see who has room.",
+      ],
+    },
+    "zh-CN": {
+      why: "通道没钱导致提款卡住,会损害会员信任和再充值。雷达按通道预测余额何时到达警戒线,以及要充值多少才能扛住到下一窗口的最坏情况。",
+      how: "添加站点的支付通道(PIX、电子钱包、USDT…),填写余额并登记充值。雷达只做提醒和建议:绝不扣留、延迟或调整提款顺序。",
+      steps: [
+        "打开「提款流动性雷达」,点击「创建默认通道」(或「新建通道」)。为每个通道填写与提款事件一致的方式/通道(如 pix、gcash)。",
+        "设置警戒线并填写当前余额。若平台发送 saldo_canal 事件,余额会自动更新;否则面板按「最近余额 + 充值 − 已付提款」估算。",
+        "查看卡片:预计耗尽时间(预期与最坏情况 p90)、未来24小时和7天的出款预测,以及建议充值额。",
+        "为通道充值后,立即点击「登记充值」,让估算余额保持准确。",
+        "尝试压力情景:活动/奖池期间提款增加 %,或某个通道停用并分流给其他通道。",
+        "在「雷达设置」中调整:提醒时间窗、充值窗口、移动平均周数和最少历史天数(14天)。",
+      ],
+      tips: [
+        "历史不足14天时,通道显示「数据不足」,不会产生提醒。",
+        "再充值指标对比按时与超时到账的会员:仅为描述性对比,不证明因果。",
+        "多个通道同时跌破警戒线时,用建议分流查看哪个通道还有余量。",
       ],
     },
   },

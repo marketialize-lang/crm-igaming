@@ -2,6 +2,7 @@ import { Body, Controller, Get, HttpCode, Injectable, Logger, Param, Post, Put, 
 import { sql } from "drizzle-orm";
 import { z } from "zod";
 import type { SessionUser, Temperature } from "@crm/shared";
+import { Dec } from "@crm/commission";
 import { DbService, one, rows, type Row, type Tx } from "../db/db.service.js";
 import { AuditService } from "../audit/audit.service.js";
 import { BrandsService, type BrandSettingsExt } from "../brands/brands.service.js";
@@ -389,6 +390,14 @@ export class JourneysService {
         return c.values.includes(p.temperature);
       case "depositos_no_maximo":
         return p.deposit_count <= c.n;
+      case "lucro_real_30d": {
+        // Soma do ledger dos ultimos 30 dias (dias fechados ate hoje); sem ledger = 0.
+        const r = await one(tx, sql`
+          select coalesce(sum(net_profit), 0)::text as net from player_profit_daily
+          where player_id = ${p.id} and date > (${now}::date - 30) and date <= ${now}::date`);
+        const v = Dec.of(r?.net ?? "0");
+        return (c.min === undefined || v.gte(c.min)) && (c.max === undefined || v.lte(c.max));
+      }
       case "sem_contato_ha_horas": {
         const x = await one(tx, sql`select 1 from contact_log where player_id = ${p.id} and direction = 'saida' and at > ${new Date(now.getTime() - c.hours * 3_600_000)} limit 1`);
         return !x;

@@ -4,16 +4,17 @@ import Link from "next/link";
 import { useQuery } from "@tanstack/react-query";
 import { useTranslations } from "next-intl";
 import { useState, type ComponentType } from "react";
-import { AppWindow, ArrowDown, ArrowUp, Bell, GripVertical, Mail, MessageCircle, Plus, X } from "lucide-react";
+import { AppWindow, ArrowDown, ArrowUp, Bell, GripVertical, Mail, MessageCircle, Plus, Smartphone, X } from "lucide-react";
 import { CHANNELS, TEMPLATE_LANGS, channelsApi, type Channel, type ChannelsReport, type LangText, type MultiChannelFields, type TemplateLang } from "@/lib/data";
 import { useApp } from "@/components/providers";
 import { Skeleton, Toggle } from "@/components/ui";
 import { Pill } from "@/components/p2";
+import { AiWriteButton } from "@/components/ai";
 import { money, num } from "@/lib/format";
 import { cn } from "@/lib/cn";
 
-export const CHANNEL_ICON: Record<Channel, ComponentType<{ size?: number; className?: string }>> = { webpush: Bell, email: Mail, popup: AppWindow, whatsapp: MessageCircle };
-const CHANNEL_COLOR: Record<Channel, string> = { webpush: "text-sky-300", email: "text-accent", popup: "text-violet-300", whatsapp: "text-emerald-300" };
+export const CHANNEL_ICON: Record<Channel, ComponentType<{ size?: number; className?: string }>> = { webpush: Bell, email: Mail, popup: AppWindow, sms: Smartphone, whatsapp: MessageCircle };
+const CHANNEL_COLOR: Record<Channel, string> = { webpush: "text-sky-300", email: "text-accent", popup: "text-violet-300", sms: "text-orange-300", whatsapp: "text-emerald-300" };
 
 export function ChannelBadge({ channel }: { channel: Channel }) {
   const t = useTranslations("channels.names");
@@ -55,10 +56,13 @@ export function channelsPayload(v: ChannelsFormValue, opts: { body?: boolean } =
   };
 }
 
+/** Canais cobrados por mensagem (BM do WhatsApp e SMS do provedor do dono). */
+export const isPaid = (c: Channel) => c === "whatsapp" || c === "sms";
+
 /** Erro de validacao do formulario (chave em channels.picker.errors) ou null. */
 export function channelsError(v: ChannelsFormValue, opts: { bodyRequired?: boolean } = {}): "freeOnly" | "body" | null {
   if (!v.channels.length) return null;
-  if (v.freeOnly && !v.channels.some((c) => c !== "whatsapp")) return "freeOnly";
+  if (v.freeOnly && !v.channels.some((c) => !isPaid(c))) return "freeOnly";
   const free = v.channels.some((c) => c !== "whatsapp");
   if (opts.bodyRequired && free && !Object.values(v.channelBody).some((x) => x?.trim()) && !v.emailTemplateId) return "body";
   return null;
@@ -77,8 +81,8 @@ export function ChannelPicker({ brandId, value, onChange, bodyMode = "none" }: {
   const tplQ = useQuery({ queryKey: ["email-templates", brandId], queryFn: () => channelsApi.templates(brandId), enabled: !!brandId && value.channels.includes("email"), retry: false });
   const set = (patch: Partial<ChannelsFormValue>) => onChange({ ...value, ...patch });
   const list = value.channels;
-  const available = CHANNELS.filter((c) => !list.includes(c) && !(value.freeOnly && c === "whatsapp"));
-  const off = (c: Channel) => (c === "whatsapp" || !cfgQ.data ? false : c === "webpush" ? !cfgQ.data.push.enabled : c === "popup" ? !cfgQ.data.popup.enabled : !cfgQ.data.email.enabled);
+  const available = CHANNELS.filter((c) => !list.includes(c) && !(value.freeOnly && isPaid(c)));
+  const off = (c: Channel) => (c === "whatsapp" || !cfgQ.data ? false : c === "webpush" ? !cfgQ.data.push.enabled : c === "popup" ? !cfgQ.data.popup.enabled : c === "sms" ? !cfgQ.data.sms.usable : !cfgQ.data.email.enabled);
   const move = (from: number, to: number) => {
     if (to < 0 || to >= list.length || from === to) return;
     const n = [...list];
@@ -88,6 +92,7 @@ export function ChannelPicker({ brandId, value, onChange, bodyMode = "none" }: {
   };
   const hasEmail = list.includes("email");
   const hasFree = list.some((c) => c !== "whatsapp");
+  const aiChannel = list.includes("email") ? "email" : list.includes("sms") ? "sms" : list.includes("webpush") ? "push" : list.includes("popup") ? "popup" : "whatsapp";
   const showText = bodyMode !== "none" && hasFree;
   const tpl = tplQ.data?.find((x) => x.id === value.emailTemplateId);
 
@@ -98,7 +103,7 @@ export function ChannelPicker({ brandId, value, onChange, bodyMode = "none" }: {
         <Toggle
           checked={value.freeOnly}
           onChange={(v) =>
-            set({ freeOnly: v, channels: v ? (list.filter((c) => c !== "whatsapp").length ? list.filter((c) => c !== "whatsapp") : ["email"]) : list })
+            set({ freeOnly: v, channels: v ? (list.filter((c) => !isPaid(c)).length ? list.filter((c) => !isPaid(c)) : ["email"]) : list })
           }
           label={<span className="text-xs">{t("freeOnly")}</span>}
         />
@@ -126,7 +131,7 @@ export function ChannelPicker({ brandId, value, onChange, bodyMode = "none" }: {
               <span className="flex h-5 w-5 items-center justify-center rounded-md bg-white/10 text-[10px] font-semibold">{i + 1}</span>
               <Icon size={15} className={CHANNEL_COLOR[c]} />
               <span className="font-medium">{tn(c)}</span>
-              {c === "whatsapp" ? <Pill tone="yellow">{t("paid")}</Pill> : <Pill tone="green">{t("free")}</Pill>}
+              {isPaid(c) ? <Pill tone="yellow">{t("paid")}</Pill> : <Pill tone="green">{t("free")}</Pill>}
               {off(c) && (
                 <Link href="/channels" className="text-[11px] text-yellow-200 underline">
                   {t("off")}
@@ -162,6 +167,10 @@ export function ChannelPicker({ brandId, value, onChange, bodyMode = "none" }: {
 
       {hasFree && (
         <div className="space-y-2 border-t border-line/60 pt-3">
+          <AiWriteButton
+            channel={aiChannel}
+            onApply={(l, v) => set({ ...(v.subject ? { subject: { ...value.subject, [l]: v.subject } } : {}), ...(showText ? { channelBody: { ...value.channelBody, [l]: v.text } } : {}) })}
+          />
           <div className="flex gap-1">
             {TEMPLATE_LANGS.map((l) => (
               <button key={l} type="button" onClick={() => setLang(l)} className={cn("chip py-0.5", lang === l && "border-accent text-white")}>

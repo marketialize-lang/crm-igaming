@@ -1,6 +1,7 @@
 import { Injectable, Logger } from "@nestjs/common";
 import { now as clockNow } from "../common/clock.js";
 import { sql } from "drizzle-orm";
+import { Dec } from "@crm/commission";
 import {
   DEPOSIT_STATE_PRECEDENCE,
   WITHDRAWAL_STATE_PRECEDENCE,
@@ -391,20 +392,20 @@ export class ProcessorService {
   /** Resumo diario reenviado para o mesmo dia SUBSTITUI o anterior. */
   private async applyBetSummary(tx: Tx, tenantId: string, brandId: string, playerId: string, ev: Ev) {
     await tx.execute(sql`
-      insert into bet_daily (tenant_id, brand_id, player_id, date, bets_count, stake, payout, currency, bonus_stake, valid_stake, by_category, source)
+      insert into bet_daily (tenant_id, brand_id, player_id, date, bets_count, stake, payout, currency, bonus_stake, valid_stake, by_category, by_game, source)
       values (${tenantId}, ${brandId}, ${playerId}, ${ev.date}::date, ${ev.bets_count}, ${ev.stake}::numeric, ${ev.payout}::numeric,
               ${ev.currency}, ${ev.bonus_stake ?? null}::numeric, ${ev.valid_stake ?? null}::numeric,
-              ${JSON.stringify(ev.by_category ?? [])}::jsonb, 'resumo')
+              ${JSON.stringify(ev.by_category ?? [])}::jsonb, ${JSON.stringify(ev.by_game ?? [])}::jsonb, 'resumo')
       on conflict (brand_id, player_id, date) do update set
         bets_count = excluded.bets_count, stake = excluded.stake, payout = excluded.payout, currency = excluded.currency,
-        bonus_stake = excluded.bonus_stake, valid_stake = excluded.valid_stake, by_category = excluded.by_category,
+        bonus_stake = excluded.bonus_stake, valid_stake = excluded.valid_stake, by_category = excluded.by_category, by_game = excluded.by_game,
         source = 'resumo', updated_at = now()`);
   }
 
   /** Aposta individual: soma no dia (no fuso da casa). */
   private async applyBet(tx: Tx, tenantId: string, brandId: string, playerId: string, ev: Ev, settings: BrandSettingsExt) {
     const date = new Intl.DateTimeFormat("en-CA", { timeZone: settings.timezone || "UTC" }).format(new Date(ev.occurred_at));
-    const cur = await one(tx, sql`select by_category from bet_daily where brand_id = ${brandId} and player_id = ${playerId} and date = ${date}::date`);
+    const cur = await one(tx, sql`select by_category, by_game from bet_daily where brand_id = ${brandId} and player_id = ${playerId} and date = ${date}::date`);
     const cats: { category: string; stake: string; payout: string; bets_count: number }[] = cur?.by_category ?? [];
     const c = cats.find((x) => x.category === ev.category);
     const payout = ev.payout ?? "0";
@@ -413,13 +414,23 @@ export class ProcessorService {
       c.payout = (Number(c.payout) + Number(payout)).toFixed(2);
       c.bets_count += 1;
     } else cats.push({ category: ev.category, stake: ev.stake, payout, bets_count: 1 });
+    // v1.1: com game_id e provider, a aposta tambem entra no by_game do dia (soma decimal exata).
+    const games: { game_id: string; provider: string; stake: string; payout: string; bets_count: number }[] = cur?.by_game ?? [];
+    if (ev.game_id && ev.provider) {
+      const g = games.find((x) => x.game_id === ev.game_id && x.provider === ev.provider);
+      if (g) {
+        g.stake = Dec.of(g.stake).add(ev.stake).toFixed(8);
+        g.payout = Dec.of(g.payout).add(payout).toFixed(8);
+        g.bets_count += 1;
+      } else games.push({ game_id: ev.game_id, provider: ev.provider, stake: ev.stake, payout, bets_count: 1 });
+    }
     await tx.execute(sql`
-      insert into bet_daily (tenant_id, brand_id, player_id, date, bets_count, stake, payout, currency, by_category, source)
+      insert into bet_daily (tenant_id, brand_id, player_id, date, bets_count, stake, payout, currency, by_category, by_game, source)
       values (${tenantId}, ${brandId}, ${playerId}, ${date}::date, 1, ${ev.stake}::numeric, ${payout}::numeric, ${ev.currency},
-              ${JSON.stringify(cats)}::jsonb, 'apostas')
+              ${JSON.stringify(cats)}::jsonb, ${JSON.stringify(games)}::jsonb, 'apostas')
       on conflict (brand_id, player_id, date) do update set
         bets_count = bet_daily.bets_count + 1, stake = bet_daily.stake + excluded.stake, payout = bet_daily.payout + excluded.payout,
-        by_category = ${JSON.stringify(cats)}::jsonb, updated_at = now()`);
+        by_category = ${JSON.stringify(cats)}::jsonb, by_game = ${JSON.stringify(games)}::jsonb, updated_at = now()`);
   }
 }
 

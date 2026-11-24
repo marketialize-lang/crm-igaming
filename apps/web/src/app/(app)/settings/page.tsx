@@ -1,4 +1,5 @@
 "use client";
+import Link from "next/link";
 import { useQueryClient } from "@tanstack/react-query";
 import { useTranslations } from "next-intl";
 import { useEffect, useMemo, useState } from "react";
@@ -7,6 +8,7 @@ import { TEMPERATURE_COLORS, TEMPERATURE_ICONS, validateRules, type BrandSetting
 import { ds } from "@/lib/data";
 import { useApp } from "@/components/providers";
 import { BrandTabs, useBrandForPage } from "@/components/brand-tabs";
+import { CostsPanel } from "@/components/profit";
 import { Modal, PageTitle, Toggle } from "@/components/ui";
 import { LOCALE_OPTIONS } from "@/i18n/config";
 import { LicensePanel } from "@/components/license-panel";
@@ -279,15 +281,16 @@ function BrandSettingsPanel() {
 }
 
 /** Configuracoes: aba da casa (regras, moeda, white-label), Seguranca (2FA) e Licenca (plano, casas, modulos, arquivo de licenca). */
-const TABS = ["brand", "pixel", "security", "license"] as const;
+const TABS = ["brand", "pixel", "costs", "security", "license"] as const;
 type Tab = (typeof TABS)[number];
-const HELP_BY_TAB: Record<Tab, string> = { brand: "temperature-board", pixel: "meta-pixel", security: "users-security", license: "license-updates" };
+const HELP_BY_TAB: Record<Tab, string> = { brand: "temperature-board", pixel: "meta-pixel", costs: "real-profit", security: "users-security", license: "license-updates" };
 export default function SettingsPage() {
   const t = useTranslations("settings");
+  const tai = useTranslations("ai.settings");
   const [tab, setTab] = useState<Tab>("brand");
   useEffect(() => {
     const q = new URLSearchParams(window.location.search).get("tab");
-    if (q === "license" || q === "security" || q === "pixel") setTab(q);
+    if (q === "license" || q === "security" || q === "pixel" || q === "costs") setTab(q);
   }, []);
   function choose(next: Tab) {
     setTab(next);
@@ -305,10 +308,13 @@ export default function SettingsPage() {
             {t(`tabs.${k}`)}
           </button>
         ))}
+        <Link href="/settings/ai" data-tour="settings-tab-ai" className="rounded-lg px-4 py-1.5 text-sm text-muted hover:text-white">
+          {tai("tab")}
+        </Link>
       </div>
       <HelpButton tutorial={HELP_BY_TAB[tab]} />
       </div>
-      {tab === "brand" ? <BrandSettingsPanel /> : tab === "pixel" ? <PixelPanel /> : tab === "security" ? <SecurityPanel /> : <LicensePanel />}
+      {tab === "brand" ? <BrandSettingsPanel /> : tab === "pixel" ? <PixelPanel /> : tab === "costs" ? <CostsPanel /> : tab === "security" ? <SecurityPanel /> : <LicensePanel />}
     </div>
   );
 }

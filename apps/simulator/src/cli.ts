@@ -19,6 +19,7 @@
  */
 import { parseArgs } from "node:util";
 import { writeFileSync } from "node:fs";
+import { generateRadar } from "./radar.js";
 import { generate, toWire, PROFILES, type SimEvent } from "./generator.js";
 import { buildExpected } from "./expected.js";
 import { sendAll, sendBatch, emptyStats, type SenderOptions } from "./sender.js";
@@ -44,6 +45,7 @@ Geracao:
   --timezone TZ        Fuso IANA (padrao: do pais)
   --influencers N      Influenciadores legitimos, 3 a 5 (padrao 4; +1 fraudulento)
   --bets-detail        Tambem gera eventos "aposta" individuais
+  --radar              Tambem gera saques por canal (PIX, e-wallet, USDT) + saldo_canal; a e-wallet zera no sabado a noite (demo do Radar de saque)
   --seed N             Semente (mesma semente = mesmos dados)
   --prefix P           Prefixo dos IDs (padrao: s<seed>)
 
@@ -85,6 +87,7 @@ async function main() {
       timezone: { type: "string" },
       influencers: { type: "string" },
       "bets-detail": { type: "boolean" },
+      radar: { type: "boolean" },
       seed: { type: "string" },
       prefix: { type: "string" },
       live: { type: "boolean" },
@@ -168,6 +171,11 @@ async function main() {
   printProfileSummary(sim.players.map((p) => p.profile), sim);
 
   let events: SimEvent[] = sim.events;
+  if (values.radar) {
+    const rd = generateRadar({ seed, start, end, country, currency: values.currency, timezone: values.timezone, idPrefix: values.prefix });
+    events = [...events, ...rd].sort((x, y) => x._t - y._t);
+    console.log(`+ radar de saque: ${rd.length} eventos (PIX, e-wallet, USDT; e-wallet zera no sabado a noite)`);
+  }
   if (values["out-of-order"]) {
     const r = withOutOfOrder(events, seed);
     events = r.events;

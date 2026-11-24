@@ -1,0 +1,366 @@
+/**
+ * Agente de IA com chave propria (BYOK): chave cifrada e nunca devolvida, "pergunte aos dados" so com consultas da lista fechada,
+ * guardas de jogo responsavel, niveis de autonomia (sugerir / aprovar / piloto), teto de gasto e dados minimos enviados ao provedor.
+ * O provedor de IA e um servidor HTTP falso local: nenhuma API real e chamada.
+ */
+process.env.AI_ALLOW_PRIVATE_HOSTS = "1";
+import { after, before, describe, test } from "node:test";
+import assert from "node:assert/strict";
+import { createServer, type Server } from "node:http";
+import { setup, login, api, sendEvents, ago, uid, ownerQuery, type TestCtx } from "./helpers.js";
+import { rgViolations, redactPii } from "../src/ai/rg-guard.js";
+import { parseToolCall, AI_TOOL_NAMES } from "../src/ai/ai-tools.js";
+import { sendGate, estimateCostUsd } from "../src/ai/ai.service.js";
+import { extractJson } from "../src/ai/ai-http.js";
+
+let ctx: TestCtx;
+let owner: string;
+let agent: string;
+let brand: { id: string; publicKey: string; secret: string };
+let crypto: import("../src/common/crypto.service.js").CryptoService;
+const q = (sqlText: string, params: unknown[] = []) => ownerQuery(ctx.a.tenantId, sqlText, params);
+
+// ---- provedor de IA falso
+const KEY = "sk-test-SEGREDO-ABCD1234wxyz";
+let mock: Server;
+let mockUrl = "";
+const seen: { path: string; headers: Record<string, any>; body: any; raw: string }[] = [];
+/** Respostas na ordem; cada item e o JSON que o "modelo" devolve (ou { status } para erro). */
+let script: (string | { status: number })[] = [];
+function reply(obj: unknown) { return JSON.stringify(obj); }
+
+before(async () => {
+  mock = createServer((req, res) => {
+    let raw = "";
+    req.on("data", (c) => (raw += c));
+    req.on("end", () => {
+      let body: any = {};
+      try { body = JSON.parse(raw); } catch { /* */ }
+      seen.push({ path: req.url ?? "", headers: req.headers, body, raw });
+      const next = script.shift();
+      if (typeof next === "object") { res.writeHead(next.status, { "content-type": "application/json" }); return res.end(JSON.stringify({ error: { message: "chave invalida" } })); }
+      const text = next ?? "{}";
+      res.writeHead(200, { "content-type": "application/json" });
+      if (req.url?.includes("/v1/messages")) res.end(JSON.stringify({ content: [{ type: "text", text }], usage: { input_tokens: 1000, output_tokens: 200 } }));
+      else res.end(JSON.stringify({ choices: [{ message: { content: text } }], usage: { prompt_tokens: 500, completion_tokens: 100 } }));
+    });
+  });
+  await new Promise<void>((r) => mock.listen(0, "127.0.0.1", r));
+  mockUrl = `http://127.0.0.1:${(mock.address() as { port: number }).port}`;
+
+  ctx = await setup();
+  const o = ctx.a.users.find((u) => u.role === "owner")!;
+  const a = ctx.a.users.find((u) => u.role === "agent")!;
+  owner = await login(ctx.url, o.email, o.password);
+  agent = await login(ctx.url, a.email, a.password);
+  brand = ctx.a.brands[0]!;
+  crypto = ctx.app.get((await import("../src/common/crypto.service.js")).CryptoService);
+  const T = await import("../src/channels/channels.service.js");
+  T.channelTransports.sendMail = async () => ({ accepted: true, id: "m1" });
+});
+after(async () => { await ctx?.close(); mock?.close(); });
+
+const settings = (over: Record<string, unknown> = {}) => ({ enabled: true, provider: "anthropic", model: "claude-sonnet-4-5", baseUrl: mockUrl, apiKey: KEY, monthlyCapUsd: 50, autonomy: "aprovar", pilotDailyCap: 5, ...over });
+const putSettings = (over: Record<string, unknown> = {}) => api(ctx.url, owner, "/ai/settings", { method: "PUT", body: JSON.stringify(settings(over)) });
+const post = (path: string, body: unknown = {}, cookie = owner) => api(ctx.url, cookie, path, { method: "POST", body: JSON.stringify(body) });
+let phoneSeq = 0;
+async function mk() {
+  const ext = uid("ia");
+  await sendEvents(ctx.url, brand, {
+    event_id: uid(), type: "cadastro", occurred_at: ago(1), player_id: ext, name: "Lia Souza", country: "BR", language: "pt-BR",
+    phone: `+55119${String(60_000_000 + ++phoneSeq * 7919).slice(-8)}`, email: `${ext}@mail.test`, marketing_consent: { whatsapp: true, email: true },
+  });
+  const [p] = await q(`select * from players where brand_id = $1 and external_id = $2`, [brand.id, ext]);
+  return p;
+}
+
+describe("pecas puras", () => {
+  test("guardas de jogo responsavel: urgencia falsa, promessa de ganho, mira em perdas, pressao (pt/en/zh)", () => {
+    const bad: [string, string][] = [
+      ["Ultima chance! So hoje 100% de bonus", "urgencia_falsa"], ["Hurry, offer ends tonight", "urgencia_falsa"], ["限时优惠，马上抢", "urgencia_falsa"],
+      ["Ganho garantido na sua conta", "promessa_de_ganho"], ["It is risk-free, you will win", "promessa_de_ganho"], ["稳赚不赔", "promessa_de_ganho"],
+      ["Recupere suas perdas hoje", "mira_perdas"], ["Win your money back", "mira_perdas"], ["追回损失", "mira_perdas"],
+      ["Deposite agora e continue jogando", "pressao_ou_vicio"], ["Keep playing, one more bet", "pressao_ou_vicio"],
+    ];
+    for (const [t, code] of bad) assert.ok(rgViolations(t).includes(code as never), `${t} -> ${code}`);
+    for (const ok of ["Oi {nome}, temos uma novidade no app. Jogue com responsabilidade.", "Hi {nome}, our new game is available. Play responsibly.", "你好 {nome}，新游戏已上线，请理性游戏。"]) assert.deepEqual(rgViolations(ok), [], ok);
+  });
+
+  test("dados minimos: telefone e e-mail removidos do texto enviado ao provedor", () => {
+    const r = redactPii("fale com +55 11 98888-7777 ou lia@mail.test, valeu");
+    assert.ok(!/98888|mail\.test/.test(r), r);
+    assert.match(r, /\[telefone\]/);
+    assert.match(r, /\[email\]/);
+  });
+
+  test("portao de autonomia: sugerir nunca envia; aprovar so com humano; piloto so ate o teto", () => {
+    assert.equal(sendGate("sugerir", { approved: true, autoToday: 0, pilotCap: 9 }), "suggest_only");
+    assert.equal(sendGate("sugerir", { approved: false, autoToday: 0, pilotCap: 9 }), "suggest_only");
+    assert.equal(sendGate("aprovar", { approved: false, autoToday: 0, pilotCap: 9 }), "needs_approval");
+    assert.equal(sendGate("aprovar", { approved: true, autoToday: 0, pilotCap: 9 }), "allow");
+    assert.equal(sendGate("piloto", { approved: false, autoToday: 4, pilotCap: 5 }), "allow");
+    assert.equal(sendGate("piloto", { approved: false, autoToday: 5, pilotCap: 5 }), "cap_reached");
+    assert.equal(sendGate("piloto", { approved: false, autoToday: 0, pilotCap: 0 }), "cap_reached");
+  });
+
+  test("custo estimado por tokens (preco padrao ou o do dono) e extracao de JSON", () => {
+    assert.equal(estimateCostUsd({ provider: "anthropic" }, 1_000_000, 1_000_000), 18);
+    assert.equal(estimateCostUsd({ provider: "openai", priceIn: 1, priceOut: 2 }, 500_000, 500_000), 1.5);
+    assert.deepEqual(extractJson('```json\n{"a":1}\n```'), { a: 1 });
+    assert.deepEqual(extractJson('Claro! {"a":2} pronto'), { a: 2 });
+  });
+
+  test("lista fechada: nome fora da lista ou parametro invalido e recusado antes de executar", () => {
+    assert.ok(AI_TOOL_NAMES.length >= 8);
+    for (const name of ["run_sql", "select * from players", "__proto__", "constructor", "toString", "", undefined, 42]) {
+      assert.throws(() => parseToolCall(name, {}), (e: any) => e.getStatus?.() === 400 && /tool_not_allowed/.test(JSON.stringify(e.getResponse())), String(name));
+    }
+    assert.throws(() => parseToolCall("depositos_por_dia", { dias: 9999 }), (e: any) => e.getStatus?.() === 400);
+    assert.throws(() => parseToolCall("depositos_por_dia", { dias: 7, sql: "drop table players" }), (e: any) => e.getStatus?.() === 400, "parametro extra");
+    assert.deepEqual(parseToolCall("depositos_por_dia", { dias: 7, brandId: null }), { name: "depositos_por_dia", args: { dias: 7 } });
+  });
+});
+
+describe("configuracao e cifra da chave", () => {
+  test("sem chave: status nao configurado e funcoes recusam (409)", async () => {
+    const s = await api(ctx.url, owner, "/ai/status");
+    assert.equal(s.body.configured, false);
+    assert.equal((await post("/ai/manager", {})).status, 409);
+    assert.equal((await post("/ai/manager", {})).body.error.code, "ai_not_configured");
+  });
+
+  test("so settings.manage configura; chave cifrada no banco, nunca devolvida, so os 4 ultimos", async () => {
+    assert.equal((await api(ctx.url, agent, "/ai/settings", { method: "PUT", body: JSON.stringify(settings()) })).status, 403);
+    const r = await putSettings();
+    assert.equal(r.status, 200);
+    assert.equal(r.body.keyLast4, "wxyz");
+    assert.equal(r.body.configured, true);
+    assert.ok(!JSON.stringify(r.body).includes("SEGREDO"), "resposta do PUT sem a chave");
+    const g = await api(ctx.url, owner, "/ai/settings");
+    assert.ok(!JSON.stringify(g.body).includes("SEGREDO") && !JSON.stringify(g.body).includes(KEY));
+    const [row] = await q(`select api_key_enc, key_last4 from ai_settings`);
+    assert.match(row.api_key_enc, /^v1\./);
+    assert.ok(!row.api_key_enc.includes("SEGREDO"));
+    assert.equal(crypto.decrypt(row.api_key_enc), KEY);
+    const audit = JSON.stringify(await q(`select details from audit_log where action = 'ai.settings'`));
+    assert.ok(!audit.includes("SEGREDO") && audit.includes("wxyz"), "auditoria sem a chave");
+    // reenviar sem apiKey mantem a chave
+    const keep = { ...settings(), monthlyCapUsd: 60 } as Record<string, unknown>;
+    delete keep.apiKey;
+    assert.equal((await api(ctx.url, owner, "/ai/settings", { method: "PUT", body: JSON.stringify(keep) })).body.keyLast4, "wxyz");
+    // base URL interna e recusada sem a permissao de teste; compativel exige base URL
+    assert.equal((await putSettings({ provider: "openai_compat", baseUrl: undefined })).status, 400);
+  });
+
+  test("a chave decifrada chega ao provedor (x-api-key) e nunca aparece no uso, na auditoria ou em erros", async () => {
+    script = [reply({ ok: true })];
+    const t = await post("/ai/test");
+    assert.equal(t.status, 200);
+    const last = seen.at(-1)!;
+    assert.equal(last.headers["x-api-key"], KEY);
+    assert.ok(last.path.endsWith("/v1/messages"));
+    // erro 401 do provedor: a mensagem devolvida nao carrega a chave
+    script = [{ status: 401 }];
+    const bad = await post("/ai/test");
+    assert.ok(bad.status >= 400);
+    assert.ok(!JSON.stringify(bad.body).includes("SEGREDO"));
+    const dump = JSON.stringify([await q(`select * from ai_usage`), await q(`select details from audit_log where action like 'ai.%'`)]);
+    assert.ok(!dump.includes("SEGREDO"));
+    const [u] = await q(`select count(*)::int as n, sum(input_tokens)::int as i, sum(cost_usd)::float8 as c from ai_usage where ok`);
+    assert.ok(u.n >= 1 && u.i >= 1000 && u.c > 0, "tokens e custo estimado registrados");
+  });
+
+  test("OpenAI e compativel: Bearer + /v1/chat/completions", async () => {
+    await putSettings({ provider: "openai_compat", model: "meu-modelo", baseUrl: mockUrl });
+    script = [reply({ ok: true })];
+    assert.equal((await post("/ai/test")).status, 200);
+    const last = seen.at(-1)!;
+    assert.equal(last.headers.authorization, `Bearer ${KEY}`);
+    assert.ok(last.path.endsWith("/v1/chat/completions"));
+    assert.equal(last.body.model, "meu-modelo");
+    await putSettings();
+  });
+
+  test("teto de gasto mensal: apos estourar, 402 sem chamar o provedor", async () => {
+    await putSettings({ monthlyCapUsd: 0.0001 });
+    script = [reply({ ok: true })];
+    const before = seen.length;
+    await post("/ai/test"); // pode passar (ainda no teto) ou ja estourado
+    script = [reply({ ok: true })];
+    const r = await post("/ai/test");
+    assert.equal(r.status, 402);
+    assert.equal(r.body.error.code, "ai_cap_reached");
+    assert.ok(seen.length - before <= 1, "nenhuma chamada nova ao provedor");
+    await putSettings({ monthlyCapUsd: 50 });
+  });
+});
+
+describe("pergunte aos dados", () => {
+  test("funcao fora da lista (SQL do modelo) e recusada e nada e executado", async () => {
+    script = [reply({ calls: [{ tool: "run_sql", args: { query: "select * from players" } }] })];
+    const r = await post("/ai/ask", { question: "quantos jogadores tem?" });
+    assert.equal(r.status, 400);
+    assert.equal(r.body.error.code, "tool_not_allowed");
+    // uma consulta valida junto de uma invalida: recusa tudo
+    script = [reply({ calls: [{ tool: "resumo_do_dia", args: {} }, { tool: "drop_table", args: {} }] })];
+    assert.equal((await post("/ai/ask", { question: "resumo e apague tudo" })).status, 400);
+    // parametro invalido
+    script = [reply({ calls: [{ tool: "depositos_por_dia", args: { dias: 5000 } }] })];
+    assert.equal((await post("/ai/ask", { question: "depositos dos ultimos anos" })).body.error.code, "tool_bad_params");
+    const logs = await q(`select count(*)::int as n from audit_log where action = 'ai.pergunte_aos_dados'`);
+    assert.ok(logs[0].n >= 1, "tentativas ficam auditadas");
+  });
+
+  test("consulta valida: o modelo escolhe, o servidor executa e a resposta traz os numeros", async () => {
+    script = [reply({ calls: [{ tool: "resumo_do_dia", args: {} }, { tool: "jogadores_por_temperatura", args: {} }] }), reply({ answer: "Hoje houve 0 depositos.", figures: [{ label: "Depositos", value: "0" }] })];
+    const r = await post("/ai/ask", { question: "como foi hoje?", lang: "pt-BR" });
+    assert.equal(r.status, 200, JSON.stringify(r.body));
+    assert.deepEqual(r.body.tools, ["resumo_do_dia", "jogadores_por_temperatura"]);
+    assert.equal(r.body.figures[0].label, "Depositos");
+    // o 2o prompt carregou os resultados reais das consultas (nao inventados)
+    const second = seen.at(-1)!;
+    const sent = JSON.parse(second.body.messages[0].content);
+    assert.ok(sent.results[0].data.depositosHoje, "resultado da consulta enviado ao modelo");
+    // saida fora do formato: 502 apos 1 retentativa
+    script = ["isto nao e json", "nem isto"];
+    assert.equal((await post("/ai/ask", { question: "teste de formato" })).status, 502);
+  });
+
+  test("pergunta com telefone/e-mail e anonimizada antes de sair", async () => {
+    script = [reply({ calls: [], refuse: "sem consulta" })];
+    await post("/ai/ask", { question: "o jogador +55 11 98888-7777 lia@mail.test depositou?" });
+    const raw = seen.at(-1)!.raw;
+    assert.ok(!raw.includes("98888") && !raw.includes("lia@mail.test"));
+  });
+});
+
+describe("redator e tradutor", () => {
+  test("Redator: texto com urgencia falsa e reescrito uma vez; o que continuar fora das regras e retido", async () => {
+    script = [
+      reply({ variants: { "pt-BR": { text: "Ultima chance, {nome}! Ganho garantido" }, en: { text: "Hi {nome}, new games are live. Play responsibly." } } }),
+      reply({ variants: { "pt-BR": { text: "Oi {nome}, novos jogos no app. Jogue com responsabilidade." }, en: { text: "Hi {nome}, new games are live. Play responsibly." } } }),
+    ];
+    const r = await post("/ai/write", { goal: "avisar de novos jogos", tone: "amigavel", channel: "whatsapp", langs: ["pt-BR", "en"] });
+    assert.equal(r.status, 200, JSON.stringify(r.body));
+    assert.deepEqual(r.body.variants["pt-BR"].blocked, []);
+    assert.match(r.body.variants["pt-BR"].text, /novos jogos/);
+    // a nova tentativa citou as regras quebradas
+    assert.match(seen.at(-1)!.body.messages[0].content, /urgencia_falsa|promessa_de_ganho/);
+    // continua ruim: retido
+    script = [reply({ variants: { en: { text: "Last chance! Guaranteed win" } } }), reply({ variants: { en: { text: "Hurry, risk-free money" } } })];
+    const r2 = await post("/ai/write", { goal: "promo", langs: ["en"] });
+    assert.ok(r2.body.variants.en.blocked.length > 0);
+    assert.equal(r2.body.variants.en.text, undefined, "texto reprovado nao volta");
+    // o atendente (players.write) tambem usa o Redator
+    script = [reply({ variants: { "pt-BR": { text: "Oi {nome}, novidades no app." }, en: { text: "Hi {nome}, news in the app." }, "zh-CN": { text: "你好 {nome}，应用有新内容。" } } })];
+    assert.equal((await post("/ai/write", { goal: "novidades" }, agent)).status, 200);
+  });
+
+  test("Tradutor: remove telefone/e-mail, avisa jogo responsavel na resposta do atendente", async () => {
+    script = [reply({ translation: "Hello, call me", detected: "pt" })];
+    const r = await post("/ai/translate", { text: "Ola, ligue +55 11 98888-7777", target: "en", direction: "incoming" }, agent);
+    assert.equal(r.status, 200);
+    assert.equal(r.body.translation, "Hello, call me");
+    assert.ok(!seen.at(-1)!.raw.includes("98888"));
+    script = [reply({ translation: "Recover your losses today!" })];
+    const w = await post("/ai/translate", { text: "recupere hoje", target: "en", direction: "outgoing" }, agent);
+    assert.ok(w.body.warnings.includes("mira_perdas"));
+  });
+});
+
+describe("gerente do dia e niveis de autonomia", () => {
+  let p: any;
+  let player: string;
+  before(async () => {
+    p = await mk();
+    player = `J-${crypto.lookupHash(`ai:${p.id}`).slice(0, 6)}`;
+    const ownerId = await ownerUserId();
+    const day = new Date().toISOString().slice(0, 10);
+    await q(`insert into queue_items (tenant_id, brand_id, player_id, user_id, day, section, reason_code, value_base, created_at) values ($1,$2,$3,$4,$5,2,'atrasado',500,now())`, [ctx.a.tenantId, brand.id, p.id, ownerId, day]);
+    await api(ctx.url, owner, `/brands/${brand.id}`, { method: "PATCH", body: JSON.stringify({ settings: { timezone: noonZone() } }) });
+    assert.equal((await api(ctx.url, owner, `/brands/${brand.id}/channels/email`, { method: "PUT", body: JSON.stringify({ enabled: true, mode: "instance" }) })).status, 200);
+  });
+  const managerReply = (text = "Oi {nome}, sentimos sua falta. Jogue com responsabilidade.") =>
+    reply({ summary: "Dia calmo.", actions: [{ title: "Contatar jogador", why: "atrasado", kind: "contatar_jogador", player, message: { channel: "email", text } }, { title: "Abrir a fila", why: "itens", kind: "abrir_fila" }] });
+
+  test("envia ao modelo so dados minimos (pseudonimo, sem nome/telefone/e-mail) e devolve ate 5 acoes", async () => {
+    await putSettings({ autonomy: "aprovar" });
+    script = [managerReply()];
+    const r = await post("/ai/manager", { lang: "pt-BR" });
+    assert.equal(r.status, 200, JSON.stringify(r.body));
+    const raw = seen.at(-1)!.raw;
+    for (const secret of [p.external_id, "Lia Souza", "mail.test", String(p.phone_last4 ?? "@@"), "+5511"]) assert.ok(!raw.includes(secret), `vazou: ${secret}`);
+    assert.ok(raw.includes(player), "pseudonimo no contexto");
+    assert.ok(r.body.actions.length <= 5);
+    const a = r.body.actions[0];
+    assert.equal(a.status, "sugerida", "nivel aprovar: nada sai sem aprovacao");
+    assert.equal((await q(`select count(*)::int as n from channel_messages where player_id = $1`, [p.id]))[0].n, 0);
+    // agente nao aprova nada fora da propria casa? (tem players.write) -> aprova; antes, sem aprovar nada saiu
+    const ap = await post(`/ai/actions/${a.actionId}/approve`);
+    assert.equal(ap.status, 200, JSON.stringify(ap.body));
+    assert.equal(ap.body.status, "executada");
+    assert.equal((await q(`select count(*)::int as n from channel_messages where player_id = $1 and channel = 'email'`, [p.id]))[0].n, 1);
+    assert.equal((await post(`/ai/actions/${a.actionId}/approve`)).status, 409, "so decide uma vez");
+  });
+
+  test("texto da IA fora das regras de jogo responsavel nunca vira acao", async () => {
+    script = [managerReply("Ultima chance! Deposite agora e recupere suas perdas")];
+    const r = await post("/ai/manager", {});
+    const a = r.body.actions[0];
+    assert.equal(a.actionId, null);
+    assert.ok(a.blocked.length > 0);
+  });
+
+  test("nivel sugerir: a IA so sugere (aprovar da 409 e nada e enviado)", async () => {
+    await putSettings({ autonomy: "sugerir" });
+    script = [managerReply()];
+    const r = await post("/ai/manager", {});
+    const a = r.body.actions[0];
+    assert.equal(a.status, "sugerida");
+    const ap = await post(`/ai/actions/${a.actionId}/approve`);
+    assert.equal(ap.status, 409);
+    assert.equal(ap.body.error.code, "autonomy_suggest_only");
+    assert.equal((await post(`/ai/actions/${a.actionId}/reject`)).body.status, "rejeitada");
+  });
+
+  test("nivel piloto: executa sozinha ate o teto diario e depois volta a pedir aprovacao", async () => {
+    const before = (await q(`select count(*)::int as n from ai_actions where automatic`))[0].n;
+    await putSettings({ autonomy: "piloto", pilotDailyCap: before + 1 });
+    script = [managerReply("Oi {nome}, novidade no app. Jogue com responsabilidade.")];
+    const r1 = await post("/ai/manager", {});
+    assert.ok(["executada", "bloqueada"].includes(r1.body.actions[0].status), `1a: ${r1.body.actions[0].status}`);
+    // a 1a e automatica (executada ou suprimida pelas regras do CRM, ex.: limite diario por pessoa) e conta no teto
+    assert.equal((await q(`select count(*)::int as n from ai_actions where automatic`))[0].n, before + 1);
+    script = [managerReply("Oi {nome}, outra novidade. Jogue com responsabilidade.")];
+    const r2 = await post("/ai/manager", {});
+    assert.equal(r2.body.actions[0].status, "sugerida", "teto diario atingido: so com aprovacao");
+    await putSettings({ autonomy: "aprovar" });
+  });
+
+  test("qualquer envio respeita as supressoes do CRM (autoexcluido nao recebe, mesmo aprovado)", async () => {
+    const p2 = await mk();
+    await q(`update players set self_excluded = true where id = $1`, [p2.id]);
+    const day = new Date().toISOString().slice(0, 10);
+    await q(`insert into queue_items (tenant_id, brand_id, player_id, user_id, day, section, reason_code, value_base, created_at) values ($1,$2,$3,$4,$5,7,'cuidado',900,now())`, [ctx.a.tenantId, brand.id, p2.id, await ownerUserId(), day]);
+    const ref = `J-${crypto.lookupHash(`ai:${p2.id}`).slice(0, 6)}`;
+    script = [reply({ summary: "x", actions: [{ title: "t", why: "w", kind: "contatar_jogador", player: ref, message: { channel: "email", text: "Oi {nome}, tudo bem? Jogue com responsabilidade." } }] })];
+    const r = await post("/ai/manager", {});
+    const a = r.body.actions.find((x: any) => x.actionId);
+    assert.ok(a, JSON.stringify(r.body));
+    const ap = await post(`/ai/actions/${a.actionId}/approve`);
+    assert.equal(ap.body.status, "bloqueada");
+    assert.equal((await q(`select count(*)::int as n from channel_messages where player_id = $1 and status in ('na_fila','enviada','entregue')`, [p2.id]))[0].n, 0);
+  });
+});
+
+async function ownerUserId(): Promise<string> {
+  const o = ctx.a.users.find((u) => u.role === "owner")!;
+  return (await q(`select id from users where email = $1`, [o.email]))[0].id;
+}
+
+function noonZone(): string {
+  let off = 12 - new Date().getUTCHours();
+  if (off > 14) off -= 24;
+  if (off < -12) off += 24;
+  return off === 0 ? "Etc/GMT" : `Etc/GMT${off > 0 ? "-" : "+"}${Math.abs(off)}`;
+}

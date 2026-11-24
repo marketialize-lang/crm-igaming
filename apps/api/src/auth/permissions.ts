@@ -5,10 +5,11 @@ import { PERMISSIONS } from "@crm/shared";
 /**
  * Permissoes: as das Fases 1–3 vem de @crm/shared (PERMISSIONS). As da Fase 4 (spec fase4 §13.5) ficam aqui ate entrarem
  * no shared (PEDIDO AO SHARED) e voltam em SessionUser.permissions:
+ *  profit.read (Motor 1 — Lucro real: ver; dono, admin e gestor), profit.manage (editar custos, recalcular, aplicar tag; so dono/admin),
  *  queue.read (fila do dia), teams.manage (visao do gerente: filas de todos, redistribuir, 提成 de todos, regra da equipe),
  *  teamcommission.approve (reservada para o fechamento do 提成), rg.release (liberar risco de dano / cacador de bonus).
  */
-export const PHASE4_PERMISSIONS = ["queue.read", "teams.manage", "teamcommission.approve", "rg.release"] as const;
+export const PHASE4_PERMISSIONS = ["queue.read", "teams.manage", "teamcommission.approve", "rg.release", "profit.read", "profit.manage"] as const;
 export type Phase4Permission = (typeof PHASE4_PERMISSIONS)[number];
 export type ApiPermission = Permission | Phase4Permission;
 export const ALL_PERMISSIONS: ApiPermission[] = [...PERMISSIONS, ...PHASE4_PERMISSIONS];
@@ -17,7 +18,7 @@ export const ALL_PERMISSIONS: ApiPermission[] = [...PERMISSIONS, ...PHASE4_PERMI
 export const ROLE_PERMISSIONS: Record<Role, ApiPermission[]> = {
   owner: [...ALL_PERMISSIONS],
   admin: [...ALL_PERMISSIONS],
-  manager: ["players.read", "players.write", "dashboard.read", "settings.manage", "influencers.read", "influencers.manage", "queue.read", "teams.manage"],
+  manager: ["players.read", "players.write", "dashboard.read", "settings.manage", "influencers.read", "influencers.manage", "queue.read", "teams.manage", "profit.read"],
   agent: ["players.read", "players.write", "queue.read"],
   influencer_manager: ["players.read", "dashboard.read", "influencers.read", "influencers.manage"],
   viewer: ["players.read", "dashboard.read", "influencers.read"],

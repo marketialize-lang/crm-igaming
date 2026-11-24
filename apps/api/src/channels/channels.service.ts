@@ -3,10 +3,13 @@ import { sql } from "drizzle-orm";
 import { Redis } from "ioredis";
 import { createHash } from "node:crypto";
 import { isIP } from "node:net";
+import { decideOffer } from "../uplift/holdout.js";
+import { enqueueFreeRoundsForOffer } from "../uplift/actions.service.js";
 import { isPrivateHost, resolveSafeIp } from "../common/net-guard.js";
 import nodemailer, { type Transporter } from "nodemailer";
 import { generateVAPIDKeys, sendNotification } from "web-push";
 import { z } from "zod";
+import { normalizePhone } from "@crm/shared";
 import type { SessionUser } from "@crm/shared";
 import { DbService, one, rows, type Row, type Tx } from "../db/db.service.js";
 import { CryptoService } from "../common/crypto.service.js";
@@ -22,7 +25,10 @@ import {
   OutboundService, ageVerified, endOfLocalDay, isMinor, pickLocale, playerVariables, quietUntil, render, riskLocked, waPolicyOf,
   type QueueMessageInput, type QueueMessageResult, type SourceType, type SuppressionReason,
 } from "../automation/outbound.service.js";
-import type { Channel, FreeChannel } from "./channel-names.js";
+import { isPaidChannel, type Channel, type FreeChannel } from "./channel-names.js";
+import { SmsService, smsConfigSchema, type SmsCfg } from "./sms/sms.service.js";
+import { rateFor } from "./sms/cost.js";
+import { smsLength } from "./sms/segments.js";
 import { buildEmail, type EmailContent, type EmailLocaleContent } from "./mail-render.js";
 import { signEventToken, verifyEventToken } from "./site-token.js";
 
@@ -31,6 +37,7 @@ const UUID = /^[0-9a-f-]{36}$/i;
 
 export { CHANNEL_NAMES, channelsSchema, type Channel, type FreeChannel } from "./channel-names.js";
 export const FREE_CHANNELS: readonly FreeChannel[] = ["webpush", "popup", "email"];
+export { smsConfigSchema };
 
 /** Pop-up so e candidato a quem foi visto no site nestes dias. */
 export const POPUP_PRESENCE_DAYS = 30;
@@ -38,7 +45,7 @@ export const PUSH_MAX_FAILURES = 5;
 const PUSH_CONCURRENCY = 4;
 
 /** Motivos que so dizem "este canal nao serve para esta pessoa": o proximo canal da lista e tentado. */
-const CHANNEL_LEVEL = new Set<SuppressionReason>(["sem_email", "sem_push", "sem_presenca_site", "canal_desativado", "opt_out", "sem_opt_in", "sem_celular", "atendimento_aberto"]);
+const CHANNEL_LEVEL = new Set<SuppressionReason>(["sem_email", "sem_push", "sem_presenca_site", "canal_desativado", "opt_out", "sem_opt_in", "sem_celular", "atendimento_aberto", "sem_preco_sms"]);
 
 // ------------------------------------------------------------------ transportes (trocaveis nos testes)
 
@@ -149,6 +156,7 @@ interface BrandCfg {
   email: Row & { enabled?: boolean; mode?: "instance" | "brand" };
   push: Row & { enabled?: boolean; ttlSeconds?: number; iconUrl?: string };
   popup: Row & { enabled?: boolean; ttlHours?: number };
+  sms: SmsCfg;
 }
 
 export interface MultiInput {
@@ -195,6 +203,7 @@ export class ChannelsService {
     private readonly brands: BrandsService,
     private readonly links: LinksService,
     private readonly outbound: OutboundService,
+    private readonly sms: SmsService,
   ) {}
 
   // ---------------------------------------------------------------- VAPID (por instancia)
@@ -220,8 +229,8 @@ export class ChannelsService {
   // ---------------------------------------------------------------- configuracao por casa
 
   async loadCfg(tx: Tx, brandId: string): Promise<BrandCfg> {
-    const r = await one(tx, sql`select email, push, popup from brand_channels where brand_id = ${brandId}`);
-    return { email: r?.email ?? {}, push: r?.push ?? {}, popup: r?.popup ?? {} };
+    const r = await one(tx, sql`select email, push, popup, sms from brand_channels where brand_id = ${brandId}`);
+    return { email: r?.email ?? {}, push: r?.push ?? {}, popup: r?.popup ?? {}, sms: r?.sms ?? {} };
   }
 
   private emailUsable(e: BrandCfg["email"]): boolean {
@@ -245,10 +254,11 @@ export class ChannelsService {
       },
       push: { enabled: !!cfg.push.enabled, ttlSeconds: cfg.push.ttlSeconds ?? 86_400, iconUrl: cfg.push.iconUrl ?? null, vapidPublicKey: v.publicKey },
       popup: { enabled: !!cfg.popup.enabled, ttlHours: cfg.popup.ttlHours ?? 72 },
+      sms: this.sms.view(cfg.sms),
     };
   }
 
-  private async saveCfg(user: SessionUser, brandId: string, col: "email" | "push" | "popup", value: Row, ip?: string) {
+  private async saveCfg(user: SessionUser, brandId: string, col: "email" | "push" | "popup" | "sms", value: Row, ip?: string) {
     await this.db.withTenant(user.tenantId, async (tx) => {
       await this.brands.getBrand(tx, brandId, user);
       await tx.execute(sql`
@@ -281,6 +291,28 @@ export class ChannelsService {
   }
   putPopup(user: SessionUser, brandId: string, b: z.infer<typeof popupConfigSchema>, ip?: string) {
     return this.saveCfg(user, brandId, "popup", b, ip);
+  }
+
+  async putSms(user: SessionUser, brandId: string, b: z.infer<typeof smsConfigSchema>, ip?: string) {
+    const cur = (await this.db.withTenant(user.tenantId, async (tx) => {
+      await this.brands.getBrand(tx, brandId, user);
+      return this.loadCfg(tx, brandId);
+    })).sms;
+    const value = this.sms.buildConfig(b, cur);
+    return this.saveCfg(user, brandId, "sms", JSON.parse(JSON.stringify({ ...value, provider: b.provider })), ip);
+  }
+
+  /** SMS de teste com a configuracao da casa (custa uma mensagem na conta do dono). */
+  async sendSmsTest(user: SessionUser, brandId: string, b: { to: string; text: string }) {
+    const cfg = await this.db.withTenant(user.tenantId, async (tx) => {
+      await this.brands.getBrand(tx, brandId, user);
+      return (await this.loadCfg(tx, brandId)).sms;
+    });
+    if (!this.sms.usable(cfg)) throw badRequest("SMS nao configurado ou desligado");
+    const to = normalizePhone(b.to, null);
+    if (!to) throw badRequest("numero invalido (formato internacional, ex.: +5511999999999)");
+    const r = await this.sms.send(cfg, brandId, { id: "test", to, text: b.text });
+    return { ok: r.accepted, error: r.accepted ? undefined : r.error, segments: smsLength(b.text).segments };
   }
 
   private fromHeader(e: BrandCfg["email"], brandName: string): string {
@@ -380,7 +412,7 @@ export class ChannelsService {
    * Supressoes que valem para QUALQUER canal (autoexclusao, menor, trava de risco, casa pausada, cacador de bonus, VIP,
    * idade verificada e limite diario por pessoa somando canais).
    */
-  async globalSuppression(tx: Tx, p: Row, o: { tenantId: string; settings: BrandSettingsExt; sourceType: SourceType; informational?: boolean; bonusId?: string | null; skipCap?: boolean }, now: Date): Promise<SuppressionReason | null> {
+  async globalSuppression(tx: Tx, p: Row, o: { tenantId: string; settings: BrandSettingsExt; sourceType: SourceType; informational?: boolean; bonusId?: string | null; skipCap?: boolean; sourceId?: string | null; campaignId?: string | null }, now: Date): Promise<SuppressionReason | null> {
     const auto = automationOf(o.settings);
     if (auto.paused) return "casa_pausada";
     if (p.self_excluded) return "autoexcluido";
@@ -394,15 +426,26 @@ export class ChannelsService {
       const limit = waPolicyOf(o.settings).dailyCapPerPerson ?? (await tenantSettings(tx, o.tenantId)).messaging.dailyLimitPerPerson;
       if ((await this.dailyCount(tx, p, now)) >= limit) return "limite_diario";
     }
+    // Motores 2 e 3: ofertas de bonus passam pelo jogo responsavel, orcamento, supressao por segmento e controle (holdout).
+    if (o.bonusId) {
+      const up = await decideOffer(tx, p, { tenantId: o.tenantId, brandId: p.brand_id, sourceType: o.sourceType, sourceId: o.sourceId, campaignId: o.campaignId, bonusId: o.bonusId }, now);
+      if (up) return up;
+    }
     return null;
   }
 
   /** O canal gratis serve para esta pessoa agora? (consentimento, opt-out por canal, endereco/inscricao/presenca, canal ligado). */
   async availability(tx: Tx, p: Row, ch: FreeChannel, cfg: BrandCfg, now: Date): Promise<SuppressionReason | null> {
-    const conf = ch === "email" ? cfg.email : ch === "webpush" ? cfg.push : cfg.popup;
-    if (!conf.enabled || (ch === "email" && !this.emailUsable(cfg.email))) return "canal_desativado";
+    const conf = ch === "email" ? cfg.email : ch === "webpush" ? cfg.push : ch === "sms" ? cfg.sms : cfg.popup;
+    if (!conf.enabled || (ch === "email" && !this.emailUsable(cfg.email)) || (ch === "sms" && !this.sms.usable(cfg.sms))) return "canal_desativado";
     if (await one(tx, sql`select 1 from channel_opt_outs where player_id = ${p.id} and channel = ${ch}`)) return "opt_out";
-    if (ch === "email") {
+    if (ch === "sms") {
+      if (!p.phone_enc) return "sem_celular";
+      if (await this.sms.isBlocked(tx, p.brand_id, p.phone_hash)) return "opt_out";
+      if (p.marketing_consent?.sms === false) return "opt_out";
+      if (p.marketing_consent?.sms !== true) return "sem_opt_in";
+      if (!rateFor(await this.sms.rates(tx, p.brand_id), p.country)) return "sem_preco_sms";
+    } else if (ch === "email") {
       if (!p.email_enc) return "sem_email";
       if (p.marketing_consent?.email === false) return "opt_out";
       if (p.marketing_consent?.email !== true) return "sem_opt_in";
@@ -425,7 +468,7 @@ export class ChannelsService {
   async queueMulti(tx: Tx, input: MultiInput): Promise<MultiResult> {
     const now = input.now ?? clockNow();
     const category = input.category ?? "marketing";
-    const chans = input.channels.filter((c) => !(input.freeOnly && c === "whatsapp"));
+    const chans = input.channels.filter((c) => !(input.freeOnly && isPaidChannel(c)));
     if (!chans.length) throw badRequest("nenhum canal gratis na lista (\"somente canais gratis\" exclui o WhatsApp)");
     const p = await one(tx, sql`select * from players where id = ${input.playerId}`);
     if (!p) throw new Error("jogador nao encontrado");
@@ -436,7 +479,7 @@ export class ChannelsService {
       category, deferrable: input.deferrable, informational: input.informational, expiresInMinutes: input.expiresInMinutes, now, ...(input.wa ?? {}),
     });
     const callWa = async (): Promise<MultiResult> => ({ ...(await this.outbound.queueMessage(tx, waBase())), channel: "whatsapp" });
-    const gOpts = { tenantId: input.tenantId, settings: input.settings, sourceType: input.sourceType, informational: input.informational, bonusId: input.bonusId };
+    const gOpts = { tenantId: input.tenantId, settings: input.settings, sourceType: input.sourceType, informational: input.informational, bonusId: input.bonusId, sourceId: input.sourceId, campaignId: input.campaignId };
 
     const glob = await this.globalSuppression(tx, p, gOpts, now);
     if (glob) return chans[0] === "whatsapp" ? callWa() : this.insertSuppressed(tx, p, chans[0] as FreeChannel, input, glob, category, now);
@@ -509,8 +552,16 @@ export class ChannelsService {
       title = mail.subject;
       body = JSON.stringify({ text: mail.text, html: mail.html });
     } else {
-      title = render(input.subject?.[locale] ?? c.subject ?? brandName, vars);
+      title = ch === "sms" ? "" : render(input.subject?.[locale] ?? c.subject ?? brandName, vars);
       body = render(c.text ?? "", vars);
+    }
+    // SMS: segmentos (GSM-7/UCS-2) e custo estimado pela tabela de precos do pais, gravados na mensagem.
+    let smsInfo: { segments: number; encoding: string; cost: number; currency: string } | null = null;
+    if (ch === "sms") {
+      const len = smsLength(body);
+      const rate = rateFor(await this.sms.rates(tx, input.brandId), p.country);
+      if (!len.segments || !rate) return this.insertSuppressed(tx, p, ch, input, "sem_preco_sms", category, now);
+      smsInfo = { segments: len.segments, encoding: len.encoding, cost: Math.round(len.segments * rate.pricePerSegment * 1_000_000) / 1_000_000, currency: rate.currency };
     }
     const scheduledFor = deferUntil ?? now;
     const tz = playerTimezone(p.country, input.settings);
@@ -520,15 +571,16 @@ export class ChannelsService {
     const plan = ch === "webpush" && rest.length ? { rest, freeOnly: !!input.freeOnly, input: planOf(input) } : null;
     await tx.execute(sql`
       insert into channel_messages (id, tenant_id, brand_id, player_id, channel, locale, status, source_type, source_id, run_id, campaign_id, bonus_id, category, is_offer,
-                                    email_template_id, title_enc, body_enc, variables_enc, plan, scheduled_for, expires_at, created_at)
+                                    email_template_id, title_enc, body_enc, variables_enc, plan, scheduled_for, expires_at, created_at, segments, encoding, currency, cost)
       values (${msgId}, ${input.tenantId}, ${input.brandId}, ${p.id}, ${ch}, ${locale}, 'na_fila', ${input.sourceType}, ${input.sourceId ?? input.campaignId ?? null}, ${input.runId ?? null},
               ${input.campaignId ?? null}, ${input.bonusId ?? null}, ${category}, ${!input.informational && category === "marketing"}, ${input.emailTemplateId ?? null},
               ${this.crypto.encrypt(title)}, ${this.crypto.encrypt(body)}, ${this.crypto.encrypt(JSON.stringify(vars))}, ${plan ? JSON.stringify(plan) : null}::jsonb,
-              ${scheduledFor}, ${expiresAt}, ${now})`);
+              ${scheduledFor}, ${expiresAt}, ${now}, ${smsInfo?.segments ?? null}, ${smsInfo?.encoding ?? null}, ${smsInfo?.currency ?? null}, ${smsInfo?.cost ?? 0})`);
     if (input.bonusId && input.sourceType !== "system") {
       await tx.execute(sql`
         insert into bonus_offers (tenant_id, brand_id, bonus_id, player_id, source_type, source_id, message_id, offered_at)
         values (${input.tenantId}, ${input.brandId}, ${input.bonusId}, ${p.id}, ${input.sourceType === "manual" ? "manual" : input.sourceType}, ${input.sourceId ?? input.campaignId ?? null}, ${msgId}, ${now})`);
+      await enqueueFreeRoundsForOffer(tx, { tenantId: input.tenantId, brandId: input.brandId, playerId: p.id, bonusId: input.bonusId, messageId: msgId });
     }
     return { messageId: msgId, status: "na_fila", reason: null, scheduledFor, channel: ch };
   }
@@ -607,6 +659,7 @@ export class ChannelsService {
     if ("done" in claim) return claim.done;
     const { m, p, cfg, settings, brandName } = claim;
     if (m.channel === "email") return this.sendEmail(tenantId, m, p, cfg, brandName, now);
+    if (m.channel === "sms") return this.sendSms(tenantId, m, p, cfg, now);
     return this.sendPush(tenantId, m, p, cfg, settings, brandName, now);
   }
 
@@ -622,6 +675,19 @@ export class ChannelsService {
       await this.db.withTenant(tenantId, (tx) => tx.execute(sql`
         update channel_messages set status = ${r.accepted ? "entregue" : "enviada"}, sent_at = ${now}, delivered_at = ${r.accepted ? now : null}, external_id = ${r.id ?? null} where id = ${m.id}`));
       return "sent";
+    } catch (e) {
+      await this.db.withTenant(tenantId, (tx) => tx.execute(sql`update channel_messages set status = 'falhou', failed_reason = ${String((e as Error).message).slice(0, 300)} where id = ${m.id}`));
+      return "failed";
+    }
+  }
+
+  private async sendSms(tenantId: string, m: Row, p: Row, cfg: BrandCfg, now: Date): Promise<"sent" | "failed"> {
+    try {
+      const r = await this.sms.send(cfg.sms, m.brand_id, { id: m.id, to: this.crypto.decrypt(p.phone_enc), text: this.crypto.decrypt(m.body_enc) });
+      await this.db.withTenant(tenantId, (tx) => r.accepted
+        ? tx.execute(sql`update channel_messages set status = 'enviada', sent_at = ${now}, external_id = ${r.id ?? null} where id = ${m.id}`)
+        : tx.execute(sql`update channel_messages set status = 'falhou', failed_reason = ${(r.error ?? "recusado pelo provedor").slice(0, 300)} where id = ${m.id}`));
+      return r.accepted ? "sent" : "failed";
     } catch (e) {
       await this.db.withTenant(tenantId, (tx) => tx.execute(sql`update channel_messages set status = 'falhou', failed_reason = ${String((e as Error).message).slice(0, 300)} where id = ${m.id}`));
       return "failed";
@@ -890,7 +956,7 @@ export class ChannelsService {
              coalesce(c.actual_cost, c.expected_cost, 0)::float8 as cost, c.currency as currency
       from outbound_messages m left join wa_message_costs c on c.message_id = m.id where ${cond("m")}
       union all
-      select cm.channel, cm.id, cm.player_id, cm.status, cm.sent_at, cm.delivered_at, cm.opened_at, cm.clicked_at is not null, cm.cost::float8, null::text
+      select cm.channel, cm.id, cm.player_id, cm.status, cm.sent_at, cm.delivered_at, cm.opened_at, cm.clicked_at is not null, cm.cost::float8, cm.currency
       from channel_messages cm where ${cond("cm")}`;
     const counts = await rows(tx, sql`
       with msgs as (${msgs})
@@ -916,12 +982,12 @@ export class ChannelsService {
     const dep = (c: string) => deps.find((r) => r.channel === c);
     return {
       windowDays: days,
-      channels: (["webpush", "popup", "email", "whatsapp"] as Channel[]).filter((c) => by(c)).map((c) => {
+      channels: (["webpush", "popup", "email", "sms", "whatsapp"] as Channel[]).filter((c) => by(c)).map((c) => {
         const r = by(c)!;
         return {
-          channel: c, paid: c === "whatsapp", total: r.total, queued: r.queued, sent: r.sent, delivered: r.delivered, opened: r.opened, clicked: r.clicked,
+          channel: c, paid: isPaidChannel(c), total: r.total, queued: r.queued, sent: r.sent, delivered: r.delivered, opened: r.opened, clicked: r.clicked,
           suppressed: r.suppressed, failed: r.failed, depositors: dep(c)?.depositors ?? 0, depositedBase: Number(dep(c)?.deposited ?? 0).toFixed(2),
-          cost: Math.round(r.cost * 10_000) / 10_000, costCurrency: (r.currency as string | null) ?? (c === "whatsapp" ? null : "USD"),
+          cost: Math.round(r.cost * 10_000) / 10_000, costCurrency: (r.currency as string | null) ?? (isPaidChannel(c) ? null : "USD"),
         };
       }),
     };

@@ -16,7 +16,7 @@ export function allowedOrigins(): string[] {
 
 /**
  * Corpo JSON com limite de tamanho: 2 MB na ingestao (lotes de 500 eventos), 256 KB no resto (A1 web).
- * Guarda o corpo bruto em req.rawBody (HMAC). Nao ha parser de formulario (urlencoded) — A1 / W-2.
+ * Guarda o corpo bruto em req.rawBody (HMAC). Formulario (urlencoded) so no recibo de SMS do Twilio — A1 / W-2.
  */
 export function jsonBodies() {
   const verify = (req: any, _res: unknown, buf: Buffer) => {
@@ -24,7 +24,14 @@ export function jsonBodies() {
   };
   const big = express.json({ limit: process.env.INGEST_BODY_LIMIT ?? "2mb", verify, type: () => true });
   const small = express.json({ limit: process.env.API_BODY_LIMIT ?? "256kb", verify });
-  return (req: Request, res: Response, next: NextFunction) => (req.path === INGEST_PATH ? big(req, res, next) : small(req, res, next));
+  // Unica excecao de formulario: recibos de SMS do Twilio (assinados por X-Twilio-Signature, validado no servico).
+  const form = express.urlencoded({ extended: false, limit: "64kb", parameterLimit: 200, verify });
+  const smsReceipt = /^\/api\/v1\/public\/sms\/[0-9a-f-]{36}\/receipt$/i;
+  return (req: Request, res: Response, next: NextFunction) => {
+    if (req.path === INGEST_PATH) return big(req, res, next);
+    if (req.method === "POST" && smsReceipt.test(req.path) && /^application\/x-www-form-urlencoded/i.test(String(req.headers["content-type"] ?? ""))) return form(req, res, next);
+    return small(req, res, next);
+  };
 }
 
 function err(res: Response, status: number, code: string, message: string) {

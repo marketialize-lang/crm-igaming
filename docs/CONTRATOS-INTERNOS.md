@@ -134,3 +134,23 @@ Enquanto a API não estiver pronta, o painel pode usar uma camada de dados simul
 3. Fluxo de ponta a ponta: subir API + painel → criar chave → rodar simulador → cards aparecem e mudam de coluna ao vivo → dashboard mostra números batendo com o gabarito do simulador.
 4. Os 3 idiomas sem texto faltando.
 5. Relatório final de cada construtor: o que fez, como rodar, o que ficou pendente e pedidos de mudança em `@crm/shared`.
+
+## Motor 1 — Lucro real (migração 0018)
+
+- **Contrato v1.1** (`@crm/shared`): `resumo_apostas.by_game` (≤500: `game_id`, `provider`, `stake`, `payout`, `bets_count`, `bonus_stake?`) e `aposta.provider`. Retrocompatível; `caiyuan-originals` = jogos do criador do CAIYUAN (royalty 0). Guardado em `bet_daily.by_game`.
+- **Custos por tenant** (RLS FORCE): `cost_settings` (royalty padrão 12%, taxa de pagamento padrão), `cost_providers`, `cost_games`, `cost_payment_fees`, `cost_country_taxes`. Defaults criados na 0018 e, para tenants novos, na primeira leitura.
+- **Ledger** (`apps/api/src/profit/profit-math.ts`, aritmética `Dec` exata, câmbio de `loadFx`): `player_profit_daily`, `game_profit_daily` (jogo `_unspecified` / provedor `_unknown` = parte do dia sem `by_game`), `profit_fixed_monthly` (complemento do mínimo mensal de imposto, por casa/país/mês; entra no resumo proporcional aos dias do intervalo), `profit_runs`.
+  - Royalty = GGR do jogo × % do provedor (linear). Imposto = taxa vigente na data × base (ggr|stake) do dia. Comissões = CPA do acordo vigente no dia do FTD (提成 da equipe fica fora da v1). `net_profit = ggr − bônus − royalty − taxas de pagamento − imposto − comissões`.
+- **Job**: `ProfitService.runDaily` (D-1 de cada casa, no fuso dela; carga inicial de 90 dias) dentro de `runAutomation`; sob demanda: `POST /profit/recalc` (fila `profit-recalc`, inline sem Redis). Idempotente por intervalo.
+- **Cenários**: `atual`, `sem_royalty`, `migracao_originais` (`pct` 0–100: pct% do GGR/stake dos jogos com royalty passa a pagar o royalty do provedor do criador, GGR inalterado).
+- **API** (`profit.read`: dono/admin/gestor; `profit.manage`: dono/admin): `GET /profit/summary|players|games|costs`, `POST /profit/recalc`, `POST /profit/players/tag` (tag `sem_bonus`), CRUD `/profit/costs/{providers|games|payment-fees|taxes}` e `PUT /profit/costs/settings`. `PlayerDetail.profit` na ficha. Condição de régua `lucro_real_30d` (`min`/`max`).
+
+## Motores 2 e 3 — Prova de lucro, piloto automático e bônus desperdiçado (migração 0020)
+
+- **Holdout**: controle global (padrão 5%, 0–20%, hash estável por tenant+jogador, nunca recebe bônus automático) + controle local por automação (padrão 10%, mínimo 2%; régua por hash régua+jogador, campanha pelo `control_pct` existente, elevado ao mínimo). Cada decisão grava `automation_assignments` (tratado | controle | holdout_global); a 1ª decisão é definitiva. Aplicado em `OutboundService.checkSuppression` e `ChannelsService.globalSuppression` via `decideOffer` (`apps/api/src/uplift/holdout.ts`), nesta ordem: jogo responsável (autoexcluído, risco de dano, gatilho de perda, teto de bônus 30d) → orçamento → pausa do piloto → supressão por segmento → holdout global → controle local.
+- **Medição**: diferença do `player_profit_daily.net_profit` por jogador na janela (padrão 7 dias, só coortes maduras), tratados × (controle local + global), caudas winsorizadas (padrão 1%), intervalo sequencial mSPRT (`stats.ts`, alfa 5%). Estados: aprendendo → provado lucro | sem prova | prejuízo provado, só após mínimos (dias e jogadores por braço).
+- **Piloto**: `UpliftService.runDaily` (dentro de `runAutomation`, 1x/dia) prova, auto-pausa (régua → `pausada`; campanha → `paused_by_autopilot`), alerta `money_alerts.kind='auto_pausa'`, orçamento mensal (`budget_blocked`), Thompson gaussiano entre `offer_variants` (exploração mínima 5%, teto por variante). Tudo em `autopilot_log` com `undo`.
+- **Bônus desperdiçado**: segmentos temperatura × faixa (baixo D1–3, médio D4–7, alto D8–10 do lucro real 90d) × país × casa; classes persuadível / compraria igual / não responde / reage mal / sem dados; regras em `bonus_suppression_rules` (editáveis e reversíveis).
+- **Rodadas grátis**: tipo `rodadas_gratis` em `bonus_catalog` (`fs_*`), `cost_games.rtp` (50–99,9) e `fs_provider_fee_pct`; ação de saída em `docs/CONTRATO-ACOES-DE-SAIDA.md`.
+- **API** (`profit.read` / `profit.manage`): `/uplift/{settings,proof,run,waste,waste/suppress,rules,log,log/:id/undo,variants/:id,automations/:id/controls}`, `/free-rounds/{games,compare}`, `/brands/:id/actions-endpoint`, `/actions`.
+- **Demo**: `node dist/src/scripts/seed-uplift-demo.js [tenantId] [scale]` cria régua + experimento simulado (`uplift-sim.ts`).

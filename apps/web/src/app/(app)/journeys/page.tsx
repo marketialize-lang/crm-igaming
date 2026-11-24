@@ -22,6 +22,7 @@ import { useApp } from "@/components/providers";
 import { Modal, PageTitle, Skeleton, TempBadge } from "@/components/ui";
 import { Field, Pill, QueryError, ReadOnlyNote, useBrandFilter, type Tone } from "@/components/p2";
 import { useUnits } from "@/components/player-card";
+import { AiWriteButton } from "@/components/ai";
 import { ChannelPicker, ChannelsReportTable, channelsFrom, channelsPayload, channelsError, type ChannelsFormValue } from "@/components/channels";
 import { SmartOptionsField, smartFrom, smartPayload } from "@/components/wa-economy";
 import { dateTime, duration, money, num, percent } from "@/lib/format";
@@ -29,7 +30,7 @@ import { cn } from "@/lib/cn";
 
 type Kind = JourneyStep["type"];
 const KINDS: Kind[] = ["esperar", "condicao", "mensagem", "tarefa", "atribuir", "tag"];
-const CHECKS: JourneyCondition["type"][] = ["sem_deposito_desde_entrada", "deposito_pendente", "temperatura_em", "depositos_no_maximo", "sem_contato_ha_horas"];
+const CHECKS: JourneyCondition["type"][] = ["sem_deposito_desde_entrada", "deposito_pendente", "temperatura_em", "depositos_no_maximo", "sem_contato_ha_horas", "lucro_real_30d"];
 const statusTone: Record<Journey["status"], Tone> = { active: "green", paused: "yellow", draft: "gray", archived: "gray" };
 const KIND_ICON = { esperar: Clock, condicao: GitBranch, mensagem: Send, tarefa: ListChecks, atribuir: UserPlus, tag: Tag } as const;
 const KIND_COLOR: Record<Kind, string> = {
@@ -274,7 +275,9 @@ function useDescribe() {
           ? t("check.depositos_no_maximo_v", { n: c.n })
           : c.type === "sem_contato_ha_horas"
             ? t("check.sem_contato_ha_horas_v", { h: c.hours })
-            : t(`check.${c.type}`);
+            : c.type === "lucro_real_30d"
+              ? t("check.lucro_real_30d_v", { min: c.min ?? "—", max: c.max ?? "—" })
+              : t(`check.${c.type}`);
     return {
       trigger: (tr: JourneyDefinition["trigger"]) => (tr.type === "temperatura" && tr.to?.length ? t("trigger.temperatura_to", { temp: temps(tr.to) }) : t(`trigger.${tr.type}`)),
       check,
@@ -562,6 +565,7 @@ function ConditionEditor({ check, onChange }: { check: JourneyCondition; onChang
     if (type === "temperatura_em") onChange({ type, values: ["frio"] });
     else if (type === "depositos_no_maximo") onChange({ type, n: 0 });
     else if (type === "sem_contato_ha_horas") onChange({ type, hours: 24 });
+    else if (type === "lucro_real_30d") onChange({ type, min: "0" });
     else onChange({ type });
   }
   return (
@@ -576,6 +580,12 @@ function ConditionEditor({ check, onChange }: { check: JourneyCondition; onChang
       {check.type === "temperatura_em" && <TempMulti value={check.values} onChange={(values) => onChange({ ...check, values })} />}
       {check.type === "depositos_no_maximo" && <input className="input w-32" type="number" min={0} value={check.n} onChange={(e) => onChange({ ...check, n: Math.max(0, Number(e.target.value)) })} />}
       {check.type === "sem_contato_ha_horas" && <input className="input w-32" type="number" min={1} value={check.hours} onChange={(e) => onChange({ ...check, hours: Math.max(1, Number(e.target.value)) })} />}
+      {check.type === "lucro_real_30d" && (
+        <div className="flex gap-2" data-tour="journey-profit-check">
+          <input className="input w-28" inputMode="decimal" placeholder="min" aria-label="min" value={check.min ?? ""} onChange={(e) => onChange({ type: "lucro_real_30d", ...(e.target.value ? { min: e.target.value } : {}), ...(check.max !== undefined ? { max: check.max } : {}) })} />
+          <input className="input w-28" inputMode="decimal" placeholder="max" aria-label="max" value={check.max ?? ""} onChange={(e) => onChange({ type: "lucro_real_30d", ...(check.min !== undefined ? { min: check.min } : {}), ...(e.target.value ? { max: e.target.value } : {}) })} />
+        </div>
+      )}
       <div className="grid grid-cols-2 gap-2 text-[11px]">
         <div className="rounded-lg border border-emerald-500/30 bg-emerald-500/5 px-2 py-1.5 text-emerald-200">✓ {t("branch.yes")} ↓</div>
         <div className="rounded-lg border border-line px-2 py-1.5 text-muted">✗ {t("branch.no")}</div>
@@ -635,6 +645,7 @@ function MessageEditor({ step, brandId, onChange }: { step: Extract<JourneyStep,
           </button>
         ))}
       </div>
+      <AiWriteButton channel="whatsapp" onApply={(l, v) => onChange({ ...step, templateId: null, body: { ...step.body, [l]: v.text } })} />
       <textarea className="input min-h-[80px]" value={body} maxLength={2000} onChange={(e) => onChange({ ...step, templateId: null, body: { ...step.body, [lang]: e.target.value } })} placeholder={t("bodyPh")} />
       <div className="flex flex-wrap gap-1">
         {TEMPLATE_VARS.map((v) => (

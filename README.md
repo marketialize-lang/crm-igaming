@@ -36,6 +36,8 @@ CRM **self-hosted, white-label e vitalício** para donos de casas de apostas, ve
 - Checklist de produção: `docs/CHECKLIST-PRODUCAO.md`
 - BM de disparo (WhatsApp oficial): `docs/BM-DISPARO.md` (en: `docs/en/BM-BROADCAST.md`, 中文: `docs/zh/BM-BROADCAST.md`)
 - Canais grátis (e-mail, notificação, pop-up): `docs/CANAIS-GRATIS.md` (en/中文: `FREE-CHANNELS.md`)
+- Agente de IA com chave própria: `docs/IA.md` (en/中文: `AI.md`)
+- SMS com o seu provedor: `docs/SMS.md` (en/中文: `SMS.md`)
 - Código do site (SDK e token do jogador): `docs/SDK-DO-SITE.md` (en/中文: `SITE-SDK.md`)
 - Tutoriais em vídeo (pt/en/中文) dentro do painel, em **Tutoriais**; para regravar: `scripts/tutorials/build-all.sh`
 - Desenvolvimento local: README de cada app

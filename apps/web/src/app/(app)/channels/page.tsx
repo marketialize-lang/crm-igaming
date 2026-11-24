@@ -2,13 +2,14 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useTranslations } from "next-intl";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { AppWindow, BarChart3, Bell, ExternalLink, KeyRound, Mail, Pencil, Plus, Send, Trash2 } from "lucide-react";
+import { AppWindow, BarChart3, Bell, ExternalLink, KeyRound, Mail, Pencil, Plus, Send, Smartphone, Trash2 } from "lucide-react";
 import { channelsApi, ds, EMAIL_VARS, TEMPLATE_LANGS, type ChannelsConfig, type EmailTemplate, type TemplateLang } from "@/lib/data";
 import { useApp } from "@/components/providers";
 import { BrandTabs, useBrandForPage } from "@/components/brand-tabs";
 import { CopyButton, Empty, Modal, PageTitle, Skeleton, Toggle } from "@/components/ui";
 import { Field, Pill, QueryError, ReadOnlyNote, Stat, previewText } from "@/components/p2";
 import { ChannelsReportTable } from "@/components/channels";
+import { SmsTab } from "@/components/sms";
 import { num } from "@/lib/format";
 import { cn } from "@/lib/cn";
 
@@ -16,6 +17,7 @@ const TABS = [
   { k: "email", icon: Mail },
   { k: "push", icon: Bell },
   { k: "popup", icon: AppWindow },
+  { k: "sms", icon: Smartphone },
   { k: "report", icon: BarChart3 },
 ] as const;
 type TabKey = (typeof TABS)[number]["k"];
@@ -55,6 +57,8 @@ export default function ChannelsPage() {
         </div>
       ) : tab === "push" ? (
         <PushTab brandId={brandId} cfg={cfg.data} />
+      ) : tab === "sms" ? (
+        <SmsTab brandId={brandId} cfg={cfg.data} />
       ) : (
         <PopupTab brandId={brandId} cfg={cfg.data} />
       )}

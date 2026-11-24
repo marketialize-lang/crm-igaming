@@ -36,7 +36,7 @@ export const multiChannelFields = {
   emailTemplateId: z.string().uuid().nullable().optional(),
 };
 export function refineChannels(v: { channels?: string[]; freeOnly?: boolean; emailTemplateId?: string | null }, ctx: z.RefinementCtx) {
-  if (v.freeOnly && v.channels && !v.channels.some((c) => c !== "whatsapp")) {
+  if (v.freeOnly && v.channels && !v.channels.some((c) => c !== "whatsapp" && c !== "sms")) {
     ctx.addIssue({ code: z.ZodIssueCode.custom, path: ["channels"], message: "somente canais gratis: inclua e-mail, webpush ou popup" });
   }
   if (v.emailTemplateId && !v.channels?.includes("email")) ctx.addIssue({ code: z.ZodIssueCode.custom, path: ["emailTemplateId"], message: "modelo de e-mail exige o canal email" });
@@ -52,6 +52,12 @@ export const conditionSchema = z.discriminatedUnion("type", [
   z.object({ type: z.literal("temperatura_em"), values: z.array(z.enum(TEMPERATURES)).min(1) }),
   z.object({ type: z.literal("depositos_no_maximo"), n: z.number().int().min(0).max(1000) }),
   z.object({ type: z.literal("sem_contato_ha_horas"), hours: z.number().int().min(1).max(24 * 90) }),
+  /** Motor 1: lucro real do jogador nos ultimos 30 dias (moeda base) dentro de [min, max]. Usado para pular quem da prejuizo. */
+  z.object({
+    type: z.literal("lucro_real_30d"),
+    min: z.string().regex(/^-?\d{1,14}(\.\d{1,2})?$/).optional(),
+    max: z.string().regex(/^-?\d{1,14}(\.\d{1,2})?$/).optional(),
+  }),
 ]);
 export type Condition = z.infer<typeof conditionSchema>;
 
@@ -87,6 +93,9 @@ export const journeyDefinitionSchema = z
       ctx.addIssue({ code: z.ZodIssueCode.custom, path: ["trigger", "to"], message: "informe a(s) coluna(s) de destino" });
     }
     d.steps.forEach((st, i) => {
+      if (st.type === "condicao" && st.check.type === "lucro_real_30d" && st.check.min === undefined && st.check.max === undefined) {
+        ctx.addIssue({ code: z.ZodIssueCode.custom, path: ["steps", i, "check"], message: "lucro_real_30d: informe min e/ou max" });
+      }
       if (st.type === "mensagem") refineChannels(st, { ...ctx, addIssue: (x) => ctx.addIssue({ ...x, path: ["steps", i, ...(x.path ?? [])] }) } as z.RefinementCtx);
     });
     if (d.trigger.type === "deposito_iniciado") {

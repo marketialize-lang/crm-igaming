@@ -3,7 +3,7 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { createContext, useCallback, useContext, useEffect, useState, type ReactNode } from "react";
-import { Columns3, LayoutDashboard, LogOut, Plug, Search, Settings2, Users, ChevronDown, Check, Building2, MessageCircle, MessagesSquare, Gift, Workflow, Megaphone, UsersRound, FlaskConical, Star, Receipt, ListChecks, Banknote, FileBarChart, Coins, Radio, GraduationCap } from "lucide-react";
+import { Columns3, LayoutDashboard, LogOut, Plug, Search, Settings2, Users, ChevronDown, Check, Building2, MessageCircle, MessagesSquare, Gift, Workflow, Megaphone, UsersRound, FlaskConical, Star, Receipt, ListChecks, Banknote, FileBarChart, Coins, Radio, GraduationCap, Scale, ShieldCheck, Ban, Droplets } from "lucide-react";
 import { TrialBanner } from "./trial-banner";
 import { OnboardingBanner, OnboardingHost } from "./onboarding-wizard";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
@@ -12,6 +12,7 @@ import { LocaleSwitcher } from "./locale-switcher";
 import { Logo } from "./logo";
 import { PlayerDrawer } from "./player-drawer";
 import { CommandPalette } from "./command-palette";
+import { SupportButton } from "./support";
 import { ds, USE_MOCKS } from "@/lib/data";
 import { cn } from "@/lib/cn";
 
@@ -30,6 +31,10 @@ const NAV = [
   { href: "/influencers", icon: Star, key: "influencers" },
   { href: "/commissions", icon: Receipt, key: "commissions" },
   { href: "/money", icon: Banknote, key: "money" },
+  { href: "/profit", icon: Scale, key: "profit" },
+  { href: "/profit-proof", icon: ShieldCheck, key: "profitProof" },
+  { href: "/wasted-bonus", icon: Ban, key: "wastedBonus" },
+  { href: "/withdrawal-radar", icon: Droplets, key: "payoutRadar" },
   { href: "/reports", icon: FileBarChart, key: "reports" },
   { href: "/team-commission", icon: Coins, key: "teamCommission" },
   { href: "/whatsapp", icon: MessageCircle, key: "whatsapp" },
@@ -48,7 +53,9 @@ export function Shell({ children }: { children: ReactNode }) {
   const { user, setLocale, license } = useApp();
   // "Testes gratis" so para o dono da instancia hospedada do vendedor: o menu aparece se a API liberar a rota.
   const vendorQ = useQuery({ queryKey: ["vendor-trials"], queryFn: () => ds.vendorTrials(), enabled: user.role === "owner" && !!license && license.hosted === true, retry: false, staleTime: 5 * 60_000 });
-  const nav = vendorQ.isSuccess ? [...NAV, { href: "/trials", icon: FlaskConical, key: "trials" } as const] : NAV;
+  const allNav = vendorQ.isSuccess ? [...NAV, { href: "/trials", icon: FlaskConical, key: "trials" } as const] : NAV;
+  // "Lucro real" mostra custos e royalties: so para quem tem a permissao (dono, admin e gestor).
+  const nav = allNav.filter((i) => (i.key !== "profit" && i.key !== "profitProof" && i.key !== "wastedBonus") || (user.permissions as string[]).includes("profit.read"));
   const [playerId, setPlayerId] = useState<string | null>(null);
   const [paletteOpen, setPaletteOpen] = useState(false);
   const openPlayer = useCallback((id: string) => setPlayerId(id), []);
@@ -105,7 +112,8 @@ export function Shell({ children }: { children: ReactNode }) {
               </Link>
             );
           })}
-          <button onClick={logout} title={t("nav.logout")} className="mt-auto flex h-11 w-11 items-center justify-center rounded-2xl text-muted hover:bg-panel2 hover:text-white">
+          <SupportButton className="mt-auto h-11 w-11 rounded-2xl hover:bg-panel2" />
+          <button onClick={logout} title={t("nav.logout")} className="flex h-11 w-11 items-center justify-center rounded-2xl text-muted hover:bg-panel2 hover:text-white">
             <LogOut size={19} />
           </button>
         </aside>
@@ -145,6 +153,7 @@ export function Shell({ children }: { children: ReactNode }) {
               </Link>
             );
           })}
+          <SupportButton className="min-w-[64px] shrink-0 flex-col gap-0.5 rounded-xl px-2 py-1 text-[10px]" />
         </nav>
       </div>
       <PlayerDrawer playerId={playerId} onClose={() => setPlayerId(null)} />

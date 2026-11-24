@@ -1,4 +1,4 @@
-# Contrato de eventos v1 — guia para o desenvolvedor da casa
+# Contrato de eventos v1.1 — guia para o desenvolvedor da casa
 
 Este documento explica como a plataforma da sua casa de apostas envia dados para o CRM.
 Você só precisa de **duas coisas** para começar: mandar o **cadastro** (com celular) e o **depósito**. O resto melhora o sistema, mas é opcional.
@@ -124,9 +124,11 @@ Depósito **confirmado** (dinheiro caiu).
 |---|---|---|---|
 | `deposito_iniciado` | `transaction_id`, `amount`, `currency` | `method`, `gateway` | Jogador gerou o pagamento (PIX/QR/boleto) e ainda não pagou → recuperação automática |
 | `autoexclusao` | `active` (true/false) | `until`, `scope` | Jogador pediu para se afastar → **nunca** recebe mensagem. Sempre respeitado |
-| `resumo_apostas` | `date` (AAAA-MM-DD no fuso da casa), `bets_count`, `stake`, `payout`, `currency` | `bonus_stake`, `valid_stake` (有效投注), `by_category` | Um por jogador por dia. Libera receita do jogador (GGR), perfil de jogo e comissão por receita |
+| `resumo_apostas` | `date` (AAAA-MM-DD no fuso da casa), `bets_count`, `stake`, `payout`, `currency` | `bonus_stake`, `valid_stake` (有效投注), `by_category`, `by_game` (v1.1) | Um por jogador por dia. Libera receita do jogador (GGR), perfil de jogo e comissão por receita |
 
 `by_category` é uma lista: `[{ "category": "crash", "stake": "300.00", "payout": "240.00", "bets_count": 40 }]`. Categorias: `esporte`, `cassino`, `crash`, `ao_vivo`, `outro`. Reenviar o resumo do mesmo dia **substitui** o anterior (útil para corrigir).
+
+**v1.1 (retrocompatível) — `by_game`** (até 500 linhas): `[{ "game_id": "pg-fortune-tiger", "provider": "pgsoft", "stake": "120.00", "payout": "95.00", "bets_count": 18, "bonus_stake": "10.00" }]`. Alimenta o **Lucro real** (royalty por provedor/jogo). `provider` é o estúdio do jogo; use `caiyuan-originals` para os jogos do criador do CAIYUAN (royalty 0). Sem `by_game`, o royalty do dia usa a taxa padrão do tenant. Quem não enviar continua funcionando exatamente como antes.
 
 ### Opcionais
 
@@ -141,12 +143,15 @@ Depósito **confirmado** (dinheiro caiu).
 | `bonus_concedido` | `bonus_grant_id`, `amount`, `currency` | `bonus_id`, `bonus_type` |
 | `bonus_cumprido` | `bonus_grant_id` | `converted_amount` |
 | `bonus_cancelado` | `bonus_grant_id` | `reason` |
-| `aposta` | `bet_id`, `stake`, `currency`, `category` | `payout`, `game_id` |
+| `aposta` | `bet_id`, `stake`, `currency`, `category` | `payout`, `game_id`, `provider` (v1.1) |
 | `login` | — | `ip`, `device_id`, `user_agent` |
 | `kyc` | `status` (`pendente`, `aprovado`, `rejeitado`) | — |
 | `chargeback` | `transaction_id`, `amount`, `currency` | `reason` |
 | `ticket_aberto` | `ticket_id` | `subject` |
 | `ticket_resolvido` | `ticket_id` | — |
+| `saldo_canal` | `channel`, `balance`, `currency` | — (sem `player_id`) |
+
+> **`saldo_canal` (opcional, Radar de saque):** saldo atual de um canal de pagamento da casa, ex.: `{ "event_id": "sc-001", "type": "saldo_canal", "occurred_at": "2026-03-04T10:00:00-03:00", "channel": "pix", "balance": "15230.50", "currency": "BRL" }`. `channel` é o nome do canal cadastrado no painel ou um dos métodos/gateways dele. Não é evento de jogador (não precisa de `player_id`, não conta no limite de jogadores). Sem ele, o painel estima o saldo: último saldo informado + recargas registradas − saques pagos. Detalhes: [`RADAR-DE-SAQUE.md`](RADAR-DE-SAQUE.md).
 
 ## 7. Exemplo completo
 

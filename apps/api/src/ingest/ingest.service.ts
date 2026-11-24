@@ -1,4 +1,5 @@
 import { HttpStatus, Injectable, Logger } from "@nestjs/common";
+import { applySaldoCanal } from "../liquidity/balance-event.js";
 import { now as clockNow } from "../common/clock.js";
 import { sql } from "drizzle-orm";
 import {
@@ -205,6 +206,18 @@ export class IngestService {
         if (acceptedHere >= eventRoom) {
           out.push({ event_id: v.event.event_id, status: "rejected", reason: `trial_daily_limit: o teste gratis aceita ate ${config.trialMaxEventsPerDay} eventos por dia (UTC)` });
           emits.push({ eventType: v.event.type, status: "rejected" });
+          continue;
+        }
+        // Radar de saque: `saldo_canal` nao e de jogador (nao conta no limite de jogadores, nao entra na fila do motor).
+        if (v.event.type === "saldo_canal") {
+          const res = await applySaldoCanal(tx, key.brand_id, v.event as never);
+          const ins = await one(tx, sql`
+            insert into events_raw (tenant_id, brand_id, event_id, type, player_ext_id, occurred_at, payload, status, historical, fresh, processed_at, error)
+            values (${key.tenant_id}, ${key.brand_id}, ${v.event.event_id}, 'saldo_canal', null, ${v.event.occurred_at}, ${JSON.stringify(v.event)}::jsonb, 'processed', ${v.historical}, ${v.fresh}, now(), ${res === "applied" ? null : `saldo_canal: ${res}`})
+            on conflict (brand_id, event_id) where status <> 'rejected' do nothing returning id`);
+          out.push({ event_id: v.event.event_id, status: ins ? "accepted" : "duplicate" });
+          emits.push({ eventType: "saldo_canal", status: ins ? "accepted" : "duplicate" });
+          if (ins) acceptedHere++;
           continue;
         }
         if (demoRoom !== Number.POSITIVE_INFINITY && !knownPlayers.has(v.event.player_id)) {

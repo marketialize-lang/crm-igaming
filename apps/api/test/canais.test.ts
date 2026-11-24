@@ -477,7 +477,7 @@ describe("reguas e campanhas multicanal", () => {
     const bad = (d: unknown) => api(ctx.url, owner, `/brands/${brand.id}/journeys`, { method: "POST", body: JSON.stringify({ name: "x", definition: d }) });
     assert.equal((await bad(defn({ channels: ["whatsapp"], freeOnly: true }))).status, 400, "somente gratis sem canal gratis");
     assert.equal((await bad(defn({ channels: ["email", "email"] }))).status, 400, "canal repetido");
-    assert.equal((await bad(defn({ channels: ["sms"] }))).status, 400);
+    assert.equal((await bad(defn({ channels: ["telegram"] }))).status, 400);
     assert.equal((await bad(defn({ channels: ["whatsapp"], emailTemplateId: "6f1c2c1e-0000-4000-8000-000000000000" }))).status, 400, "modelo de e-mail exige o canal email");
     assert.equal((await bad(defn({ channels: ["email"], emailTemplateId: "6f1c2c1e-0000-4000-8000-000000000000" }))).status, 400, "modelo inexistente");
 

@@ -59,6 +59,7 @@ export class QueueService implements OnModuleInit, OnModuleDestroy {
           if (job.name === "sweep") return this.sweep();
           if (job.name === "wa-dispatch") return this.dispatchMessages();
           if (job.name === "automation") return this.runAutomation();
+          if (job.name === "profit-recalc") return this.runProfitRecalc(job.data.tenantId, job.data.brandId, job.data.from, job.data.to);
           if (job.name === "brand-reeval") return this.reevaluateBrandNow(job.data.tenantId, job.data.brandId);
           return this.reevaluate(job.data.tenantId, job.data.playerId);
         },
@@ -209,6 +210,29 @@ export class QueueService implements OnModuleInit, OnModuleDestroy {
     await this.moduleRef.get(MoneyService, { strict: false }).runChecks().catch((e: Error) => this.log.warn(`alertas da camada de dinheiro: ${e.message}`));
     const { ReportsService } = await import("../money/reports.service.js");
     await this.moduleRef.get(ReportsService, { strict: false }).generateDue().catch((e: Error) => this.log.warn(`日报: ${e.message}`));
+    // Radar de saque: saldo projetado cruzando o piso do canal dentro de N horas (no maximo 1x/5 min; so avisa, nunca mexe em saque).
+    const { LiquidityService } = await import("../liquidity/liquidity.service.js");
+    await this.moduleRef.get(LiquidityService, { strict: false }).runChecks().catch((e: Error) => this.log.warn(`radar de saque: ${e.message}`));
+    // Motor 1 (lucro real): D-1 de cada casa, 1x/dia por casa (idempotente).
+    const { ProfitService } = await import("../profit/profit.service.js");
+    await this.moduleRef.get(ProfitService, { strict: false }).runDaily().catch((e: Error) => this.log.warn(`lucro real: ${e.message}`));
+    // Motores 2 e 3: prova de lucro / piloto automatico (1x/dia, depois do ledger) e entrega das acoes de saida assinadas (rodadas gratis).
+    const { UpliftService } = await import("../uplift/uplift.service.js");
+    await this.moduleRef.get(UpliftService, { strict: false }).runDaily().catch((e: Error) => this.log.warn(`prova de lucro: ${e.message}`));
+    const { OutboundActionsService } = await import("../uplift/actions.service.js");
+    await this.moduleRef.get(OutboundActionsService, { strict: false }).dispatchAll().catch((e: Error) => this.log.warn(`acoes de saida: ${e.message}`));
+  }
+
+  private async runProfitRecalc(tenantId: string, brandId: string | null, from: string, to: string) {
+    const { ProfitService } = await import("../profit/profit.service.js");
+    return this.moduleRef.get(ProfitService, { strict: false }).recalc(tenantId, brandId, from, to);
+  }
+
+  /** Recalculo do ledger de lucro real sob demanda: no worker (fila) ou inline (testes/sem Redis). Idempotente por intervalo. */
+  async enqueueProfitRecalc(tenantId: string, brandId: string | null, from: string, to: string): Promise<{ mode: "inline" | "queued"; from: string; to: string; results?: unknown }> {
+    if (config.inlineQueue || !this.tempQ) return { mode: "inline", from, to, results: await this.runProfitRecalc(tenantId, brandId, from, to) };
+    await this.tempQ.add("profit-recalc", { tenantId, brandId, from, to }, { jobId: `pr-${tenantId}-${brandId ?? "all"}-${from}-${to}-${Date.now()}`, removeOnComplete: true, removeOnFail: 50 });
+    return { mode: "queued", from, to };
   }
 
   /** Regras da casa mudaram: reavalia todos os jogadores dela agora (job imediato; inline nos testes). */

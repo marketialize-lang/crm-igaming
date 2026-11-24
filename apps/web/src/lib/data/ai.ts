@@ -1,0 +1,89 @@
+"use client";
+/** Agente de IA com chave propria, suporte do vendedor. So API real (apps/api/src/ai, apps/api/src/support). */
+import { req } from "./http";
+
+export type AiLocale = "pt-BR" | "en" | "zh-CN";
+export type AiProvider = "anthropic" | "openai" | "openai_compat";
+export type AiAutonomy = "sugerir" | "aprovar" | "piloto";
+
+export interface AiSettings {
+  configured: boolean;
+  enabled: boolean;
+  provider: AiProvider;
+  model: string;
+  baseUrl: string | null;
+  keyLast4: string | null;
+  hasKey: boolean;
+  monthlyCapUsd: number;
+  spentMonthUsd: number;
+  remainingUsd: number;
+  autonomy: AiAutonomy;
+  pilotDailyCap: number;
+  priceInPerMtok: number | null;
+  priceOutPerMtok: number | null;
+  defaults: { price: { in: number; out: number }; baseUrl: string };
+  suggestions: Record<AiProvider, string[]>;
+  costIsEstimate: true;
+}
+export interface AiSettingsInput {
+  enabled: boolean;
+  provider: AiProvider;
+  model: string;
+  baseUrl?: string | null;
+  /** So escrita: omitido mantem a atual, "" apaga. */
+  apiKey?: string;
+  monthlyCapUsd: number;
+  autonomy: AiAutonomy;
+  pilotDailyCap: number;
+  priceInPerMtok?: number | null;
+  priceOutPerMtok?: number | null;
+}
+export interface AiStatus { configured: boolean; autonomy: AiAutonomy; remainingUsd: number; capReached: boolean }
+export interface AiUsage {
+  month: { fn: string; calls: number; input_tokens: number; output_tokens: number; cost_usd: number }[];
+  recent: { fn: string; model: string; input_tokens: number; output_tokens: number; cost_usd: number; ok: boolean; created_at: string }[];
+}
+export interface AiManagerAction {
+  title: string;
+  why: string;
+  kind: "abrir_fila" | "revisar_campanha" | "contatar_jogador" | "criar_campanha" | "ajustar_regua" | "outro";
+  link: string | null;
+  actionId: string | null;
+  status: "sugerida" | "executada" | "bloqueada" | "rejeitada" | null;
+  blocked: string[];
+  message?: { channel: "whatsapp" | "email" | "sms"; text: string };
+}
+export interface AiManagerResult { lang: AiLocale; summary: string; actions: AiManagerAction[]; autonomy: AiAutonomy; generatedAt: string }
+export interface AiAskResult { lang: AiLocale; answer: string; figures: { label: string; value: string }[]; tools: string[]; refused: boolean }
+export interface AiWriteInput { goal: string; tone: "amigavel" | "profissional" | "direto" | "caloroso" | "vip"; channel: "whatsapp" | "email" | "sms" | "push" | "popup"; langs: AiLocale[]; offer?: string }
+export interface AiWriteResult { variants: Record<string, { subject?: string; text?: string; blocked: string[] }> }
+export interface AiTranslateResult { translation: string; detected: string | null; warnings: string[] }
+
+export const aiApi = {
+  status: () => req<AiStatus>("GET", "/ai/status"),
+  settings: () => req<AiSettings>("GET", "/ai/settings"),
+  putSettings: (b: AiSettingsInput) => req<AiSettings>("PUT", "/ai/settings", b),
+  test: () => req<{ ok: boolean }>("POST", "/ai/test"),
+  usage: () => req<AiUsage>("GET", "/ai/usage"),
+  manager: (lang: AiLocale, brandId?: string) => req<AiManagerResult>("POST", "/ai/manager", { lang, ...(brandId ? { brandId } : {}) }),
+  ask: (question: string, lang: AiLocale) => req<AiAskResult>("POST", "/ai/ask", { question, lang }),
+  write: (b: AiWriteInput) => req<AiWriteResult>("POST", "/ai/write", b),
+  translate: (text: string, target: AiLocale, direction: "incoming" | "outgoing") => req<AiTranslateResult>("POST", "/ai/translate", { text, target, direction }),
+  approve: (id: string) => req<{ id: string; status: string }>("POST", `/ai/actions/${id}/approve`),
+  reject: (id: string) => req<{ id: string; status: string }>("POST", `/ai/actions/${id}/reject`),
+};
+
+export interface SupportInfo {
+  whatsapp: string | null;
+  telegram: string | null;
+  email: string | null;
+  whatsappUrl: string | null;
+  telegramUrl: string | null;
+  emailUrl: string | null;
+  source: "env" | "panel" | "mixed" | "none";
+  canEdit: boolean;
+}
+export const supportApi = {
+  get: () => req<SupportInfo>("GET", "/support"),
+  put: (b: { whatsapp: string; telegram: string; email: string }) => req<SupportInfo>("PUT", "/support", b),
+};

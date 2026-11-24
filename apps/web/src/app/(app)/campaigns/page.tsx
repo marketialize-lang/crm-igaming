@@ -4,7 +4,8 @@ import { useTranslations } from "next-intl";
 import { useEffect, useMemo, useState } from "react";
 import { CalendarClock, FlaskConical, Megaphone, Plus, Send, ShieldCheck, TrendingUp, Users } from "lucide-react";
 import { TEMPERATURES, TEMPERATURE_COLORS, type Temperature } from "@crm/shared/browser";
-import { channelsApi, ds, type Campaign } from "@/lib/data";
+import { channelsApi, ds, SmsEstimatePending, type Campaign, type SmsEstimate } from "@/lib/data";
+import { req } from "@/lib/data/http";
 import { ChannelPicker, ChannelsReportTable, EMPTY_CHANNELS, channelsError, channelsPayload, type ChannelsFormValue } from "@/components/channels";
 import { useApp } from "@/components/providers";
 import { Modal, PageTitle, Skeleton, TempBadge } from "@/components/ui";
@@ -247,6 +248,7 @@ function CampaignWizard({ initialTemps, defaultBrand, onClose }: { initialTemps:
   const [multi, setMulti] = useState<ChannelsFormValue>(EMPTY_CHANNELS);
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
+  const [smsPending, setSmsPending] = useState<{ id: string; est: SmsEstimate } | null>(null);
 
   const est = useQuery({ queryKey: ["audience", brandId, temps, source], queryFn: () => ds.estimateAudience({ brandId, temperatures: temps, source: source || null }), enabled: !!brandId });
   const tplQ = useQuery({ queryKey: ["templates", brandId], queryFn: () => ds.listTemplates(brandId) });
@@ -281,10 +283,64 @@ function CampaignWizard({ initialTemps, defaultBrand, onClose }: { initialTemps:
       qc.invalidateQueries({ queryKey: ["campaigns"] });
       onClose();
     } catch (e) {
+      if (e instanceof SmsEstimatePending) {
+        qc.invalidateQueries({ queryKey: ["campaigns"] });
+        setSmsPending({ id: e.campaignId, est: e.estimate });
+      } else setError(e instanceof Error ? e.message : String(e));
+    } finally {
+      setBusy(false);
+    }
+  }
+  async function confirmSms() {
+    if (!smsPending) return;
+    setBusy(true);
+    setError(null);
+    try {
+      await req("POST", `/campaigns/${smsPending.id}/send`);
+      qc.invalidateQueries({ queryKey: ["campaigns"] });
+      onClose();
+    } catch (e) {
       setError(e instanceof Error ? e.message : String(e));
     } finally {
       setBusy(false);
     }
+  }
+  async function discardSms() {
+    if (smsPending) await req("POST", `/campaigns/${smsPending.id}/cancel`).catch(() => undefined);
+    qc.invalidateQueries({ queryKey: ["campaigns"] });
+    onClose();
+  }
+
+  if (smsPending) {
+    const e = smsPending.est;
+    return (
+      <Modal open onClose={discardSms} title={t("smsEstimate.title")}>
+        <div className="space-y-3" data-tour="sms-campaign-estimate">
+          <p className="text-sm text-muted">{t("smsEstimate.desc")}</p>
+          <div className="space-y-1 rounded-xl border border-line bg-panel2 p-3 text-sm">
+            <div>
+              {t("smsEstimate.segments")}: <b>{e.segments}</b> ({e.encoding}) · {t("smsEstimate.billable")}: <b>{num(e.billable, locale, chinese)}</b>
+            </div>
+            {e.totals.map((x) => (
+              <div key={x.currency}>
+                {t("smsEstimate.total")}: <b>{x.cost.toFixed(2)} {x.currency}</b>
+              </div>
+            ))}
+            <p className="text-[11px] text-muted">{t("smsEstimate.upperBound")}</p>
+          </div>
+          {e.missingRates.length > 0 && <p className="rounded-xl border border-yellow-500/40 bg-yellow-500/10 p-3 text-xs text-yellow-100">{t("smsEstimate.missing", { list: e.missingRates.join(", ") })}</p>}
+          {error && <p className="rounded-lg border border-red-500/30 bg-red-500/10 px-3 py-2 text-sm text-red-300">{error}</p>}
+          <div className="flex justify-end gap-2">
+            <button className="btn-ghost" onClick={discardSms}>
+              {t("smsEstimate.discard")}
+            </button>
+            <button className="btn-primary" onClick={confirmSms} disabled={busy || e.missingRates.length > 0}>
+              <Send size={14} /> {busy ? "…" : t("smsEstimate.confirm")}
+            </button>
+          </div>
+        </div>
+      </Modal>
+    );
   }
 
   return (

@@ -126,9 +126,11 @@ X-Signature: sha256=3b1f...e9
 |---|---|---|---|
 | `deposito_iniciado`（发起充值） | `transaction_id`、`amount`、`currency` | `method`、`gateway` | 会员已生成支付订单（PIX/二维码等）但还没付 → 自动召回待支付订单 |
 | `autoexclusao`（自我排除） | `active`（true/false） | `until`、`scope` | 会员申请暂停 → **永远不会**收到消息，系统强制执行 |
-| `resumo_apostas`（每日投注汇总） | `date`（站点时区的 YYYY-MM-DD）、`bets_count`、`stake`、`payout`、`currency` | `bonus_stake`、`valid_stake`（有效投注）、`by_category` | 每个会员每天一条。用于计算会员输赢（GGR）、游戏偏好和按输赢分成的佣金 |
+| `resumo_apostas`（每日投注汇总） | `date`（站点时区的 YYYY-MM-DD）、`bets_count`、`stake`、`payout`、`currency` | `bonus_stake`、`valid_stake`（有效投注）、`by_category`、`by_game`（v1.1） | 每个会员每天一条。用于计算会员输赢（GGR）、游戏偏好和按输赢分成的佣金 |
 
 `by_category` 是数组：`[{ "category": "crash", "stake": "300.00", "payout": "240.00", "bets_count": 40 }]`。分类：`esporte`（体育）、`cassino`（娱乐场）、`crash`、`ao_vivo`（真人）、`outro`（其他）。同一天的汇总重发会**覆盖**上一条（方便修正）。
+
+**v1.1（向下兼容）— `by_game`**（最多 500 行）：`[{ "game_id": "pg-fortune-tiger", "provider": "pgsoft", "stake": "120.00", "payout": "95.00", "bets_count": 18, "bonus_stake": "10.00" }]`。用于**真实利润**（按服务商/游戏计算版税）。`provider` 是游戏厂商；CAIYUAN 创始人自己的游戏请用 `caiyuan-originals`（版税为 0）。不发送 `by_game` 时，当天版税按租户默认费率计算。不发送的站点照常工作。
 
 ### 可选
 
@@ -143,12 +145,15 @@ X-Signature: sha256=3b1f...e9
 | `bonus_concedido`（发放彩金） | `bonus_grant_id`、`amount`、`currency` | `bonus_id`、`bonus_type` |
 | `bonus_cumprido`（流水完成） | `bonus_grant_id` | `converted_amount` |
 | `bonus_cancelado`（彩金取消） | `bonus_grant_id` | `reason` |
-| `aposta`（单笔投注） | `bet_id`、`stake`、`currency`、`category` | `payout`、`game_id` |
+| `aposta`（单笔投注） | `bet_id`、`stake`、`currency`、`category` | `payout`、`game_id`、`provider`（v1.1） |
 | `login`（登录） | — | `ip`、`device_id`、`user_agent` |
 | `kyc`（实名认证） | `status`（`pendente` 待审、`aprovado` 通过、`rejeitado` 拒绝） | — |
 | `chargeback`（拒付） | `transaction_id`、`amount`、`currency` | `reason` |
 | `ticket_aberto`（客服工单创建） | `ticket_id` | `subject` |
 | `ticket_resolvido`（客服工单解决） | `ticket_id` | — |
+| `saldo_canal`（通道余额） | `channel`, `balance`, `currency` | —（无 `player_id`） |
+
+> **`saldo_canal`（可选，提款流动性雷达）：** 站点某个支付通道的当前余额，例如 `{ "event_id": "sc-001", "type": "saldo_canal", "occurred_at": "2026-03-04T10:00:00-03:00", "channel": "pix", "balance": "15230.50", "currency": "BRL" }`。`channel` 为面板中登记的通道名称或其方式/通道之一。它不是会员事件（无需 `player_id`，也不计入会员数量限制）。不发送时，面板按「最近填写的余额 + 已登记充值 − 已付提款」估算余额。详见 [`WITHDRAWAL-RADAR.md`](WITHDRAWAL-RADAR.md)。
 
 ## 7. 完整示例
 

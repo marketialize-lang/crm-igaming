@@ -126,9 +126,11 @@ A **confirmed** deposit (funds received).
 |---|---|---|---|
 | `deposito_iniciado` (deposit initiated) | `transaction_id`, `amount`, `currency` | `method`, `gateway` | Player created a payment (PIX/QR/voucher) but hasn't paid yet → automatic recovery |
 | `autoexclusao` (self-exclusion) | `active` (true/false) | `until`, `scope` | Player asked to take a break → **never** contacted. Always enforced |
-| `resumo_apostas` (daily betting summary) | `date` (YYYY-MM-DD in the brand's time zone), `bets_count`, `stake`, `payout`, `currency` | `bonus_stake`, `valid_stake` (有效投注), `by_category` | One per player per day. Unlocks player revenue (GGR), game profile and revenue-share commission |
+| `resumo_apostas` (daily betting summary) | `date` (YYYY-MM-DD in the brand's time zone), `bets_count`, `stake`, `payout`, `currency` | `bonus_stake`, `valid_stake` (有效投注), `by_category`, `by_game` (v1.1) | One per player per day. Unlocks player revenue (GGR), game profile and revenue-share commission |
 
 `by_category` is a list: `[{ "category": "crash", "stake": "300.00", "payout": "240.00", "bets_count": 40 }]`. Categories: `esporte` (sports), `cassino` (casino), `crash`, `ao_vivo` (live), `outro` (other). Resending the same day's summary **replaces** the previous one (useful for corrections).
+
+**v1.1 (backwards compatible) - `by_game`** (up to 500 rows): `[{ "game_id": "pg-fortune-tiger", "provider": "pgsoft", "stake": "120.00", "payout": "95.00", "bets_count": 18, "bonus_stake": "10.00" }]`. Feeds **Real profit** (royalty per provider/game). `provider` is the game studio; use `caiyuan-originals` for the CAIYUAN creator's own games (royalty 0). Without `by_game` the day's royalty uses the tenant default rate. Senders that do not include it keep working exactly as before.
 
 ### Optional
 
@@ -143,12 +145,15 @@ A **confirmed** deposit (funds received).
 | `bonus_concedido` (bonus granted) | `bonus_grant_id`, `amount`, `currency` | `bonus_id`, `bonus_type` |
 | `bonus_cumprido` (wagering completed) | `bonus_grant_id` | `converted_amount` |
 | `bonus_cancelado` (bonus cancelled) | `bonus_grant_id` | `reason` |
-| `aposta` (single bet) | `bet_id`, `stake`, `currency`, `category` | `payout`, `game_id` |
+| `aposta` (single bet) | `bet_id`, `stake`, `currency`, `category` | `payout`, `game_id`, `provider` (v1.1) |
 | `login` | — | `ip`, `device_id`, `user_agent` |
 | `kyc` | `status` (`pendente` pending, `aprovado` approved, `rejeitado` rejected) | — |
 | `chargeback` | `transaction_id`, `amount`, `currency` | `reason` |
 | `ticket_aberto` (support ticket opened) | `ticket_id` | `subject` |
 | `ticket_resolvido` (support ticket resolved) | `ticket_id` | — |
+| `saldo_canal` (payment channel balance) | `channel`, `balance`, `currency` | — (no `player_id`) |
+
+> **`saldo_canal` (optional, Withdrawal radar):** current balance of one of the brand's payment channels, e.g. `{ "event_id": "sc-001", "type": "saldo_canal", "occurred_at": "2026-03-04T10:00:00-03:00", "channel": "pix", "balance": "15230.50", "currency": "BRL" }`. `channel` is the channel name registered in the panel or one of its methods/gateways. It is not a player event (no `player_id`, and it does not count toward the player limit). Without it the panel estimates the balance: last entered balance + logged top-ups − paid withdrawals. Details: [`WITHDRAWAL-RADAR.md`](WITHDRAWAL-RADAR.md).
 
 ## 7. Full example
 

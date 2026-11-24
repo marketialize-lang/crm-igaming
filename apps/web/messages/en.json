@@ -37,7 +37,11 @@
     "reports": "Daily report",
     "teamCommission": "Team commission",
     "channels": "Channels",
-    "tutorials": "Tutorials"
+    "tutorials": "Tutorials",
+    "profit": "Real profit",
+    "profitProof": "Profit proof",
+    "wastedBonus": "Wasted bonus",
+    "payoutRadar": "Withdrawal radar"
   },
   "login": {
     "titleA": "Sign in to",
@@ -228,7 +232,10 @@
       "chat": "Conversation"
     },
     "noConversation": "No WhatsApp conversation with this player yet.",
-    "openInbox": "Open in Inbox →"
+    "openInbox": "Open in Inbox →",
+    "realProfit": "Real profit",
+    "realProfitTotal": "total",
+    "realProfit30d": "last 30 days"
   },
   "timeline": {
     "cadastro": "Registration",
@@ -361,7 +368,8 @@
       "brand": "Brand",
       "license": "License and updates",
       "security": "Security",
-      "pixel": "Meta Pixel"
+      "pixel": "Meta Pixel",
+      "costs": "Costs"
     }
   },
   "users": {
@@ -706,7 +714,8 @@
       "cashback": "Cashback",
       "free_spins": "Free spins",
       "free_bet": "Free bet",
-      "other": "Other"
+      "other": "Other",
+      "free_rounds": "Free rounds (creator game)"
     },
     "name": "Name",
     "namePh": "e.g. 100% first deposit",
@@ -776,7 +785,9 @@
       "depositos_no_maximo": "At most N deposits?",
       "depositos_no_maximo_v": "At most {n} deposit(s)?",
       "sem_contato_ha_horas": "No contact for N hours?",
-      "sem_contato_ha_horas_v": "No contact for {h}h?"
+      "sem_contato_ha_horas_v": "No contact for {h}h?",
+      "lucro_real_30d": "Real profit (30d) within range?",
+      "lucro_real_30d_v": "Real profit 30d between {min} and {max}?"
     },
     "branch": {
       "yes": "Yes: go to the next step",
@@ -915,7 +926,18 @@
       },
       "link": "Offer link",
       "linkHint": "Optional. Replaces '{link}' with a tracked link (clicks in the report).",
-      "missingVars": "The template uses {vars} but no value is set: the message would go out with a gap. Pick the bonus / enter the link."
+      "missingVars": "The template uses {vars} but no value is set: the message would go out with a gap. Pick the bonus / enter the link.",
+      "smsEstimate": {
+        "title": "Estimated SMS cost",
+        "desc": "This campaign uses paid SMS. Check the cost before sending.",
+        "segments": "Segments",
+        "billable": "Recipients",
+        "total": "Estimated cost",
+        "upperBound": "Ceiling: people who cannot receive (opt-out, quiet hours, daily cap) add no cost.",
+        "missing": "No SMS price for: {list}. Fill in the table under Channels > SMS.",
+        "discard": "Discard campaign",
+        "confirm": "Confirm and send"
+      }
     },
     "pp": "{v} pp",
     "newBm": "New campaign via BM"
@@ -1673,7 +1695,14 @@
         "saque_vip": "VIP withdrawal late",
         "saque_sla": "Withdrawal over SLA",
         "bonus_prejuizo": "Bonus losing money",
-        "cacador_bonus": "Bonus hunter"
+        "cacador_bonus": "Bonus hunter",
+        "jogo_responsavel": "Responsible gaming",
+        "orcamento_esgotado": "Bonus budget exhausted",
+        "automacao_pausada": "Automation paused by autopilot",
+        "supressao_segmento": "Segment suppressed (no return)",
+        "holdout_global": "Global holdout",
+        "controle_automacao": "Automation control group",
+        "liquidez_saque": "Withdrawal liquidity"
       },
       "codes": {
         "whale_cooling": "High-value player without a deposit for {hours} h",
@@ -1685,7 +1714,8 @@
         "withdrawal_sla": "Withdrawal past its deadline ({hours} h)",
         "bonus_loss": "Bonus {bonus} is losing money",
         "bonus_hunter": "Possible bonus hunter",
-        "outlier": "Unusual value for {scope} (population: {population})"
+        "outlier": "Unusual value for {scope} (population: {population})",
+        "payout_liquidity": "Channel {channel}: balance crosses the floor in {hours} h (suggested top-up {suggested} {currency})"
       }
     }
   },
@@ -2167,13 +2197,15 @@
       "email": "Email",
       "push": "Web notification",
       "popup": "On-site pop-up",
-      "report": "Report by channel"
+      "report": "Report by channel",
+      "sms": "SMS"
     },
     "names": {
       "webpush": "Web notification",
       "email": "Email",
       "popup": "On-site pop-up",
-      "whatsapp": "WhatsApp"
+      "whatsapp": "WhatsApp",
+      "sms": "SMS"
     },
     "email": {
       "smtp": "SMTP and sender",
@@ -2314,6 +2346,89 @@
       "textPh": "Hi {nome}, we have an offer for you: {link}",
       "textHint": "Without its own text, free channels use the message text.",
       "textHintBm": "WhatsApp uses the BM template; write the text for the other channels here (or pick an email template)."
+    },
+    "sms": {
+      "title": "SMS with your own provider",
+      "desc": "Use your own account (Twilio, Vonage or any HTTP API). The provider charges you; here you see the estimate before sending.",
+      "usable": "Ready to send",
+      "notUsable": "Incomplete or off",
+      "enabled": "Active",
+      "providers": {
+        "twilio": "Twilio",
+        "vonage": "Vonage / Nexmo",
+        "http": "Generic HTTP"
+      },
+      "senderId": "Sender (number or name)",
+      "senderHint": "E.164 number or an alphanumeric name allowed in the country. Never use it to mislead recipients.",
+      "secretKept": "Already saved. Leave blank to keep it.",
+      "messagingService": "Messaging Service SID (optional)",
+      "messagingServiceHint": "When set, it replaces the sender on Twilio.",
+      "headers": "Headers (one per line)",
+      "headersHint": "E.g. Authorization: Bearer … — stored encrypted and never shown again.",
+      "headersKept": "Saved: {names}. Filling this replaces all of them.",
+      "bodyTemplate": "Request body",
+      "bodyHint": "Use '{to}', '{text}', '{from}' and '{reference}'. Values are escaped according to the Content-Type.",
+      "successPath": "Success path (and value)",
+      "successHint": "Path in the JSON response (e.g. data.status). With no value, it only has to exist. Empty = any HTTP 2xx.",
+      "idPath": "Message ID path",
+      "rulesNote": "The usual rules apply: player SMS opt-in, STOP, quiet hours, daily cap per person (all channels together), self-exclusion and responsible gaming.",
+      "save": "Save SMS",
+      "saved": "Saved ✓",
+      "test": "Test SMS",
+      "testSend": "Send test",
+      "testHint": "Sends a real message through your account (it costs money).",
+      "testOk": "Test accepted by the provider.",
+      "testFail": "Provider refused: {error}",
+      "webhook": {
+        "title": "Delivery receipts (signed webhook)",
+        "desc": "Set this in your provider to receive delivered/failed and player replies (STOP).",
+        "signature": "Each call must carry x-timestamp and x-signature = sha256=HMAC(secret, \"timestamp.body\"). Calls without a valid signature are rejected.",
+        "showOnce": "Copy it now: the secret is not shown again.",
+        "hasSecret": "Secret active (ends …{last4}).",
+        "rotate": "Generate a new secret",
+        "generate": "Generate secret",
+        "payload": "JSON body with id and status (delivered or failed) for receipts, or type=inbound with from and text (e.g. STOP) for replies. Twilio (MessageSid/MessageStatus) and Vonage (message-id/status) fields are also accepted."
+      },
+      "optout": {
+        "title": "SMS opt-out",
+        "desc": "Anyone who replies STOP, QUIT, UNSUBSCRIBE… is blocked automatically. You can also block numbers by hand.",
+        "players": "{n, plural, =0 {No players opted out} =1 {1 player opted out} other {# players opted out}}",
+        "add": "Block",
+        "remove": "Remove",
+        "source": {
+          "sms_keyword": "reply",
+          "manual": "manual",
+          "site": "site",
+          "link": "link"
+        }
+      },
+      "costs": {
+        "title": "Cost per country",
+        "desc": "Price per SMS segment charged by your provider. Use * for the default price. With no price for a country, the SMS is not sent.",
+        "country": "Country",
+        "currency": "Currency",
+        "price": "Price per segment",
+        "addRow": "Add country",
+        "save": "Save table",
+        "saved": "Table saved ✓",
+        "remove": "Remove",
+        "note": "GSM-7: 160 characters (153 per part if longer). Accents outside the GSM table, emoji or Chinese switch to UCS-2: 70 (67 per part)."
+      },
+      "estimate": {
+        "title": "Cost estimate",
+        "desc": "Paste the text and enter recipients per country to see segments and cost before sending.",
+        "textPh": "SMS text…",
+        "counter": "{enc} · {units} characters · {segments} segment(s) · {per} per segment",
+        "recipients": "recipients",
+        "addCountry": "Add country",
+        "button": "Estimate",
+        "segments": "Segments",
+        "billable": "Recipients",
+        "total": "Estimated cost",
+        "missing": "No price for: {list}. Fill in the cost table.",
+        "upperBound": "This is a ceiling: quiet hours, opt-out and caps may reduce sends.",
+        "remove": "Remove"
+      }
     }
   },
   "tutorials": {
@@ -2424,6 +2539,594 @@
       "text": "All set. Check the summary and finish. You can reopen the assistant any time under Tutorials.",
       "demoNote": "You are in demo or trial mode: load the license when you receive it, under Settings > License and updates.",
       "tutorials": "Browse the tutorials"
+    }
+  },
+  "profit": {
+    "titleA": "Real",
+    "titleB": "profit",
+    "subtitle": "What is really left after bonuses, game royalties, payment fees, tax and commissions — per player, brand, country and game.",
+    "period": "Period",
+    "lastDays": "Last {n} days",
+    "country": "Country",
+    "allCountries": "All countries",
+    "brand": "Brand",
+    "player": "Player",
+    "unknownCountry": "No country",
+    "withRoyalty": "With royalty",
+    "withoutRoyalty": "Without royalty",
+    "recalc": "Recalculate history",
+    "recalculating": "Recalculating…",
+    "recalcQueued": "Recalculation sent to the worker. Refresh in a few seconds.",
+    "recalcDone": "History recalculated.",
+    "empty": "No data in the period. Real profit is computed every day for the previous day; use \"Recalculate history\" if the brand just started sending data.",
+    "perMonth": "/month",
+    "waterfall": "From GGR to real profit",
+    "waterfallHint": "Each bar takes a part out of GGR: bonuses, royalty, payment fees, tax and commissions.",
+    "step": {
+      "ggr": "GGR",
+      "bonus": "Bonus",
+      "royalty": "Royalty",
+      "payment": "Payment",
+      "tax": "Tax",
+      "commissions": "Commissions",
+      "net": "Real profit"
+    },
+    "card": {
+      "ggr": "GGR",
+      "stake": "wagered {v}",
+      "royalty": "Game royalty",
+      "royaltyHint": "paid to providers",
+      "royaltyOff": "no-royalty scenario",
+      "royaltyMoved": "with {n}% moved to creator games",
+      "tax": "Tax",
+      "taxHint": "on the country base",
+      "taxMin": "includes monthly minimum {v}",
+      "net": "Real profit",
+      "margin": "{p}% of GGR",
+      "bonus": "Bonuses",
+      "payment": "Payment fees",
+      "commissions": "Commissions (CPA)"
+    },
+    "migrate": {
+      "title": "Move to royalty-free games",
+      "hint": "Simulates moving part of the stake from games that pay royalty to the CAIYUAN creator's games, keeping each game's GGR per stake.",
+      "noCreator": "Add a \"creator games\" provider under Settings > Costs to simulate.",
+      "label": "Move {n}% of the stake",
+      "gain": "Estimated gain",
+      "assumption": "Assumption: the house GGR per stake does not change; only royalty drops. This is a simulation, nothing is changed."
+    },
+    "byCountry": "By country",
+    "byBrand": "By brand",
+    "losers": {
+      "title": "Players that lose you money",
+      "hint": "Negative real profit in the period.",
+      "none": "No player with a loss in the period.",
+      "apply": "Apply sem_bonus tag ({n})",
+      "all": "Select all",
+      "best": "Best"
+    },
+    "tagged": "sem_bonus tag applied to {n} player(s).",
+    "games": {
+      "title": "Games and royalty",
+      "hint": "How much each game earns and how much royalty it costs in the period.",
+      "none": "No per-game data. Ask the brand to send by_game in the daily summary (contract v1.1).",
+      "game": "Game",
+      "provider": "Provider",
+      "royaltyPct": "Royalty %",
+      "royaltyCost": "Royalty",
+      "net": "Game net",
+      "creatorBadge": "CAIYUAN creator game",
+      "defaultRate": "default rate",
+      "prioritize": "Prioritize",
+      "prioritized": "Prioritized",
+      "transparency": "Transparency: the CAIYUAN creator's games have a configurable royalty (default 0%). Prioritizing only highlights the provider and uses it in the migration scenario; the owner decides and nothing changes by itself."
+    }
+  },
+  "costs": {
+    "intro": "Tables used to compute real profit. An unknown provider uses the default royalty. Changes apply to new days; use \"Apply to history\" to recalculate the last 90 days.",
+    "saved": "Saved.",
+    "save": "Save",
+    "edit": "Edit",
+    "remove": "Remove",
+    "currency": "Currency",
+    "applyHistory": "Apply to history (90 days)",
+    "recalcQueued": "Recalculation sent to the worker.",
+    "recalcDone": "History recalculated.",
+    "defaults": {
+      "title": "Defaults",
+      "hint": "Used when there is no specific row.",
+      "royalty": "Default royalty (%)",
+      "paymentPct": "Default payment fee (%)",
+      "paymentFixed": "Default fixed fee"
+    },
+    "providers": {
+      "title": "Providers and royalty",
+      "hint": "Royalty % on the GGR of the provider's games. The \"creator games\" provider can have 0 royalty.",
+      "provider": "Code",
+      "name": "Name",
+      "royalty": "Royalty %",
+      "creator": "Creator games",
+      "prioritized": "Prioritized"
+    },
+    "games": {
+      "title": "Games (optional)",
+      "hint": "Links a game_id to a provider when the brand does not send the provider.",
+      "gameId": "Game ID"
+    },
+    "fees": {
+      "title": "Payment fees",
+      "hint": "Percentage + fixed amount per method and direction. Method * applies to any method.",
+      "method": "Method",
+      "direction": "Direction",
+      "deposit": "Deposit",
+      "withdraw": "Withdrawal",
+      "fixed": "Fixed amount"
+    },
+    "taxes": {
+      "title": "Taxes by country",
+      "hint": "Rate on GGR or stake, valid by date. The monthly minimum becomes a fixed line per brand/country.",
+      "country": "Country",
+      "base": "Base",
+      "rate": "Rate",
+      "valid": "Validity",
+      "from": "Valid from",
+      "to": "Until (optional)",
+      "open": "open",
+      "minimum": "Monthly minimum"
+    }
+  },
+  "support": {
+    "button": "Talk to support",
+    "title": "Support",
+    "intro": "Choose how you would like to reach support.",
+    "whatsapp": "WhatsApp",
+    "telegram": "Telegram",
+    "email": "Email",
+    "notConfigured": "The support contact has not been set up on this installation yet.",
+    "configure": "Set up contact",
+    "cardTitle": "Vendor support",
+    "cardDesc": "Contact shown on the \"Talk to support\" button and on the AI credits button. Applies to the whole installation.",
+    "whatsappLabel": "Support WhatsApp",
+    "whatsappHint": "With country code, e.g. +55 11 99999-0000",
+    "telegramLabel": "Support Telegram",
+    "emailLabel": "Support email (optional)",
+    "envNote": "Current source: {source}. The installation variables SUPPORT_WHATSAPP, SUPPORT_TELEGRAM and SUPPORT_EMAIL are the default; what you save here takes precedence.",
+    "source": {
+      "env": "installation variables",
+      "panel": "panel",
+      "mixed": "panel + variables",
+      "none": "not set"
+    },
+    "save": "Save support",
+    "saved": "Saved ✓"
+  },
+  "ai": {
+    "buyCredits": "I want to buy AI credits",
+    "buyCreditsMsg": "Hi! I would like to buy AI credits for my CRM.",
+    "notConfigured": "AI is not active yet. Use your own key (Anthropic, OpenAI or compatible) or talk to support to buy credits.",
+    "setupOwnKey": "Set up my key",
+    "errors": {
+      "ai_not_configured": "AI is not set up. Enter your key under Settings > AI.",
+      "ai_cap_reached": "The monthly AI spending cap was reached. Raise it under Settings > AI.",
+      "tool_not_allowed": "The AI asked for a query that is not on the safe list. Nothing was run.",
+      "tool_bad_params": "The AI asked for a query with invalid parameters. Nothing was run.",
+      "ai_bad_output": "The AI answered in an unexpected format. Try again.",
+      "ai_provider_error": "The AI provider refused or did not answer. Check the key and the model.",
+      "autonomy_suggest_only": "At the \"suggest\" level the AI only suggests. Send through the normal flow.",
+      "approval_required": "This send needs human approval.",
+      "action_already_decided": "This action was already decided."
+    },
+    "rules": {
+      "urgencia_falsa": "false urgency",
+      "promessa_de_ganho": "win promise",
+      "mira_perdas": "targeting losses",
+      "pressao_ou_vicio": "pressure to play",
+      "sem_texto": "no text"
+    },
+    "tools": {
+      "resumo_do_dia": "today summary",
+      "depositos_por_dia": "deposits per day",
+      "funil": "funnel",
+      "jogadores_por_temperatura": "players by temperature",
+      "receita_em_risco": "revenue at risk",
+      "top_fontes": "top sources",
+      "fila_do_dia": "daily queue",
+      "campanhas": "campaigns",
+      "relatorio_canais": "channel report"
+    },
+    "manager": {
+      "title": "Manager of the day",
+      "desc": "Today's summary and up to 5 suggested actions, based on the daily queue, revenue at risk and campaigns.",
+      "generate": "Generate summary",
+      "refresh": "Refresh",
+      "capReached": "The monthly AI spending cap was reached.",
+      "estimatedCost": "Estimated cost, may vary.",
+      "autonomy": {
+        "sugerir": "Level: suggest",
+        "aprovar": "Level: approve",
+        "piloto": "Level: autopilot"
+      },
+      "kind": {
+        "abrir_fila": "Daily queue",
+        "revisar_campanha": "Campaign",
+        "contatar_jogador": "Contact",
+        "criar_campanha": "New campaign",
+        "ajustar_regua": "Flow",
+        "outro": "Other"
+      },
+      "open": "Open",
+      "blocked": "Message withheld by responsible gaming rules: {rules}.",
+      "draft": "Message draft ({channel})",
+      "approve": "Approve send",
+      "reject": "Reject",
+      "suggestOnly": "\"Suggest\" level: the AI sends nothing.",
+      "status": {
+        "sugerida": "waiting",
+        "executada": "sent (passed every rule)",
+        "bloqueada": "not sent (CRM rules)",
+        "rejeitada": "rejected"
+      }
+    },
+    "ask": {
+      "title": "Ask your data",
+      "desc": "Ask in plain language. The AI only picks from fixed, safe queries; it never writes SQL.",
+      "placeholder": "E.g. how were deposits over the last 7 days?",
+      "button": "Ask",
+      "used": "Queries used: {tools}"
+    },
+    "write": {
+      "button": "Write with AI",
+      "title": "Write with AI",
+      "goal": "What should the message say?",
+      "goalPh": "E.g. announce a new game, no pressure",
+      "offer": "Offer (optional)",
+      "offerPh": "E.g. 50 free spins on game X",
+      "tone": "Tone",
+      "tones": {
+        "amigavel": "Friendly",
+        "profissional": "Professional",
+        "direto": "Direct",
+        "caloroso": "Warm",
+        "vip": "VIP"
+      },
+      "languages": "Languages",
+      "rules": "The AI follows responsible gaming rules: no false urgency, no win promises, no targeting losses.",
+      "generate": "Generate",
+      "again": "Generate again",
+      "review": "AI draft: review before using.",
+      "withheld": "withheld",
+      "use": "Use this text",
+      "blockedBy": "Text withheld by responsible gaming rules: {rules}. Try again or write it by hand."
+    },
+    "translate": {
+      "button": "Translate",
+      "reply": "Translate reply",
+      "target": "Target language",
+      "warn": "Mind the responsible gaming rules: {rules}."
+    },
+    "settings": {
+      "tab": "AI",
+      "titleA": "AI",
+      "titleB": "agent",
+      "subtitle": "Use your own key. You choose the model, the spending cap and how much autonomy the AI has.",
+      "back": "Settings",
+      "noPermission": "Only people who manage settings can see this screen.",
+      "cardTitle": "Key and model",
+      "cardDesc": "The key is stored encrypted on the server and is never shown again; only the last 4 characters.",
+      "provider": "Provider",
+      "providers": {
+        "anthropic": "Anthropic",
+        "openai": "OpenAI",
+        "openai_compat": "OpenAI-compatible"
+      },
+      "model": "Model",
+      "modelHint": "Free text; the suggestions are just a shortcut.",
+      "baseUrl": "Base URL (optional)",
+      "baseUrlRequired": "Base URL (required)",
+      "baseUrlHint": "Default: {url}",
+      "baseUrlCompatHint": "https address of the compatible API, e.g. https://api.example.com/v1",
+      "apiKey": "API key",
+      "keyKept": "Key saved (ends {last4}). Leave blank to keep it.",
+      "keyHint": "Paste the provider key.",
+      "keyRemove": "Remove key",
+      "keyWillRemove": "Will be removed on save",
+      "keyStored": "Encrypted on the server (AES-256-GCM). The API never returns it.",
+      "cap": "Monthly spending cap (US$)",
+      "capHint": "When reached, the AI stops until next month. 0 = blocked.",
+      "costNote": "Cost is a token-based estimate and may differ from the provider's invoice.",
+      "autonomy": "Autonomy",
+      "autonomies": {
+        "sugerir": "Suggest",
+        "aprovar": "Approve",
+        "piloto": "Autopilot"
+      },
+      "default": "default",
+      "autonomyDesc": {
+        "sugerir": "The AI only shows suggestions. It sends nothing.",
+        "aprovar": "The AI prepares messages and a person approves each send.",
+        "piloto": "The AI sends on its own, within a daily cap. Use with care."
+      },
+      "pilotCap": "Autopilot daily cap (messages)",
+      "pilotCapHint": "After this number in a day, it asks for approval again.",
+      "guardNote": "At every level the responsible gaming rules and all CRM suppressions apply (opt-out, quiet hours, daily cap, self-exclusion). The AI never receives phone or email.",
+      "advanced": "Token prices (advanced)",
+      "priceIn": "Input (US$ per 1M tokens)",
+      "priceOut": "Output (US$ per 1M tokens)",
+      "priceHint": "Default: {v}",
+      "save": "Save",
+      "saved": "Saved ✓",
+      "test": "Test connection",
+      "testOk": "Connection OK.",
+      "noKeyHelp": "No key of your own? Talk to support to buy AI credits.",
+      "usage": "Usage this month",
+      "ofCap": "of {cap}",
+      "estimated": "Values estimated from tokens.",
+      "function": "Function",
+      "calls": "Calls",
+      "tokens": "Tokens",
+      "cost": "Cost",
+      "noUsage": "No calls this month.",
+      "fn": {
+        "gerente_do_dia": "Manager of the day",
+        "pergunte_aos_dados": "Ask your data",
+        "redator": "Writer",
+        "tradutor": "Translator",
+        "teste": "Test"
+      }
+    }
+  },
+  "uplift": {
+    "save": "Save",
+    "saved": "Saved",
+    "on": "On",
+    "off": "Off",
+    "runNow": "Recalculate proof now",
+    "undone": "Undone",
+    "kind": {
+      "journey": "Flow",
+      "campaign": "Campaign"
+    },
+    "state": {
+      "aprendendo": "Learning",
+      "provado_lucro": "Profit proven",
+      "sem_prova": "No proof",
+      "prejuizo_provado": "Loss proven"
+    },
+    "cards": {
+      "holdout": "Global holdout",
+      "holdoutSub": "Never gets automatic bonuses",
+      "control": "Control per automation",
+      "controlSub": "Minimum {min}%",
+      "budget": "Monthly bonus budget",
+      "budgetBlocked": "Exhausted: new offers paused",
+      "budgetOk": "Within budget",
+      "autoPause": "Auto-pause",
+      "autoPauseSub": "Only with proven loss and minimum sample"
+    },
+    "proof": {
+      "titleA": "Profit",
+      "titleB": "proof",
+      "subtitle": "How much profit each bonus automation really creates, measured against a control group. Look every day: the interval is valid for continuous monitoring.",
+      "empty": "No active flow or campaign yet.",
+      "automation": "Automation",
+      "state": "State",
+      "arms": "Treated / control",
+      "diff": "Incremental profit per player [interval]",
+      "total": "Total incremental profit",
+      "cost": "Bonus cost",
+      "roi": "Return",
+      "autoPause": "Auto-pause",
+      "control": "Control %",
+      "days": "{n} days",
+      "pausedByAutopilot": "paused by autopilot",
+      "belowMin": "below minimum return",
+      "reallocate": "reallocate now"
+    },
+    "settings": {
+      "title": "Holdout, budget and autopilot",
+      "hint": "Everything is adjustable. The global holdout is fixed per player (stable hash) and never gets automatic bonuses.",
+      "off": "no limit",
+      "autoPause": "Pause by itself on proven loss",
+      "creatorPriority": "Prioritize creator games",
+      "globalHoldoutPct": "Global holdout % (0-20)",
+      "defaultControlPct": "Default control per automation %",
+      "minControlPct": "Minimum control %",
+      "monthlyBudget": "Monthly bonus budget",
+      "minReturn": "Minimum return (incremental profit / bonus)",
+      "explorationPct": "Minimum exploration %",
+      "variantCapPct": "Cap per variant %",
+      "windowDays": "Measurement window (days)",
+      "minDays": "Minimum days",
+      "minPlayersArm": "Minimum players per arm",
+      "segMinPlayers": "Minimum per segment (per arm)",
+      "winsorPct": "Tail winsorization % (VIPs)",
+      "bonusCap30d": "Bonus cap per player in 30 days",
+      "lossBlockAmount": "No bonus after 24h loss above"
+    },
+    "log": {
+      "title": "Autopilot log",
+      "empty": "Nothing logged yet.",
+      "undo": "Undo",
+      "undone": "undone",
+      "autopilot": "autopilot",
+      "owner": "owner",
+      "kind": {
+        "auto_pausa": "Auto-pause",
+        "realocacao": "Reallocation",
+        "supressao": "Suppression",
+        "orcamento": "Budget",
+        "configuracao": "Settings",
+        "desfazer": "Undo"
+      }
+    },
+    "class": {
+      "persuadivel": "Persuadable",
+      "compraria_igual": "Would buy anyway",
+      "nao_responde": "No response",
+      "reage_mal": "Reacts badly",
+      "sem_dados": "Not enough data"
+    },
+    "band": {
+      "baixo": "low value (D1-3)",
+      "medio": "mid value (D4-7)",
+      "alto": "high value (D8-10)"
+    },
+    "waste": {
+      "titleA": "Wasted",
+      "titleB": "bonus",
+      "subtitle": "How much bonus went to people who would have bought anyway. Segments = temperature × value band (90d real profit) × country.",
+      "wasted": "Went to people who would buy anyway",
+      "wastedSub": "bonus cost in these segments",
+      "noResponse": "No response to bonus",
+      "reactsBadly": "Reacts badly",
+      "persuadable": "Well-used bonus (persuadable)",
+      "persuadableSub": "proven incremental profit",
+      "stopAll": "Stop bonus for these segments ({n})",
+      "confirm": "Create suppression rules for {n} segments? You can undo.",
+      "stopped": "{n} rule(s) created",
+      "rgNote": "Responsible gaming always comes first: self-excluded, harm-risk and loss-triggered players never enter.",
+      "empty": "No data yet: needs bonus and control players in the window.",
+      "segment": "Segment",
+      "class": "Class",
+      "arms": "Treated / control",
+      "cost": "Bonus cost",
+      "incremental": "Incremental profit [interval]",
+      "wasteCol": "Waste",
+      "suppressed": "bonus stopped",
+      "stopOne": "stop bonus",
+      "rules": "Suppression rules (editable)",
+      "noRules": "No rules.",
+      "everyone": "everyone"
+    },
+    "fr": {
+      "game": "Game",
+      "creator": "creator",
+      "rounds": "Rounds",
+      "valuePerRound": "Value per round",
+      "priorityNote": "★ = creator game (priority on; you can turn it off in Profit proof > Settings).",
+      "expected": "Expected cost on {game}: {cost}",
+      "formula": "rounds × value × RTP {rtp}% + provider fee {fee}%",
+      "saving": "Saving of {amount} versus {other} ({cost})",
+      "noSaving": "{other} costs {cost}: no saving"
+    }
+  },
+  "payout": {
+    "titleA": "WITHDRAWAL",
+    "titleB": "RADAR",
+    "subtitle": "See ahead whether each payment channel's balance will cover withdrawals over the next 24 h and 7 days.",
+    "rule": "The radar only warns and suggests. It never holds, delays or reorders withdrawals: your platform still does the paying.",
+    "alert": {
+      "badge": "Liquidity",
+      "text": "Channel {channel} is expected to cross its floor in {hours} h. Suggested top-up: {topup} (covers the worst case until the next window).",
+      "route": "Channels with room to take withdrawals: {names}.",
+      "ack": "Mark as seen"
+    },
+    "stress": {
+      "title": "Stress scenarios",
+      "hint": "Screen-only simulation: it changes nothing in channels or withdrawals.",
+      "promo": "+% withdrawals (promotion/jackpot)",
+      "offline": "Channels down (spread to the others)",
+      "reset": "Clear scenario",
+      "active": "Scenario active"
+    },
+    "empty": "No payment channels yet. Add the brand's channels (PIX, e-wallet, USDT…) to see the forecast.",
+    "defaults": "Create default channels",
+    "newChannel": "New channel",
+    "status": {
+      "ok": "Comfortable",
+      "attention": "Watch",
+      "critical": "Critical",
+      "noData": "Not enough data",
+      "noBalance": "Enter the balance",
+      "offline": "Down (scenario)",
+      "inactive": "Inactive"
+    },
+    "balance": "Balance",
+    "kind": {
+      "informado": "entered",
+      "evento": "sent by the platform",
+      "estimado": "estimated",
+      "sem_dado": "no balance"
+    },
+    "floor": "Alert floor",
+    "negative": "estimate below zero: check the balance",
+    "insufficient": "Not enough data: {days} of {min} days of history. The forecast appears once there are {min} days.",
+    "zeroAt": "Runs out (expected)",
+    "zeroAtP90": "Runs out (worst case, p90)",
+    "noZero": "does not run out in 7 days",
+    "inHours": "in {h} h",
+    "next24h": "Expected outflow 24 h",
+    "next7d": "Expected outflow 7 days",
+    "suggested": "Suggested top-up (next {h} h)",
+    "route": "Suggested routing: {names}",
+    "pending": "Pending queue",
+    "overLimit": "{n} pending withdrawal(s) above the per-withdrawal limit.",
+    "dailyLimit": "{pct}% of the daily limit used in the last 24 h.",
+    "topup": "Log top-up",
+    "setBalance": "Enter balance",
+    "edit": "Edit",
+    "note": "Note",
+    "amount": "Amount",
+    "save": "Save",
+    "saved": "Saved.",
+    "topupHint": "Adds to the estimated balance from now on. It moves no money: it only records the top-up you made.",
+    "setBalanceHint": "The entered balance becomes the new starting point; top-ups and paid withdrawals count from now on.",
+    "chart": {
+      "title": "{name}: projected balance over 7 days",
+      "hint": "Line = expected (average of recent weeks). Band down to the dashed line = worst case (p90). Yellow line = floor.",
+      "exp": "Expected",
+      "p90": "Worst case (p90)",
+      "band": "Band",
+      "noBalance": "Enter the channel balance to see the chart.",
+      "noData": "No forecast: not enough data."
+    },
+    "kpi": {
+      "title": "Indicators per channel (last {days} days)",
+      "channel": "Channel",
+      "median": "Median payout time",
+      "firstTry": "First-attempt success",
+      "queue": "Pending queue",
+      "redepOnTime": "Redeposited (on time)",
+      "redepLate": "Redeposited (late)",
+      "note": "Descriptive, not causal: players paid within and beyond the withdrawal deadline (SLA) who deposited again within 7 days. Withdrawal count in brackets."
+    },
+    "settings": {
+      "title": "Radar settings",
+      "hint": "Everything here is yours to adjust.",
+      "notify": "Warn in the panel when the balance crosses the floor",
+      "alertHours": "Warn if the floor is crossed within (hours)",
+      "alertHoursHint": "Alert window.",
+      "windowHours": "Next top-up window (hours)",
+      "windowHoursHint": "Basis for the suggested amount.",
+      "weeks": "Moving-average weeks",
+      "weeksHint": "4 to 8.",
+      "minHistoryDays": "Minimum history (days)",
+      "minHistoryDaysHint": "At least 14.",
+      "bigwinThreshold": "Big win (amount)",
+      "bigwinThresholdHint": "2-day net win that counts as big.",
+      "bigwinFactor": "Share of a big win that becomes a withdrawal",
+      "bigwinFactorHint": "0 turns the adjustment off.",
+      "stressPromoPct": "Default promotion scenario (%)",
+      "stressPromoPctHint": "Shortcut for the stress scenario."
+    },
+    "channel": {
+      "new": "New payment channel",
+      "edit": "Edit channel",
+      "brand": "Brand",
+      "name": "Name",
+      "currency": "Currency",
+      "methods": "Methods/gateways in the events",
+      "methodsHint": "Comma-separated, as they arrive in the withdrawals' method/gateway (e.g. pix, gcash).",
+      "country": "Country",
+      "floor": "Alert floor",
+      "floorHint": "Minimum balance you want to keep.",
+      "perLimit": "Per-withdrawal limit",
+      "dailyLimit": "Daily limit",
+      "limitHint": "Informational only: the radar never blocks withdrawals.",
+      "balance": "Current balance",
+      "active": "Channel active",
+      "delete": "Delete channel",
+      "confirmDelete": "Delete channel {name}? Withdrawal history is kept."
     }
   }
 }

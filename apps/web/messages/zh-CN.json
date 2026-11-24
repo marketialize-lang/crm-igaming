@@ -37,7 +37,11 @@
     "reports": "日报",
     "teamCommission": "提成",
     "channels": "渠道",
-    "tutorials": "教程"
+    "tutorials": "教程",
+    "profit": "真实利润",
+    "profitProof": "利润验证",
+    "wastedBonus": "浪费红利",
+    "payoutRadar": "提款流动性雷达"
   },
   "login": {
     "titleA": "登录",
@@ -228,7 +232,10 @@
       "chat": "对话"
     },
     "noConversation": "与该会员暂无 WhatsApp 对话。",
-    "openInbox": "在对话中心打开 →"
+    "openInbox": "在对话中心打开 →",
+    "realProfit": "真实利润",
+    "realProfitTotal": "累计",
+    "realProfit30d": "近30天"
   },
   "timeline": {
     "cadastro": "注册",
@@ -361,7 +368,8 @@
       "brand": "站点",
       "license": "授权与更新",
       "security": "安全",
-      "pixel": "Meta 像素"
+      "pixel": "Meta 像素",
+      "costs": "成本"
     }
   },
   "users": {
@@ -706,7 +714,8 @@
       "cashback": "返水",
       "free_spins": "免费旋转",
       "free_bet": "免费投注",
-      "other": "其他"
+      "other": "其他",
+      "free_rounds": "免费轮次（创作者游戏）"
     },
     "name": "名称",
     "namePh": "例如：首充 100%",
@@ -776,7 +785,9 @@
       "depositos_no_maximo": "充值次数不超过 N？",
       "depositos_no_maximo_v": "充值不超过 {n} 次？",
       "sem_contato_ha_horas": "N 小时未联系？",
-      "sem_contato_ha_horas_v": "{h} 小时未联系？"
+      "sem_contato_ha_horas_v": "{h} 小时未联系？",
+      "lucro_real_30d": "30天真实利润在区间内?",
+      "lucro_real_30d_v": "30天真实利润在 {min} 与 {max} 之间?"
     },
     "branch": {
       "yes": "是：继续下一步",
@@ -915,7 +926,18 @@
       },
       "link": "优惠链接",
       "linkHint": "可选。替换 '{link}' 为可追踪链接（点击计入报告）。",
-      "missingVars": "模板使用了 {vars}，但尚未设置对应内容：消息会出现空白。请选择彩金 / 填写链接。"
+      "missingVars": "模板使用了 {vars}，但尚未设置对应内容：消息会出现空白。请选择彩金 / 填写链接。",
+      "smsEstimate": {
+        "title": "短信预估费用",
+        "desc": "此活动使用付费短信。发送前请确认费用。",
+        "segments": "分段数",
+        "billable": "收件人",
+        "total": "预估费用",
+        "upperBound": "上限:无法接收的人(退订、免打扰、每日上限)不产生费用。",
+        "missing": "以下国家没有短信价格:{list}。请在「渠道 > 短信」中填写价格表。",
+        "discard": "放弃活动",
+        "confirm": "确认并发送"
+      }
     },
     "pp": "{v} 个百分点",
     "newBm": "通过 BM 新建群发"
@@ -1673,7 +1695,14 @@
         "saque_vip": "VIP提款超时",
         "saque_sla": "提款超时",
         "bonus_prejuizo": "优惠亏损",
-        "cacador_bonus": "羊毛党"
+        "cacador_bonus": "羊毛党",
+        "jogo_responsavel": "负责任博彩",
+        "orcamento_esgotado": "红利预算用尽",
+        "automacao_pausada": "自动化已被自动驾驶暂停",
+        "supressao_segmento": "细分已抑制（无回报）",
+        "holdout_global": "全局对照组",
+        "controle_automacao": "自动化对照组",
+        "liquidez_saque": "提款流动性"
       },
       "codes": {
         "whale_cooling": "高价值玩家已 {hours} 小时未充值",
@@ -1685,7 +1714,8 @@
         "withdrawal_sla": "提现超出时限（{hours} 小时）",
         "bonus_loss": "红利 {bonus} 正在亏损",
         "bonus_hunter": "疑似红利猎手",
-        "outlier": "{scope} 数值异常（样本：{population}）"
+        "outlier": "{scope} 数值异常（样本：{population}）",
+        "payout_liquidity": "通道 {channel}:余额将在 {hours} 小时后跌破警戒线(建议充值 {suggested} {currency})"
       }
     }
   },
@@ -2167,13 +2197,15 @@
       "email": "邮件",
       "push": "网页通知",
       "popup": "站内弹窗",
-      "report": "渠道报表"
+      "report": "渠道报表",
+      "sms": "短信"
     },
     "names": {
       "webpush": "网页通知",
       "email": "邮件",
       "popup": "站内弹窗",
-      "whatsapp": "WhatsApp"
+      "whatsapp": "WhatsApp",
+      "sms": "短信"
     },
     "email": {
       "smtp": "SMTP 与发件人",
@@ -2314,6 +2346,89 @@
       "textPh": "你好 {nome}，我们为你准备了优惠：{link}",
       "textHint": "未单独填写时，免费渠道使用消息文本。",
       "textHintBm": "WhatsApp 使用 BM 模板；请在此填写其他渠道的文本（或选择邮件模板）。"
+    },
+    "sms": {
+      "title": "使用自有服务商发送短信",
+      "desc": "使用您自己的账号(Twilio、Vonage 或任意 HTTP 接口)。费用由服务商向您收取;发送前这里会显示预估。",
+      "usable": "可以发送",
+      "notUsable": "未配置完整或已关闭",
+      "enabled": "启用",
+      "providers": {
+        "twilio": "Twilio",
+        "vonage": "Vonage / Nexmo",
+        "http": "通用 HTTP"
+      },
+      "senderId": "发送方(号码或名称)",
+      "senderHint": "E.164 号码,或该国家允许的字母数字名称。切勿用来误导收件人。",
+      "secretKept": "已保存。留空则保持不变。",
+      "messagingService": "Messaging Service SID(可选)",
+      "messagingServiceHint": "填写后,在 Twilio 中替代发送方。",
+      "headers": "请求头(每行一个)",
+      "headersHint": "例如 Authorization: Bearer … — 加密保存,不会再次显示。",
+      "headersKept": "已保存:{names}。重新填写将全部替换。",
+      "bodyTemplate": "请求体",
+      "bodyHint": "可用 '{to}'、'{text}'、'{from}'、'{reference}'。数值会按 Content-Type 转义。",
+      "successPath": "成功路径(及取值)",
+      "successHint": "响应 JSON 中的路径(如 data.status)。不填取值时,只要存在即可。留空 = 任意 HTTP 2xx。",
+      "idPath": "消息 ID 路径",
+      "rulesNote": "照常适用:玩家短信同意(opt-in)、退订(STOP)、免打扰时段、每人每日上限(各渠道合计)、自我排除与负责任博彩规则。",
+      "save": "保存短信设置",
+      "saved": "已保存 ✓",
+      "test": "测试短信",
+      "testSend": "发送测试",
+      "testHint": "会通过您的账号发送一条真实短信(产生费用)。",
+      "testOk": "服务商已接受测试。",
+      "testFail": "服务商拒绝:{error}",
+      "webhook": {
+        "title": "送达回执(签名 Webhook)",
+        "desc": "在服务商处配置,用于接收已送达/失败状态和玩家回复(退订)。",
+        "signature": "每次调用须带 x-timestamp 和 x-signature = sha256=HMAC(密钥, \"时间戳.请求体\")。签名无效的调用会被拒绝。",
+        "showOnce": "请立即复制:密钥不会再次显示。",
+        "hasSecret": "密钥已启用(末尾 …{last4})。",
+        "rotate": "生成新密钥",
+        "generate": "生成密钥",
+        "payload": "JSON 请求体:回执含 id 与 status(delivered 或 failed);回复含 type=inbound、from 与 text(如 STOP)。也接受 Twilio(MessageSid/MessageStatus)和 Vonage(message-id/status)字段。"
+      },
+      "optout": {
+        "title": "短信退订",
+        "desc": "回复 STOP、退订、PARAR 等的号码会被自动屏蔽。您也可以手动屏蔽号码。",
+        "players": "{n, plural, =0 {没有已退订的玩家} other {# 位玩家已退订}}",
+        "add": "屏蔽",
+        "remove": "移除",
+        "source": {
+          "sms_keyword": "回复",
+          "manual": "手动",
+          "site": "站点",
+          "link": "链接"
+        }
+      },
+      "costs": {
+        "title": "各国费用",
+        "desc": "服务商每条短信分段的价格。用 * 表示默认价格。某国家没有价格时,不会发送短信。",
+        "country": "国家",
+        "currency": "币种",
+        "price": "每分段价格",
+        "addRow": "添加国家",
+        "save": "保存价格表",
+        "saved": "价格表已保存 ✓",
+        "remove": "移除",
+        "note": "GSM-7:160 个字符(超长时每段 153)。GSM 表之外的重音字符、表情符号或中文会变为 UCS-2:70 个(超长时每段 67)。"
+      },
+      "estimate": {
+        "title": "费用预估",
+        "desc": "粘贴文本并填写各国收件人数量,发送前查看分段数与费用。",
+        "textPh": "短信文本…",
+        "counter": "{enc} · {units} 个字符 · {segments} 段 · 每段 {per}",
+        "recipients": "收件人",
+        "addCountry": "添加国家",
+        "button": "预估",
+        "segments": "分段数",
+        "billable": "收件人",
+        "total": "预估费用",
+        "missing": "以下国家没有价格:{list}。请先填写价格表。",
+        "upperBound": "这是上限:免打扰、退订和上限规则可能减少实际发送量。",
+        "remove": "移除"
+      }
     }
   },
   "tutorials": {
@@ -2424,6 +2539,594 @@
       "text": "一切就绪。请查看概览并完成。随时可在「教程」中重新打开向导。",
       "demoNote": "您目前处于演示或试用模式:收到授权后,请在 设置 > 授权与更新 中上传。",
       "tutorials": "查看教程"
+    }
+  },
+  "profit": {
+    "titleA": "真实",
+    "titleB": "利润",
+    "subtitle": "扣除红利、游戏版税、支付手续费、税费和佣金之后真正剩下的钱——按会员、站点、国家和游戏统计。",
+    "period": "周期",
+    "lastDays": "最近 {n} 天",
+    "country": "国家",
+    "allCountries": "所有国家",
+    "brand": "站点",
+    "player": "会员",
+    "unknownCountry": "无国家",
+    "withRoyalty": "含版税",
+    "withoutRoyalty": "不含版税",
+    "recalc": "重新计算历史",
+    "recalculating": "计算中…",
+    "recalcQueued": "已提交给后台任务,请几秒后刷新。",
+    "recalcDone": "历史已重新计算。",
+    "empty": "该周期没有数据。真实利润每天按前一天计算;站点刚开始推送数据时,请点击「重新计算历史」。",
+    "perMonth": "/月",
+    "waterfall": "从公司输赢(GGR)到真实利润",
+    "waterfallHint": "每根柱子从 GGR 中扣掉一部分:红利、版税、支付手续费、税费和佣金。",
+    "step": {
+      "ggr": "GGR",
+      "bonus": "红利",
+      "royalty": "版税",
+      "payment": "支付",
+      "tax": "税费",
+      "commissions": "佣金",
+      "net": "真实利润"
+    },
+    "card": {
+      "ggr": "公司输赢(GGR)",
+      "stake": "投注额 {v}",
+      "royalty": "游戏版税",
+      "royaltyHint": "支付给游戏服务商",
+      "royaltyOff": "不含版税情景",
+      "royaltyMoved": "已将 {n}% 转到创始人游戏",
+      "tax": "税费",
+      "taxHint": "按国家税基",
+      "taxMin": "含每月最低额 {v}",
+      "net": "真实利润",
+      "margin": "占 GGR 的 {p}%",
+      "bonus": "红利",
+      "payment": "支付手续费",
+      "commissions": "佣金(CPA)"
+    },
+    "migrate": {
+      "title": "转向零版税游戏",
+      "hint": "模拟把一部分投注额从需付版税的游戏转到 CAIYUAN 创始人的游戏,并保持每个游戏的 GGR/投注额比例不变。",
+      "noCreator": "请先在「设置 > 成本」中添加「创始人游戏」服务商再模拟。",
+      "label": "转移 {n}% 的投注额",
+      "gain": "预计增收",
+      "assumption": "假设:站点的 GGR/投注额比例不变,只有版税下降。这只是模拟,不会改动任何数据。"
+    },
+    "byCountry": "按国家",
+    "byBrand": "按站点",
+    "losers": {
+      "title": "亏损会员",
+      "hint": "该周期真实利润为负。",
+      "none": "该周期没有亏损会员。",
+      "apply": "打上 sem_bonus 标签({n})",
+      "all": "全选",
+      "best": "最佳"
+    },
+    "tagged": "已给 {n} 位会员打上 sem_bonus 标签。",
+    "games": {
+      "title": "游戏与版税",
+      "hint": "每个游戏在该周期的收入和版税成本。",
+      "none": "没有按游戏的数据。请让站点在每日汇总中发送 by_game(合同 v1.1)。",
+      "game": "游戏",
+      "provider": "服务商",
+      "royaltyPct": "版税 %",
+      "royaltyCost": "版税",
+      "net": "游戏净额",
+      "creatorBadge": "CAIYUAN 创始人游戏",
+      "defaultRate": "默认费率",
+      "prioritize": "优先",
+      "prioritized": "已优先",
+      "transparency": "透明说明:CAIYUAN 创始人的游戏版税可配置(默认 0%)。「优先」只是突出该服务商并用于迁移情景;由老板决定,系统不会自动更改。"
+    }
+  },
+  "costs": {
+    "intro": "用于计算真实利润的表格。未知服务商使用默认版税。修改对新日期生效;点击「应用到历史」可重算最近 90 天。",
+    "saved": "已保存。",
+    "save": "保存",
+    "edit": "编辑",
+    "remove": "删除",
+    "currency": "币种",
+    "applyHistory": "应用到历史(90 天)",
+    "recalcQueued": "已提交给后台任务。",
+    "recalcDone": "历史已重新计算。",
+    "defaults": {
+      "title": "默认值",
+      "hint": "没有具体配置时使用。",
+      "royalty": "默认版税(%)",
+      "paymentPct": "默认支付手续费(%)",
+      "paymentFixed": "默认固定手续费"
+    },
+    "providers": {
+      "title": "服务商与版税",
+      "hint": "按该服务商游戏的 GGR 收取的版税 %。「创始人游戏」服务商可以设为 0。",
+      "provider": "代码",
+      "name": "名称",
+      "royalty": "版税 %",
+      "creator": "创始人游戏",
+      "prioritized": "已优先"
+    },
+    "games": {
+      "title": "游戏(可选)",
+      "hint": "当站点不发送服务商时,把 game_id 关联到服务商。",
+      "gameId": "游戏 ID"
+    },
+    "fees": {
+      "title": "支付手续费",
+      "hint": "按方式和方向设置百分比+固定金额。方式 * 适用于任意方式。",
+      "method": "方式",
+      "direction": "方向",
+      "deposit": "充值",
+      "withdraw": "提现",
+      "fixed": "固定金额"
+    },
+    "taxes": {
+      "title": "各国税费",
+      "hint": "对 GGR 或投注额征税,按日期生效。每月最低额按站点/国家记为固定一行。",
+      "country": "国家",
+      "base": "税基",
+      "rate": "税率",
+      "valid": "有效期",
+      "from": "生效日期",
+      "to": "截止(可选)",
+      "open": "长期有效",
+      "minimum": "每月最低额"
+    }
+  },
+  "support": {
+    "button": "联系客服",
+    "title": "客服支持",
+    "intro": "请选择联系客服的方式。",
+    "whatsapp": "WhatsApp",
+    "telegram": "Telegram",
+    "email": "邮箱",
+    "notConfigured": "此安装尚未配置客服联系方式。",
+    "configure": "配置联系方式",
+    "cardTitle": "供应商客服",
+    "cardDesc": "显示在「联系客服」按钮和 AI 额度按钮上的联系方式,对整个安装生效。",
+    "whatsappLabel": "客服 WhatsApp",
+    "whatsappHint": "含国家区号,如 +55 11 99999-0000",
+    "telegramLabel": "客服 Telegram",
+    "emailLabel": "客服邮箱(可选)",
+    "envNote": "当前来源:{source}。安装时的变量 SUPPORT_WHATSAPP、SUPPORT_TELEGRAM、SUPPORT_EMAIL 为默认值;此处保存的内容优先。",
+    "source": {
+      "env": "安装变量",
+      "panel": "面板",
+      "mixed": "面板 + 变量",
+      "none": "未设置"
+    },
+    "save": "保存客服信息",
+    "saved": "已保存 ✓"
+  },
+  "ai": {
+    "buyCredits": "我想购买 AI 额度",
+    "buyCreditsMsg": "您好!我想为我的 CRM 购买 AI 额度。",
+    "notConfigured": "AI 尚未启用。请使用您自己的密钥(Anthropic、OpenAI 或兼容接口),或联系客服购买额度。",
+    "setupOwnKey": "配置我的密钥",
+    "errors": {
+      "ai_not_configured": "AI 未配置。请在「设置 > AI」中填写密钥。",
+      "ai_cap_reached": "已达到 AI 每月支出上限。请在「设置 > AI」中提高上限。",
+      "tool_not_allowed": "AI 请求了不在安全列表中的查询,未执行任何操作。",
+      "tool_bad_params": "AI 请求的查询参数无效,未执行任何操作。",
+      "ai_bad_output": "AI 返回的格式不符合要求,请重试。",
+      "ai_provider_error": "AI 服务商拒绝或未响应,请检查密钥和模型。",
+      "autonomy_suggest_only": "在「建议」级别,AI 只提供建议,请通过常规流程发送。",
+      "approval_required": "此次发送需要人工批准。",
+      "action_already_decided": "此操作已处理。"
+    },
+    "rules": {
+      "urgencia_falsa": "虚假紧迫感",
+      "promessa_de_ganho": "承诺盈利",
+      "mira_perdas": "针对玩家亏损",
+      "pressao_ou_vicio": "施压继续游戏",
+      "sem_texto": "无文本"
+    },
+    "tools": {
+      "resumo_do_dia": "今日概览",
+      "depositos_por_dia": "每日充值",
+      "funil": "转化漏斗",
+      "jogadores_por_temperatura": "按温度分布的玩家",
+      "receita_em_risco": "风险收入",
+      "top_fontes": "主要来源",
+      "fila_do_dia": "今日待办",
+      "campanhas": "活动",
+      "relatorio_canais": "渠道报表"
+    },
+    "manager": {
+      "title": "今日经理",
+      "desc": "基于今日待办、风险收入和活动,生成今日概览及最多 5 条建议操作。",
+      "generate": "生成概览",
+      "refresh": "刷新",
+      "capReached": "已达到 AI 每月支出上限。",
+      "estimatedCost": "预估费用,可能有出入。",
+      "autonomy": {
+        "sugerir": "级别:建议",
+        "aprovar": "级别:批准",
+        "piloto": "级别:自动驾驶"
+      },
+      "kind": {
+        "abrir_fila": "今日待办",
+        "revisar_campanha": "活动",
+        "contatar_jogador": "联系",
+        "criar_campanha": "新活动",
+        "ajustar_regua": "自动流程",
+        "outro": "其他"
+      },
+      "open": "打开",
+      "blocked": "消息因负责任博彩规则被拦截:{rules}。",
+      "draft": "消息草稿({channel})",
+      "approve": "批准发送",
+      "reject": "拒绝",
+      "suggestOnly": "「建议」级别:AI 不会发送任何内容。",
+      "status": {
+        "sugerida": "待处理",
+        "executada": "已发送(通过全部规则)",
+        "bloqueada": "未发送(CRM 规则)",
+        "rejeitada": "已拒绝"
+      }
+    },
+    "ask": {
+      "title": "向数据提问",
+      "desc": "用自然语言提问。AI 只能在固定的安全查询中选择,绝不会编写 SQL。",
+      "placeholder": "例如:最近 7 天的充值情况如何?",
+      "button": "提问",
+      "used": "使用的查询:{tools}"
+    },
+    "write": {
+      "button": "用 AI 撰写",
+      "title": "用 AI 撰写",
+      "goal": "这条消息要传达什么?",
+      "goalPh": "例如:通知有新游戏上线,不施加压力",
+      "offer": "优惠(可选)",
+      "offerPh": "例如:游戏 X 赠送 50 次免费旋转",
+      "tone": "语气",
+      "tones": {
+        "amigavel": "友好",
+        "profissional": "专业",
+        "direto": "直接",
+        "caloroso": "热情",
+        "vip": "VIP"
+      },
+      "languages": "语言",
+      "rules": "AI 遵守负责任博彩规则:不制造虚假紧迫感,不承诺盈利,不针对亏损。",
+      "generate": "生成",
+      "again": "重新生成",
+      "review": "AI 草稿:使用前请先检查。",
+      "withheld": "已拦截",
+      "use": "使用此文本",
+      "blockedBy": "文本因负责任博彩规则被拦截:{rules}。请重试或手动撰写。"
+    },
+    "translate": {
+      "button": "翻译",
+      "reply": "翻译回复",
+      "target": "目标语言",
+      "warn": "请注意负责任博彩规则:{rules}。"
+    },
+    "settings": {
+      "tab": "AI",
+      "titleA": "AI",
+      "titleB": "智能助手",
+      "subtitle": "使用您自己的密钥。由您选择模型、支出上限以及 AI 的自主程度。",
+      "back": "设置",
+      "noPermission": "只有可管理设置的人员才能查看此页面。",
+      "cardTitle": "密钥与模型",
+      "cardDesc": "密钥在服务器上加密保存,不会再次显示,仅显示末 4 位。",
+      "provider": "服务商",
+      "providers": {
+        "anthropic": "Anthropic",
+        "openai": "OpenAI",
+        "openai_compat": "兼容 OpenAI"
+      },
+      "model": "模型",
+      "modelHint": "可自由输入;建议项只是快捷方式。",
+      "baseUrl": "Base URL(可选)",
+      "baseUrlRequired": "Base URL(必填)",
+      "baseUrlHint": "默认:{url}",
+      "baseUrlCompatHint": "兼容接口的 https 地址,如 https://api.example.com/v1",
+      "apiKey": "API 密钥",
+      "keyKept": "密钥已保存(末尾 {last4})。留空则保持不变。",
+      "keyHint": "粘贴服务商提供的密钥。",
+      "keyRemove": "移除密钥",
+      "keyWillRemove": "保存时将移除",
+      "keyStored": "已在服务器加密(AES-256-GCM),接口不会返回密钥。",
+      "cap": "每月支出上限(美元)",
+      "capHint": "达到后 AI 停用至下月。0 = 禁用。",
+      "costNote": "费用按 token 预估,可能与服务商账单有出入。",
+      "autonomy": "自主程度",
+      "autonomies": {
+        "sugerir": "建议",
+        "aprovar": "批准",
+        "piloto": "自动驾驶"
+      },
+      "default": "默认",
+      "autonomyDesc": {
+        "sugerir": "AI 只显示建议,不会发送任何内容。",
+        "aprovar": "AI 准备消息,由人工批准每一次发送。",
+        "piloto": "AI 在每日上限内自行发送,请谨慎使用。"
+      },
+      "pilotCap": "自动驾驶每日上限(条消息)",
+      "pilotCapHint": "当日达到此数量后,恢复为需要人工批准。",
+      "guardNote": "任何级别都适用负责任博彩规则以及 CRM 的全部抑制规则(退订、免打扰、每日上限、自我排除)。AI 永远不会收到手机号或邮箱。",
+      "advanced": "Token 单价(高级)",
+      "priceIn": "输入(美元/百万 tokens)",
+      "priceOut": "输出(美元/百万 tokens)",
+      "priceHint": "默认:{v}",
+      "save": "保存",
+      "saved": "已保存 ✓",
+      "test": "测试连接",
+      "testOk": "连接正常。",
+      "noKeyHelp": "没有自己的密钥?联系客服购买 AI 额度。",
+      "usage": "本月用量",
+      "ofCap": "/ {cap}",
+      "estimated": "数值按 token 预估。",
+      "function": "功能",
+      "calls": "调用",
+      "tokens": "Tokens",
+      "cost": "费用",
+      "noUsage": "本月暂无调用。",
+      "fn": {
+        "gerente_do_dia": "今日经理",
+        "pergunte_aos_dados": "向数据提问",
+        "redator": "文案撰写",
+        "tradutor": "翻译",
+        "teste": "测试"
+      }
+    }
+  },
+  "uplift": {
+    "save": "保存",
+    "saved": "已保存",
+    "on": "开启",
+    "off": "关闭",
+    "runNow": "立即重新计算验证",
+    "undone": "已撤销",
+    "kind": {
+      "journey": "流程",
+      "campaign": "活动"
+    },
+    "state": {
+      "aprendendo": "学习中",
+      "provado_lucro": "已证明盈利",
+      "sem_prova": "无证据",
+      "prejuizo_provado": "已证明亏损"
+    },
+    "cards": {
+      "holdout": "全局对照组",
+      "holdoutSub": "永不接收自动红利",
+      "control": "每个自动化的对照组",
+      "controlSub": "最低 {min}%",
+      "budget": "本月红利预算",
+      "budgetBlocked": "已用尽：新优惠暂停",
+      "budgetOk": "预算内",
+      "autoPause": "自动暂停",
+      "autoPauseSub": "仅在证明亏损且样本达标时"
+    },
+    "proof": {
+      "titleA": "利润",
+      "titleB": "验证",
+      "subtitle": "每个红利自动化真正带来多少利润，以对照组为基准。可每天查看：区间适用于持续监测。",
+      "empty": "暂无启用的流程或活动。",
+      "automation": "自动化",
+      "state": "状态",
+      "arms": "处理组 / 对照组",
+      "diff": "每位玩家增量利润 [区间]",
+      "total": "增量利润合计",
+      "cost": "红利成本",
+      "roi": "回报",
+      "autoPause": "自动暂停",
+      "control": "对照 %",
+      "days": "{n} 天",
+      "pausedByAutopilot": "已被自动驾驶暂停",
+      "belowMin": "低于最低回报",
+      "reallocate": "立即重新分配"
+    },
+    "settings": {
+      "title": "对照组、预算与自动驾驶",
+      "hint": "全部可调。全局对照组按玩家固定（稳定哈希），永不接收自动红利。",
+      "off": "不限",
+      "autoPause": "证明亏损时自动暂停",
+      "creatorPriority": "优先创作者游戏",
+      "globalHoldoutPct": "全局对照组 %（0-20）",
+      "defaultControlPct": "默认对照组 %",
+      "minControlPct": "最低对照组 %",
+      "monthlyBudget": "每月红利预算",
+      "minReturn": "最低回报（增量利润/红利）",
+      "explorationPct": "最低探索 %",
+      "variantCapPct": "每个变体上限 %",
+      "windowDays": "测量窗口（天）",
+      "minDays": "最少天数",
+      "minPlayersArm": "每组最少玩家",
+      "segMinPlayers": "每细分最少（每组）",
+      "winsorPct": "尾部缩尾 %（VIP）",
+      "bonusCap30d": "30 天内每位玩家红利上限",
+      "lossBlockAmount": "24 小时亏损超过以下金额不发红利"
+    },
+    "log": {
+      "title": "自动驾驶记录",
+      "empty": "暂无记录。",
+      "undo": "撤销",
+      "undone": "已撤销",
+      "autopilot": "自动驾驶",
+      "owner": "所有者",
+      "kind": {
+        "auto_pausa": "自动暂停",
+        "realocacao": "重新分配",
+        "supressao": "抑制",
+        "orcamento": "预算",
+        "configuracao": "设置",
+        "desfazer": "撤销"
+      }
+    },
+    "class": {
+      "persuadivel": "可说服",
+      "compraria_igual": "本来就会买",
+      "nao_responde": "无反应",
+      "reage_mal": "反应负面",
+      "sem_dados": "数据不足"
+    },
+    "band": {
+      "baixo": "低价值 (D1-3)",
+      "medio": "中价值 (D4-7)",
+      "alto": "高价值 (D8-10)"
+    },
+    "waste": {
+      "titleA": "浪费的",
+      "titleB": "红利",
+      "subtitle": "有多少红利发给了本来就会消费的人。细分 = 温度 × 价值段（90 天真实利润）× 国家。",
+      "wasted": "发给了本来就会买的人",
+      "wastedSub": "这些细分的红利成本",
+      "noResponse": "对红利无反应",
+      "reactsBadly": "反应负面",
+      "persuadable": "有效红利（可说服）",
+      "persuadableSub": "已证明的增量利润",
+      "stopAll": "对这些细分停发红利（{n}）",
+      "confirm": "为 {n} 个细分创建抑制规则？可撤销。",
+      "stopped": "已创建 {n} 条规则",
+      "rgNote": "负责任博彩优先：自我排除、伤害风险和因亏损触发的玩家永不纳入。",
+      "empty": "暂无数据：窗口内需要有红利组和对照组玩家。",
+      "segment": "细分",
+      "class": "类别",
+      "arms": "处理 / 对照",
+      "cost": "红利成本",
+      "incremental": "增量利润 [区间]",
+      "wasteCol": "浪费",
+      "suppressed": "已停发",
+      "stopOne": "停发红利",
+      "rules": "抑制规则（可编辑）",
+      "noRules": "暂无规则。",
+      "everyone": "所有人"
+    },
+    "fr": {
+      "game": "游戏",
+      "creator": "创作者",
+      "rounds": "轮数",
+      "valuePerRound": "每轮金额",
+      "priorityNote": "★ = 创作者游戏（优先已开启；可在利润验证 > 设置中关闭）。",
+      "expected": "{game} 的预期成本：{cost}",
+      "formula": "轮数 × 金额 × RTP {rtp}% + 供应商费 {fee}%",
+      "saving": "相比 {other}（{cost}）节省 {amount}",
+      "noSaving": "{other} 成本 {cost}：无节省"
+    }
+  },
+  "payout": {
+    "titleA": "提款",
+    "titleB": "流动性雷达",
+    "subtitle": "提前查看每个支付通道的余额能否覆盖未来24小时和7天的提款。",
+    "rule": "雷达只做提醒和建议,绝不会扣留、延迟或调整提款顺序:付款仍由贵方平台完成。",
+    "alert": {
+      "badge": "流动性",
+      "text": "通道 {channel} 预计在 {hours} 小时后跌破警戒线。建议充值:{topup}(可覆盖到下一个充值窗口的最坏情况)。",
+      "route": "余额充足、可承接提款的通道:{names}。",
+      "ack": "标记已读"
+    },
+    "stress": {
+      "title": "压力情景",
+      "hint": "仅在页面上模拟:不会改变任何通道或提款。",
+      "promo": "提款增加 %(活动/奖池)",
+      "offline": "停用的通道(分流给其他通道)",
+      "reset": "清除情景",
+      "active": "情景已启用"
+    },
+    "empty": "尚未添加支付通道。请添加站点的通道(PIX、电子钱包、USDT…)以查看预测。",
+    "defaults": "创建默认通道",
+    "newChannel": "新建通道",
+    "status": {
+      "ok": "充裕",
+      "attention": "留意",
+      "critical": "紧急",
+      "noData": "数据不足",
+      "noBalance": "请填写余额",
+      "offline": "已停用(情景)",
+      "inactive": "未启用"
+    },
+    "balance": "余额",
+    "kind": {
+      "informado": "手动填写",
+      "evento": "平台推送",
+      "estimado": "估算",
+      "sem_dado": "无余额"
+    },
+    "floor": "警戒线",
+    "negative": "估算为负:请核对余额",
+    "insufficient": "数据不足:历史 {days} 天,需至少 {min} 天。满 {min} 天后显示预测。",
+    "zeroAt": "耗尽(预期)",
+    "zeroAtP90": "耗尽(最坏情况 p90)",
+    "noZero": "7天内不会耗尽",
+    "inHours": "{h} 小时后",
+    "next24h": "24小时预计出款",
+    "next7d": "7天预计出款",
+    "suggested": "建议充值(未来 {h} 小时)",
+    "route": "建议分流:{names}",
+    "pending": "待处理队列",
+    "overLimit": "{n} 笔待处理提款超过单笔限额。",
+    "dailyLimit": "近24小时已使用日限额的 {pct}%。",
+    "topup": "登记充值",
+    "setBalance": "填写余额",
+    "edit": "编辑",
+    "note": "备注",
+    "amount": "金额",
+    "save": "保存",
+    "saved": "已保存。",
+    "topupHint": "从现在起计入估算余额。不会转移资金,只是记录您已做的充值。",
+    "setBalanceHint": "填写的余额成为新的起点;此后的充值和已付提款都会计入。",
+    "chart": {
+      "title": "{name}:未来7天余额预测",
+      "hint": "实线=预期(近几周平均)。到虚线的区域=最坏情况(p90)。黄线=警戒线。",
+      "exp": "预期",
+      "p90": "最坏情况(p90)",
+      "band": "区间",
+      "noBalance": "请填写通道余额以查看图表。",
+      "noData": "无预测:数据不足。"
+    },
+    "kpi": {
+      "title": "各通道指标(近 {days} 天)",
+      "channel": "通道",
+      "median": "出款中位时长",
+      "firstTry": "首次成功率",
+      "queue": "待处理队列",
+      "redepOnTime": "再充值(按时)",
+      "redepLate": "再充值(超时)",
+      "note": "仅为描述性对比,不代表因果:提款按时/超时(提款时限)到账的会员在7天内再次充值的比例,括号内为提款笔数。"
+    },
+    "settings": {
+      "title": "雷达设置",
+      "hint": "以下全部可由您调整。",
+      "notify": "余额跌破警戒线时在面板提醒",
+      "alertHours": "在多少小时内跌破警戒线时提醒",
+      "alertHoursHint": "提醒时间窗。",
+      "windowHours": "下一充值窗口(小时)",
+      "windowHoursHint": "建议金额的计算依据。",
+      "weeks": "移动平均周数",
+      "weeksHint": "4 到 8。",
+      "minHistoryDays": "最少历史天数",
+      "minHistoryDaysHint": "至少 14。",
+      "bigwinThreshold": "大额赢利(金额)",
+      "bigwinThresholdHint": "近2天净赢达到此值视为大额。",
+      "bigwinFactor": "大额赢利转为提款的比例",
+      "bigwinFactorHint": "0 表示关闭该调整。",
+      "stressPromoPct": "默认活动情景(%)",
+      "stressPromoPctHint": "压力情景的快捷值。"
+    },
+    "channel": {
+      "new": "新建支付通道",
+      "edit": "编辑通道",
+      "brand": "站点",
+      "name": "名称",
+      "currency": "币种",
+      "methods": "事件中的方式/通道",
+      "methodsHint": "用逗号分隔,与提款事件的 method/gateway 一致(如 pix, gcash)。",
+      "country": "国家",
+      "floor": "警戒线",
+      "floorHint": "希望保持的最低余额。",
+      "perLimit": "单笔限额",
+      "dailyLimit": "日限额",
+      "limitHint": "仅供参考:雷达绝不会拦截提款。",
+      "balance": "当前余额",
+      "active": "通道启用",
+      "delete": "删除通道",
+      "confirmDelete": "删除通道 {name}?提款历史会保留。"
     }
   }
 }
