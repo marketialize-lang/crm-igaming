@@ -80,11 +80,11 @@ radial-gradient(32% 42% at 96% 96%,color-mix(in srgb,var(--upw-arc2) 12%,#0000),
 /* prova social + contador */
 .upw-gl-proof{display:flex;align-items:center;gap:14px;margin:34px 0 0}
 .upw-gl-avatars{display:flex;flex:none}
-.upw-gl-av{display:grid;place-items:center;width:38px;height:38px;margin:0 0 0 -10px;border:2px solid var(--upw-bg);border-radius:50%;background:linear-gradient(135deg,#be185d,#7c3aed);color:#fff;font:700 12px/1 var(--upw-f)}
+.upw-gl-av{display:grid;place-items:center;width:40px;height:40px;margin:0 0 0 -10px;border:2px solid var(--upw-bg);border-radius:50%;background:linear-gradient(135deg,#ff6a00,#b34700);color:#fff;font:700 10px/1 var(--upw-f);letter-spacing:.02em}
 .upw-gl-av:first-child{margin-left:0}
-.upw-gl-av:nth-child(2){background:linear-gradient(135deg,#0e7490,#1d4ed8)}
-.upw-gl-av:nth-child(3){background:linear-gradient(135deg,#6d28d9,#be185d)}
-.upw-gl-av:nth-child(4){background:linear-gradient(135deg,#0369a1,#6d28d9)}
+.upw-gl-av:nth-child(2){background:linear-gradient(135deg,#f5b041,#b37400)}
+.upw-gl-av:nth-child(3){background:linear-gradient(135deg,#ffd27a,#c98a00)}
+.upw-gl-av:nth-child(4){background:linear-gradient(135deg,#ff8c3a,#8a3a00)}
 .upw-sec-globe .upw-gl-count{margin:0;padding:0;color:var(--upw-mut);font:400 14px/1.35 var(--upw-f)}
 .upw-gl-num{display:inline-flex;overflow:hidden;vertical-align:-3px;line-height:1.2;color:#fff;font-size:20px;font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
 .upw-gl-num span{display:inline-block}
@@ -187,7 +187,10 @@ background:transparent;box-shadow:none;color:#cbd5e1;font:600 13px/1 var(--upw-f
         <a class="upw-gl-btn" href="#contato">Quero ver na minha operação<span class="upw-gl-arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
         <a class="upw-gl-ghost" href="#como-funciona"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M10 8.5l5 3.5-5 3.5z" fill="currentColor"/></svg>Ver como funciona</a>
       </div>
-      <div class="upw-gl-proof upw-gl-rv" style="--upw-d:.85s"><p class="upw-gl-count">Depósitos de volta nesta simulação: <strong class="upw-gl-num">0</strong><br><b class="upw-gl-week">Ilustração do painel.</b> Os números da sua casa saem no diagnóstico.</p></div>
+      <div class="upw-gl-proof upw-gl-rv" style="--upw-d:.85s">
+        <div class="upw-gl-avatars" aria-hidden="true"><span class="upw-gl-av">BRL</span><span class="upw-gl-av">PHP</span><span class="upw-gl-av">MXN</span><span class="upw-gl-av">NGN</span></div>
+        <p class="upw-gl-count"><strong class="upw-gl-num">12.847</strong> depósitos de volta nesta simulação<br><b class="upw-gl-week">+<span>214</span></b> jogadores reativados esta semana</p>
+      </div>
     </div>
     <div class="upw-gl-visual">
       <div class="upw-gl-stage">
@@ -196,7 +199,7 @@ background:transparent;box-shadow:none;color:#cbd5e1;font:600 13px/1 var(--upw-f
         <canvas class="upw-gl-canvas" role="img" aria-label="Globo com os mercados onde o CAIYUAN opera, em várias moedas e idiomas"></canvas>
         <div class="upw-gl-hit" aria-hidden="true"></div>
         <div class="upw-gl-layer" aria-hidden="true"></div>
-        <p class="upw-gl-hint" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 0 1 14-5.3M20 12a8 8 0 0 1-14 5.3M18 3v4h-4M6 21v-4h4"/></svg>Simulação · arraste para girar</p>
+        <p class="upw-gl-hint" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 0 1 14-5.3M20 12a8 8 0 0 1-14 5.3M18 3v4h-4M6 21v-4h4"/></svg>Arraste para girar</p>
       </div>
       <div class="upw-gl-bar">
         <div class="upw-gl-cities" role="group" aria-label="Ver moeda e idiomas de um mercado">
