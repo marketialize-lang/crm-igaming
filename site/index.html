@@ -1128,6 +1128,147 @@ document.addEventListener('visibilitychange', function () { if (document.hidden)
   new IntersectionObserver(function(es){ if(es[0].isIntersecting&&!started){started=true;run();} }).observe(flow);
 })();
 </script>
+<!-- Dobra 6: Simulador de dinheiro de volta (base: Upward "Simulador de Economia Solar", adaptado) -->
+<style>
+.sim{--a:#ff6a00;--g:#ffd27a;--mono:ui-monospace,'SF Mono',Menlo,Consolas,monospace;position:relative;isolation:isolate;overflow:hidden;padding:clamp(72px,9vw,130px) clamp(16px,4vw,48px);color:var(--ink);background:linear-gradient(180deg,#f3f2ef 0%,#f6efe4 60%,#fbe6cf 100%)}
+.sim-sun{position:absolute;right:8%;top:-14%;z-index:-1;width:clamp(260px,34vw,500px);aspect-ratio:1;border-radius:50%;pointer-events:none;background:radial-gradient(circle,#fff6e0 0%,#ffd27a 26%,#ffa040 50%,#ff6a00 66%,rgba(255,106,0,0) 71%);box-shadow:0 0 calc(130px*var(--s,1)) calc(40px*var(--s,1)) rgba(255,150,60,.4),0 0 calc(280px*var(--s,1)) calc(120px*var(--s,1)) rgba(255,190,110,.3);transform:scale(calc(.8 + var(--s,1)*.2));transition:transform .9s cubic-bezier(.2,.8,.2,1),box-shadow .9s}
+.sim-sun:after{content:"";position:absolute;inset:-40%;border-radius:50%;background:repeating-conic-gradient(rgba(255,190,110,.17) 0 4deg,transparent 4deg 15deg);-webkit-mask-image:radial-gradient(circle,transparent 34%,#000 36%,transparent 70%);mask-image:radial-gradient(circle,transparent 34%,#000 36%,transparent 70%);animation:simSpin 90s linear infinite}
+@keyframes simSpin{to{transform:rotate(360deg)}}
+.sim.off .sim-sun:after{animation-play-state:paused}
+.sim-big{position:absolute;left:30%;bottom:-.12em;z-index:-1;margin:0;font:900 clamp(180px,28vw,420px)/.8 'Noto Sans SC',sans-serif;letter-spacing:-.04em;pointer-events:none;white-space:nowrap;background:linear-gradient(180deg,rgba(255,255,255,.8),rgba(255,255,255,0) 80%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sim-in{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);align-items:center;gap:clamp(32px,5vw,76px);max-width:1180px;margin:0 auto}
+.sim-idx{margin:0 0 16px;color:var(--a);font-size:10px;font-weight:700;letter-spacing:.09em;text-transform:uppercase}
+.sim h2{margin:0 0 16px;font-size:clamp(34px,4.2vw,60px);font-weight:700;line-height:1;letter-spacing:-.05em}
+.sim h2 span.dim{color:#8a8782;font-weight:500}
+.sim-lead{margin:0 0 28px;max-width:42ch;color:var(--muted-dark);font-size:15.5px;line-height:1.5}
+.sim-ctl{margin:0 0 22px}
+.sim-row{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:10px}
+.sim-row label,.sim-reg legend{color:var(--muted-dark);font:500 11px/1.3 var(--mono);letter-spacing:.1em;text-transform:uppercase}
+.sim-row output{font:700 26px/1 'Inter Tight',sans-serif;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.sim-range{--p:50%;display:block;width:100%;height:30px;margin:0;background:transparent;cursor:pointer;-webkit-appearance:none;appearance:none;touch-action:pan-y}
+.sim-range::-webkit-slider-runnable-track{height:8px;border-radius:8px;background:linear-gradient(90deg,var(--ink) var(--p),rgba(11,11,11,.14) var(--p))}
+.sim-range::-moz-range-track{height:8px;border-radius:8px;background:linear-gradient(90deg,var(--ink) var(--p),rgba(11,11,11,.14) var(--p))}
+.sim-range::-webkit-slider-thumb{width:28px;height:28px;margin-top:-10px;border:0;border-radius:50%;background:radial-gradient(circle,var(--a) 0 6px,#fff 7px);box-shadow:0 0 0 1px rgba(11,11,11,.15),0 8px 18px -6px rgba(11,11,11,.55);-webkit-appearance:none;appearance:none}
+.sim-range::-moz-range-thumb{width:28px;height:28px;border:0;border-radius:50%;background:radial-gradient(circle,var(--a) 0 6px,#fff 7px);box-shadow:0 0 0 1px rgba(11,11,11,.15),0 8px 18px -6px rgba(11,11,11,.55)}
+.sim-range:focus{outline:none}.sim-range:focus-visible{outline:2px solid var(--ink);outline-offset:4px;border-radius:10px}
+.sim-scale{display:flex;justify-content:space-between;margin-top:2px;color:#8a8782;font:500 10.5px/1 var(--mono)}
+.sim-reg{margin:0 0 22px;padding:0;border:0;min-width:0}.sim-reg legend{margin:0 0 10px;padding:0}
+.sim-chips{display:flex;flex-wrap:wrap;gap:6px}
+.sim-chip{position:relative;cursor:pointer}.sim-chip input{position:absolute;opacity:0;width:1px;height:1px}
+.sim-chip span{display:inline-flex;align-items:center;min-height:38px;padding:0 15px;border-radius:99px;background:rgba(255,255,255,.65);box-shadow:inset 0 0 0 1px var(--line);font:600 13.5px/1 'Inter Tight',sans-serif;transition:background .2s,color .2s}
+.sim-chip:hover span{background:#fff}.sim-chip input:checked+span{background:var(--ink);color:#fff;box-shadow:none}
+.sim-chip input:focus-visible+span{outline:2px solid var(--ink);outline-offset:2px}
+.sim-card{position:relative;overflow:hidden;padding:24px 26px 22px;border-radius:28px;color:#f5f3ec;background:radial-gradient(80% 70% at 100% 0%,rgba(255,106,0,.25),transparent 60%),linear-gradient(160deg,#1c1c1c,#0b0b0b 55%,#070707);box-shadow:0 60px 90px -50px rgba(11,11,11,.8),inset 0 1px 0 rgba(255,255,255,.1)}
+.sim-top{display:flex;justify-content:space-between;gap:12px;margin:0;color:rgba(245,243,236,.6);font:500 11px/1.2 var(--mono);letter-spacing:.12em;text-transform:uppercase}.sim-top b{color:var(--g);font-weight:500}
+.sim-total{margin:6px 0 16px;font:800 clamp(40px,4.8vw,62px)/1 'Inter Tight',sans-serif;letter-spacing:-.05em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.sim-total small{margin-right:6px;color:var(--a);font-size:.42em;font-weight:700;letter-spacing:-.01em;vertical-align:.9em}
+.sim-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:16px}
+.sim-stat{padding:11px 12px;border-radius:14px;background:rgba(245,243,236,.05);box-shadow:inset 0 0 0 1px rgba(245,243,236,.13)}
+.sim-stat small{display:block;margin-bottom:4px;color:rgba(245,243,236,.6);font:500 10px/1.25 var(--mono);letter-spacing:.08em;text-transform:uppercase}
+.sim-stat b{font:700 17px/1.1 'Inter Tight',sans-serif;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.sim-chart{display:block;width:100%;height:auto;margin:0 0 12px;overflow:visible}.sim-chart text{fill:rgba(245,243,236,.5);font:500 10px var(--mono)}
+.sim-leg{display:flex;flex-wrap:wrap;gap:6px 16px;margin:0 0 16px;color:rgba(245,243,236,.7);font:500 10.5px/1.3 var(--mono);letter-spacing:.06em;text-transform:uppercase}
+.sim-leg i{display:inline-block;width:9px;height:9px;margin-right:7px;border-radius:2px;vertical-align:-1px}
+.sim-foot{display:flex;align-items:center;justify-content:space-between;gap:14px}
+.sim-cta{display:inline-flex;align-items:center;gap:14px;min-height:54px;padding:0 6px 0 22px;border-radius:99px;background:var(--a);color:#fff;font:700 15px/1 'Inter Tight',sans-serif;text-decoration:none;white-space:nowrap;box-shadow:0 16px 34px -16px rgba(255,106,0,.9);transition:transform .3s cubic-bezier(.3,1.6,.5,1)}
+.sim-cta i{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:#0b0b0b;color:var(--a);transition:transform .3s cubic-bezier(.3,1.6,.5,1)}
+.sim-cta svg{width:16px;height:16px}.sim-cta:hover{transform:translateY(-2px)}.sim-cta:hover i{transform:translateX(3px)}
+.sim-note{margin:0;max-width:26ch;color:rgba(245,243,236,.55);font:500 9.5px/1.4 var(--mono);letter-spacing:.06em;text-transform:uppercase;text-align:right}
+.sim-sr{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media (max-width:900px){.sim-in{grid-template-columns:minmax(0,1fr)}.sim-sun{right:-20%;top:-6%}.sim-big{left:auto;right:-4%;bottom:auto;top:30%;font-size:40vw}}
+@media (max-width:520px){.sim-card{padding:20px 16px 18px;border-radius:22px}.sim-stats{grid-template-columns:1fr 1fr}.sim-stat:first-child{grid-column:span 2}.sim-foot{flex-direction:column;align-items:stretch}.sim-cta{justify-content:space-between}.sim-note{max-width:none;text-align:left}}
+@media (prefers-reduced-motion:reduce){.sim *,.sim *:before,.sim *:after{animation:none!important;transition:none!important}}
+</style>
+<section class="sim" id="simulador" aria-labelledby="sim-t">
+  <span class="sim-sun" aria-hidden="true"></span>
+  <p class="sim-big" aria-hidden="true">财源</p>
+  <div class="sim-in">
+    <div>
+      <p class="sim-idx">06 / Simulador de lucro</p>
+      <h2 id="sim-t" data-anot-box>Quanto sua casa deixa <span data-anot="marca-texto">na mesa</span> por mês? <span class="dim">Arraste e veja.</span></h2>
+      <p class="sim-lead">Coloque o GGR do mês, o royalty que você paga e quanto do bônus vai para quem ia depositar de qualquer jeito. A conta mostra o que volta para o caixa em 12 meses. Lá dentro, o CAIYUAN mede esses números com grupo de controle; aqui, você usa os seus.</p>
+      <div class="sim-ctl">
+        <div class="sim-row"><label for="sim-ggr">GGR da casa por mês</label><output class="sim-o-ggr" for="sim-ggr">R$ 1.000.000</output></div>
+        <input class="sim-range" id="sim-ggr" type="range" min="100000" max="10000000" step="50000" value="1000000" data-f="ggr">
+        <div class="sim-scale" aria-hidden="true"><span>R$ 100 mil</span><span>R$ 10 milhões</span></div>
+      </div>
+      <fieldset class="sim-reg">
+        <legend>Royalty médio dos seus provedores</legend>
+        <div class="sim-chips">
+          <label class="sim-chip"><input type="radio" name="sim-roy" value="10"><span>10%</span></label>
+          <label class="sim-chip"><input type="radio" name="sim-roy" value="12"><span>12%</span></label>
+          <label class="sim-chip"><input type="radio" name="sim-roy" value="14" checked><span>14%</span></label>
+          <label class="sim-chip"><input type="radio" name="sim-roy" value="16"><span>16%</span></label>
+          <label class="sim-chip"><input type="radio" name="sim-roy" value="18"><span>18%</span></label>
+        </div>
+      </fieldset>
+      <div class="sim-ctl">
+        <div class="sim-row"><label for="sim-own">Parte do GGR em jogos sem royalty</label><output class="sim-o-own" for="sim-own">15%</output></div>
+        <input class="sim-range" id="sim-own" type="range" min="0" max="40" step="1" value="15" data-f="own">
+      </div>
+      <div class="sim-ctl">
+        <div class="sim-row"><label for="sim-bon">Bônus para quem já ia depositar (% do GGR)</label><output class="sim-o-bon" for="sim-bon">3%</output></div>
+        <input class="sim-range" id="sim-bon" type="range" min="0" max="10" step="0.5" value="3" data-f="bon">
+      </div>
+    </div>
+    <div class="sim-card" aria-live="polite">
+      <p class="sim-top"><span>Volta para o caixa em 12 meses</span><span>Por mês <b class="sim-mes">R$ 51.000</b></span></p>
+      <p class="sim-total"><small>R$</small><span class="sim-tv">0</span></p>
+      <div class="sim-stats">
+        <div class="sim-stat"><small>Royalty que fica com você</small><b class="sim-r">R$ 21.000</b></div>
+        <div class="sim-stat"><small>Bônus que deixa de sair</small><b class="sim-b">R$ 30.000</b></div>
+        <div class="sim-stat"><small>Margem a mais sobre o GGR</small><b class="sim-m">5,1 p.p.</b></div>
+      </div>
+      <svg class="sim-chart" viewBox="0 0 520 168" aria-hidden="true"></svg>
+      <p class="sim-leg"><span><i style="background:#ff6a00"></i>Jogos sem royalty</span><span><i style="background:#ffd27a"></i>Detector de bônus desperdiçado</span></p>
+      <div class="sim-foot">
+        <a class="sim-cta" href="#contato">Quero o diagnóstico da minha casa<i aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg></i></a>
+        <p class="sim-note">Conta com os números que você colocou. O da sua casa sai no diagnóstico gratuito.</p>
+      </div>
+      <p class="sim-sr sim-say"></p>
+    </div>
+  </div>
+</section>
+<script>
+(function(){
+  var root=document.querySelector('.sim'); if(!root) return;
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches, q=function(s){return root.querySelector(s);};
+  var ggr=q('[data-f=ggr]'), own=q('[data-f=own]'), bon=q('[data-f=bon]'), svg=q('.sim-chart'), shown={t:0,a:null,b:null}, raf=0, touched=false, intro=false;
+  function brl(v){return Math.round(v).toLocaleString('pt-BR');}
+  function calc(){var G=+ggr.value, roy=+(q('input[name=sim-roy]:checked')||{value:14}).value/100, r=G*(+own.value/100)*roy, b=G*(+bon.value/100), a=[0], c=[0];
+    for(var m=1;m<=12;m++){a.push(r*m);c.push((r+b)*m);} return {G:G,r:r,b:b,mes:r+b,a:a,c:c,total:(r+b)*12};}
+  function X(i){return 30+i*40;}
+  function draw(a,c){var max=Math.max(c[12],1)*1.12, Y=function(v){return 140-v/max*124;}, da='', dc='', i;
+    for(i=0;i<=12;i++){da+=(i?'L':'M')+X(i)+' '+Y(a[i]).toFixed(1); dc+=(i?'L':'M')+X(i)+' '+Y(c[i]).toFixed(1);}
+    var o='<defs><linearGradient id="simg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff6a00" stop-opacity=".55"/><stop offset="1" stop-color="#ff6a00" stop-opacity=".05"/></linearGradient></defs>';
+    [0,.5,1].forEach(function(k){o+='<path d="M30 '+(140-k*124)+'H510" stroke="rgba(245,243,236,.08)"/>';});
+    var back='';for(i=12;i>=0;i--)back+='L'+X(i)+' '+Y(a[i]).toFixed(1);
+    o+='<path d="'+dc+back+'Z" fill="rgba(255,210,122,.22)"/><path d="'+da+'L510 140L30 140Z" fill="url(#simg)"/>';
+    o+='<path d="'+dc+'" fill="none" stroke="#ffd27a" stroke-width="2.5" stroke-linejoin="round"/><path d="'+da+'" fill="none" stroke="#ff6a00" stroke-width="2.5" stroke-linejoin="round"/>';
+    o+='<circle cx="510" cy="'+Y(c[12]).toFixed(1)+'" r="5.5" fill="#0b0b0b" stroke="#ffd27a" stroke-width="2.5"/>';
+    [0,3,6,9,12].forEach(function(m){o+='<text x="'+X(m)+'" y="160" text-anchor="middle">'+(m?'mês '+m:'hoje')+'</text>';});
+    svg.innerHTML=o;}
+  function update(instant){
+    var s=calc(), fa=shown.a||s.a.map(function(){return 0;}), fc=shown.b||s.c.map(function(){return 0;}), ft=shown.t, t0=performance.now(), dur=instant||reduce?0:520;
+    q('.sim-o-ggr').textContent='R$ '+brl(s.G); q('.sim-o-own').textContent=own.value+'%'; q('.sim-o-bon').textContent=String(+bon.value).replace('.',',')+'%';
+    [ggr,own,bon].forEach(function(el){el.style.setProperty('--p',((el.value-el.min)/(el.max-el.min)*100).toFixed(2)+'%');});
+    q('.sim-mes').textContent='R$ '+brl(s.mes); q('.sim-r').textContent='R$ '+brl(s.r); q('.sim-b').textContent='R$ '+brl(s.b);
+    q('.sim-m').textContent=(s.mes/s.G*100).toFixed(1).replace('.',',')+' p.p.';
+    root.style.setProperty('--s',Math.min(1.25,.75+s.mes/s.G*6).toFixed(3));
+    cancelAnimationFrame(raf);
+    (function step(now){var k=dur?Math.min(1,(now-t0)/dur):1, e=1-Math.pow(1-k,3);
+      var ca=s.a.map(function(v,i){return fa[i]+(v-fa[i])*e;}), cc=s.c.map(function(v,i){return fc[i]+(v-fc[i])*e;});
+      shown.a=ca; shown.b=cc; shown.t=ft+(s.total-ft)*e; q('.sim-tv').textContent=brl(shown.t); draw(ca,cc); if(k<1) raf=requestAnimationFrame(step);})(t0);
+    clearTimeout(root.say); root.say=setTimeout(function(){q('.sim-say').textContent='Com GGR de R$ '+brl(s.G)+' por mês, voltam R$ '+brl(s.total)+' para o caixa em 12 meses.';},700);
+  }
+  root.querySelectorAll('input').forEach(function(el){['input','change'].forEach(function(ev){el.addEventListener(ev,function(e){if(e.isTrusted)touched=true;update();});});});
+  function hint(){ if(intro||touched||reduce) return; intro=true; var v0=+ggr.value, path=[v0,4000000,500000,v0], i=0;
+    (function next(){ if(touched||i>=path.length-1) return; var a=path[i], b=path[i+1], t0=performance.now(); i++;
+      (function slide(now){ if(touched) return; var k=Math.min(1,(now-t0)/900), e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2; ggr.value=Math.round((a+(b-a)*e)/50000)*50000; update(true); if(k<1) requestAnimationFrame(slide); else setTimeout(next,350); })(t0); })(); }
+  new IntersectionObserver(function(es){var v=es[0].isIntersecting; root.classList.toggle('off',!v); if(v) setTimeout(hint,600);},{threshold:.35}).observe(root);
+  update(true);
+})();
+</script>
 <!-- Anotações à mão nos títulos (efeito Upward "Anotações à Mão", adaptado: o próprio título é a caixa) -->
 <style>
 [data-anot-box]{--upw-pen:#e0362c;--upw-pen-2:#2747d0;--upw-hl:#ffd84d;position:relative;isolation:isolate}
