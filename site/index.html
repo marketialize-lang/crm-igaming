@@ -721,5 +721,231 @@ document.addEventListener('visibilitychange', function () { if (document.hidden)
   addEventListener('scroll',onScroll,{passive:true}); onScroll();
 })();
 </script>
+<!-- Dobra 3: bento (Upward Creative Academy, licença de uso em projeto próprio) -->
+<div style="background:#080808">
+<style>/* upw:upw84d8b5830046 */
+  .upw-bento {
+    --upw-bg: #111111; --upw-line: rgba(255, 255, 255, .09);          /* blocos */
+    --upw-text: #f3f2ef; --upw-muted: #9a9996;                      /* textos */
+    --upw-accent: #ff6a00; --upw-accent-2: #ffb36b;                  /* destaque (índigo) */
+    --upw-ok: #20c374; --upw-warn: #f5a524;                          /* status */
+    --upw-radius: 2px;
+    --upw-font: 'Inter Tight', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    box-sizing: border-box; width: 100%; max-width: 1480px; margin: 0 auto; padding: clamp(72px, 10vw, 140px) clamp(18px, 2.25vw, 30px);
+    color: var(--upw-text); font: 400 15px/1.45 var(--upw-font);
+  }
+  .upw-bento *, .upw-bento *::before, .upw-bento *::after { box-sizing: border-box; }
+  .upw-bento__head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 8px 30px; margin: 0 0 clamp(28px,4vw,48px); padding-bottom: 18px; border-bottom: 1px solid var(--upw-line); }
+  .upw-bento__eyebrow { width: 100%; margin: 0 0 6px; color: var(--upw-accent); font-weight: 700; font-size: 10px; letter-spacing: .09em; text-transform: uppercase; }
+  .upw-bento__t { margin: 0; max-width: 16ch; font: 650 clamp(40px, 5.4vw, 92px)/.84 var(--upw-font); letter-spacing: -.075em; text-transform: uppercase; }
+  .upw-bento__lead { max-width: 36ch; margin: 0; color: var(--upw-muted); }
+  .upw-bento__grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: minmax(156px, auto); gap: 12px; }
+  .upw-bento__c {
+    position: relative; display: flex; flex-direction: column; overflow: hidden; padding: 18px; border-radius: var(--upw-radius); background: var(--upw-bg);
+    box-shadow: 0 0 0 1px var(--upw-line), 0 1px 2px rgba(17, 19, 24, .04); transition: transform .5s cubic-bezier(.2, .7, .2, 1), box-shadow .5s;
+  }
+  .upw-bento__c:hover { transform: translateY(-4px); box-shadow: 0 0 0 1px var(--upw-line), 0 0 0 1px rgba(255,106,0,.35), 0 22px 40px -22px rgba(255, 106, 0, .35); }
+  .upw-bento__c h3 { margin: 0; font: 600 16px/1.2 var(--upw-font); letter-spacing: -.01em; }
+  .upw-bento__c p { margin: 4px 0 0; color: var(--upw-muted); font-size: 14px; }
+  .upw-bento__vis { position: relative; flex: 1; min-height: 96px; margin-top: 10px; }
+  .upw-bento__c.is-a { grid-column: 1 / 3; grid-row: 1 / 3; }
+  .upw-bento__c.is-b { grid-column: 3; grid-row: 1; } .upw-bento__c.is-c { grid-column: 4; grid-row: 1 / 3; } .upw-bento__c.is-d { grid-column: 3; grid-row: 2; }
+  .upw-bento__c.is-e { grid-column: 1 / 3; grid-row: 3; } .upw-bento__c.is-f { grid-column: 3 / 5; grid-row: 3; }
+  /* gráfico */
+  .upw-bento__num { display: flex; align-items: baseline; gap: 10px; margin-top: 12px; }
+  .upw-bento__num b { font: 700 clamp(30px, 3.6vw, 44px)/1 var(--upw-font); letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+  .upw-bento__badge { padding: 4px 8px; border-radius: 99px; background: color-mix(in srgb, var(--upw-ok) 14%, transparent); color: #5fe3a1; font-size: 12px; font-weight: 600; }
+  .upw-bento__live { display: inline-flex; align-items: center; gap: 6px; color: var(--upw-muted); font-size: 12px; font-weight: 500; }
+  .upw-bento__live::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: var(--upw-ok); box-shadow: 0 0 0 0 color-mix(in srgb, var(--upw-ok) 50%, transparent); animation: upw-bento-pulse 1.8s ease-out infinite; }
+  @keyframes upw-bento-pulse { 70%, 100% { box-shadow: 0 0 0 7px transparent; } }
+  .upw-bento__chart { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; cursor: crosshair; }
+  .upw-bento__tip { position: absolute; top: 0; padding: 6px 9px; border-radius: 9px; background: var(--upw-accent); color: #080808; font-size: 12px; font-weight: 700; white-space: nowrap; transform: translate(-50%, -110%); pointer-events: none; opacity: 0; transition: opacity .2s; }
+  .upw-bento__c.is-a:hover .upw-bento__tip { opacity: 1; }
+  /* integrações */
+  .upw-bento__orbit { position: absolute; left: 50%; top: 50%; width: 118px; height: 118px; margin: -59px 0 0 -59px; border-radius: 50%; border: 1px dashed var(--upw-line); }
+  .upw-bento__orbit.is-in { width: 66px; height: 66px; margin: -33px 0 0 -33px; }
+  .upw-bento__hub { position: absolute; left: 50%; top: 50%; display: grid; place-items: center; width: 38px; height: 38px; margin: -19px 0 0 -19px; border-radius: 14px; background: var(--upw-accent); color: #fff; box-shadow: 0 10px 24px -10px var(--upw-accent); }
+  .upw-bento__hub svg { width: 20px; height: 20px; }
+  .upw-bento__ring { position: absolute; inset: 0; animation: upw-bento-spin 14s linear infinite; }
+  .upw-bento__orbit.is-in .upw-bento__ring { animation-duration: 9s; animation-direction: reverse; }
+  .upw-bento__c.is-b:hover .upw-bento__ring { animation-duration: 4s; }
+  .upw-bento__app { position: absolute; display: grid; place-items: center; width: 26px; height: 26px; margin: -13px 0 0 -13px; border-radius: 9px; background: #1b1b1b; box-shadow: 0 0 0 1px var(--upw-line), 0 6px 14px -8px rgba(0, 0, 0, .6); font-size: 11px; font-weight: 700; animation: upw-bento-spin 14s linear infinite reverse; }
+  .upw-bento__orbit.is-in .upw-bento__app { animation-duration: 9s; animation-direction: normal; }
+  .upw-bento__c.is-b:hover .upw-bento__app { animation-duration: 4s; }
+  @keyframes upw-bento-spin { to { transform: rotate(360deg); } }
+  /* automação */
+  .upw-bento__switch { position: relative; align-self: flex-start; width: 56px; height: 32px; margin-top: 14px; padding: 0; border: 0; border-radius: 99px; background: #333; cursor: pointer; transition: background-color .35s; }
+  .upw-bento__switch::after { content: ''; position: absolute; left: 3px; top: 3px; width: 26px; height: 26px; border-radius: 50%; background: #fff; box-shadow: 0 2px 6px rgba(0, 0, 0, .2); transition: transform .45s cubic-bezier(.3, 1.6, .5, 1); }
+  .upw-bento__switch[aria-checked="true"] { background: var(--upw-accent); }
+  .upw-bento__switch[aria-checked="true"]::after { transform: translateX(24px); }
+  .upw-bento__switch:focus-visible { outline: 2px solid var(--upw-accent); outline-offset: 3px; }
+  .upw-bento__flow { display: flex; flex-direction: column; gap: 0; margin-top: 14px; }
+  .upw-bento__step { position: relative; display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 14px; background: #181818; box-shadow: 0 0 0 1px var(--upw-line); font-size: 13px; font-weight: 500; transition: opacity .4s; }
+  .upw-bento__step i { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 8px; background: #222; box-shadow: 0 0 0 1px var(--upw-line); font-style: normal; font-size: 13px; }
+  .upw-bento__wire { position: relative; width: 2px; height: 20px; margin-left: 24px; background: repeating-linear-gradient(180deg, #444 0 4px, transparent 4px 8px); }
+  .upw-bento__wire::after { content: ''; position: absolute; left: -3px; top: 0; width: 8px; height: 8px; border-radius: 50%; background: var(--upw-accent); box-shadow: 0 0 10px var(--upw-accent); opacity: 0; }
+  .upw-bento__c.is-on .upw-bento__wire::after { opacity: 1; animation: upw-bento-drop 1.4s cubic-bezier(.6, 0, .4, 1) infinite; }
+  .upw-bento__c.is-on .upw-bento__wire + .upw-bento__step + .upw-bento__wire::after { animation-delay: .7s; }
+  @keyframes upw-bento-drop { from { transform: translateY(-4px); } to { transform: translateY(18px); } }
+  .upw-bento__c.is-c:not(.is-on) .upw-bento__step { opacity: .45; }
+  .upw-bento__state { margin-top: auto; padding-top: 14px; color: var(--upw-muted); font-size: 13px; }
+  .upw-bento__state b { color: var(--upw-text); }
+  /* equipe */
+  .upw-bento__avs { display: flex; align-items: center; margin-top: auto; padding-top: 14px; }
+  .upw-bento__av { flex: none; display: grid; place-items: center; width: 40px; height: 40px; margin-left: -10px; border-radius: 50%; border: 3px solid var(--upw-bg); color: #fff; font-size: 13px; font-weight: 600; transition: margin .5s cubic-bezier(.3, 1.4, .5, 1), transform .5s cubic-bezier(.3, 1.4, .5, 1); }
+  .upw-bento__av:first-child { margin-left: 0; }
+  .upw-bento__c.is-d:hover .upw-bento__av { margin-left: 4px; }
+  .upw-bento__c.is-d:hover .upw-bento__av:first-child { margin-left: 0; }
+  .upw-bento__c.is-d:hover .upw-bento__av:nth-child(odd) { transform: translateY(-6px); }
+  .upw-bento__more { margin-left: 8px; padding: 6px 10px; border-radius: 99px; background: #1e1e1e; color: var(--upw-muted); font-size: 12px; font-weight: 600; }
+  /* globo */
+  .upw-bento__globe { position: absolute; right: -30px; top: -14px; width: 220px; height: 220px; border-radius: 50%; overflow: hidden;
+    background: radial-gradient(circle at 35% 30%, rgba(255, 106, 0, .16), transparent 60%), #0d0d0d; box-shadow: inset 0 0 0 1px var(--upw-line), inset -20px -30px 60px rgba(255, 106, 0, .12); }
+  .upw-bento__dots { position: absolute; inset: 0; width: 200%; background: radial-gradient(circle, #f5b041 1.2px, transparent 1.6px) 0 0 / 11px 11px; animation: upw-bento-earth 18s linear infinite;
+    -webkit-mask-image: radial-gradient(circle at 25% 50%, #000 32%, transparent 33%), radial-gradient(ellipse at 70% 40%, #000 22%, transparent 23%), radial-gradient(ellipse at 60% 75%, #000 14%, transparent 15%);
+    mask-image: radial-gradient(circle at 25% 50%, #000 32%, transparent 33%), radial-gradient(ellipse at 70% 40%, #000 22%, transparent 23%), radial-gradient(ellipse at 60% 75%, #000 14%, transparent 15%); }
+  @keyframes upw-bento-earth { to { transform: translateX(-50%); } }
+  .upw-bento__ping { position: absolute; width: 10px; height: 10px; margin: -5px 0 0 -5px; border-radius: 50%; background: var(--upw-accent); pointer-events: none; }
+  .upw-bento__ping::after { content: ''; position: absolute; inset: 0; border-radius: 50%; border: 2px solid var(--upw-accent); animation: upw-bento-ring 1.6s ease-out forwards; }
+  @keyframes upw-bento-ring { to { transform: scale(3.4); opacity: 0; } }
+  .upw-bento__c.is-e .upw-bento__txt { position: relative; z-index: 1; max-width: 55%; }
+  .upw-bento__big { margin-top: 10px; font: 700 34px/1 var(--upw-font); letter-spacing: -.03em; }
+  /* disponibilidade */
+  .upw-bento__bars { position: relative; display: flex; gap: 3px; align-items: stretch; height: 40px; margin-top: auto; }
+  .upw-bento__bar { flex: 1; border-radius: 3px; background: var(--upw-ok); opacity: .85; transition: opacity .2s, transform .2s; }
+  .upw-bento__bar.is-warn { background: var(--upw-warn); } .upw-bento__bar:hover { opacity: 1; transform: scaleY(1.12); }
+  .upw-bento__uptop { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+  .upw-bento__pct { font: 700 28px/1 var(--upw-font); letter-spacing: -.03em; }
+  .upw-bento__bt { position: absolute; bottom: 56px; padding: 6px 9px; border-radius: 9px; background: var(--upw-accent); color: #080808; font-size: 12px; font-weight: 700; white-space: nowrap; transform: translateX(-50%); pointer-events: none; opacity: 0; transition: opacity .15s; }
+  .upw-bento__c.is-f:hover .upw-bento__bt.is-show { opacity: 1; }
+  .upw-bento:not(.is-near) *, .upw-bento.is-still * { animation-play-state: paused !important; }
+  @media (max-width: 860px) {
+    .upw-bento__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-flow: dense; }
+    .upw-bento__c.is-a { grid-column: 1 / 3; grid-row: auto; min-height: 300px; } .upw-bento__c.is-b, .upw-bento__c.is-d { grid-column: auto; grid-row: auto; }
+    .upw-bento__c.is-c { grid-column: 1 / 3; grid-row: auto; } .upw-bento__c.is-e, .upw-bento__c.is-f { grid-column: 1 / 3; grid-row: auto; }
+    .upw-bento__av { width: 32px; height: 32px; margin-left: -12px; font-size: 11px; } .upw-bento__more { flex: none; }
+  }
+  @media (prefers-reduced-motion: reduce) { .upw-bento *, .upw-bento *::before, .upw-bento *::after { animation: none !important; transition: none !important; } }
+</style>
+<section class="upw-bento" aria-label="Tudo que o CAIYUAN faz" id="motores">
+  <header class="upw-bento__head">
+    <p class="upw-bento__eyebrow">03 / A operação inteira</p>
+    <h2 class="upw-bento__t">Uma tela. A casa inteira ao vivo.</h2>
+    <p class="upw-bento__lead">Depósitos, disparos, réguas, equipe, saques e países no mesmo painel, atualizando sozinho enquanto você cuida do resto.</p>
+  </header>
+  <div class="upw-bento__grid">
+    <article class="upw-bento__c is-a" data-start="128430">
+      <div style="display:flex;justify-content:space-between;gap:12px"><h3>Depósitos de hoje</h3><span class="upw-bento__live">Ao vivo</span></div>
+      <div class="upw-bento__num"><b class="upw-bento__val">R$ 128.430</b><span class="upw-bento__badge">+12,4%</span></div>
+      <p>Cada depósito entra na hora, com o jogador, a origem e o blogueiro que trouxe. Ilustração do painel.</p>
+      <div class="upw-bento__vis"><svg class="upw-bento__chart" aria-hidden="true"></svg><span class="upw-bento__tip">R$ 0</span></div>
+    </article>
+    <article class="upw-bento__c is-b">
+      <h3>Conecta com o que você usa</h3><p>Sua plataforma, BM da Meta, Pixel, SMS, e-mail e Telegram.</p>
+      <div class="upw-bento__vis" aria-hidden="true">
+        <div class="upw-bento__orbit"><div class="upw-bento__ring">
+          <span class="upw-bento__app" style="left:50%;top:0;color:#25d366">W</span><span class="upw-bento__app" style="left:100%;top:50%;color:#4d8bff">M</span>
+          <span class="upw-bento__app" style="left:50%;top:100%;color:#ffb36b">S</span><span class="upw-bento__app" style="left:0;top:50%;color:#2aabee">T</span>
+        </div></div>
+        <div class="upw-bento__orbit is-in"><div class="upw-bento__ring"><span class="upw-bento__app" style="left:85%;top:15%;color:#f5b041">P</span><span class="upw-bento__app" style="left:15%;top:85%;color:#ff6a00">@</span></div></div>
+        <span class="upw-bento__hub"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4v4M13 4v4M5 8h10v2a5 5 0 0 1-10 0V8ZM10 15v3"/></svg></span>
+      </div>
+    </article>
+    <article class="upw-bento__c is-c is-on">
+      <h3>Réguas automáticas</h3><p>O jogador sumiu, o CAIYUAN chama de volta.</p>
+      <button class="upw-bento__switch" type="button" role="switch" aria-checked="true" aria-label="Régua de reativação"></button>
+      <div class="upw-bento__flow" aria-hidden="true">
+        <div class="upw-bento__step"><i>⏳</i>7 dias sem depositar</div>
+        <div class="upw-bento__wire"></div>
+        <div class="upw-bento__step"><i>💬</i>WhatsApp pela sua BM</div>
+        <div class="upw-bento__wire"></div>
+        <div class="upw-bento__step"><i>📩</i>SMS se não abrir</div>
+      </div>
+      <p class="upw-bento__state">Status: <b class="upw-bento__st">ligada</b> · respeita horário de silêncio e jogo responsável</p>
+    </article>
+    <article class="upw-bento__c is-d">
+      <h3>Equipe, ponto e folha</h3><p>Entrada, lanche, saída, comissão 提成 e permissão por pessoa.</p>
+      <div class="upw-bento__avs" aria-hidden="true">
+        <span class="upw-bento__av" style="background:#ff6a00">AL</span><span class="upw-bento__av" style="background:#b34700">RB</span><span class="upw-bento__av" style="background:#f5b041;color:#080808">MF</span><span class="upw-bento__av" style="background:#3a3a3a">JS</span><span class="upw-bento__av" style="background:#ffd27a;color:#080808">TC</span><span class="upw-bento__more">+12</span>
+      </div>
+    </article>
+    <article class="upw-bento__c is-e">
+      <div class="upw-bento__globe" aria-hidden="true"><div class="upw-bento__dots"></div></div>
+      <div class="upw-bento__txt"><h3>Qualquer país, qualquer moeda</h3><p>Várias casas num painel só, cada uma com moeda, fuso e idioma próprios.</p><div class="upw-bento__big">PT · EN · 中文 · ES</div></div>
+    </article>
+    <article class="upw-bento__c is-f">
+      <div class="upw-bento__uptop"><div><h3>Radar de saque</h3><p>Avisa antes de um canal de pagamento ficar sem saldo.</p></div><div class="upw-bento__pct">24h · 7d</div></div>
+      <div class="upw-bento__bars" aria-hidden="true"></div><span class="upw-bento__bt" aria-hidden="true"></span>
+    </article>
+  </div>
+</section>
+
+<script>
+  (function () {
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches, NS = 'http://www.w3.org/2000/svg';
+    var brl = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL', maximumFractionDigits: 0 });
+    document.querySelectorAll('.upw-bento').forEach(function (root) {
+      if (root.dataset.upwOn) return; root.dataset.upwOn = '1';
+      var visible = false, raf = 0, lastT = 0, tickAt = 0, pingAt = 0, barAt = 0;
+      // ---- gráfico ao vivo ----
+      var A = root.querySelector('.is-a'), svg = A && A.querySelector('.upw-bento__chart'), valEl = A && A.querySelector('.upw-bento__val'), tip = A && A.querySelector('.upw-bento__tip');
+      var total = A ? +A.getAttribute('data-start') || 100000 : 0, pts = [], seed = 7, slide = 0, hoverX = -1;
+      function rnd() { seed = (seed * 16807) % 2147483647; return seed / 2147483647; }
+      for (var i = 0; i < 26; i++) pts.push(i ? Math.max(.12, Math.min(.95, pts[i - 1] + (rnd() - .42) * .16)) : .4);
+      var area, line, dot, cross, gid = 'upw-bento-g' + Math.random().toString(36).slice(2, 7);
+      if (svg) {
+        svg.innerHTML = '<defs><linearGradient id="' + gid + '" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--upw-accent)" stop-opacity=".28"/><stop offset="1" stop-color="var(--upw-accent)" stop-opacity="0"/></linearGradient></defs>';
+        area = document.createElementNS(NS, 'path'); area.setAttribute('fill', 'url(#' + gid + ')');
+        line = document.createElementNS(NS, 'path'); line.setAttribute('fill', 'none'); line.setAttribute('stroke', 'var(--upw-accent)'); line.setAttribute('stroke-width', '2.2'); line.setAttribute('stroke-linejoin', 'round');
+        cross = document.createElementNS(NS, 'line'); cross.setAttribute('stroke', 'var(--upw-accent)'); cross.setAttribute('stroke-dasharray', '3 4'); cross.setAttribute('opacity', '0');
+        dot = document.createElementNS(NS, 'circle'); dot.setAttribute('r', '5'); dot.setAttribute('fill', '#fff'); dot.setAttribute('stroke', 'var(--upw-accent)'); dot.setAttribute('stroke-width', '2.5');
+        svg.appendChild(area); svg.appendChild(line); svg.appendChild(cross); svg.appendChild(dot);
+        svg.addEventListener('pointermove', function (e) { var r = svg.getBoundingClientRect(); hoverX = e.clientX - r.left; kick(); });
+        svg.addEventListener('pointerleave', function () { hoverX = -1; kick(); });
+      }
+      function drawChart() {
+        if (!svg) return; var w = svg.clientWidth || 300, h = svg.clientHeight || 150, n = pts.length, step = w / (n - 2);
+        var xy = pts.map(function (v, i) { return [(i - slide) * step, h - v * h * .92]; }), d = 'M' + xy[0][0].toFixed(1) + ' ' + xy[0][1].toFixed(1);
+        for (var i = 1; i < n; i++) { var a = xy[i - 1], b = xy[i], mx = (a[0] + b[0]) / 2; d += ' C' + mx.toFixed(1) + ' ' + a[1].toFixed(1) + ' ' + mx.toFixed(1) + ' ' + b[1].toFixed(1) + ' ' + b[0].toFixed(1) + ' ' + b[1].toFixed(1); }
+        line.setAttribute('d', d); area.setAttribute('d', d + ' L' + xy[n - 1][0].toFixed(1) + ' ' + h + ' L' + xy[0][0].toFixed(1) + ' ' + h + 'Z');
+        var hx = hoverX >= 0 ? Math.min(w, hoverX) : w, k = Math.max(1, Math.min(n - 1, Math.ceil(hx / step + slide))), a2 = xy[k - 1], b2 = xy[k], f = (hx - a2[0]) / Math.max(1, b2[0] - a2[0]);
+        var py = a2[1] + (b2[1] - a2[1]) * f; dot.setAttribute('cx', hx.toFixed(1)); dot.setAttribute('cy', py.toFixed(1));
+        cross.setAttribute('x1', hx.toFixed(1)); cross.setAttribute('x2', hx.toFixed(1)); cross.setAttribute('y1', '0'); cross.setAttribute('y2', h); cross.setAttribute('opacity', hoverX >= 0 ? '.5' : '0');
+        if (tip) { tip.style.left = hx + 'px'; tip.style.top = py + 'px'; tip.textContent = brl.format(Math.round(total * (.55 + (1 - py / h) * .5) / 100) * 100); }
+      }
+      // ---- disponibilidade ----
+      var F = root.querySelector('.is-f'), bars = F && F.querySelector('.upw-bento__bars'), bt = F && F.querySelector('.upw-bento__bt'), barEls = [];
+      if (bars) {
+        for (var b = 0; b < 60; b++) { var s = document.createElement('span'); s.className = 'upw-bento__bar' + (b === 17 || b === 41 ? ' is-warn' : ''); bars.appendChild(s); barEls.push(s); }
+        bars.addEventListener('pointermove', function (e) {
+          var el = e.target.closest('.upw-bento__bar'); if (!el || !bt) return; var i = barEls.indexOf(el), r = el.getBoundingClientRect(), fr = F.getBoundingClientRect();
+          bt.textContent = 'Há ' + (60 - i) + ' dias · ' + (el.classList.contains('is-warn') ? 'alerta de recarga' : 'saques no prazo'); bt.style.left = (r.left - fr.left + r.width / 2) + 'px'; bt.classList.add('is-show');
+        });
+        bars.addEventListener('pointerleave', function () { if (bt) bt.classList.remove('is-show'); });
+      }
+      // ---- globo: clientes aparecendo ----
+      var globe = root.querySelector('.upw-bento__globe');
+      function ping() { if (!globe) return; var p = document.createElement('span'), a = rnd() * Math.PI * 2, r = Math.sqrt(rnd()) * 100; p.className = 'upw-bento__ping'; p.style.left = (110 + Math.cos(a) * r * .85) + 'px'; p.style.top = (110 + Math.sin(a) * r * .85) + 'px'; globe.appendChild(p); setTimeout(function () { p.remove(); }, 1700); }
+      // ---- automação ----
+      var C = root.querySelector('.is-c'), sw = C && C.querySelector('.upw-bento__switch'), st = C && C.querySelector('.upw-bento__st');
+      if (sw) sw.addEventListener('click', function () { var on = sw.getAttribute('aria-checked') !== 'true'; sw.setAttribute('aria-checked', on ? 'true' : 'false'); C.classList.toggle('is-on', on); if (st) st.textContent = on ? 'ligada' : 'pausada'; });
+
+      function frame(t) {
+        raf = 0; if (!visible) { lastT = 0; return; }
+        var dt = lastT ? Math.min(.05, (t - lastT) / 1000) : 1 / 60; lastT = t;
+        slide += dt / 1.4; // o gráfico anda devagar para a esquerda
+        if (slide >= 1) { slide -= 1; pts.shift(); pts.push(Math.max(.12, Math.min(.95, pts[pts.length - 1] + (rnd() - .4) * .18))); total += Math.round(180 + rnd() * 900); if (valEl) valEl.textContent = brl.format(total); }
+        drawChart();
+        if (t > pingAt) { ping(); pingAt = t + 700 + rnd() * 700; }
+        raf = requestAnimationFrame(frame);
+      }
+      function kick() { if (!raf && visible) raf = requestAnimationFrame(frame); }
+      if (reduce) { root.classList.add('is-still'); drawChart(); window.addEventListener('resize', drawChart); if (svg) svg.addEventListener('pointermove', drawChart); return; }
+      new IntersectionObserver(function (es) { visible = es[0].isIntersecting; root.classList.toggle('is-near', visible); if (visible) { lastT = 0; kick(); } }).observe(root);
+      drawChart();
+    });
+  })();
+</script>
+</div>
 </body>
 </html>
