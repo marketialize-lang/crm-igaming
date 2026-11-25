@@ -1269,10 +1269,121 @@ document.addEventListener('visibilitychange', function () { if (document.hidden)
   update(true);
 })();
 </script>
+<!-- Dobra 7: Tráfego e afiliados (Sankey com partículas: de onde vem o lucro) -->
+<style>
+.tf{background:var(--ink);color:#fff;padding:clamp(72px,10vw,140px) clamp(18px,2.25vw,30px)}
+.tf-in{max-width:1480px;margin:0 auto}
+.tf-head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:8px 30px;padding-bottom:18px;margin-bottom:clamp(28px,4vw,52px);border-bottom:1px solid rgba(255,255,255,.14)}
+.tf-idx{width:100%;margin:0 0 6px;color:var(--signal);font-size:10px;font-weight:700;letter-spacing:.09em;text-transform:uppercase}
+.tf h2{margin:0;max-width:17ch;font-size:clamp(40px,5.2vw,88px);font-weight:650;letter-spacing:-.075em;line-height:.86;text-transform:uppercase}
+.tf h2 em{color:var(--signal);font-style:normal}
+.tf-lead{max-width:46ch;margin:0;color:rgba(255,255,255,.62);font-size:15px;line-height:1.5}
+.tf-grid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:clamp(24px,3.5vw,56px);align-items:start}
+.tf-sk{position:relative}
+.tf-sk svg{display:block;width:100%;height:auto;overflow:visible}
+.tf-sk canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.tf-sk .lk{transition:opacity .4s}
+.tf-sk .nd{cursor:pointer}
+.tf-sk text{fill:#fff;font:600 13px 'Inter Tight',sans-serif}
+.tf-sk text.s{fill:rgba(255,255,255,.5);font-weight:500;font-size:11px}
+.tf-feed{display:flex;align-items:center;gap:12px;min-height:52px;margin-top:16px;padding:12px 16px;border:1px solid rgba(255,255,255,.12);border-radius:12px;font-size:13.5px;color:rgba(255,255,255,.85)}
+.tf-feed i{flex:none;width:8px;height:8px;border-radius:50%;background:var(--signal);box-shadow:0 0 0 5px rgba(255,106,0,.18)}
+.tf-rank{margin:0;padding:0;list-style:none;border-top:1px solid rgba(255,255,255,.14)}
+.tf-rank li{display:grid;grid-template-columns:1fr auto;gap:2px 14px;padding:14px 4px;border-bottom:1px solid rgba(255,255,255,.1);cursor:pointer;transition:background .3s,opacity .3s}
+.tf-rank li.on{background:rgba(255,255,255,.05)}
+.tf-rank.dim li:not(.on){opacity:.4}
+.tf-rank b{font-size:15px;font-weight:650;letter-spacing:-.02em}
+.tf-rank b i{display:inline-block;width:8px;height:8px;margin-right:9px;border-radius:2px;vertical-align:1px}
+.tf-rank small{grid-column:1;color:rgba(255,255,255,.5);font-size:12px}
+.tf-rank strong{grid-row:1/3;grid-column:2;align-self:center;text-align:right;font-size:20px;font-weight:700;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.tf-rank strong span{display:block;color:rgba(255,255,255,.45);font-size:10px;font-weight:600;letter-spacing:.08em;text-transform:uppercase}
+.tf-rank .neg strong{color:#ff5a4f}.tf-rank .pos strong{color:#5be3a6}
+.tf-rank .flag{grid-column:1/3;margin-top:6px;padding:7px 10px;border-radius:8px;background:rgba(255,59,48,.12);color:#ff8a80;font-size:12px}
+.tf-cap{margin:0 0 10px;color:rgba(255,255,255,.5);font-size:10px;font-weight:700;letter-spacing:.09em;text-transform:uppercase}
+.tf-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:clamp(28px,4vw,48px);padding-top:22px;border-top:1px solid rgba(255,255,255,.14)}
+.tf-chips span{padding:8px 13px;border:1px solid rgba(255,255,255,.16);border-radius:99px;color:rgba(255,255,255,.82);font-size:13px}
+.tf-chips span.r{border-color:rgba(255,90,79,.45);color:#ffb3ad}
+.tf-note{margin:12px 0 0;color:rgba(255,255,255,.45);font-size:11px}
+@media (max-width:980px){.tf-grid{grid-template-columns:1fr}}
+</style>
+<section class="tf" id="trafego" aria-labelledby="tf-t">
+ <div class="tf-in">
+  <header class="tf-head">
+    <p class="tf-idx">07 / Tráfego e afiliados</p>
+    <h2 id="tf-t" data-anot-box>O depositante <span data-anot="sublinhado">mais barato</span> pode ser o que <em>dá prejuízo</em>.</h2>
+    <p class="tf-lead">O CAIYUAN liga cada jogador à fonte que trouxe ele, seja anúncio, blogueiro, afiliado ou orgânico, e mostra o lucro real de cada fonte depois de royalty, taxa, imposto, bônus e comissão. Aí você corta de uma vez quem só traz depositante e dobra quem traz jogador que fica.</p>
+  </header>
+  <div class="tf-grid">
+    <div>
+      <div class="tf-sk"><svg viewBox="0 0 900 470" role="img" aria-label="Fluxo de depositantes por fonte até lucro, prejuízo ou fraude barrada"></svg><canvas aria-hidden="true"></canvas></div>
+      <div class="tf-feed" aria-live="polite"><i aria-hidden="true"></i><span></span></div>
+    </div>
+    <div>
+      <p class="tf-cap">Ranking por lucro real · 30 dias</p>
+      <ol class="tf-rank"></ol>
+    </div>
+  </div>
+  <div class="tf-chips"><span>Comissão CPA, RevShare ou híbrida</span><span>Link e cupom por blogueiro e afiliado</span><span>Pixel e API de Conversões da Meta pelo seu servidor</span><span class="r">Aparelho ou documento repetido</span><span class="r">IP em 3 contas em 24h</span><span class="r">Primeiro depósito mínimo sem recarga</span><span class="r">Saque rápido sem aposta</span><span class="r">Rajada de primeiros depósitos</span><span class="r">Chargeback</span></div>
+  <p class="tf-note">Sinal de fraude abre um caso em revisão e o CPA daquele jogador espera até você decidir. Simulação com fontes e números fictícios.</p>
+ </div>
+</section>
+<script>
+(function(){
+  var sk=document.querySelector('.tf-sk'); if(!sk) return;
+  var svg=sk.querySelector('svg'), cv=sk.querySelector('canvas'), ctx=cv.getContext('2d'), NS='http://www.w3.org/2000/svg';
+  var SRC=[{n:'Meta Ads',c:'#6cb4ff',v:[260,150,10],cpa:'R$ 85 por depositante',lr:41200},
+           {n:'Google',c:'#f5b041',v:[120,55,5],cpa:'R$ 120 por depositante',lr:18900},
+           {n:'Afiliada Lia',c:'#c792ea',v:[110,45,5],cpa:'RevShare 30%',lr:15300},
+           {n:'Orgânico',c:'#9a9996',v:[100,40,0],cpa:'sem custo de mídia',lr:12600},
+           {n:'Blogueiro Fonseca',c:'#ff6a00',v:[60,150,90],cpa:'CPA de R$ 10',lr:-6800,flag:'90 depositantes com sinal de fraude. CPA parado em revisão.'}];
+  var DST=[{n:'Dá lucro',c:'#5be3a6'},{n:'Dá prejuízo',c:'#ff8a80'},{n:'Fraude barrada',c:'#ff3b30'}];
+  var W=900,H=470,NW=14,GAP=14,LX=150,RX=W-150, tot=0; SRC.forEach(function(s){s.t=s.v[0]+s.v[1]+s.v[2];tot+=s.t;});
+  var k=(H-GAP*(SRC.length-1))/tot, y=0;
+  SRC.forEach(function(s){s.y=y;s.h=s.t*k;y+=s.h+GAP;s.o=s.y;});
+  var dt=[0,0,0];SRC.forEach(function(s){s.v.forEach(function(v,i){dt[i]+=v;});});
+  var gap2=(H-tot*k)/2; y=0; DST.forEach(function(d,i){d.y=y;d.h=dt[i]*k;y+=d.h+gap2;d.o=d.y;});
+  var links=[]; DST.forEach(function(d,j){SRC.forEach(function(s,i){var v=s.v[j]; if(!v) return; var h=v*k; links.push({s:i,d:j,v:v,h:h,y0:s.o+h/2,y1:d.o+h/2}); s.o+=h; d.o+=h;});});
+  // corrige: a ordem de saída na fonte segue o destino
+  SRC.forEach(function(s){s.o=s.y;}); links.sort(function(a,b){return a.s-b.s||a.d-b.d;}).forEach(function(l){var s=SRC[l.s]; l.y0=s.o+l.h/2; s.o+=l.h;});
+  var x0=LX+NW, x1=RX, mx=(x0+x1)/2, html='';
+  function bez(t,a,b){var u=1-t;return {x:u*u*u*x0+3*u*u*t*mx+3*u*t*t*mx+t*t*t*x1, y:u*u*u*a+3*u*u*t*a+3*u*t*t*b+t*t*t*b};}
+  links.forEach(function(l,i){var a=l.y0,b=l.y1,h=l.h/2;
+    html+='<path class="lk" data-s="'+l.s+'" d="M'+x0+' '+(a-h)+'C'+mx+' '+(a-h)+' '+mx+' '+(b-h)+' '+x1+' '+(b-h)+'L'+x1+' '+(b+h)+'C'+mx+' '+(b+h)+' '+mx+' '+(a+h)+' '+x0+' '+(a+h)+'Z" fill="'+DST[l.d].c+'" fill-opacity=".16"/>';});
+  SRC.forEach(function(s,i){html+='<g class="nd" data-s="'+i+'"><rect x="'+LX+'" y="'+s.y+'" width="'+NW+'" height="'+s.h+'" rx="3" fill="'+s.c+'"/><text x="'+(LX-12)+'" y="'+(s.y+s.h/2-2)+'" text-anchor="end">'+s.n+'</text><text class="s" x="'+(LX-12)+'" y="'+(s.y+s.h/2+13)+'" text-anchor="end">'+s.t+' depositantes</text></g>';});
+  DST.forEach(function(d,j){html+='<rect x="'+RX+'" y="'+d.y+'" width="'+NW+'" height="'+d.h+'" rx="3" fill="'+d.c+'"/><text x="'+(RX+NW+12)+'" y="'+(d.y+d.h/2-2)+'">'+d.n+'</text><text class="s" x="'+(RX+NW+12)+'" y="'+(d.y+d.h/2+13)+'">'+dt[j]+' jogadores</text>';});
+  svg.innerHTML=html;
+  // ranking
+  var rank=document.querySelector('.tf-rank'), order=SRC.map(function(s,i){return i;}).sort(function(a,b){return SRC[b].lr-SRC[a].lr;});
+  order.forEach(function(i){var s=SRC[i],li=document.createElement('li');li.dataset.s=i;li.className=s.lr<0?'neg':'pos';
+    li.innerHTML='<b><i style="background:'+s.c+'"></i>'+s.n+'</b><small>'+s.cpa+' · '+s.t+' depositantes</small><strong><span>lucro real</span>'+(s.lr<0?'−':'+')+'R$ '+Math.abs(s.lr).toLocaleString('pt-BR')+'</strong>'+(s.flag?'<span class="flag">'+s.flag+'</span>':'');rank.appendChild(li);});
+  // partículas
+  var P=[], still=matchMedia('(prefers-reduced-motion: reduce)').matches, sel=-1;
+  links.forEach(function(l,i){var n=Math.max(1,Math.round(l.v/9));for(var j=0;j<n;j++)P.push({l:l,t:Math.random(),sp:.0018+Math.random()*.0022,off:(Math.random()-.5)*l.h*.8,r:1.3+Math.random()*1.4});});
+  function size(){var r=sk.getBoundingClientRect(),d=Math.min(2,devicePixelRatio||1);cv.width=r.width*d;cv.height=r.width*(H/W)*d;cv.style.height=(r.width*(H/W))+'px';ctx.setTransform(r.width/W*d,0,0,r.width/W*d,0,0);}
+  size(); addEventListener('resize',size);
+  var vis=false; new IntersectionObserver(function(es){vis=es[0].isIntersecting;}).observe(sk);
+  function frame(){ if(vis){ ctx.clearRect(0,0,W,H);
+      P.forEach(function(p){ p.t+=p.sp; if(p.t>1)p.t-=1; var q=bez(p.t,p.l.y0+p.off,p.l.y1+p.off), on=sel<0||p.l.s===sel;
+        ctx.globalAlpha=on?Math.min(1,Math.sin(p.t*Math.PI)*1.6):.08; ctx.fillStyle=p.t<.5?SRC[p.l.s].c:DST[p.l.d].c; ctx.beginPath(); ctx.arc(q.x,q.y,p.r,0,6.283); ctx.fill(); }); }
+    requestAnimationFrame(frame); }
+  if(!still) requestAnimationFrame(frame);
+  // destaque
+  var feed=document.querySelector('.tf-feed span');
+  var SAY=['Meta Ads: depositante mais caro e o que mais devolve lucro real.','Google: menos volume, mas 2 em cada 3 depositantes dão lucro.','Afiliada Lia: RevShare só paga quando a casa ganha. Lucro garantido no acordo.','Orgânico: sem custo de mídia e jogador que fica.','Blogueiro Fonseca: o CPA mais barato e o único com lucro real negativo.'];
+  function pick(i){ sel=i; svg.querySelectorAll('.lk').forEach(function(p){p.style.opacity=i<0||+p.dataset.s===i?1:.15;});
+    rank.classList.toggle('dim',i>=0); rank.querySelectorAll('li').forEach(function(li){li.classList.toggle('on',+li.dataset.s===i);});
+    if(i>=0) feed.textContent=SAY[i]; }
+  var auto=0, user=false, seq=[0,4,1,2,3];
+  function cyc(){ if(!user&&vis) pick(seq[auto++%seq.length]); }
+  setInterval(cyc,3200); pick(0);
+  function hov(el){ el.addEventListener('mouseenter',function(){user=true;pick(+el.dataset.s);}); el.addEventListener('mouseleave',function(){user=false;}); el.addEventListener('click',function(){pick(+el.dataset.s);}); }
+  svg.querySelectorAll('.nd').forEach(hov); rank.querySelectorAll('li').forEach(hov);
+})();
+</script>
 <!-- Anotações à mão nos títulos (efeito Upward "Anotações à Mão", adaptado: o próprio título é a caixa) -->
 <style>
 [data-anot-box]{--upw-pen:#e0362c;--upw-pen-2:#2747d0;--upw-hl:#ffd84d;position:relative;isolation:isolate}
-.upw-bento__t[data-anot-box],.ds h2[data-anot-box]{--upw-pen:#ff6a00;--upw-pen-2:#ffd27a}
+.upw-bento__t[data-anot-box],.ds h2[data-anot-box],.tf h2[data-anot-box]{--upw-pen:#ff6a00;--upw-pen-2:#ffd27a}
 .anot-hl,.anot-pen{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible;pointer-events:none}
 .anot-hl{z-index:-1}#cf-t{padding-top:.5em}.anot-pen{z-index:2}
 .anot-n{position:absolute;z-index:3;white-space:nowrap;color:var(--upw-pen);font:700 .42em/1 Caveat,'Bradley Hand','Segoe Print',cursive;letter-spacing:0;text-transform:none;pointer-events:none}
