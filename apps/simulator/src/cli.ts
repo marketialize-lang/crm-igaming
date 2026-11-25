@@ -20,6 +20,9 @@
 import { parseArgs } from "node:util";
 import { writeFileSync } from "node:fs";
 import { generateRadar } from "./radar.js";
+import { exportDiagnostico } from "./export-diagnostico.js";
+import { mkdirSync } from "node:fs";
+import { join } from "node:path";
 import { generate, toWire, PROFILES, type SimEvent } from "./generator.js";
 import { buildExpected } from "./expected.js";
 import { sendAll, sendBatch, emptyStats, type SenderOptions } from "./sender.js";
@@ -45,6 +48,7 @@ Geracao:
   --timezone TZ        Fuso IANA (padrao: do pais)
   --influencers N      Influenciadores legitimos, 3 a 5 (padrao 4; +1 fraudulento)
   --bets-detail        Tambem gera eventos "aposta" individuais
+  --export-diagnostico DIR  Grava o historico como export CSV do "pnpm diagnostico" (docs/DIAGNOSTICO.md) e nao envia nada
   --radar              Tambem gera saques por canal (PIX, e-wallet, USDT) + saldo_canal; a e-wallet zera no sabado a noite (demo do Radar de saque)
   --seed N             Semente (mesma semente = mesmos dados)
   --prefix P           Prefixo dos IDs (padrao: s<seed>)
@@ -88,6 +92,7 @@ async function main() {
       influencers: { type: "string" },
       "bets-detail": { type: "boolean" },
       radar: { type: "boolean" },
+      "export-diagnostico": { type: "string" },
       seed: { type: "string" },
       prefix: { type: "string" },
       live: { type: "boolean" },
@@ -129,7 +134,7 @@ async function main() {
   const seedDays = num(values["seed-days"], 30);
   const seed = num(values.seed, Math.floor(Math.random() * 1e9));
   const country = (values.country ?? "BR").toUpperCase();
-  const dryRun = Boolean(values.out);
+  const dryRun = Boolean(values.out) || Boolean(values["export-diagnostico"]);
   const sender: SenderOptions = {
     apiBase: values.api ?? process.env.CRM_API ?? "http://localhost:4000",
     brandKey: values["brand-key"] ?? process.env.CRM_BRAND_KEY ?? "",
@@ -169,6 +174,14 @@ async function main() {
     idPrefix: values.prefix,
   });
   printProfileSummary(sim.players.map((p) => p.profile), sim);
+
+  if (values["export-diagnostico"]) {
+    const dir = values["export-diagnostico"];
+    mkdirSync(dir, { recursive: true });
+    for (const [name, text] of Object.entries(exportDiagnostico(sim))) writeFileSync(join(dir, name), text);
+    console.log(`export do diagnostico gravado em ${dir} (players, deposits, withdrawals, bonuses, bets, costs)`);
+    return;
+  }
 
   let events: SimEvent[] = sim.events;
   if (values.radar) {

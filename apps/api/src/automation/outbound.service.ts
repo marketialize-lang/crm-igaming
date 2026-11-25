@@ -11,6 +11,7 @@ import { playerTimezone } from "../common/countries.js";
 import { WaBusService } from "../whatsapp/wa-bus.service.js";
 import { CostService, costSettingsOf } from "../whatsapp/cost.service.js";
 import { WalletService } from "../whatsapp/wallet.service.js";
+import { recommendedGameText } from "../games/games.service.js";
 import { FreeWindowsService } from "../whatsapp/free-windows.service.js";
 
 const HOUR = 3_600_000;
@@ -138,14 +139,17 @@ export function pickLocale(body: Record<string, string>, playerLang: string | nu
   return keys[0]!;
 }
 
-/** Variaveis de mensagem do jogador: {nome} {bonus} {codigo_bonus} {valor_ultimo_deposito} {dias_sem_depositar} (compartilhado entre os canais). */
-export async function playerVariables(tx: Tx, p: Row, bonusId: string | null, now: Date): Promise<Record<string, string>> {
+/** Variaveis de mensagem do jogador: {nome} {bonus} {codigo_bonus} {jogo_recomendado} {valor_ultimo_deposito} {dias_sem_depositar} (compartilhado entre os canais). */
+export async function playerVariables(tx: Tx, p: Row, bonusId: string | null, now: Date, texts: string[] = []): Promise<Record<string, string>> {
   const bonus = bonusId ? await one(tx, sql`select * from bonus_catalog where id = ${bonusId}`) : null;
   const lastDep = p.last_deposit_at
     ? await one(tx, sql`select amount, currency from transactions where player_id = ${p.id} and kind = 'deposit' and status = 'confirmado' order by occurred_at desc limit 1`)
     : null;
+  // {jogo_recomendado}: so calcula quando algum texto usa a variavel (afinidade; margem so desempata entre RTP equivalente)
+  const jogo = texts.some((t) => t.includes("{jogo_recomendado}")) ? await recommendedGameText(tx, p, now) : "";
   return {
     nome: (p.name ?? "").split(" ")[0] ?? "",
+    jogo_recomendado: jogo,
     bonus: bonus?.value ?? "",
     codigo_bonus: bonus?.code ?? "",
     valor_ultimo_deposito: lastDep ? `${Number(lastDep.amount).toFixed(2)} ${lastDep.currency}` : "",
@@ -300,7 +304,7 @@ export class OutboundService {
     let sup = await this.checkSuppression(tx, p, { ...input, category }, now);
     if (!sup.reason && input.extraSuppression) sup = { reason: input.extraSuppression, deferUntil: null };
     const locale = pickLocale(input.body, p.language, input.settings.defaultLocale);
-    const vars = await playerVariables(tx, p, input.bonusId ?? null, now);
+    const vars = await playerVariables(tx, p, input.bonusId ?? null, now, Object.values(input.body ?? {}));
     const msgId = (await one(tx, sql`select gen_random_uuid() as id`))!.id as string;
     if (input.linkUrl && !sup.reason) {
       const link = await this.links.create(tx, {

@@ -1,4 +1,5 @@
 "use client";
+import { ForecastPanel, DeliveredView } from "@/components/forecast";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useTranslations } from "next-intl";
 import { useMemo, useState } from "react";
@@ -416,6 +417,7 @@ function JourneyEditor({ journey, draft, brandId, onClose }: { journey: Journey 
           </div>
 
           <SmartOptionsField value={smart} onChange={setSmart} journey />
+          <ForecastPanel brandId={brandId} kind="journey" automationId={journey?.id ?? null} askAudience={!journey} />
 
           <div>
             {rows.map((r, i) => (

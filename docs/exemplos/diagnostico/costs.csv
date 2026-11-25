@@ -1,0 +1,11 @@
+type,key,value
+royalty_pct,pgsoft,12
+royalty_pct,pragmatic,10
+royalty_pct,evolution,15
+royalty_pct,caiyuan-originals,0
+creator_provider,caiyuan-originals,1
+payment_fee_pct,*,1.5
+tax_pct,*,10
+sla_hours,*,24
+license_cost_month,*,1000
+channel_balance,pix,2073

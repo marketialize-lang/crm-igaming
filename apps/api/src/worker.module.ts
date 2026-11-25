@@ -37,9 +37,13 @@ import { TeamCommissionService } from "./money/team-commission.service.js";
 import { ReportsService } from "./money/reports.service.js";
 import { ChannelsService } from "./channels/channels.service.js";
 import { SmsService } from "./channels/sms/sms.service.js";
+import { MoneyQueueService } from "./money-queue/money-queue.service.js";
+import { PocketService } from "./pocket/pocket.service.js";
+import { FinanceService } from "./finance/finance.service.js";
+import { FinanceAutoService } from "./finance/finance-auto.service.js";
 
 /** Modulo do processo worker: so filas e agendador (sem HTTP nem WebSocket). */
 @Module({
-  providers: [DbService, CryptoService, AuditService, BrandsService, StatsService, ProcessorService, QueueService, RealtimeService, PlayersService, SecurityService, LinksService, OutboundService, LicenseService, WaBusService, WaEventsService, WaService, BmService, BmCampaignsService, CostService, WalletService, FreeWindowsService, JourneysService, TeamsService, CampaignsService, CommissionService, CapiBusService, PixelService, MoneyService, ProfitService, LiquidityService, UpliftService, OutboundActionsService, CostsService, DailyQueueService, TeamCommissionService, ReportsService, ChannelsService, SmsService],
+  providers: [DbService, CryptoService, AuditService, BrandsService, StatsService, ProcessorService, QueueService, RealtimeService, PlayersService, SecurityService, LinksService, OutboundService, LicenseService, WaBusService, WaEventsService, WaService, BmService, BmCampaignsService, CostService, WalletService, FreeWindowsService, JourneysService, TeamsService, CampaignsService, CommissionService, CapiBusService, PixelService, MoneyService, ProfitService, LiquidityService, UpliftService, OutboundActionsService, CostsService, DailyQueueService, TeamCommissionService, ReportsService, ChannelsService, SmsService, FinanceService, FinanceAutoService, MoneyQueueService, PocketService],
 })
 export class WorkerModule {}

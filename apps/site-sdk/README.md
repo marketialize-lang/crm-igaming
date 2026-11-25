@@ -77,6 +77,8 @@ Com o canal ligado, o SDK busca a próxima mensagem pendente do jogador ao inici
 ### 6. Preferências do jogador
 `CrmSite.optOut("webpush" | "popup" | "email")` (ex.: tela "minhas notificações"). Quem se inscrever de novo no navegador reativa o Web Push.
 
+`await CrmSite.recommendedGames(5)` devolve a vitrine de jogos do jogador logado (`gameId`, `name`, `provider`, `rtp`, `creatorGame`, `label`): ranking por afinidade, RTP sempre exibido e selo "jogo do criador do CAIYUAN". O royalty nunca vai na resposta; autoexcluído, menor e jogador com trava de risco recebem lista vazia.
+
 ## Limites e cuidados
 - Safari no iPhone só recebe Web Push com o site **instalado na tela inicial** (PWA).
 - O jogador que negou a permissão não pode ser perguntado de novo pelo site (decisão do navegador).

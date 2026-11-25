@@ -419,7 +419,7 @@ function TemplateEditor({ tpl, onClose }: { tpl: MessageTemplate | null; onClose
   const [mediaType, setMediaType] = useState<"image" | "video" | "document">(tpl?.media?.type ?? "image");
   const [error, setError] = useState<string | null>(null);
   const sample = useMemo(
-    () => ({ nome: "Ana", bonus: "100%", codigo_bonus: "BEMVINDO", valor_ultimo_deposito: "R$ 150", dias_sem_depositar: "6", link: "https://go.example/x7", casa: brands.find((b) => b.id === scope)?.name ?? "Casa", atendente: "Wei" }),
+    () => ({ nome: "Ana", bonus: "100%", codigo_bonus: "BEMVINDO", jogo_recomendado: "Fortune Tiger (RTP 96.8%)", valor_ultimo_deposito: "R$ 150", dias_sem_depositar: "6", link: "https://go.example/x7", casa: brands.find((b) => b.id === scope)?.name ?? "Casa", atendente: "Wei" }),
     [brands, scope],
   );
   const body = bodies[lang] ?? "";

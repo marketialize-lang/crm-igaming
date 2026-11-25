@@ -6,6 +6,7 @@ import { parseBody } from "../common/http.js";
 import { UpliftService, settingsSchema } from "./uplift.service.js";
 import { FreeRoundsService, compareSchema } from "./free-rounds.service.js";
 import { OutboundActionsService, endpointBody } from "./actions.service.js";
+import { AutomationCopyService, copySchema } from "./copy.service.js";
 
 const str = (v: unknown) => (typeof v === "string" && v ? v : undefined);
 const controlsSchema = z.object({ controlPct: z.number().min(0).max(50).nullable().optional(), autoPause: z.boolean().nullable().optional() });
@@ -15,7 +16,7 @@ const suppressSchema = z.object({ segments: z.array(z.string().max(200)).max(500
 /** Motores 2 e 3 (prova de lucro, piloto automatico, bonus desperdicado) + rodadas gratis. Ler: profit.read; alterar: profit.manage. */
 @Controller()
 export class UpliftController {
-  constructor(private readonly svc: UpliftService, private readonly fr: FreeRoundsService, private readonly actions: OutboundActionsService) {}
+  constructor(private readonly svc: UpliftService, private readonly fr: FreeRoundsService, private readonly actions: OutboundActionsService, private readonly copy: AutomationCopyService) {}
 
   @Get("uplift/settings") @RequirePermission("profit.read")
   settings(@CurrentUser() u: SessionUser) { return this.svc.getSettings(u); }
@@ -28,6 +29,16 @@ export class UpliftController {
   controls(@Req() req: AuthedRequest, @Param("id") id: string, @Body() b: unknown) { return this.svc.setControls(req.user, id, parseBody(controlsSchema, b), req.ip); }
   @Post("uplift/run") @RequirePermission("profit.manage") @HttpCode(200)
   async run(@CurrentUser() u: SessionUser) { return { ran: await this.svc.runTenant(u.tenantId, true) }; }
+
+  // ------------------------------------------------------------------ levar automacao provada para outras casas (rascunho, re-medicao obrigatoria)
+  @Post("uplift/automations/:id/copy/preview") @RequirePermission("profit.manage") @HttpCode(200)
+  copyPreview(@CurrentUser() u: SessionUser, @Param("id") id: string, @Body() b: unknown) { return this.copy.preview(u, id, parseBody(copySchema, b).brandIds); }
+  @Post("uplift/automations/:id/copy") @RequirePermission("profit.manage") @HttpCode(200)
+  copyDo(@Req() req: AuthedRequest, @Param("id") id: string, @Body() b: unknown) { return this.copy.copy(req.user, id, parseBody(copySchema, b).brandIds, req.ip); }
+  @Get("uplift/automations/:id/copies") @RequirePermission("profit.read")
+  copiesOf(@CurrentUser() u: SessionUser, @Param("id") id: string) { return this.copy.copies(u, id); }
+  @Get("uplift/copies") @RequirePermission("profit.read")
+  copiesAll(@CurrentUser() u: SessionUser) { return this.copy.copies(u); }
 
   @Get("uplift/variants/:campaignId") @RequirePermission("profit.read")
   variants(@CurrentUser() u: SessionUser, @Param("campaignId") id: string) { return this.svc.getVariants(u, id); }

@@ -572,6 +572,33 @@
       }
     },
     {
+      "id": "profit-by-game",
+      "icon": "Gamepad2",
+      "routes": [
+        "/profit-games"
+      ],
+      "title": {
+        "pt-BR": "Lucro por jogo",
+        "en": "Profit by game",
+        "zh-CN": "按游戏利润"
+      },
+      "summary": {
+        "pt-BR": "Lucro real por jogo e provedor, com RTP, e recomendação de jogos em que a margem só desempata.",
+        "en": "Real profit per game and provider, with RTP, and game recommendations where margin only breaks ties.",
+        "zh-CN": "按游戏和服务商显示真实利润和 RTP;游戏推荐中利润率仅作平局依据。"
+      },
+      "video": {
+        "pt-BR": "/tutorials/profit-by-game/pt-BR.mp4",
+        "en": "/tutorials/profit-by-game/en.mp4",
+        "zh-CN": "/tutorials/profit-by-game/zh-CN.mp4"
+      },
+      "captions": {
+        "pt-BR": "/tutorials/profit-by-game/pt-BR.vtt",
+        "en": "/tutorials/profit-by-game/en.vtt",
+        "zh-CN": "/tutorials/profit-by-game/zh-CN.vtt"
+      }
+    },
+    {
       "id": "profit-proof",
       "icon": "ShieldCheck",
       "routes": [
@@ -677,6 +704,154 @@
         "pt-BR": "/tutorials/withdrawal-radar/pt-BR.vtt",
         "en": "/tutorials/withdrawal-radar/en.vtt",
         "zh-CN": "/tutorials/withdrawal-radar/zh-CN.vtt"
+      }
+    },
+    {
+      "id": "money-queue",
+      "icon": "BadgeDollarSign",
+      "routes": [
+        "/money-queue"
+      ],
+      "title": {
+        "pt-BR": "Fila de dinheiro",
+        "en": "Money queue",
+        "zh-CN": "资金行动队列"
+      },
+      "summary": {
+        "pt-BR": "As ações que mais valem dinheiro agora, com 1 clique, confirmação e log.",
+        "en": "The actions worth the most money now, one click with confirmation and log.",
+        "zh-CN": "此刻最值钱的行动,一键完成,带确认和日志。"
+      },
+      "video": {
+        "pt-BR": "/tutorials/money-queue/pt-BR.mp4",
+        "en": "/tutorials/money-queue/en.mp4",
+        "zh-CN": "/tutorials/money-queue/zh-CN.mp4"
+      },
+      "captions": {
+        "pt-BR": "/tutorials/money-queue/pt-BR.vtt",
+        "en": "/tutorials/money-queue/en.vtt",
+        "zh-CN": "/tutorials/money-queue/zh-CN.vtt"
+      }
+    },
+    {
+      "id": "profit-simulator",
+      "icon": "Calculator",
+      "routes": [
+        "/campaigns"
+      ],
+      "title": {
+        "pt-BR": "Simulador de lucro antes do disparo",
+        "en": "Profit simulator before sending",
+        "zh-CN": "发送前利润模拟器"
+      },
+      "summary": {
+        "pt-BR": "Veja a faixa de lucro real incremental antes de enviar e compare com o entregue.",
+        "en": "See the incremental real-profit range before sending and compare with what was delivered.",
+        "zh-CN": "发送前查看增量真实利润区间,并与实际交付对比。"
+      },
+      "video": {
+        "pt-BR": "/tutorials/profit-simulator/pt-BR.mp4",
+        "en": "/tutorials/profit-simulator/en.mp4",
+        "zh-CN": "/tutorials/profit-simulator/zh-CN.mp4"
+      },
+      "captions": {
+        "pt-BR": "/tutorials/profit-simulator/pt-BR.vtt",
+        "en": "/tutorials/profit-simulator/en.vtt",
+        "zh-CN": "/tutorials/profit-simulator/zh-CN.vtt"
+      }
+    },
+    {
+      "id": "hr-employees",
+      "icon": "UserCog",
+      "routes": [
+        "/hr",
+        "/hr/clock",
+        "/hr/schedules",
+        "/hr/timesheet",
+        "/hr/payroll",
+        "/hr/settings"
+      ],
+      "title": {
+        "pt-BR": "Funcionários (RH): ponto, escalas e folha de pagamento",
+        "en": "Employees (HR): time clock, schedules and payroll",
+        "zh-CN": "员工(人事):打卡、排班与工资"
+      },
+      "summary": {
+        "pt-BR": "Cadastre sua equipe, controle o ponto, feche o espelho do mês e a folha com as regras do seu país.",
+        "en": "Register your team, track time, close the monthly timesheet and payroll with your own country's rules.",
+        "zh-CN": "登记团队、记录打卡、结算月度考勤与工资,规则按您所在国家自行设置。"
+      },
+      "video": {
+        "pt-BR": "/tutorials/hr-employees/pt-BR.mp4",
+        "en": "/tutorials/hr-employees/en.mp4",
+        "zh-CN": "/tutorials/hr-employees/zh-CN.mp4"
+      },
+      "captions": {
+        "pt-BR": "/tutorials/hr-employees/pt-BR.vtt",
+        "en": "/tutorials/hr-employees/en.vtt",
+        "zh-CN": "/tutorials/hr-employees/zh-CN.vtt"
+      }
+    },
+    {
+      "id": "pocket-boss",
+      "icon": "Smartphone",
+      "routes": [
+        "/settings/pocket"
+      ],
+      "title": {
+        "pt-BR": "Chefe no bolso: opere pelo celular",
+        "en": "Pocket boss: run it from your phone",
+        "zh-CN": "口袋老板:用手机操作"
+      },
+      "summary": {
+        "pt-BR": "Receba o 日报, alertas e as melhores ações no Telegram ou WhatsApp e aprove por código.",
+        "en": "Get the daily report, alerts and best actions on Telegram or WhatsApp and approve by code.",
+        "zh-CN": "在 Telegram 或 WhatsApp 接收日报、警报和最佳操作,并用代码批准。"
+      },
+      "video": {
+        "pt-BR": "/tutorials/pocket-boss/pt-BR.mp4",
+        "en": "/tutorials/pocket-boss/en.mp4",
+        "zh-CN": "/tutorials/pocket-boss/zh-CN.mp4"
+      },
+      "captions": {
+        "pt-BR": "/tutorials/pocket-boss/pt-BR.vtt",
+        "en": "/tutorials/pocket-boss/en.vtt",
+        "zh-CN": "/tutorials/pocket-boss/zh-CN.vtt"
+      }
+    },
+    {
+      "id": "finance",
+      "icon": "Landmark",
+      "routes": [
+        "/finance",
+        "/finance/payables",
+        "/finance/receivables",
+        "/finance/entries",
+        "/finance/cashflow",
+        "/finance/dre",
+        "/finance/budget",
+        "/finance/recon",
+        "/finance/settings"
+      ],
+      "title": {
+        "pt-BR": "Financeiro: contas, fluxo de caixa, DRE e orçamento",
+        "en": "Finance: accounts, cash flow, P&L and budget",
+        "zh-CN": "财务:账户、现金流、利润表与预算"
+      },
+      "summary": {
+        "pt-BR": "Plano de contas, contas a pagar e a receber, lançamentos automáticos, DRE por casa e conciliação do extrato.",
+        "en": "Chart of accounts, payables and receivables, automatic entries, P&L by brand and bank reconciliation.",
+        "zh-CN": "会计科目、应付应收、自动记账、按品牌利润表与银行对账。"
+      },
+      "video": {
+        "pt-BR": "/tutorials/finance/pt-BR.mp4",
+        "en": "/tutorials/finance/en.mp4",
+        "zh-CN": "/tutorials/finance/zh-CN.mp4"
+      },
+      "captions": {
+        "pt-BR": "/tutorials/finance/pt-BR.vtt",
+        "en": "/tutorials/finance/en.vtt",
+        "zh-CN": "/tutorials/finance/zh-CN.vtt"
       }
     }
   ]

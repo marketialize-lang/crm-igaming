@@ -4,7 +4,9 @@
   "version": "0.1.0",
   "description": "CRM white-label self-hosted para operadores de iGaming (pt/en/zh)",
   "packageManager": "pnpm@10.28.0",
-  "engines": { "node": ">=22" },
+  "engines": {
+    "node": ">=22"
+  },
   "scripts": {
     "dev:api": "pnpm --filter @crm/api dev",
     "dev:web": "pnpm --filter @crm/web dev",
@@ -12,6 +14,7 @@
     "build": "pnpm -r build",
     "test": "pnpm -r test",
     "typecheck": "pnpm -r typecheck",
-    "lint": "pnpm -r lint"
+    "lint": "pnpm -r lint",
+    "diagnostico": "pnpm --filter @crm/api diagnostico"
   }
 }

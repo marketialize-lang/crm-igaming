@@ -154,3 +154,11 @@ Enquanto a API não estiver pronta, o painel pode usar uma camada de dados simul
 - **Rodadas grátis**: tipo `rodadas_gratis` em `bonus_catalog` (`fs_*`), `cost_games.rtp` (50–99,9) e `fs_provider_fee_pct`; ação de saída em `docs/CONTRATO-ACOES-DE-SAIDA.md`.
 - **API** (`profit.read` / `profit.manage`): `/uplift/{settings,proof,run,waste,waste/suppress,rules,log,log/:id/undo,variants/:id,automations/:id/controls}`, `/free-rounds/{games,compare}`, `/brands/:id/actions-endpoint`, `/actions`.
 - **Demo**: `node dist/src/scripts/seed-uplift-demo.js [tenantId] [scale]` cria régua + experimento simulado (`uplift-sim.ts`).
+
+## Lucro por jogo, recomendação e cópia de automação provada (migração 0022)
+
+Ver `docs/LUCRO-POR-JOGO-E-COPIA.md`. Tabelas novas (RLS FORCE): `brand_policy`, `automation_copies`; colunas `cost_games.category`, `bonus_catalog.amount/amount_currency`. API: `/games/{overview,policy/:brandId,recommend/:playerId}`, `/uplift/automations/:id/{copy,copy/preview,copies}`, `/uplift/copies`, público `/public/site/games/recommended`. Variável `{jogo_recomendado}`.
+
+## Simulador de lucro, Fila de dinheiro e Diagnóstico (migração 0023)
+
+Ver `docs/DIAGNOSTICO.md` (+ `docs/en/DIAGNOSIS.md`, `docs/zh/DIAGNOSIS.md`). Tabelas (RLS FORCE): `money_settings` (custo da licença e priors ajustáveis), `forecast_snapshots` (prometido), `money_queue_log`. API: `POST /forecast/simulate`, `GET /forecast/delivered`, `GET|PUT /money/settings`, `GET /money-queue{,/summary}`, `POST /money-queue/actions/:key/run` (409 `confirmation_required` / `action_stale`). Previsão p10–p90 por segmento via holdout (`forecast/forecast-math.ts`), prior conservador sem histórico ("estimativa fraca"); autoexcluídos e risco de dano excluídos antes. `campaigns.send` grava o snapshot. CLI `pnpm diagnostico` (offline, rejeita colunas/valores de PII; exemplo em `docs/exemplos/diagnostico/`).

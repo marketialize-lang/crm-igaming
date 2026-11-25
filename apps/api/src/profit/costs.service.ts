@@ -21,6 +21,8 @@ export const providerPatchSchema = providerSchema.partial();
 export const gameSchema = z.object({
   gameId: z.string().trim().min(1).max(128), provider: z.string().trim().toLowerCase().regex(/^[a-z0-9][a-z0-9_.-]{0,63}$/),
   name: z.string().trim().max(120).nullable().optional(), rtp: z.string().regex(/^\d{1,2}(\.\d{1,3})?$/).refine((v) => Number(v) >= 50 && Number(v) <= 99.9, "RTP entre 50 e 99,9").nullable().optional(),
+  /** Categoria do jogo (slots, crash, mesa...): usada na afinidade da recomendacao. */
+  category: z.string().trim().toLowerCase().max(64).nullable().optional(),
   /** Taxa de rodada gratis do provedor, em % sobre o valor apostado (0 em jogo do criador). */
   fsProviderFeePct: z.string().regex(/^\d{1,3}(\.\d{1,3})?$/).refine((v) => Number(v) <= 100, "0 a 100").optional(),
 });
@@ -51,7 +53,7 @@ export class CostsService {
       return {
         settings: { defaultRoyaltyPct: s!.r, defaultPaymentPct: s!.p, defaultPaymentFixed: s!.f },
         providers: (await rows(tx, sql`select id::text as id, provider, name, royalty_pct::text as "royaltyPct", is_creator_studio as "isCreatorStudio", prioritized from cost_providers order by is_creator_studio desc, provider`)),
-        games: (await rows(tx, sql`select id::text as id, game_id as "gameId", provider, name, rtp::text as rtp, fs_provider_fee_pct::text as "fsProviderFeePct" from cost_games order by game_id`)),
+        games: (await rows(tx, sql`select id::text as id, game_id as "gameId", provider, name, rtp::text as rtp, category, fs_provider_fee_pct::text as "fsProviderFeePct" from cost_games order by game_id`)),
         paymentFees: (await rows(tx, sql`select id::text as id, method, direction, pct::text as pct, fixed::text as fixed, currency from cost_payment_fees order by method, direction`)),
         taxes: (await rows(tx, sql`select id::text as id, country, base, rate::text as rate, to_char(valid_from,'YYYY-MM-DD') as "validFrom", to_char(valid_to,'YYYY-MM-DD') as "validTo", monthly_minimum::text as "monthlyMinimum", currency from cost_country_taxes order by country, valid_from desc`)),
       };
@@ -85,8 +87,8 @@ export class CostsService {
             prioritized = excluded.prioritized, updated_at = now() returning id::text as id`);
       } else if (r === "games") {
         const b = parseBody(gameSchema, body);
-        row = await one(tx, sql`insert into cost_games (tenant_id, game_id, provider, name, rtp, fs_provider_fee_pct) values (${t}, ${b.gameId}, ${b.provider}, ${b.name ?? null}, ${b.rtp ?? null}::numeric, coalesce(${b.fsProviderFeePct ?? null}::numeric, 0))
-          on conflict (tenant_id, game_id) do update set provider = excluded.provider, name = excluded.name, rtp = excluded.rtp,
+        row = await one(tx, sql`insert into cost_games (tenant_id, game_id, provider, name, rtp, category, fs_provider_fee_pct) values (${t}, ${b.gameId}, ${b.provider}, ${b.name ?? null}, ${b.rtp ?? null}::numeric, ${b.category ?? null}, coalesce(${b.fsProviderFeePct ?? null}::numeric, 0))
+          on conflict (tenant_id, game_id) do update set provider = excluded.provider, name = excluded.name, rtp = excluded.rtp, category = excluded.category,
             fs_provider_fee_pct = coalesce(${b.fsProviderFeePct ?? null}::numeric, cost_games.fs_provider_fee_pct), updated_at = now() returning id::text as id`);
       } else if (r === "payment-fees") {
         const b = parseBody(feeSchema, body);

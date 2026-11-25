@@ -20,6 +20,9 @@ const bonusBase = z.object({
   validUntil: z.string().datetime({ offset: true }).nullable().optional(),
   rulesText: z.string().max(4000).nullable().optional(),
   active: z.boolean().optional(),
+  /** Valor numerico maximo do bonus (na moeda da casa): base da conversao ao levar a automacao para outra casa. */
+  amount: z.string().regex(/^\d{1,16}(\.\d{1,2})?$/).nullable().optional(),
+  amountCurrency: z.string().trim().toUpperCase().regex(/^[A-Z]{3}$/).nullable().optional(),
   /** Tipo `rodadas_gratis`: jogo (de cost_games), numero de rodadas e valor por rodada. */
   freeRounds: z.object({ gameId: z.string().trim().min(1).max(128), rounds: z.number().int().min(1).max(10_000), valuePerRound: z.string().regex(/^\d{1,12}(\.\d{1,8})?$/), currency: z.string().trim().toUpperCase().regex(/^[A-Z]{3}$/).optional() }).nullable().optional(),
 });
@@ -39,9 +42,12 @@ export interface BonusView {
   active: boolean;
   createdAt: string;
   freeRounds: { gameId: string; rounds: number; valuePerRound: string; currency: string | null } | null;
+  amount: string | null;
+  amountCurrency: string | null;
 }
 
 const toView = (r: Row): BonusView => ({
+  amount: r.amount == null ? null : String(r.amount), amountCurrency: r.amount_currency ?? null,
   id: r.id, brandId: r.brand_id, name: r.name, type: r.type, value: r.value, code: r.code ?? null,
   validUntil: iso(r.valid_until), rulesText: r.rules_text ?? null, active: r.active, createdAt: iso(r.created_at)!,
   freeRounds: r.type === "rodadas_gratis" && r.fs_game_id ? { gameId: r.fs_game_id, rounds: r.fs_rounds, valuePerRound: String(r.fs_value_per_round).replace(/0+$/, "").replace(/\.$/, ""), currency: r.fs_currency ?? null } : null,
@@ -70,9 +76,9 @@ export class BonusService {
       const fr = b.type === "rodadas_gratis" ? b.freeRounds! : null;
       if (fr) await assertGame(tx, fr.gameId);
       const r = await one(tx, sql`
-        insert into bonus_catalog (tenant_id, brand_id, name, type, value, code, valid_until, rules_text, active, created_by, fs_game_id, fs_rounds, fs_value_per_round, fs_currency)
+        insert into bonus_catalog (tenant_id, brand_id, name, type, value, code, valid_until, rules_text, active, created_by, fs_game_id, fs_rounds, fs_value_per_round, fs_currency, amount, amount_currency)
         values (${user.tenantId}, ${brandId}, ${b.name}, ${b.type}, ${b.value}, ${b.code ?? null}, ${b.validUntil ?? null},
-                ${b.rulesText ?? null}, ${b.active ?? true}, ${user.id}, ${fr?.gameId ?? null}, ${fr?.rounds ?? null}, ${fr?.valuePerRound ?? null}, ${fr?.currency ?? null})
+                ${b.rulesText ?? null}, ${b.active ?? true}, ${user.id}, ${fr?.gameId ?? null}, ${fr?.rounds ?? null}, ${fr?.valuePerRound ?? null}, ${fr?.currency ?? null}, ${b.amount ?? null}, ${b.amount === undefined || b.amount === null ? null : (b.amountCurrency ?? null)})
         returning *`);
       await this.audit.log(tx, user.tenantId, user, "bonus.create", { type: "bonus", id: r!.id }, { brandId, name: b.name });
       return toView(r!);
@@ -93,7 +99,8 @@ export class BonusService {
         update bonus_catalog set fs_game_id = ${fr?.gameId ?? null}, fs_rounds = ${fr?.rounds ?? null}, fs_value_per_round = ${fr?.valuePerRound ?? null}, fs_currency = ${fr?.currency ?? null},
           name = ${b.name ?? cur.name}, type = ${b.type ?? cur.type}, value = ${b.value ?? cur.value},
           code = ${b.code !== undefined ? b.code : cur.code}, valid_until = ${b.validUntil !== undefined ? b.validUntil : cur.valid_until},
-          rules_text = ${b.rulesText !== undefined ? b.rulesText : cur.rules_text}, active = ${b.active ?? cur.active}, updated_at = now()
+          rules_text = ${b.rulesText !== undefined ? b.rulesText : cur.rules_text},
+          amount = ${b.amount !== undefined ? b.amount : cur.amount}, amount_currency = ${b.amountCurrency !== undefined ? b.amountCurrency : cur.amount_currency}, active = ${b.active ?? cur.active}, updated_at = now()
         where id = ${id} returning *`);
       await this.audit.log(tx, user.tenantId, user, "bonus.update", { type: "bonus", id }, { fields: Object.keys(b) });
       return toView(r!);

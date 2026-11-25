@@ -9,6 +9,8 @@ import { CurrentUser, RequirePermission } from "../auth/permissions.js";
 import { ROLE_PERMISSIONS } from "../auth/permissions.js";
 import { ApiException, badRequest, iso, notFound, parseBody } from "../common/http.js";
 import { SmsService } from "../channels/sms/sms.service.js";
+import { campaignWhere } from "../forecast/audience.js";
+import { captureCampaignForecast } from "../forecast/forecast-core.js";
 import { estimateSms } from "../channels/sms/cost.js";
 import { now as clockNow } from "../common/clock.js";
 import { buildWhere } from "../players/players.service.js";
@@ -98,14 +100,7 @@ export class CampaignsService {
   constructor(private readonly db: DbService, private readonly audit: AuditService, private readonly brands: BrandsService, private readonly outbound: OutboundService, private readonly bmc: BmCampaignsService, private readonly costs: CostService, private readonly channels: ChannelsService, private readonly sms: SmsService) {}
 
   private where(user: SessionUser, brandId: string, f: z.infer<typeof campaignFiltersSchema>, extra: SQL[] = []): SQL {
-    const now = clockNow();
-    const conds: SQL[] = [...extra];
-    if (f.minDeposits !== undefined) conds.push(sql`p.deposit_count >= ${f.minDeposits}`);
-    if (f.maxDeposits !== undefined) conds.push(sql`p.deposit_count <= ${f.maxDeposits}`);
-    if (f.daysSinceLastDepositMin !== undefined) conds.push(sql`p.last_deposit_at <= ${new Date(now.getTime() - f.daysSinceLastDepositMin * 86_400_000)}`);
-    if (f.daysSinceLastDepositMax !== undefined) conds.push(sql`p.last_deposit_at >= ${new Date(now.getTime() - f.daysSinceLastDepositMax * 86_400_000)}`);
-    const pf: PlayerFilters = { ...f, brandId } as PlayerFilters;
-    return buildWhere(user, pf, conds);
+    return campaignWhere(user, brandId, f, extra);
   }
 
   /** A campanha pode gastar com SMS (canal na lista e sem "somente gratis")? Exige estimativa de custo em dia, como a BM. */
@@ -238,6 +233,7 @@ export class CampaignsService {
         await this.audit.log(tx, user.tenantId, user, "campaign.schedule", { type: "campaign", id }, { at: iso(c.scheduled_for) });
         return { scheduled: r! };
       }
+      await captureCampaignForecast(tx, user, c);
       await tx.execute(sql`update campaigns set status = 'enviando', started_at = ${clockNow()} where id = ${id}`);
       await this.audit.log(tx, user.tenantId, user, "campaign.send", { type: "campaign", id }, {});
       return { scheduled: null };

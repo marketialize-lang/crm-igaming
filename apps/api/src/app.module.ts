@@ -66,13 +66,26 @@ import { DailyQueueService } from "./money/daily-queue.service.js";
 import { TeamCommissionService } from "./money/team-commission.service.js";
 import { ReportsService } from "./money/reports.service.js";
 import { MoneyController } from "./money/money.controller.js";
+import { HrController } from "./hr/hr.controller.js";
+import { FinanceController } from "./finance/finance.controller.js";
+import { FinanceService } from "./finance/finance.service.js";
+import { FinanceReportsService } from "./finance/finance-reports.service.js";
+import { FinanceAutoService } from "./finance/finance-auto.service.js";
+import { FinanceReconService } from "./finance/finance-recon.service.js";
+import { HrService } from "./hr/hr.service.js";
+import { HrPayrollService } from "./hr/hr-payroll.service.js";
 import { ProfitController } from "./profit/profit.controller.js";
 import { LiquidityController } from "./liquidity/liquidity.controller.js";
 import { LiquidityService } from "./liquidity/liquidity.service.js";
+import { GamesController } from "./games/games.controller.js";
+import { GamesService } from "./games/games.service.js";
 import { UpliftController } from "./uplift/uplift.controller.js";
+import { AutomationCopyService } from "./uplift/copy.service.js";
 import { UpliftService } from "./uplift/uplift.service.js";
 import { FreeRoundsService } from "./uplift/free-rounds.service.js";
 import { OutboundActionsService } from "./uplift/actions.service.js";
+import { ForecastController, ForecastService } from "./forecast/forecast.service.js";
+import { MoneyQueueController, MoneyQueueService } from "./money-queue/money-queue.service.js";
 import { ChannelsService } from "./channels/channels.service.js";
 import { ChannelsController } from "./channels/channels.controller.js";
 import { SiteController } from "./channels/site.controller.js";
@@ -84,6 +97,8 @@ import { AiService } from "./ai/ai.service.js";
 import { AiToolsService } from "./ai/ai-tools.js";
 import { AiController } from "./ai/ai.controller.js";
 import { SupportController, SupportService } from "./support/support.service.js";
+import { PocketController } from "./pocket/pocket.controller.js";
+import { PocketService } from "./pocket/pocket.service.js";
 
 @Module({
   imports: [ThrottlerModule.forRoot([{ name: "default", ttl: 60_000, limit: Number(process.env.API_RATE_PER_MINUTE ?? 1200) }])],
@@ -92,6 +107,7 @@ import { SupportController, SupportService } from "./support/support.service.js"
     ChannelsController,
     SmsController,
     AiController,
+    PocketController,
     SupportController,
     SiteController,
     TrackController,
@@ -122,9 +138,14 @@ import { SupportController, SupportService } from "./support/support.service.js"
     InfluencersController,
     PixelController,
     MoneyController,
+    HrController,
+    FinanceController,
     ProfitController,
     LiquidityController,
     UpliftController,
+    ForecastController,
+    MoneyQueueController,
+    GamesController,
   ],
   providers: [
     DbService,
@@ -170,16 +191,27 @@ import { SupportController, SupportService } from "./support/support.service.js"
     ProfitService,
     LiquidityService,
     UpliftService,
+    ForecastService,
+    MoneyQueueService,
+    AutomationCopyService,
+    GamesService,
     FreeRoundsService,
     OutboundActionsService,
     CostsService,
     DailyQueueService,
     TeamCommissionService,
     ReportsService,
+    HrService,
+    HrPayrollService,
+    FinanceService,
+    FinanceReportsService,
+    FinanceAutoService,
+    FinanceReconService,
     ChannelsService,
     SmsService,
     AiService,
     AiToolsService,
+    PocketService,
     SupportService,
     { provide: APP_GUARD, useClass: ThrottlerGuard },
     { provide: APP_GUARD, useClass: AuthGuard },

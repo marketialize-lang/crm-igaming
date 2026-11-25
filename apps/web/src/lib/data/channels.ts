@@ -118,7 +118,7 @@ export interface ChannelsReport {
 }
 
 /** Variaveis aceitas nos modelos de e-mail. */
-export const EMAIL_VARS = ["nome", "bonus", "codigo_bonus", "link", "valor_ultimo_deposito", "dias_sem_depositar", "unsubscribe_url"] as const;
+export const EMAIL_VARS = ["nome", "bonus", "codigo_bonus", "jogo_recomendado", "link", "valor_ultimo_deposito", "dias_sem_depositar", "unsubscribe_url"] as const;
 
 /** Campanha com SMS pago: criada como rascunho; o envio so acontece depois de o dono ver a estimativa de custo e confirmar. */
 export class SmsEstimatePending extends Error {

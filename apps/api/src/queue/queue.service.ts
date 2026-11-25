@@ -210,12 +210,18 @@ export class QueueService implements OnModuleInit, OnModuleDestroy {
     await this.moduleRef.get(MoneyService, { strict: false }).runChecks().catch((e: Error) => this.log.warn(`alertas da camada de dinheiro: ${e.message}`));
     const { ReportsService } = await import("../money/reports.service.js");
     await this.moduleRef.get(ReportsService, { strict: false }).generateDue().catch((e: Error) => this.log.warn(`日报: ${e.message}`));
+    // Chefe no bolso: 日报 no horario do usuario e alertas para Telegram/WhatsApp (no maximo 1x/min).
+    const { PocketService } = await import("../pocket/pocket.service.js");
+    await this.moduleRef.get(PocketService, { strict: false }).tick().catch((e: Error) => this.log.warn(`chefe no bolso: ${e.message}`));
     // Radar de saque: saldo projetado cruzando o piso do canal dentro de N horas (no maximo 1x/5 min; so avisa, nunca mexe em saque).
     const { LiquidityService } = await import("../liquidity/liquidity.service.js");
     await this.moduleRef.get(LiquidityService, { strict: false }).runChecks().catch((e: Error) => this.log.warn(`radar de saque: ${e.message}`));
     // Motor 1 (lucro real): D-1 de cada casa, 1x/dia por casa (idempotente).
     const { ProfitService } = await import("../profit/profit.service.js");
     await this.moduleRef.get(ProfitService, { strict: false }).runDaily().catch((e: Error) => this.log.warn(`lucro real: ${e.message}`));
+    // Financeiro: recorrencias e lancamentos automaticos (jogo, folha, influenciadores, 提成, mensagens); idempotente, no maximo 1x/10 min.
+    const { FinanceAutoService } = await import("../finance/finance-auto.service.js");
+    await this.moduleRef.get(FinanceAutoService, { strict: false }).runDaily().catch((e: Error) => this.log.warn(`financeiro: ${e.message}`));
     // Motores 2 e 3: prova de lucro / piloto automatico (1x/dia, depois do ledger) e entrega das acoes de saida assinadas (rodadas gratis).
     const { UpliftService } = await import("../uplift/uplift.service.js");
     await this.moduleRef.get(UpliftService, { strict: false }).runDaily().catch((e: Error) => this.log.warn(`prova de lucro: ${e.message}`));

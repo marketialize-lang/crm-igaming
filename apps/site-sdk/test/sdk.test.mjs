@@ -123,3 +123,15 @@ test("V11-8: signPlayerToken inclui a versao de revogacao so quando > 0 e o TTL 
   assert.ok(a.e - now >= 24 * 3600 - 2 && a.e - now <= 24 * 3600 + 2);
   assert.equal(dec(signPlayerToken({ secret: "s", publicKey: "pk", playerId: "j", version: 3 })).v, 3);
 });
+
+test("recommendedGames: GET /games/recommended com token e devolve a lista", async () => {
+  const calls = [];
+  const fetch = fakeApi({
+    "GET /config": { push: { enabled: false }, popup: { enabled: false }, vapidPublicKey: null },
+    "GET /games/recommended": { games: [{ gameId: "g1", rtp: 96, creatorGame: true, label: "G1 (RTP 96.0%)" }] },
+  }, calls);
+  await CrmSite.init({ apiUrl: "https://crm.test/api/v1", brandKey: "pk", playerToken: "T", fetch, env: {}, popup: false });
+  const g = await CrmSite.recommendedGames(3);
+  assert.equal(g.length, 1);
+  assert.equal(g[0].creatorGame, true);
+});

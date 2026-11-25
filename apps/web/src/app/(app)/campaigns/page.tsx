@@ -1,4 +1,5 @@
 "use client";
+import { ForecastPanel, DeliveredView } from "@/components/forecast";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useTranslations } from "next-intl";
 import { useEffect, useMemo, useState } from "react";
@@ -32,6 +33,7 @@ export default function CampaignsPage() {
   // ?temperature=frio abre o assistente ja filtrado pela coluna do Kanban
   useEffect(() => {
     const v = new URLSearchParams(window.location.search).get("temperature");
+    if (new URLSearchParams(window.location.search).get("new") === "1" && !v) setCreating([]);
     if (v && (TEMPERATURES as readonly string[]).includes(v)) setCreating([v as Temperature]);
   }, []);
 
@@ -258,7 +260,7 @@ function CampaignWizard({ initialTemps, defaultBrand, onClose }: { initialTemps:
   const size = est.data?.size ?? 0;
   const control = Math.round((size * controlPct) / 100);
   const sample = useMemo(
-    () => ({ nome: "Ana", bonus: bonus?.value ?? "100%", codigo_bonus: bonus?.code ?? "BEMVINDO", valor_ultimo_deposito: "R$ 150", dias_sem_depositar: "9", link: "https://go.example/x7", casa: brands.find((b) => b.id === brandId)?.name ?? "", atendente: "Wei" }),
+    () => ({ nome: "Ana", bonus: bonus?.value ?? "100%", codigo_bonus: bonus?.code ?? "BEMVINDO", jogo_recomendado: "Fortune Tiger (RTP 96.8%)", valor_ultimo_deposito: "R$ 150", dias_sem_depositar: "9", link: "https://go.example/x7", casa: brands.find((b) => b.id === brandId)?.name ?? "", atendente: "Wei" }),
     [bonus, brands, brandId],
   );
   // Variaveis do modelo sem valor: a mensagem sairia com buraco ou com "{link}" literal.
@@ -393,6 +395,8 @@ function CampaignWizard({ initialTemps, defaultBrand, onClose }: { initialTemps:
             </div>
             <p className="mt-1 text-[11px] text-muted">{t("controlHint", { send: num(size - control, locale, chinese), hold: num(control, locale, chinese) })}</p>
           </div>
+
+          <ForecastPanel brandId={brandId} filters={{ temperature: temps, ...(source ? { source } : {}) }} controlPct={controlPct} bonusId={bonusId || null} channel={multi.channels.includes("sms" as never) ? "sms" : undefined} />
 
           <div className="grid gap-3 sm:grid-cols-2">
             <Field label={t("template")}>

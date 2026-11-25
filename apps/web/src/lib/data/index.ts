@@ -16,4 +16,7 @@ export * from "./onboarding";
 export * from "./profit";
 export * from "./uplift";
 export * from "./ai";
+export * from "./pocket";
 export * from "./liquidity";
+export * from "./games";
+export * from "./forecast";

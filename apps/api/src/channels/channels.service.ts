@@ -518,7 +518,8 @@ export class ChannelsService {
     const brand = await one(tx, sql`select name from brands where id = ${input.brandId}`);
     const brandName = String(brand?.name ?? "");
     const msgId = (await one(tx, sql`select gen_random_uuid() as id`))!.id as string;
-    const vars = await playerVariables(tx, p, input.bonusId ?? null, now);
+    const wantGame = [...Object.values(input.body ?? {}), ...Object.values(input.subject ?? {}), ...(input.emailTemplateId ? ["{jogo_recomendado}"] : [])];
+    const vars = await playerVariables(tx, p, input.bonusId ?? null, now, wantGame);
     if (input.linkUrl) {
       const link = await this.links.create(tx, {
         tenantId: input.tenantId, brandId: input.brandId, target: input.linkUrl, playerId: p.id, campaignId: input.campaignId ?? null, runId: input.runId ?? null, channelMessageId: msgId,
@@ -785,6 +786,11 @@ export class ChannelsService {
   async siteConfig(tenantId: string, brandId: string) {
     const cfg = await this.db.withTenant(tenantId, (tx) => this.loadCfg(tx, brandId));
     return { vapidPublicKey: cfg.push.enabled ? (await this.vapid()).publicKey : null, push: { enabled: !!cfg.push.enabled }, popup: { enabled: !!cfg.popup.enabled } };
+  }
+
+  /** Resolve o jogador do token do site (para o endpoint de jogos recomendados). */
+  async siteResolvePlayer(a: { tenantId: string; brandId: string; tokenVersion?: number }, externalId: string): Promise<string> {
+    return this.db.withTenant(a.tenantId, async (tx) => (await this.sitePlayer(tx, a.brandId, externalId, a.tokenVersion)).id as string);
   }
 
   private async sitePlayer(tx: Tx, brandId: string, externalId: string, tokenVersion = 0): Promise<Row> {

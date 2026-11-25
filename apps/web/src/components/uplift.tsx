@@ -3,8 +3,10 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useTranslations } from "next-intl";
 import { useEffect, useState, type ReactNode } from "react";
-import { upliftApi, type FrCompare, type ProofItem, type ProofState, type SegmentClass, type UpliftSettings } from "@/lib/data";
-import { Empty, Skeleton, Toggle } from "./ui";
+import { useSearchParams } from "next/navigation";
+import { gamesApi, upliftApi, type CopyLink, type CopyTarget, type FrCompare, type ProofItem, type ProofState, type SegmentClass, type UpliftSettings } from "@/lib/data";
+import { Empty, Modal, Skeleton, Toggle } from "./ui";
+import { useApp } from "./providers";
 import { Field, Pill, QueryError, Stat } from "./p2";
 import { useErrText, useFmt, useHas } from "./money-common";
 import { cn } from "@/lib/cn";
@@ -72,10 +74,19 @@ export function ProofView({ brandId }: { brandId?: string }) {
   const qc = useQueryClient();
   const manage = useHas()("profit.manage");
   const [notice, setNotice] = useState<string | null>(null);
+  const [copying, setCopying] = useState<ProofItem | null>(null);
+  const copies = useQuery({ queryKey: ["uplift-copies"], queryFn: () => gamesApi.copies() });
   const q = useQuery({ queryKey: ["uplift-proof", brandId], queryFn: () => upliftApi.proof(brandId) });
   const log = useQuery({ queryKey: ["uplift-log"], queryFn: () => upliftApi.log() });
   const refresh = () => qc.invalidateQueries({ predicate: (x) => String(x.queryKey[0]).startsWith("uplift-") });
   const fail = (e: unknown) => setNotice(err(e));
+  // Vindo da fila de dinheiro (?copy=<automationId>): abre direto o "levar para outras casas".
+  const copyParam = useSearchParams().get("copy");
+  useEffect(() => {
+    if (!copyParam || !manage || !q.data) return;
+    const it = q.data.items.find((x) => x.automationId === copyParam && x.state === "provado_lucro");
+    if (it) setCopying(it);
+  }, [copyParam, manage, q.data]);
   const run = useMutation({ mutationFn: () => upliftApi.run(), onSuccess: refresh, onError: fail });
   const ctl = useMutation({ mutationFn: (v: { id: string; autoPause?: boolean | null; controlPct?: number | null }) => upliftApi.controls(v.id, { autoPause: v.autoPause, controlPct: v.controlPct }), onSuccess: refresh, onError: fail });
   const realloc = useMutation({ mutationFn: (id: string) => upliftApi.reallocate(id), onSuccess: refresh, onError: fail });
@@ -111,7 +122,9 @@ export function ProofView({ brandId }: { brandId?: string }) {
                   </div>
                 )}
               </Td>
-              <Td><Pill tone={STATE_TONE[i.state]}>{t(`state.${i.state}`)}</Pill>{i.belowMinReturn && <div className="mt-1 text-[10px] text-yellow-300">{t("proof.belowMin")}</div>}</Td>
+              <Td><Pill tone={STATE_TONE[i.state]}>{t(`state.${i.state}`)}</Pill>
+                {i.state === "provado_lucro" && manage && <div><button className="mt-1 text-[11px] text-accent hover:underline" data-tour="proof-copy" onClick={() => setCopying(i)}>{t("copy.button")}</button></div>}
+                {i.belowMinReturn && <div className="mt-1 text-[10px] text-yellow-300">{t("proof.belowMin")}</div>}</Td>
               <Td>{i.nTreated} / {i.nControl}<div className="text-[10px] text-muted">{t("proof.days", { n: i.daysObserved })}</div></Td>
               <Td className="font-mono text-xs">{ci(i)}</Td>
               <Td className={cn(i.incrementalTotal < 0 ? "text-red-300" : "text-emerald-300")}>{fmt.money(i.incrementalTotal)}</Td>
@@ -126,6 +139,8 @@ export function ProofView({ brandId }: { brandId?: string }) {
           ))}
         </Table>
       )}
+      {!!copies.data?.items.length && <CopiesList items={copies.data.items} />}
+      {copying && <CopyModal item={copying} onClose={() => setCopying(null)} onDone={() => qc.invalidateQueries({ queryKey: ["uplift-copies"] })} />}
       <UpliftSettingsPanel settings={S} />
       <div className="card p-4" data-tour="proof-log">
         <div className="mb-2 font-display text-lg">{t("log.title")}</div>
@@ -240,5 +255,85 @@ export function FreeRoundsFields({ value, onChange }: { value: { gameId: string;
         </div>
       )}
     </div>
+  );
+}
+
+// ------------------------------------------------------------------ levar automacao provada para outras casas
+function CopiesList({ items }: { items: CopyLink[] }) {
+  const t = useTranslations("uplift.copy");
+  const ts = useTranslations("uplift");
+  return (
+    <div className="space-y-2" data-tour="proof-copies">
+      <h3 className="font-display text-xl">{t("listTitle")}</h3>
+      <p className="text-xs text-muted">{t("listHint")}</p>
+      <Table min={820} head={[t("origin"), t("copyCol"), t("copyStatus"), ts("proof.state"), ts("proof.arms"), t("review")]}>
+        {items.slice(0, 50).map((c) => (
+          <tr key={c.id}>
+            <Td right={false}>{c.originName}<div className="text-[11px] text-muted">{c.originBrandName}</div></Td>
+            <Td>{c.copyName}<div className="text-[11px] text-muted">{c.copyBrandName}</div></Td>
+            <Td>{c.status}</Td>
+            <Td><Pill tone={STATE_TONE[c.proofState as ProofState] ?? "gray"}>{ts(`state.${c.proofState as ProofState}`)}</Pill></Td>
+            <Td>{c.nTreated} / {c.nControl}</Td>
+            <Td>{c.reviewFlags.length ? <Pill tone="yellow">{t("flags", { n: c.reviewFlags.length })}</Pill> : "—"}</Td>
+          </tr>
+        ))}
+      </Table>
+    </div>
+  );
+}
+
+function CopyModal({ item, onClose, onDone }: { item: ProofItem; onClose: () => void; onDone: () => void }) {
+  const t = useTranslations("uplift.copy");
+  const err = useErrText();
+  const { brands } = useApp();
+  const dests = brands.filter((b) => b.id !== item.brandId);
+  const [sel, setSel] = useState<string[]>([]);
+  const [targets, setTargets] = useState<CopyTarget[] | null>(null);
+  const [done, setDone] = useState<CopyTarget[] | null>(null);
+  const [msg, setMsg] = useState<string | null>(null);
+  const prev = useMutation({ mutationFn: () => gamesApi.copyPreview(item.automationId, sel), onSuccess: (r) => { setTargets(r.targets); setMsg(null); }, onError: (e) => setMsg(err(e)) });
+  const go = useMutation({ mutationFn: () => gamesApi.copy(item.automationId, sel), onSuccess: (r) => { setDone(r.results); onDone(); }, onError: (e) => setMsg(err(e)) });
+  const toggle = (id: string) => { setTargets(null); setSel((s) => (s.includes(id) ? s.filter((x) => x !== id) : [...s, id])); };
+  return (
+    <Modal open onClose={onClose} wide title={t("title", { name: item.name })}>
+      <div className="space-y-4" data-tour="proof-copy-modal">
+        <p className="text-xs text-muted">{t("hint")}</p>
+        {!done && (
+          <div className="flex flex-wrap gap-2">
+            {dests.map((b) => (
+              <label key={b.id} className={cn("flex cursor-pointer items-center gap-2 rounded-lg border px-3 py-2 text-sm", sel.includes(b.id) ? "border-accent bg-accent/10" : "border-line/60")}>
+                <input type="checkbox" checked={sel.includes(b.id)} onChange={() => toggle(b.id)} />
+                {b.name} <span className="text-xs text-muted">{b.settings.countries?.[0] ?? ""} · {b.settings.currency} · {b.settings.defaultLocale}</span>
+              </label>
+            ))}
+            {!dests.length && <div className="text-sm text-muted">{t("noBrands")}</div>}
+          </div>
+        )}
+        {targets && !done && targets.map((x) => (
+          <div key={x.brandId} className="card space-y-1 p-3 text-sm">
+            <div className="font-medium">{x.brandName ?? x.brandId} {x.ok ? <Pill tone="green">{t("ready")}</Pill> : <Pill tone="red">{t("blocked")}</Pill>}</div>
+            {x.error && <div className="text-xs text-red-300">{x.error}</div>}
+            {x.blockers?.map((b) => <div key={b} className="text-xs text-red-300">{b}</div>)}
+            {x.language?.map((l, k) => <div key={k} className="text-xs">{t("language", { from: l.from, to: l.to, n: l.texts })}: <b>{t(`mode.${l.mode}`)}</b></div>)}
+            {x.currency && x.currency.from !== x.currency.to && <div className="text-xs">{t("currency", { from: x.currency.from, to: x.currency.to, rate: x.currency.rate ?? "?" })}</div>}
+            {x.bonuses?.map((b) => (
+              <div key={b.sourceBonusId} className="text-xs">{t("bonus", { name: b.name, from: b.fromAmount ? `${b.fromAmount} ${b.fromCurrency}` : "—", to: b.toAmount ? `${b.toAmount} ${b.toCurrency}` : "—" })}{b.capped && <span className="ml-1 text-yellow-300">{t("capped", { cap: b.cap ?? "" })}</span>}</div>
+            ))}
+            {x.localRules && <div className="text-xs text-muted">{t("local", { start: x.localRules.quietHours.start, end: x.localRules.quietHours.end, tz: x.localRules.timezone, ch: x.localRules.enabledChannels.join(", ") })}</div>}
+            {!!x.flags?.length && <div className="text-xs text-yellow-300">{t("flags", { n: x.flags.length })}</div>}
+          </div>
+        ))}
+        {done && done.map((x) => (
+          <div key={x.brandId} className="card p-3 text-sm">{x.brandName ?? x.brandId}: {x.ok ? <Pill tone="green">{t("created")}</Pill> : <span className="text-red-300">{x.error}</span>}</div>
+        ))}
+        {msg && <div className="text-xs text-red-300">{msg}</div>}
+        <p className="text-xs text-yellow-300">{t("remeasure")}</p>
+        <div className="flex gap-3">
+          {!done && <button className="btn-ghost" disabled={!sel.length || prev.isPending} onClick={() => prev.mutate()}>{t("preview")}</button>}
+          {!done && <button className="btn-primary" disabled={!targets?.some((x) => x.ok) || go.isPending} onClick={() => go.mutate()}>{t("create")}</button>}
+          {done && <button className="btn-primary" onClick={onClose}>{t("close")}</button>}
+        </div>
+      </div>
+    </Modal>
   );
 }

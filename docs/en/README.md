@@ -8,6 +8,7 @@
 | [BM-BROADCAST.md](BM-BROADCAST.md) | The operator: broadcast on official WhatsApp via your own BM, with templates and cost estimate |
 | [FREE-CHANNELS.md](FREE-CHANNELS.md) | The operator: email, web push and pop-up (no per-message cost) |
 | [AI.md](AI.md) | The operator: AI agent with your own key |
+| [POCKET-BOSS.md](POCKET-BOSS.md) | Owner on the phone: Telegram/WhatsApp reports, alerts, approve by code, voice |
 | [SMS.md](SMS.md) | The operator: SMS with your own provider |
 | [SITE-SDK.md](SITE-SDK.md) | The brand's developer: site script, player token, web push and pop-up |
 

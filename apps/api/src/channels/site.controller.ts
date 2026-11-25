@@ -4,6 +4,7 @@ import { z } from "zod";
 import { Public } from "../auth/permissions.js";
 import { ApiException, parseBody } from "../common/http.js";
 import { ChannelsService } from "./channels.service.js";
+import { GamesService } from "../games/games.service.js";
 import { verifyPlayerToken } from "./site-token.js";
 
 const subscribeSchema = z.object({
@@ -19,7 +20,7 @@ const subscribeSchema = z.object({
  */
 @Controller("public/site")
 export class SiteController {
-  constructor(private readonly ch: ChannelsService) {}
+  constructor(private readonly ch: ChannelsService, private readonly games: GamesService) {}
 
   private async auth(req: Request, needPlayer: true): Promise<{ tenantId: string; brandId: string; externalId: string; tokenVersion: number }>;
   private async auth(req: Request, needPlayer: false): Promise<{ tenantId: string; brandId: string }>;
@@ -64,6 +65,15 @@ export class SiteController {
   async optOut(@Req() req: Request, @Body() body: unknown) {
     const a = await this.auth(req, true);
     return this.ch.siteOptOut(a, a.externalId, parseBody(z.object({ channel: z.enum(["email", "webpush", "popup"]) }), body).channel);
+  }
+
+  /** Vitrine/pop-up de jogos: ranking por afinidade do jogador logado, com RTP e selo "jogo do criador do CAIYUAN". Sem royalty/margem. */
+  @Public()
+  @Get("games/recommended")
+  async recommendedGames(@Req() req: Request) {
+    const a = await this.auth(req, true);
+    const limit = Math.min(10, Math.max(1, Number((req.query as Record<string, unknown>).limit) || 5));
+    return this.games.forSite(a.tenantId, a.brandId, await this.ch.siteResolvePlayer(a, a.externalId), limit);
   }
 
   /** Proxima mensagem de pop-up pendente do jogador logado (ou { message: null }). */

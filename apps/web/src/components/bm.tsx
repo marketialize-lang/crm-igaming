@@ -1,4 +1,5 @@
 "use client";
+import { ForecastPanel, DeliveredView } from "@/components/forecast";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useTranslations } from "next-intl";
 import { useEffect, useMemo, useState } from "react";
@@ -21,7 +22,7 @@ const CAMPAIGN_STATUSES = ["rascunho", "agendada", "enviando", "pausada", "concl
 const LANGS: BmLanguage[] = ["pt_BR", "en", "zh_CN"];
 const CATEGORIES: BmCategory[] = ["MARKETING", "UTILITY"];
 const SOURCES = ["", "influencer", "ad", "organic"] as const;
-const SAMPLE: Record<string, string> = { nome: "Ana", bonus: "100%", codigo_bonus: "BEMVINDO", valor_ultimo_deposito: "150", dias_sem_depositar: "9", link: "https://go.example/x7", link_code: "x7" };
+const SAMPLE: Record<string, string> = { nome: "Ana", bonus: "100%", codigo_bonus: "BEMVINDO", jogo_recomendado: "Fortune Tiger (RTP 96.8%)", valor_ultimo_deposito: "150", dias_sem_depositar: "9", link: "https://go.example/x7", link_code: "x7" };
 
 const errMsg = (e: unknown) => (e instanceof Error ? e.message : String(e));
 const cost = (n: number | null, currency: string | null) => (n === null ? "—" : `${currency ?? ""} ${n.toFixed(2)}`.trim());
@@ -952,6 +953,7 @@ export function BmCampaignModal({ defaultBrand, onClose }: { defaultBrand: strin
         <div className="space-y-3">
           <span className="label">{t("estimateTitle")}</span>
           {!est && <p className="rounded-xl border border-dashed border-line p-3 text-xs text-muted">{t("estimateRequired")}</p>}
+          {est && campaignId && <ForecastPanel brandId={brandId} automationId={campaignId} filters={{ temperature: temps, ...(source ? { source } : {}) }} controlPct={controlPct} bonusId={bonusId || null} channel="bm" />}
           {est && (
             <div className="space-y-3 rounded-2xl border border-accent/40 bg-accent/5 p-4 text-sm">
               <div className="font-display text-4xl leading-none text-accent">{cost(est.total, est.currency)}</div>

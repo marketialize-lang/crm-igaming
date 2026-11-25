@@ -248,6 +248,16 @@
     helpers.shown();
   }
 
+  /**
+   * Vitrine de jogos: ranking por afinidade do jogador logado, com RTP exibido e selo de jogo do criador do CAIYUAN.
+   * Devolve [{ gameId, name, provider, category, rtp, creatorGame, label }] (vazio se o jogador nao puder receber recomendacao).
+   * A casa desenha a vitrine/pop-up como quiser; o royalty nunca vem na resposta.
+   */
+  async function recommendedGames(limit) {
+    var r = await api("GET", "/games/recommended?limit=" + encodeURIComponent(String(limit || 5)));
+    return (r && r.games) || [];
+  }
+
   var CrmSite = {
     version: VERSION,
     init: init,
@@ -256,6 +266,7 @@
     unsubscribePush: unsubscribePush,
     optOut: optOut,
     checkPopup: checkPopup,
+    recommendedGames: recommendedGames,
     _internal: { urlBase64ToUint8Array: urlBase64ToUint8Array },
   };
   root.CrmSite = CrmSite;

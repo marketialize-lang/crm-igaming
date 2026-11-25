@@ -196,7 +196,7 @@ function EmailConfigCard({ brandId, cfg }: { brandId: string; cfg: ChannelsConfi
 }
 
 // ---------------------------------------------------------------- e-mail: modelos
-const SAMPLE = { nome: "Ana", bonus: "100%", codigo_bonus: "BEMVINDO", link: "https://go.example/x7", valor_ultimo_deposito: "R$ 150", dias_sem_depositar: "9", unsubscribe_url: "https://crm.example/e/u/…" };
+const SAMPLE = { nome: "Ana", bonus: "100%", codigo_bonus: "BEMVINDO", jogo_recomendado: "Fortune Tiger (RTP 96.8%)", link: "https://go.example/x7", valor_ultimo_deposito: "R$ 150", dias_sem_depositar: "9", unsubscribe_url: "https://crm.example/e/u/…" };
 type Draft = { id?: string; name: string; active: boolean; content: Record<TemplateLang, { subject: string; html: string; text: string }> };
 const blankDraft = (): Draft => ({ name: "", active: true, content: { "pt-BR": { subject: "", html: "", text: "" }, en: { subject: "", html: "", text: "" }, "zh-CN": { subject: "", html: "", text: "" } } });
 const fromTemplate = (x: EmailTemplate): Draft => {

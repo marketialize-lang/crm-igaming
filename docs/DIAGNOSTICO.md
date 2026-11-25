@@ -1,0 +1,37 @@
+# Diagnóstico gratuito (`pnpm diagnostico`)
+
+Roda **no servidor do operador**, sobre um export de 30 a 90 dias ou sobre o próprio banco do CAIYUAN, e gera um relatório HTML (e PDF, se houver Chromium/Chrome) em **pt-BR, en e zh-CN**. **Nada sai do servidor**: o código não usa rede.
+
+```bash
+pnpm diagnostico --in ./meu-export --lang all --out ./relatorio       # export em arquivos
+pnpm diagnostico --db --tenant <uuid> --days 60                       # banco do CAIYUAN (somente leitura)
+pnpm diagnostico --in ./meu-export --check                            # só valida layout e dados pessoais
+pnpm diagnostico --in docs/exemplos/diagnostico                       # export de exemplo (gerado pelo simulador)
+```
+
+Opções: `--lang pt|en|zh|all`, `--pdf`, `--currency`, `--migrate 10,25,50` (% migrado para jogos sem royalty), `--sla 24`, `--pilot-days 30`, `--holdout 10`, `--fee 15`.
+
+## Dados pessoais: rejeitados
+O export é **pseudonimizado**: `player_id` é um hash/UUID, nunca telefone, e-mail, nome ou documento. Se algum arquivo tiver coluna de telefone, e-mail, nome, CPF/documento, endereço ou IP, ou célula com cara de e-mail, telefone ou CPF, o comando **recusa** (código de saída 2), lista o problema nos 3 idiomas e **não grava nada**.
+
+## Layout (CSV UTF-8 com cabeçalho; `,` `;` ou tab; ou um JSON único com as mesmas chaves)
+| Arquivo | Colunas (obrigatórias em **negrito**) |
+|---|---|
+| `players.csv` | **player_id**, registered_at, country, source |
+| `deposits.csv` (obrigatório) | **player_id**, **at**, **amount**, currency, status (`confirmado`\|`pendente`\|`falhou`), method |
+| `withdrawals.csv` | **player_id**, **requested_at**, **amount**, status (`solicitado`\|`pago`\|`recusado`\|`cancelado`), paid_at, method |
+| `bonuses.csv` | **player_id**, **at**, **amount**, kind, campaign |
+| `bets.csv` (por jogo/provedor) | **game_id**, **stake**, **payout**, player_id, date, provider, bets_count |
+| `costs.csv` | **type**, **key**, **value** |
+
+Datas em ISO 8601; valores com ponto decimal, todos na mesma moeda. `costs.csv` aceita `royalty_pct` (key = provedor), `creator_provider` (key = provedor sem royalty), `payment_fee_pct` e `tax_pct` (key `*`), `channel_balance` (key = método/canal, valor = saldo), `sla_hours` e `license_cost_month` (key `*`). Sem `bets.csv` ou `costs.csv` o relatório omite as seções que dependem deles e avisa.
+
+## O que o relatório calcula
+1. **Dinheiro em risco**: ticket médio × depósitos esperados em 30 dias × fator de risco (0 no ritmo do jogador, 1 com 3× o intervalo), limitado ao que o jogador depositou no período; baleias = top 5%.
+2. **Bônus que provavelmente foi para quem depositaria igual**: o depósito seguinte caiu dentro de 1,25× o ritmo anterior do próprio jogador. **É indício, não prova: a prova exige holdout.**
+3. **Jogadores que dão prejuízo**: GGR − bônus − royalty − taxas − imposto por jogador.
+4. **Royalty** por provedor e ganho se X% do GGR migrar para jogos sem royalty.
+5. **Liquidez de saque**: média e pico diário, pendentes, tempo de pagamento, cobertura do saldo por canal.
+6. **Decisão combinada**: proposta (editável) de piloto pago com grupo de controle: duração, holdout (10% + 5% global), faixa conservadora, cobrança só sobre o lucro incremental **provado**.
+
+O export de exemplo `docs/exemplos/diagnostico/` foi gerado com `node apps/simulator/dist/cli.js --players 400 --seed-days 45 --seed 20260101 --export-diagnostico docs/exemplos/diagnostico`.

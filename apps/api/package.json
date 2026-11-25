@@ -13,7 +13,8 @@
     "test": "tsc -p tsconfig.json && node --test --test-concurrency=1 \"dist/test/**/*.test.js\"",
     "start:worker": "node --env-file-if-exists=../../.env dist/src/worker.js",
     "dev:worker": "tsc -p tsconfig.json && node --env-file-if-exists=../../.env --watch dist/src/worker.js",
-    "dev:split": "tsc -p tsconfig.json && concurrently -k -n tsc,api,worker \"tsc -p tsconfig.json -w --preserveWatchOutput\" \"RUN_WORKERS=0 node --env-file-if-exists=../../.env --watch dist/src/main.js\" \"node --env-file-if-exists=../../.env --watch dist/src/worker.js\""
+    "dev:split": "tsc -p tsconfig.json && concurrently -k -n tsc,api,worker \"tsc -p tsconfig.json -w --preserveWatchOutput\" \"RUN_WORKERS=0 node --env-file-if-exists=../../.env --watch dist/src/main.js\" \"node --env-file-if-exists=../../.env --watch dist/src/worker.js\"",
+    "diagnostico": "tsc -p tsconfig.json && node dist/src/scripts/diagnostico.js"
   },
   "dependencies": {
     "@crm/commission": "workspace:*",

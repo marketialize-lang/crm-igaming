@@ -287,6 +287,7 @@ const HELP_BY_TAB: Record<Tab, string> = { brand: "temperature-board", pixel: "m
 export default function SettingsPage() {
   const t = useTranslations("settings");
   const tai = useTranslations("ai.settings");
+  const tpk = useTranslations("pocket");
   const [tab, setTab] = useState<Tab>("brand");
   useEffect(() => {
     const q = new URLSearchParams(window.location.search).get("tab");
@@ -310,6 +311,9 @@ export default function SettingsPage() {
         ))}
         <Link href="/settings/ai" data-tour="settings-tab-ai" className="rounded-lg px-4 py-1.5 text-sm text-muted hover:text-white">
           {tai("tab")}
+        </Link>
+        <Link href="/settings/pocket" data-tour="settings-tab-pocket" className="rounded-lg px-4 py-1.5 text-sm text-muted hover:text-white">
+          {tpk("tab")}
         </Link>
       </div>
       <HelpButton tutorial={HELP_BY_TAB[tab]} />

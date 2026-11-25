@@ -2,6 +2,7 @@
 import { useTranslations } from "next-intl";
 import { PageTitle } from "@/components/ui";
 import { useBrandFilter } from "@/components/p2";
+import { DeliveredView } from "@/components/forecast";
 import { ProofView } from "@/components/uplift";
 
 export default function ProfitProofPage() {
@@ -11,6 +12,7 @@ export default function ProfitProofPage() {
     <div>
       <PageTitle title={t("proof.titleA")} accent={t("proof.titleB")} subtitle={t("proof.subtitle")} />
       <ProofView brandId={brandId} />
+      <DeliveredView brandId={brandId ?? ""} />
     </div>
   );
 }

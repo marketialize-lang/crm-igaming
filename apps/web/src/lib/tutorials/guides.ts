@@ -1088,6 +1088,7 @@ export const GUIDES: Record<string, Record<GuideLocale, Guide>> = {
         "Acompanhe a tabela: lucro incremental por jogador com intervalo, custo de bônus e retorno.",
         "Se uma automação for pausada pelo piloto, veja o registro e use Desfazer para reativar.",
         "Em campanhas com variantes de oferta, o piloto realoca o tráfego todo dia (Thompson sampling) mantendo exploração mínima de 5%.",
+        "Quando uma automação estiver com \"provado lucro\", use \"Levar para outras casas\": escolha as casas, veja a prévia (idioma, moeda do bônus, teto da casa, canais) e crie os rascunhos. Cada cópia mede de novo, com holdout próprio.",
       ],
       tips: [
         "O controle global nunca recebe bônus automático e é fixo por jogador.",
@@ -1104,6 +1105,7 @@ export const GUIDES: Record<string, Record<GuideLocale, Guide>> = {
         "Read the table: incremental profit per player with interval, bonus cost and return.",
         "If the autopilot pauses an automation, check the log and use Undo to reactivate it.",
         "In campaigns with offer variants, the autopilot reallocates traffic daily (Thompson sampling) keeping at least 5% exploration.",
+        "When an automation is \"profit proven\", use \"Take to other brands\": pick the brands, check the preview (language, bonus currency, brand cap, channels) and create the drafts. Each copy is measured again with its own holdout.",
       ],
       tips: [
         "The global holdout never receives automatic bonuses and is fixed per player.",
@@ -1120,11 +1122,66 @@ export const GUIDES: Record<string, Record<GuideLocale, Guide>> = {
         "查看表格：每位玩家的增量利润及区间、红利成本和回报。",
         "若自动驾驶暂停了某个自动化，查看记录并用「撤销」重新启用。",
         "对有优惠变体的活动，自动驾驶每天重新分配流量（汤普森采样），并保持至少 5% 探索。",
+        "当某个自动化达到「已证明盈利」时,点击「复制到其他站点」:选择站点,查看预览(语言、红利币种、站点上限、渠道)并创建草稿。每个副本使用自己的对照组重新测量。",
       ],
       tips: [
         "全局对照组永不接收自动红利，且按玩家固定。",
         "在任何模型之前，负责任博彩会拦截自我排除、伤害风险和因亏损触发的玩家。",
         "撤销后，自动驾驶 14 天内不会再次暂停同一自动化。",
+      ],
+    },
+  },
+
+  "profit-by-game": {
+    "pt-BR": {
+      why: "Nem todo jogo deixa o mesmo lucro: o royalty muda por provedor. Lucro por jogo mostra, por jogo e provedor, quanto foi apostado, o GGR, o royalty, o lucro real e o RTP configurado, com o selo \"Jogo do criador do CAIYUAN\".",
+      how: "Abra Lucro por jogo no menu. Em cada casa você liga ou desliga \"Priorizar jogos sem royalty\" e ajusta a tolerância de RTP (padrão 0,5 p.p.). A recomendação de jogo para o jogador usa a afinidade (jogos, provedor, categoria, popularidade); a margem só desempata entre jogos de RTP equivalente.",
+      steps: [
+        "Cadastre os jogos, o RTP e a categoria em Configurações > Custos, e envie o by_game no resumo diário.",
+        "Em Lucro por jogo, leia as tabelas de provedores e jogos (stake, GGR, royalty, lucro real, RTP).",
+        "Ligue \"Priorizar jogos sem royalty\" na casa que quiser; desligado, só a afinidade do jogador decide.",
+        "Use {jogo_recomendado} em mensagens, réguas e campanhas: o texto sai com o RTP, por exemplo \"Fortune Tiger (RTP 96.8%)\".",
+        "No site, o site-sdk traz o ranking pelo endpoint public/site/games/recommended para a vitrine ou o pop-up.",
+        "Siga o link para o Lucro real e simule quanto ganha migrando X% para jogos sem royalty.",
+      ],
+      tips: [
+        "Regra dura: a margem nunca coloca na frente um jogo com RTP menor que o de uma alternativa equivalente.",
+        "Quem está autoexcluído, é menor de idade ou está com trava de risco não recebe recomendação.",
+        "O jogador vê o RTP e o selo do jogo do criador; o royalty nunca aparece para ele.",
+      ],
+    },
+    en: {
+      why: "Not every game leaves the same profit: royalty changes by provider. Profit by game shows, per game and provider, the stake, GGR, royalty, real profit and configured RTP, with the \"CAIYUAN creator game\" badge.",
+      how: "Open Profit by game in the menu. Per brand you switch \"Prioritize royalty-free games\" on or off and set the RTP tolerance (default 0.5 p.p.). The game recommendation for a player uses affinity (games, provider, category, popularity); margin only breaks ties between games with equivalent RTP.",
+      steps: [
+        "Register games, RTP and category under Settings > Costs, and send by_game in the daily summary.",
+        "In Profit by game, read the provider and game tables (stake, GGR, royalty, real profit, RTP).",
+        "Turn on \"Prioritize royalty-free games\" for the brands you want; when off, only the player's affinity decides.",
+        "Use {jogo_recomendado} in messages, flows and campaigns: the text comes out with the RTP, e.g. \"Fortune Tiger (RTP 96.8%)\".",
+        "On the site, the site-sdk gets the ranking from public/site/games/recommended for the showcase or pop-up.",
+        "Follow the link to Real profit and simulate the gain from moving X% to royalty-free games.",
+      ],
+      tips: [
+        "Hard rule: margin never puts a game ahead of an equivalent alternative with higher RTP.",
+        "Self-excluded players, minors and players under a risk lock get no recommendation.",
+        "The player sees the RTP and the creator-game badge; royalty is never shown to them.",
+      ],
+    },
+    "zh-CN": {
+      why: "并非每个游戏利润相同:版税因服务商而异。「按游戏利润」按游戏和服务商显示投注额、GGR、版税、真实利润和已配置的 RTP,并带有「CAIYUAN 创始人游戏」标识。",
+      how: "在菜单中打开「按游戏利润」。按站点开关「优先零版税游戏」并设置 RTP 容差(默认 0.5 个百分点)。给会员的游戏推荐按偏好(游戏、服务商、类别、热度)排序;利润率只在 RTP 相当的游戏之间作为平局依据。",
+      steps: [
+        "在「设置 > 成本」中登记游戏、RTP 和类别,并在每日汇总中发送 by_game。",
+        "在「按游戏利润」中查看服务商和游戏表(投注额、GGR、版税、真实利润、RTP)。",
+        "为所需站点开启「优先零版税游戏」;关闭时只按会员偏好排序。",
+        "在消息、自动化流程和活动中使用 {jogo_recomendado}:文案会带上 RTP,例如「Fortune Tiger (RTP 96.8%)」。",
+        "在站点上,site-sdk 通过 public/site/games/recommended 获取排序,用于橱窗或弹窗。",
+        "点击链接进入「真实利润」,模拟转移 X% 到零版税游戏能多赚多少。",
+      ],
+      tips: [
+        "硬规则:利润率绝不会把 RTP 更低的游戏排在 RTP 相当的更高者前面。",
+        "已自我排除、未成年或处于风险锁定的会员不会收到推荐。",
+        "会员能看到 RTP 和创始人游戏标识;版税绝不会向其显示。",
       ],
     },
   },
@@ -1251,6 +1308,232 @@ export const GUIDES: Record<string, Record<GuideLocale, Guide>> = {
         "再充值指标对比按时与超时到账的会员:仅为描述性对比,不证明因果。",
         "多个通道同时跌破警戒线时,用建议分流查看哪个通道还有余量。",
       ],
+    },
+  },
+  "money-queue": {
+    "pt-BR": {
+      "why": "Você não precisa caçar o que fazer. A fila lista as ações que mais valem dinheiro, com faixa de valor esperado, ordenadas por valor × confiança.",
+      "how": "Abra Fila de dinheiro no menu. Cada linha tem o valor esperado e um botão: Executar (aplica na hora) ou Abrir preenchido (leva à tela certa). Sempre há confirmação e log.",
+      "steps": [
+        "Informe o custo da licença em Custo da licença e premissas para ver o 'se pagou N vezes'.",
+        "Ajuste as porcentagens das heurísticas (baleias, saque travado, migração para jogos sem royalty).",
+        "Confirme a ação; o log mostra quem fez e quando."
+      ],
+      "tips": [
+        "Valor provado por holdout pesa mais que previsão e heurística.",
+        "Se a ação sumir antes de confirmar, a fila foi atualizada: reabra."
+      ]
+    },
+    "en": {
+      "why": "You do not have to hunt for what to do. The queue lists the actions worth the most money, with an expected-value range, ranked by value × confidence.",
+      "how": "Open Money queue in the menu. Each row has its expected value and a button: Run (applies now) or Open pre-filled (takes you to the right screen). There is always a confirmation and a log.",
+      "steps": [
+        "Enter the licence cost under Licence cost and assumptions to see 'paid for itself N times'.",
+        "Adjust the heuristic percentages (whales, stalled withdrawals, moving to royalty-free games).",
+        "Confirm the action; the log shows who did it and when."
+      ],
+      "tips": [
+        "Value proven by holdout weighs more than forecasts and heuristics.",
+        "If an action disappears before you confirm, the queue was refreshed: reopen it."
+      ]
+    },
+    "zh-CN": {
+      "why": "您无需自己找该做什么。队列按预期价值 × 置信度列出最值钱的行动,并给出价值区间。",
+      "how": "在菜单中打开「资金行动队列」。每行都有预期价值和按钮:执行(立即生效)或打开(跳转到已预填的页面)。始终有确认和日志。",
+      "steps": [
+        "在「许可证成本与假设」中填写许可证成本,即可看到「已回本 N 倍」。",
+        "调整经验规则的百分比(大户、提款卡住、迁移到免版税游戏)。",
+        "确认操作;日志会显示谁在何时操作。"
+      ],
+      "tips": [
+        "holdout 已证明的价值权重高于预测和经验规则。",
+        "若确认前行动消失,说明队列已刷新,请重新打开。"
+      ]
+    }
+  },
+  "profit-simulator": {
+    "pt-BR": {
+      "why": "Enviar sem saber o resultado custa caro. O simulador mostra a faixa de lucro real incremental (p10 a p90) antes do disparo, com base no histórico da sua casa.",
+      "how": "No assistente de campanha, no disparo BM e no editor de régua, clique em Simular lucro. Autoexcluídos e risco de dano ficam fora antes da conta.",
+      "steps": [
+        "Veja público, retornos, depósitos, custo do bônus (rodadas grátis com RTP e taxa do provedor) e custo das mensagens.",
+        "Sem histórico suficiente aparece 'estimativa fraca' e vale um prior conservador, ajustável na Fila de dinheiro.",
+        "Salve como prometido; depois do envio, Prova de lucro mostra prometido x entregue."
+      ],
+      "tips": [
+        "Use controle maior para a previsão melhorar mais rápido.",
+        "A faixa cobre 80% dos cenários; a prova final vem do holdout."
+      ]
+    },
+    "en": {
+      "why": "Sending blind is expensive. The simulator shows the incremental real-profit range (p10 to p90) before sending, based on your house's own history.",
+      "how": "In the campaign wizard, the BM send and the journey editor, click Simulate profit. Self-excluded and harm-risk players are removed before the calculation.",
+      "steps": [
+        "See audience, returners, deposits, bonus cost (free rounds with RTP and provider fee) and message cost.",
+        "Without enough history it shows 'weak estimate' and uses a conservative prior, adjustable in the Money queue.",
+        "Save it as promised; after sending, Profit proof shows promised vs delivered."
+      ],
+      "tips": [
+        "Use a larger control group to improve the forecast faster.",
+        "The range covers 80% of scenarios; the final proof comes from the holdout."
+      ]
+    },
+    "zh-CN": {
+      "why": "盲目发送代价高昂。模拟器基于您自己站点的历史,在发送前给出增量真实利润区间(p10 至 p90)。",
+      "how": "在活动向导、BM 发送和流程编辑器中点击「模拟利润」。自我排除和有伤害风险的会员在计算前先被剔除。",
+      "steps": [
+        "查看人群、回流、充值、红利成本(免费轮次含 RTP 与供应商费用)和消息成本。",
+        "历史不足时显示「弱估计」,并使用保守先验,可在「资金行动队列」中调整。",
+        "保存为承诺值;发送后在「利润证明」中查看承诺与实际对比。"
+      ],
+      "tips": [
+        "使用更大的对照组可更快提升预测。",
+        "区间涵盖 80% 的情形;最终证明来自 holdout。"
+      ]
+    }
+  },
+  "hr-employees": {
+    "pt-BR": {
+      why: "Reúne o cadastro da equipe, o ponto, o espelho do mês e a folha em um lugar só, com as regras que VOCÊ define. O sistema não traz lei trabalhista de nenhum país: confirme tudo com seu contador.",
+      how: "Configure as regras em Configurações de RH, cadastre os funcionários e as escalas, acompanhe o ponto durante o mês e, no fim, calcule e feche a folha.",
+      steps: [
+        "Em Configurações de RH, defina tolerâncias, adicional noturno, multiplicador das extras e se as extras vão para a folha ou para o banco de horas.",
+        "Cadastre os encargos e impostos do seu país como % ou valor fixo (Configurações de RH > Encargos).",
+        "Crie as escalas (turnos que viram o dia são aceitos) e cadastre cada funcionário, com moeda, salário e escala.",
+        "Quem tem login bate o ponto na aba Ponto; quem não tem usa a página com matrícula + PIN (link nas Configurações de RH).",
+        "Ajustes de ponto são feitos pelo gestor, com justificativa; o registro original nunca é apagado.",
+        "Em Folha, escolha a competência, lance bônus ou adiantamentos, clique em Calcular, confira e feche. Reabrir exige motivo e fica na auditoria.",
+      ],
+      tips: [
+        "Folha fechada é imutável: para corrigir, reabra com justificativa.",
+        "A comissão (提成) entra sozinha na folha do funcionário vinculado a um usuário do sistema.",
+        "O holerite abre em HTML pronto para imprimir ou salvar como PDF, em português, inglês ou chinês.",
+      ],
+    },
+    "en": {
+      why: "Keeps your team records, time clock, monthly timesheet and payroll in one place, using rules YOU define. The system embeds no country's labor law: confirm everything with your accountant.",
+      how: "Set the rules under HR settings, register employees and schedules, follow the time clock through the month and finally calculate and close payroll.",
+      steps: [
+        "Under HR settings, define tolerances, night differential, overtime multiplier and whether overtime goes to payroll or to the time bank.",
+        "Register your country's charges and taxes as a % or fixed amount (HR settings > Charges).",
+        "Create schedules (overnight shifts are supported) and register each employee with currency, salary and schedule.",
+        "People with a login clock in on the Time clock tab; others use the ID + PIN page (link in HR settings).",
+        "Punch adjustments are made by a manager with a reason; the original record is never deleted.",
+        "In Payroll, pick the period, add bonuses or advances, click Calculate, review and close. Reopening requires a reason and is audited.",
+      ],
+      tips: [
+        "A closed payroll is immutable: to fix it, reopen with a reason.",
+        "Commission (提成) flows into the payroll of the employee linked to a system user.",
+        "The payslip opens as HTML ready to print or save as PDF, in Portuguese, English or Chinese.",
+      ],
+    },
+    "zh-CN": {
+      why: "把员工档案、打卡、月度考勤表和工资放在一处,规则全部由您自己设置。系统不内置任何国家的劳动法规:请与您的会计师确认。",
+      how: "先在「人事设置」里配置规则,登记员工和排班,月中查看打卡,月底计算并结账。",
+      steps: [
+        "在「人事设置」中设定容忍时间、夜班津贴、加班倍数,以及加班计入工资还是调休。",
+        "把您所在国家的费用与税款按百分比或固定金额登记(人事设置 > 费用与税款)。",
+        "创建排班(支持跨天夜班),并登记每位员工的币种、工资和排班。",
+        "有账号的员工在「打卡」页打卡;没有账号的使用工号+PIN页面(链接在人事设置中)。",
+        "打卡调整由主管填写理由后进行,原始记录永不删除。",
+        "在「工资」中选择月份,添加奖金或预支,点击计算,核对后结账。重新打开须填写原因并留痕。",
+      ],
+      tips: [
+        "已结账的工资不可修改:如需更正,请填写原因后重新打开。",
+        "提成会自动计入已关联系统用户的员工工资。",
+        "工资条为可打印/另存为PDF的HTML,支持葡语、英语、中文。",
+      ],
+    },
+  },
+  "pocket-boss": {
+    "pt-BR": {
+      why: "Você acompanha o negócio e age mesmo longe do computador: o 日报, os alertas e as melhores ações da fila chegam no seu Telegram ou WhatsApp.",
+      how: "O dono configura o canal (bot do Telegram ou número da BM), cada gestor vincula o próprio celular com um código de 6 dígitos e escolhe horário, idioma e alertas.",
+      steps: [
+        "Em Configurações > Chefe no bolso, cole o token do bot do Telegram (ou os dados da BM do WhatsApp) e salve.",
+        "Clique em Vincular, e envie o código de 6 dígitos ao bot/número.",
+        "Escolha o horário do 日报, o idioma e quais alertas quer receber.",
+        "Envie hoje, ontem, alertas, fila ou saque. Em fila, cada ação executável vem com um código: aprovar CODIGO ou recusar CODIGO.",
+        "Opcional: configure um serviço de voz (ex.: Kokoro local) para receber respostas em áudio.",
+      ],
+      tips: [
+        "O código de aprovação vale 15 minutos e só funciona uma vez.",
+        "No WhatsApp, fora da janela de 24h só o modelo aprovado é enviado; o texto chega quando você responder.",
+        "As mensagens nunca trazem nome, telefone ou e-mail de jogador.",
+      ],
+    },
+    en: {
+      why: "Keep an eye on the business and act even away from the computer: the daily report, alerts and the best queue actions arrive on your Telegram or WhatsApp.",
+      how: "The owner sets up the channel (Telegram bot or BM number); each manager links their own phone with a 6-digit code and picks time, language and alerts.",
+      steps: [
+        "Under Settings > Pocket boss, paste the Telegram bot token (or the WhatsApp BM details) and save.",
+        "Click Link, then send the 6-digit code to the bot/number.",
+        "Pick the report time, language and which alerts you want.",
+        "Send today, yesterday, alerts, queue or withdrawals. With queue, each executable action carries a code: approve CODE or reject CODE.",
+        "Optional: set up a voice service (e.g. local Kokoro) to get audio replies.",
+      ],
+      tips: [
+        "The approval code lasts 15 minutes and works once.",
+        "On WhatsApp, outside the 24h window only the approved template is sent; the text arrives when you reply.",
+        "Messages never carry a player's name, phone or e-mail.",
+      ],
+    },
+    "zh-CN": {
+      why: "即使不在电脑前也能掌握业务并采取行动:日报、警报和队列中最好的操作会发到您的 Telegram 或 WhatsApp。",
+      how: "老板配置渠道(Telegram 机器人或 BM 号码),每位主管用 6 位代码绑定自己的手机,并选择时间、语言和警报。",
+      steps: [
+        "在 设置 > 口袋老板 粘贴 Telegram 机器人令牌(或 WhatsApp BM 信息)并保存。",
+        "点击「绑定」,把 6 位代码发给机器人/号码。",
+        "选择日报时间、语言和要接收的警报。",
+        "发送 今天、昨天、警报、队列 或 提款。发送队列后,每个可执行操作带一个代码:批准 代码 或 拒绝 代码。",
+        "可选:配置语音服务(如本地 Kokoro)以接收语音回复。",
+      ],
+      tips: [
+        "批准代码 15 分钟内有效,仅限一次。",
+        "WhatsApp 在 24 小时窗口外只发送已审核模板,您回复后文本才会送达。",
+        "消息中绝不包含玩家姓名、电话或邮箱。",
+      ],
+    },
+  },
+  finance: {
+    "pt-BR": {
+      why: "Mostra quanto a operação realmente ganha: receita de jogo, custos, despesas, contas a pagar e a receber e caixa, tudo com as categorias que VOCÊ define. É gestão gerencial; não substitui a contabilidade oficial.",
+      how: "Confira as fontes automáticas em Configurações, cadastre contas financeiras, lance o que é manual e acompanhe o resultado na DRE e no fluxo de caixa.",
+      steps: [
+        "Em Configurações, escolha quais fontes entram sozinhas (resultado de jogo, folha, influenciadores, 提成, mensagens) e ajuste o plano de contas.",
+        "Cadastre as contas financeiras (bancos, carteiras, canais de pagamento, cripto) com moeda e saldo inicial.",
+        "Em A pagar e A receber, crie contas com vencimento, parcelas ou recorrência; use Pagar/Receber para dar baixa total ou parcial.",
+        "Veja o Fluxo de caixa (realizado e previsto) e a DRE por mês, casa ou país; defina o Orçamento para comparar com o realizado.",
+        "Importe o extrato CSV em Conciliação e aceite as sugestões de casamento.",
+        "Feche o mês em Configurações > Períodos; reabrir exige motivo e fica na auditoria.",
+      ],
+      tips: ["O 提成 vem desligado: quem tem funcionário vinculado já o recebe pela folha.", "Resultado de jogo e mensagens pré-pagas contam na DRE, mas não no caixa.", "Sem câmbio cadastrado a moeda é recusada: cadastre em Câmbio."],
+    },
+    en: {
+      why: "Shows what the operation really earns: gaming revenue, costs, expenses, payables, receivables and cash, using categories YOU define. Management accounting only; it does not replace official accounting.",
+      how: "Check the automatic sources in Settings, register financial accounts, enter what is manual and follow results in the P&L and cash flow.",
+      steps: [
+        "In Settings, choose which sources flow in automatically (game result, payroll, influencers, 提成, messaging) and adjust the chart of accounts.",
+        "Register financial accounts (banks, wallets, payment channels, crypto) with currency and opening balance.",
+        "In Payables and Receivables, create items with due date, installments or recurrence; use Pay/Receive for full or partial settlement.",
+        "See Cash flow (realized and forecast) and the P&L by month, brand or country; set the Budget to compare with actuals.",
+        "Import the CSV statement under Reconciliation and accept the suggested matches.",
+        "Close the month under Settings > Periods; reopening requires a reason and is audited.",
+      ],
+      tips: ["提成 is off by default: employees linked to a user already get it through payroll.", "Game results and prepaid messaging count in the P&L but not in cash.", "Without a registered FX rate the currency is refused: add it under FX."],
+    },
+    "zh-CN": {
+      why: "展示运营的真实盈利:游戏收入、成本、费用、应付应收与现金,科目由您自己定义。仅为管理性财务,不能替代正式会计。",
+      how: "先在设置中确认自动来源,登记资金账户,录入手工项目,并通过利润表和现金流跟踪结果。",
+      steps: [
+        "在「设置」中选择自动入账的来源(游戏结果、工资、网红、提成、消息),并调整会计科目。",
+        "登记资金账户(银行、钱包、支付渠道、加密货币),填写币种和期初余额。",
+        "在「应付」「应收」中创建带到期日、分期或周期的记录;用付款/收款进行全额或部分结清。",
+        "查看现金流(已实现与预测)以及按月、品牌或国家的利润表;设置预算与实际对比。",
+        "在「对账」导入CSV对账单并接受匹配建议。",
+        "在「设置 > 期间」结账;重新打开须填写原因并留痕。",
+      ],
+      tips: ["提成默认关闭:已关联用户的员工提成已通过工资发放。", "游戏结果和预付消息计入利润表,但不计入现金。", "未登记汇率的币种会被拒绝:请在「汇率」中添加。"],
     },
   },
 };
