@@ -8,7 +8,7 @@
 <meta name="description" content="CRM de jogadores para operadores de iGaming: lucro real por jogador e por país, prova de lucro com grupo de controle e licença vitalícia no seu servidor.">
 <link rel="icon" href="favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;650;700;800&family=Noto+Sans+SC:wght@700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;650;700;800&family=Noto+Sans+SC:wght@700;900&family=Caveat:wght@700&display=swap" rel="stylesheet">
 <style>
 :root{--ink:#0b0b0b;--near-black:#080808;--paper:#f3f2ef;--paper-bright:#f7f6f3;--white:#fff;--signal:#ff6a00;--signal-tint:#ffb36b;--muted:#9a9996;--muted-dark:#666;--line:rgba(11,11,11,.13);--line-light:rgba(255,255,255,.12);
 --font-sans:"Inter Tight",Arial,sans-serif;--font-zh:"Noto Sans SC",sans-serif;--ease:cubic-bezier(.22,1,.36,1);--radius-pill:99px}
@@ -35,7 +35,7 @@ body{margin:0;color:var(--paper);background:var(--near-black);font-family:var(--
 <body>
 <header class="topbar">
   <a class="brand" href="#"><img src="favicon.png" alt="">CAIYUAN<em>财源</em></a>
-  <nav class="topnav" aria-label="Seções"><a href="#como-funciona">Como funciona</a><a href="#jogadores">Jogadores</a><a href="#motores">Motores de lucro</a><a href="#licenca">Licença</a><a href="#contato">Contato</a></nav>
+  <nav class="topnav" aria-label="Seções"><a href="#como-funciona">Como funciona</a><a href="#jogadores">Jogadores</a><a href="#disparos">Disparos</a><a href="#motores">Motores de lucro</a><a href="#licenca">Licença</a><a href="#contato">Contato</a></nav>
   <span class="live"><i></i> PT · EN · 中文 · ES</span>
 </header>
 <!-- Hero: globo de pontos (Upward Creative Academy, licença de uso em projeto próprio) -->
@@ -679,7 +679,7 @@ document.addEventListener('visibilitychange', function () { if (document.hidden)
   <div class="cf-pin">
     <div>
       <span class="cf-index">02 / Para onde vai o dinheiro</span>
-      <h2 id="cf-t">Um milhão de GGR <em>chega menor</em> no seu bolso.</h2>
+      <h2 id="cf-t" data-anot-box><span data-anot="riscado" data-nota="445 mil">Um milhão</span> de GGR <em>chega menor</em> no seu bolso.</h2>
       <p class="cf-lead">Acompanhe um mês de uma casa com R$ 1 milhão de GGR. Cada linha que acende é um desconto que o painel de GGR esconde e que o CAIYUAN mostra por jogador, por país e por jogo.</p>
       <div class="cf-big"><small id="cf-lbl">GGR do mês</small><span class="cf-num" id="cf-num">R$ 1.000.000</span></div>
     </div>
@@ -830,7 +830,7 @@ document.addEventListener('visibilitychange', function () { if (document.hidden)
 <section class="upw-bento" aria-label="Tudo que o CAIYUAN faz" id="motores">
   <header class="upw-bento__head">
     <p class="upw-bento__eyebrow">03 / A operação inteira</p>
-    <h2 class="upw-bento__t">Uma tela. A casa inteira ao vivo.</h2>
+    <h2 class="upw-bento__t" data-anot-box>Uma tela. A casa inteira <span data-anot="sublinhado">ao vivo</span>.</h2>
     <p class="upw-bento__lead">Depósitos, disparos, réguas, equipe, saques e países no mesmo painel, atualizando sozinho enquanto você cuida do resto.</p>
   </header>
   <div class="upw-bento__grid">
@@ -980,7 +980,7 @@ document.addEventListener('visibilitychange', function () { if (document.hidden)
  <div class="kb-in">
   <header class="kb-head">
     <p class="kb-idx">04 / Jogadores</p>
-    <h2 id="kb-t">Cada jogador <em>muda de coluna</em> sozinho.</h2>
+    <h2 id="kb-t" data-anot-box>Cada jogador <em>muda de coluna</em> <span data-anot="circulo" data-nota="sem planilha" data-nota-pos="direita">sozinho</span>.</h2>
     <p class="kb-lead">O CAIYUAN lê cada depósito e cada dia sem depósito e move o card na hora. Você vê quem está pegando fogo, quem está esfriando e qual régua já está trabalhando em cada um. Se quiser, arraste.</p>
   </header>
   <div class="kb-board" aria-label="Kanban de jogadores por temperatura"></div>
@@ -1033,6 +1033,151 @@ document.addEventListener('visibilitychange', function () { if (document.hidden)
     var c=card('novo'); say('Novo cadastro '+c.querySelector('p').textContent+' entrou pelo '+c.querySelectorAll('small')[1].textContent); }
   say('O painel atualiza sozinho a cada depósito');
   if(!still){ new IntersectionObserver(function(es){vis=es[0].isIntersecting;}).observe(board); setInterval(step,2300); }
+})();
+</script>
+<!-- Dobra 5: Disparos e canais (régua ao vivo + celular do jogador) -->
+<style>
+.ds{background:var(--ink);color:#fff;padding:clamp(72px,10vw,140px) clamp(18px,2.25vw,30px)}
+.ds-in{max-width:1480px;margin:0 auto}
+.ds-head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:8px 30px;padding-bottom:18px;margin-bottom:clamp(28px,4vw,56px);border-bottom:1px solid rgba(255,255,255,.14)}
+.ds-idx{width:100%;margin:0 0 6px;color:var(--signal);font-size:10px;font-weight:700;letter-spacing:.09em;text-transform:uppercase}
+.ds h2{margin:0;max-width:16ch;font-size:clamp(40px,5.4vw,92px);font-weight:650;letter-spacing:-.075em;line-height:.84;text-transform:uppercase}
+.ds h2 em{color:var(--signal);font-style:normal}
+.ds-lead{max-width:44ch;margin:0;color:rgba(255,255,255,.62);font-size:15px;line-height:1.5}
+.ds-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:center}
+.ds-flow{position:relative;margin:0;padding:0;list-style:none}
+.ds-flow:before{content:"";position:absolute;left:19px;top:20px;bottom:20px;width:2px;background:rgba(255,255,255,.12)}
+.ds-fill{position:absolute;left:19px;top:20px;width:2px;height:0;background:var(--signal);box-shadow:0 0 12px var(--signal);transition:height .6s cubic-bezier(.22,1,.36,1)}
+.ds-step{position:relative;display:grid;grid-template-columns:40px auto auto;justify-content:start;gap:14px;align-items:center;padding:11px 0;opacity:.38;transition:opacity .4s}
+.ds-step.on,.ds-step.done{opacity:1}
+.ds-dot{position:relative;z-index:1;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:#161616;border:1px solid rgba(255,255,255,.16);font-size:15px;transition:background .3s,border-color .3s,box-shadow .3s}
+.ds-step.on .ds-dot{border-color:var(--signal);box-shadow:0 0 0 6px rgba(255,106,0,.16)}
+.ds-step.done .ds-dot{background:var(--signal);border-color:var(--signal)}
+.ds-step b{display:block;font-size:16px;font-weight:650;letter-spacing:-.02em}
+.ds-step small{display:block;margin-top:2px;color:rgba(255,255,255,.55);font-size:12.5px}
+.ds-tag{padding:5px 9px;border:1px solid rgba(255,255,255,.16);border-radius:99px;color:rgba(255,255,255,.7);font-size:11px;white-space:nowrap}
+.ds-step.win .ds-dot{background:#19c37d;border-color:#19c37d;box-shadow:0 0 0 7px rgba(25,195,125,.18)}
+.ds-step.win b{color:#5be3a6}
+.ds-step.cut{opacity:.55}
+.ds-step.cut b,.ds-step.cut small{position:relative}
+.ds-step.cut .ds-txt{position:relative}
+.ds-step .ds-txt:after{content:"";position:absolute;left:-4px;right:-4px;top:52%;height:2px;background:#ff3b30;transform:scaleX(0);transform-origin:left;transition:transform .5s cubic-bezier(.55,.1,.35,1)}
+.ds-step.cut .ds-txt:after{transform:scaleX(1)}
+.ds-phone{position:relative;justify-self:center;width:min(320px,100%);aspect-ratio:9/18.5;padding:14px;border-radius:46px;background:#1b1b1b;box-shadow:0 0 0 1px rgba(255,255,255,.1),0 40px 90px -30px rgba(255,106,0,.35)}
+.ds-screen{position:relative;height:100%;overflow:hidden;border-radius:34px;background:radial-gradient(120% 70% at 50% 0%,#3a1d08 0%,#120c08 55%,#0a0a0a 100%)}
+.ds-notch{position:absolute;left:50%;top:10px;width:92px;height:26px;margin-left:-46px;border-radius:20px;background:#000}
+.ds-clock{margin:58px 0 0;text-align:center;font-size:64px;font-weight:600;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.ds-date{margin:0;text-align:center;color:rgba(255,255,255,.6);font-size:13px}
+.ds-stack{position:absolute;left:10px;right:10px;top:200px;display:flex;flex-direction:column;gap:8px}
+.ds-n{display:grid;grid-template-columns:34px 1fr;gap:10px;padding:11px 12px;border-radius:18px;background:rgba(255,255,255,.13);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);animation:dsIn .55s cubic-bezier(.22,1,.36,1) both}
+.ds-n i{display:grid;place-items:center;width:34px;height:34px;border-radius:9px;color:#fff;font-style:normal;font-size:13px;font-weight:800}
+.ds-n p{margin:0;font-size:12px;line-height:1.35}
+.ds-n p b{display:flex;justify-content:space-between;font-size:12px}
+.ds-n p b span{color:rgba(255,255,255,.5);font-weight:500}
+@keyframes dsIn{from{opacity:0;transform:translateY(-18px) scale(.96)}to{opacity:1;transform:none}}
+.ds-lang{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);padding:5px 11px;border-radius:99px;background:rgba(255,255,255,.1);color:rgba(255,255,255,.75);font-size:11px;white-space:nowrap}
+.ds-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:clamp(28px,4vw,48px);padding-top:22px;border-top:1px solid rgba(255,255,255,.14)}
+.ds-chips span{padding:8px 13px;border:1px solid rgba(255,255,255,.16);border-radius:99px;color:rgba(255,255,255,.82);font-size:13px}
+.ds-chips span:first-child{border-color:var(--signal);color:#fff}
+.ds-note{margin:12px 0 0;color:rgba(255,255,255,.45);font-size:11px}
+@media (max-width:900px){.ds-grid{grid-template-columns:1fr}.ds-phone{width:min(290px,86%)}}
+</style>
+<section class="ds" id="disparos" aria-labelledby="ds-t">
+ <div class="ds-in">
+  <header class="ds-head">
+    <p class="ds-idx">05 / Disparos e canais</p>
+    <h2 id="ds-t" data-anot-box>A régua insiste por você. E <span data-anot="circulo" data-nota="economia de SMS" data-nota-pos="direita">para</span> quando ele deposita.</h2>
+    <p class="ds-lead">Você monta a régua uma vez. O WhatsApp sai pela sua própria BM, o SMS pelo provedor que você escolher, e ainda tem e-mail, push e popup no site. Cada jogador recebe no idioma dele, com o nome e o bônus dele. Depositou no meio do caminho, a régua sai da frente dele na hora.</p>
+  </header>
+  <div class="ds-grid">
+    <ol class="ds-flow" aria-label="Exemplo de régua de reativação"><span class="ds-fill" aria-hidden="true"></span></ol>
+    <div class="ds-phone" aria-hidden="true"><div class="ds-screen"><span class="ds-notch"></span><p class="ds-clock">14:02</p><p class="ds-date"></p><div class="ds-stack"></div><span class="ds-lang"></span></div></div>
+  </div>
+  <div class="ds-chips"><span>WhatsApp pela sua BM</span><span>SMS do provedor que você escolher</span><span>E-mail</span><span>Push no navegador</span><span>Popup no site</span><span>Modo só canais grátis</span><span>Limite de contato por jogador</span><span>Mensagem no idioma do jogador</span></div>
+  <p class="ds-note">Simulação com jogadores fictícios. Textos, tempos e canais da régua são definidos por você.</p>
+ </div>
+</section>
+<script>
+(function(){
+  var flow=document.querySelector('.ds-flow'); if(!flow) return;
+  var fill=flow.querySelector('.ds-fill'), stack=document.querySelector('.ds-stack'), clock=document.querySelector('.ds-clock'), date=document.querySelector('.ds-date'), lang=document.querySelector('.ds-lang');
+  var STEPS=[['⏱','Gatilho','3 dias sem depositar','automático'],['W','WhatsApp pela sua BM','com o nome e o bônus do jogador','canal pago'],['⌛','Esperar 2 horas','',''],['?','Ainda não depositou?','a régua confere antes de cada envio','condição'],['S','SMS pelo seu provedor','lembrete curto com link','canal pago'],['✓','Depositou','régua encerrada para este jogador',''],['@','E-mail amanhã às 10h','não precisou sair','cancelado']];
+  var SC=[{who:'Marina',d:'Quarta, 25 de novembro',l:'Português',dep:'R$ 120',wa:'Oi Marina, separei 50 rodadas grátis para você hoje. Toque para pegar.',sms:'Marina, suas 50 rodadas vencem às 23h. Toque no link para usar.'},
+          {who:'Diego',d:'Miércoles, 25 de noviembre',l:'Español',dep:'MX$ 300',wa:'Hola Diego, te guardé 50 giros gratis para hoy. Toca para activarlos.',sms:'Diego, tus giros vencen a las 23h. Toca el enlace para usarlos.'},
+          {who:'Joy',d:'Wednesday, November 25',l:'English',dep:'₱ 500',wa:'Hi Joy, we saved 50 free spins for you today. Tap to claim them.',sms:'Joy, your free spins expire at 11pm. Tap the link to use them.'}];
+  var li=STEPS.map(function(s){var el=document.createElement('li');el.className='ds-step';
+    el.innerHTML='<span class="ds-dot">'+s[0]+'</span><span class="ds-txt"><b>'+s[1]+'</b><small>'+s[2]+'</small></span>'+(s[3]?'<span class="ds-tag">'+s[3]+'</span>':'<span></span>');flow.appendChild(el);return el;});
+  function notif(icon,bg,app,txt,when){var n=document.createElement('div');n.className='ds-n';n.innerHTML='<i style="background:'+bg+'">'+icon+'</i><p><b>'+app+'<span>'+when+'</span></b>'+txt+'</p>';stack.prepend(n);}
+  function upto(k){var a=li[0].getBoundingClientRect(),b=li[k].getBoundingClientRect();fill.style.height=(b.top-a.top)+'px';}
+  var si=0,timers=[];
+  function at(ms,f){timers.push(setTimeout(f,ms));}
+  function run(){
+    var s=SC[si++%SC.length]; stack.innerHTML=''; clock.textContent='14:02'; date.textContent=s.d; lang.textContent='Idioma do jogador: '+s.l;
+    li.forEach(function(e){e.className='ds-step';}); li[5].querySelector('b').textContent='Depositou '+s.dep; fill.style.height='0';
+    var T=1300;
+    [0,1,2,3,4,5].forEach(function(k,i){at(i*T,function(){ if(k) li[k-1].classList.replace('on','done'); li[k].classList.add('on'); upto(k);
+      if(k===1) notif('W','#25d366','WhatsApp',s.wa,'agora');
+      if(k===2) at(500,function(){clock.textContent='16:02';});
+      if(k===4) notif('S','#34c759','Mensagens',s.sms,'agora');
+      if(k===5){ li[5].classList.add('win'); notif('✓','#ff6a00','Sua casa','Depósito de '+s.dep+' confirmado.','agora'); at(700,function(){li[6].classList.add('cut');}); }
+    });});
+    at(6*T+3200,run);
+  }
+  var started=false;
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches){ run(); return; }
+  new IntersectionObserver(function(es){ if(es[0].isIntersecting&&!started){started=true;run();} }).observe(flow);
+})();
+</script>
+<!-- Anotações à mão nos títulos (efeito Upward "Anotações à Mão", adaptado: o próprio título é a caixa) -->
+<style>
+[data-anot-box]{--upw-pen:#e0362c;--upw-pen-2:#2747d0;--upw-hl:#ffd84d;position:relative;isolation:isolate}
+.upw-bento__t[data-anot-box],.ds h2[data-anot-box]{--upw-pen:#ff6a00;--upw-pen-2:#ffd27a}
+.anot-hl,.anot-pen{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.anot-hl{z-index:-1}#cf-t{padding-top:.5em}.anot-pen{z-index:2}
+.anot-n{position:absolute;z-index:3;white-space:nowrap;color:var(--upw-pen);font:700 .42em/1 Caveat,'Bradley Hand','Segoe Print',cursive;letter-spacing:0;text-transform:none;pointer-events:none}
+</style>
+<script>
+(function(){
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches,NS='http://www.w3.org/2000/svg';
+  function rnd(a,b){return a+Math.random()*(b-a);}
+  function smooth(p){var d='M'+p[0][0].toFixed(1)+' '+p[0][1].toFixed(1);for(var i=0;i<p.length-1;i++){var a=p[i-1]||p[i],b=p[i],c=p[i+1],e=p[i+2]||c;d+='C'+[b[0]+(c[0]-a[0])/6,b[1]+(c[1]-a[1])/6,c[0]-(e[0]-b[0])/6,c[1]-(e[1]-b[1])/6,c[0],c[1]].map(function(n){return n.toFixed(1);}).join(' ');}return d;}
+  function hand(x0,y0,x1,y1,w){var p=[],bow=rnd(-w,w);for(var i=0;i<=6;i++){var t=i/6;p.push([x0+(x1-x0)*t+rnd(-w,w)*.25,y0+(y1-y0)*t+Math.sin(t*Math.PI)*bow+rnd(-w,w)*.2]);}return smooth(p);}
+  document.querySelectorAll('[data-anot-box]').forEach(function(box){
+    var hl=document.createElementNS(NS,'svg'),pen=document.createElementNS(NS,'svg');hl.setAttribute('class','anot-hl');pen.setAttribute('class','anot-pen');hl.setAttribute('aria-hidden','true');pen.setAttribute('aria-hidden','true');
+    box.insertBefore(hl,box.firstChild);box.appendChild(pen);
+    var anots=Array.from(box.querySelectorAll('[data-anot]')).map(function(el){return{el:el,type:el.getAttribute('data-anot'),parts:[],anims:[]};}),played=false,fs=40;
+    function clear(a){a.anims.forEach(function(x){x.cancel();});a.anims=[];a.parts.forEach(function(n){n.remove();});a.parts=[];}
+    function stroke(a,layer,d,color,w,delay,dur,extra){var p=document.createElementNS(NS,'path');p.setAttribute('d',d);p.setAttribute('fill','none');p.setAttribute('stroke',color);p.setAttribute('stroke-width',w.toFixed(2));p.setAttribute('stroke-linecap','round');p.setAttribute('stroke-linejoin','round');
+      if(extra)for(var k in extra)p.setAttribute(k,extra[k]);layer.appendChild(p);a.parts.push(p);
+      if(dur>0){var len=p.getTotalLength()+2;p.style.strokeDasharray=len;p.style.strokeDashoffset=len;a.anims.push(p.animate([{strokeDashoffset:len},{strokeDashoffset:0}],{duration:dur,delay:delay,easing:'cubic-bezier(.55,.1,.35,1)',fill:'forwards'}));}return delay+dur;}
+    function note(a,text,x,y,rot,delay,dur,align){var n=document.createElement('span');n.className='anot-n';n.setAttribute('aria-hidden','true');n.textContent=text;box.appendChild(n);a.parts.push(n);
+      var w=n.offsetWidth,h=n.offsetHeight,left=align==='center'?x-w/2:align==='right'?x-w:x;n.style.left=left.toFixed(1)+'px';n.style.top=(y-h/2).toFixed(1)+'px';n.style.transform='rotate('+rot+'deg)';
+      if(dur>0)a.anims.push(n.animate([{clipPath:'inset(-20% 100% -20% -5%)'},{clipPath:'inset(-20% -5% -20% -5%)'}],{duration:dur,delay:delay,easing:'cubic-bezier(.5,0,.4,1)',fill:'both'}));return{x:left,y:y-h/2,w:w,h:h,end:delay+dur};}
+    function rects(el){var b=box.getBoundingClientRect();return Array.from(el.getClientRects()).filter(function(r){return r.width>1;}).map(function(r){return{x:r.left-b.left,y:r.top-b.top,w:r.width,h:r.height,base:r.top-b.top+r.height*.78};});}
+    function draw(a,t,speed){clear(a);var cs=getComputedStyle(box),R=rects(a.el);if(!R.length)return t;
+      var S=function(ms){return reduce?0:ms/(speed||1);},sw=Math.max(2.5,fs*.045),end=t,red=cs.getPropertyValue('--upw-pen').trim(),blue=cs.getPropertyValue('--upw-pen-2').trim(),yel=cs.getPropertyValue('--upw-hl').trim(),txt=a.el.getAttribute('data-nota');
+      if(a.type==='marca-texto'){R.forEach(function(r){var y=r.base-fs*.3;end=stroke(a,hl,hand(r.x-fs*.06,y+fs*.03,r.x+r.w+fs*.08,y-fs*.03,fs*.02),yel,fs*.6,end,S(560),{opacity:'.92','stroke-linecap':'butt'})+S(60);});}
+      else if(a.type==='sublinhado'){R.forEach(function(r){var y=r.base+fs*.1;end=stroke(a,pen,hand(r.x-fs*.05,y+rnd(-1,1),r.x+r.w+fs*.1,y+rnd(-2,2),fs*.035),blue,sw,end,S(420));end=stroke(a,pen,hand(r.x+r.w*.12,y+fs*.12,r.x+r.w+fs*.02,y+fs*.08,fs*.03),blue,sw*.9,end+S(40),S(320));});}
+      else if(a.type==='riscado'){R.forEach(function(r){var y=r.base-fs*.3;end=stroke(a,pen,hand(r.x-fs*.06,y+fs*.04,r.x+r.w+fs*.06,y-fs*.03,fs*.02),red,sw,end,S(300));end=stroke(a,pen,hand(r.x+r.w+fs*.02,y+fs*.01,r.x-fs*.02,y+fs*.07,fs*.02),red,sw*.85,end+S(30),S(260));});
+        if(txt){var r0=R[R.length-1];end=note(a,txt,r0.x+r0.w/2,r0.y-fs*.08,rnd(-6,-2),end+S(80),S(600),'center').end;}}
+      else{var r=R[0],cx=r.x+r.w/2,cy=r.base-fs*.33,rx=r.w/2+fs*.2,ry=fs*.5,pts=[],i;
+        if(a.type==='circulo'){var th0=rnd(2.7,3.5),tilt=rnd(-.07,.07),ph=rnd(0,6),n=30;for(i=0;i<=n;i++){var th=th0+(Math.PI*2.12)*i/n,k=1+.04*Math.sin(2*th+ph)+.06*i/n,ex=Math.cos(th)*rx*k,ey=Math.sin(th)*ry*k;pts.push([cx+ex*Math.cos(tilt)-ey*Math.sin(tilt),cy+ex*Math.sin(tilt)+ey*Math.cos(tilt)]);}end=stroke(a,pen,smooth(pts),red,sw,end,S(820));}
+        if(txt){var pos=a.el.getAttribute('data-nota-pos')||'baixo',nx,ny,al,ax,ay;
+          if(pos==='cima'){nx=cx+rx*.4;ny=cy-ry-fs*.6;al='left';ax=cx+rx*.35;ay=cy-ry*.95;}
+          else if(pos==='direita'){nx=cx+rx+fs*.55;ny=cy+fs*.12;al='left';ax=cx+rx*1.02;ay=cy+ry*.15;}
+          else if(pos==='esquerda'){nx=cx-rx-fs*.7;ny=cy-fs*.45;al='right';ax=cx-rx*.98;ay=cy-ry*.2;}
+          else{nx=cx+rx*.5;ny=cy+ry+fs*.6;al='left';ax=cx+rx*.42;ay=cy+ry*.95;}
+          var N=note(a,txt,nx,ny,rnd(-5,-1),end+S(420),S(620),al),sx=al==='right'?N.x+N.w+fs*.08:N.x-fs*.1,sy=N.y+N.h*.5,mx=(sx+ax)/2+(ay-sy)*.25,my=(sy+ay)/2-(ax-sx)*.25;
+          var t2=stroke(a,pen,'M'+sx.toFixed(1)+' '+sy.toFixed(1)+'Q'+mx.toFixed(1)+' '+my.toFixed(1)+' '+ax.toFixed(1)+' '+ay.toFixed(1),red,sw*.9,end+S(80),S(420)),ang=Math.atan2(ay-my,ax-mx),hd=fs*.16;
+          end=Math.max(stroke(a,pen,'M'+(ax-Math.cos(ang-.5)*hd).toFixed(1)+' '+(ay-Math.sin(ang-.5)*hd).toFixed(1)+'L'+ax.toFixed(1)+' '+ay.toFixed(1)+'L'+(ax-Math.cos(ang+.5)*hd).toFixed(1)+' '+(ay-Math.sin(ang+.5)*hd).toFixed(1),red,sw*.9,t2,S(160)),N.end);}}
+      return end;}
+    function playAll(an){fs=parseFloat(getComputedStyle(box).fontSize)||40;var t=0;anots.forEach(function(a){t=draw(a,t,an?1:0)+(an&&!reduce?160:0);});played=true;}
+    function redraw(){if(!played)return;fs=parseFloat(getComputedStyle(box).fontSize)||40;anots.forEach(function(a){draw(a,0,1e9);});}
+    anots.forEach(function(a){a.el.addEventListener('pointerenter',function(e){if(e.pointerType!=='mouse'||reduce||!played||a.anims.some(function(x){return x.playState==='running';}))return;draw(a,0,1.5);});});
+    new IntersectionObserver(function(es,io){if(es[0].intersectionRatio>=.6&&!played){io.disconnect();setTimeout(function(){playAll(true);},reduce?0:350);}},{threshold:[0,.6]}).observe(box);
+    var lw=box.clientWidth;if(window.ResizeObserver)new ResizeObserver(function(){if(Math.abs(box.clientWidth-lw)>1){lw=box.clientWidth;redraw();}}).observe(box);
+    if(document.fonts&&document.fonts.ready)document.fonts.ready.then(redraw);
+  });
 })();
 </script>
 </body>
