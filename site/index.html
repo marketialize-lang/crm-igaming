@@ -35,7 +35,7 @@ body{margin:0;color:var(--paper);background:var(--near-black);font-family:var(--
 <body>
 <header class="topbar">
   <a class="brand" href="#"><img src="favicon.png" alt="">CAIYUAN<em>财源</em></a>
-  <nav class="topnav" aria-label="Seções"><a href="#como-funciona">Como funciona</a><a href="#motores">Motores de lucro</a><a href="#licenca">Licença</a><a href="#contato">Contato</a></nav>
+  <nav class="topnav" aria-label="Seções"><a href="#como-funciona">Como funciona</a><a href="#jogadores">Jogadores</a><a href="#motores">Motores de lucro</a><a href="#licenca">Licença</a><a href="#contato">Contato</a></nav>
   <span class="live"><i></i> PT · EN · 中文 · ES</span>
 </header>
 <!-- Hero: globo de pontos (Upward Creative Academy, licença de uso em projeto próprio) -->
@@ -947,5 +947,93 @@ document.addEventListener('visibilitychange', function () { if (document.hidden)
   })();
 </script>
 </div>
+<!-- Dobra 4: Kanban de jogadores por temperatura (cards se movem sozinhos e podem ser arrastados) -->
+<style>
+.kb{background:var(--paper);color:var(--ink);padding:clamp(72px,10vw,140px) clamp(18px,2.25vw,30px)}
+.kb-in{max-width:1480px;margin:0 auto}
+.kb-head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:8px 30px;padding-bottom:18px;margin-bottom:clamp(28px,4vw,48px);border-bottom:1px solid var(--line)}
+.kb-idx{width:100%;margin:0 0 6px;color:var(--signal);font-size:10px;font-weight:700;letter-spacing:.09em;text-transform:uppercase}
+.kb h2{margin:0;max-width:15ch;font-size:clamp(40px,5.4vw,92px);font-weight:650;letter-spacing:-.075em;line-height:.84;text-transform:uppercase}
+.kb h2 em{color:var(--signal);font-style:normal}
+.kb-lead{max-width:42ch;margin:0;color:var(--muted-dark);font-size:15px;line-height:1.5}
+.kb-board{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
+.kb-col{display:flex;flex-direction:column;gap:8px;min-height:330px;padding:12px;background:var(--paper-bright);transition:background .25s}
+.kb-col.over{background:#fff3e8}
+.kb-ch{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:4px;font-size:12px;font-weight:700;letter-spacing:.02em;text-transform:uppercase}
+.kb-ch span{display:flex;align-items:center;gap:8px}.kb-ch i{width:8px;height:8px;border-radius:50%;background:var(--c)}
+.kb-ch b{color:var(--muted-dark);font-weight:600;font-variant-numeric:tabular-nums}
+.kb-card{position:relative;padding:10px 11px;background:#fff;border:1px solid var(--line);border-left:3px solid var(--c);cursor:grab;user-select:none;transition:box-shadow .3s,transform .3s}
+.kb-card:hover{box-shadow:0 14px 28px -18px rgba(11,11,11,.45)}
+.kb-card.drag{opacity:.4}
+.kb-card.flash{box-shadow:0 0 0 2px var(--signal),0 14px 28px -16px rgba(255,106,0,.6)}
+.kb-card p{margin:0;font-size:13px;font-weight:600;letter-spacing:-.01em}
+.kb-card small{display:block;margin-top:3px;color:var(--muted-dark);font-size:11px}
+.kb-card em{position:absolute;right:10px;top:9px;font-style:normal;font-size:11px;font-weight:700;font-variant-numeric:tabular-nums}
+.kb-feed{display:flex;align-items:center;gap:12px;min-height:48px;margin-top:14px;padding:12px 16px;color:#fff;background:var(--ink);font-size:13px}
+.kb-feed i{flex:none;width:8px;height:8px;border-radius:50%;background:var(--signal);box-shadow:0 0 0 5px rgba(255,106,0,.18);animation:pulse 1.8s ease infinite}
+.kb-feed span{opacity:0;transform:translateY(6px);transition:opacity .4s,transform .4s}.kb-feed span.on{opacity:1;transform:none}
+.kb-note{margin:10px 0 0;color:var(--muted-dark);font-size:11px}
+@media (max-width:1100px){.kb-board{grid-template-columns:repeat(3,minmax(0,1fr))}.kb-col{min-height:260px}}
+@media (max-width:620px){.kb-board{display:flex;overflow-x:auto;scroll-snap-type:x mandatory}.kb-col{flex:0 0 78%;scroll-snap-align:start}}
+</style>
+<section class="kb" id="jogadores" aria-labelledby="kb-t">
+ <div class="kb-in">
+  <header class="kb-head">
+    <p class="kb-idx">04 / Jogadores</p>
+    <h2 id="kb-t">Cada jogador <em>muda de coluna</em> sozinho.</h2>
+    <p class="kb-lead">O CAIYUAN lê cada depósito e cada dia sem depósito e move o card na hora. Você vê quem está pegando fogo, quem está esfriando e qual régua já está trabalhando em cada um. Se quiser, arraste.</p>
+  </header>
+  <div class="kb-board" aria-label="Kanban de jogadores por temperatura"></div>
+  <div class="kb-feed" aria-live="polite"><i aria-hidden="true"></i><span></span></div>
+  <p class="kb-note">Simulação do painel com jogadores fictícios.</p>
+ </div>
+</section>
+<script>
+(function(){
+  var board=document.querySelector('.kb-board'); if(!board) return;
+  var COLS=[['novo','Novo','#9a9996'],['fogo','Pegando fogo','#ff3b30'],['quente','Quente','#ff6a00'],['morno','Morno','#f5b041'],['frio','Frio','#6cb4ff'],['gelo','Congelado','#a9d8ff']];
+  var ORIG=['Blogueiro Fonseca','Link da bio','Blogueira Lia','Pixel Meta','Indicação','Blogueiro Neto'], C=['BR','PH','MX','PE','NG'];
+  var seed=11; function r(){seed=(seed*16807)%2147483647;return seed/2147483647;}
+  var cols={}, n=0;
+  COLS.forEach(function(c){var el=document.createElement('div');el.className='kb-col';el.dataset.col=c[0];el.style.setProperty('--c',c[2]);
+    el.innerHTML='<div class="kb-ch"><span><i></i>'+c[1]+'</span><b>0</b></div>';board.appendChild(el);cols[c[0]]=el;});
+  function info(col){ return {novo:'Cadastrou há '+(1+Math.floor(r()*50))+' min',fogo:(2+Math.floor(r()*4))+' depósitos em 24h',quente:(r()<.5?'Depositou ontem':'Depositou há 2 dias'),morno:(3+Math.floor(r()*4))+' dias sem depositar',frio:(8+Math.floor(r()*20))+' dias sem depositar',gelo:(31+Math.floor(r()*60))+' dias sem depositar'}[col]; }
+  function card(col){ var el=document.createElement('div'); el.className='kb-card'; el.draggable=true; el.dataset.v=(20+Math.floor(r()*48)*10); el.dataset.c=C[Math.floor(r()*C.length)];
+    el.innerHTML='<p>#'+(48000+Math.floor(r()*9000))+' · '+el.dataset.c+'</p><small></small><small>'+ORIG[Math.floor(r()*ORIG.length)]+'</small><em></em>';
+    place(el,col,true); return el; }
+  function paint(el,col){ el.style.setProperty('--c',cols[col].style.getPropertyValue('--c')); el.querySelector('small').textContent=info(col); el.querySelector('em').textContent=({BR:'R$ ',PH:'₱ ',MX:'MX$ ',PE:'S/ ',NG:'₦ '})[el.dataset.c]+el.dataset.v; }
+  function count(){ COLS.forEach(function(c){cols[c[0]].querySelector('b').textContent=cols[c[0]].querySelectorAll('.kb-card').length;}); }
+  function place(el,col,first){ // FLIP: anima do lugar antigo até o novo
+    var a=first?null:el.getBoundingClientRect(); paint(el,col);
+    var head=cols[col].querySelector('.kb-ch'); head.after(el);
+    if(a){ var b=el.getBoundingClientRect(); el.style.transition='none'; el.style.transform='translate('+(a.left-b.left)+'px,'+(a.top-b.top)+'px)';
+      requestAnimationFrame(function(){ el.style.transition='transform .7s cubic-bezier(.22,1,.36,1),box-shadow .3s'; el.style.transform=''; });
+      el.classList.add('flash'); setTimeout(function(){el.classList.remove('flash');},1400); }
+    count(); }
+  [['novo',2],['fogo',2],['quente',3],['morno',3],['frio',2],['gelo',2]].forEach(function(p){for(var i=0;i<p[1];i++)card(p[0]);});
+  // drag manual
+  var dragged=null;
+  board.addEventListener('dragstart',function(e){var c=e.target.closest('.kb-card');if(!c)return;dragged=c;c.classList.add('drag');e.dataTransfer.effectAllowed='move';});
+  board.addEventListener('dragend',function(){if(dragged)dragged.classList.remove('drag');dragged=null;board.querySelectorAll('.over').forEach(function(x){x.classList.remove('over');});});
+  board.addEventListener('dragover',function(e){var c=e.target.closest('.kb-col');if(!c||!dragged)return;e.preventDefault();board.querySelectorAll('.over').forEach(function(x){if(x!==c)x.classList.remove('over');});c.classList.add('over');});
+  board.addEventListener('drop',function(e){var c=e.target.closest('.kb-col');if(!c||!dragged)return;e.preventDefault();c.classList.remove('over');dragged.classList.remove('drag');place(dragged,c.dataset.col);say('Você moveu o jogador para '+c.querySelector('.kb-ch span').textContent);});
+  // movimento automático
+  var feed=document.querySelector('.kb-feed span');
+  function say(t){feed.classList.remove('on');setTimeout(function(){feed.textContent=t;feed.classList.add('on');},180);}
+  var EV=[['quente','fogo',function(v){return 'depositou de novo e foi para Pegando fogo';}],
+          ['morno','quente',function(v){return 'voltou depois da régua no WhatsApp e depositou';}],
+          ['quente','morno',function(){return 'completou 3 dias sem depositar. Régua de reativação ligada';}],
+          ['novo','fogo',function(v){return 'fez o primeiro depósito 12 minutos depois do cadastro';}],
+          ['frio','quente',function(v){return 'foi reativado pelo SMS e depositou';}],
+          ['morno','frio',function(){return 'passou de 7 dias sem depositar e esfriou';}],
+          ['frio','gelo',function(){return 'passou de 30 dias e congelou. Entrou na fila de resgate';}]];
+  var still=matchMedia('(prefers-reduced-motion: reduce)').matches, vis=false, t=0;
+  function step(){ if(!vis||dragged) return; for(var k=0;k<10;k++){ var e=EV[Math.floor(r()*EV.length)], list=cols[e[0]].querySelectorAll('.kb-card'); if(!list.length) continue;
+      var el=list[Math.floor(r()*list.length)]; var id=el.querySelector('p').textContent.split(' · ')[0]; place(el,e[1]); say('Jogador '+id+' '+e[2](el.dataset.v)); return; }
+    var c=card('novo'); say('Novo cadastro '+c.querySelector('p').textContent+' entrou pelo '+c.querySelectorAll('small')[1].textContent); }
+  say('O painel atualiza sozinho a cada depósito');
+  if(!still){ new IntersectionObserver(function(es){vis=es[0].isIntersecting;}).observe(board); setInterval(step,2300); }
+})();
+</script>
 </body>
 </html>
