@@ -2,16 +2,19 @@ import { Body, Controller, Delete, Get, HttpCode, Param, Patch, Post, Put, Query
 import { z } from "zod";
 import type { SessionUser } from "@crm/shared";
 import { CurrentUser, RequirePermission, type AuthedRequest } from "../auth/permissions.js";
-import { parseBody } from "../common/http.js";
+import { notFound, parseBody } from "../common/http.js";
 import { UpliftService, settingsSchema } from "./uplift.service.js";
 import { FreeRoundsService, compareSchema } from "./free-rounds.service.js";
 import { OutboundActionsService, endpointBody } from "./actions.service.js";
 import { AutomationCopyService, copySchema } from "./copy.service.js";
 
+/** V15-19: id invalido vira 404 (antes: Number("x") = NaN -> erro 500 no banco). */
+const parseLogId = (id: string): number => { if (!/^\d{1,15}$/.test(id)) throw notFound("registro"); return Number(id); };
 const str = (v: unknown) => (typeof v === "string" && v ? v : undefined);
 const controlsSchema = z.object({ controlPct: z.number().min(0).max(50).nullable().optional(), autoPause: z.boolean().nullable().optional() });
 const variantsSchema = z.object({ variants: z.array(z.object({ bonusId: z.string().uuid(), capPct: z.number().min(1).max(100).nullable().optional() })).max(10) });
 const suppressSchema = z.object({ segments: z.array(z.string().max(200)).max(500).optional() });
+
 
 /** Motores 2 e 3 (prova de lucro, piloto automatico, bonus desperdicado) + rodadas gratis. Ler: profit.read; alterar: profit.manage. */
 @Controller()
@@ -63,7 +66,7 @@ export class UpliftController {
   @Get("uplift/log") @RequirePermission("profit.read")
   log(@CurrentUser() u: SessionUser, @Query() q: Record<string, unknown>) { return this.svc.logList(u, Number(q.limit) || 100); }
   @Post("uplift/log/:id/undo") @RequirePermission("profit.manage") @HttpCode(200)
-  undo(@Req() req: AuthedRequest, @Param("id") id: string) { return this.svc.undo(req.user, Number(id), req.ip); }
+  undo(@Req() req: AuthedRequest, @Param("id") id: string) { return this.svc.undo(req.user, parseLogId(id), req.ip); }
 
   // ------------------------------------------------------------------ rodadas gratis
   @Get("free-rounds/games") @RequirePermission("profit.read")

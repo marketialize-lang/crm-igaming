@@ -1,8 +1,8 @@
-/** Holerite e espelho de ponto em HTML (pt-BR/en/zh-CN, pronto para imprimir/"salvar como PDF" no navegador) e CSV. */
+/** Holerite e espelho de ponto em HTML (pt-BR/en/zh-CN/es, pronto para imprimir/"salvar como PDF" no navegador) e CSV. */
 import { fmtMin, type DayRow, type Summary } from "./hr-math.js";
 
-export type Lang = "pt-BR" | "en" | "zh-CN";
-export const asLang = (v: unknown): Lang => (v === "en" || v === "zh-CN" || v === "pt-BR" ? v : "pt-BR");
+export type Lang = "pt-BR" | "en" | "zh-CN" | "es";
+export const asLang = (v: unknown): Lang => (v === "en" || v === "zh-CN" || v === "es" || v === "pt-BR" ? v : "pt-BR");
 
 const L = {
   "pt-BR": {
@@ -32,6 +32,15 @@ L["zh-CN"] = {
   day: "日期", firstIn: "上班", lastOut: "下班", breaks: "休息", worked: "工时", expected: "应出勤", extra: "加班", lateH: "迟到", earlyH: "早退", nightH: "夜班", occurrence: "假勤", absent: "缺勤",
   workedTotal: "实际工时", expectedTotal: "应出勤工时", overtimeTotal: "加班工时", lateTotal: "迟到/早退", absentDays: "缺勤(天)", bank: "调休余额", incomplete: "记录不完整",
   disclaimer: "规则可配置;请与您的会计师确认。", print: "打印 / 另存为PDF", total: "合计",
+};
+L.es = {
+  payslip: "Recibo de pago", mirror: "Hoja de asistencia", period: "Período", employee: "Empleado", code: "N.º de empleado", jobTitle: "Cargo", sector: "Área", currency: "Moneda",
+  earnings: "Haberes", deductions: "Descuentos", gross: "Total de haberes", totalDeductions: "Total de descuentos", net: "Neto", netBase: "Neto en moneda base", fxNote: "Tipo de cambio al cierre del período",
+  salary: "Salario", overtime: "Horas extra", night: "Adicional nocturno", commission: "Comisión (提成)", bonus: "Bono", other_earning: "Otro haber", absence: "Faltas", late: "Retrasos y salidas anticipadas",
+  advance: "Adelanto", other_deduction: "Otro descuento", status: "Situación", closed: "Cerrado", open: "Vista previa (período abierto)",
+  day: "Día", firstIn: "Entrada", lastOut: "Salida", breaks: "Descanso", worked: "Trabajado", expected: "Previsto", extra: "Extras", lateH: "Retraso", earlyH: "Salida antic.", nightH: "Nocturno", occurrence: "Incidencia", absent: "Falta",
+  workedTotal: "Horas trabajadas", expectedTotal: "Horas previstas", overtimeTotal: "Horas extra", lateTotal: "Retrasos", absentDays: "Faltas (días)", bank: "Saldo de la bolsa de horas", incomplete: "Registro incompleto",
+  disclaimer: "Reglas configurables; confirme con su contador.", print: "Imprimir / guardar como PDF", total: "Total",
 };
 
 export const esc = (s: unknown): string => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!);

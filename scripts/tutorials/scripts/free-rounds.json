@@ -1,0 +1,140 @@
+{
+ "id": "free-rounds",
+ "scenes": [
+  {
+   "kind": "title"
+  },
+  {
+   "kind": "screen",
+   "route": "/bonuses",
+   "actions": [
+    {
+     "wait": 800
+    }
+   ],
+   "highlight": "[data-tour=bonus-new]",
+   "narration": {
+    "pt-BR": "Rodadas grátis em jogos do criador não pagam taxa de provedor, então custam menos que as mesmas rodadas em jogo de terceiro. Comece criando um novo bônus.",
+    "en": "Free rounds on creator games pay no provider fee, so they cost less than the same rounds on a third-party game. Start by creating a new bonus.",
+    "zh-CN": "创作者游戏的免费轮次不用付服务商费用,比第三方游戏同样的轮次成本更低。先从新建红利开始。",
+    "es": "Los giros gratis en juegos del creador no pagan comisión de proveedor, así que cuestan menos que los mismos giros en un juego de terceros. Empiece creando un bono nuevo."
+   }
+  },
+  {
+   "kind": "screen",
+   "route": "/bonuses",
+   "actions": [
+    {
+     "wait": 800
+    },
+    {
+     "click": "[data-tour=bonus-new]"
+    },
+    {
+     "wait": 900
+    }
+   ],
+   "highlight": "[data-tour=bonus-type]",
+   "narration": {
+    "pt-BR": "Escolha o tipo Rodadas grátis. Aparecem os campos de jogo, número de rodadas e valor por rodada.",
+    "en": "Choose the Free rounds type. The game, number of rounds and value per round fields appear.",
+    "zh-CN": "选择「免费轮次」类型,就会出现游戏、轮次数和每轮金额的字段。",
+    "es": "Elija el tipo Giros gratis. Aparecen los campos de juego, número de giros y valor por giro."
+   }
+  },
+  {
+   "kind": "screen",
+   "route": "/bonuses",
+   "actions": [
+    {
+     "wait": 800
+    },
+    {
+     "click": "[data-tour=bonus-new]"
+    },
+    {
+     "wait": 900
+    },
+    {
+     "select": [
+      "[data-tour=bonus-type]",
+      "free_rounds"
+     ]
+    },
+    {
+     "wait": 900
+    }
+   ],
+   "highlight": "[data-tour=fr-editor]",
+   "narration": {
+    "pt-BR": "Escolha o jogo. A tela mostra o custo esperado e a economia contra um jogo de terceiro. Jogos do criador aparecem com uma estrela.",
+    "en": "Pick the game. The screen shows the expected cost and the saving against a third-party game. Creator games show with a star.",
+    "zh-CN": "选择游戏。页面会显示预期成本以及相对第三方游戏的节省。创作者游戏带有星标。",
+    "es": "Elija el juego. La pantalla muestra el costo esperado y el ahorro frente a un juego de terceros. Los juegos del creador aparecen con una estrella."
+   }
+  },
+  {
+   "kind": "screen",
+   "route": "/bonuses",
+   "actions": [
+    {
+     "wait": 800
+    }
+   ],
+   "highlight": "[data-tour=bonus-new]",
+   "narration": {
+    "pt-BR": "Salve o bônus e ele aparece na lista, pronto para usar em campanhas e réguas. Compare sempre o custo esperado antes de ativar.",
+    "en": "Save the bonus and it shows in the list, ready to use in campaigns and flows. Always compare the expected cost before turning it on.",
+    "zh-CN": "保存红利后,它会出现在列表中,可用于营销活动和自动化流程。启用前务必先对比预期成本。",
+    "es": "Guarde el bono y aparecerá en la lista, listo para usar en campañas y flujos. Compare siempre el costo esperado antes de activarlo."
+   }
+  },
+  {
+   "kind": "screen",
+   "route": "/settings?tab=costs",
+   "actions": [
+    {
+     "wait": 800
+    }
+   ],
+   "highlight": "[data-tour=costs-panel]",
+   "narration": {
+    "pt-BR": "Para o cálculo ser correto, cadastre cada jogo com o RTP e a taxa de rodada grátis do provedor, que é zero nos jogos do criador.",
+    "en": "For the calculation to be right, register each game with its RTP and the provider's free-round fee, which is zero on creator games.",
+    "zh-CN": "为了让计算准确,请登记每个游戏的 RTP 和服务商免费轮次费用,创作者游戏的费用为零。",
+    "es": "Para que el cálculo sea correcto, registre cada juego con su RTP y la comisión de giro gratis del proveedor, que es cero en los juegos del creador."
+   }
+  },
+  {
+   "kind": "tips",
+   "bullets": {
+    "pt-BR": [
+     "Custo esperado = rodadas × valor × (RTP + taxa)",
+     "Reenvios não duplicam: cada concessão tem chave única",
+     "Jogo responsável: sem urgência falsa nem promessa de ganho"
+    ],
+    "en": [
+     "Expected cost = rounds × value × (RTP + fee)",
+     "Resends never duplicate: each grant has a unique key",
+     "Responsible gaming: no false urgency, no promise of winnings"
+    ],
+    "zh-CN": [
+     "预期成本 = 轮次 × 金额 × (RTP + 费用)",
+     "重复发送不会重复发放:每次发放都有唯一密钥",
+     "负责任博彩:不制造虚假紧迫感,不承诺赢钱"
+    ],
+    "es": [
+     "Costo esperado = giros × valor × (RTP + comisión)",
+     "Los reenvíos no duplican: cada concesión tiene clave única",
+     "Juego responsable: sin urgencia falsa ni promesa de ganancia"
+    ]
+   },
+   "narration": {
+    "pt-BR": "Cadastre a URL da plataforma da casa para receber a entrega assinada das rodadas. Cada concessão tem chave única, então reenvio não duplica. A prioridade dos jogos do criador é transparente e você liga ou desliga. Comunique a oferta sem prometer ganho.",
+    "en": "Register your brand platform's URL to receive the signed delivery of the rounds. Each grant has a unique key, so resends do not duplicate. Creator-game priority is transparent and you turn it on or off. Present the offer without promising winnings.",
+    "zh-CN": "登记站点平台的网址,以接收带签名的轮次发放。每次发放都有唯一密钥,重复发送不会重复发放。创作者游戏优先是透明的,您可随时开关。推广优惠时不要承诺赢钱。",
+    "es": "Registre la URL de la plataforma de la casa para recibir la entrega firmada de los giros. Cada concesión tiene clave única, así que un reenvío no duplica. La prioridad de los juegos del creador es transparente y usted la activa o desactiva. Comunique la oferta sin prometer ganancias."
+   }
+  }
+ ]
+}

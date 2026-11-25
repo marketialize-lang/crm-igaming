@@ -7,7 +7,7 @@ import type { LangText } from "./types";
 export type BmStatus = "connecting" | "connected" | "error";
 export type BmQuality = "GREEN" | "YELLOW" | "RED" | "UNKNOWN";
 export type BmCategory = "MARKETING" | "UTILITY";
-export type BmLanguage = "pt_BR" | "en" | "zh_CN";
+export type BmLanguage = "pt_BR" | "en" | "zh_CN" | "es";
 export type BmTemplateStatus = "pending" | "approved" | "rejected" | "paused" | "disabled";
 export type BmRates = Record<string, number>;
 export interface BmPricing {

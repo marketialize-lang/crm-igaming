@@ -7,7 +7,7 @@ import type { Locale } from "@crm/shared";
 
 export const POCKET_CHANNELS = ["telegram", "whatsapp"] as const;
 export type PocketChannel = (typeof POCKET_CHANNELS)[number];
-export const POCKET_LOCALES: Locale[] = ["pt-BR", "en", "zh-CN"];
+export const POCKET_LOCALES: Locale[] = ["pt-BR", "en", "zh-CN", "es"];
 
 /** Categorias de alerta que o usuario liga/desliga; cada uma agrupa tipos de money_alerts (ou eventos de auditoria). */
 export const ALERT_CATEGORIES = ["autopausa", "liquidez", "baleia", "queda_depositos", "pagamentos", "saques"] as const;
@@ -53,15 +53,15 @@ export type Command =
   | { cmd: "ask"; text: string };
 
 const ALIASES: Record<string, "hoje" | "ontem" | "alertas" | "fila" | "saque" | "ajuda"> = {
-  hoje: "hoje", today: "hoje", "今天": "hoje", "今日": "hoje",
-  ontem: "ontem", yesterday: "ontem", "昨天": "ontem", "昨日": "ontem",
+  hoje: "hoje", today: "hoje", hoy: "hoje", "今天": "hoje", "今日": "hoje",
+  ontem: "ontem", yesterday: "ontem", ayer: "ontem", "昨天": "ontem", "昨日": "ontem",
   alertas: "alertas", alerts: "alertas", "警报": "alertas", "告警": "alertas",
-  fila: "fila", queue: "fila", "队列": "fila", "待办": "fila",
-  saque: "saque", saques: "saque", withdrawal: "saque", withdrawals: "saque", withdraw: "saque", "提款": "saque", "提现": "saque",
-  ajuda: "ajuda", help: "ajuda", start: "ajuda", menu: "ajuda", "帮助": "ajuda",
+  fila: "fila", queue: "fila", cola: "fila", "队列": "fila", "待办": "fila",
+  saque: "saque", saques: "saque", retiro: "saque", retiros: "saque", withdrawal: "saque", withdrawals: "saque", withdraw: "saque", "提款": "saque", "提现": "saque",
+  ajuda: "ajuda", ayuda: "ajuda", help: "ajuda", start: "ajuda", menu: "ajuda", "帮助": "ajuda",
 };
-const APPROVE = new Set(["aprovar", "approve", "批准", "确认"]);
-const REJECT = new Set(["recusar", "reject", "refuse", "拒绝"]);
+const APPROVE = new Set(["aprovar", "aprobar", "approve", "批准", "确认"]);
+const REJECT = new Set(["recusar", "rechazar", "reject", "refuse", "拒绝"]);
 
 export function parseCommand(raw: string): Command {
   const text = String(raw ?? "").trim().replace(/\s+/g, " ").slice(0, 1000);
@@ -77,7 +77,7 @@ export function parseCommand(raw: string): Command {
 }
 
 /** Quais comandos exigem qual permissao (as mesmas das telas equivalentes do painel). */
-export const COMMAND_PERMISSION = { hoje: "dashboard.read", ontem: "dashboard.read", alertas: "profit.read", fila: "profit.read", saque: "profit.read", aprovar: "profit.manage", recusar: "profit.manage", ask: "players.read" } as const;
+export const COMMAND_PERMISSION = { hoje: "dashboard.read", ontem: "dashboard.read", alertas: "profit.read", fila: "profit.read", saque: "profit.read", aprovar: "profit.manage", recusar: "profit.manage", ask: "dashboard.read" } as const;
 
 // ---------------------------------------------------------------- textos
 type Dict = Record<string, string>;
@@ -157,6 +157,31 @@ export const MSG: Record<Locale, Dict> = {
     tplFallback: "你的日报已就绪。回复任意消息即可接收。",
     whales: "大户降温/潜力", total: "预期合计",
   },
+  es: {
+    help: "Jefe en el bolsillo. Comandos: hoy, ayer, alertas, cola, retiros. Para actuar: aprobar CODIGO / rechazar CODIGO (el código viene en la cola). O pregunte en texto libre (requiere IA configurada).",
+    linked: "Cuenta vinculada. Recibirá aquí el informe diario y las alertas. Envíe ayuda para ver los comandos.",
+    badLink: "Código inválido o vencido. Genere otro en el panel (Configuración > Jefe en el bolsillo).",
+    limited: "Demasiados mensajes en poco tiempo. Espere un minuto.",
+    denied: "No tiene permiso para eso.",
+    noCode: "Indique el código: aprobar CODIGO.",
+    badCode: "Código inválido, vencido o ya usado. Pida la cola de nuevo.",
+    approved: "Listo. Acción ejecutada",
+    rejected: "Ok, acción rechazada (código descartado)",
+    openPanel: "Esta acción no se ejecuta sola. Ábrala en el panel",
+    stale: "La situación cambió y la acción salió de la cola. No se ejecutó nada.",
+    queueTitle: "Mejores acciones de la cola de dinero",
+    queueEmpty: "Ninguna acción en la cola ahora.",
+    queueHow: "Para ejecutar: aprobar CODIGO. Para descartar: rechazar CODIGO (vale 15 min, uso único).",
+    expected: "ganancia esperada", panelOnly: "solo en el panel",
+    alertsTitle: "Alertas recientes", alertsNone: "Ninguna alerta en las últimas 24 h.",
+    withdrawTitle: "Retiros y liquidez", withdrawNone: "Ningún canal de retiro en riesgo ahora.", hoursLeft: "horas hasta el piso", topup: "recarga sugerida",
+    todayTitle: "Hoy (parcial)", noAi: "La IA no está configurada. Use: hoy, ayer, alertas, cola, retiros.",
+    aiOff: "No pude responder ahora.", voiceOn: "Respuesta en audio activada.", voiceOff: "Respuesta en audio desactivada.", voiceNA: "Voz no configurada por el dueño.",
+    alertAutopausa: "Autopausa", alertLiquidez: "Liquidez de retiros", alertBaleia: "Ballena", alertQueda: "Caída de depósitos", alertPagamentos: "Pagos", alertSaques: "Retiros",
+    dropText: "Los depósitos de las últimas 6 h están", below: "por debajo del promedio", openAlert: "Abra el panel para ver.", reportOpen: "Informe diario disponible.",
+    tplFallback: "Su informe está listo. Responda cualquier mensaje para recibirlo.",
+    whales: "ballenas enfriándose/tempranas", total: "Total esperado",
+  },
 };
 export const tr = (l: Locale, k: string): string => (MSG[l] ?? MSG["pt-BR"])[k] ?? MSG["pt-BR"][k] ?? k;
 
@@ -164,6 +189,7 @@ const KIND_LABEL: Record<Locale, Record<string, string>> = {
   "pt-BR": { parar_bonus_desperdicado: "Parar bonus desperdicado", pausar_automacao_prejuizo: "Pausar automacao com prejuizo", levar_automacao_provada: "Levar automacao provada", reativar_segmento: "Reativar segmento", recarregar_canal: "Recarregar canal de saque", priorizar_jogos_sem_royalty: "Priorizar jogos sem royalty", contatar_baleia: "Contatar baleias" },
   en: { parar_bonus_desperdicado: "Stop wasted bonus", pausar_automacao_prejuizo: "Pause losing automation", levar_automacao_provada: "Bring proven automation", reativar_segmento: "Reactivate segment", recarregar_canal: "Top up withdrawal channel", priorizar_jogos_sem_royalty: "Prioritize no-royalty games", contatar_baleia: "Contact whales" },
   "zh-CN": { parar_bonus_desperdicado: "停止浪费的优惠", pausar_automacao_prejuizo: "暂停亏损的自动化", levar_automacao_provada: "复制已验证的自动化", reativar_segmento: "唤醒人群", recarregar_canal: "给提款通道充值", priorizar_jogos_sem_royalty: "优先无版税游戏", contatar_baleia: "联系大户" },
+  es: { parar_bonus_desperdicado: "Detener bono desperdiciado", pausar_automacao_prejuizo: "Pausar automatización con pérdida", levar_automacao_provada: "Llevar automatización probada", reativar_segmento: "Reactivar segmento", recarregar_canal: "Recargar canal de retiros", priorizar_jogos_sem_royalty: "Priorizar juegos sin regalías", contatar_baleia: "Contactar ballenas" },
 };
 export const kindLabel = (l: Locale, kind: string): string => KIND_LABEL[l]?.[kind] ?? KIND_LABEL["pt-BR"][kind] ?? kind;
 
@@ -180,6 +206,7 @@ const LABELS: Record<Locale, Record<string, string>> = {
   "pt-BR": { title: "Relatorio diario", deposits: "Depositos", ftd: "1o deposito", second: "2o deposito", withdrawals: "Saques pagos", ngr: "NGR", registrations: "Cadastros", risk: "Receita em risco", alerts: "Alertas", none: "nenhum", vs: "vs ontem" },
   en: { title: "Daily report", deposits: "Deposits", ftd: "First deposit", second: "2nd deposit", withdrawals: "Withdrawals paid", ngr: "NGR", registrations: "Sign-ups", risk: "Revenue at risk", alerts: "Alerts", none: "none", vs: "vs yesterday" },
   "zh-CN": { title: "日报", deposits: "充值", ftd: "首充", second: "二充", withdrawals: "已付提款", ngr: "净游戏收入", registrations: "注册", risk: "风险收入", alerts: "警报", none: "无", vs: "较昨日" },
+  es: { title: "Informe diario", deposits: "Depósitos", ftd: "1.er depósito", second: "2.º depósito", withdrawals: "Retiros pagados", ngr: "NGR", registrations: "Registros", risk: "Ingresos en riesgo", alerts: "Alertas", none: "ninguno", vs: "vs ayer" },
 };
 const pctTxt = (v: number | null) => (v === null ? "—" : `${v > 0 ? "+" : ""}${v}%`);
 

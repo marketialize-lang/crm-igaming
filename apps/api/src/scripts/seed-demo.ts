@@ -56,9 +56,9 @@ export async function seedDemoContent(
 
   // --- modelos de mensagem (pt/en/zh)
   const templates: [string, string, Record<string, string>][] = [
-    ["Boas-vindas", "marketing", { "pt-BR": "Oi {nome}, seja bem-vindo! Qualquer dúvida no primeiro depósito, é só responder aqui.", en: "Hi {nome}, welcome! If you need help with your first deposit, just reply here.", "zh-CN": "{nome} 您好，欢迎加入！首次充值有任何问题，直接回复即可。" }],
-    ["Oferta de bônus", "marketing", { "pt-BR": "{nome}, seu bônus está esperando: {bonus}. Código: {codigo_bonus}", en: "{nome}, your bonus is waiting: {bonus}. Code: {codigo_bonus}", "zh-CN": "{nome}，您的彩金已准备好：{bonus}，邀请码：{codigo_bonus}" }],
-    ["Sentimos sua falta", "marketing", { "pt-BR": "{nome}, faz um tempo que você não aparece. Volte hoje e aproveite {bonus}!", en: "{nome}, it has been a while. Come back today and enjoy {bonus}!", "zh-CN": "{nome}，好久不见！今天回来即可享受 {bonus}！" }],
+    ["Boas-vindas", "marketing", { "pt-BR": "Oi {nome}, seja bem-vindo! Qualquer dúvida no primeiro depósito, é só responder aqui.", en: "Hi {nome}, welcome! If you need help with your first deposit, just reply here.", "zh-CN": "{nome} 您好，欢迎加入！首次充值有任何问题，直接回复即可。", es: "¡Hola {nome}, bienvenido! Si necesita ayuda con su primer depósito, solo responda aquí." }],
+    ["Oferta de bônus", "marketing", { "pt-BR": "{nome}, seu bônus está esperando: {bonus}. Código: {codigo_bonus}", en: "{nome}, your bonus is waiting: {bonus}. Code: {codigo_bonus}", "zh-CN": "{nome}，您的彩金已准备好：{bonus}，邀请码：{codigo_bonus}", es: "{nome}, su bono lo está esperando: {bonus}. Código: {codigo_bonus}" }],
+    ["Sentimos sua falta", "marketing", { "pt-BR": "{nome}, faz um tempo que você não aparece. Volte hoje e aproveite {bonus}!", en: "{nome}, it has been a while. Come back today and enjoy {bonus}!", "zh-CN": "{nome}，好久不见！今天回来即可享受 {bonus}！", es: "{nome}, hace un tiempo que no aparece. Vuelva hoy y aproveche {bonus}." }],
   ];
   const tplIds: string[] = [];
   for (const [name, category, body] of templates) {

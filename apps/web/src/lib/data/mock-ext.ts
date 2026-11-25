@@ -174,6 +174,7 @@ const TEMPLATES: MessageTemplate[] = [
       "pt-BR": "Oi {nome}! Bem-vindo à {casa}. Seu bônus de 1º depósito está esperando: {bonus}. Use o código {codigo_bonus}.",
       en: "Hi {nome}! Welcome to {casa}. Your first-deposit bonus is waiting: {bonus}. Use code {codigo_bonus}.",
       "zh-CN": "{nome}您好!欢迎来到{casa}。您的首充彩金已备好:{bonus},优惠码 {codigo_bonus}。",
+      es: "¡Hola {nome}! Bienvenido a {casa}. Su bono de primer depósito lo está esperando: {bonus}. Use el código {codigo_bonus}.",
     },
     media: { type: "image", url: "https://picsum.photos/seed/welcome/600/300" }, updatedAt: iso(Date.now() - 9 * DAY),
   },
@@ -183,6 +184,7 @@ const TEMPLATES: MessageTemplate[] = [
       "pt-BR": "{nome}, vimos que seu depósito ficou pendente. Precisa de ajuda para concluir? É só responder aqui.",
       en: "{nome}, your deposit is still pending. Need help finishing it? Just reply here.",
       "zh-CN": "{nome},您的充值订单尚未完成。需要帮助吗?直接回复即可。",
+      es: "{nome}, su depósito quedó pendiente. ¿Necesita ayuda para completarlo? Solo responda aquí.",
     },
     media: null, updatedAt: iso(Date.now() - 6 * DAY),
   },
@@ -192,6 +194,7 @@ const TEMPLATES: MessageTemplate[] = [
       "pt-BR": "{nome}, faz {dias_sem_depositar} dias que você não aparece. Separamos {bonus} para a sua volta.",
       en: "{nome}, it's been {dias_sem_depositar} days. We saved {bonus} for your comeback.",
       "zh-CN": "{nome},您已经 {dias_sem_depositar} 天没来了,我们为您准备了 {bonus}。",
+      es: "{nome}, hace {dias_sem_depositar} días que no aparece. Reservamos {bonus} para su regreso.",
     },
     media: null, updatedAt: iso(Date.now() - 3 * DAY),
   },
@@ -202,7 +205,7 @@ const TEMPLATES: MessageTemplate[] = [
   },
   {
     id: "tpl_paid", brandId: null, name: "saque_pago", category: "utility", status: "local",
-    bodies: { "pt-BR": "{nome}, seu saque foi pago. Obrigado por jogar na {casa}!", en: "{nome}, your withdrawal has been paid. Thanks for playing at {casa}!", "zh-CN": "{nome},您的出款已到账,感谢您选择{casa}!" },
+    bodies: { "pt-BR": "{nome}, seu saque foi pago. Obrigado por jogar na {casa}!", en: "{nome}, your withdrawal has been paid. Thanks for playing at {casa}!", "zh-CN": "{nome},您的出款已到账,感谢您选择{casa}!", es: "{nome}, su retiro fue pagado. ¡Gracias por jugar en {casa}!" },
     media: null, updatedAt: iso(Date.now() - 2 * HOUR),
   },
 ];

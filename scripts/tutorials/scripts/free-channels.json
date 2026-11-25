@@ -16,7 +16,8 @@
    "narration": {
     "pt-BR": "E-mail, notificação no navegador e pop-up no site não cobram por mensagem. Servem para o que não precisa de WhatsApp. Use esses canais para aquilo que não pede resposta imediata.",
     "en": "Email, browser notifications and on-site pop-ups have no per-message cost. They suit anything that does not need WhatsApp. Use these channels for anything that does not need an immediate reply.",
-    "zh-CN": "邮件、浏览器通知和站内弹窗没有单条消息费用,适合不需要 WhatsApp 的场景。这些渠道适合不需要立刻回复的内容。"
+    "zh-CN": "邮件、浏览器通知和站内弹窗没有单条消息费用,适合不需要 WhatsApp 的场景。这些渠道适合不需要立刻回复的内容。",
+    "es": "El correo, la notificación en el navegador y el pop-up en el sitio no cobran por mensaje. Sirven para lo que no necesita WhatsApp. Use estos canales para lo que no pide respuesta inmediata."
    }
   },
   {
@@ -31,7 +32,8 @@
    "narration": {
     "pt-BR": "No e-mail, use o SMTP da instalação ou o próprio da casa, preencha o remetente, salve e mande um teste.",
     "en": "For email, use the installation SMTP or the brand's own, fill in the sender, save and send a test.",
-    "zh-CN": "邮件方面,可以使用系统 SMTP 或站点自己的 SMTP,填好发件人,保存后发送测试邮件。"
+    "zh-CN": "邮件方面,可以使用系统 SMTP 或站点自己的 SMTP,填好发件人,保存后发送测试邮件。",
+    "es": "En el correo, use el SMTP de la instalación o el propio de la casa, complete el remitente, guarde y envíe una prueba."
    }
   },
   {
@@ -52,7 +54,8 @@
    "narration": {
     "pt-BR": "Na notificação web, ligue o canal. O jogador precisa aceitar a notificação no site antes de receber.",
     "en": "For web push, turn the channel on. The player must accept notifications on the site before receiving any.",
-    "zh-CN": "网页通知需要先开启渠道。会员必须先在站点上允许通知,才能收到。"
+    "zh-CN": "网页通知需要先开启渠道。会员必须先在站点上允许通知,才能收到。",
+    "es": "En la notificación web, active el canal. El jugador debe aceptar la notificación en el sitio antes de recibirla."
    }
   },
   {
@@ -73,7 +76,8 @@
    "narration": {
     "pt-BR": "No pop-up, ligue o canal e defina por quantas horas a mensagem fica disponível.",
     "en": "For the pop-up, turn the channel on and set how many hours the message stays available.",
-    "zh-CN": "站内弹窗需要开启渠道,并设置消息保留多少小时。"
+    "zh-CN": "站内弹窗需要开启渠道,并设置消息保留多少小时。",
+    "es": "En el pop-up, active el canal y defina por cuántas horas el mensaje queda disponible."
    }
   },
   {
@@ -97,7 +101,8 @@
    "narration": {
     "pt-BR": "Para pop-up e notificação, peça ao programador para colocar o SDK nas páginas da casa, seguindo estas instruções.",
     "en": "For pop-ups and push, ask your developer to add the SDK to your site pages, following these instructions.",
-    "zh-CN": "弹窗和通知需要开发人员按这里的说明,把 SDK 加到站点页面中。"
+    "zh-CN": "弹窗和通知需要开发人员按这里的说明,把 SDK 加到站点页面中。",
+    "es": "Para pop-up y notificación, pida al programador que coloque el SDK en las páginas de la casa, siguiendo estas instrucciones."
    }
   },
   {
@@ -118,7 +123,8 @@
    "narration": {
     "pt-BR": "Nas réguas e campanhas, escolha a ordem dos canais. Marque somente grátis para nunca gastar com WhatsApp.",
     "en": "In flows and campaigns, choose the channel order. Tick free only to never spend on WhatsApp.",
-    "zh-CN": "在自动化流程和营销活动里选择渠道顺序。勾选「仅免费」,就不会在 WhatsApp 上花钱。"
+    "zh-CN": "在自动化流程和营销活动里选择渠道顺序。勾选「仅免费」,就不会在 WhatsApp 上花钱。",
+    "es": "En los flujos y campañas, elija el orden de los canales. Marque solo gratis para nunca gastar en WhatsApp."
    }
   },
   {
@@ -138,12 +144,18 @@
      "弹窗只在会员再次访问站点时出现",
      "邮件请用三种语言填写",
      "配置 SPF 和 DKIM,避免进垃圾箱"
+    ],
+    "es": [
+     "El pop-up solo aparece cuando el jugador vuelve al sitio",
+     "Escriba el correo en los idiomas",
+     "Configure SPF y DKIM para no caer en spam"
     ]
    },
    "narration": {
     "pt-BR": "O pop-up só aparece quando o jogador volta ao site. No e-mail, configure SPF e DKIM para não cair no spam. Comece pelo e-mail: é o mais simples de configurar.",
     "en": "The pop-up only shows when the player returns to the site. For email, set up SPF and DKIM so it does not land in spam. Start with email: it is the simplest to set up.",
-    "zh-CN": "弹窗只在会员再次访问站点时出现。邮件要配置 SPF 和 DKIM,以免进入垃圾邮件。先从邮件开始,它最容易配置。"
+    "zh-CN": "弹窗只在会员再次访问站点时出现。邮件要配置 SPF 和 DKIM,以免进入垃圾邮件。先从邮件开始,它最容易配置。",
+    "es": "El pop-up solo aparece cuando el jugador vuelve al sitio. En el correo, configure SPF y DKIM para no caer en spam. Empiece por el correo: es lo más simple de configurar."
    }
   }
  ]

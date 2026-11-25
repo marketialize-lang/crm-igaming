@@ -22,7 +22,7 @@ export default function HrSettingsPage() {
   useEffect(() => { if (cfg.data) setF(cfg.data.config); }, [cfg.data]);
   const save = () => { setMsg(""); hr.setConfig(f!).then(() => { setMsg(t("saved")); qc.invalidateQueries({ queryKey: ["hr-config"] }); }).catch((e) => setMsg(err(e))); };
   const addItem = () => { setMsg(""); hr.saveItem(null, { name: item.name, type: item.type as PayItem["type"], calc: item.calc as PayItem["calc"], value: Number(item.value), country: item.country || null, active: true }).then(() => { setItem({ ...item, name: "", value: "" }); qc.invalidateQueries({ queryKey: ["hr-items"] }); }).catch((e) => setMsg(err(e))); };
-  const url = typeof window !== "undefined" && cfg.data?.punchKey ? `${window.location.origin}/punch?k=${cfg.data.punchKey}` : "";
+  const url = typeof window !== "undefined" && cfg.data?.punchKey ? `${window.location.origin}/punch#k=${cfg.data.punchKey}` : "";
   if (cfg.error) return <QueryError error={cfg.error} />;
   if (!f) return <Skeleton className="h-60" />;
   const set = (k: keyof HrConfig, v: string | boolean) => setF({ ...f, [k]: typeof v === "string" && NUMS.includes(k) ? Number(v) : v } as HrConfig);

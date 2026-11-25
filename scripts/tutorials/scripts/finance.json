@@ -1,0 +1,135 @@
+{
+ "id": "finance",
+ "scenes": [
+  {
+   "kind": "title"
+  },
+  {
+   "kind": "screen",
+   "route": "/finance",
+   "actions": [
+    {
+     "wait": 800
+    }
+   ],
+   "highlight": "[data-tour=fin-summary]",
+   "narration": {
+    "pt-BR": "O Financeiro mostra quanto a operação realmente ganha: receita, custos, despesas, contas a pagar e a receber e caixa. É gestão gerencial, não substitui a contabilidade oficial.",
+    "en": "Finance shows what the operation really earns: revenue, costs, expenses, payables, receivables and cash. It is management accounting and does not replace official accounting.",
+    "zh-CN": "财务模块显示业务真正赚多少:收入、成本、费用、应付、应收和现金。这是管理账,不能替代正式会计。",
+    "es": "Finanzas muestra cuánto gana realmente la operación: ingresos, costos, gastos, cuentas por pagar y por cobrar y caja. Es gestión gerencial, no reemplaza la contabilidad oficial."
+   }
+  },
+  {
+   "kind": "screen",
+   "route": "/finance/settings",
+   "actions": [
+    {
+     "wait": 800
+    }
+   ],
+   "highlight": "[data-tour=fin-sources]",
+   "narration": {
+    "pt-BR": "Em Configurações, escolha quais fontes entram sozinhas, como resultado de jogo, folha e influenciadores, e ajuste o plano de contas.",
+    "en": "In Settings, choose which sources flow in automatically, such as game result, payroll and influencers, and adjust the chart of accounts.",
+    "zh-CN": "在设置中选择哪些来源自动入账,例如游戏结果、工资和主播,并调整会计科目。",
+    "es": "En Configuración, elija qué fuentes entran solas, como resultado de juego, nómina e influencers, y ajuste el plan de cuentas."
+   }
+  },
+  {
+   "kind": "screen",
+   "route": "/finance/payables",
+   "actions": [
+    {
+     "wait": 800
+    }
+   ],
+   "highlight": "[data-tour=fin-list-out]",
+   "narration": {
+    "pt-BR": "Em contas a pagar, lance vencimentos, parcelas ou recorrências e dê baixa total ou parcial. Nada de conta esquecida.",
+    "en": "In payables, enter due dates, installments or recurrences and settle fully or partially. No forgotten bills.",
+    "zh-CN": "在应付账款中录入到期日、分期或定期付款,并全额或部分核销。再也不会漏付账单。",
+    "es": "En cuentas por pagar, cargue vencimientos, cuotas o recurrencias y dé de baja total o parcial. Ninguna cuenta olvidada."
+   }
+  },
+  {
+   "kind": "screen",
+   "route": "/finance/cashflow",
+   "actions": [
+    {
+     "wait": 800
+    }
+   ],
+   "highlight": "[data-tour=fin-cashflow]",
+   "narration": {
+    "pt-BR": "O fluxo de caixa mostra o realizado e o previsto, para você saber se vai ter dinheiro para pagar o que vem pela frente.",
+    "en": "Cash flow shows actual and forecast, so you know whether you will have money to pay what is coming.",
+    "zh-CN": "现金流显示已发生和预测金额,让您知道是否有足够的钱支付接下来的账单。",
+    "es": "El flujo de caja muestra lo realizado y lo previsto, para saber si tendrá dinero para pagar lo que viene."
+   }
+  },
+  {
+   "kind": "screen",
+   "route": "/finance/dre",
+   "actions": [
+    {
+     "wait": 800
+    }
+   ],
+   "highlight": "[data-tour=fin-dre]",
+   "narration": {
+    "pt-BR": "A DRE mostra o resultado por mês, casa ou país. Compare com o orçamento e descubra onde gastar menos.",
+    "en": "The P&L shows the result by month, brand or country. Compare with the budget and find where to spend less.",
+    "zh-CN": "利润表按月份、站点或国家显示结果。与预算对比,找出可以少花钱的地方。",
+    "es": "El estado de resultados muestra el resultado por mes, casa o país. Compare con el presupuesto y descubra dónde gastar menos."
+   }
+  },
+  {
+   "kind": "screen",
+   "route": "/finance/recon",
+   "actions": [
+    {
+     "wait": 800
+    }
+   ],
+   "highlight": "[data-tour=fin-recon]",
+   "narration": {
+    "pt-BR": "Importe o extrato em CSV na conciliação e aceite as sugestões de casamento. Assim o caixa do sistema bate com o do banco.",
+    "en": "Import the bank statement as CSV in reconciliation and accept the match suggestions. That way the system's cash matches the bank's.",
+    "zh-CN": "在对账中导入 CSV 银行流水并接受匹配建议。这样系统中的现金就与银行一致。",
+    "es": "Importe el extracto en CSV en la conciliación y acepte las sugerencias de cruce. Así la caja del sistema coincide con la del banco."
+   }
+  },
+  {
+   "kind": "tips",
+   "bullets": {
+    "pt-BR": [
+     "Feche o mês em Configurações > Períodos",
+     "Reabrir um período exige motivo e fica na auditoria",
+     "Confirme os números com seu contador"
+    ],
+    "en": [
+     "Close the month in Settings > Periods",
+     "Reopening a period requires a reason and is audited",
+     "Confirm the numbers with your accountant"
+    ],
+    "zh-CN": [
+     "在设置 > 期间中结账",
+     "重新打开期间须填写原因并留痕",
+     "请与会计师确认数字"
+    ],
+    "es": [
+     "Cierre el mes en Configuración > Períodos",
+     "Reabrir un período exige motivo y queda en la auditoría",
+     "Confirme los números con su contador"
+    ]
+   },
+   "narration": {
+    "pt-BR": "Feche o mês em Configurações, Períodos. Reabrir exige motivo e fica na auditoria. Resultado de jogo conta na DRE, mas não no caixa. Confirme os números com o seu contador: aqui é gestão, não contabilidade oficial.",
+    "en": "Close the month in Settings, Periods. Reopening requires a reason and is audited. Game result counts in the P&L but not in cash. Confirm the numbers with your accountant: this is management, not official accounting.",
+    "zh-CN": "请在设置的「期间」中结账。重新打开需要填写原因并留痕。游戏结果计入利润表,但不计入现金。请与会计师确认数字:这里是管理账,不是正式会计。",
+    "es": "Cierre el mes en Configuración, Períodos. Reabrir exige motivo y queda en la auditoría. El resultado de juego cuenta en el estado de resultados, pero no en la caja. Confirme los números con su contador: aquí es gestión, no contabilidad oficial."
+   }
+  }
+ ]
+}

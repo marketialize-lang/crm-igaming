@@ -1,0 +1,135 @@
+{
+ "id": "hr-employees",
+ "scenes": [
+  {
+   "kind": "title"
+  },
+  {
+   "kind": "screen",
+   "route": "/hr/settings",
+   "actions": [
+    {
+     "wait": 800
+    }
+   ],
+   "highlight": "[data-tour=hr-settings]",
+   "narration": {
+    "pt-BR": "Aqui ficam o cadastro, o ponto e a folha da equipe, com as regras que você define. Comece pelas configurações: tolerâncias, adicional noturno e horas extras.",
+    "en": "Team records, time clock and payroll live here, with rules you define. Start with settings: tolerances, night differential and overtime.",
+    "zh-CN": "团队档案、打卡和工资都在这里,规则由您自己设定。先从设置开始:容忍时间、夜班津贴和加班。",
+    "es": "Aquí viven el registro, el control horario y la nómina del equipo, con las reglas que usted define. Empiece por la configuración: tolerancias, adicional nocturno y horas extras."
+   }
+  },
+  {
+   "kind": "screen",
+   "route": "/hr",
+   "actions": [
+    {
+     "wait": 800
+    }
+   ],
+   "highlight": "[data-tour=hr-add-employee]",
+   "narration": {
+    "pt-BR": "Cadastre cada funcionário com moeda, salário e escala. Um painel só evita planilhas soltas e erros de folha.",
+    "en": "Register each employee with currency, salary and schedule. A single panel avoids scattered spreadsheets and payroll mistakes.",
+    "zh-CN": "登记每位员工的币种、工资和排班。统一在一个面板中管理,避免零散表格和工资出错。",
+    "es": "Registre a cada empleado con moneda, salario y turno. Un solo panel evita planillas sueltas y errores de nómina."
+   }
+  },
+  {
+   "kind": "screen",
+   "route": "/hr/schedules",
+   "actions": [
+    {
+     "wait": 800
+    }
+   ],
+   "highlight": "[data-tour=hr-schedules]",
+   "narration": {
+    "pt-BR": "Crie as escalas, inclusive turnos que viram o dia. A escala é a base para calcular atrasos e horas extras.",
+    "en": "Create schedules, including overnight shifts. The schedule is the base for calculating lateness and overtime.",
+    "zh-CN": "创建排班,包括跨天的夜班。排班是计算迟到和加班的基础。",
+    "es": "Cree los turnos, incluidos los que cruzan el día. El turno es la base para calcular atrasos y horas extras."
+   }
+  },
+  {
+   "kind": "screen",
+   "route": "/hr/clock",
+   "actions": [
+    {
+     "wait": 800
+    }
+   ],
+   "highlight": "[data-tour=hr-punch-buttons]",
+   "narration": {
+    "pt-BR": "Quem tem login bate o ponto aqui. Quem não tem usa a página com matrícula e PIN. Ajustes só pelo gestor, com justificativa.",
+    "en": "People with a login clock in here. Others use the ID and PIN page. Adjustments only by a manager, with a reason.",
+    "zh-CN": "有账号的员工在这里打卡。没有账号的使用工号加 PIN 页面。调整只能由主管填写理由后进行。",
+    "es": "Quien tiene inicio de sesión marca aquí. Quien no, usa la página con número de empleado y PIN. Los ajustes solo los hace el gestor, con justificación."
+   }
+  },
+  {
+   "kind": "screen",
+   "route": "/hr/timesheet",
+   "actions": [
+    {
+     "wait": 800
+    }
+   ],
+   "highlight": "[data-tour=hr-timesheet]",
+   "narration": {
+    "pt-BR": "O espelho do mês reúne horas, atrasos e extras de cada pessoa. Confira antes de fechar a folha.",
+    "en": "The monthly timesheet gathers hours, lateness and overtime for each person. Check it before closing payroll.",
+    "zh-CN": "月度考勤表汇总每个人的工时、迟到和加班。结算工资前请先核对。",
+    "es": "La hoja de asistencia del mes reúne horas, atrasos y extras de cada persona. Revísela antes de cerrar la nómina."
+   }
+  },
+  {
+   "kind": "screen",
+   "route": "/hr/payroll",
+   "actions": [
+    {
+     "wait": 800
+    }
+   ],
+   "highlight": "[data-tour=hr-calc]",
+   "narration": {
+    "pt-BR": "Em Folha, escolha o mês, lance bônus ou adiantamentos, clique em calcular, confira e feche. Reabrir exige um motivo e fica na auditoria.",
+    "en": "In Payroll, pick the month, add bonuses or advances, click calculate, review and close. Reopening requires a reason and is audited.",
+    "zh-CN": "在「工资」中选择月份,添加奖金或预支,点击计算,核对后结账。重新打开需要填写原因并留下审计记录。",
+    "es": "En Nómina, elija el mes, cargue bonos o adelantos, haga clic en calcular, revise y cierre. Reabrir exige un motivo y queda en la auditoría."
+   }
+  },
+  {
+   "kind": "tips",
+   "bullets": {
+    "pt-BR": [
+     "O sistema não traz lei trabalhista: confirme com seu contador",
+     "Folha fechada é imutável: reabra só com motivo",
+     "Registro original de ponto nunca é apagado"
+    ],
+    "en": [
+     "The system embeds no labor law: confirm with your accountant",
+     "A closed payroll is immutable: reopen only with a reason",
+     "The original punch record is never deleted"
+    ],
+    "zh-CN": [
+     "系统不内置劳动法规:请与会计师确认",
+     "已结账的工资不可修改:须填写原因才能重新打开",
+     "原始打卡记录永远不会被删除"
+    ],
+    "es": [
+     "El sistema no trae legislación laboral: confirme con su contador",
+     "La nómina cerrada es inmutable: reabra solo con motivo",
+     "El registro original de marcación nunca se borra"
+    ]
+   },
+   "narration": {
+    "pt-BR": "O sistema não traz lei trabalhista de nenhum país, então confirme as regras com o seu contador. Folha fechada não muda: para corrigir, reabra com justificativa. Uma equipe bem organizada evita erros e retrabalho.",
+    "en": "The system embeds no country's labor law, so confirm the rules with your accountant. A closed payroll does not change: to fix it, reopen with a reason. A well-organized team avoids errors and rework.",
+    "zh-CN": "系统不内置任何国家的劳动法规,请与会计师确认规则。已结账的工资不可更改:如需更正,请填写原因后重新打开。团队管理有序,才能少出错、少返工。",
+    "es": "El sistema no trae la legislación laboral de ningún país, así que confirme las reglas con su contador. La nómina cerrada no cambia: para corregir, reabra con justificación. Un equipo bien organizado evita errores y retrabajo."
+   }
+  }
+ ]
+}

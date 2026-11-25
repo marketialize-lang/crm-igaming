@@ -6,7 +6,7 @@ export type PocketChannel = "telegram" | "whatsapp";
 export type PocketAlert = "autopausa" | "liquidez" | "baleia" | "queda_depositos" | "pagamentos" | "saques";
 export interface PocketLink {
   id: string; userId: string; userName: string | null; userRole: string | null; channel: PocketChannel; chatHint: string; active: boolean;
-  locale: "pt-BR" | "en" | "zh-CN" | null; reportEnabled: boolean; reportHour: number; topActions: boolean; alerts: PocketAlert[]; voice: boolean; dropPct: number;
+  locale: "pt-BR" | "en" | "zh-CN" | "es" | null; reportEnabled: boolean; reportHour: number; topActions: boolean; alerts: PocketAlert[]; voice: boolean; dropPct: number;
   linkedAt: string; windowOpen: boolean | null;
 }
 export interface PocketConfig {

@@ -3,7 +3,7 @@
  * Regras: sem urgencia falsa, sem prometer ganho, sem mirar perdas do jogador, sem pressionar quem pode estar em risco.
  * Lista conservadora: na duvida, bloqueia (o atendente pode reescrever).
  */
-export type RgViolation = "urgencia_falsa" | "promessa_de_ganho" | "mira_perdas" | "pressao_ou_vicio";
+export type RgViolation = "urgencia_falsa" | "promessa_de_ganho" | "mira_perdas" | "pressao_ou_vicio" | "link_ou_contato";
 
 const RULES: { code: RgViolation; re: RegExp }[] = [
   {
@@ -50,6 +50,18 @@ const RULES: { code: RgViolation; re: RegExp }[] = [
       "i",
     ),
   },
+  {
+    // V15-3: texto escrito pela IA nunca leva link, e-mail nem telefone (vetor de phishing por injecao de prompt). Variaveis {link} sao permitidas.
+    code: "link_ou_contato",
+    re: new RegExp(
+      [
+        "https?:\\/\\/", "\\bwww\\.", "[a-z0-9._%+-]+@[a-z0-9.-]+\\.[a-z]{2,}",
+        "\\b[a-z0-9][a-z0-9-]{1,}\\.(com|net|org|io|bet|br|co|info|xyz|app|me|link|ly|cn|top|vip|club|site|online|gl|cc|tk|ru)\\b",
+        "(?<![\\w{])\\+?\\d[\\d\\s().-]{7,}\\d(?![\\w}])", "\\b(t\\.me|wa\\.me|bit\\.ly)\\b",
+      ].join("|"),
+      "i",
+    ),
+  },
 ];
 
 const strip = (s: string) => s.normalize("NFD").replace(/[̀-ͯ]/g, "");
@@ -73,9 +85,29 @@ export const RG_PROMPT = [
   "- Mantenha as variaveis entre chaves exatamente como estao ({nome}, {bonus}, {codigo_bonus}, {link}).",
 ].join("\n");
 
-/** Remove telefone e e-mail de um texto antes de envia-lo ao provedor de IA. */
+const luhn = (d: string): boolean => {
+  if (d.length < 13 || d.length > 19) return false;
+  let sum = 0;
+  for (let i = 0; i < d.length; i++) { let n = Number(d[d.length - 1 - i]); if (i % 2 === 1) { n *= 2; if (n > 9) n -= 9; } sum += n; }
+  return sum % 10 === 0;
+};
+
+/** Remove dados pessoais de um texto antes de envia-lo ao provedor de IA: e-mail, telefone, CPF/CNPJ (com ou sem pontuacao), cartao, IBAN, UUID (chave PIX aleatoria). */
 export function redactPii(text: string): string {
   return text
     .replace(/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/gi, "[email]")
+    .replace(/\b[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\b/gi, "[chave]")
+    .replace(/\b[A-Z]{2}\d{2}[A-Z0-9]{11,30}\b/g, "[conta]")
+    .replace(/(?<![\w])\d{2}\.?\d{3}\.?\d{3}\/?\d{4}-?\d{2}(?![\w])/g, "[doc]")
+    .replace(/(?<![\w])\d{3}\.?\d{3}\.?\d{3}-?\d{2}(?![\w])/g, "[doc]")
+    .replace(/(?<![\w+])(?:\d[ -]?){12,18}\d(?![\w])/g, (m) => (luhn(m.replace(/\D/g, "")) ? "[cartao]" : m))
     .replace(/(?<![\w])\+?\d[\d\s().-]{7,}\d(?![\w])/g, "[telefone]");
+}
+
+/** V15-3: rotulo vindo de fora (UTM, nome de campanha) tratado como dado nao confiavel: so letras, numeros e _ - . espaco, ate 40 caracteres. */
+export function untrustedLabel(v: unknown): { text: string; tainted: boolean } {
+  const raw = String(v ?? "");
+  const clean = raw.normalize("NFKC").replace(/[^\p{L}\p{N} _.-]/gu, "").replace(/\s+/g, " ").trim().slice(0, 40);
+  const tainted = clean !== raw.trim();
+  return { text: tainted ? "origem_sanitizada" : clean, tainted }; // texto suspeito nao chega ao modelo (so o aviso de que existia)
 }

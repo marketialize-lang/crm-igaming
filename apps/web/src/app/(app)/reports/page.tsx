@@ -12,7 +12,7 @@ import { useErrText, useFmt } from "@/components/money-common";
 import { dateDay, num } from "@/lib/format";
 
 const SCOPES: ReportScope[] = ["all", "brand", "team", "agent"];
-const LOCALES: Locale[] = ["pt-BR", "en", "zh-CN"];
+const LOCALES: Locale[] = ["pt-BR", "en", "zh-CN", "es"];
 
 /** Seletor de escopo + id (casa, equipe ou atendente). */
 function ScopePicker({ scope, scopeId, setScope, setScopeId }: { scope: ReportScope; scopeId: string; setScope: (s: ReportScope) => void; setScopeId: (s: string) => void }) {

@@ -1,0 +1,119 @@
+{
+ "id": "profit-by-game",
+ "scenes": [
+  {
+   "kind": "title"
+  },
+  {
+   "kind": "screen",
+   "route": "/profit-games",
+   "actions": [
+    {
+     "wait": 800
+    }
+   ],
+   "highlight": "[data-tour=profit-games]",
+   "narration": {
+    "pt-BR": "Nem todo jogo deixa o mesmo lucro, porque o royalty muda por provedor. Aqui você vê, por jogo, a aposta, o GGR, o royalty, o lucro real e o RTP.",
+    "en": "Not every game earns the same profit, because royalty changes by provider. Here you see, per game, the stake, GGR, royalty, real profit and RTP.",
+    "zh-CN": "不同游戏带来的利润不同,因为各服务商的版税不一样。这里按游戏显示投注、公司输赢、版税、真实利润和 RTP。",
+    "es": "No todos los juegos dejan la misma ganancia, porque la regalía cambia por proveedor. Aquí ve, por juego, la apuesta, el GGR, la regalía, la ganancia real y el RTP."
+   }
+  },
+  {
+   "kind": "screen",
+   "route": "/profit-games",
+   "actions": [
+    {
+     "wait": 800
+    }
+   ],
+   "highlight": "[data-tour=games-policy]",
+   "narration": {
+    "pt-BR": "Em cada casa você liga ou desliga priorizar jogos sem royalty e ajusta a tolerância de RTP. O painel só destaca: nada é trocado sozinho.",
+    "en": "For each brand you turn prioritizing royalty-free games on or off and set the RTP tolerance. The panel only highlights: nothing is changed by itself.",
+    "zh-CN": "每个站点都可开关「优先免版税游戏」并调整 RTP 容差。面板只做提示,不会自动更换任何内容。",
+    "es": "En cada casa activa o desactiva priorizar juegos sin regalías y ajusta la tolerancia de RTP. El panel solo destaca: nada cambia solo."
+   }
+  },
+  {
+   "kind": "screen",
+   "route": "/profit-games",
+   "actions": [
+    {
+     "wait": 800
+    }
+   ],
+   "highlight": "[data-tour=profit-priority]",
+   "narration": {
+    "pt-BR": "A recomendação para o jogador usa a afinidade dele. A margem só desempata entre jogos de RTP equivalente, nunca passa na frente de um RTP melhor.",
+    "en": "The recommendation for a player uses their affinity. Margin only breaks ties between games with equivalent RTP, and never beats a better RTP.",
+    "zh-CN": "给会员的推荐以其偏好为准。利润率只在 RTP 相当的游戏之间作平局依据,绝不会压过更高的 RTP。",
+    "es": "La recomendación para el jugador usa su afinidad. El margen solo desempata entre juegos de RTP equivalente y nunca pasa por delante de un RTP mejor."
+   }
+  },
+  {
+   "kind": "screen",
+   "route": "/settings?tab=costs",
+   "actions": [
+    {
+     "wait": 800
+    }
+   ],
+   "highlight": "[data-tour=costs-panel]",
+   "narration": {
+    "pt-BR": "Para os números fecharem, cadastre os jogos, o RTP e a categoria em Custos, e peça à casa para enviar o resumo por jogo.",
+    "en": "For the numbers to add up, register games, RTP and category under Costs, and ask your brand to send the per-game summary.",
+    "zh-CN": "要让数字准确,请在「成本」中登记游戏、RTP 和类别,并请站点发送按游戏汇总。",
+    "es": "Para que los números cuadren, registre los juegos, el RTP y la categoría en Costos, y pida a la casa que envíe el resumen por juego."
+   }
+  },
+  {
+   "kind": "screen",
+   "route": "/profit-games",
+   "actions": [
+    {
+     "wait": 800
+    }
+   ],
+   "highlight": "[data-tour=games-scenario-link]",
+   "narration": {
+    "pt-BR": "Siga o link para o Lucro real e simule quanto muda ao migrar parte dos jogadores para jogos sem royalty. É uma estimativa, não uma garantia.",
+    "en": "Follow the link to Real profit and simulate how much changes by moving some players to royalty-free games. It is an estimate, not a guarantee.",
+    "zh-CN": "点击链接进入「真实利润」,模拟把部分会员转到免版税游戏会有多大变化。这只是估算,不是保证。",
+    "es": "Siga el enlace a Ganancia real y simule cuánto cambia al migrar parte de los jugadores a juegos sin regalías. Es una estimación, no una garantía."
+   }
+  },
+  {
+   "kind": "tips",
+   "bullets": {
+    "pt-BR": [
+     "Margem nunca passa na frente de RTP melhor",
+     "Autoexcluídos e menores não recebem recomendação",
+     "O jogador vê o RTP, nunca o royalty"
+    ],
+    "en": [
+     "Margin never beats a better RTP",
+     "Self-excluded players and minors get no recommendation",
+     "Players see the RTP, never the royalty"
+    ],
+    "zh-CN": [
+     "利润率绝不压过更高的 RTP",
+     "自我排除和未成年会员不会收到推荐",
+     "会员只看到 RTP,看不到版税"
+    ],
+    "es": [
+     "El margen nunca pasa por delante de un RTP mejor",
+     "Autoexcluidos y menores no reciben recomendación",
+     "El jugador ve el RTP, nunca la regalía"
+    ]
+   },
+   "narration": {
+    "pt-BR": "Use a variável de jogo recomendado nas mensagens e o texto sai com o RTP. Lembre: quem está autoexcluído, é menor ou tem trava de risco não recebe recomendação. Jogo responsável sempre vem primeiro.",
+    "en": "Use the recommended-game variable in messages and the text goes out with the RTP. Remember: self-excluded players, minors and those with a risk lock get no recommendation. Responsible gaming always comes first.",
+    "zh-CN": "在消息中使用推荐游戏变量,文案会带上 RTP。请记住:自我排除、未成年或有风险限制的会员不会收到推荐。负责任博彩永远优先。",
+    "es": "Use la variable de juego recomendado en los mensajes y el texto sale con el RTP. Recuerde: quien está autoexcluido, es menor o tiene bloqueo de riesgo no recibe recomendación. El juego responsable va primero."
+   }
+  }
+ ]
+}

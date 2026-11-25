@@ -4,7 +4,7 @@
 
 ## What it does
 - **Records**: name, document (encrypted), job title, department, brands, country, currency, free-text contract type, hire/termination dates, salary (monthly, daily or hourly), time zone, schedule, optional link to a system user. Personal data and salary: `hr.manage` only (owner/admin). Managers (`hr.team`) see team punches and schedules, without salary or document. Employees see only their own.
-- **Time clock**: in, break start/end, out, using **server** time, the employee's time zone, IP and device. From the panel (Time clock tab) or the `/punch?k=<key>` page with employee ID + PIN (5 wrong tries lock it for 15 min). Adjustments only by a manager, with a reason, in a separate table: the original record is never changed or deleted (the app only has INSERT/SELECT) and everything is audited.
+- **Time clock**: in, break start/end, out, using **server** time, the employee's time zone, IP and device. From the panel (Time clock tab) or the `/punch#k=<key>` page with employee ID + PIN (5 wrong tries lock it for 15 min). Adjustments only by a manager, with a reason, in a separate table: the original record is never changed or deleted (the app only has INSERT/SELECT) and everything is audited.
 - **Schedules**: hours per weekday; end equal to or before start = overnight shift crossing midnight (belongs to the day it started).
 - **Occurrences**: absence, medical leave, vacation, day off, other; paid or unpaid.
 - **Monthly timesheet**: worked, expected, overtime, lateness, night, absences, time bank. CSV and print-ready HTML (save as PDF).

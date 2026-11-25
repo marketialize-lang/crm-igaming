@@ -16,3 +16,4 @@ Menu: **Canais**, aba **SMS**.
 - PARAR, STOP e similares inserem o número na lista de bloqueio. Você também pode bloquear à mão.
 - Horário silencioso e limite diário valem para SMS e somam com os outros canais.
 - Limitação: o webhook aceita apenas JSON. Para provedores que enviam formulário (Twilio), use um intermediário ou o modo HTTP.
+- Segurança (V1.5): trocar a apiBase/URL do provedor com segredo guardado exige dono/admin e reenviar o segredo. O SMS de teste tem teto por hora (`SMS_TEST_PER_HOUR`, padrão 10 por casa). Remover um bloqueio (opt-out) é só dono/admin e fica na auditoria. Recibos assinados repetidos na janela de tolerância são ignorados.

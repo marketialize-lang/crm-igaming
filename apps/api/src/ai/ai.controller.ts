@@ -13,7 +13,7 @@ const writeSchema = z.object({
   goal: z.string().trim().min(3).max(800),
   tone: z.enum(["amigavel", "profissional", "direto", "caloroso", "vip"]).default("amigavel"),
   channel: z.enum(["whatsapp", "email", "sms", "push", "popup"]).default("whatsapp"),
-  langs: z.array(lang).min(1).max(3).default(["pt-BR", "en", "zh-CN"]),
+  langs: z.array(lang).min(1).max(4).default(["pt-BR", "en", "zh-CN"]),
   offer: z.string().trim().max(300).optional(),
 });
 const translateSchema = z.object({ text: z.string().trim().min(1).max(4000), target: lang, direction: z.enum(["incoming", "outgoing"]).default("incoming") });
@@ -59,7 +59,7 @@ export class AiController {
   @Post("manager")
   @HttpCode(200)
   @Throttle(LIMIT)
-  @RequirePermission("dashboard.read")
+  @RequirePermission("players.write")
   manager(@Req() req: AuthedRequest, @Body() body: unknown) {
     return this.ai.managerOfDay(req.user, parseBody(managerSchema, body), req.ip);
   }

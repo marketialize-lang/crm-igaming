@@ -267,18 +267,21 @@ describe("ponto, ajuste auditado e PIN", () => {
     const cfg = await api(ctx.url, owner, "/hr/config");
     const key = cfg.body.punchKey as string;
     assert.ok(key && cfg.body.disclaimer["pt-BR"].includes("contador"));
-    const pin = await api(ctx.url, owner, `/hr/employees/${empB}/pin`, json({ pin: "4821" }));
-    assert.equal(pin.body.pin, "4821");
+    assert.equal((await api(ctx.url, owner, `/hr/employees/${empB}/pin`, json({ pin: "4821" }))).status, 400, "V15-12: PIN novo tem no minimo 6 digitos");
+    const pin = await api(ctx.url, owner, `/hr/employees/${empB}/pin`, json({ pin: "482193" }));
+    assert.equal(pin.body.pin, "482193");
     const pub = (b: Record<string, unknown>) => api(ctx.url, "", "/hr/public/clock", json({ key, code: "E2", ...b }));
-    const ok = await pub({ pin: "4821", kind: "in" });
+    const ok = await pub({ pin: "482193", kind: "in" });
     assert.equal(ok.status, 200, JSON.stringify(ok.body));
     assert.equal(ok.body.punch.id > 0, true);
     const row = (await ownerQuery(T(), `select source, ip from hr_punches where employee_id = $1`, [empB]))[0];
     assert.equal(row.source, "pin");
     assert.ok(row.ip);
-    assert.equal((await api(ctx.url, "", "/hr/public/clock", json({ key: "chave-errada-123", code: "E2", pin: "4821" }))).status, 401);
+    assert.equal((await api(ctx.url, "", "/hr/public/clock", json({ key: "chave-errada-123", code: "E2", pin: "482193" }))).status, 401);
     for (let i = 0; i < 5; i++) assert.equal((await pub({ pin: "0000" })).status, 401);
-    assert.equal((await pub({ pin: "4821", kind: "out" })).status, 429, "bloqueado mesmo com o PIN certo");
+    const locked = await pub({ pin: "482193", kind: "out" });
+    assert.equal(locked.status, 401, "bloqueado mesmo com o PIN certo, com a MESMA resposta de PIN errado (V15-12: sem oraculo de existencia)");
+    assert.equal(locked.body.error.code, "invalid_credentials");
   });
 });
 

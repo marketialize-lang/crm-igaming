@@ -15,6 +15,7 @@ export const DISCLAIMER = {
   "pt-BR": "Gestão gerencial; não substitui contabilidade oficial.",
   en: "Management accounting; does not replace official accounting.",
   "zh-CN": "管理性财务;不能替代正式会计。",
+  es: "Gestión gerencial; no sustituye la contabilidad oficial.",
 } as const;
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
@@ -55,7 +56,7 @@ export const partySchema = z.object({
 const entryBase = {
   direction: z.enum(["in", "out"]), description: z.string().trim().min(1).max(300), categoryId: id, costCenterId: id.nullish(), accountId: id.nullish(), partyId: id.nullish(),
   brandId: id.nullish(), country: z.string().trim().length(2).toUpperCase().nullish(), currency: cur.optional(), amount: money,
-  competenceDate: z.string().regex(DAY).optional(), dueDate: z.string().regex(DAY).nullish(), attachmentUrl: z.string().trim().url().max(1000).nullish(), notes: z.string().max(1000).nullish(),
+  competenceDate: z.string().regex(DAY).optional(), dueDate: z.string().regex(DAY).nullish(), attachmentUrl: z.string().trim().url().max(1000).refine((v) => /^https:\/\//i.test(v), "anexo: so links https").nullish(), notes: z.string().max(1000).nullish(),
 };
 export const entrySchema = z.object({
   ...entryBase, installments: z.number().int().min(1).max(120).default(1),
@@ -77,21 +78,21 @@ export const budgetSchema = z.object({
   items: z.array(z.object({ categoryId: id, costCenterId: id.nullish(), amountBase: z.number().min(0).max(1e13) })).min(1).max(500),
 });
 
-const DEFAULTS: { code: string; pt: string; en: string; zh: string; kind: "revenue" | "cost" | "expense"; key: string | null }[] = [
-  { code: "1.01", pt: "Receita de jogo (GGR)", en: "Gaming revenue (GGR)", zh: "游戏收入(GGR)", kind: "revenue", key: "game_ggr" },
-  { code: "1.02", pt: "Outras receitas", en: "Other revenue", zh: "其他收入", kind: "revenue", key: null },
-  { code: "2.01", pt: "Royalties de provedores", en: "Provider royalties", zh: "供应商版税", kind: "cost", key: "game_royalty" },
-  { code: "2.02", pt: "Taxas de pagamento", en: "Payment fees", zh: "支付手续费", kind: "cost", key: "game_payment_fees" },
-  { code: "2.03", pt: "Impostos sobre jogo", en: "Gaming taxes", zh: "博彩税", kind: "cost", key: "game_tax" },
-  { code: "2.04", pt: "Bônus", en: "Bonuses", zh: "红利", kind: "cost", key: "game_bonus" },
-  { code: "3.01", pt: "Marketing e mídia", en: "Marketing and media", zh: "营销与媒体", kind: "expense", key: "marketing" },
-  { code: "3.02", pt: "Influenciadores", en: "Influencers", zh: "网红", kind: "expense", key: "influencers" },
-  { code: "3.03", pt: "Folha de pagamento", en: "Payroll", zh: "工资", kind: "expense", key: "payroll" },
-  { code: "3.04", pt: "Comissões (提成)", en: "Commissions (提成)", zh: "提成", kind: "expense", key: "team_commission" },
-  { code: "3.05", pt: "Servidores e software", en: "Servers and software", zh: "服务器与软件", kind: "expense", key: null },
-  { code: "3.06", pt: "Aluguel", en: "Rent", zh: "租金", kind: "expense", key: null },
-  { code: "3.07", pt: "Mensagens (BM/SMS)", en: "Messaging (BM/SMS)", zh: "消息(BM/SMS)", kind: "expense", key: "messages" },
-  { code: "3.99", pt: "Outros", en: "Other", zh: "其他", kind: "expense", key: null },
+const DEFAULTS: { code: string; pt: string; en: string; zh: string; es: string; kind: "revenue" | "cost" | "expense"; key: string | null }[] = [
+  { code: "1.01", pt: "Receita de jogo (GGR)", en: "Gaming revenue (GGR)", zh: "游戏收入(GGR)", es: "Ingresos de juego (GGR)", kind: "revenue", key: "game_ggr" },
+  { code: "1.02", pt: "Outras receitas", en: "Other revenue", zh: "其他收入", es: "Otros ingresos", kind: "revenue", key: null },
+  { code: "2.01", pt: "Royalties de provedores", en: "Provider royalties", zh: "供应商版税", es: "Regalías de proveedores", kind: "cost", key: "game_royalty" },
+  { code: "2.02", pt: "Taxas de pagamento", en: "Payment fees", zh: "支付手续费", es: "Comisiones de pago", kind: "cost", key: "game_payment_fees" },
+  { code: "2.03", pt: "Impostos sobre jogo", en: "Gaming taxes", zh: "博彩税", es: "Impuestos sobre juego", kind: "cost", key: "game_tax" },
+  { code: "2.04", pt: "Bônus", en: "Bonuses", zh: "红利", es: "Bonos", kind: "cost", key: "game_bonus" },
+  { code: "3.01", pt: "Marketing e mídia", en: "Marketing and media", zh: "营销与媒体", es: "Marketing y medios", kind: "expense", key: "marketing" },
+  { code: "3.02", pt: "Influenciadores", en: "Influencers", zh: "网红", es: "Influencers", kind: "expense", key: "influencers" },
+  { code: "3.03", pt: "Folha de pagamento", en: "Payroll", zh: "工资", es: "Nómina", kind: "expense", key: "payroll" },
+  { code: "3.04", pt: "Comissões (提成)", en: "Commissions (提成)", zh: "提成", es: "Comisiones (提成)", kind: "expense", key: "team_commission" },
+  { code: "3.05", pt: "Servidores e software", en: "Servers and software", zh: "服务器与软件", es: "Servidores y software", kind: "expense", key: null },
+  { code: "3.06", pt: "Aluguel", en: "Rent", zh: "租金", es: "Alquiler", kind: "expense", key: null },
+  { code: "3.07", pt: "Mensagens (BM/SMS)", en: "Messaging (BM/SMS)", zh: "消息(BM/SMS)", es: "Mensajes (BM/SMS)", kind: "expense", key: "messages" },
+  { code: "3.99", pt: "Outros", en: "Other", zh: "其他", es: "Otros", kind: "expense", key: null },
 ];
 
 export const iso = (d: unknown) => (d instanceof Date ? d.toISOString().slice(0, 10) : d ? String(d).slice(0, 10) : null);
@@ -111,7 +112,7 @@ export class FinanceService {
     let i = 0;
     for (const d of DEFAULTS) {
       await tx.execute(sql`insert into fin_categories (tenant_id, code, name, names, kind, system_key, sort)
-        values (${tenantId}, ${d.code}, ${d.pt}, ${JSON.stringify({ en: d.en, "zh-CN": d.zh })}::jsonb, ${d.kind}, ${d.key}, ${i++}) on conflict do nothing`);
+        values (${tenantId}, ${d.code}, ${d.pt}, ${JSON.stringify({ en: d.en, "zh-CN": d.zh, es: d.es })}::jsonb, ${d.kind}, ${d.key}, ${i++}) on conflict do nothing`);
     }
   }
   async config(tx: Tx): Promise<FinConfig> {
@@ -330,7 +331,8 @@ export class FinanceService {
       const e = await this.loadEntry(tx, entryId);
       if (e.status === "canceled") throw badRequest("lancamento cancelado nao pode ser editado");
       const comp = e.comp_s as string;
-      const identity = b.categoryId !== undefined || b.amount !== undefined || b.costCenterId !== undefined || b.brandId !== undefined || b.country !== undefined;
+      const identity = b.categoryId !== undefined || b.amount !== undefined || b.costCenterId !== undefined || b.brandId !== undefined || b.country !== undefined
+        || b.dueDate !== undefined || b.partyId !== undefined || b.accountId !== undefined || b.description !== undefined || b.attachmentUrl !== undefined; // V15-9: campos contabeis tambem
       if (identity) await this.assertOpen(tx, comp);
       if (e.source && (b.amount !== undefined || b.categoryId !== undefined || b.brandId !== undefined || b.country !== undefined)) throw badRequest("lancamento automatico: so e possivel mudar centro de custo, parte e observacao (valor e categoria seguem a origem)");
       if (b.amount !== undefined && toCents(e.paid_amount) > 0) throw badRequest("lancamento com baixa nao pode mudar o valor: estorne a baixa antes");
@@ -496,9 +498,10 @@ export class FinanceService {
   reopenPeriod(user: SessionUser, period: string, reason: string, ip?: string) {
     return this.db.withTenant(user.tenantId, async (tx) => {
       if (reason.trim().length < 5) throw badRequest("informe o motivo da reabertura (min. 5 caracteres)");
-      const del = await one(tx, sql`delete from fin_periods where period = ${period} returning period`);
-      if (!del) throw notFound("periodo fechado");
+      if (!(await one(tx, sql`select 1 from fin_periods where period = ${period}`))) throw notFound("periodo fechado");
+      // V15-9: o evento de reabertura vai ANTES e na mesma transacao: o banco (trigger) so deixa apagar o fechamento com ele.
       await tx.execute(sql`insert into fin_period_events (tenant_id, period, action, reason, by_user, by_name) values (${user.tenantId}, ${period}, 'reopen', ${reason.trim()}, ${user.id}, ${user.name})`);
+      await tx.execute(sql`delete from fin_periods where period = ${period}`);
       await this.audit.log(tx, user.tenantId, user, "finance.period.reopen", { type: "fin_period", id: period }, { reason: reason.trim() }, ip);
       return { ok: true };
     });

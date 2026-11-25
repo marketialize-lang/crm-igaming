@@ -2,10 +2,10 @@
 # Grava todos os tutoriais (prints + voz + legenda) nos 3 idiomas.
 # Pre-requisito: ambiente demo no ar (scripts/tutorials/demo-up.sh) e voz Kokoro em $TTS_DIR.
 # Uso: scripts/tutorials/build-all.sh [id ...]   (sem argumentos = todos)
-# Ja gravado (mp4 mais novo que o roteiro) e pulado; apague o mp4 para regravar.
+# Ja gravado e pulado; apague o mp4 (ou use FORCE=1) para regravar.
 set -uo pipefail
 cd "$(dirname "$0")/../.."
-LOCALES=(pt-BR en zh-CN)
+LOCALES=(pt-BR en zh-CN es)
 ids=("$@")
 if [ ${#ids[@]} -eq 0 ]; then
   for f in scripts/tutorials/scripts/*.json; do ids+=("$(basename "$f" .json)"); done
@@ -15,7 +15,7 @@ for id in "${ids[@]}"; do
   script="scripts/tutorials/scripts/$id.json"
   out="apps/web/public/tutorials/$id"
   for L in "${LOCALES[@]}"; do
-    if [ -f "$out/$L.mp4" ] && [ "$out/$L.mp4" -nt "$script" ]; then echo "= $id $L (ja existe)"; continue; fi
+    if [ -f "$out/$L.mp4" ] && [ "${FORCE:-0}" != "1" ]; then echo "= $id $L (ja existe)"; continue; fi
     shots="/tmp/tut-shots/$id/$L"
     rm -rf "$shots"; mkdir -p "$shots"
     echo "> $id $L: prints"

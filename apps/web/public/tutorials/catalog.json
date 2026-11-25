@@ -3,9 +3,10 @@
   "locales": [
     "pt-BR",
     "en",
-    "zh-CN"
+    "zh-CN",
+    "es"
   ],
-  "note": "Para publicar um video: copie <id>/<locale>.mp4 e <id>/<locale>.vtt (legendas WebVTT) para esta pasta; o painel mostra 'video em breve' enquanto o arquivo nao existir. / To publish a video, drop <id>/<locale>.mp4 and <id>/<locale>.vtt (WebVTT captions) in this folder; the panel shows 'video coming soon' until the file exists. / 发布视频:将 <id>/<locale>.mp4 与 <id>/<locale>.vtt(WebVTT字幕)放入此文件夹;文件不存在时面板显示「视频即将上线」。",
+  "note": "Para publicar um video: copie <id>/<locale>.mp4 e <id>/<locale>.vtt (legendas WebVTT) para esta pasta; o painel mostra 'video em breve' enquanto o arquivo nao existir. / To publish a video, drop <id>/<locale>.mp4 and <id>/<locale>.vtt (WebVTT captions) in this folder; the panel shows 'video coming soon' until the file exists. / 发布视频:将 <id>/<locale>.mp4 与 <id>/<locale>.vtt(WebVTT字幕)放入此文件夹;文件不存在时面板显示「视频即将上线」。 / Para publicar un video: copie <id>/<locale>.mp4 y <id>/<locale>.vtt (subtítulos WebVTT) en esta carpeta; el panel muestra 'video próximamente' mientras el archivo no exista.",
   "tutorials": [
     {
       "id": "getting-started",
@@ -14,22 +15,26 @@
       "title": {
         "pt-BR": "Primeiros passos",
         "en": "Getting started",
-        "zh-CN": "快速上手"
+        "zh-CN": "快速上手",
+        "es": "Primeros pasos"
       },
       "summary": {
         "pt-BR": "Visão geral do painel e o que fazer nos primeiros 30 minutos.",
         "en": "A tour of the panel and what to do in your first 30 minutes.",
-        "zh-CN": "面板导览,以及前30分钟该做什么。"
+        "zh-CN": "面板导览,以及前30分钟该做什么。",
+        "es": "Recorrido por el panel y qué hacer en los primeros 30 minutos."
       },
       "video": {
         "pt-BR": "/tutorials/getting-started/pt-BR.mp4",
         "en": "/tutorials/getting-started/en.mp4",
-        "zh-CN": "/tutorials/getting-started/zh-CN.mp4"
+        "zh-CN": "/tutorials/getting-started/zh-CN.mp4",
+        "es": "/tutorials/getting-started/es.mp4"
       },
       "captions": {
         "pt-BR": "/tutorials/getting-started/pt-BR.vtt",
         "en": "/tutorials/getting-started/en.vtt",
-        "zh-CN": "/tutorials/getting-started/zh-CN.vtt"
+        "zh-CN": "/tutorials/getting-started/zh-CN.vtt",
+        "es": "/tutorials/getting-started/es.vtt"
       }
     },
     {
@@ -41,22 +46,26 @@
       "title": {
         "pt-BR": "Conectar a casa (API e webhook)",
         "en": "Connect your brand (API and webhook)",
-        "zh-CN": "接入站点(API与回调地址)"
+        "zh-CN": "接入站点(API与回调地址)",
+        "es": "Conectar la casa (API y webhook)"
       },
       "summary": {
         "pt-BR": "Gerar a chave, enviar eventos assinados e conferir que chegaram.",
         "en": "Create the key, send signed events and confirm they arrive.",
-        "zh-CN": "生成密钥、发送签名事件并确认已送达。"
+        "zh-CN": "生成密钥、发送签名事件并确认已送达。",
+        "es": "Generar la clave, enviar eventos firmados y comprobar que llegaron."
       },
       "video": {
         "pt-BR": "/tutorials/connect-brand/pt-BR.mp4",
         "en": "/tutorials/connect-brand/en.mp4",
-        "zh-CN": "/tutorials/connect-brand/zh-CN.mp4"
+        "zh-CN": "/tutorials/connect-brand/zh-CN.mp4",
+        "es": "/tutorials/connect-brand/es.mp4"
       },
       "captions": {
         "pt-BR": "/tutorials/connect-brand/pt-BR.vtt",
         "en": "/tutorials/connect-brand/en.vtt",
-        "zh-CN": "/tutorials/connect-brand/zh-CN.vtt"
+        "zh-CN": "/tutorials/connect-brand/zh-CN.vtt",
+        "es": "/tutorials/connect-brand/es.vtt"
       }
     },
     {
@@ -68,22 +77,26 @@
       "title": {
         "pt-BR": "Kanban de temperatura",
         "en": "Temperature board",
-        "zh-CN": "热度看板"
+        "zh-CN": "热度看板",
+        "es": "Kanban de temperatura"
       },
       "summary": {
         "pt-BR": "Entenda as colunas, as regras de temperatura e como agir em cada uma.",
         "en": "Understand the columns, the temperature rules and what to do in each one.",
-        "zh-CN": "了解各列、热度规则以及每列该怎么做。"
+        "zh-CN": "了解各列、热度规则以及每列该怎么做。",
+        "es": "Entienda las columnas, las reglas de temperatura y cómo actuar en cada una."
       },
       "video": {
         "pt-BR": "/tutorials/temperature-board/pt-BR.mp4",
         "en": "/tutorials/temperature-board/en.mp4",
-        "zh-CN": "/tutorials/temperature-board/zh-CN.mp4"
+        "zh-CN": "/tutorials/temperature-board/zh-CN.mp4",
+        "es": "/tutorials/temperature-board/es.mp4"
       },
       "captions": {
         "pt-BR": "/tutorials/temperature-board/pt-BR.vtt",
         "en": "/tutorials/temperature-board/en.vtt",
-        "zh-CN": "/tutorials/temperature-board/zh-CN.vtt"
+        "zh-CN": "/tutorials/temperature-board/zh-CN.vtt",
+        "es": "/tutorials/temperature-board/es.vtt"
       }
     },
     {
@@ -93,22 +106,26 @@
       "title": {
         "pt-BR": "Ficha do jogador",
         "en": "Player card",
-        "zh-CN": "会员档案"
+        "zh-CN": "会员档案",
+        "es": "Ficha del jugador"
       },
       "summary": {
         "pt-BR": "Trajetória completa: cadastro, depósitos, tempo sem depositar e conversa.",
         "en": "The full journey: registration, deposits, time since last deposit and chat.",
-        "zh-CN": "完整轨迹:注册、充值、未充值天数与会话。"
+        "zh-CN": "完整轨迹:注册、充值、未充值天数与会话。",
+        "es": "Trayectoria completa: registro, depósitos, tiempo sin depositar y conversación."
       },
       "video": {
         "pt-BR": "/tutorials/player-card/pt-BR.mp4",
         "en": "/tutorials/player-card/en.mp4",
-        "zh-CN": "/tutorials/player-card/zh-CN.mp4"
+        "zh-CN": "/tutorials/player-card/zh-CN.mp4",
+        "es": "/tutorials/player-card/es.mp4"
       },
       "captions": {
         "pt-BR": "/tutorials/player-card/pt-BR.vtt",
         "en": "/tutorials/player-card/en.vtt",
-        "zh-CN": "/tutorials/player-card/zh-CN.vtt"
+        "zh-CN": "/tutorials/player-card/zh-CN.vtt",
+        "es": "/tutorials/player-card/es.vtt"
       }
     },
     {
@@ -120,22 +137,26 @@
       "title": {
         "pt-BR": "Dashboard e receita em risco",
         "en": "Dashboard and revenue at risk",
-        "zh-CN": "仪表盘与风险收入"
+        "zh-CN": "仪表盘与风险收入",
+        "es": "Dashboard e ingresos en riesgo"
       },
       "summary": {
         "pt-BR": "Leia os números do dia e saiba quanto dinheiro está esfriando.",
         "en": "Read today's numbers and see how much money is going cold.",
-        "zh-CN": "查看今日数据,了解有多少收入正在流失。"
+        "zh-CN": "查看今日数据,了解有多少收入正在流失。",
+        "es": "Lea los números del día y sepa cuánto dinero se está enfriando."
       },
       "video": {
         "pt-BR": "/tutorials/dashboard-risk/pt-BR.mp4",
         "en": "/tutorials/dashboard-risk/en.mp4",
-        "zh-CN": "/tutorials/dashboard-risk/zh-CN.mp4"
+        "zh-CN": "/tutorials/dashboard-risk/zh-CN.mp4",
+        "es": "/tutorials/dashboard-risk/es.mp4"
       },
       "captions": {
         "pt-BR": "/tutorials/dashboard-risk/pt-BR.vtt",
         "en": "/tutorials/dashboard-risk/en.vtt",
-        "zh-CN": "/tutorials/dashboard-risk/zh-CN.vtt"
+        "zh-CN": "/tutorials/dashboard-risk/zh-CN.vtt",
+        "es": "/tutorials/dashboard-risk/es.vtt"
       }
     },
     {
@@ -147,22 +168,26 @@
       "title": {
         "pt-BR": "Réguas automáticas",
         "en": "Automation flows",
-        "zh-CN": "自动化流程"
+        "zh-CN": "自动化流程",
+        "es": "Flujos automáticos"
       },
       "summary": {
         "pt-BR": "Crie sequências que agem sozinhas quando o jogador muda de situação.",
         "en": "Build sequences that act on their own when a player changes status.",
-        "zh-CN": "创建在会员状态变化时自动执行的流程。"
+        "zh-CN": "创建在会员状态变化时自动执行的流程。",
+        "es": "Cree secuencias que actúan solas cuando el jugador cambia de situación."
       },
       "video": {
         "pt-BR": "/tutorials/journeys/pt-BR.mp4",
         "en": "/tutorials/journeys/en.mp4",
-        "zh-CN": "/tutorials/journeys/zh-CN.mp4"
+        "zh-CN": "/tutorials/journeys/zh-CN.mp4",
+        "es": "/tutorials/journeys/es.mp4"
       },
       "captions": {
         "pt-BR": "/tutorials/journeys/pt-BR.vtt",
         "en": "/tutorials/journeys/en.vtt",
-        "zh-CN": "/tutorials/journeys/zh-CN.vtt"
+        "zh-CN": "/tutorials/journeys/zh-CN.vtt",
+        "es": "/tutorials/journeys/es.vtt"
       }
     },
     {
@@ -174,22 +199,26 @@
       "title": {
         "pt-BR": "Campanhas e grupo de controle",
         "en": "Campaigns and control group",
-        "zh-CN": "营销活动与对照组"
+        "zh-CN": "营销活动与对照组",
+        "es": "Campañas y grupo de control"
       },
       "summary": {
         "pt-BR": "Dispare para uma coluna e meça o dinheiro que a campanha realmente trouxe.",
         "en": "Send to a column and measure the money the campaign really brought in.",
-        "zh-CN": "向某一列群发,并衡量活动真正带来的收入。"
+        "zh-CN": "向某一列群发,并衡量活动真正带来的收入。",
+        "es": "Envíe a una columna y mida el dinero que la campaña realmente trajo."
       },
       "video": {
         "pt-BR": "/tutorials/campaigns-control/pt-BR.mp4",
         "en": "/tutorials/campaigns-control/en.mp4",
-        "zh-CN": "/tutorials/campaigns-control/zh-CN.mp4"
+        "zh-CN": "/tutorials/campaigns-control/zh-CN.mp4",
+        "es": "/tutorials/campaigns-control/es.mp4"
       },
       "captions": {
         "pt-BR": "/tutorials/campaigns-control/pt-BR.vtt",
         "en": "/tutorials/campaigns-control/en.vtt",
-        "zh-CN": "/tutorials/campaigns-control/zh-CN.vtt"
+        "zh-CN": "/tutorials/campaigns-control/zh-CN.vtt",
+        "es": "/tutorials/campaigns-control/es.vtt"
       }
     },
     {
@@ -201,22 +230,26 @@
       "title": {
         "pt-BR": "BM de disparo (WhatsApp)",
         "en": "Broadcast BM (WhatsApp)",
-        "zh-CN": "群发BM(WhatsApp)"
+        "zh-CN": "群发BM(WhatsApp)",
+        "es": "BM de envío (WhatsApp)"
       },
       "summary": {
         "pt-BR": "Conecte o seu Business Manager e dispare modelos aprovados pela Meta.",
         "en": "Connect your Business Manager and send Meta-approved templates.",
-        "zh-CN": "连接您的Business Manager并发送Meta审核通过的模板。"
+        "zh-CN": "连接您的Business Manager并发送Meta审核通过的模板。",
+        "es": "Conecte su Business Manager y envíe plantillas aprobadas por Meta."
       },
       "video": {
         "pt-BR": "/tutorials/bm-broadcast/pt-BR.mp4",
         "en": "/tutorials/bm-broadcast/en.mp4",
-        "zh-CN": "/tutorials/bm-broadcast/zh-CN.mp4"
+        "zh-CN": "/tutorials/bm-broadcast/zh-CN.mp4",
+        "es": "/tutorials/bm-broadcast/es.mp4"
       },
       "captions": {
         "pt-BR": "/tutorials/bm-broadcast/pt-BR.vtt",
         "en": "/tutorials/bm-broadcast/en.vtt",
-        "zh-CN": "/tutorials/bm-broadcast/zh-CN.vtt"
+        "zh-CN": "/tutorials/bm-broadcast/zh-CN.vtt",
+        "es": "/tutorials/bm-broadcast/es.vtt"
       }
     },
     {
@@ -226,22 +259,26 @@
       "title": {
         "pt-BR": "Economia e janelas grátis",
         "en": "Savings and free windows",
-        "zh-CN": "节省成本与免费窗口"
+        "zh-CN": "节省成本与免费窗口",
+        "es": "Economía y ventanas gratis"
       },
       "summary": {
         "pt-BR": "Pague menos por mensagem aproveitando as janelas gratuitas da Meta.",
         "en": "Pay less per message by using Meta's free windows.",
-        "zh-CN": "利用Meta免费窗口,降低每条消息成本。"
+        "zh-CN": "利用Meta免费窗口,降低每条消息成本。",
+        "es": "Pague menos por mensaje aprovechando las ventanas gratuitas de Meta."
       },
       "video": {
         "pt-BR": "/tutorials/economy-windows/pt-BR.mp4",
         "en": "/tutorials/economy-windows/en.mp4",
-        "zh-CN": "/tutorials/economy-windows/zh-CN.mp4"
+        "zh-CN": "/tutorials/economy-windows/zh-CN.mp4",
+        "es": "/tutorials/economy-windows/es.mp4"
       },
       "captions": {
         "pt-BR": "/tutorials/economy-windows/pt-BR.vtt",
         "en": "/tutorials/economy-windows/en.vtt",
-        "zh-CN": "/tutorials/economy-windows/zh-CN.vtt"
+        "zh-CN": "/tutorials/economy-windows/zh-CN.vtt",
+        "es": "/tutorials/economy-windows/es.vtt"
       }
     },
     {
@@ -253,22 +290,26 @@
       "title": {
         "pt-BR": "Canais grátis: e-mail, notificação e pop-up",
         "en": "Free channels: email, push and pop-up",
-        "zh-CN": "免费渠道:邮件、通知与弹窗"
+        "zh-CN": "免费渠道:邮件、通知与弹窗",
+        "es": "Canales gratis: correo, notificación y pop-up"
       },
       "summary": {
         "pt-BR": "Configure o e-mail, a notificação web e o pop-up com o SDK do site.",
         "en": "Set up email, web push and the pop-up with the site SDK.",
-        "zh-CN": "配置邮件、网页通知,以及基于站点SDK的弹窗。"
+        "zh-CN": "配置邮件、网页通知,以及基于站点SDK的弹窗。",
+        "es": "Configure el correo, la notificación web y el pop-up con el SDK del sitio."
       },
       "video": {
         "pt-BR": "/tutorials/free-channels/pt-BR.mp4",
         "en": "/tutorials/free-channels/en.mp4",
-        "zh-CN": "/tutorials/free-channels/zh-CN.mp4"
+        "zh-CN": "/tutorials/free-channels/zh-CN.mp4",
+        "es": "/tutorials/free-channels/es.mp4"
       },
       "captions": {
         "pt-BR": "/tutorials/free-channels/pt-BR.vtt",
         "en": "/tutorials/free-channels/en.vtt",
-        "zh-CN": "/tutorials/free-channels/zh-CN.vtt"
+        "zh-CN": "/tutorials/free-channels/zh-CN.vtt",
+        "es": "/tutorials/free-channels/es.vtt"
       }
     },
     {
@@ -281,22 +322,26 @@
       "title": {
         "pt-BR": "Influenciadores e comissões",
         "en": "Influencers and commissions",
-        "zh-CN": "主播与佣金"
+        "zh-CN": "主播与佣金",
+        "es": "Influencers y comisiones"
       },
       "summary": {
         "pt-BR": "Links rastreados, acordos, extratos e pagamento de comissão.",
         "en": "Tracked links, deals, statements and commission payouts.",
-        "zh-CN": "追踪链接、协议、佣金账单与佣金发放。"
+        "zh-CN": "追踪链接、协议、佣金账单与佣金发放。",
+        "es": "Enlaces rastreados, acuerdos, extractos y pago de comisiones."
       },
       "video": {
         "pt-BR": "/tutorials/influencers/pt-BR.mp4",
         "en": "/tutorials/influencers/en.mp4",
-        "zh-CN": "/tutorials/influencers/zh-CN.mp4"
+        "zh-CN": "/tutorials/influencers/zh-CN.mp4",
+        "es": "/tutorials/influencers/es.mp4"
       },
       "captions": {
         "pt-BR": "/tutorials/influencers/pt-BR.vtt",
         "en": "/tutorials/influencers/en.vtt",
-        "zh-CN": "/tutorials/influencers/zh-CN.vtt"
+        "zh-CN": "/tutorials/influencers/zh-CN.vtt",
+        "es": "/tutorials/influencers/es.vtt"
       }
     },
     {
@@ -308,22 +353,26 @@
       "title": {
         "pt-BR": "Pixel da Meta",
         "en": "Meta Pixel",
-        "zh-CN": "Meta像素"
+        "zh-CN": "Meta像素",
+        "es": "Pixel de Meta"
       },
       "summary": {
         "pt-BR": "Envie cadastros e depósitos para a Conversions API e otimize os anúncios.",
         "en": "Send registrations and deposits to the Conversions API and optimize your ads.",
-        "zh-CN": "把注册和充值发送到转化API,优化广告投放。"
+        "zh-CN": "把注册和充值发送到转化API,优化广告投放。",
+        "es": "Envíe registros y depósitos a la Conversions API y optimice los anuncios."
       },
       "video": {
         "pt-BR": "/tutorials/meta-pixel/pt-BR.mp4",
         "en": "/tutorials/meta-pixel/en.mp4",
-        "zh-CN": "/tutorials/meta-pixel/zh-CN.mp4"
+        "zh-CN": "/tutorials/meta-pixel/zh-CN.mp4",
+        "es": "/tutorials/meta-pixel/es.mp4"
       },
       "captions": {
         "pt-BR": "/tutorials/meta-pixel/pt-BR.vtt",
         "en": "/tutorials/meta-pixel/en.vtt",
-        "zh-CN": "/tutorials/meta-pixel/zh-CN.vtt"
+        "zh-CN": "/tutorials/meta-pixel/zh-CN.vtt",
+        "es": "/tutorials/meta-pixel/es.vtt"
       }
     },
     {
@@ -335,22 +384,26 @@
       "title": {
         "pt-BR": "Fila do dia",
         "en": "Daily queue",
-        "zh-CN": "今日待办"
+        "zh-CN": "今日待办",
+        "es": "Cola del día"
       },
       "summary": {
         "pt-BR": "Quem contatar hoje, por ordem de dinheiro em jogo.",
         "en": "Who to contact today, ordered by money at stake.",
-        "zh-CN": "今天该联系谁,按涉及金额排序。"
+        "zh-CN": "今天该联系谁,按涉及金额排序。",
+        "es": "A quién contactar hoy, por orden de dinero en juego."
       },
       "video": {
         "pt-BR": "/tutorials/daily-queue/pt-BR.mp4",
         "en": "/tutorials/daily-queue/en.mp4",
-        "zh-CN": "/tutorials/daily-queue/zh-CN.mp4"
+        "zh-CN": "/tutorials/daily-queue/zh-CN.mp4",
+        "es": "/tutorials/daily-queue/es.mp4"
       },
       "captions": {
         "pt-BR": "/tutorials/daily-queue/pt-BR.vtt",
         "en": "/tutorials/daily-queue/en.vtt",
-        "zh-CN": "/tutorials/daily-queue/zh-CN.vtt"
+        "zh-CN": "/tutorials/daily-queue/zh-CN.vtt",
+        "es": "/tutorials/daily-queue/es.vtt"
       }
     },
     {
@@ -362,22 +415,26 @@
       "title": {
         "pt-BR": "Dinheiro: concentração, bônus, pagamentos, saques e cohort",
         "en": "Money: concentration, bonus, payments, withdrawals and cohort",
-        "zh-CN": "资金:集中度、彩金、支付、提款与同期群"
+        "zh-CN": "资金:集中度、彩金、支付、提款与同期群",
+        "es": "Dinero: concentración, bonos, pagos, retiros y cohorte"
       },
       "summary": {
         "pt-BR": "Os painéis financeiros para decidir com números.",
         "en": "The financial panels for deciding with numbers.",
-        "zh-CN": "用数据决策的财务面板。"
+        "zh-CN": "用数据决策的财务面板。",
+        "es": "Los paneles financieros para decidir con números."
       },
       "video": {
         "pt-BR": "/tutorials/money/pt-BR.mp4",
         "en": "/tutorials/money/en.mp4",
-        "zh-CN": "/tutorials/money/zh-CN.mp4"
+        "zh-CN": "/tutorials/money/zh-CN.mp4",
+        "es": "/tutorials/money/es.mp4"
       },
       "captions": {
         "pt-BR": "/tutorials/money/pt-BR.vtt",
         "en": "/tutorials/money/en.vtt",
-        "zh-CN": "/tutorials/money/zh-CN.vtt"
+        "zh-CN": "/tutorials/money/zh-CN.vtt",
+        "es": "/tutorials/money/es.vtt"
       }
     },
     {
@@ -389,22 +446,26 @@
       "title": {
         "pt-BR": "Relatório diário",
         "en": "Daily report",
-        "zh-CN": "日报"
+        "zh-CN": "日报",
+        "es": "Informe diario"
       },
       "summary": {
         "pt-BR": "Os números de ontem com variação e o texto pronto para enviar.",
         "en": "Yesterday's numbers with changes and a ready-to-send text.",
-        "zh-CN": "昨日数据、变化幅度以及可直接发送的文字。"
+        "zh-CN": "昨日数据、变化幅度以及可直接发送的文字。",
+        "es": "Los números de ayer con variación y el texto listo para enviar."
       },
       "video": {
         "pt-BR": "/tutorials/daily-report/pt-BR.mp4",
         "en": "/tutorials/daily-report/en.mp4",
-        "zh-CN": "/tutorials/daily-report/zh-CN.mp4"
+        "zh-CN": "/tutorials/daily-report/zh-CN.mp4",
+        "es": "/tutorials/daily-report/es.mp4"
       },
       "captions": {
         "pt-BR": "/tutorials/daily-report/pt-BR.vtt",
         "en": "/tutorials/daily-report/en.vtt",
-        "zh-CN": "/tutorials/daily-report/zh-CN.vtt"
+        "zh-CN": "/tutorials/daily-report/zh-CN.vtt",
+        "es": "/tutorials/daily-report/es.vtt"
       }
     },
     {
@@ -417,22 +478,26 @@
       "title": {
         "pt-BR": "Equipe e 提成 (comissão da equipe)",
         "en": "Team and 提成 (team commission)",
-        "zh-CN": "团队与提成"
+        "zh-CN": "团队与提成",
+        "es": "Equipo y 提成 (comisión del equipo)"
       },
       "summary": {
         "pt-BR": "Equipes, filas e a prévia mensal de comissão por atendente.",
         "en": "Teams, queues and the monthly commission preview per agent.",
-        "zh-CN": "团队、队列以及每位客服的月度提成预览。"
+        "zh-CN": "团队、队列以及每位客服的月度提成预览。",
+        "es": "Equipos, colas y la vista previa mensual de comisión por agente."
       },
       "video": {
         "pt-BR": "/tutorials/team-commission/pt-BR.mp4",
         "en": "/tutorials/team-commission/en.mp4",
-        "zh-CN": "/tutorials/team-commission/zh-CN.mp4"
+        "zh-CN": "/tutorials/team-commission/zh-CN.mp4",
+        "es": "/tutorials/team-commission/es.mp4"
       },
       "captions": {
         "pt-BR": "/tutorials/team-commission/pt-BR.vtt",
         "en": "/tutorials/team-commission/en.vtt",
-        "zh-CN": "/tutorials/team-commission/zh-CN.vtt"
+        "zh-CN": "/tutorials/team-commission/zh-CN.vtt",
+        "es": "/tutorials/team-commission/es.vtt"
       }
     },
     {
@@ -444,22 +509,26 @@
       "title": {
         "pt-BR": "Usuários e segurança (2FA)",
         "en": "Users and security (2FA)",
-        "zh-CN": "用户与安全(2FA)"
+        "zh-CN": "用户与安全(2FA)",
+        "es": "Usuarios y seguridad (2FA)"
       },
       "summary": {
         "pt-BR": "Convide pessoas, defina permissões e exija verificação em 2 etapas.",
         "en": "Invite people, set permissions and require two-step verification.",
-        "zh-CN": "邀请成员、设置权限并强制两步验证。"
+        "zh-CN": "邀请成员、设置权限并强制两步验证。",
+        "es": "Invite personas, defina permisos y exija verificación en 2 pasos."
       },
       "video": {
         "pt-BR": "/tutorials/users-security/pt-BR.mp4",
         "en": "/tutorials/users-security/en.mp4",
-        "zh-CN": "/tutorials/users-security/zh-CN.mp4"
+        "zh-CN": "/tutorials/users-security/zh-CN.mp4",
+        "es": "/tutorials/users-security/es.mp4"
       },
       "captions": {
         "pt-BR": "/tutorials/users-security/pt-BR.vtt",
         "en": "/tutorials/users-security/en.vtt",
-        "zh-CN": "/tutorials/users-security/zh-CN.vtt"
+        "zh-CN": "/tutorials/users-security/zh-CN.vtt",
+        "es": "/tutorials/users-security/es.vtt"
       }
     },
     {
@@ -471,22 +540,26 @@
       "title": {
         "pt-BR": "Licença e atualizações",
         "en": "License and updates",
-        "zh-CN": "授权与更新"
+        "zh-CN": "授权与更新",
+        "es": "Licencia y actualizaciones"
       },
       "summary": {
         "pt-BR": "Instale a licença, veja a versão e atualize sozinho, com backup e volta automática.",
         "en": "Install the license, see the version and update on your own, with backup and automatic rollback.",
-        "zh-CN": "安装授权、查看版本并自行更新,自带备份与自动回滚。"
+        "zh-CN": "安装授权、查看版本并自行更新,自带备份与自动回滚。",
+        "es": "Instale la licencia, vea la versión y actualice solo, con respaldo y reversión automática."
       },
       "video": {
         "pt-BR": "/tutorials/license-updates/pt-BR.mp4",
         "en": "/tutorials/license-updates/en.mp4",
-        "zh-CN": "/tutorials/license-updates/zh-CN.mp4"
+        "zh-CN": "/tutorials/license-updates/zh-CN.mp4",
+        "es": "/tutorials/license-updates/es.mp4"
       },
       "captions": {
         "pt-BR": "/tutorials/license-updates/pt-BR.vtt",
         "en": "/tutorials/license-updates/en.vtt",
-        "zh-CN": "/tutorials/license-updates/zh-CN.vtt"
+        "zh-CN": "/tutorials/license-updates/zh-CN.vtt",
+        "es": "/tutorials/license-updates/es.vtt"
       }
     },
     {
@@ -499,22 +572,26 @@
       "title": {
         "pt-BR": "Lucro real",
         "en": "Real profit",
-        "zh-CN": "真实利润"
+        "zh-CN": "真实利润",
+        "es": "Ganancia real"
       },
       "summary": {
         "pt-BR": "Quanto sobra de verdade depois de bônus, royalty, pagamentos, imposto e comissões.",
         "en": "What is really left after bonuses, royalties, payments, tax and commissions.",
-        "zh-CN": "扣除红利、版税、支付、税费和佣金之后真正剩下的利润。"
+        "zh-CN": "扣除红利、版税、支付、税费和佣金之后真正剩下的利润。",
+        "es": "Cuánto queda de verdad después de bonos, regalías, pagos, impuestos y comisiones."
       },
       "video": {
         "pt-BR": "/tutorials/real-profit/pt-BR.mp4",
         "en": "/tutorials/real-profit/en.mp4",
-        "zh-CN": "/tutorials/real-profit/zh-CN.mp4"
+        "zh-CN": "/tutorials/real-profit/zh-CN.mp4",
+        "es": "/tutorials/real-profit/es.mp4"
       },
       "captions": {
         "pt-BR": "/tutorials/real-profit/pt-BR.vtt",
         "en": "/tutorials/real-profit/en.vtt",
-        "zh-CN": "/tutorials/real-profit/zh-CN.vtt"
+        "zh-CN": "/tutorials/real-profit/zh-CN.vtt",
+        "es": "/tutorials/real-profit/es.vtt"
       }
     },
     {
@@ -526,22 +603,26 @@
       "title": {
         "pt-BR": "Agente de IA (sua própria chave)",
         "en": "AI agent (your own key)",
-        "zh-CN": "AI 智能体(自有密钥)"
+        "zh-CN": "AI 智能体(自有密钥)",
+        "es": "Agente de IA (su propia clave)"
       },
       "summary": {
         "pt-BR": "Gerente do dia, perguntas aos dados, redator e tradutor, com a sua chave e o seu limite de gasto.",
         "en": "Daily manager, ask your data, writer and translator, using your own key and spending cap.",
-        "zh-CN": "每日经理、数据问答、文案与翻译,使用您自己的密钥和费用上限。"
+        "zh-CN": "每日经理、数据问答、文案与翻译,使用您自己的密钥和费用上限。",
+        "es": "Gerente del día, preguntas a los datos, redactor y traductor, con su clave y su límite de gasto."
       },
       "video": {
         "pt-BR": "/tutorials/ai-agent/pt-BR.mp4",
         "en": "/tutorials/ai-agent/en.mp4",
-        "zh-CN": "/tutorials/ai-agent/zh-CN.mp4"
+        "zh-CN": "/tutorials/ai-agent/zh-CN.mp4",
+        "es": "/tutorials/ai-agent/es.mp4"
       },
       "captions": {
         "pt-BR": "/tutorials/ai-agent/pt-BR.vtt",
         "en": "/tutorials/ai-agent/en.vtt",
-        "zh-CN": "/tutorials/ai-agent/zh-CN.vtt"
+        "zh-CN": "/tutorials/ai-agent/zh-CN.vtt",
+        "es": "/tutorials/ai-agent/es.vtt"
       }
     },
     {
@@ -553,22 +634,26 @@
       "title": {
         "pt-BR": "SMS com o seu provedor",
         "en": "SMS with your own provider",
-        "zh-CN": "使用自有服务商发送短信"
+        "zh-CN": "使用自有服务商发送短信",
+        "es": "SMS con su proveedor"
       },
       "summary": {
         "pt-BR": "Conectar Twilio, Vonage ou HTTP próprio, ver o custo antes e respeitar PARAR.",
         "en": "Connect Twilio, Vonage or your own HTTP gateway, see the cost first and honor STOP.",
-        "zh-CN": "接入 Twilio、Vonage 或自有 HTTP 网关,发送前查看费用并遵守退订。"
+        "zh-CN": "接入 Twilio、Vonage 或自有 HTTP 网关,发送前查看费用并遵守退订。",
+        "es": "Conectar Twilio, Vonage o HTTP propio, ver el costo antes y respetar PARAR."
       },
       "video": {
         "pt-BR": "/tutorials/sms/pt-BR.mp4",
         "en": "/tutorials/sms/en.mp4",
-        "zh-CN": "/tutorials/sms/zh-CN.mp4"
+        "zh-CN": "/tutorials/sms/zh-CN.mp4",
+        "es": "/tutorials/sms/es.mp4"
       },
       "captions": {
         "pt-BR": "/tutorials/sms/pt-BR.vtt",
         "en": "/tutorials/sms/en.vtt",
-        "zh-CN": "/tutorials/sms/zh-CN.vtt"
+        "zh-CN": "/tutorials/sms/zh-CN.vtt",
+        "es": "/tutorials/sms/es.vtt"
       }
     },
     {
@@ -580,22 +665,26 @@
       "title": {
         "pt-BR": "Lucro por jogo",
         "en": "Profit by game",
-        "zh-CN": "按游戏利润"
+        "zh-CN": "按游戏利润",
+        "es": "Ganancia por juego"
       },
       "summary": {
         "pt-BR": "Lucro real por jogo e provedor, com RTP, e recomendação de jogos em que a margem só desempata.",
         "en": "Real profit per game and provider, with RTP, and game recommendations where margin only breaks ties.",
-        "zh-CN": "按游戏和服务商显示真实利润和 RTP;游戏推荐中利润率仅作平局依据。"
+        "zh-CN": "按游戏和服务商显示真实利润和 RTP;游戏推荐中利润率仅作平局依据。",
+        "es": "Ganancia real por juego y proveedor, con RTP, y recomendación de juegos donde el margen solo desempata."
       },
       "video": {
         "pt-BR": "/tutorials/profit-by-game/pt-BR.mp4",
         "en": "/tutorials/profit-by-game/en.mp4",
-        "zh-CN": "/tutorials/profit-by-game/zh-CN.mp4"
+        "zh-CN": "/tutorials/profit-by-game/zh-CN.mp4",
+        "es": "/tutorials/profit-by-game/es.mp4"
       },
       "captions": {
         "pt-BR": "/tutorials/profit-by-game/pt-BR.vtt",
         "en": "/tutorials/profit-by-game/en.vtt",
-        "zh-CN": "/tutorials/profit-by-game/zh-CN.vtt"
+        "zh-CN": "/tutorials/profit-by-game/zh-CN.vtt",
+        "es": "/tutorials/profit-by-game/es.vtt"
       }
     },
     {
@@ -607,22 +696,26 @@
       "title": {
         "pt-BR": "Prova de lucro",
         "en": "Profit proof",
-        "zh-CN": "利润验证"
+        "zh-CN": "利润验证",
+        "es": "Prueba de ganancia"
       },
       "summary": {
         "pt-BR": "Prove com grupo de controle quanto lucro cada automação de bônus gera; pausa sozinha as que dão prejuízo.",
         "en": "Prove with a control group how much profit each bonus automation creates; auto-pauses the losing ones.",
-        "zh-CN": "用对照组证明每个红利自动化带来多少利润；自动暂停亏损者。"
+        "zh-CN": "用对照组证明每个红利自动化带来多少利润；自动暂停亏损者。",
+        "es": "Pruebe con grupo de control cuánta ganancia genera cada automatización de bonos; pausa sola las que dan pérdida."
       },
       "video": {
         "pt-BR": "/tutorials/profit-proof/pt-BR.mp4",
         "en": "/tutorials/profit-proof/en.mp4",
-        "zh-CN": "/tutorials/profit-proof/zh-CN.mp4"
+        "zh-CN": "/tutorials/profit-proof/zh-CN.mp4",
+        "es": "/tutorials/profit-proof/es.mp4"
       },
       "captions": {
         "pt-BR": "/tutorials/profit-proof/pt-BR.vtt",
         "en": "/tutorials/profit-proof/en.vtt",
-        "zh-CN": "/tutorials/profit-proof/zh-CN.vtt"
+        "zh-CN": "/tutorials/profit-proof/zh-CN.vtt",
+        "es": "/tutorials/profit-proof/es.vtt"
       }
     },
     {
@@ -634,22 +727,26 @@
       "title": {
         "pt-BR": "Bônus desperdiçado",
         "en": "Wasted bonus",
-        "zh-CN": "浪费红利"
+        "zh-CN": "浪费红利",
+        "es": "Bono desperdiciado"
       },
       "summary": {
         "pt-BR": "Veja em dinheiro quanto bônus foi para quem compraria igual e pare por segmento.",
         "en": "See in money how much bonus went to people who would buy anyway, and stop it by segment.",
-        "zh-CN": "以金额查看有多少红利发给了本来就会消费的人，并按细分停发。"
+        "zh-CN": "以金额查看有多少红利发给了本来就会消费的人，并按细分停发。",
+        "es": "Vea en dinero cuánto bono fue a quien compraría igual y deténgalo por segmento."
       },
       "video": {
         "pt-BR": "/tutorials/wasted-bonus/pt-BR.mp4",
         "en": "/tutorials/wasted-bonus/en.mp4",
-        "zh-CN": "/tutorials/wasted-bonus/zh-CN.mp4"
+        "zh-CN": "/tutorials/wasted-bonus/zh-CN.mp4",
+        "es": "/tutorials/wasted-bonus/es.mp4"
       },
       "captions": {
         "pt-BR": "/tutorials/wasted-bonus/pt-BR.vtt",
         "en": "/tutorials/wasted-bonus/en.vtt",
-        "zh-CN": "/tutorials/wasted-bonus/zh-CN.vtt"
+        "zh-CN": "/tutorials/wasted-bonus/zh-CN.vtt",
+        "es": "/tutorials/wasted-bonus/es.vtt"
       }
     },
     {
@@ -661,22 +758,26 @@
       "title": {
         "pt-BR": "Rodadas grátis em jogos do criador",
         "en": "Free rounds on creator games",
-        "zh-CN": "创作者游戏免费轮次"
+        "zh-CN": "创作者游戏免费轮次",
+        "es": "Giros gratis en juegos del creador"
       },
       "summary": {
         "pt-BR": "Custo esperado e economia de usar jogo do criador; entrega assinada à plataforma da casa.",
         "en": "Expected cost and savings of using a creator game; signed delivery to the brand platform.",
-        "zh-CN": "预期成本及使用创作者游戏的节省；向站点平台签名投递。"
+        "zh-CN": "预期成本及使用创作者游戏的节省；向站点平台签名投递。",
+        "es": "Costo esperado y ahorro de usar un juego del creador; entrega firmada a la plataforma de la casa."
       },
       "video": {
         "pt-BR": "/tutorials/free-rounds/pt-BR.mp4",
         "en": "/tutorials/free-rounds/en.mp4",
-        "zh-CN": "/tutorials/free-rounds/zh-CN.mp4"
+        "zh-CN": "/tutorials/free-rounds/zh-CN.mp4",
+        "es": "/tutorials/free-rounds/es.mp4"
       },
       "captions": {
         "pt-BR": "/tutorials/free-rounds/pt-BR.vtt",
         "en": "/tutorials/free-rounds/en.vtt",
-        "zh-CN": "/tutorials/free-rounds/zh-CN.vtt"
+        "zh-CN": "/tutorials/free-rounds/zh-CN.vtt",
+        "es": "/tutorials/free-rounds/es.vtt"
       }
     },
     {
@@ -688,22 +789,26 @@
       "title": {
         "pt-BR": "Radar de saque: liquidez dos canais de pagamento",
         "en": "Withdrawal radar: payment channel liquidity",
-        "zh-CN": "提款流动性雷达:支付通道余额"
+        "zh-CN": "提款流动性雷达:支付通道余额",
+        "es": "Radar de retiros: liquidez de los canales de pago"
       },
       "summary": {
         "pt-BR": "Preveja quando o saldo de cada canal vai acabar e quanto recarregar, sem mexer nos saques.",
         "en": "Forecast when each channel's balance runs out and how much to top up, without touching withdrawals.",
-        "zh-CN": "预测各通道余额何时耗尽、应充值多少,且不触碰任何提款。"
+        "zh-CN": "预测各通道余额何时耗尽、应充值多少,且不触碰任何提款。",
+        "es": "Prevea cuándo se acabará el saldo de cada canal y cuánto recargar, sin tocar los retiros."
       },
       "video": {
         "pt-BR": "/tutorials/withdrawal-radar/pt-BR.mp4",
         "en": "/tutorials/withdrawal-radar/en.mp4",
-        "zh-CN": "/tutorials/withdrawal-radar/zh-CN.mp4"
+        "zh-CN": "/tutorials/withdrawal-radar/zh-CN.mp4",
+        "es": "/tutorials/withdrawal-radar/es.mp4"
       },
       "captions": {
         "pt-BR": "/tutorials/withdrawal-radar/pt-BR.vtt",
         "en": "/tutorials/withdrawal-radar/en.vtt",
-        "zh-CN": "/tutorials/withdrawal-radar/zh-CN.vtt"
+        "zh-CN": "/tutorials/withdrawal-radar/zh-CN.vtt",
+        "es": "/tutorials/withdrawal-radar/es.vtt"
       }
     },
     {
@@ -715,22 +820,26 @@
       "title": {
         "pt-BR": "Fila de dinheiro",
         "en": "Money queue",
-        "zh-CN": "资金行动队列"
+        "zh-CN": "资金行动队列",
+        "es": "Cola de dinero"
       },
       "summary": {
         "pt-BR": "As ações que mais valem dinheiro agora, com 1 clique, confirmação e log.",
         "en": "The actions worth the most money now, one click with confirmation and log.",
-        "zh-CN": "此刻最值钱的行动,一键完成,带确认和日志。"
+        "zh-CN": "此刻最值钱的行动,一键完成,带确认和日志。",
+        "es": "Las acciones que más dinero valen ahora, con 1 clic, confirmación y registro."
       },
       "video": {
         "pt-BR": "/tutorials/money-queue/pt-BR.mp4",
         "en": "/tutorials/money-queue/en.mp4",
-        "zh-CN": "/tutorials/money-queue/zh-CN.mp4"
+        "zh-CN": "/tutorials/money-queue/zh-CN.mp4",
+        "es": "/tutorials/money-queue/es.mp4"
       },
       "captions": {
         "pt-BR": "/tutorials/money-queue/pt-BR.vtt",
         "en": "/tutorials/money-queue/en.vtt",
-        "zh-CN": "/tutorials/money-queue/zh-CN.vtt"
+        "zh-CN": "/tutorials/money-queue/zh-CN.vtt",
+        "es": "/tutorials/money-queue/es.vtt"
       }
     },
     {
@@ -742,22 +851,26 @@
       "title": {
         "pt-BR": "Simulador de lucro antes do disparo",
         "en": "Profit simulator before sending",
-        "zh-CN": "发送前利润模拟器"
+        "zh-CN": "发送前利润模拟器",
+        "es": "Simulador de ganancia antes del envío"
       },
       "summary": {
         "pt-BR": "Veja a faixa de lucro real incremental antes de enviar e compare com o entregue.",
         "en": "See the incremental real-profit range before sending and compare with what was delivered.",
-        "zh-CN": "发送前查看增量真实利润区间,并与实际交付对比。"
+        "zh-CN": "发送前查看增量真实利润区间,并与实际交付对比。",
+        "es": "Vea el rango de ganancia real incremental antes de enviar y compárelo con lo entregado."
       },
       "video": {
         "pt-BR": "/tutorials/profit-simulator/pt-BR.mp4",
         "en": "/tutorials/profit-simulator/en.mp4",
-        "zh-CN": "/tutorials/profit-simulator/zh-CN.mp4"
+        "zh-CN": "/tutorials/profit-simulator/zh-CN.mp4",
+        "es": "/tutorials/profit-simulator/es.mp4"
       },
       "captions": {
         "pt-BR": "/tutorials/profit-simulator/pt-BR.vtt",
         "en": "/tutorials/profit-simulator/en.vtt",
-        "zh-CN": "/tutorials/profit-simulator/zh-CN.vtt"
+        "zh-CN": "/tutorials/profit-simulator/zh-CN.vtt",
+        "es": "/tutorials/profit-simulator/es.vtt"
       }
     },
     {
@@ -774,22 +887,26 @@
       "title": {
         "pt-BR": "Funcionários (RH): ponto, escalas e folha de pagamento",
         "en": "Employees (HR): time clock, schedules and payroll",
-        "zh-CN": "员工(人事):打卡、排班与工资"
+        "zh-CN": "员工(人事):打卡、排班与工资",
+        "es": "Empleados (RR. HH.): control horario, turnos y nómina"
       },
       "summary": {
         "pt-BR": "Cadastre sua equipe, controle o ponto, feche o espelho do mês e a folha com as regras do seu país.",
         "en": "Register your team, track time, close the monthly timesheet and payroll with your own country's rules.",
-        "zh-CN": "登记团队、记录打卡、结算月度考勤与工资,规则按您所在国家自行设置。"
+        "zh-CN": "登记团队、记录打卡、结算月度考勤与工资,规则按您所在国家自行设置。",
+        "es": "Registre a su equipo, controle el horario, cierre la hoja de asistencia del mes y la nómina con las reglas de su país."
       },
       "video": {
         "pt-BR": "/tutorials/hr-employees/pt-BR.mp4",
         "en": "/tutorials/hr-employees/en.mp4",
-        "zh-CN": "/tutorials/hr-employees/zh-CN.mp4"
+        "zh-CN": "/tutorials/hr-employees/zh-CN.mp4",
+        "es": "/tutorials/hr-employees/es.mp4"
       },
       "captions": {
         "pt-BR": "/tutorials/hr-employees/pt-BR.vtt",
         "en": "/tutorials/hr-employees/en.vtt",
-        "zh-CN": "/tutorials/hr-employees/zh-CN.vtt"
+        "zh-CN": "/tutorials/hr-employees/zh-CN.vtt",
+        "es": "/tutorials/hr-employees/es.vtt"
       }
     },
     {
@@ -801,22 +918,26 @@
       "title": {
         "pt-BR": "Chefe no bolso: opere pelo celular",
         "en": "Pocket boss: run it from your phone",
-        "zh-CN": "口袋老板:用手机操作"
+        "zh-CN": "口袋老板:用手机操作",
+        "es": "Jefe en el bolsillo: opere desde el celular"
       },
       "summary": {
         "pt-BR": "Receba o 日报, alertas e as melhores ações no Telegram ou WhatsApp e aprove por código.",
         "en": "Get the daily report, alerts and best actions on Telegram or WhatsApp and approve by code.",
-        "zh-CN": "在 Telegram 或 WhatsApp 接收日报、警报和最佳操作,并用代码批准。"
+        "zh-CN": "在 Telegram 或 WhatsApp 接收日报、警报和最佳操作,并用代码批准。",
+        "es": "Reciba el 日报, alertas y las mejores acciones en Telegram o WhatsApp y apruebe por código."
       },
       "video": {
         "pt-BR": "/tutorials/pocket-boss/pt-BR.mp4",
         "en": "/tutorials/pocket-boss/en.mp4",
-        "zh-CN": "/tutorials/pocket-boss/zh-CN.mp4"
+        "zh-CN": "/tutorials/pocket-boss/zh-CN.mp4",
+        "es": "/tutorials/pocket-boss/es.mp4"
       },
       "captions": {
         "pt-BR": "/tutorials/pocket-boss/pt-BR.vtt",
         "en": "/tutorials/pocket-boss/en.vtt",
-        "zh-CN": "/tutorials/pocket-boss/zh-CN.vtt"
+        "zh-CN": "/tutorials/pocket-boss/zh-CN.vtt",
+        "es": "/tutorials/pocket-boss/es.vtt"
       }
     },
     {
@@ -836,22 +957,26 @@
       "title": {
         "pt-BR": "Financeiro: contas, fluxo de caixa, DRE e orçamento",
         "en": "Finance: accounts, cash flow, P&L and budget",
-        "zh-CN": "财务:账户、现金流、利润表与预算"
+        "zh-CN": "财务:账户、现金流、利润表与预算",
+        "es": "Finanzas: cuentas, flujo de caja, estado de resultados y presupuesto"
       },
       "summary": {
         "pt-BR": "Plano de contas, contas a pagar e a receber, lançamentos automáticos, DRE por casa e conciliação do extrato.",
         "en": "Chart of accounts, payables and receivables, automatic entries, P&L by brand and bank reconciliation.",
-        "zh-CN": "会计科目、应付应收、自动记账、按品牌利润表与银行对账。"
+        "zh-CN": "会计科目、应付应收、自动记账、按品牌利润表与银行对账。",
+        "es": "Plan de cuentas, cuentas por pagar y por cobrar, movimientos automáticos, estado de resultados por casa y conciliación del extracto."
       },
       "video": {
         "pt-BR": "/tutorials/finance/pt-BR.mp4",
         "en": "/tutorials/finance/en.mp4",
-        "zh-CN": "/tutorials/finance/zh-CN.mp4"
+        "zh-CN": "/tutorials/finance/zh-CN.mp4",
+        "es": "/tutorials/finance/es.mp4"
       },
       "captions": {
         "pt-BR": "/tutorials/finance/pt-BR.vtt",
         "en": "/tutorials/finance/en.vtt",
-        "zh-CN": "/tutorials/finance/zh-CN.vtt"
+        "zh-CN": "/tutorials/finance/zh-CN.vtt",
+        "es": "/tutorials/finance/es.vtt"
       }
     }
   ]

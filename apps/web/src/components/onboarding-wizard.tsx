@@ -256,7 +256,7 @@ function BrandStep({ brands, hasBrand, currency, onCreated }: { brands: { id: st
   const t = useTranslations("onboarding");
   const { locale } = useApp();
   const [name, setName] = useState("");
-  const [country, setCountry] = useState(locale === "zh-CN" ? "PH" : locale === "en" ? "PH" : "BR");
+  const [country, setCountry] = useState(locale === "zh-CN" ? "PH" : locale === "en" ? "PH" : locale === "es" ? "MX" : "BR");
   const [cur, setCur] = useState(currency);
   const tz0 = useMemo(() => { try { return Intl.DateTimeFormat().resolvedOptions().timeZone; } catch { return "UTC"; } }, []);
   const [tz, setTz] = useState(tz0);

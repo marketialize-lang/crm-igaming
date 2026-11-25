@@ -1,6 +1,6 @@
 import type { Locale } from "@crm/shared/browser";
 
-const intlLocale = (l: Locale) => (l === "pt-BR" ? "pt-BR" : l === "zh-CN" ? "zh-CN" : "en-US");
+const intlLocale = (l: Locale) => (l === "pt-BR" ? "pt-BR" : l === "zh-CN" ? "zh-CN" : l === "es" ? "es-MX" : "en-US");
 
 /** Valor em dinheiro. Em modo metricas chinesas usa notacao compacta (万) para valores grandes. */
 export function money(value: string | number, currency: string, locale: Locale, opts: { compact?: boolean; chinese?: boolean } = {}) {
@@ -58,7 +58,7 @@ export function dateShort(iso: string, locale: Locale) {
   return new Intl.DateTimeFormat(intlLocale(locale), { day: "2-digit", month: "2-digit" }).format(new Date(iso + (iso.length === 10 ? "T12:00:00" : "")));
 }
 
-/** Data de calendario (aaaa-mm-dd ou ISO) no formato do idioma: pt-BR dd/mm/aaaa, en mm/dd/yyyy, zh-CN 年月日. */
+/** Data de calendario (aaaa-mm-dd ou ISO) no formato do idioma: pt-BR dd/mm/aaaa, en mm/dd/yyyy, es dd/mm/aaaa, zh-CN 年月日. */
 export function dateDay(iso: string | null | undefined, locale: Locale) {
   if (!iso) return "—";
   const d = new Date(iso + (iso.length === 10 ? "T12:00:00" : ""));

@@ -5,7 +5,7 @@
 import { spawn } from "node:child_process";
 import { isIP } from "node:net";
 import { assertBaseUrl } from "../ai/ai-http.js";
-import { resolveSafeIp } from "../common/net-guard.js";
+import { safeRequest } from "../common/safe-fetch.js";
 
 export class PocketHttpError extends Error {
   constructor(readonly status: number, message: string) { super(message); }
@@ -30,13 +30,21 @@ async function http(url: string, init: RequestInit, timeoutMs = 20_000): Promise
 }
 const jsonPost = (url: string, headers: Record<string, string>, body: unknown) => http(url, { method: "POST", headers: { "content-type": "application/json", ...headers }, body: JSON.stringify(body) });
 
-/** URL do servico de voz: loopback liberado (Kokoro local); o resto segue a regra de URL publica (https, sem rede interna). */
+/** Portas de loopback aceitas para o servico de voz local (V15-11). Padrao: 8880 (Kokoro). Lista separada por virgula em POCKET_TTS_LOOPBACK_PORTS. */
+export const ttsLoopbackPorts = (): number[] => (process.env.POCKET_TTS_LOOPBACK_PORTS ?? "8880").split(",").map((x) => Number(x.trim())).filter((n) => n > 0);
+const isLoopbackHost = (host: string) => host === "localhost" || host === "::1" || (isIP(host) === 4 && host.startsWith("127."));
+
+/** URL do servico de voz: loopback so nas portas configuradas (Kokoro local); o resto segue a regra de URL publica (https, sem rede interna). */
 export function assertTtsUrl(raw: string): URL {
   let u: URL;
   try { u = new URL(raw); } catch { throw new PocketHttpError(400, "URL do servico de voz invalida"); }
   const host = u.hostname.replace(/^\[|\]$/g, "");
-  const loop = host === "localhost" || host === "::1" || (isIP(host) === 4 && host.startsWith("127."));
-  if (loop && (u.protocol === "http:" || u.protocol === "https:") && !u.username) return u;
+  if (isLoopbackHost(host) && process.env.AI_ALLOW_PRIVATE_HOSTS !== "1") {
+    const port = Number(u.port || (u.protocol === "https:" ? 443 : 80));
+    if (!(u.protocol === "http:" || u.protocol === "https:") || u.username || u.password) throw new PocketHttpError(400, "URL do servico de voz invalida");
+    if (!ttsLoopbackPorts().includes(port)) throw new PocketHttpError(400, "porta local do servico de voz nao permitida (ajuste POCKET_TTS_LOOPBACK_PORTS)");
+    return u;
+  }
   return assertBaseUrl(raw);
 }
 
@@ -83,11 +91,26 @@ export const pocketTransport = {
   async tts(cfg: { url: string; token?: string | null }, text: string, lang: string, locale: string): Promise<{ audio: Buffer; mime: string }> {
     const u = assertTtsUrl(cfg.url);
     const host = u.hostname.replace(/^\[|\]$/g, "");
-    if (!(host === "localhost" || host === "::1" || host.startsWith("127.")) && process.env.AI_ALLOW_PRIVATE_HOSTS !== "1") await resolveSafeIp(u.hostname);
-    const r = await http(u.toString(), { method: "POST", headers: { "content-type": "application/json", ...(cfg.token ? { authorization: `Bearer ${cfg.token}` } : {}) }, body: JSON.stringify({ text, lang, locale }) }, 60_000);
+    const priv = isLoopbackHost(host) || process.env.AI_ALLOW_PRIVATE_HOSTS === "1";
+    let r: { status: number; json: any; buf: Buffer; type: string };
+    try {
+      // V15-1: DNS resolvido uma vez, IP validado e usado na conexao; sem redirect.
+      const x = await safeRequest(u, {
+        method: "POST", headers: { "content-type": "application/json", ...(cfg.token ? { authorization: `Bearer ${cfg.token}` } : {}) },
+        body: JSON.stringify({ text, lang, locale }), timeoutMs: 60_000, maxBytes: 20_000_000, allowPrivate: priv, redirect: "error",
+      });
+      const type = String(x.headers["content-type"] ?? "");
+      let json: any = null;
+      if (type.includes("json")) { try { json = JSON.parse(x.text); } catch { /* */ } }
+      r = { status: x.status, json, buf: x.body, type };
+    } catch (e) {
+      if ((e as Error).name === "AbortError") throw new PocketHttpError(504, "tempo esgotado");
+      throw new PocketHttpError(502, `falha de rede: ${(e as Error).message}`.slice(0, 200));
+    }
     if (r.status < 200 || r.status >= 300) throw new PocketHttpError(502, `servico de voz recusou (${r.status})`);
     if (r.json?.audio_base64) return { audio: Buffer.from(String(r.json.audio_base64), "base64"), mime: String(r.json.mime ?? "audio/mpeg") };
     if (!r.buf.length) throw new PocketHttpError(502, "servico de voz devolveu audio vazio");
+    if (!/^(audio|video)\//i.test(r.type) && !/^application\/(ogg|octet-stream)/i.test(r.type)) throw new PocketHttpError(502, "servico de voz devolveu algo que nao e audio");
     return { audio: r.buf, mime: r.type.split(";")[0] || "audio/mpeg" };
   },
   /** Converte qualquer audio para OGG/Opus (nota de voz). null se o ffmpeg nao existe ou falha. */

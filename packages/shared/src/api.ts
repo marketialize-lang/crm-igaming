@@ -5,7 +5,7 @@
  */
 import type { Temperature, TemperatureRules } from "./temperature.js";
 
-export const LOCALES = ["pt-BR", "en", "zh-CN"] as const;
+export const LOCALES = ["pt-BR", "en", "zh-CN", "es"] as const;
 export type Locale = (typeof LOCALES)[number];
 
 export const ROLES = ["owner", "admin", "manager", "agent", "influencer_manager", "viewer"] as const;

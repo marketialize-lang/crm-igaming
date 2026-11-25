@@ -1,7 +1,7 @@
-/** Textos do relatorio do diagnostico em pt-BR, en e zh-CN. `{x}` = parametro. */
-export type Lang = "pt-BR" | "en" | "zh-CN";
-export const LANGS: Lang[] = ["pt-BR", "en", "zh-CN"];
-export const LANG_ALIASES: Record<string, Lang> = { pt: "pt-BR", "pt-br": "pt-BR", en: "en", zh: "zh-CN", "zh-cn": "zh-CN", cn: "zh-CN" };
+/** Textos do relatorio do diagnostico em pt-BR, en, zh-CN e es. `{x}` = parametro. */
+export type Lang = "pt-BR" | "en" | "zh-CN" | "es";
+export const LANGS: Lang[] = ["pt-BR", "en", "zh-CN", "es"];
+export const LANG_ALIASES: Record<string, Lang> = { pt: "pt-BR", "pt-br": "pt-BR", en: "en", zh: "zh-CN", "zh-cn": "zh-CN", cn: "zh-CN", es: "es", "es-mx": "es", "es-419": "es", "es-es": "es" };
 
 type Dict = Record<string, string>;
 
@@ -173,15 +173,72 @@ const zh: Dict = {
   footer: "由 CAIYUAN 财源 生成 · 离线诊断 · {date}",
 };
 
-export const DICT: Record<Lang, Dict> = { "pt-BR": pt, en, "zh-CN": zh };
+const es: Dict = {
+  title: "Diagnóstico gratuito CAIYUAN 财源",
+  subtitle: "Dónde está su dinero detenido, fugándose o en riesgo — calculado en su servidor, sin enviar nada hacia afuera.",
+  privacy: "Nada salió del servidor del operador. Los datos están seudonimizados: no se leyó ningún teléfono, correo ni nombre (los archivos con esos datos se rechazan).",
+  period: "Período analizado: {from} a {to} ({days} días) · moneda {currency} · fuente: {source}",
+  src_arquivos: "exportación en archivos", src_banco: "base de datos de CAIYUAN",
+  kpi_risk: "Ingresos en riesgo (30 días)", kpi_bonus: "Bono con indicio de compra igual (30 días)", kpi_losers: "Pérdida de los jugadores deficitarios", kpi_royalty: "Regalías evitables (10% migrado, 30 días)", kpi_liq: "Alertas de liquidez",
+  na: "sin datos", none: "ninguno",
+  h_risk: "1. Dinero en riesgo (ingresos en riesgo)",
+  risk_intro: "Jugadores con ritmo de depósito propio que llevan sin depositar más tiempo de lo normal. Fórmula: ticket promedio × depósitos esperados en 30 días × factor de riesgo (0 al ritmo, 1 con 3× el intervalo habitual).",
+  risk_sum: "{players} jugadores en riesgo suman {amount} en depósitos esperados en los próximos 30 días{ggr}. Ballenas (top 5%): {wcount} jugadores, {wamount}. Ya perdidos (más de 90 días detenidos): {lost} jugadores, {lostamount} por 30 días.",
+  risk_ggr: " (cerca de {x} de GGR)",
+  th_player: "Jugador (seudónimo)", th_ticket: "Ticket promedio", th_interval: "Intervalo (días)", th_since: "Días sin depositar", th_risk: "En riesgo (30d)", th_whale: "Ballena", yes: "sí", no: "—",
+  h_bonus: "2. Bonos que probablemente fueron a quien habría depositado igual",
+  bonus_warn: "ATENCIÓN: esto es un INDICIO, no una prueba. Solo un grupo de control (holdout) prueba si el bono cambió el comportamiento. Aquí comparamos el depósito siguiente con el ritmo anterior del propio jugador.",
+  bonus_sum: "Fueron {total} en {count} bonos. El {pct}% del valor ({amount}) fue a jugadores que ya depositaban a su propio ritmo y depositaron dentro de él después del bono.",
+  bonus_none: "La exportación no trajo bonos (bonuses.csv).",
+  th_class: "Clase", th_count: "Bonos", th_amount: "Valor", th_pct: "% del valor",
+  c_igual: "Habría depositado igual (indicio)", c_sem: "Sin depósito en {days} días", c_fora: "Depósito fuera de ritmo (posible efecto)", c_semhist: "Sin historial para juzgar",
+  th_campaign: "Campaña / tipo", th_same: "Valor con indicio", th_total: "Valor total",
+  h_losers: "3. Jugadores que dan pérdida",
+  losers_sum: "{count} de {n} jugadores ({pct}%) dan pérdida en la ganancia real aproximada (GGR − bono − regalías − comisiones − impuestos): {loss}. Recibieron {bonus} en bonos; en {exceeded} de ellos el bono superó el GGR.",
+  losers_none: "Sin apuestas por jugador en la exportación (bets.csv con player_id): no es posible calcular la ganancia por jugador.",
+  th_net: "Ganancia real", th_ggr: "GGR", th_bonusc: "Bono", th_royaltyc: "Regalías",
+  h_royalty: "4. Regalías y ganancia al migrar a juegos sin regalías",
+  royalty_sum: "Regalías estimadas: {total} en el período ({total30} por 30 días); {nc} vienen de juegos de terceros.",
+  royalty_nocreator: "Ningún proveedor fue marcado como del creador (creator_provider en costs.csv): los escenarios muestran cuánto se evitaría si X% del GGR pasara a juegos sin regalías.",
+  royalty_none: "Indique royalty_pct por proveedor en costs.csv (y bets.csv) para calcular.",
+  th_provider: "Proveedor", th_royalty_pct: "Regalías %", th_royalty: "Regalías", th_scenario: "Si migra", th_saving: "Ganancia en el período", th_saving30: "Ganancia por 30 días",
+  creator_tag: "creador (0%)",
+  h_liq: "5. Riesgos de liquidez de retiros",
+  liq_sum: "Retiro pagado: promedio {avg} por día, día pico (p90) {p90} ({ratio}× el promedio). Pendientes: {pcount} ({pamount}), el más antiguo hace {oldest} h. Tiempo de pago: mediana {median} h, p90 {p90h} h; {late}% por encima del SLA de {sla} h.",
+  th_method: "Método / canal", th_share: "% de los retiros", th_avg: "Promedio/día", th_p90: "Pico/día (p90)", th_balance: "Saldo", th_cover: "Cobertura (promedio / pico)", th_riskc: "Riesgo",
+  r_alto: "alto", r_medio: "medio", r_baixo: "bajo", r_sem_saldo: "sin saldo informado",
+  f_saldo_baixo: "El saldo no cubre un día pico en {m}.", f_saldo_curto: "El saldo cubre menos de 3 días de promedio en {m}.", f_pagamento_lento: "Más del 10% de los retiros superan el SLA.", f_pendente_acima_do_sla: "Hay un retiro pendiente por encima del SLA.", f_concentracao: "{m} concentra más del 70% de los retiros: punto único de falla.",
+  liq_ok: "Ningún riesgo de liquidez evidente con los datos informados.",
+  h_pilot: "6. Decisión acordada: piloto pagado con grupo de control",
+  pilot_intro: "Propuesta (editable) para probar en dinero, en su propia caja, si vale la pena — sin creer en promesas:",
+  pilot_1: "Duración: {days} días, ventana de medición de {window} días por jugador.",
+  pilot_2: "Grupo de control (holdout): {holdout}% de cada acción y 5% global nunca reciben bono automático; son la vara de la prueba.",
+  pilot_3: "Objetivos: {risk} jugadores en riesgo, {bonus} en bonos con indicio de compra igual (por 30 días){roy}.",
+  pilot_roy: ", {x} de regalías evitables con 10% migrado",
+  pilot_4: "Rango conservador de ganancia incremental (hipótesis, no promesa): {low} a {high}, esperado {mid}.",
+  criterion: "ganancia real incremental neta > 0, con intervalo de confianza secuencial (alfa 5%), medida por holdout",
+  pilot_5: "Criterio de éxito: {criterion}.",
+  pilot_6: "Condición comercial propuesta: cobro de {fee}% solo sobre la ganancia incremental PROBADA por el holdout (≈ {feeamount} en el escenario esperado); sin prueba, sin cobro.{license}",
+  pilot_license: " Costo mensual de la licencia informado: {x}.",
+  pilot_7: "El juego responsable siempre primero: los autoexcluidos y jugadores en riesgo de daño quedan fuera de cualquier oferta.",
+  h_method: "Cómo leer este informe",
+  m_1: "Todo se calcula sobre su exportación; los valores estimados usan las reglas de arriba y pueden diferir del cierre contable.",
+  m_2: "\"En riesgo\" e \"indicio\" son observaciones, no causalidad. La prueba es el piloto con holdout.",
+  m_3: "Aviso: {notes}",
+  note_periodo_curto: "el período tiene menos de 21 días (recomendado: 30 a 90)", note_periodo_longo: "el período pasa de 120 días (recomendado: 30 a 90)", note_sem_apostas: "sin apuestas en la exportación: GGR y ganancia por jugador no disponibles", note_sem_custos_royalty: "sin royalty_pct en costs.csv: regalías no disponibles", note_apostas_sem_jogador: "apuestas sin player_id: ganancia por jugador no disponible",
+  footer: "Generado por CAIYUAN 财源 · diagnóstico sin conexión · {date}",
+};
+
+export const DICT: Record<Lang, Dict> = { "pt-BR": pt, en, "zh-CN": zh, es };
 export function tr(lang: Lang, key: string, args: Record<string, string | number> = {}): string {
   const s = DICT[lang][key] ?? DICT.en[key] ?? key;
   return s.replace(/\{(\w+)\}/g, (_, k: string) => String(args[k] ?? ""));
 }
 
-/** Mensagem de rejeicao (3 idiomas juntos: sai no terminal do operador). */
+/** Mensagem de rejeicao (4 idiomas juntos: sai no terminal do operador). */
 export const PII_MESSAGE = {
   "pt-BR": "ARQUIVO REJEITADO: o export contém dados pessoais. Remova (ou pseudonimize com hash) as colunas/valores abaixo e exporte de novo. Nada foi processado nem gravado.",
   en: "FILE REJECTED: the export contains personal data. Remove (or hash) the columns/values below and export again. Nothing was processed or written.",
   "zh-CN": "文件被拒绝:导出数据包含个人信息。请删除(或哈希处理)下列列/值后重新导出。未处理也未写入任何内容。",
+  es: "ARCHIVO RECHAZADO: la exportación contiene datos personales. Elimine (o aplique hash a) las columnas/valores de abajo y exporte de nuevo. No se procesó ni se guardó nada.",
 } as const;

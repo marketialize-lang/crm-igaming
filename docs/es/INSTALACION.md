@@ -1,0 +1,215 @@
+# Instalación — paso a paso
+
+> Esta guía: [pt-BR](../INSTALACAO.md) · [English](../en/INSTALLATION.md) · [中文](../zh/INSTALLATION.md) · **español**
+
+> **Cómo funciona el sistema:** usted recibe el **código fuente** y lo instala en **su propio servidor**. Sus datos quedan con usted y **no hay soporte del vendedor**: por eso el panel trae un asistente de primera configuración, tutoriales en video y texto (menú *Tutoriales*) y un script de actualización con reversión automática (`infra/update.sh`, vea [`ACTUALIZACION.md`](ACTUALIZACION.md)).
+>
+> **Prueba de 7 días** = una **licencia de prueba instalada en su servidor**, con el mismo paso a paso de abajo; al recibir la licencia definitiva la carga en *Configuración > Licencia y actualizaciones*, sin reinstalar. El modo "prueba gratis alojada" (`install.sh --trial`, vea [`OPERACAO-TRIAL.md`](../OPERACAO-TRIAL.md)) es **opcional y no es el modelo principal**: sirve solo al vendedor que quiere ofrecer una demostración en su propia infraestructura. Quien compra no lo necesita.
+
+Tiempo estimado: **30 minutos**. Necesitará:
+
+- Un **servidor Linux** (VPS) con 2 vCPU, 4 GB de RAM y 40 GB de disco (Ubuntu 22.04 o 24.04). Sirve cualquier proveedor (Hetzner, DigitalOcean, Vultr, AWS Lightsail…). Para muchas casas y mucho volumen: 4 vCPU y 8 GB.
+- Una **cuenta gratuita en Cloudflare** con su dominio (ej.: `sucasa.com`).
+- Acceso al servidor por terminal (SSH).
+
+El sistema queda así:
+
+```
+Jugador → plataforma de la casa ──eventos──┐
+                                            ▼
+Internet → Cloudflare (HTTPS, protección) → Tunnel → servidor: proxy → panel + API → Postgres / Redis
+```
+
+El **Cloudflare Tunnel** conecta su servidor a Cloudflare **sin abrir ningún puerto**. Obtiene dominio con HTTPS y protección contra ataques, gratis.
+
+---
+
+## Paso 1 — Instalar Docker en el servidor
+
+Entre al servidor por SSH y ejecute:
+
+```bash
+curl -fsSL https://get.docker.com | sh
+sudo usermod -aG docker $USER
+```
+
+Salga y entre de nuevo al SSH para que el permiso tenga efecto.
+
+## Paso 2 — Copiar el sistema al servidor
+
+```bash
+git clone <dirección-de-su-repositorio> crm
+cd crm
+```
+
+(O envíe la carpeta del código por SFTP.)
+
+## Paso 3 — Elegir cómo se accederá al panel
+
+El panel **nunca** queda en HTTP abierto en internet. Elija un modo:
+
+| Modo | Cuándo usarlo | Qué queda abierto en el servidor |
+|---|---|---|
+| **Cloudflare Tunnel** (recomendado) | Casi siempre | **Nada.** El servidor solo habla con Cloudflare; HTTPS, protección DDoS y firewall vienen gratis |
+| **HTTPS directo** | Sin Cloudflare | Puertos 80 y 443. Certificado automático (Let's Encrypt); el puerto 80 solo redirige a HTTPS |
+| **Local** | Solo pruebas | Nada en internet: el panel queda en `127.0.0.1:8080` y se accede por túnel SSH |
+
+### Opción A — Cloudflare Tunnel (recomendada)
+
+1. Entre a **dash.cloudflare.com** → **Zero Trust** → **Networks** → **Tunnels** → **Create a tunnel**.
+2. Elija **Cloudflared**, póngale un nombre (ej.: `crm`) y avance.
+3. En la pantalla de instalación, **copie solo el token** (el texto largo después de `--token`). No necesita ejecutar el comando que muestra Cloudflare.
+4. En **Public Hostname**, agregue:
+   - **Subdomain**: `crm` · **Domain**: `sucasa.com`
+   - **Service**: `HTTP` · **URL**: `proxy:80`
+5. Guarde e instale:
+
+```bash
+./infra/install.sh --tunnel PEGUE_EL_TOKEN_AQUI --host crm.sucasa.com
+```
+
+### Opción B — HTTPS directo en su dominio
+
+1. En su proveedor de DNS, apunte `crm.sucasa.com` (registro A) a la IP del servidor.
+2. Abra los puertos 80 y 443 en el firewall del servidor.
+3. Instale:
+
+```bash
+./infra/install.sh --domain crm.sucasa.com --email usted@sucasa.com
+```
+
+### Opción C — Local (solo para probar)
+
+```bash
+./infra/install.sh --local
+# en su computadora:
+ssh -L 8080:127.0.0.1:8080 usuario@ip-del-servidor
+# y abra http://localhost:8080
+```
+
+## Paso 4 — Qué hace el instalador
+
+1. Genera el archivo `.env` con todas las contraseñas y claves **aleatorias** (guarde una copia en un lugar seguro, fuera del servidor).
+2. Registra el modo de acceso y limita los puertos a `127.0.0.1`, excepto en el modo HTTPS directo.
+3. Construye y levanta todo: base de datos, colas, API, panel, proxy (y el Tunnel, si corresponde).
+4. Ejecuta las migraciones de la base de datos.
+5. Muestra la dirección del panel.
+
+Para una instalación **solo de demostración** (reloj acelerado y datos de ejemplo — nunca con datos reales):
+
+```bash
+./infra/install.sh --local --demo
+```
+
+## Paso 5 — Primer acceso
+
+1. Abra `https://crm.sucasa.com`.
+2. Entre con el usuario administrador mostrado al final de la instalación y **cambie la contraseña**.
+3. El **asistente de primera configuración** se abre solo y guía el resto: idioma, empresa y moneda base, primera casa (país, moneda, zona horaria), licencia (cargar el archivo o seguir en modo demostración), clave de API con la URL del webhook y el enlace al contrato, prueba de conexión en vivo, WhatsApp/BM y canales gratis (opcionales) e invitación del equipo. Puede cerrarlo y retomarlo después: el progreso queda guardado.
+4. Entregue al desarrollador de la plataforma la clave, el secreto, la URL del webhook y la guía [`CONTRATO-DE-EVENTOS-V1.md`](../CONTRATO-DE-EVENTOS-V1.md).
+5. Dudas sobre cualquier pantalla: botón **?** en la parte superior de la página o menú **Tutoriales**.
+
+---
+
+## Respaldo automático en Cloudflare R2 (recomendado)
+
+El respaldo sale del servidor **cifrado con `age`** (cifrado autenticado). El servidor guarda solo la **clave pública**: puede cifrar, pero no puede leer los respaldos. La **clave privada** queda con usted, fuera del servidor.
+
+1. En Cloudflare: **R2** → **Create bucket** (ej.: `crm-backups`).
+2. En **Settings** del bucket, cree una **regla de ciclo de vida** para borrar objetos de más de 30 días (y, si está disponible, active el **bloqueo de objetos**). Así ni un intruso puede borrar los respaldos.
+3. **R2** → **Manage R2 API Tokens** → cree un token de **solo escritura y lectura** en ese bucket (sin permiso de borrar). Anote el **Access Key ID**, el **Secret Access Key** y el **endpoint** (`https://<id-de-la-cuenta>.r2.cloudflarestorage.com`).
+4. Genere el par de claves del respaldo:
+
+```bash
+docker compose -f infra/docker-compose.yml --env-file .env --profile backup run --rm backup keygen
+```
+
+   Guarde las 3 líneas que aparecen (incluida `AGE-SECRET-KEY-...`) en un gestor de contraseñas, **fuera del servidor**. Sin ellas no hay restauración.
+
+5. Edite el `.env`:
+
+```
+R2_BUCKET=crm-backups
+R2_ENDPOINT=https://<id-de-la-cuenta>.r2.cloudflarestorage.com
+R2_ACCESS_KEY_ID=...
+R2_SECRET_ACCESS_KEY=...
+BACKUP_AGE_RECIPIENT=age1...   (la clave PÚBLICA)
+```
+
+6. Ejecute `./infra/install.sh` de nuevo: activa el respaldo solo (todos los días a las 3:00 UTC).
+
+**Pruebe la restauración una vez al mes** (sin tocar los datos):
+
+```bash
+# ponga la clave PRIVADA en infra/backup/keys/age.key, ejecute y BORRE el archivo después
+docker compose -f infra/docker-compose.yml --env-file .env --profile backup run --rm backup verify
+rm infra/backup/keys/age.key
+```
+
+Otros comandos: `once` (respaldo ahora), `list` (lista los respaldos), `restore crm/2026-11-18T030000Z.dump.age` (reemplaza los datos actuales; también exige la clave privada en `infra/backup/keys/age.key`).
+
+---
+
+## Comandos del día a día
+
+```bash
+# Ver si todo está en pie
+docker compose -f infra/docker-compose.yml --env-file .env ps
+
+# Ver los registros de la API
+docker compose -f infra/docker-compose.yml --env-file .env logs -f api
+
+# Actualizar a una versión nueva (respaldo automático, migración, verificación y reversión si falla)
+./infra/update.sh paquete.tar.gz        # o: ./infra/update.sh --git   (guía: docs/es/ACTUALIZACION.md)
+
+# Detener todo (los datos quedan guardados)
+docker compose -f infra/docker-compose.yml --env-file .env down
+```
+
+## Mucho volumen
+
+Para separar el procesamiento de las colas de la API (un contenedor `worker` dedicado):
+
+```bash
+./infra/install.sh --scale
+```
+
+Esto registra `SCALE=1` y `RUN_WORKERS=0` en el `.env` (la API pasa a atender solo el panel y los webhooks) y levanta el perfil `scale`.
+
+## Demostración con el simulador
+
+**Solo para demostración, nunca con datos reales.** El modo demostración acelera el reloj del sistema (estándar: 1 día por minuto), para que las tarjetas se enfríen en vivo frente al cliente.
+
+```bash
+./infra/install.sh --demo
+```
+
+Esto registra `DEMO_MODE=1` y `DEMO_CLOCK_SPEED=1440` en el `.env`, crea la cuenta de demostración y activa el perfil `demo`. Cree una clave de API para una casa de prueba, ponga `SIM_BRAND_KEY` y `SIM_SECRET` en el `.env` y ejecute:
+
+```bash
+# 300 jugadores con 60 días de historial
+docker compose -f infra/docker-compose.yml --env-file .env --profile demo run --rm simulator --players 300 --seed-days 60
+
+# En vivo: nuevos registros y depósitos llegando, siguiendo el reloj acelerado, por 30 minutos
+docker compose -f infra/docker-compose.yml --env-file .env --profile demo run --rm simulator --live --players 120 --duration 1800
+```
+
+El simulador lee el "ahora" del sistema en `/api/v1/clock`, así que las fechas de los eventos acompañan el reloj acelerado.
+
+Para volver a lo normal: `DEMO_MODE=0` en el `.env` y `./infra/install.sh`.
+
+## Seguridad — lo que ya viene configurado
+
+- El panel y el webhook **nunca** quedan en HTTP abierto en internet: con Tunnel no se publica nada; con HTTPS directo, el puerto 80 solo redirige.
+- Encabezados de seguridad en el proxy (HSTS, `frame-ancestors 'none'`, `nosniff`, `Referrer-Policy`, `Permissions-Policy`).
+- Postgres y Redis **no quedan expuestos** (red interna sin salida a internet).
+- Tres roles en la base de datos: el **superusuario** solo lo usa el propio Postgres al crear; el **dueño de las tablas** (`crm_owner`, sin superpoderes) solo lo usa la migración; la **API y el worker** usan `crm_app`, sujeto al aislamiento entre casas (Row-Level Security). La API nunca recibe la contraseña del dueño ni la del superusuario.
+- Todas las contraseñas y claves se generan aleatoriamente; el `.env` queda con permiso solo para el dueño del archivo.
+- Los contenedores corren sin `root`.
+- Respaldo cifrado con clave pública; la clave privada queda fuera del servidor.
+
+**Instalaciones hechas antes de esta versión**: la base creada antes tiene a `crm_owner` como superusuario. Para separar: haga un respaldo, detenga todo, renombre el volumen de Postgres, ejecute `./infra/install.sh` (crea la base del modo nuevo) y restaure el respaldo.
+
+## Anexo — variables de entorno
+
+La lista completa de variables (variable → servicio → para qué sirve) está en la versión en portugués: [`../INSTALACAO.md`](../INSTALACAO.md#anexo--variáveis-de-ambiente-variável--serviço--para-que-serve). Cada servicio recibe solo lo que su código lee. Después de cambiar el compose, el `.env.example` o el código, ejecute `node scripts/check-env.mjs` (falla si algo queda desalineado).

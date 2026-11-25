@@ -2,7 +2,8 @@
  * Clientes HTTP minimos das APIs de IA (sem SDK): Anthropic Messages e OpenAI Chat Completions (e compativeis).
  * Timeout por chamada, sem retentativa automatica (cada chamada custa). `aiTransport` e trocavel nos testes.
  */
-import { isPrivateHost, resolveSafeIp } from "../common/net-guard.js";
+import { isPrivateHost } from "../common/net-guard.js";
+import { safeRequest } from "../common/safe-fetch.js";
 
 export const AI_PROVIDERS = ["anthropic", "openai", "openai_compat"] as const;
 export type AiProvider = (typeof AI_PROVIDERS)[number];
@@ -57,20 +58,18 @@ const trimSlash = (s: string) => s.replace(/\/+$/, "");
 
 async function post(url: string, headers: Record<string, string>, body: unknown, timeoutMs: number): Promise<{ status: number; json: any; text: string }> {
   const u = assertBaseUrl(url);
-  if (process.env.AI_ALLOW_PRIVATE_HOSTS !== "1") await resolveSafeIp(u.hostname);
-  const ctl = new AbortController();
-  const timer = setTimeout(() => ctl.abort(), timeoutMs);
   try {
-    const r = await fetch(u, { method: "POST", headers: { "content-type": "application/json", ...headers }, body: JSON.stringify(body), signal: ctl.signal, redirect: "error" });
-    const text = (await r.text()).slice(0, 2_000_000);
+    // V15-1: resolve uma vez, valida e conecta no IP validado (sem redirect).
+    const r = await safeRequest(u, {
+      method: "POST", headers: { "content-type": "application/json", ...headers }, body: JSON.stringify(body), timeoutMs,
+      maxBytes: 2_000_000, allowPrivate: process.env.AI_ALLOW_PRIVATE_HOSTS === "1", redirect: "error",
+    });
     let json: any = null;
-    try { json = JSON.parse(text); } catch { /* corpo nao JSON */ }
-    return { status: r.status, json, text };
+    try { json = JSON.parse(r.text); } catch { /* corpo nao JSON */ }
+    return { status: r.status, json, text: r.text };
   } catch (e) {
     if ((e as Error).name === "AbortError") throw new AiHttpError(504, "tempo esgotado ao chamar o provedor de IA");
     throw new AiHttpError(502, `falha ao chamar o provedor de IA: ${(e as Error).message}`.slice(0, 200));
-  } finally {
-    clearTimeout(timer);
   }
 }
 

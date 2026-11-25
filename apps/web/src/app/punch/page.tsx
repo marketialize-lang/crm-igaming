@@ -1,6 +1,5 @@
 "use client";
-import { Suspense, useState } from "react";
-import { useSearchParams } from "next/navigation";
+import { Suspense, useEffect, useState } from "react";
 import { useTranslations } from "next-intl";
 import { hr, hhmm, type ClockState, type PunchKind } from "@/lib/hr";
 import { ApiRequestError } from "@/lib/data";
@@ -11,10 +10,16 @@ import { cn } from "@/lib/cn";
 const KINDS: PunchKind[] = ["in", "break_start", "break_end", "out"];
 const TONE: Record<PunchKind, string> = { in: "bg-emerald-600", break_start: "bg-amber-600", break_end: "bg-sky-600", out: "bg-red-600" };
 
-/** Ponto simples com matricula + PIN, para quem nao tem login. A chave da empresa vem no link (?k=). */
+/** Ponto simples com matricula + PIN, para quem nao tem login. A chave da empresa vem no fragmento do link (#k=): o fragmento nao vai ao servidor, a logs nem ao Referer (V15-12). ?k= antigo ainda e aceito e e movido para o fragmento. */
 function Inner() {
   const t = useTranslations("hr");
-  const key = useSearchParams().get("k") ?? "";
+  const [key, setKey] = useState("");
+  useEffect(() => {
+    const q = new URLSearchParams(window.location.search);
+    const k = new URLSearchParams(window.location.hash.replace(/^#/, "")).get("k") ?? q.get("k") ?? "";
+    if (q.has("k")) window.history.replaceState(null, "", `${window.location.pathname}#k=${encodeURIComponent(k)}`);
+    setKey(k);
+  }, []);
   const [code, setCode] = useState("");
   const [pin, setPin] = useState("");
   const [state, setState] = useState<ClockState | null>(null);

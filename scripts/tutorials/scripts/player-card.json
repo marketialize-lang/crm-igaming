@@ -22,7 +22,8 @@
    "narration": {
     "pt-BR": "A ficha junta a trajetória inteira do jogador num lugar só. No topo estão o total depositado, quantos depósitos, o tempo até o primeiro e os dias sem depositar.",
     "en": "The player card puts the whole journey in one place. At the top: total deposited, number of deposits, time to the first one and days since the last.",
-    "zh-CN": "档案把会员的完整轨迹集中在一处。顶部是累计充值、充值次数、首充用时和未充值天数。"
+    "zh-CN": "档案把会员的完整轨迹集中在一处。顶部是累计充值、充值次数、首充用时和未充值天数。",
+    "es": "La ficha junta toda la trayectoria del jugador en un solo lugar. Arriba están el total depositado, cuántos depósitos, el tiempo hasta el primero y los días sin depositar."
    }
   },
   {
@@ -43,7 +44,8 @@
    "narration": {
     "pt-BR": "O ritmo pessoal compara o intervalo habitual do jogador com o atraso atual. Se estiver atrasado, é hora de agir.",
     "en": "The personal rhythm compares the player's usual interval with the current delay. If it is late, it is time to act.",
-    "zh-CN": "个人节奏会对比会员平时的充值间隔和目前的拖延天数。已经落后,就该行动了。"
+    "zh-CN": "个人节奏会对比会员平时的充值间隔和目前的拖延天数。已经落后,就该行动了。",
+    "es": "El ritmo personal compara el intervalo habitual del jugador con el atraso actual. Si está atrasado, es hora de actuar."
    }
   },
   {
@@ -67,7 +69,8 @@
    "narration": {
     "pt-BR": "Na linha do tempo você vê o que aconteceu e quais mensagens já foram enviadas, para não repetir abordagem.",
     "en": "The timeline shows what happened and which messages were already sent, so you do not repeat yourself.",
-    "zh-CN": "时间线显示发生过什么、已经发过哪些消息,避免重复打扰。"
+    "zh-CN": "时间线显示发生过什么、已经发过哪些消息,避免重复打扰。",
+    "es": "En la línea de tiempo ve lo que pasó y qué mensajes ya se enviaron, para no repetir el enfoque."
    }
   },
   {
@@ -94,7 +97,8 @@
    "narration": {
     "pt-BR": "Na aba de conversa você responde pelo WhatsApp, quando houver conta conectada.",
     "en": "In the chat tab you reply on WhatsApp, when an account is connected.",
-    "zh-CN": "在聊天标签页中,如果已连接账号,可以直接通过 WhatsApp 回复。"
+    "zh-CN": "在聊天标签页中,如果已连接账号,可以直接通过 WhatsApp 回复。",
+    "es": "En la pestaña de conversación responde por WhatsApp, cuando hay una cuenta conectada."
    }
   },
   {
@@ -115,7 +119,8 @@
    "narration": {
     "pt-BR": "Tudo isso numa tela só. O atendente chega na conversa sabendo quem é o jogador, e não precisa perguntar o que já está registrado.",
     "en": "All of that on one screen. The agent enters the conversation knowing who the player is, with no need to ask what is already on record.",
-    "zh-CN": "这些都在同一个页面里。客服开口前就已经了解会员,不用再问系统里已有的信息。"
+    "zh-CN": "这些都在同一个页面里。客服开口前就已经了解会员,不用再问系统里已有的信息。",
+    "es": "Todo esto en una sola pantalla. El agente llega a la conversación sabiendo quién es el jugador, y no necesita preguntar lo que ya está registrado."
    }
   },
   {
@@ -135,12 +140,18 @@
      "手机号和邮箱默认脱敏",
      "发彩金前,先确认是否一人多号或羊毛党",
      "已自我排除的会员不会收到自动消息"
+    ],
+    "es": [
+     "El teléfono y el correo vienen enmascarados por defecto",
+     "Antes de dar un bono, revise multicuentas y abuso",
+     "El autoexcluido no recibe mensajes automáticos"
     ]
    },
    "narration": {
     "pt-BR": "Telefone e e-mail aparecem mascarados para proteger o jogador. Antes de oferecer bônus, olhe sinais de abuso. Quem se autoexcluiu não recebe mensagens. Abra a ficha antes de qualquer contato: cinco segundos evitam uma abordagem errada.",
     "en": "Phone and email are masked to protect the player. Before offering a bonus, look for signs of abuse. Self-excluded players get no messages. Open the card before any contact: five seconds avoid a wrong approach.",
-    "zh-CN": "手机号和邮箱默认脱敏,保护会员隐私。发彩金前先看有没有滥用迹象。已自我排除的会员不会收到消息。联系之前先打开档案,五秒钟就能避免说错话。"
+    "zh-CN": "手机号和邮箱默认脱敏,保护会员隐私。发彩金前先看有没有滥用迹象。已自我排除的会员不会收到消息。联系之前先打开档案,五秒钟就能避免说错话。",
+    "es": "El teléfono y el correo aparecen enmascarados para proteger al jugador. Antes de ofrecer un bono, mire las señales de abuso. Quien se autoexcluyó no recibe mensajes. Abra la ficha antes de cualquier contacto: cinco segundos evitan un enfoque equivocado."
    }
   }
  ]

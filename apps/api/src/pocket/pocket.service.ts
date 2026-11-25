@@ -21,10 +21,11 @@ import {
   RateLimiter, actionLine, confirmCode, hookId, kindLabel, linkCode, parseCommand, pocketReportText, splitText, timingSafeEqual, tr, withinWaWindow,
   type AlertCategory, type PocketChannel, type ReportContent,
 } from "./pocket-core.js";
+import { resetSharedCounters, sharedFirstSeen, sharedHit } from "../common/shared-counter.js";
 import { PocketHttpError, assertTtsUrl, ffmpegAvailable, pocketTransport } from "./pocket-transport.js";
 
 const loc = (v: unknown, d: Locale = "pt-BR"): Locale => ((POCKET_LOCALES as string[]).includes(String(v)) ? (v as Locale) : d);
-const TTS_LANG: Record<Locale, string> = { "pt-BR": "pt", en: "en", "zh-CN": "zh" };
+const TTS_LANG: Record<Locale, string> = { "pt-BR": "pt", en: "en", "zh-CN": "zh", es: "es" };
 
 export const telegramSchema = z.object({ botToken: z.string().trim().regex(/^\d{5,15}:[\w-]{20,80}$/, "token do bot invalido").optional(), enabled: z.boolean().default(true) });
 export const whatsappSchema = z.object({
@@ -43,7 +44,7 @@ export const ttsSchema = z.object({
 });
 export const linkCodeSchema = z.object({ channel: z.enum(POCKET_CHANNELS), userId: z.string().uuid().optional() });
 export const linkPatchSchema = z.object({
-  active: z.boolean(), locale: z.enum(["pt-BR", "en", "zh-CN"]).nullable(), reportEnabled: z.boolean(), reportHour: z.number().int().min(0).max(23),
+  active: z.boolean(), locale: z.enum(["pt-BR", "en", "zh-CN", "es"]).nullable(), reportEnabled: z.boolean(), reportHour: z.number().int().min(0).max(23),
   topActions: z.boolean(), alerts: z.array(z.enum(ALERT_CATEGORIES)).max(10), voice: z.boolean(), dropPct: z.number().int().min(10).max(90),
 }).partial();
 
@@ -57,10 +58,15 @@ interface Link {
  * Seguranca: so usuarios vinculados por codigo de 6 digitos; webhook com segredo; limite de uso; nenhuma acao de dinheiro sem codigo
  * curto de uso unico; textos sem dados pessoais de jogadores. Auditoria de toda acao com canal e usuario.
  */
+/** Limitador em memoria (msg/ia/template) + contadores compartilhados (vinculo/aprovacao, V15-13): `reset()` zera os dois (testes). */
+class PocketLimiter extends RateLimiter {
+  override reset(): void { super.reset(); resetSharedCounters(); }
+}
+
 @Injectable()
 export class PocketService {
   private readonly log = new Logger("Pocket");
-  readonly limiter = new RateLimiter();
+  readonly limiter = new PocketLimiter();
   private lastTick = 0;
 
   constructor(private readonly db: DbService, private readonly crypto: CryptoService, private readonly audit: AuditService, private readonly reports: ReportsService, private readonly moduleRef: ModuleRef) {}
@@ -178,12 +184,16 @@ export class PocketService {
     }
     return this.db.withTenant(user.tenantId, async (tx) => {
       const cur = ((await one(tx, sql`select tts from pocket_settings`))?.tts ?? {}) as { tokenEnc?: string };
+      // V15-2 (mesmo padrao): trocar a URL do servico de voz nao reaproveita o token guardado (ele iria ao novo destino).
+      const prevUrl = String(((await one(tx, sql`select tts from pocket_settings`))?.tts as { url?: string } | undefined)?.url ?? "").trim().replace(/\/+$/, "").toLowerCase();
+      const urlMoved = !!cur.tokenEnc && prevUrl !== String(b.url ?? "").trim().replace(/\/+$/, "").toLowerCase();
+      if (urlMoved && b.token === undefined) throw badRequest("ao trocar a URL do servico de voz reenvie o token (ou envie vazio para apagar)");
       const tokenEnc = b.token === undefined ? cur.tokenEnc : b.token.trim() ? this.crypto.encrypt(b.token.trim()) : undefined;
       const tts = b.provider === "none" ? { provider: "none" } : { provider: "http", url: b.url, ...(tokenEnc ? { tokenEnc } : {}) };
       await tx.execute(sql`
         insert into pocket_settings (tenant_id, tts, updated_by, updated_at) values (${user.tenantId}, ${JSON.stringify(tts)}::jsonb, ${user.id}, now())
         on conflict (tenant_id) do update set tts = excluded.tts, updated_by = excluded.updated_by, updated_at = now()`);
-      await this.audit.log(tx, user.tenantId, user, "pocket.tts_save", { type: "pocket_settings" }, { provider: b.provider }, ip);
+      await this.audit.log(tx, user.tenantId, user, "pocket.tts_save", { type: "pocket_settings" }, { provider: b.provider, urlChanged: urlMoved }, ip);
       return { ok: true };
     });
   }
@@ -266,6 +276,8 @@ export class PocketService {
     if (!c) throw new ApiException(HttpStatus.NOT_FOUND, "not_found", "nao encontrado");
     const secret = c.row.secret_enc ? this.crypto.decrypt(c.row.secret_enc) : "";
     if (!secretHeader || !this.safeEq(secretHeader, secret)) throw new ApiException(HttpStatus.UNAUTHORIZED, "unauthorized", "segredo invalido");
+    // V15-13: replay do mesmo update (o Telegram numera) e ignorado.
+    if (body?.update_id !== undefined && !(await sharedFirstSeen(`tg:${c.tenantId}:${String(body.update_id).slice(0, 40)}`, 3600))) return;
     const m = body?.message;
     const chatId = m?.chat?.id, text = typeof m?.text === "string" ? m.text : null;
     if (m?.chat?.type !== "private" || chatId === undefined || text === null) return; // so conversa privada, so texto
@@ -287,6 +299,7 @@ export class PocketService {
       if (ch?.value?.metadata?.phone_number_id && String(ch.value.metadata.phone_number_id) !== String(c.row.config?.phoneNumberId)) continue;
       for (const m of ch?.value?.messages ?? []) {
         if (typeof m?.from !== "string") continue;
+        if (typeof m?.id === "string" && !(await sharedFirstSeen(`wa:${c.tenantId}:${m.id.slice(0, 120)}`, 3600))) continue; // V15-13: replay do mesmo wamid
         await this.inbound(c.tenantId, "whatsapp", m.from.replace(/\D/g, ""), m.type === "text" ? String(m.text?.body ?? "") : "");
       }
     }
@@ -354,7 +367,7 @@ export class PocketService {
   }
 
   private async tryLink(tenantId: string, channel: PocketChannel, chatId: string, code: string): Promise<void> {
-    const ok = this.limiter.allow(`link:${tenantId}:${channel}:${chatId}`, 5, 15 * 60_000) && this.limiter.allow(`linkT:${tenantId}`, 40, 15 * 60_000);
+    const ok = (await sharedHit(`pocket:link:${tenantId}:${channel}:${chatId}`, 900)) <= 5 && (await sharedHit(`pocket:linkT:${tenantId}`, 900)) <= 40; // V15-13: Redis (vale com varios processos)
     const reply = async (msg: string, l: Locale = "pt-BR") => this.rawSend(tenantId, channel, chatId, msg, l);
     if (!ok) return void (await reply(tr("pt-BR", "limited")));
     const res = await this.db.withTenant(tenantId, async (tx) => {
@@ -452,7 +465,7 @@ export class PocketService {
   /** Pergunta livre -> "pergunte aos dados" da IA (so consultas da lista fechada). Sem IA: orienta os comandos fixos. */
   private async askAi(user: SessionUser, link: Link, L: Locale, question: string, ip: string): Promise<string> {
     const ai = this.ai();
-    if (!can(user, "players.read") || !question.trim()) return tr(L, "denied");
+    if (!can(user, "dashboard.read") || !question.trim()) return tr(L, "denied"); // V15-14: mesma permissao do HTTP
     if (!this.limiter.allow(`ai:${link.id}`, 6, 60_000)) return tr(L, "limited");
     if (!ai || !(await ai.status(user)).configured) return tr(L, "noAi");
     const r = await ai.ask(user, { question: redactPii(question).slice(0, 500), lang: L }, ip);
@@ -463,7 +476,7 @@ export class PocketService {
   private async decide(user: SessionUser, link: Link, L: Locale, which: "aprovar" | "recusar", code: string, ip: string): Promise<string> {
     if (!can(user, "profit.manage")) return tr(L, "denied");
     if (!code) return tr(L, "noCode");
-    if (!this.limiter.allow(`code:${link.id}`, 5, 15 * 60_000)) return tr(L, "limited");
+    if ((await sharedHit(`pocket:code:${link.id}`, 900)) > 5) return tr(L, "limited"); // V15-13: Redis
     const claimed = await this.db.withTenant(user.tenantId, (tx) => one(tx, sql`
       update pocket_confirmations set used_at = ${clockNow()}, decision = ${which === "aprovar" ? "aprovada" : "recusada"}
       where id = (select id from pocket_confirmations where link_id = ${link.id} and user_id = ${user.id} and code = ${code} and used_at is null and expires_at > ${clockNow()} limit 1)

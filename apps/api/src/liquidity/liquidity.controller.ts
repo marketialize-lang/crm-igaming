@@ -9,19 +9,19 @@ const defaultsSchema = z.object({ brandId: z.string().uuid() }).transform((b) =>
 const str = (v: unknown) => (typeof v === "string" && v ? v : undefined);
 const num = (v: unknown) => (typeof v === "string" && v !== "" ? Number(v) : undefined);
 
-/** Radar de liquidez de saque. Ler: dashboard.read. Cadastrar canais, informar saldo, registrar recarga e configurar: settings.manage (dono, admin e gestor). */
+/** Radar de liquidez de saque. Ler (saldos, limites, recargas): profit.read (dono, admin e gestor; V15-5). Cadastrar canais, informar saldo, registrar recarga e configurar: settings.manage (dono, admin e gestor). */
 @Controller()
 export class LiquidityController {
   constructor(private readonly liq: LiquidityService) {}
 
   @Get("payout/radar")
-  @RequirePermission("dashboard.read")
+  @RequirePermission("profit.read")
   radar(@CurrentUser() u: SessionUser, @Query() q: Record<string, unknown>) {
     return this.liq.radar(u, { brandId: str(q.brandId), promoPct: num(q.promoPct), offline: str(q.offline)?.split(",").filter(Boolean), days: num(q.days) });
   }
 
   @Get("payout/settings")
-  @RequirePermission("dashboard.read")
+  @RequirePermission("profit.read")
   settings(@CurrentUser() u: SessionUser) {
     return this.liq.getSettings(u);
   }
@@ -71,7 +71,7 @@ export class LiquidityController {
   }
 
   @Get("payout/channels/:id/topups")
-  @RequirePermission("dashboard.read")
+  @RequirePermission("profit.read")
   topups(@CurrentUser() u: SessionUser, @Param("id") id: string) {
     return this.liq.listTopups(u, id);
   }

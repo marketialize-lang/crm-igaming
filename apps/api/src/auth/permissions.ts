@@ -52,3 +52,7 @@ export function can(user: SessionUser, perm: ApiPermission): boolean {
 export function allowedBrand(user: SessionUser, brandId: string): boolean {
   return user.brandIds === "all" || user.brandIds.includes(brandId);
 }
+
+/** V15-8: permissoes que enxergam/alteram dados do tenant inteiro (sem filtro por casa): exigem acesso a TODAS as casas. */
+export const TENANT_WIDE_PERMS: ApiPermission[] = ["finance.read", "finance.manage", "hr.manage"];
+export const hasAllBrands = (user: SessionUser): boolean => user.brandIds === "all";

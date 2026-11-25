@@ -12,13 +12,13 @@ import { TeamCommissionService } from "./team-commission.service.js";
 
 export const REPORT_SCOPES = ["all", "brand", "team", "agent"] as const;
 export type ReportScope = (typeof REPORT_SCOPES)[number];
-const LOCALES: Locale[] = ["pt-BR", "en", "zh-CN"];
+const LOCALES: Locale[] = ["pt-BR", "en", "zh-CN", "es"];
 export const subscriptionSchema = z.object({
   userId: z.string().uuid().optional(),
   scope: z.enum(REPORT_SCOPES),
   scopeId: z.string().uuid().nullable().optional(),
   hour: z.number().int().min(0).max(23).default(9),
-  locale: z.enum(["pt-BR", "en", "zh-CN"]).nullable().optional(),
+  locale: z.enum(["pt-BR", "en", "zh-CN", "es"]).nullable().optional(),
   channel: z.literal("painel").default("painel"),
   active: z.boolean().default(true),
 });
@@ -51,6 +51,15 @@ const T: Record<Locale, Record<string, string>> = {
     baleia_esfriando: "大户降温", baleia_precoce: "潜力大户", influencer_top: "最佳推广员",
     gateway_caiu: "通道无成功", queda_aprovacao: "成功率下降", saque_vip: "VIP 提款超过 1 小时", saque_sla: "提款超时",
     bonus_prejuizo: "优惠亏损", risco_dano: "风险玩家", cacador_bonus: "羊毛党",
+  },
+  es: {
+    title: "Informe diario", scope_all: "todas las casas", scope_brand: "casa", scope_team: "equipo", scope_agent: "agente",
+    deposits: "Depósitos", ftd: "1.er depósito (FTD)", second: "2.º depósito", withdrawals: "Retiros pagados", ngr: "NGR", registrations: "Registros",
+    vsYesterday: "vs ayer", vsLastWeek: "vs mismo día de la semana pasada", revenueAtRisk: "Ingresos en riesgo", movements: "Movimientos del día",
+    alerts: "Alertas", agents: "Por agente", attributed: "depósitos atribuidos", treated: "ítems de la cola atendidos", none: "ninguno",
+    baleia_esfriando: "Ballena enfriándose", baleia_precoce: "Ballena temprana", influencer_top: "Influencer destacado",
+    gateway_caiu: "pasarela sin aprobaciones", queda_aprovacao: "caída en la aprobación", saque_vip: "retiro VIP > 1 h", saque_sla: "retiro fuera del SLA",
+    bonus_prejuizo: "bono con pérdida", risco_dano: "riesgo de daño", cacador_bonus: "cazador de bonos",
   },
 };
 

@@ -59,3 +59,4 @@ Rode `node kokoro-adapter.mjs` e configure o provedor HTTP com `http://127.0.0.1
 - O agendador (worker) roda a cada minuto; o 日报 sai uma vez por dia por usuário, depois do horário escolhido, no fuso dele.
 - Desvincular: no painel (ícone de lixeira) ou removendo o canal.
 - Migração: `0026_chefe_no_bolso.sql`. API: `/api/v1/pocket/*` (painel) e `/api/v1/public/pocket/{telegram|whatsapp}/<hook>` (webhooks).
+- Segurança (V1.5): a voz em `localhost`/`127.x` só é aceita nas portas de `POCKET_TTS_LOOPBACK_PORTS` (padrão `8880`) e só se a resposta for áudio; trocar a URL da voz exige reenviar o token. Webhooks repetidos (mesmo `update_id`/`wamid`) são ignorados e os limites de vínculo/aprovação ficam no Redis (valem com vários processos). Perguntas livres exigem a mesma permissão do painel (`dashboard.read`).

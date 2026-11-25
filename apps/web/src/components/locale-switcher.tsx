@@ -11,7 +11,7 @@ export function LocaleSwitcher({ onChange }: { onChange?: (l: Locale) => void })
   const locale = useLocale();
   const router = useRouter();
   return (
-    <div className="flex rounded-xl border border-line bg-panel p-0.5" role="group" aria-label="Idioma / Language / 语言">
+    <div className="flex rounded-xl border border-line bg-panel p-0.5" role="group" aria-label="Idioma / Language / 语言 / Español">
       {LOCALE_OPTIONS.map((o) => (
         <button
           key={o.value}

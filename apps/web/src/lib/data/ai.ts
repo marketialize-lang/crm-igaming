@@ -2,7 +2,7 @@
 /** Agente de IA com chave propria, suporte do vendedor. So API real (apps/api/src/ai, apps/api/src/support). */
 import { req } from "./http";
 
-export type AiLocale = "pt-BR" | "en" | "zh-CN";
+export type AiLocale = "pt-BR" | "en" | "zh-CN" | "es";
 export type AiProvider = "anthropic" | "openai" | "openai_compat";
 export type AiAutonomy = "sugerir" | "aprovar" | "piloto";
 

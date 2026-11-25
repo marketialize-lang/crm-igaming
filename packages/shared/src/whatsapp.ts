@@ -254,7 +254,7 @@ const bmRef = {
 };
 
 export const BM_TEMPLATE_CATEGORIES = ["MARKETING", "UTILITY"] as const;
-export const BM_TEMPLATE_LANGUAGES = ["pt_BR", "en", "zh_CN"] as const;
+export const BM_TEMPLATE_LANGUAGES = ["pt_BR", "en", "zh_CN", "es"] as const;
 export type BmTemplateCategory = (typeof BM_TEMPLATE_CATEGORIES)[number];
 export type BmTemplateLanguage = (typeof BM_TEMPLATE_LANGUAGES)[number];
 

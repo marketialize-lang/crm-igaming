@@ -232,7 +232,7 @@ function LinkRow({ l, c }: { l: PocketLink; c: PocketConfig }) {
         <Field label={t("language")}>
           <select className="input" disabled={readOnly} value={l.locale ?? ""} onChange={(e) => patch.mutate({ locale: (e.target.value || null) as PocketLink["locale"] })}>
             <option value="">{t("languageAuto")}</option>
-            <option value="pt-BR">Português</option><option value="en">English</option><option value="zh-CN">中文</option>
+            <option value="pt-BR">Português</option><option value="en">English</option><option value="zh-CN">中文</option><option value="es">Español</option>
           </select>
         </Field>
         <Field label={t("dropPct")} hint={t("dropPctHint")}>

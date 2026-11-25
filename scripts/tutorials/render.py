@@ -15,10 +15,10 @@ ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 TTS_DIR = os.environ.get("TTS_DIR", "/home/claude/tts")
 W, H, FPS, SR = 1920, 1080, 30, 24000
 ENC = ["-c:v", "libx264", "-crf", "18", "-preset", "veryfast", "-tune", "stillimage", "-pix_fmt", "yuv420p", "-r", str(FPS)]
-VOICE = {"pt-BR": ("pf_dora", "pt-br", 1.05), "en": ("af_heart", "en-us", 1.0), "zh-CN": ("zf_xiaoxiao", None, 1.0)}
+VOICE = {"pt-BR": ("pf_dora", "pt-br", 1.05), "en": ("af_heart", "en-us", 1.0), "zh-CN": ("zf_xiaoxiao", None, 1.0), "es": ("ef_dora", "es", 1.05)}
 LEAD, GAP, TAIL, FADE = 0.45, 0.28, 0.7, 0.25
-TIPS_HEAD = {"pt-BR": "Dicas", "en": "Tips", "zh-CN": "小贴士"}
-CHIP = {"pt-BR": "Tutorial", "en": "Tutorial", "zh-CN": "教程"}
+TIPS_HEAD = {"pt-BR": "Dicas", "en": "Tips", "zh-CN": "小贴士", "es": "Consejos"}
+CHIP = {"pt-BR": "Tutorial", "en": "Tutorial", "zh-CN": "教程", "es": "Tutorial"}
 
 _kokoro = None
 _g2p = None

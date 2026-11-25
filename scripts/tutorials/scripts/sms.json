@@ -1,0 +1,149 @@
+{
+ "id": "sms",
+ "scenes": [
+  {
+   "kind": "title"
+  },
+  {
+   "kind": "screen",
+   "route": "/channels",
+   "actions": [
+    {
+     "wait": 800
+    },
+    {
+     "click": "[data-tour=channels-tab-sms]"
+    },
+    {
+     "wait": 900
+    }
+   ],
+   "highlight": "[data-tour=sms-provider]",
+   "narration": {
+    "pt-BR": "O SMS alcança quem não usa WhatsApp nem e-mail. Você usa o seu próprio provedor: escolha Twilio, Vonage ou um HTTP próprio e cole as credenciais.",
+    "en": "SMS reaches players who do not use WhatsApp or email. You use your own provider: pick Twilio, Vonage or your own HTTP gateway and paste the credentials.",
+    "zh-CN": "短信可以触达不用 WhatsApp 或邮件的会员。您使用自己的服务商:选择 Twilio、Vonage 或自有 HTTP 网关,并粘贴凭证。",
+    "es": "El SMS llega a quien no usa WhatsApp ni correo. Usa su propio proveedor: elija Twilio, Vonage o HTTP propio y pegue las credenciales."
+   }
+  },
+  {
+   "kind": "screen",
+   "route": "/channels",
+   "actions": [
+    {
+     "wait": 800
+    },
+    {
+     "click": "[data-tour=channels-tab-sms]"
+    },
+    {
+     "wait": 900
+    }
+   ],
+   "highlight": "[data-tour=sms-costs]",
+   "narration": {
+    "pt-BR": "Preencha o custo por segmento de cada país. O sistema conta os segmentos e estima o gasto antes do envio, então você não leva susto na fatura.",
+    "en": "Fill in the cost per segment for each country. The system counts segments and estimates the spend before sending, so there are no billing surprises.",
+    "zh-CN": "填写各国每条短信分段的费用。系统会计算分段数并在发送前估算花费,账单不会出乎意料。",
+    "es": "Complete el costo por segmento de cada país. El sistema cuenta los segmentos y estima el gasto antes del envío, sin sustos en la factura."
+   }
+  },
+  {
+   "kind": "screen",
+   "route": "/channels",
+   "actions": [
+    {
+     "wait": 800
+    },
+    {
+     "click": "[data-tour=channels-tab-sms]"
+    },
+    {
+     "wait": 900
+    }
+   ],
+   "highlight": "[data-tour=sms-webhook]",
+   "narration": {
+    "pt-BR": "Configure no painel do provedor o webhook assinado de recibos de entrega. Assim você sabe o que chegou de verdade.",
+    "en": "In your provider's panel, set the signed delivery-receipt webhook. That way you know what really arrived.",
+    "zh-CN": "在服务商后台配置带签名的送达回执回调地址。这样您就知道哪些短信真正送达。",
+    "es": "En el panel del proveedor, configure el webhook firmado de recibos de entrega. Así sabe qué llegó de verdad."
+   }
+  },
+  {
+   "kind": "screen",
+   "route": "/channels",
+   "actions": [
+    {
+     "wait": 800
+    },
+    {
+     "click": "[data-tour=channels-tab-sms]"
+    },
+    {
+     "wait": 900
+    }
+   ],
+   "highlight": "[data-tour=sms-optout]",
+   "narration": {
+    "pt-BR": "Quem responder PARAR ou STOP entra na lista de bloqueio e nunca mais recebe SMS. Isso é automático e respeita o jogador.",
+    "en": "Anyone who replies STOP goes on the block list and never receives SMS again. It is automatic and respects the player.",
+    "zh-CN": "回复「STOP」或「停止」的会员会进入屏蔽名单,不会再收到短信。这是自动的,也是对会员的尊重。",
+    "es": "Quien responda PARAR o STOP entra en la lista de bloqueo y nunca más recibe SMS. Es automático y respeta al jugador."
+   }
+  },
+  {
+   "kind": "screen",
+   "route": "/channels",
+   "actions": [
+    {
+     "wait": 800
+    },
+    {
+     "click": "[data-tour=channels-tab-sms]"
+    },
+    {
+     "wait": 900
+    }
+   ],
+   "highlight": "[data-tour=sms-estimate]",
+   "narration": {
+    "pt-BR": "Use o estimador para testar um texto. Acentos e emojis fazem a mensagem usar mais segmentos e custar mais; mensagens curtas economizam.",
+    "en": "Use the estimator to test a text. Accents and emojis make the message use more segments and cost more; short messages save money.",
+    "zh-CN": "用估算器测试文案。重音符号和表情会占用更多分段、费用更高;短消息更省钱。",
+    "es": "Use el estimador para probar un texto. Los acentos y emojis hacen que el mensaje use más segmentos y cueste más; los mensajes cortos ahorran."
+   }
+  },
+  {
+   "kind": "tips",
+   "bullets": {
+    "pt-BR": [
+     "Confirme a estimativa antes de enviar",
+     "Horário silencioso e limite diário valem para SMS",
+     "Sem urgência falsa e sem promessa de ganho"
+    ],
+    "en": [
+     "Confirm the estimate before sending",
+     "Quiet hours and daily limit apply to SMS too",
+     "No false urgency and no promise of winnings"
+    ],
+    "zh-CN": [
+     "发送前先确认费用估算",
+     "免打扰时段和每日上限同样适用于短信",
+     "不制造虚假紧迫感,不承诺赢钱"
+    ],
+    "es": [
+     "Confirme la estimación antes de enviar",
+     "El horario silencioso y el límite diario valen también para SMS",
+     "Sin urgencia falsa y sin promesa de ganancia"
+    ]
+   },
+   "narration": {
+    "pt-BR": "Em campanhas e réguas, inclua o SMS e confirme a estimativa de custo antes de enviar. Respeite horário silencioso e limite diário, e nunca prometa ganho: mensagens claras e honestas protegem o jogador e a sua casa.",
+    "en": "In campaigns and flows, add SMS and confirm the cost estimate before sending. Respect quiet hours and the daily limit, and never promise winnings: clear, honest messages protect the player and your brand.",
+    "zh-CN": "在营销活动和自动化流程中加入短信,发送前确认费用估算。遵守免打扰时段和每日上限,绝不承诺赢钱:清晰诚实的消息既保护会员,也保护您的站点。",
+    "es": "En campañas y flujos, incluya el SMS y confirme la estimación de costo antes de enviar. Respete el horario silencioso y el límite diario, y nunca prometa ganancias: mensajes claros y honestos protegen al jugador y a su casa."
+   }
+  }
+ ]
+}

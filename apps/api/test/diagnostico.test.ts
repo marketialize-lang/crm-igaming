@@ -219,11 +219,11 @@ describe("relatorio e export de exemplo", () => {
     assert.ok(readFileSync(join(EXAMPLE, "deposits.csv"), "utf8").startsWith("player_id,at,amount,currency,status,method"));
   });
 
-  test("gera HTML em pt, en e zh + JSON, sem telefone/e-mail/nome e sem rede", async () => {
+  test("gera HTML em pt, en, zh e es + JSON, sem telefone/e-mail/nome e sem rede", async () => {
     const out = join(tmp(), "rel");
     try {
       const r = (await runDiagnostico({ input: EXAMPLE, out, langs: LANGS, now: new Date("2026-11-24T00:00:00Z") }))!;
-      assert.equal(r.files.length, 4);
+      assert.equal(r.files.length, LANGS.length + 1);
       const html = Object.fromEntries(LANGS.map((l) => [l, readFileSync(join(out, `diagnostico.${l}.html`), "utf8")]));
       assert.match(html["pt-BR"], /Diagnóstico gratuito CAIYUAN/);
       assert.match(html["pt-BR"], /INDÍCIO, não uma prova/);
@@ -231,6 +231,8 @@ describe("relatorio e export de exemplo", () => {
       assert.match(html.en, /INDICATION, not proof/);
       assert.match(html["zh-CN"], /免费诊断/);
       assert.match(html["zh-CN"], /不是证明/);
+      assert.match(html.es, /Diagnóstico gratuito CAIYUAN/);
+      assert.match(html.es, /INDICIO, no una prueba/);
       for (const l of LANGS) {
         assert.doesNotMatch(html[l], /undefined|NaN|\[object/);
         assert.doesNotMatch(html[l], /<script|https?:\/\//, "relatorio autocontido: sem script nem recurso externo");

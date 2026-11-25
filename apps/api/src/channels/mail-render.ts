@@ -1,6 +1,6 @@
 import { render } from "../automation/outbound.service.js";
 
-export const EMAIL_LOCALES = ["pt-BR", "en", "zh-CN"] as const;
+export const EMAIL_LOCALES = ["pt-BR", "en", "zh-CN", "es"] as const;
 
 export interface EmailLocaleContent {
   subject: string;
@@ -27,12 +27,17 @@ const FOOTERS: Record<string, (brand: string, url: string) => { text: string; ht
     text: `您收到此邮件是因为您在 ${brand} 拥有账户。如不想再收到营销邮件，请取消订阅：${url}`,
     html: `您收到此邮件是因为您在 ${escapeHtml(brand)} 拥有账户。如不想再收到营销邮件，请<a href="${url}">取消订阅</a>。`,
   }),
+  es: (brand, url) => ({
+    text: `Recibe este correo porque tiene una cuenta en ${brand}. Para dejar de recibir correos de marketing, cancele la suscripción: ${url}`,
+    html: `Recibe este correo porque tiene una cuenta en ${escapeHtml(brand)}. Para dejar de recibir correos de marketing, <a href="${url}">cancele la suscripción</a>.`,
+  }),
 };
 
 export function footerLocale(locale: string): keyof typeof FOOTERS {
   const l = locale.toLowerCase();
   if (l.startsWith("zh")) return "zh-CN";
   if (l.startsWith("en")) return "en";
+  if (l.startsWith("es")) return "es";
   return "pt-BR";
 }
 
@@ -48,6 +53,7 @@ export const UNSUB_PAGE: Record<string, { title: string; ask: string; button: st
   "pt-BR": { title: "Cancelar inscrição", ask: "Deseja deixar de receber e-mails de marketing?", button: "Sim, cancelar inscrição", done: "Pronto. Você não receberá mais e-mails de marketing." },
   en: { title: "Unsubscribe", ask: "Do you want to stop receiving marketing emails?", button: "Yes, unsubscribe", done: "Done. You will no longer receive marketing emails." },
   "zh-CN": { title: "取消订阅", ask: "您要停止接收营销邮件吗？", button: "是，取消订阅", done: "已完成。您将不再收到营销邮件。" },
+  es: { title: "Cancelar suscripción", ask: "¿Desea dejar de recibir correos de marketing?", button: "Sí, cancelar suscripción", done: "Listo. Ya no recibirá correos de marketing." },
 };
 
 export interface BuiltEmail { subject: string; text: string; html: string }

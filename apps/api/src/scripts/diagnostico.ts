@@ -88,7 +88,7 @@ export async function runDiagnostico(o: RunOptions, dbClient?: { query(q: string
     files.push(f);
     if (chrome) {
       const pdf = join(o.out, `diagnostico.${lang}.pdf`);
-      const r = spawnSync(chrome, ["--headless", "--disable-gpu", "--no-sandbox", "--no-first-run", "--disable-extensions", "--disable-sync", "--disable-background-networking", `--print-to-pdf=${pdf}`, "--no-pdf-header-footer", pathToFileURL(resolve(f)).href], { stdio: "ignore", timeout: 60_000 });
+      const r = spawnSync(chrome, ["--headless", "--disable-gpu", ...(process.env.DIAGNOSTICO_CHROME_NO_SANDBOX === "1" ? ["--no-sandbox"] : []), "--no-first-run", "--disable-extensions", "--disable-sync", "--disable-background-networking", `--print-to-pdf=${pdf}`, "--no-pdf-header-footer", pathToFileURL(resolve(f)).href], { stdio: "ignore", timeout: 60_000 });
       if (r.status === 0) pdfs.push(pdf);
     }
   }

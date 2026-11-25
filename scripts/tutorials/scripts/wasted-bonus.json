@@ -1,0 +1,119 @@
+{
+ "id": "wasted-bonus",
+ "scenes": [
+  {
+   "kind": "title"
+  },
+  {
+   "kind": "screen",
+   "route": "/wasted-bonus",
+   "actions": [
+    {
+     "wait": 800
+    }
+   ],
+   "highlight": "[data-tour=waste-total]",
+   "narration": {
+    "pt-BR": "Parte do bônus vai para quem compraria de qualquer jeito. Este cartão mostra, em dinheiro, quanto foi desperdiçado. Cortar isso é economia direta.",
+    "en": "Part of your bonus goes to people who would have bought anyway. This card shows in money how much was wasted. Cutting it is a direct saving.",
+    "zh-CN": "部分红利发给了本来就会消费的人。这张卡片以金额显示浪费了多少。减少浪费就是直接省钱。",
+    "es": "Parte del bono va a quien compraría igual. Esta tarjeta muestra en dinero cuánto se desperdició. Recortarlo es ahorro directo."
+   }
+  },
+  {
+   "kind": "screen",
+   "route": "/wasted-bonus",
+   "actions": [
+    {
+     "wait": 800
+    }
+   ],
+   "highlight": "[data-tour=waste-table]",
+   "narration": {
+    "pt-BR": "A tabela divide por segmento: temperatura, faixa de valor e país. Cada um é persuadível, compraria igual, não responde, reage mal ou sem dados.",
+    "en": "The table splits by segment: temperature, value band and country. Each one is persuadable, would buy anyway, does not respond, reacts badly or has no data.",
+    "zh-CN": "表格按细分划分:热度、金额档位和国家。每个细分被归类为可说服、本来就会买、无反应、反应不佳或数据不足。",
+    "es": "La tabla se divide por segmento: temperatura, rango de valor y país. Cada uno es persuadible, compraría igual, no responde, reacciona mal o sin datos."
+   }
+  },
+  {
+   "kind": "screen",
+   "route": "/wasted-bonus",
+   "actions": [
+    {
+     "wait": 800
+    }
+   ],
+   "highlight": "[data-tour=waste-stop]",
+   "narration": {
+    "pt-BR": "Clique em parar bônus para estes segmentos, ou em um segmento só, para criar regras de supressão. Edite ou desligue as regras quando quiser.",
+    "en": "Click stop bonus for these segments, or for a single segment, to create suppression rules. Edit or turn the rules off whenever you like.",
+    "zh-CN": "点击「对这些细分停发红利」,或只对单个细分操作,即可创建停发规则。随时可以编辑或关闭规则。",
+    "es": "Haga clic en detener bono para estos segmentos, o en un solo segmento, para crear reglas de supresión. Edite o apague las reglas cuando quiera."
+   }
+  },
+  {
+   "kind": "screen",
+   "route": "/profit-proof",
+   "actions": [
+    {
+     "wait": 800
+    }
+   ],
+   "highlight": "[data-tour=proof-cards]",
+   "narration": {
+    "pt-BR": "Para confirmar que cortar bônus não prejudica, cruze com a Prova de lucro: ela mostra o resultado real das automações medido contra o grupo de controle.",
+    "en": "To confirm that cutting bonus does no harm, cross-check with Profit proof: it shows the real result of automations measured against the control group.",
+    "zh-CN": "想确认停发红利不会造成损失,可以对照「利润验证」:它用对照组衡量自动化的真实效果。",
+    "es": "Para confirmar que recortar bono no perjudica, crúcelo con la Prueba de ganancia: muestra el resultado real de las automatizaciones medido contra el grupo de control."
+   }
+  },
+  {
+   "kind": "screen",
+   "route": "/profit-proof",
+   "actions": [
+    {
+     "wait": 800
+    }
+   ],
+   "highlight": "[data-tour=proof-log]",
+   "narration": {
+    "pt-BR": "Tudo o que o piloto faz fica no registro, e tudo pode ser desfeito. Nada some sem você ver.",
+    "en": "Everything the pilot does is in the log, and everything can be undone. Nothing disappears without you seeing it.",
+    "zh-CN": "系统的所有操作都记录在日志中,并且都可以撤销。没有任何操作会不留痕迹。",
+    "es": "Todo lo que hace el piloto queda en el registro, y todo se puede deshacer. Nada desaparece sin que usted lo vea."
+   }
+  },
+  {
+   "kind": "tips",
+   "bullets": {
+    "pt-BR": [
+     "Amostra pequena vira sem dados: nada para sem prova",
+     "O filtro de jogo responsável vale com ou sem regra",
+     "Revise os segmentos uma vez por semana"
+    ],
+    "en": [
+     "Small samples become no data: nothing stops without proof",
+     "The responsible-gaming filter applies with or without a rule",
+     "Review the segments once a week"
+    ],
+    "zh-CN": [
+     "样本太小会显示数据不足:没有证据就不会停发",
+     "负责任博彩过滤始终生效,无论有没有规则",
+     "每周检查一次细分结果"
+    ],
+    "es": [
+     "Muestra pequeña queda sin datos: nada se detiene sin prueba",
+     "El filtro de juego responsable vale con o sin regla",
+     "Revise los segmentos una vez por semana"
+    ]
+   },
+   "narration": {
+    "pt-BR": "Segmentos com amostra pequena ficam como sem dados, e nada é parado sem prova. O filtro de jogo responsável vale sempre. Revise uma vez por semana e economize bônus onde ele não muda o resultado.",
+    "en": "Segments with small samples stay as no data, and nothing is stopped without proof. The responsible-gaming filter always applies. Review once a week and save bonus where it does not change the outcome.",
+    "zh-CN": "样本小的细分会显示数据不足,没有证据就不会停发。负责任博彩过滤始终生效。每周检查一次,把红利省在不影响结果的地方。",
+    "es": "Los segmentos con muestra pequeña quedan sin datos, y nada se detiene sin prueba. El filtro de juego responsable siempre vale. Revise una vez por semana y ahorre bono donde no cambia el resultado."
+   }
+  }
+ ]
+}

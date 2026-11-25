@@ -2,7 +2,8 @@
  * Plugins de provedor de SMS (interface comum). O dono usa a PROPRIA conta: Twilio, Vonage/Nexmo ou um "HTTP generico".
  * Credenciais chegam aqui ja decifradas, so no momento do envio. `smsTransport` e trocavel nos testes.
  */
-import { isPrivateHost, resolveSafeIp } from "../../common/net-guard.js";
+import { isPrivateHost } from "../../common/net-guard.js";
+import { safeRequest } from "../../common/safe-fetch.js";
 import { smsLength } from "./segments.js";
 
 export const SMS_PROVIDERS = ["twilio", "vonage", "http"] as const;
@@ -34,20 +35,18 @@ export const smsTransport = {
     if (u.username || u.password) throw new Error("URL sem usuario/senha");
     if (!allowPrivate) {
       if (isPrivateHost(u.hostname)) throw new Error("URL aponta para rede interna");
-      await resolveSafeIp(u.hostname);
     }
-    const ctl = new AbortController();
-    const t = setTimeout(() => ctl.abort(), r.timeoutMs ?? 15_000);
     try {
-      const res = await fetch(u, { method: r.method, headers: r.headers, body: r.method === "GET" ? undefined : r.body, signal: ctl.signal, redirect: "error" });
-      const text = (await res.text()).slice(0, 200_000);
+      // V15-1: DNS resolvido uma vez, IP validado e usado na conexao; sem redirect.
+      const res = await safeRequest(u, {
+        method: r.method, headers: r.headers, body: r.method === "GET" ? undefined : r.body, timeoutMs: r.timeoutMs ?? 15_000,
+        maxBytes: 200_000, allowPrivate, redirect: "error",
+      });
       let json: any = null;
-      try { json = JSON.parse(text); } catch { /* nao JSON */ }
-      return { status: res.status, text, json };
+      try { json = JSON.parse(res.text); } catch { /* nao JSON */ }
+      return { status: res.status, text: res.text, json };
     } catch (e) {
       throw new Error((e as Error).name === "AbortError" ? "tempo esgotado" : `falha de rede: ${(e as Error).message}`.slice(0, 160));
-    } finally {
-      clearTimeout(t);
     }
   },
 };

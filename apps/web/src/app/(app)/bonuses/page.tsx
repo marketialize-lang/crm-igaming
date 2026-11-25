@@ -39,7 +39,7 @@ export default function BonusesPage() {
         accent={t("titleB")}
         subtitle={t("subtitle")}
         actions={
-          <button className="btn-primary" onClick={() => setEditing("new")} disabled={!manage}>
+          <button className="btn-primary" data-tour="bonus-new" onClick={() => setEditing("new")} disabled={!manage}>
             <Plus size={15} /> {t("new")}
           </button>
         }
@@ -176,7 +176,7 @@ function BonusEditor({ bonus, defaultBrand, onClose }: { bonus: Bonus | null; de
             </select>
           </Field>
           <Field label={t("typeLabel")}>
-            <select className="input" value={f.type} onChange={(e) => setF({ ...f, type: e.target.value as Bonus["type"] })}>
+            <select className="input" data-tour="bonus-type" value={f.type} onChange={(e) => setF({ ...f, type: e.target.value as Bonus["type"] })}>
               {TYPES.map((k) => (
                 <option key={k} value={k}>
                   {t(`type.${k}`)}

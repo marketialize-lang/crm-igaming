@@ -39,6 +39,10 @@ export function isBlockedIp(ip: string): boolean {
   const mapped = b.slice(0, 10).every((x) => x === 0) && b[10] === 255 && b[11] === 255;
   const nat64 = b[0] === 0 && b[1] === 0x64 && b[2] === 0xff && b[3] === 0x9b && b.slice(4, 12).every((x) => x === 0);
   if (mapped || nat64) return isBlockedIp(b.slice(12).join("."));
+  // V15-19: SIIT (::ffff:0:a.b.c.d), NAT64 de uso local (64:ff9b:1::/48) e Teredo (2001:0::/32, IPv4 embutido ofuscado)
+  if (b.slice(0, 8).every((x) => x === 0) && b[8] === 0xff && b[9] === 0xff && b[10] === 0 && b[11] === 0) return isBlockedIp(b.slice(12).join("."));
+  if (b[0] === 0 && b[1] === 0x64 && b[2] === 0xff && b[3] === 0x9b && b[4] === 0 && b[5] === 1) return true;
+  if (b[0] === 0x20 && b[1] === 0x01 && b[2] === 0 && b[3] === 0) return true;
   if ((b[0]! & 0xfe) === 0xfc) return true; // ULA fc00::/7
   if (b[0] === 0xfe && (b[1]! & 0xc0) === 0x80) return true; // link-local fe80::/10
   if (b[0] === 0xfe && (b[1]! & 0xc0) === 0xc0) return true; // site-local
@@ -54,14 +58,22 @@ export function isPrivateHost(h: string): boolean {
   if (!x) return true;
   if (x === "localhost" || x.endsWith(".localhost") || x.endsWith(".internal") || x.endsWith(".local") || x.endsWith(".localdomain")) return true;
   if (isIP(x)) return isBlockedIp(x);
+  // V15-19: nomes sem ponto ("instance-data", "metadata", "redis", "db") so resolvem na rede interna; mais os nomes de metadados/cluster conhecidos.
+  if (!x.includes(".") || x === "metadata" || x.endsWith(".svc") || x.endsWith(".cluster.local") || x.endsWith(".home.arpa") || x.endsWith(".intranet") || x.endsWith(".lan") || x.endsWith(".corp")) return true;
   if (/^[0-9a-fx.]+$/.test(x) && /^[0-9x]/.test(x) && /^(0x[0-9a-f]+|\d+)(\.(0x[0-9a-f]+|\d+))*$/.test(x)) return true;
   return false;
 }
 
-/** Resolve TODOS os enderecos e devolve um IP verificado (null = nenhum permitido). Use o IP devolvido para conectar. */
+/** Resolvedor trocavel nos testes (simula DNS de TTL 0 que alterna o IP). */
+export const netDeps = {
+  resolve: async (host: string): Promise<string[]> => (await lookup(host, { all: true, verbatim: true }).catch(() => [])).map((r) => r.address),
+};
+export const resolveAll = (host: string): Promise<string[]> => netDeps.resolve(host);
+
+/** Resolve TODOS os enderecos e devolve um IP verificado (erro se nenhum e permitido). Para conectar use `safeRequest` (fixa o IP). */
 export async function resolveSafeIp(host: string, allowPrivate = false): Promise<string> {
   const x = host.replace(/^\[|\]$/g, "");
-  const addrs = isIP(x) ? [x] : (await lookup(x, { all: true, verbatim: true }).catch(() => [])).map((r) => r.address);
+  const addrs = isIP(x) ? [x] : await resolveAll(x);
   if (!addrs.length) throw new Error("host nao resolvido");
   if (!allowPrivate && addrs.some(isBlockedIp)) throw new Error("host resolve para endereco interno");
   return addrs[0]!;

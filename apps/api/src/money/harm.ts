@@ -40,6 +40,8 @@ export const DEFAULT_HARM_KEYWORDS: Record<string, string[]> = {
   en: ["lost everything", "can't stop", "cant stop", "addicted", "addiction", "in debt", "borrowed to play", "help me stop",
     "lost control", "chase my losses", "win back what i lost", "lost my salary"],
   "zh-CN": ["输光", "停不下来", "上瘾", "欠债", "借钱赌", "控制不住", "戒赌", "想回本", "输了工资"],
+  es: ["perdí todo", "no puedo parar", "adicto", "adicta", "adicción", "estoy endeudado", "estoy endeudada", "deuda", "pedí prestado para jugar",
+    "ayúdenme a parar", "quiero dejar de jugar", "perdí el control", "recuperar lo que perdí", "perdí mi sueldo"],
 };
 
 export const DEFAULT_HARM: HarmSettings = {

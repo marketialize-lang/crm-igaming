@@ -50,3 +50,6 @@ CAIYUAN 向每个站点配置的 URL 发送 `POST`（仅 https；`whsec_...` 密
 **幂等：** 同一动作的每次尝试携带相同的 `x-idempotency-key`；每个键只发放一次，重复请求返回 `2xx`。
 
 **预期成本：** `轮数 × 金额 × RTP + 轮数 × 金额 × 供应商费用`（创作者游戏费用为 0）。
+
+## Entrega: reserva e duplicidade (V1.5)
+A linha é reservada (`status = enviando`, lease de 2 min) na mesma transação que a seleciona, então dois processos não entregam a mesma ação ao mesmo tempo. Se um processo cair no meio do envio, o lease vence e a ação é entregue de novo: **a plataforma da casa deve deduplicar por `x-idempotency-key`** (entrega pelo menos uma vez). O destino é resolvido uma vez e validado; redirects não são seguidos (3xx conta como falha).

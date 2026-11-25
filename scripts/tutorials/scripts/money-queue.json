@@ -1,0 +1,119 @@
+{
+ "id": "money-queue",
+ "scenes": [
+  {
+   "kind": "title"
+  },
+  {
+   "kind": "screen",
+   "route": "/money-queue",
+   "actions": [
+    {
+     "wait": 800
+    }
+   ],
+   "highlight": "[data-tour=money-queue-generated]",
+   "narration": {
+    "pt-BR": "Você não precisa caçar o que fazer. A Fila de dinheiro mostra no topo quanto a ferramenta já gerou e quantas vezes ela se pagou.",
+    "en": "You do not have to hunt for what to do. The Money queue shows at the top how much the tool has generated and how many times it paid for itself.",
+    "zh-CN": "您不必到处找该做什么。「资金行动队列」顶部显示工具已创造多少价值,以及已回本几倍。",
+    "es": "No necesita buscar qué hacer. La Cola de dinero muestra arriba cuánto ya generó la herramienta y cuántas veces se pagó."
+   }
+  },
+  {
+   "kind": "screen",
+   "route": "/money-queue",
+   "actions": [
+    {
+     "wait": 800
+    }
+   ],
+   "highlight": "[data-tour=money-queue-list]",
+   "narration": {
+    "pt-BR": "A lista traz as ações que mais valem dinheiro agora, com faixa de valor esperado, ordenadas por valor e confiança. Comece pela primeira.",
+    "en": "The list shows the actions worth the most money now, with an expected-value range, ranked by value and confidence. Start with the first one.",
+    "zh-CN": "列表按价值与置信度排序,列出此刻最值钱的行动,并给出预期价值区间。从第一条开始。",
+    "es": "La lista trae las acciones que más dinero valen ahora, con rango de valor esperado, ordenadas por valor y confianza. Empiece por la primera."
+   }
+  },
+  {
+   "kind": "screen",
+   "route": "/money-queue",
+   "actions": [
+    {
+     "wait": 800
+    }
+   ],
+   "highlight": "[data-tour=money-queue-first]",
+   "narration": {
+    "pt-BR": "Cada linha tem um botão: executar, que aplica na hora, ou abrir preenchido, que leva à tela certa. Sempre há confirmação antes.",
+    "en": "Each row has a button: run, which applies now, or open pre-filled, which takes you to the right screen. There is always a confirmation first.",
+    "zh-CN": "每行都有一个按钮:「执行」立即生效,或「打开」跳转到已预填的页面。执行前始终需要确认。",
+    "es": "Cada fila tiene un botón: ejecutar, que aplica al instante, o abrir completado, que lleva a la pantalla correcta. Siempre hay confirmación antes."
+   }
+  },
+  {
+   "kind": "screen",
+   "route": "/money-queue",
+   "actions": [
+    {
+     "wait": 800
+    }
+   ],
+   "highlight": "[data-tour=money-queue-log]",
+   "narration": {
+    "pt-BR": "O registro mostra quem fez cada ação e quando. Assim a equipe inteira acompanha o que foi decidido.",
+    "en": "The log shows who did each action and when. That way the whole team follows what was decided.",
+    "zh-CN": "日志显示每项操作是谁、何时执行的。整个团队都能看到做了什么决定。",
+    "es": "El registro muestra quién hizo cada acción y cuándo. Así todo el equipo sigue lo que se decidió."
+   }
+  },
+  {
+   "kind": "screen",
+   "route": "/money-queue",
+   "actions": [
+    {
+     "wait": 800
+    }
+   ],
+   "highlight": "[data-tour=money-queue-settings]",
+   "narration": {
+    "pt-BR": "Em custo da licença e premissas, informe quanto você paga e ajuste as porcentagens das heurísticas. Os valores são estimativas, não promessas.",
+    "en": "Under licence cost and assumptions, enter what you pay and adjust the heuristic percentages. The values are estimates, not promises.",
+    "zh-CN": "在「许可证成本与假设」中填写您的费用并调整经验规则的百分比。这些数值是估算,不是承诺。",
+    "es": "En costo de la licencia y supuestos, indique cuánto paga y ajuste los porcentajes de las heurísticas. Los valores son estimaciones, no promesas."
+   }
+  },
+  {
+   "kind": "tips",
+   "bullets": {
+    "pt-BR": [
+     "Valor provado por holdout pesa mais que previsão",
+     "Se a ação sumiu, a fila atualizou: reabra",
+     "Jogo responsável vale em toda ação"
+    ],
+    "en": [
+     "Value proven by holdout outweighs forecasts",
+     "If an action vanished, the queue refreshed: reopen it",
+     "Responsible gaming applies to every action"
+    ],
+    "zh-CN": [
+     "holdout 证明的价值权重高于预测",
+     "若行动消失,说明队列已刷新:请重新打开",
+     "每项行动都遵守负责任博彩规则"
+    ],
+    "es": [
+     "El valor probado por holdout pesa más que el pronóstico",
+     "Si la acción desapareció, la cola se actualizó: vuelva a abrirla",
+     "El juego responsable vale en toda acción"
+    ]
+   },
+   "narration": {
+    "pt-BR": "Abra a fila uma vez por dia e execute as ações de maior valor. Valor provado pesa mais que previsão. Toda ação respeita o jogo responsável e as regras da Meta, e nenhum resultado é garantido.",
+    "en": "Open the queue once a day and run the highest-value actions. Proven value outweighs forecasts. Every action respects responsible gaming and Meta rules, and no result is guaranteed.",
+    "zh-CN": "每天打开一次队列,执行价值最高的行动。已证明的价值比预测更重要。每项行动都遵守负责任博彩和 Meta 规则,任何结果都不是保证。",
+    "es": "Abra la cola una vez al día y ejecute las acciones de mayor valor. El valor probado pesa más que el pronóstico. Toda acción respeta el juego responsable y las reglas de Meta, y ningún resultado está garantizado."
+   }
+  }
+ ]
+}

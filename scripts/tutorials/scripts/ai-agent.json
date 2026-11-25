@@ -1,0 +1,119 @@
+{
+ "id": "ai-agent",
+ "scenes": [
+  {
+   "kind": "title"
+  },
+  {
+   "kind": "screen",
+   "route": "/settings/ai",
+   "actions": [
+    {
+     "wait": 800
+    }
+   ],
+   "highlight": "[data-tour=ai-provider]",
+   "narration": {
+    "pt-BR": "A IA resume o dia, responde sobre os seus números e escreve mensagens. Você usa a sua própria chave, então paga direto ao provedor. Escolha o provedor e o modelo.",
+    "en": "The AI summarizes your day, answers questions about your numbers and writes messages. You use your own key, so you pay the provider directly. Pick the provider and model.",
+    "zh-CN": "AI 可以总结当天情况、回答数据问题并撰写消息。您使用自己的密钥,直接向服务商付费。先选择服务商和模型。",
+    "es": "La IA resume el día, responde sobre sus números y escribe mensajes. Usa su propia clave, así que paga directo al proveedor. Elija el proveedor y el modelo."
+   }
+  },
+  {
+   "kind": "screen",
+   "route": "/settings/ai",
+   "actions": [
+    {
+     "wait": 800
+    }
+   ],
+   "highlight": "[data-tour=ai-usage]",
+   "narration": {
+    "pt-BR": "Cole a chave e defina o limite mensal de gasto. Assim a conta nunca passa do que você decidiu, e o uso aparece aqui.",
+    "en": "Paste the key and set a monthly spending cap. The bill never goes beyond what you decided, and usage shows here.",
+    "zh-CN": "粘贴密钥并设置每月费用上限。这样费用不会超出您的预算,用量也会显示在这里。",
+    "es": "Pegue la clave y defina el límite mensual de gasto. Así la cuenta nunca pasa de lo que decidió, y el uso aparece aquí."
+   }
+  },
+  {
+   "kind": "screen",
+   "route": "/settings/ai",
+   "actions": [
+    {
+     "wait": 800
+    }
+   ],
+   "highlight": "[data-tour=ai-autonomy]",
+   "narration": {
+    "pt-BR": "Escolha a autonomia: sugerir, aprovar ou piloto com limite diário. O padrão é aprovar: nada vai ao jogador sem o seu aval.",
+    "en": "Choose the autonomy: suggest, approve or pilot with a daily limit. The default is approve: nothing reaches a player without your okay.",
+    "zh-CN": "选择自主程度:仅建议、需批准,或带每日上限的自动模式。默认是需批准:未经您同意,任何内容都不会发给会员。",
+    "es": "Elija la autonomía: sugerir, aprobar o piloto con límite diario. Lo predeterminado es aprobar: nada llega al jugador sin su visto bueno."
+   }
+  },
+  {
+   "kind": "screen",
+   "route": "/",
+   "actions": [
+    {
+     "wait": 800
+    }
+   ],
+   "highlight": "[data-tour=ai-manager]",
+   "narration": {
+    "pt-BR": "No painel, o Gerente do dia lê seus números e sugere o que fazer primeiro. Você economiza tempo e decide com mais clareza.",
+    "en": "On the dashboard, the Daily manager reads your numbers and suggests what to do first. You save time and decide more clearly.",
+    "zh-CN": "在数据看板上,「每日经理」会读取您的数据并建议先做什么。省时间,决策也更清晰。",
+    "es": "En el panel, el Gerente del día lee sus números y sugiere qué hacer primero. Ahorra tiempo y decide con más claridad."
+   }
+  },
+  {
+   "kind": "screen",
+   "route": "/",
+   "actions": [
+    {
+     "wait": 800
+    }
+   ],
+   "highlight": "[data-tour=ai-ask]",
+   "narration": {
+    "pt-BR": "Em Pergunte aos dados, escreva em linguagem simples, por exemplo: quantos jogadores esfriaram esta semana. A resposta vem dos seus dados.",
+    "en": "In Ask your data, type in plain language, for example: how many players cooled off this week. The answer comes from your own data.",
+    "zh-CN": "在「数据问答」中用日常语言提问,例如:本周有多少会员变冷。答案来自您自己的数据。",
+    "es": "En Pregunte a los datos, escriba en lenguaje simple, por ejemplo: cuántos jugadores se enfriaron esta semana. La respuesta viene de sus datos."
+   }
+  },
+  {
+   "kind": "tips",
+   "bullets": {
+    "pt-BR": [
+     "A IA nunca recebe telefone nem e-mail do jogador",
+     "Comece no modo aprovar e defina um limite mensal",
+     "Sem urgência falsa e sem promessa de ganho"
+    ],
+    "en": [
+     "The AI never receives a player's phone or email",
+     "Start in approve mode and set a monthly cap",
+     "No false urgency and no promise of winnings"
+    ],
+    "zh-CN": [
+     "AI 永远拿不到会员的电话或邮箱",
+     "先用需批准模式并设置每月上限",
+     "不制造虚假紧迫感,不承诺赢钱"
+    ],
+    "es": [
+     "La IA nunca recibe teléfono ni correo del jugador",
+     "Empiece en modo aprobar y defina un límite mensual",
+     "Sin urgencia falsa y sin promesa de ganancia"
+    ]
+   },
+   "narration": {
+    "pt-BR": "A IA só recebe códigos anônimos, nunca telefone nem e-mail. Comece no modo aprovar, com limite mensal. As regras de jogo responsável valem sempre: sem urgência falsa e sem promessa de ganho.",
+    "en": "The AI only gets anonymous codes, never phone or email. Start in approve mode with a monthly cap. Responsible gaming rules always apply: no false urgency and no promise of winnings.",
+    "zh-CN": "AI 只接收匿名编号,从不接触电话或邮箱。建议先用需批准模式并设置每月上限。负责任博彩规则始终有效:不制造虚假紧迫感,不承诺赢钱。",
+    "es": "La IA solo recibe códigos anónimos, nunca teléfono ni correo. Empiece en modo aprobar, con límite mensual. Las reglas de juego responsable siempre valen: sin urgencia falsa y sin promesa de ganancia."
+   }
+  }
+ ]
+}

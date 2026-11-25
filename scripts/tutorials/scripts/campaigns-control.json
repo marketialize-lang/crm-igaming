@@ -16,7 +16,8 @@
    "narration": {
     "pt-BR": "Uma campanha dispara uma oferta para uma coluna do Kanban. Aqui você vê as campanhas e os resultados de cada uma.",
     "en": "A campaign sends an offer to one board column. Here you see your campaigns and the results of each.",
-    "zh-CN": "营销活动会向看板的某一列发送优惠。这里能看到所有活动及各自的效果。"
+    "zh-CN": "营销活动会向看板的某一列发送优惠。这里能看到所有活动及各自的效果。",
+    "es": "Una campaña envía una oferta a una columna del Kanban. Aquí ve las campañas y los resultados de cada una."
    }
   },
   {
@@ -37,7 +38,8 @@
    "narration": {
     "pt-BR": "Clique em Nova campanha. Escolha a coluna de destino, por exemplo Frio, e o canal.",
     "en": "Click New campaign. Choose the target column, for example Cold, and the channel.",
-    "zh-CN": "点击「新建营销活动」。选择目标列,例如「冷」,再选择渠道。"
+    "zh-CN": "点击「新建营销活动」。选择目标列,例如「冷」,再选择渠道。",
+    "es": "Haga clic en Nueva campaña. Elija la columna de destino, por ejemplo Frío, y el canal."
    }
   },
   {
@@ -58,7 +60,8 @@
    "narration": {
     "pt-BR": "Escreva a mensagem, o bônus se houver, e revise a prévia. Ofereça só o que a sua operação aguenta.",
     "en": "Write the message, the bonus if any, and review the preview. Only offer what your operation can sustain.",
-    "zh-CN": "写好消息,如有彩金也一并设置,并检查预览。只提供您的运营承受得起的优惠。"
+    "zh-CN": "写好消息,如有彩金也一并设置,并检查预览。只提供您的运营承受得起的优惠。",
+    "es": "Escriba el mensaje, el bono si lo hay, y revise la vista previa. Ofrezca solo lo que su operación aguanta."
    }
   },
   {
@@ -79,7 +82,8 @@
    "narration": {
     "pt-BR": "Mantenha o grupo de controle ligado, por exemplo dez por cento. Esses jogadores não recebem nada, e servem de comparação.",
     "en": "Keep the control group on, for example ten percent. Those players receive nothing, and serve as the comparison.",
-    "zh-CN": "保持对照组开启,例如百分之十。这些会员什么都不发,用来做对比。"
+    "zh-CN": "保持对照组开启,例如百分之十。这些会员什么都不发,用来做对比。",
+    "es": "Mantenga el grupo de control activado, por ejemplo diez por ciento. Esos jugadores no reciben nada y sirven de comparación."
    }
   },
   {
@@ -94,7 +98,8 @@
    "narration": {
     "pt-BR": "Depois de alguns dias, compare os depósitos de quem recebeu com os do grupo de controle. A diferença é o dinheiro que a campanha realmente trouxe.",
     "en": "After a few days, compare deposits from those who received it with the control group. The difference is the money the campaign really brought in.",
-    "zh-CN": "几天后,对比收到消息的会员和对照组的充值。两者的差,才是活动真正带来的收入。"
+    "zh-CN": "几天后,对比收到消息的会员和对照组的充值。两者的差,才是活动真正带来的收入。",
+    "es": "Después de unos días, compare los depósitos de quienes recibieron con los del grupo de control. La diferencia es el dinero que la campaña realmente trajo."
    }
   },
   {
@@ -115,7 +120,8 @@
    "narration": {
     "pt-BR": "Dá para enviar agora ou agendar para um horário em que o jogador costuma estar ativo. Revise tudo antes de confirmar.",
     "en": "You can send now or schedule for a time when players tend to be active. Review everything before confirming.",
-    "zh-CN": "可以立即发送,也可以安排在会员通常活跃的时间。确认之前,请全部检查一遍。"
+    "zh-CN": "可以立即发送,也可以安排在会员通常活跃的时间。确认之前,请全部检查一遍。",
+    "es": "Puede enviar ahora o programar para un horario en que el jugador suele estar activo. Revise todo antes de confirmar."
    }
   },
   {
@@ -135,12 +141,18 @@
      "没有对照组只能看销量,看不到真实效果",
      "观察 3 到 7 天再下结论",
      "不需要 WhatsApp 时优先用免费渠道"
+    ],
+    "es": [
+     "Sin grupo de control mide ventas, no efecto",
+     "Espere 3 a 7 días antes de concluir",
+     "Prefiera canales gratis cuando no necesite WhatsApp"
     ]
    },
    "narration": {
     "pt-BR": "Sem grupo de controle você mede venda, não o efeito real. Espere de três a sete dias antes de concluir. Teste a oferta numa coluna pequena antes de escalar para todas.",
     "en": "Without a control group you measure sales, not real effect. Wait three to seven days before concluding. Test the offer on a small column before scaling to all of them.",
-    "zh-CN": "没有对照组,只能看到销量,看不到真实效果。观察三到七天再下结论。先在小一点的列上测试优惠,再推广到所有列。"
+    "zh-CN": "没有对照组,只能看到销量,看不到真实效果。观察三到七天再下结论。先在小一点的列上测试优惠,再推广到所有列。",
+    "es": "Sin grupo de control usted mide ventas, no el efecto real. Espere de tres a siete días antes de concluir. Pruebe la oferta en una columna pequeña antes de escalar a todas."
    }
   }
  ]

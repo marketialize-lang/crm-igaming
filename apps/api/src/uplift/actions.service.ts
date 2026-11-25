@@ -13,7 +13,7 @@ import { CryptoService } from "../common/crypto.service.js";
 import { allowedBrand } from "../auth/permissions.js";
 import { badRequest, iso, notFound } from "../common/http.js";
 import { now as clockNow } from "../common/clock.js";
-import { resolveSafeIp } from "../common/net-guard.js";
+import { safeRequest } from "../common/safe-fetch.js";
 import { freeRoundsCost } from "./stats.js";
 
 /** "0.50000000" -> "0.5" (valores monetarios vao como string decimal). */
@@ -135,7 +135,7 @@ export class OutboundActionsService {
     return n;
   }
   async dispatchTenant(tenantId: string, limit = 50): Promise<number> {
-    const due = await this.db.withTenant(tenantId, (tx) => rows(tx, sql`select id from outbound_actions where status = 'pendente' and next_attempt_at <= ${clockNow()} order by next_attempt_at limit ${limit}`));
+    const due = await this.db.withTenant(tenantId, (tx) => rows(tx, sql`select id from outbound_actions where (status = 'pendente' and next_attempt_at <= ${clockNow()}) or (status = 'enviando' and locked_until < now()) order by next_attempt_at limit ${limit}`));
     let n = 0;
     for (const a of due) { await this.deliver(tenantId, a.id); n++; }
     return n;
@@ -145,37 +145,41 @@ export class OutboundActionsService {
   async deliver(tenantId: string, id: string): Promise<{ status: string; httpStatus?: number }> {
     const ctx = await this.db.withTenant(tenantId, async (tx) => {
       const a = await one(tx, sql`select * from outbound_actions where id = ${id} for update`);
-      if (!a || a.status !== "pendente") return null;
+      // V15-10: so entrega quem RESERVA a linha (pendente, ou 'enviando' com lease vencido de um processo que caiu); o outro processo ve 'enviando' e sai.
+      if (!a || !(a.status === "pendente" || (a.status === "enviando" && a.locked_until && new Date(a.locked_until).getTime() < Date.now()))) return null;
       const e = await one(tx, sql`select url, secret_enc, enabled from action_endpoints where brand_id = ${a.brand_id}`);
       if (!e || !e.enabled) {
         await tx.execute(sql`update outbound_actions set status = 'sem_endpoint', last_error = 'sem URL configurada para esta casa' where id = ${id}`);
         return { done: "sem_endpoint" };
       }
+      await tx.execute(sql`update outbound_actions set status = 'enviando', locked_until = now() + interval '2 minutes' where id = ${id}`);
       return { a, url: e.url as string, secret: this.crypto.decrypt(e.secret_enc) };
     });
     if (!ctx) return { status: "ignorada" };
     if ("done" in ctx) return { status: ctx.done as string };
     let httpStatus = 0, err: string | null = null;
     try {
-      const u = new URL(ctx.url);
-      if (process.env.ACTIONS_ALLOW_PRIVATE_HOSTS !== "1") await resolveSafeIp(u.hostname);
       const req = buildSignedRequest(ctx.secret, ctx.a.payload as FreeRoundsPayload, Math.floor(Date.now() / 1000));
-      const res = await fetch(ctx.url, { method: "POST", headers: req.headers, body: req.raw, signal: AbortSignal.timeout(10_000), redirect: "manual" });
+      // V15-1: DNS resolvido uma vez, IP validado e usado na conexao; redirect nunca e seguido (3xx = falha).
+      const res = await safeRequest(ctx.url, {
+        method: "POST", headers: req.headers, body: req.raw, timeoutMs: 10_000, maxBytes: 64_000,
+        allowPrivate: process.env.ACTIONS_ALLOW_PRIVATE_HOSTS === "1", allowHttp: process.env.ACTIONS_ALLOW_HTTP === "1", redirect: "manual",
+      });
       httpStatus = res.status;
-      if (!res.ok) err = `HTTP ${res.status}`;
+      if (res.status < 200 || res.status >= 300) err = `HTTP ${res.status}`;
     } catch (e) {
       err = (e as Error).message.slice(0, 200);
     }
     return this.db.withTenant(tenantId, async (tx) => {
       const attempts = ctx.a.attempts + 1;
       if (!err) {
-        await tx.execute(sql`update outbound_actions set status = 'enviada', attempts = ${attempts}, sent_at = ${clockNow()}, last_error = null, last_status = ${httpStatus} where id = ${id}`);
+        await tx.execute(sql`update outbound_actions set status = 'enviada', attempts = ${attempts}, sent_at = ${clockNow()}, last_error = null, last_status = ${httpStatus}, locked_until = null where id = ${id}`);
         return { status: "enviada", httpStatus };
       }
       const permanent = httpStatus >= 400 && httpStatus < 500 && httpStatus !== 408 && httpStatus !== 429;
       const status = permanent ? "rejeitada" : attempts >= MAX_ATTEMPTS ? "desistiu" : "pendente";
       await tx.execute(sql`
-        update outbound_actions set status = ${status}, attempts = ${attempts}, last_error = ${err}, last_status = ${httpStatus || null},
+        update outbound_actions set status = ${status}, attempts = ${attempts}, last_error = ${err}, last_status = ${httpStatus || null}, locked_until = null,
           next_attempt_at = ${new Date(clockNow().getTime() + backoffMinutes(attempts) * 60_000)} where id = ${id}`);
       return { status, httpStatus };
     });

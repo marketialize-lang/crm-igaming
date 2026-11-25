@@ -16,7 +16,8 @@
    "narration": {
     "pt-BR": "Ao abrir o painel você já responde: como está o dia? Aqui estão depósitos, primeiros depósitos e cadastros de hoje, com a variação sobre ontem.",
     "en": "Open the dashboard and you already know how the day is going. Here are today's deposits, first deposits and registrations, compared with yesterday.",
-    "zh-CN": "打开数据看板,就知道今天怎么样。这里是今日充值、首充和注册,以及与昨天的对比。"
+    "zh-CN": "打开数据看板,就知道今天怎么样。这里是今日充值、首充和注册,以及与昨天的对比。",
+    "es": "Al abrir el panel ya responde: ¿cómo va el día? Aquí están los depósitos, primeros depósitos y registros de hoy, con la variación sobre ayer."
    }
   },
   {
@@ -31,7 +32,8 @@
    "narration": {
     "pt-BR": "A receita em risco soma o dinheiro de quem costumava depositar e está esfriando. É o seu alvo mais lucrativo.",
     "en": "Revenue at risk adds up the money from players who used to deposit and are cooling off. It is your most profitable target.",
-    "zh-CN": "风险收入汇总了原本常充值、现在正在变冷的会员的资金,是最值得跟进的目标。"
+    "zh-CN": "风险收入汇总了原本常充值、现在正在变冷的会员的资金,是最值得跟进的目标。",
+    "es": "Los ingresos en riesgo suman el dinero de quienes solían depositar y se están enfriando. Es su objetivo más rentable."
    }
   },
   {
@@ -46,7 +48,8 @@
    "narration": {
     "pt-BR": "Veja como os jogadores se distribuem por temperatura. Clique numa temperatura para abrir o Kanban já filtrado.",
     "en": "See how players spread across temperatures. Click one to open the board already filtered.",
-    "zh-CN": "查看会员在各热度的分布。点击某个热度,会打开已筛选好的看板。"
+    "zh-CN": "查看会员在各热度的分布。点击某个热度,会打开已筛选好的看板。",
+    "es": "Vea cómo se distribuyen los jugadores por temperatura. Haga clic en una temperatura para abrir el Kanban ya filtrado."
    }
   },
   {
@@ -61,7 +64,8 @@
    "narration": {
     "pt-BR": "O feed ao vivo mostra cadastros e depósitos chegando. Se ele parar, a conexão pode ter caído: veja Integrações.",
     "en": "The live feed shows registrations and deposits arriving. If it stops, the connection may be down: check Integrations.",
-    "zh-CN": "实时动态会显示陆续到达的注册和充值。如果停止更新,可能是连接断了,请检查接口对接。"
+    "zh-CN": "实时动态会显示陆续到达的注册和充值。如果停止更新,可能是连接断了,请检查接口对接。",
+    "es": "El feed en vivo muestra registros y depósitos llegando. Si se detiene, la conexión puede haberse caído: vea Integraciones."
    }
   },
   {
@@ -82,7 +86,8 @@
    "narration": {
     "pt-BR": "Quer ir direto a um jogador? Use a busca no topo, ou o atalho Ctrl K, e abra a ficha em segundos.",
     "en": "Want to jump straight to a player? Use the search at the top, or the Ctrl K shortcut, and open the card in seconds.",
-    "zh-CN": "想直接找某位会员?用顶部的搜索,或者快捷键 Ctrl K,几秒钟就能打开档案。"
+    "zh-CN": "想直接找某位会员?用顶部的搜索,或者快捷键 Ctrl K,几秒钟就能打开档案。",
+    "es": "¿Quiere ir directo a un jugador? Use la búsqueda arriba, o el atajo Ctrl K, y abra la ficha en segundos."
    }
   },
   {
@@ -102,12 +107,18 @@
      "始终与前一天对比",
      "动态停了?检查接口对接",
      "通过营销活动或今日待办处理风险"
+    ],
+    "es": [
+     "Compare siempre con el día anterior",
+     "¿Feed detenido? Vea Integraciones",
+     "Actúe sobre el riesgo con campaña o Cola del día"
     ]
    },
    "narration": {
     "pt-BR": "Compare sempre com o dia anterior, nunca um número solto. E aja sobre o risco com uma campanha ou pela Fila do dia. Abra o painel todo dia no mesmo horário, e crie o hábito de olhar o risco primeiro.",
     "en": "Always compare with the previous day, never a lone number. And act on the risk with a campaign or the Daily queue. Open the dashboard at the same time every day, and build the habit of looking at risk first.",
-    "zh-CN": "始终和前一天比,别只看单个数字。再用营销活动或今日待办来处理风险。每天固定时间打开数据看板,养成先看风险的习惯。"
+    "zh-CN": "始终和前一天比,别只看单个数字。再用营销活动或今日待办来处理风险。每天固定时间打开数据看板,养成先看风险的习惯。",
+    "es": "Compare siempre con el día anterior, nunca un número suelto. Y actúe sobre el riesgo con una campaña o desde la Cola del día. Abra el panel todos los días a la misma hora y cree el hábito de mirar primero el riesgo."
    }
   }
  ]

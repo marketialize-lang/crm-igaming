@@ -31,6 +31,7 @@ export const BOT_DEFAULT_TEXTS: Record<string, string> = {
   "pt-BR": "Oi! Recebemos sua mensagem e logo um atendente responde. Se precisar, e so escrever por aqui.",
   en: "Hi! We got your message and an agent will reply shortly. Just write here if you need anything.",
   "zh-CN": "您好！我们已收到您的消息，客服会尽快回复。有需要请直接在这里留言。",
+  es: "¡Hola! Recibimos su mensaje y pronto un agente le responderá. Si necesita algo, solo escriba por aquí.",
 };
 
 export const botSettingsOf = (settings: unknown): { enabled: boolean; texts: Record<string, string> } => {

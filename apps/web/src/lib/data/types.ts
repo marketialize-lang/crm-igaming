@@ -248,7 +248,7 @@ export interface WaAccountInput {
   cloud?: { phoneNumberId: string; wabaId: string; accessToken: string };
   riskAcceptance?: { termsVersion: string };
 }
-export const TEMPLATE_LANGS = ["pt-BR", "en", "zh-CN"] as const;
+export const TEMPLATE_LANGS = ["pt-BR", "en", "zh-CN", "es"] as const;
 export type TemplateLang = (typeof TEMPLATE_LANGS)[number];
 export type LangText = Partial<Record<TemplateLang, string>>;
 export interface MessageTemplate {

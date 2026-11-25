@@ -1,8 +1,8 @@
 /**
- * Guias em texto dos tutoriais (por que usar, como usar, passo a passo, dicas) nos 3 idiomas.
+ * Guias em texto dos tutoriais (por que usar, como usar, passo a passo, dicas) nos 4 idiomas.
  * Os ids sao os do catalogo (apps/web/public/tutorials/catalog.json). Termos em chines seguem docs/GLOSSARIO.md.
  */
-export type GuideLocale = "pt-BR" | "en" | "zh-CN";
+export type GuideLocale = "pt-BR" | "en" | "zh-CN" | "es";
 export interface Guide {
   why: string;
   how: string;
@@ -60,6 +60,18 @@ export const GUIDES: Record<string, Record<GuideLocale, Guide>> = {
         "可随时在顶部切换语言:pt-BR、English 或 中文。",
       ],
     },
+    es: {
+      why: "El CRM reúne todo lo que su casa sabe sobre cada jugador (registro, depósitos, tiempo sin depositar) y actúa solo para traer el dinero de vuelta. Como lo instaló en su propio servidor, el panel está hecho para explicarse solo.",
+      how: "Siga el asistente de primera configuración (franja en la parte superior del panel) y luego use los tutoriales en el orden de la lista.",
+      steps: [
+        "Concluya el asistente de primera configuración: idioma, empresa, primera casa, licencia y clave de API.",
+        "Pida al programador de la plataforma de la casa que envíe eventos (vea el tutorial \"Conectar la casa\"). Sin eventos, el panel queda vacío.",
+        "Cuando llegue el primer evento, abra el Kanban y vea a los jugadores en las columnas de temperatura.",
+        "Active un flujo automático simple (ej.: recordatorio para quien se registró y no depositó) en Flujos.",
+        "Todos los días, empiece por la Cola del día y termine en el Informe diario.",
+      ],
+      tips: ["Use el botón \"?\" en la parte superior de cada página para abrir el tutorial de esa pantalla.", "Pruebe primero con la casa de demostración o con pocos jugadores antes de enviar mensajes a todos.", "Cambie el idioma en cualquier momento en el selector superior: pt-BR, English, 中文 o Español."],
+    },
   },
 
   "connect-brand": {
@@ -110,6 +122,18 @@ export const GUIDES: Record<string, Record<GuideLocale, Guide>> = {
         "重复事件不会重复入库:同一个 event_id 只接收一次。",
         "如果事件被拒绝,请检查平台服务器时间和签名(HMAC)。",
       ],
+    },
+    es: {
+      why: "Sin la conexión, el CRM no recibe registros ni depósitos. La plataforma de la casa envía eventos firmados a su servidor, y eso alimenta todo lo demás.",
+      how: "Integraciones (o el asistente de primera configuración) > Claves de API > Nueva clave.",
+      steps: [
+        "Elija la casa en el selector superior y abra Integraciones.",
+        "Haga clic en Nueva clave, póngale un nombre (ej.: Plataforma) y, si quiere, limite las IP permitidas.",
+        "Copie la clave pública, el secreto y la URL del webhook. El secreto aparece una sola vez: guárdelo en un lugar seguro.",
+        "Entregue esos tres datos y el contrato de eventos (docs/CONTRATO-DE-EVENTOS-V1.md) al programador de la plataforma.",
+        "Vuelva al panel y espere a que llegue el primer evento; el indicador en vivo confirma la conexión.",
+      ],
+      tips: ["Genere una clave por sistema. Si una se filtra, revoque solo esa.", "Los eventos repetidos no se duplican: el mismo event_id se acepta una sola vez.", "Si los eventos llegan rechazados, revise el reloj del servidor de la plataforma y la firma (HMAC)."],
     },
   },
 
@@ -162,6 +186,18 @@ export const GUIDES: Record<string, Record<GuideLocale, Guide>> = {
         "三种语言使用相同的热度图标,方便团队快速识别。",
       ],
     },
+    es: {
+      why: "El Kanban muestra de un vistazo quién está en llamas y quién se está enfriando. Las tarjetas cambian de columna solas según el jugador deposita o pasa tiempo sin depositar, así que siempre sabe sobre quién actuar.",
+      how: "Menú Kanban. Ajuste las reglas en Configuración > Casa > Reglas de temperatura.",
+      steps: [
+        "Abra el Kanban y elija la casa. Las columnas van de Nuevo (se registró y no depositó) a Congelado.",
+        "Haga clic en una tarjeta para abrir la ficha del jugador.",
+        "Use los filtros y la búsqueda para encontrar a un jugador, o exporte la lista.",
+        "Para actuar sobre una columna completa, cree una campaña para ella (tutorial \"Campañas y grupo de control\").",
+        "Ajuste los días de cada temperatura en Configuración si su ciclo de juego es diferente.",
+      ],
+      tips: ["Los días deben crecer: Caliente < Tibio < Frío.", "Quien acaba de pasar de Caliente a Tibio está en el mejor momento para una oferta.", "El emoji de temperatura es el mismo en los cuatro idiomas, para lectura rápida por el equipo."],
+    },
   },
 
   "player-card": {
@@ -212,6 +248,18 @@ export const GUIDES: Record<string, Record<GuideLocale, Guide>> = {
         "发放彩金前,先确认该会员是否有一人多号或羊毛党迹象。",
         "已自我排除的会员不会收到自动消息。",
       ],
+    },
+    es: {
+      why: "La ficha muestra toda la trayectoria del jugador en un solo lugar: cuándo se registró, si depositó, cuánto tardó, cuántas veces depositó y hace cuánto está detenido. Es lo que el agente necesita antes de hablar con él.",
+      how: "Haga clic en cualquier jugador (Kanban, Cola del día, Conversaciones o la búsqueda Ctrl K).",
+      steps: [
+        "Abra la ficha y lea el resumen: temperatura, depósitos, ticket promedio y días sin depositar.",
+        "Vea la línea de tiempo para entender qué pasó y qué mensajes ya se enviaron.",
+        "Use el chat de la ficha para responder por WhatsApp, cuando haya una cuenta conectada.",
+        "Si su permiso lo permite, ofrezca un bono al jugador.",
+        "Para ver el celular completo, use la opción de revelar (queda registrada en la auditoría).",
+      ],
+      tips: ["El teléfono y el correo aparecen enmascarados por defecto, para proteger al jugador.", "Antes de ofrecer un bono, mire si el jugador tiene señales de multicuentas o de abuso de bonos.", "El jugador en autoexclusión no recibe mensajes automáticos."],
     },
   },
 
@@ -264,6 +312,18 @@ export const GUIDES: Record<string, Record<GuideLocale, Guide>> = {
         "中文界面下涨跌颜色为红涨绿跌,可在设置中切换。",
       ],
     },
+    es: {
+      why: "El dashboard responde, apenas se abre, \"¿cómo va el día?\". Los ingresos en riesgo suman el dinero de jugadores que solían depositar y se están enfriando: es su objetivo más rentable.",
+      how: "Menú Panel (primera página). Use el selector de casa para ver una casa o todas.",
+      steps: [
+        "Elija la casa (o \"todas las casas\") en el selector superior.",
+        "Lea las tarjetas del día: registros, primeros depósitos, depósitos y valor.",
+        "Vea el bloque de ingresos en riesgo y cuántos jugadores lo componen.",
+        "Actúe sobre esos jugadores con una campaña o desde la Cola del día.",
+        "Siga el feed en vivo para ver llegar registros y depósitos.",
+      ],
+      tips: ["Si el feed en vivo está detenido, la conexión con la plataforma puede haberse caído: vea Integraciones.", "Compare siempre con el día anterior, no con un número aislado.", "En chino, las variaciones usan rojo para alza y verde para baja; se puede cambiar en la configuración."],
+    },
   },
 
   journeys: {
@@ -314,6 +374,18 @@ export const GUIDES: Record<string, Record<GuideLocale, Guide>> = {
         "每人每天有消息上限,跨所有站点合计。",
         "先只做一个流程,观察一周后再创建其他流程。",
       ],
+    },
+    es: {
+      why: "Un flujo es una secuencia automática: disparador, espera, condición y acción. Atiende al jugador en el momento justo, todos los días, sin que nadie tenga que acordarse.",
+      how: "Menú Flujos > Nuevo flujo (o empiece desde una plantilla lista).",
+      steps: [
+        "Elija el disparador: por ejemplo, registro sin depósito o caída de temperatura.",
+        "Agregue los pasos: esperar, revisar una condición (¿ya depositó?) y enviar un mensaje o bono.",
+        "Elija el canal de cada paso: WhatsApp o los canales gratis (correo, notificación, pop-up).",
+        "Defina el texto en los idiomas, usando las variables (nombre, bono).",
+        "Active el flujo. Siga cuántos jugadores entraron, recibieron y depositaron.",
+      ],
+      tips: ["Hay un silencio nocturno obligatorio: no se envía nada de madrugada.", "Existe un límite diario de mensajes por persona, sumando todas las casas.", "Empiece con un solo flujo, mida durante una semana y luego cree los demás."],
     },
   },
 
@@ -366,6 +438,18 @@ export const GUIDES: Record<string, Record<GuideLocale, Guide>> = {
         "若优惠无需 WhatsApp,优先使用免费渠道。",
       ],
     },
+    es: {
+      why: "Una campaña envía una oferta a una columna del Kanban. El grupo de control separa una parte de los jugadores que NO recibe nada, para medir el dinero que la campaña realmente trajo, y no el que iba a entrar de todos modos.",
+      how: "Menú Campañas > Nueva campaña.",
+      steps: [
+        "Elija la columna de destino (ej.: Frío) y el canal.",
+        "Escriba el mensaje y, si lo hay, el bono. Revise la vista previa.",
+        "Mantenga el grupo de control activado y defina el porcentaje (ej.: 10%).",
+        "Envíe ahora o programe para un horario de buen resultado.",
+        "Pasados algunos días, abra los resultados y compare los depósitos de quienes recibieron con los del grupo de control.",
+      ],
+      tips: ["Sin grupo de control usted mide ventas, pero no el efecto real de la campaña.", "Dé al menos 3 a 7 días antes de concluir si la campaña funcionó.", "Prefiera los canales gratis cuando la oferta no exija WhatsApp."],
+    },
   },
 
   "bm-broadcast": {
@@ -416,6 +500,18 @@ export const GUIDES: Record<string, Record<GuideLocale, Guide>> = {
         "质量低的号码会被降低发送额度,只向同意接收的会员发送。",
         "请在服务器的 .env 文件中填写验证令牌和 Meta 应用密钥。",
       ],
+    },
+    es: {
+      why: "Para enviar en volumen por WhatsApp oficial, usted usa el Business Manager (BM) de su propia cuenta, con números y plantillas aprobados por Meta. El CRM solo orquesta: la cuenta y el gasto son suyos.",
+      how: "Menú WhatsApp > Cuentas, Plantillas y BM.",
+      steps: [
+        "En Meta Business, cree o use un BM con una WhatsApp Business Account verificada.",
+        "En WhatsApp > BM, conecte el BM con el token de acceso del sistema y revise los números.",
+        "Registre las plantillas de mensaje y espere la aprobación de Meta.",
+        "Use la plantilla aprobada en una campaña o flujo.",
+        "Siga la calidad del número y los costos en la misma pantalla.",
+      ],
+      tips: ["Este paso es opcional: sin WhatsApp, use los canales gratis.", "Los números con calidad baja pierden límite de envío; envíe solo a quien aceptó recibir.", "Registre el token de verificación y el secreto de la app de Meta en el archivo .env del servidor."],
     },
   },
 
@@ -468,6 +564,18 @@ export const GUIDES: Record<string, Record<GuideLocale, Guide>> = {
         "大型活动前先检查余额;付费消息若未发出会退回。",
       ],
     },
+    es: {
+      why: "Un mensaje pagado cuesta dinero; un mensaje dentro de una ventana gratuita de Meta no cuesta. Priorizar las ventanas gratis reduce el gasto sin reducir las conversaciones.",
+      how: "Menú WhatsApp > Economía.",
+      steps: [
+        "Abra WhatsApp > Economía y elija la casa.",
+        "Active \"Priorizar ventanas gratis\": quien tiene una ventana abierta (atención de 24 horas o anuncio de 72 horas) recibe primero.",
+        "Si quiere llevar el gasto a cero, active \"Enviar solo en ventanas gratis\": lo demás queda esperando que se abra la ventana y sale solo.",
+        "Siga el ahorro acumulado y el saldo de mensajes pagados.",
+        "En los flujos de registro y primer depósito, deje que el mensaje espere la ventana gratis del jugador cuando exista.",
+      ],
+      tips: ["Los anuncios \"clic a WhatsApp\" abren una ventana gratis de 72 horas.", "Cuando el jugador responde, se abre una ventana de 24 horas: aproveche para conversar.", "Revise el saldo antes de campañas grandes; el mensaje pagado se devuelve si no sale."],
+    },
   },
 
   "free-channels": {
@@ -518,6 +626,18 @@ export const GUIDES: Record<string, Record<GuideLocale, Guide>> = {
         "邮件主题和正文请用三种语言填写。",
         "邮件域名请配置 SPF 和 DKIM,以免进入垃圾邮件。",
       ],
+    },
+    es: {
+      why: "El correo, la notificación en el navegador y el pop-up en el sitio no tienen costo por mensaje. Sirven para lo que no necesita WhatsApp y como alternativa cuando una ventana pagada no vale la pena.",
+      how: "Menú Canales. Elija la casa y configure cada canal.",
+      steps: [
+        "Correo: use el SMTP de la instalación o indique el SMTP propio de la casa, complete el remitente y guarde. Envíe una prueba.",
+        "Notificación: active el canal; el sistema genera las claves VAPID de la instalación. El jugador debe aceptar la notificación en el sitio.",
+        "Pop-up: active el canal y defina por cuántas horas el mensaje queda disponible.",
+        "SDK del sitio (pop-up y notificación): siga las instrucciones del SDK en Canales (y apps/site-sdk/README.md) y pida al programador que lo coloque en las páginas de la casa.",
+        "En los flujos y campañas, elija el orden de los canales; marque \"solo gratis\" para nunca gastar en WhatsApp.",
+      ],
+      tips: ["El pop-up solo aparece cuando el jugador vuelve al sitio; la notificación exige que la haya aceptado antes.", "Escriba el asunto y el texto del correo en los idiomas.", "Use un dominio de correo con SPF y DKIM configurados para no caer en spam."],
     },
   },
 
@@ -570,6 +690,18 @@ export const GUIDES: Record<string, Record<GuideLocale, Guide>> = {
         "付款前核对佣金账单,并导出留档。",
       ],
     },
+    es: {
+      why: "Los influencers y afiliados traen jugadores. Con enlaces rastreados, el sistema sabe quién trajo a quien deposita de verdad y calcula la comisión correcta, sin hoja de cálculo.",
+      how: "Menús Influencers y Extractos.",
+      steps: [
+        "Registre al influencer y elija el acuerdo: CPA (por depositante), RevShare (participación en los ingresos) o ambos.",
+        "Genere un enlace rastreado y envíelo al influencer. Solo se aceptan dominios permitidos de la casa.",
+        "Siga el ranking: registros, primeros depósitos e ingresos de cada uno.",
+        "Al final del período, abra Extractos: pendiente, aprobado y pagado.",
+        "Apruebe y marque como pagado. Un período cerrado no cambia; un hecho tardío se convierte en ajuste del período siguiente.",
+      ],
+      tips: ["La pérdida acumulada del mes anterior descuenta el RevShare según el acuerdo.", "Use un subid por canal (YouTube, Instagram) para saber de dónde viene el mejor jugador.", "Revise el extracto antes de pagar; expórtelo para guardar la prueba."],
+    },
   },
 
   "meta-pixel": {
@@ -620,6 +752,18 @@ export const GUIDES: Record<string, Record<GuideLocale, Guide>> = {
         "未成年人、已自我排除的会员以及历史事件永远不会被发送。",
         "令牌过期时面板会显示错误:请在 Meta 重新生成。",
       ],
+    },
+    es: {
+      why: "El Pixel de Meta envía registros y depósitos del servidor a la Conversions API, para que los anuncios optimicen por quienes depositan de verdad, incluso con bloqueadores de rastreo.",
+      how: "Configuración > Pixel de Meta.",
+      steps: [
+        "En el Administrador de eventos de Meta, copie el ID del conjunto de datos (pixel) y genere el token de acceso de la Conversions API.",
+        "En Configuración > Pixel de Meta, pegue ambos y guarde.",
+        "Elija qué eventos enviar (registro, primer depósito, depósito).",
+        "Active el Modo de prueba, indique el test_event_code de Meta y use \"Probar registro\" y \"Probar depósito\"; verifique que los eventos aparezcan allí.",
+        "Desactive el modo de prueba y siga la calidad de la coincidencia.",
+      ],
+      tips: ["El sistema envía datos del jugador con hash, nunca en texto abierto.", "Los menores, autoexcluidos y eventos históricos nunca se envían.", "Si el token vence, el panel muestra el error: genere otro en Meta."],
     },
   },
 
@@ -672,6 +816,18 @@ export const GUIDES: Record<string, Record<GuideLocale, Guide>> = {
         "把待办与日报结合使用,形成完整的跟进闭环。",
       ],
     },
+    es: {
+      why: "La cola del día dice al equipo a quién contactar hoy, en orden de dinero en juego. En lugar de decidir sobre la marcha, cada agente abre la cola y empieza por arriba.",
+      how: "Menú Cola del día.",
+      steps: [
+        "Abra la Cola del día: la lista ya viene ordenada por el valor en juego de cada jugador.",
+        "Haga clic en el jugador para abrir la ficha y ver por qué está en la cola.",
+        "Hable con él por WhatsApp u ofrézcale un bono.",
+        "Si es necesario, use Reasignar para pasar al jugador a otro agente.",
+        "Al final del día, revise lo que sobró y lo que se volvió depósito.",
+      ],
+      tips: ["Con la división automática activada, cada agente ve solo su parte.", "Los VIP ignoran la automatización y aparecen en la cola para contacto humano.", "Combine la cola con el informe diario para cerrar el ciclo de seguimiento."],
+    },
   },
 
   money: {
@@ -722,6 +878,18 @@ export const GUIDES: Record<string, Record<GuideLocale, Guide>> = {
         "比较不同营销活动的同期群,看哪种能带来留存的会员。",
         "金额按站点币种显示,标明处则按公司基础币种显示。",
       ],
+    },
+    es: {
+      why: "La capa de dinero muestra dónde entra el dinero, dónde se fuga y qué jugadores sostienen la casa, para decidir con números en lugar de intuición.",
+      how: "Menú Dinero y sus pestañas.",
+      steps: [
+        "Concentración: vea cuánto de los ingresos viene de pocos jugadores. Alta concentración es riesgo.",
+        "Salud del bono: revise cuánto bono se dio, se cumplió (rollover) y cuánto se volvió pérdida.",
+        "Pagos: compare las pasarelas de pago y vea dónde los depósitos fallan o quedan pendientes.",
+        "Retiros: siga solicitudes, plazos y picos de retiro.",
+        "Cohorte: vea la retención (D1, D7, D30) por mes de registro. Juego responsable y Alertas cierran el análisis.",
+      ],
+      tips: ["Un depósito pendiente por mucho tiempo suele indicar un problema en la pasarela, no en el jugador.", "Compare cohortes de campañas distintas para ver cuál trae jugadores que se quedan.", "Los valores aparecen en la moneda de la casa y, donde se indica, en la moneda base de la empresa."],
     },
   },
 
@@ -774,6 +942,18 @@ export const GUIDES: Record<string, Record<GuideLocale, Guide>> = {
         "中文界面下,大额数字以「万」显示。",
       ],
     },
+    es: {
+      why: "El informe diario resume ayer en pocos números, con la variación sobre el día anterior y un texto listo para pegar en el grupo de la dirección. Quien no abre el panel todos los días igual se mantiene al tanto.",
+      how: "Menú Informe diario.",
+      steps: [
+        "Abra el informe y elija la casa o todas.",
+        "Lea los números de ayer y las variaciones.",
+        "Haga clic en copiar para tomar el texto listo y enviarlo por WhatsApp o correo.",
+        "En Suscripciones, elija el horario (en la zona horaria del destinatario) y quién recibe.",
+        "Consulte el historial para comparar días anteriores.",
+      ],
+      tips: ["El informe se genera todos los días a la hora elegida y queda guardado en el historial.", "La suscripción respeta la zona horaria del destinatario.", "En chino, los valores grandes aparecen en 万."],
+    },
   },
 
   "team-commission": {
@@ -824,6 +1004,18 @@ export const GUIDES: Record<string, Record<GuideLocale, Guide>> = {
         "客服只能看到自己的提成;有审批权限的人可看到所有人。",
         "请在月初之前检查规则,不要在月中修改。",
       ],
+    },
+    es: {
+      why: "Equipos y colas organizan quién atiende a quién; la vista previa de comisión muestra, en el mes, cuánto gana cada agente según la regla de su propio equipo (el 提成 chino). Eso motiva y evita discusiones al cierre.",
+      how: "Menús Equipos y Comisión del equipo.",
+      steps: [
+        "En Equipos, cree el equipo de Conversión (quienes aún no depositaron) y el de Retención (quienes ya depositan).",
+        "Agregue los agentes y, si quiere, active la división automática de los jugadores.",
+        "Defina la regla de comisión de cada equipo (por primer depósito, por valor depositado, escalonada, etc.).",
+        "En Comisión del equipo, vea la vista previa mensual por agente.",
+        "Al cierre, apruebe los valores y libere el pago.",
+      ],
+      tips: ["La vista previa usa los mismos hechos de los extractos: si cambia la regla, cambia el valor.", "El agente ve solo su propia comisión; quien tiene permiso de aprobación ve a todos.", "Revise las reglas antes de que empiece el mes, no a la mitad."],
     },
   },
 
@@ -876,6 +1068,18 @@ export const GUIDES: Record<string, Record<GuideLocale, Guide>> = {
         "只有所有者可以关闭 2FA 强制要求,以免有人被误锁在系统外。",
       ],
     },
+    es: {
+      why: "Cada persona del equipo debe tener su propio acceso y ver solo lo que necesita. La verificación en 2 pasos (2FA) protege la cuenta del dueño y de los administradores, que manejan dinero y datos de jugadores.",
+      how: "Menú Usuarios y Configuración > Seguridad.",
+      steps: [
+        "En Usuarios, haga clic en Nuevo usuario, indique nombre y correo, elija el rol (admin, gerente, agente, etc.) y las casas que la persona puede ver.",
+        "Entregue la contraseña temporal; la persona deberá cambiarla en el primer acceso.",
+        "En Configuración > Seguridad, active el 2FA en su cuenta leyendo el código QR con una aplicación de autenticación.",
+        "Guarde los códigos de recuperación en un lugar seguro.",
+        "Después de activar el suyo, puede exigir 2FA a todos los administradores.",
+      ],
+      tips: ["Dé a cada persona el rol más pequeño que resuelva su trabajo.", "Desactive (no borre) a quien salió de la empresa: el historial se conserva.", "Solo el dueño desactiva la exigencia de 2FA, para que nadie quede bloqueado por error."],
+    },
   },
 
   "real-profit": {
@@ -927,6 +1131,18 @@ export const GUIDES: Record<string, Record<GuideLocale, Guide>> = {
         "在自动化流程中,「30天真实利润」条件可以跳过亏损会员。",
       ],
     },
+    es: {
+      why: "El GGR engaña: después de bonos, regalías de los juegos, comisiones de pago, impuestos y comisiones, muchos jugadores \"rentables\" dan pérdida. La Ganancia real muestra lo que realmente queda, por jugador, casa, país y juego.",
+      how: "Abra Ganancia real en el menú. Elija el período y el país, vea la cascada del GGR a la ganancia y use el control deslizante para simular mover jugadores a juegos sin regalías. Los costos están en Configuración > Costos.",
+      steps: [
+        "En Configuración > Costos, revise las regalías de cada proveedor, las comisiones de pago (% + fijo) y el impuesto de cada país (con vigencia y mínimo mensual).",
+        "Pida a la casa que envíe by_game en el resumen diario (contrato v1.1); sin él, las regalías usan la tarifa estándar.",
+        "En Ganancia real, lea las tarjetas y el gráfico de cascada; alterne \"Con regalías / Sin regalías\" para ver cuánto pesan las regalías.",
+        "Arrastre \"Mover X% a juegos sin regalías\" para ver la ganancia mensual de empujar el juego hacia los juegos del creador de CAIYUAN.",
+        "En la lista \"Jugadores que dan pérdida\", marque a quien quiera y aplique la etiqueta sem_bonus para que los flujos omitan a esas personas.",
+      ],
+      tips: ["Priorizar un proveedor es decisión suya: el panel solo destaca; nada se cambia solo.", "Después de cambiar un costo, use \"Aplicar al historial\" para recalcular los últimos 90 días.", "En los flujos, la condición \"ganancia real 30d\" omite a quien está en pérdida."],
+    },
   },
   "license-updates": {
     "pt-BR": {
@@ -976,6 +1192,18 @@ export const GUIDES: Record<string, Record<GuideLocale, Guide>> = {
         "备份保存在服务器的 backups/ 文件夹中,请同时复制一份到服务器之外。",
         "完整步骤和手动恢复请阅读 docs/zh/UPDATING.md。",
       ],
+    },
+    es: {
+      why: "La licencia habilita el uso en su servidor, y las actualizaciones traen mejoras y correcciones. Como no hay soporte del vendedor, la actualización es un script que hace respaldo, migra, verifica la salud y revierte solo si algo sale mal.",
+      how: "Configuración > Licencia y actualizaciones, y el script infra/update.sh en el servidor.",
+      steps: [
+        "En Configuración > Licencia y actualizaciones, copie el ID de la instalación y envíelo al vendedor para recibir el archivo de licencia.",
+        "Cargue el archivo de licencia (o pegue el contenido). Sin licencia, el sistema corre en modo demostración o de prueba.",
+        "Vea allí la versión instalada y hasta cuándo tiene derecho a actualizaciones.",
+        "Para actualizar, descargue el paquete .tar.gz y ejecute en el servidor: ./infra/update.sh paquete.tar.gz",
+        "El script hace respaldo, aplica, migra, reinicia y verifica. Si falla, restaura solo. Para deshacer después: ./infra/update.sh --rollback",
+      ],
+      tips: ["Ejecute antes con --dry-run para solo revisar el paquete.", "Los respaldos quedan en la carpeta backups/ del servidor: cópielos también fuera de él.", "Lea docs/es/ACTUALIZACION.md para el paso a paso completo y la restauración manual."],
     },
   },
   "ai-agent": {
@@ -1027,6 +1255,18 @@ export const GUIDES: Record<string, Record<GuideLocale, Guide>> = {
         "负责任博彩规则始终生效:不制造虚假紧迫感、不承诺赢钱、不针对正在亏损的会员。",
       ],
     },
+    es: {
+      why: "La IA resume el día, responde preguntas sobre sus números y escribe mensajes en varios idiomas. Usted usa su propia clave, así que paga directo al proveedor y controla el gasto.",
+      how: "Abra Configuración > IA, elija el proveedor, pegue la clave, defina el límite mensual y el nivel de autonomía.",
+      steps: [
+        "Elija Anthropic, OpenAI o compatible con OpenAI (indique la URL base) y escriba el modelo.",
+        "Pegue la clave y guarde. Se guarda cifrada y solo aparecen los últimos 4 caracteres.",
+        "Defina el límite mensual estimado y la autonomía: sugerir, aprobar (estándar) o piloto con límite diario.",
+        "Haga clic en Probar. Luego use el Gerente del día al inicio, Pregunte a los datos y Escribir con IA en el editor.",
+        "Sin clave, el botón \"Quiero comprar créditos de IA\" abre el contacto de soporte.",
+      ],
+      tips: ["Nada llega al jugador sin su aprobación, salvo en modo piloto y dentro del límite diario.", "La IA nunca recibe teléfono ni correo, solo códigos anónimos de jugadores.", "Las reglas de juego responsable valen siempre: sin urgencia falsa, sin promesa de ganancias, sin enfocarse en quien está perdiendo."],
+    },
   },
   sms: {
     "pt-BR": {
@@ -1076,6 +1316,18 @@ export const GUIDES: Record<string, Record<GuideLocale, Guide>> = {
         "静默时段和每日上限同样适用于短信。",
         "带重音字符或表情的内容会使用 UCS-2(每段 70 字符),费用更高。",
       ],
+    },
+    es: {
+      why: "El SMS llega a quien no usa WhatsApp ni correo. Usted usa su propio proveedor y ve el costo estimado antes de enviar.",
+      how: "Abra Canales, pestaña SMS, elija Twilio, Vonage o HTTP propio, pegue las credenciales y complete la tabla de costo por país.",
+      steps: [
+        "Elija el proveedor e indique las credenciales (se guardan cifradas).",
+        "En HTTP propio, indique URL, método, encabezados, cuerpo con '{to}' y '{text}' y la ruta de éxito.",
+        "Complete el costo por segmento de cada país. El sistema cuenta segmentos (GSM-7 o UCS-2) y estima el gasto.",
+        "Configure el webhook firmado de recibos de entrega en el panel del proveedor.",
+        "En campañas y flujos, incluya SMS y confirme la estimación antes de enviar.",
+      ],
+      tips: ["Quien responda PARAR o STOP entra en la lista de bloqueo y nunca más recibe SMS.", "El horario silencioso y el límite diario valen también para SMS.", "Los acentos y emojis hacen que el mensaje use UCS-2 (70 caracteres por segmento) y cueste más."],
     },
   },
   "profit-proof": {
@@ -1129,6 +1381,19 @@ export const GUIDES: Record<string, Record<GuideLocale, Guide>> = {
         "在任何模型之前，负责任博彩会拦截自我排除、伤害风险和因亏损触发的玩家。",
         "撤销后，自动驾驶 14 天内不会再次暂停同一自动化。",
       ],
+    },
+    es: {
+      why: "Un bono que solo parece rentable sale caro. La Prueba de ganancia compara a quienes recibieron la automatización con un grupo de control sorteado y muestra la ganancia incremental real, con un intervalo de confianza válido para mirar todos los días.",
+      how: "Abra Prueba de ganancia en el menú. Cada flujo y campaña muestra el estado: aprendiendo, ganancia probada, sin prueba o pérdida probada. Con pérdida probada y muestra mínima, la automatización se pausa sola y usted recibe un aviso.",
+      steps: [
+        "En Configuración de la propia página, defina el control global (estándar 5%, de 0 a 20%) y el control por automatización (estándar 10%, mínimo 2%).",
+        "Defina el presupuesto mensual de bonos, el retorno mínimo y los mínimos de días y jugadores por brazo.",
+        "Siga la tabla: ganancia incremental por jugador con intervalo, costo de bono y retorno.",
+        "Si el piloto pausa una automatización, vea el registro y use Deshacer para reactivarla.",
+        "En campañas con variantes de oferta, el piloto reasigna el tráfico todos los días (Thompson sampling) manteniendo una exploración mínima de 5%.",
+        "Cuando una automatización esté con \"ganancia probada\", use \"Llevar a otras casas\": elija las casas, vea la vista previa (idioma, moneda del bono, tope de la casa, canales) y cree los borradores. Cada copia mide de nuevo, con su propio holdout.",
+      ],
+      tips: ["El control global nunca recibe bono automático y es fijo por jugador.", "Antes de cualquier modelo, el juego responsable bloquea a autoexcluidos, riesgo de daño y disparadores de pérdida.", "Después de Deshacer, el piloto no pausa la misma automatización por 14 días."],
     },
   },
 
@@ -1184,6 +1449,19 @@ export const GUIDES: Record<string, Record<GuideLocale, Guide>> = {
         "会员能看到 RTP 和创始人游戏标识;版税绝不会向其显示。",
       ],
     },
+    es: {
+      why: "No todos los juegos dejan la misma ganancia: las regalías cambian según el proveedor. Ganancia por juego muestra, por juego y proveedor, cuánto se apostó, el GGR, las regalías, la ganancia real y el RTP configurado, con el sello \"Juego del creador de CAIYUAN\".",
+      how: "Abra Ganancia por juego en el menú. En cada casa usted activa o desactiva \"Priorizar juegos sin regalías\" y ajusta la tolerancia de RTP (estándar 0,5 p. p.). La recomendación de juego para el jugador usa la afinidad (juegos, proveedor, categoría, popularidad); el margen solo desempata entre juegos de RTP equivalente.",
+      steps: [
+        "Registre los juegos, el RTP y la categoría en Configuración > Costos, y envíe by_game en el resumen diario.",
+        "En Ganancia por juego, lea las tablas de proveedores y juegos (stake, GGR, regalías, ganancia real, RTP).",
+        "Active \"Priorizar juegos sin regalías\" en la casa que quiera; desactivado, solo decide la afinidad del jugador.",
+        "Use {jogo_recomendado} en mensajes, flujos y campañas: el texto sale con el RTP, por ejemplo \"Fortune Tiger (RTP 96.8%)\".",
+        "En el sitio, el site-sdk trae el ranking por el endpoint public/site/games/recommended para la vitrina o el pop-up.",
+        "Siga el enlace a Ganancia real y simule cuánto gana migrando X% a juegos sin regalías.",
+      ],
+      tips: ["Regla dura: el margen nunca pone adelante a un juego con RTP menor que el de una alternativa equivalente.", "Quien está autoexcluido, es menor de edad o tiene bloqueo de riesgo no recibe recomendación.", "El jugador ve el RTP y el sello del juego del creador; las regalías nunca aparecen para él."],
+    },
   },
 
   "wasted-bonus": {
@@ -1220,6 +1498,17 @@ export const GUIDES: Record<string, Record<GuideLocale, Guide>> = {
       ],
       tips: ["样本小的细分保持「数据不足」：没有证据不会停发。", "负责任博彩过滤始终生效，无论是否有规则。"],
     },
+    es: {
+      why: "Parte del bono va a quien compraría de todos modos. Este informe mide, por segmento, la ganancia incremental y muestra en dinero cuánto se desperdició.",
+      how: "Abra Bono desperdiciado. Cada segmento (temperatura × rango de valor × país) se clasifica: persuadible, compraría igual, no responde, reacciona mal o sin datos suficientes.",
+      steps: [
+        "Vea la tarjeta con el dinero que fue a quien compraría igual.",
+        "Revise la tabla: costo de bono, ganancia incremental con intervalo y clase de cada segmento.",
+        "Haga clic en Detener bonos para estos segmentos (o en un segmento) para crear reglas de supresión.",
+        "Edite o desactive reglas en la lista; todo se puede deshacer en el registro del piloto.",
+      ],
+      tips: ["Los segmentos con muestra pequeña quedan como sin datos suficientes: nada se detiene sin prueba.", "El filtro de juego responsable vale siempre, con o sin regla."],
+    },
   },
 
   "free-rounds": {
@@ -1255,6 +1544,17 @@ export const GUIDES: Record<string, Record<GuideLocale, Guide>> = {
         "登记站点平台 URL 以接收签名的 conceder_rodadas_gratis 动作（见出站动作合同）。",
       ],
       tips: ["每次发放都有幂等键：重试不会重复发放轮次。", "创作者游戏的优先级是透明的，可随时开关。"],
+    },
+    es: {
+      why: "Los giros gratis en juegos del creador no pagan comisión de proveedor, así que cuestan menos que los mismos giros en un juego de terceros.",
+      how: "En Bonos, cree un bono del tipo Giros gratis, elija el juego, el número de giros y el valor por giro. La pantalla muestra el costo esperado y el ahorro frente a un juego de terceros.",
+      steps: [
+        "En Configuración > Costos, registre el juego con el RTP (50% a 99,9%) y la comisión de giro gratis del proveedor (0 para juegos del creador).",
+        "En Bonos, elija el tipo Giros gratis y el juego; los juegos del creador aparecen con ★ si la prioridad está activada.",
+        "Verifique: costo esperado = giros × valor × RTP + giros × valor × comisión del proveedor.",
+        "Registre la URL de la plataforma de la casa para recibir la acción firmada conceder_rodadas_gratis (vea el contrato de acciones de salida).",
+      ],
+      tips: ["Cada concesión tiene clave de idempotencia: los reenvíos no duplican los giros.", "La prioridad de los juegos del creador es transparente y usted la activa o desactiva."],
     },
   },
   "withdrawal-radar": {
@@ -1309,6 +1609,19 @@ export const GUIDES: Record<string, Record<GuideLocale, Guide>> = {
         "多个通道同时跌破警戒线时,用建议分流查看哪个通道还有余量。",
       ],
     },
+    es: {
+      why: "Un retiro que no sale porque el canal quedó sin saldo destruye la confianza del jugador y el redepósito. El radar prevé, por canal, cuándo el saldo llegará al piso y cuánto recargar para soportar el peor caso hasta la próxima ventana.",
+      how: "Registre los canales de la casa (transferencia, e-wallet, USDT…), indique el saldo y registre las recargas. El radar solo avisa y sugiere: nunca retiene, retrasa ni reordena retiros.",
+      steps: [
+        "Abra el Radar de retiros y haga clic en \"Crear canales estándar\" (o \"Nuevo canal\"). En cada canal, liste los métodos/pasarelas tal como llegan en los eventos de retiro (ej.: pix, gcash).",
+        "Defina el piso de alerta e indique el saldo actual. Si la plataforma envía el evento saldo_canal, el saldo se actualiza solo; sin él, el panel estima: último saldo + recargas − retiros pagados.",
+        "Lea la tarjeta: hora prevista de agotarse (esperado y peor caso p90), salida de las próximas 24 h y 7 días y la recarga sugerida.",
+        "Haga clic en \"Registrar recarga\" apenas recargue el canal para que el saldo estimado lo acompañe.",
+        "Pruebe escenarios de estrés: +% de retiros en una promoción/jackpot o un canal fuera de servicio redistribuyendo a los demás.",
+        "Ajuste en \"Ajustes del radar\": ventana de la alerta, ventana de recarga, semanas del promedio e historial mínimo (14 días).",
+      ],
+      tips: ["Con menos de 14 días de historial el canal muestra \"datos insuficientes\" y no genera alerta.", "Los indicadores de redepósito comparan a quien fue pagado a tiempo y atrasado: es descriptivo, no prueba causa.", "Si varios canales cruzan el piso a la vez, use el enrutamiento sugerido para ver quién tiene margen."],
+    },
   },
   "money-queue": {
     "pt-BR": {
@@ -1349,7 +1662,17 @@ export const GUIDES: Record<string, Record<GuideLocale, Guide>> = {
         "holdout 已证明的价值权重高于预测和经验规则。",
         "若确认前行动消失,说明队列已刷新,请重新打开。"
       ]
-    }
+    },
+    es: {
+      why: "No necesita buscar qué hacer. La cola lista las acciones que más dinero valen, con rango de valor esperado, ordenadas por valor × confianza.",
+      how: "Abra Cola de dinero en el menú. Cada fila tiene el valor esperado y un botón: Ejecutar (aplica al instante) o Abrir completado (lleva a la pantalla correcta). Siempre hay confirmación y registro.",
+      steps: [
+        "Indique el costo de la licencia en Costo de la licencia y supuestos para ver el 'si se pagó N veces'.",
+        "Ajuste los porcentajes de las heurísticas (ballenas, retiro trabado, migración a juegos sin regalías).",
+        "Confirme la acción; el registro muestra quién la hizo y cuándo.",
+      ],
+      tips: ["El valor probado por holdout pesa más que el pronóstico y la heurística.", "Si la acción desaparece antes de confirmar, la cola se actualizó: vuelva a abrirla."],
+    },
   },
   "profit-simulator": {
     "pt-BR": {
@@ -1390,7 +1713,17 @@ export const GUIDES: Record<string, Record<GuideLocale, Guide>> = {
         "使用更大的对照组可更快提升预测。",
         "区间涵盖 80% 的情形;最终证明来自 holdout。"
       ]
-    }
+    },
+    es: {
+      why: "Enviar sin saber el resultado sale caro. El simulador muestra el rango de ganancia real incremental (p10 a p90) antes del envío, con base en el historial de su casa.",
+      how: "En el asistente de campaña, en el envío por BM y en el editor de flujo, haga clic en Simular ganancia. Los autoexcluidos y el riesgo de daño quedan fuera antes del cálculo.",
+      steps: [
+        "Vea audiencia, retornos, depósitos, costo del bono (giros gratis con RTP y comisión del proveedor) y costo de los mensajes.",
+        "Sin historial suficiente aparece 'estimación débil' y vale un prior conservador, ajustable en la Cola de dinero.",
+        "Guarde como prometido; después del envío, Prueba de ganancia muestra prometido x entregado.",
+      ],
+      tips: ["Use un control mayor para que el pronóstico mejore más rápido.", "El rango cubre el 80% de los escenarios; la prueba final viene del holdout."],
+    },
   },
   "hr-employees": {
     "pt-BR": {
@@ -1444,6 +1777,19 @@ export const GUIDES: Record<string, Record<GuideLocale, Guide>> = {
         "工资条为可打印/另存为PDF的HTML,支持葡语、英语、中文。",
       ],
     },
+    es: {
+      why: "Reúne el registro del equipo, el control horario, la hoja de asistencia del mes y la nómina en un solo lugar, con las reglas que USTED define. El sistema no trae legislación laboral de ningún país: confirme todo con su contador.",
+      how: "Configure las reglas en Configuración de RR. HH., registre a los empleados y los turnos, siga el control horario durante el mes y, al final, calcule y cierre la nómina.",
+      steps: [
+        "En Configuración de RR. HH., defina tolerancias, adicional nocturno, multiplicador de las extras y si las extras van a la nómina o a la bolsa de horas.",
+        "Registre las cargas e impuestos de su país como % o valor fijo (Configuración de RR. HH. > Cargas).",
+        "Cree los turnos (se aceptan turnos que cruzan el día) y registre a cada empleado, con moneda, salario y turno.",
+        "Quien tiene inicio de sesión marca en la pestaña Control horario; quien no, usa la página con n.º de empleado + PIN (enlace en la Configuración de RR. HH.).",
+        "Los ajustes de marcación los hace el gestor, con justificación; el registro original nunca se borra.",
+        "En Nómina, elija el período, cargue bonos o adelantos, haga clic en Calcular, revise y cierre. Reabrir exige motivo y queda en la auditoría.",
+      ],
+      tips: ["La nómina cerrada es inmutable: para corregir, reabra con justificación.", "La comisión (提成) entra sola en la nómina del empleado vinculado a un usuario del sistema.", "El recibo de pago se abre en HTML listo para imprimir o guardar como PDF, en portugués, inglés, chino o español."],
+    },
   },
   "pocket-boss": {
     "pt-BR": {
@@ -1494,6 +1840,18 @@ export const GUIDES: Record<string, Record<GuideLocale, Guide>> = {
         "消息中绝不包含玩家姓名、电话或邮箱。",
       ],
     },
+    es: {
+      why: "Usted sigue el negocio y actúa incluso lejos de la computadora: el 日报, las alertas y las mejores acciones de la cola llegan a su Telegram o WhatsApp.",
+      how: "El dueño configura el canal (bot de Telegram o número de la BM), cada gestor vincula su propio celular con un código de 6 dígitos y elige horario, idioma y alertas.",
+      steps: [
+        "En Configuración > Jefe en el bolsillo, pegue el token del bot de Telegram (o los datos de la BM de WhatsApp) y guarde.",
+        "Haga clic en Vincular y envíe el código de 6 dígitos al bot/número.",
+        "Elija el horario del 日报, el idioma y qué alertas quiere recibir.",
+        "Envíe hoy, ayer, alertas, cola o retiros. En cola, cada acción ejecutable viene con un código: aprobar CODIGO o rechazar CODIGO.",
+        "Opcional: configure un servicio de voz (ej.: Kokoro local) para recibir respuestas en audio.",
+      ],
+      tips: ["El código de aprobación vale 15 minutos y solo funciona una vez.", "En WhatsApp, fuera de la ventana de 24 h solo se envía la plantilla aprobada; el texto llega cuando usted responda.", "Los mensajes nunca traen nombre, teléfono ni correo de jugadores."],
+    },
   },
   finance: {
     "pt-BR": {
@@ -1534,6 +1892,19 @@ export const GUIDES: Record<string, Record<GuideLocale, Guide>> = {
         "在「设置 > 期间」结账;重新打开须填写原因并留痕。",
       ],
       tips: ["提成默认关闭:已关联用户的员工提成已通过工资发放。", "游戏结果和预付消息计入利润表,但不计入现金。", "未登记汇率的币种会被拒绝:请在「汇率」中添加。"],
+    },
+    es: {
+      why: "Muestra cuánto gana realmente la operación: ingresos de juego, costos, gastos, cuentas por pagar y por cobrar y caja, todo con las categorías que USTED define. Es gestión gerencial; no sustituye la contabilidad oficial.",
+      how: "Revise las fuentes automáticas en Configuración, registre cuentas financieras, cargue lo manual y siga el resultado en el estado de resultados y en el flujo de caja.",
+      steps: [
+        "En Configuración, elija qué fuentes entran solas (resultado de juego, nómina, influencers, 提成, mensajes) y ajuste el plan de cuentas.",
+        "Registre las cuentas financieras (bancos, billeteras, canales de pago, cripto) con moneda y saldo inicial.",
+        "En Por pagar y Por cobrar, cree cuentas con vencimiento, cuotas o recurrencia; use Pagar/Cobrar para dar de baja total o parcialmente.",
+        "Vea el Flujo de caja (realizado y previsto) y el estado de resultados por mes, casa o país; defina el Presupuesto para comparar con lo realizado.",
+        "Importe el extracto CSV en Conciliación y acepte las sugerencias de coincidencia.",
+        "Cierre el mes en Configuración > Períodos; reabrir exige motivo y queda en la auditoría.",
+      ],
+      tips: ["El 提成 viene desactivado: quien tiene empleado vinculado ya lo recibe por la nómina.", "El resultado de juego y los mensajes prepagados cuentan en el estado de resultados, pero no en la caja.", "Sin tipo de cambio registrado la moneda se rechaza: regístrela en Cambio."],
     },
   },
 };

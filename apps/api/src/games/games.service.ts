@@ -133,6 +133,7 @@ export class GamesService {
 
   /** Painel: recomendacao para um jogador (com RTP e o motivo da posicao). */
   async recommend(user: SessionUser, playerId: string, limit: number) {
+    if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(playerId)) throw notFound("jogador"); // V15-19: id invalido = 404, nao 500
     return this.db.withTenant(user.tenantId, async (tx) => {
       const p = await one(tx, sql`select * from players where id = ${playerId}`);
       if (!p || !allowedBrand(user, p.brand_id)) throw notFound("jogador");

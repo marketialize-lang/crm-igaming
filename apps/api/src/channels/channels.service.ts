@@ -19,7 +19,9 @@ import { LinksService } from "../links/links.service.js";
 import { tenantSettings } from "../common/tenant-settings.js";
 import { playerTimezone } from "../common/countries.js";
 import { now as clockNow } from "../common/clock.js";
-import { ApiException, badRequest, iso, notFound } from "../common/http.js";
+import { ApiException, badRequest, forbidden, iso, notFound } from "../common/http.js";
+import { can } from "../auth/permissions.js";
+import { sharedHit } from "../common/shared-counter.js";
 import { config } from "../config.js";
 import {
   OutboundService, ageVerified, endOfLocalDay, isMinor, pickLocale, playerVariables, quietUntil, render, riskLocked, waPolicyOf,
@@ -258,13 +260,13 @@ export class ChannelsService {
     };
   }
 
-  private async saveCfg(user: SessionUser, brandId: string, col: "email" | "push" | "popup" | "sms", value: Row, ip?: string) {
+  private async saveCfg(user: SessionUser, brandId: string, col: "email" | "push" | "popup" | "sms", value: Row, ip?: string, extra: Record<string, unknown> = {}) {
     await this.db.withTenant(user.tenantId, async (tx) => {
       await this.brands.getBrand(tx, brandId, user);
       await tx.execute(sql`
         insert into brand_channels (brand_id, tenant_id, ${sql.raw(col)}) values (${brandId}, ${user.tenantId}, ${JSON.stringify(value)}::jsonb)
         on conflict (brand_id) do update set ${sql.raw(col)} = excluded.${sql.raw(col)}, updated_at = now()`);
-      await this.audit.log(tx, user.tenantId, user, `channels.${col}_config`, { type: "brand", id: brandId }, { enabled: !!value.enabled, mode: value.mode ?? null }, ip);
+      await this.audit.log(tx, user.tenantId, user, `channels.${col}_config`, { type: "brand", id: brandId }, { enabled: !!value.enabled, mode: value.mode ?? null, ...extra }, ip);
     });
     return this.getConfig(user, brandId);
   }
@@ -279,12 +281,19 @@ export class ChannelsService {
       await this.brands.getBrand(tx, brandId, user);
       return this.loadCfg(tx, brandId);
     })).email;
+    // V15-2 (mesmo padrao): trocar host/porta/usuario/TLS do SMTP proprio com a senha guardada exige dono/admin e reenviar a senha.
+    const effPort = (p: number | undefined, sec: boolean | undefined) => p ?? (sec ? 465 : 587);
+    const smtpMoved = b.mode === "brand" && !!cur.passEnc && (String(cur.host ?? "").toLowerCase() !== String(b.host ?? "").toLowerCase() || effPort(cur.port, cur.secure) !== effPort(b.port, b.secure) || !!cur.secure !== !!(b.secure ?? false));
+    if (smtpMoved) {
+      if (!can(user, "users.manage")) throw forbidden("so dono/admin troca o servidor SMTP com a senha guardada");
+      if (b.password === undefined) throw new ApiException(400, "credential_required", "ao trocar host/porta/TLS do SMTP reenvie a senha (ou apague a atual)");
+    }
     const passEnc = b.password === undefined ? cur.passEnc : b.password === "" ? undefined : this.crypto.encrypt(b.password);
     const value = {
       enabled: b.enabled, mode: b.mode, host: b.host, port: b.port ?? (b.secure ? 465 : 587), secure: b.secure ?? false, user: b.user, passEnc,
       fromName: b.fromName, fromEmail: b.fromEmail, replyTo: b.replyTo,
     };
-    return this.saveCfg(user, brandId, "email", JSON.parse(JSON.stringify(value)), ip);
+    return this.saveCfg(user, brandId, "email", JSON.parse(JSON.stringify(value)), ip, { destinationChanged: smtpMoved });
   }
   putPush(user: SessionUser, brandId: string, b: z.infer<typeof pushConfigSchema>, ip?: string) {
     return this.saveCfg(user, brandId, "push", b, ip);
@@ -298,12 +307,17 @@ export class ChannelsService {
       await this.brands.getBrand(tx, brandId, user);
       return this.loadCfg(tx, brandId);
     })).sms;
-    const value = this.sms.buildConfig(b, cur);
-    return this.saveCfg(user, brandId, "sms", JSON.parse(JSON.stringify({ ...value, provider: b.provider })), ip);
+    const { next: value, destinationChanged } = this.sms.buildConfig(b, cur, user);
+    return this.saveCfg(user, brandId, "sms", JSON.parse(JSON.stringify({ ...value, provider: b.provider })), ip, { destinationChanged });
   }
 
   /** SMS de teste com a configuracao da casa (custa uma mensagem na conta do dono). */
   async sendSmsTest(user: SessionUser, brandId: string, b: { to: string; text: string }) {
+    // V15-15: o teste custa mensagem na conta do dono e o destinatario e livre: teto por hora (Redis) por casa e por usuario.
+    const cap = Number(process.env.SMS_TEST_PER_HOUR ?? 10);
+    if ((await sharedHit(`smstest:b:${brandId}`, 3600)) > cap || (await sharedHit(`smstest:u:${user.id}`, 3600)) > Math.max(3, Math.floor(cap / 2))) {
+      throw new ApiException(429, "sms_test_rate_limited", "limite de SMS de teste por hora atingido");
+    }
     const cfg = await this.db.withTenant(user.tenantId, async (tx) => {
       await this.brands.getBrand(tx, brandId, user);
       return (await this.loadCfg(tx, brandId)).sms;

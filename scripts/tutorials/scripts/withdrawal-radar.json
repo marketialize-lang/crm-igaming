@@ -1,0 +1,135 @@
+{
+ "id": "withdrawal-radar",
+ "scenes": [
+  {
+   "kind": "title"
+  },
+  {
+   "kind": "screen",
+   "route": "/withdrawal-radar",
+   "actions": [
+    {
+     "wait": 800
+    }
+   ],
+   "highlight": "[data-tour=payout-rule]",
+   "narration": {
+    "pt-BR": "Saque que não sai porque o canal ficou sem saldo derruba a confiança e o redepósito. O radar prevê quando o saldo acaba. Ele só avisa: nunca segura nem atrasa saques.",
+    "en": "A withdrawal that fails because a channel ran out of balance hurts trust and redeposits. The radar forecasts when balance runs out. It only warns: it never holds or delays withdrawals.",
+    "zh-CN": "因通道余额不足而无法提款,会伤害会员信任和复充。雷达预测余额何时耗尽。它只提醒:绝不扣留或延迟提款。",
+    "es": "Un retiro que no sale porque el canal quedó sin saldo daña la confianza y el redepósito. El radar prevé cuándo se acaba el saldo. Solo avisa: nunca retiene ni retrasa retiros."
+   }
+  },
+  {
+   "kind": "screen",
+   "route": "/withdrawal-radar",
+   "actions": [
+    {
+     "wait": 800
+    }
+   ],
+   "highlight": "[data-tour=payout-new]",
+   "narration": {
+    "pt-BR": "Crie os canais da casa, como PIX, e-wallet ou USDT. Em cada um, liste os métodos como chegam nos eventos de saque e defina o piso de alerta.",
+    "en": "Create your brand's channels, such as PIX, e-wallet or USDT. In each one, list the methods as they arrive in withdrawal events and set the alert floor.",
+    "zh-CN": "创建站点的通道,例如 PIX、电子钱包或 USDT。为每个通道列出提款事件中的支付方式,并设置预警下限。",
+    "es": "Cree los canales de la casa, como PIX, e-wallet o USDT. En cada uno, liste los métodos como llegan en los eventos de retiro y defina el piso de alerta."
+   }
+  },
+  {
+   "kind": "screen",
+   "route": "/withdrawal-radar",
+   "actions": [
+    {
+     "wait": 800
+    }
+   ],
+   "highlight": "[data-tour=payout-cards]",
+   "narration": {
+    "pt-BR": "Cada card mostra a hora prevista de zerar, no caso esperado e no pior caso, a saída das próximas horas e a recarga sugerida.",
+    "en": "Each card shows the forecast time to run out, in the expected and worst case, the outflow for the coming hours and the suggested top-up.",
+    "zh-CN": "每张卡片显示预计耗尽时间(预期和最坏情况)、未来数小时的出款量以及建议充值金额。",
+    "es": "Cada tarjeta muestra la hora prevista de agotarse, en el caso esperado y en el peor, la salida de las próximas horas y la recarga sugerida."
+   }
+  },
+  {
+   "kind": "screen",
+   "route": "/withdrawal-radar",
+   "actions": [
+    {
+     "wait": 800
+    }
+   ],
+   "highlight": "[data-tour=payout-topup]",
+   "narration": {
+    "pt-BR": "Assim que recarregar um canal, clique em registrar recarga para o saldo estimado acompanhar. Você evita recarregar de menos ou de mais.",
+    "en": "As soon as you top up a channel, click record top-up so the estimated balance follows. You avoid topping up too little or too much.",
+    "zh-CN": "给通道充值后,立即点击「登记充值」,让估算余额同步更新。这样既不会充得太少,也不会充得过多。",
+    "es": "Apenas recargue un canal, haga clic en registrar recarga para que el saldo estimado acompañe. Evita recargar de menos o de más."
+   }
+  },
+  {
+   "kind": "screen",
+   "route": "/withdrawal-radar",
+   "actions": [
+    {
+     "wait": 800
+    }
+   ],
+   "highlight": "[data-tour=payout-stress]",
+   "narration": {
+    "pt-BR": "Teste cenários de estresse: mais saques numa promoção ou um canal fora do ar redistribuindo para os outros. Prepare-se antes do pico.",
+    "en": "Test stress scenarios: more withdrawals during a promotion, or a channel going down and shifting load to the others. Get ready before the peak.",
+    "zh-CN": "测试压力场景:促销期间提款增加,或某通道故障后流量转到其他通道。在高峰来临前做好准备。",
+    "es": "Pruebe escenarios de estrés: más retiros en una promoción o un canal caído que redistribuye a los otros. Prepárese antes del pico."
+   }
+  },
+  {
+   "kind": "screen",
+   "route": "/withdrawal-radar",
+   "actions": [
+    {
+     "wait": 800
+    }
+   ],
+   "highlight": "[data-tour=payout-settings]",
+   "narration": {
+    "pt-BR": "Nos ajustes do radar, defina a janela do alerta, a janela de recarga e as semanas usadas na média. Com menos de 14 dias de histórico, não há alerta.",
+    "en": "In radar settings, set the alert window, the top-up window and the weeks used in the average. With under 14 days of history there is no alert.",
+    "zh-CN": "在雷达设置中,设定预警窗口、充值窗口和计算平均值所用的周数。历史不足 14 天时不会发出预警。",
+    "es": "En los ajustes del radar, defina la ventana de alerta, la de recarga y las semanas usadas en el promedio. Con menos de 14 días de historial no hay alerta."
+   }
+  },
+  {
+   "kind": "tips",
+   "bullets": {
+    "pt-BR": [
+     "Menos de 14 dias de histórico: sem alerta",
+     "Vários canais no piso? Veja o roteamento sugerido",
+     "Os indicadores descrevem, não provam causa"
+    ],
+    "en": [
+     "Under 14 days of history: no alert",
+     "Several channels at the floor? See the suggested routing",
+     "Indicators describe, they do not prove cause"
+    ],
+    "zh-CN": [
+     "历史不足 14 天:不发预警",
+     "多个通道同时触底?查看建议的分流方案",
+     "指标仅作描述,不能证明因果"
+    ],
+    "es": [
+     "Menos de 14 días de historial: sin alerta",
+     "¿Varios canales en el piso? Vea el enrutamiento sugerido",
+     "Los indicadores describen, no prueban causa"
+    ]
+   },
+   "narration": {
+    "pt-BR": "Abra o radar toda manhã e depois de cada promoção. Pagar saque no prazo protege a confiança do jogador. O radar é uma previsão, não uma garantia, então mantenha uma margem de segurança no saldo.",
+    "en": "Open the radar every morning and after each promotion. Paying withdrawals on time protects player trust. The radar is a forecast, not a guarantee, so keep a safety margin in your balance.",
+    "zh-CN": "每天早上以及每次促销后都打开雷达。按时出款能保护会员的信任。雷达只是预测而非保证,请在余额中保留安全余量。",
+    "es": "Abra el radar cada mañana y después de cada promoción. Pagar los retiros a tiempo protege la confianza del jugador. El radar es un pronóstico, no una garantía, así que mantenga un margen de seguridad en el saldo."
+   }
+  }
+ ]
+}

@@ -2,7 +2,7 @@ import { CanActivate, ExecutionContext, HttpStatus, Injectable } from "@nestjs/c
 import { Reflector } from "@nestjs/core";
 import { AuthService } from "./auth.service.js";
 import { ApiException, forbidden } from "../common/http.js";
-import { IS_PUBLIC, REQUIRED_PERMS, type ApiPermission } from "./permissions.js";
+import { IS_PUBLIC, REQUIRED_PERMS, TENANT_WIDE_PERMS, hasAllBrands, type ApiPermission } from "./permissions.js";
 
 export const SESSION_COOKIE = "crm_session";
 
@@ -37,6 +37,8 @@ export class AuthGuard implements CanActivate {
     }
     const perms = this.reflector.getAllAndOverride<ApiPermission[]>(REQUIRED_PERMS, handlers) ?? [];
     for (const p of perms) if (!(s.user.permissions as ApiPermission[]).includes(p)) throw forbidden(`permissao necessaria: ${p}`);
+    // V15-8: financeiro, folha e RH completo nao tem filtro por casa: administrador limitado a algumas casas nao entra.
+    if (perms.some((p) => TENANT_WIDE_PERMS.includes(p)) && !hasAllBrands(s.user)) throw forbidden("este modulo exige acesso a todas as casas");
     return true;
   }
 }

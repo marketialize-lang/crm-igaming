@@ -139,9 +139,9 @@ describe("configuracao e cifra da chave", () => {
     const g = await api(ctx.url, owner, "/ai/settings");
     assert.ok(!JSON.stringify(g.body).includes("SEGREDO") && !JSON.stringify(g.body).includes(KEY));
     const [row] = await q(`select api_key_enc, key_last4 from ai_settings`);
-    assert.match(row.api_key_enc, /^v1\./);
+    assert.match(row.api_key_enc, /^v[12]\./);
     assert.ok(!row.api_key_enc.includes("SEGREDO"));
-    assert.equal(crypto.decrypt(row.api_key_enc), KEY);
+    assert.equal(crypto.decrypt(row.api_key_enc, `ai_settings.api_key_enc:${ctx.a.tenantId}`), KEY);
     const audit = JSON.stringify(await q(`select details from audit_log where action = 'ai.settings'`));
     assert.ok(!audit.includes("SEGREDO") && audit.includes("wxyz"), "auditoria sem a chave");
     // reenviar sem apiKey mantem a chave

@@ -16,7 +16,8 @@
    "narration": {
     "pt-BR": "Sem conexão, o CRM não recebe cadastro nem depósito. A plataforma da casa envia eventos assinados para o seu servidor, e isso alimenta tudo.",
     "en": "Without a connection, the CRM gets no registrations or deposits. Your platform sends signed events to your server, and that feeds everything.",
-    "zh-CN": "没有接入,CRM 就收不到注册和充值。站点平台把签名事件发到您的服务器,其他功能都靠这些事件。"
+    "zh-CN": "没有接入,CRM 就收不到注册和充值。站点平台把签名事件发到您的服务器,其他功能都靠这些事件。",
+    "es": "Sin conexión, el CRM no recibe registros ni depósitos. La plataforma de la casa envía eventos firmados a su servidor, y eso alimenta todo."
    }
   },
   {
@@ -37,7 +38,8 @@
    "narration": {
     "pt-BR": "Escolha a casa no topo e clique em Nova chave. Dê um nome, por exemplo Plataforma, e limite os IPs se quiser.",
     "en": "Pick the brand at the top and click New key. Give it a name, like Platform, and limit the allowed IPs if you want.",
-    "zh-CN": "在顶部选择站点,点击「新建密钥」。填一个名称,例如「平台」,也可以限制允许的 IP。"
+    "zh-CN": "在顶部选择站点,点击「新建密钥」。填一个名称,例如「平台」,也可以限制允许的 IP。",
+    "es": "Elija la casa arriba y haga clic en Nueva clave. Póngale un nombre, por ejemplo Plataforma, y limite las IP si quiere."
    }
   },
   {
@@ -52,7 +54,8 @@
    "narration": {
     "pt-BR": "Copie a chave pública, o segredo e o endereço do webhook. O segredo aparece uma única vez, então guarde em lugar seguro.",
     "en": "Copy the public key, the secret and the webhook address. The secret is shown only once, so store it somewhere safe.",
-    "zh-CN": "复制公钥、密钥和回调地址。密钥只显示一次,请妥善保存。"
+    "zh-CN": "复制公钥、密钥和回调地址。密钥只显示一次,请妥善保存。",
+    "es": "Copie la clave pública, el secreto y la dirección del webhook. El secreto aparece una sola vez, así que guárdelo en un lugar seguro."
    }
   },
   {
@@ -70,7 +73,8 @@
    "narration": {
     "pt-BR": "Entregue essas três informações e o contrato de eventos ao programador. Você pode enviar um evento de teste daqui.",
     "en": "Hand those three items and the event contract to your developer. You can send a test event from here.",
-    "zh-CN": "把这三项信息和事件契约交给开发人员。您也可以在这里发送一个测试事件。"
+    "zh-CN": "把这三项信息和事件契约交给开发人员。您也可以在这里发送一个测试事件。",
+    "es": "Entregue esos tres datos y el contrato de eventos al programador. Puede enviar un evento de prueba desde aquí."
    }
   },
   {
@@ -88,7 +92,8 @@
    "narration": {
     "pt-BR": "Aqui chegam os eventos. Se algum for recusado, confira o relógio do servidor da plataforma e a assinatura.",
     "en": "Events land here. If any are rejected, check the platform server clock and the signature.",
-    "zh-CN": "事件都会显示在这里。如果被拒绝,请检查平台服务器的时间和签名。"
+    "zh-CN": "事件都会显示在这里。如果被拒绝,请检查平台服务器的时间和签名。",
+    "es": "Aquí llegan los eventos. Si alguno es rechazado, revise el reloj del servidor de la plataforma y la firma."
    }
   },
   {
@@ -106,7 +111,8 @@
    "narration": {
     "pt-BR": "Na lista de chaves você vê quais estão ativas e pode revogar uma sem afetar as outras. Por isso, uma chave por sistema.",
     "en": "In the key list you see which ones are active and can revoke one without affecting the others. That is why you use one key per system.",
-    "zh-CN": "在密钥列表里能看到哪些密钥有效,并可以只撤销其中一个,不影响其他。所以每个系统都建议单独一个密钥。"
+    "zh-CN": "在密钥列表里能看到哪些密钥有效,并可以只撤销其中一个,不影响其他。所以每个系统都建议单独一个密钥。",
+    "es": "En la lista de claves ve cuáles están activas y puede revocar una sin afectar a las otras. Por eso, una clave por sistema."
    }
   },
   {
@@ -126,12 +132,18 @@
      "每个系统一个密钥,泄露只需撤销该密钥",
      "同一个 event_id 只接收一次",
      "被拒绝?检查时间和签名"
+    ],
+    "es": [
+     "Una clave por sistema; si se filtra, revoque solo esa",
+     "El mismo event_id se acepta una sola vez",
+     "¿Rechazados? Revise reloj y firma"
     ]
    },
    "narration": {
     "pt-BR": "Gere uma chave por sistema. Evento repetido não duplica, porque cada identificador entra uma vez só. Quando o primeiro evento chegar, o indicador ao vivo confirma que está tudo certo.",
     "en": "Create one key per system. A repeated event does not duplicate, because each identifier is accepted once. When the first event arrives, the live indicator confirms everything is working.",
-    "zh-CN": "每个系统用一个密钥。重复的事件不会重复入库,因为同一个事件编号只接收一次。第一个事件到达后,实时指示灯会确认接入成功。"
+    "zh-CN": "每个系统用一个密钥。重复的事件不会重复入库,因为同一个事件编号只接收一次。第一个事件到达后,实时指示灯会确认接入成功。",
+    "es": "Genere una clave por sistema. Un evento repetido no se duplica, porque cada identificador entra una sola vez. Cuando llegue el primer evento, el indicador en vivo confirma que todo está bien."
    }
   }
  ]

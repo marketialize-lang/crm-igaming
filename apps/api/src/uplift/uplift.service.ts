@@ -5,7 +5,7 @@ import type { SessionUser } from "@crm/shared";
 import { arr, DbService, one, rows, type Row, type Tx } from "../db/db.service.js";
 import { AuditService } from "../audit/audit.service.js";
 import { allowedBrand } from "../auth/permissions.js";
-import { ApiException, badRequest, iso, notFound } from "../common/http.js";
+import { ApiException, badRequest, forbidden, iso, notFound } from "../common/http.js";
 import { now as clockNow } from "../common/clock.js";
 import {
   armStats, bandOf, classifySegment, decileCuts, proofState, sequentialCI, shouldAutoPause, thompsonAllocate, winsorizeArms,
@@ -401,8 +401,14 @@ export class UpliftService {
     valueBand: z.enum(["baixo", "medio", "alto"]).nullable().optional(), country: z.string().max(3).nullable().optional(), active: z.boolean().optional(),
   });
   static get ruleSchema() { return UpliftService.ruleBody; }
+  /** V15-8/V15-19: regra de casa exige acesso a ela e que a casa exista no tenant (RLS); regra global exige acesso a todas as casas. */
+  private async checkRuleBrand(tx: Tx, user: SessionUser, brandId: string | null | undefined) {
+    if (!brandId) { if (user.brandIds !== "all") throw forbidden("regra global exige acesso a todas as casas"); return; }
+    if (!allowedBrand(user, brandId) || !(await one(tx, sql`select 1 from brands where id = ${brandId}`))) throw notFound("casa");
+  }
   async createRule(user: SessionUser, b: z.infer<typeof UpliftService.ruleBody>, ip?: string) {
     return this.db.withTenant(user.tenantId, async (tx) => {
+      await this.checkRuleBrand(tx, user, b.brandId);
       const r = await one(tx, sql`
         insert into bonus_suppression_rules (tenant_id, brand_id, temperature, value_band, country, source, active, created_by)
         values (${user.tenantId}, ${b.brandId ?? null}, ${b.temperature ?? null}, ${b.valueBand ?? null}, ${b.country?.toUpperCase() ?? null}, 'manual', ${b.active ?? true}, ${user.id}) returning *`);
@@ -416,6 +422,8 @@ export class UpliftService {
     return this.db.withTenant(user.tenantId, async (tx) => {
       const c = await one(tx, sql`select * from bonus_suppression_rules where id = ${id}`);
       if (!c) throw notFound("regra");
+      await this.checkRuleBrand(tx, user, c.brand_id);
+      if (b.brandId !== undefined) await this.checkRuleBrand(tx, user, b.brandId);
       const m = { brand: b.brandId !== undefined ? b.brandId : c.brand_id, temp: b.temperature !== undefined ? b.temperature : c.temperature, band: b.valueBand !== undefined ? b.valueBand : c.value_band, country: b.country !== undefined ? b.country?.toUpperCase() ?? null : c.country, active: b.active ?? c.active };
       const r = await one(tx, sql`update bonus_suppression_rules set brand_id = ${m.brand}, temperature = ${m.temp}, value_band = ${m.band}, country = ${m.country}, active = ${m.active}, reverted_at = ${m.active ? null : sql`coalesce(reverted_at, now())`} where id = ${id} returning *`);
       await this.audit.log(tx, user.tenantId, user, "uplift.rule.update", { type: "bonus_suppression_rules", id }, b, ip);

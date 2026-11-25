@@ -12,8 +12,8 @@ import { Field, Pill } from "@/components/p2";
 import { SupportModal } from "@/components/support";
 import { cn } from "@/lib/cn";
 
-export const AI_LOCALES: AiLocale[] = ["pt-BR", "en", "zh-CN"];
-const LABEL: Record<AiLocale, string> = { "pt-BR": "PT", en: "EN", "zh-CN": "中文" };
+export const AI_LOCALES: AiLocale[] = ["pt-BR", "en", "zh-CN", "es"];
+const LABEL: Record<AiLocale, string> = { "pt-BR": "PT", en: "EN", "zh-CN": "中文", es: "ES" };
 
 export function useAiStatus() {
   return useQuery({ queryKey: ["ai-status"], queryFn: aiApi.status, staleTime: 60_000, retry: false });

@@ -1,13 +1,14 @@
 import { Injectable } from "@nestjs/common";
 import { sql } from "drizzle-orm";
-import { randomBytes, randomInt, scryptSync, timingSafeEqual } from "node:crypto";
+import { createHash, randomBytes, randomInt, scryptSync, timingSafeEqual } from "node:crypto";
+import { sharedHit } from "../common/shared-counter.js";
 import { z } from "zod";
 import type { SessionUser } from "@crm/shared";
 import { DbService, arr, one, rows, type Tx } from "../db/db.service.js";
 import { AuditService } from "../audit/audit.service.js";
 import { CryptoService } from "../common/crypto.service.js";
 import { ApiException, badRequest, forbidden, notFound } from "../common/http.js";
-import { can } from "../auth/permissions.js";
+import { can, hasAllBrands } from "../auth/permissions.js";
 import { now } from "../common/clock.js";
 import {
   DEFAULT_HR_CONFIG, analyzeDays, addDays, effectivePunches, localDay, periodBounds, summarize, validTz,
@@ -18,6 +19,7 @@ export const DISCLAIMER = {
   "pt-BR": "Regras configuráveis; confirme com seu contador. O sistema não embute lei trabalhista de nenhum país.",
   en: "Configurable rules; confirm with your accountant. The system embeds no country's labor law.",
   "zh-CN": "规则可自行配置;请与您的会计师确认。系统不内置任何国家的劳动法规。",
+  es: "Reglas configurables; confirme con su contador. El sistema no incorpora la legislación laboral de ningún país.",
 } as const;
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
@@ -32,6 +34,7 @@ export const configSchema = z.object({
   autoDeductMinBreak: z.boolean(), maxSessionHours: num(1, 48), overtimeMode: z.enum(["pay", "bank"]), overtimeMultiplier: num(0, 10),
   nightStart: z.string().regex(HHMM), nightEnd: z.string().regex(HHMM), nightPct: num(0, 500),
   absenceDeductPct: num(0, 100), lateDeductPct: num(0, 100), monthDivisorDays: num(1, 31), monthlyHours: num(1, 744), dailyHours: num(1, 24),
+  adjustMaxBackDays: num(0, 3650),
 }).partial().strict();
 
 export const employeeSchema = z.object({
@@ -78,6 +81,11 @@ export function hashPin(pin: string): string {
   const salt = randomBytes(16);
   return salt.toString("hex") + ":" + scryptSync(pin, salt, 32).toString("hex");
 }
+/** Hash de mentira (PIN aleatorio): faz o scrypt rodar mesmo quando a matricula nao existe (V15-12). */
+const DUMMY_PIN_HASH = hashPin(randomBytes(8).toString("hex"));
+/** Serializacao com chaves ordenadas (o jsonb do banco reordena as chaves). */
+const stable = (v: unknown): string => JSON.stringify(v, (_k, x) => (x && typeof x === "object" && !Array.isArray(x) ? Object.fromEntries(Object.entries(x as Record<string, unknown>).sort(([a], [b]) => a.localeCompare(b))) : x));
+const nextMonth = (m: string): string => { const [y, mo] = m.split("-").map(Number); return mo === 12 ? `${y! + 1}-01` : `${y}-${String(mo! + 1).padStart(2, "0")}`; };
 export function checkPin(pin: string, stored: string | null): boolean {
   if (!stored) return false;
   const [s, h] = stored.split(":");
@@ -99,8 +107,10 @@ export class HrService {
   constructor(private readonly db: DbService, private readonly audit: AuditService, private readonly crypto: CryptoService) {}
 
   // ------------------------------------------------------------------ acesso
+  /** V15-8: RH completo (salario, folha, documentos) so para quem enxerga TODAS as casas; administrador limitado a casas cai no nivel de equipe (so as suas casas). */
+  isManage(user: SessionUser): boolean { return can(user, "hr.manage") && hasAllBrands(user); }
   levelOf(user: SessionUser): "manage" | "team" | null {
-    return can(user, "hr.manage") ? "manage" : can(user, "hr.team") ? "team" : null;
+    return this.isManage(user) ? "manage" : can(user, "hr.team") ? "team" : null;
   }
   requireStaff(user: SessionUser): "manage" | "team" {
     const l = this.levelOf(user);
@@ -108,7 +118,7 @@ export class HrService {
     return l;
   }
   requireManage(user: SessionUser): void {
-    if (!can(user, "hr.manage")) throw forbidden("permissao necessaria: hr.manage");
+    if (!this.isManage(user)) throw forbidden("permissao necessaria: hr.manage (todas as casas)");
   }
   private inScope(user: SessionUser, e: any): boolean {
     if (user.brandIds === "all") return true;
@@ -253,7 +263,7 @@ export class HrService {
   }
   async setPin(user: SessionUser, id: string, pin: string | undefined, ip?: string) {
     this.requireManage(user);
-    if (pin !== undefined && !/^\d{4,8}$/.test(pin)) throw badRequest("PIN deve ter de 4 a 8 digitos");
+    if (pin !== undefined && !/^\d{6,8}$/.test(pin)) throw badRequest("PIN deve ter de 6 a 8 digitos");
     return this.db.withTenant(user.tenantId, async (tx) => {
       await this.access(tx, user, id);
       const p = pin ?? String(randomInt(0, 1_000_000)).padStart(6, "0");
@@ -273,6 +283,14 @@ export class HrService {
     this.requireStaff(user);
     if (new Set(b.days.map((d) => d.dow)).size !== b.days.length) throw badRequest("dia da semana repetido na escala");
     return this.db.withTenant(user.tenantId, async (tx) => {
+      // V15-6: escala usada por funcionario com folha fechada nao muda no lugar (o espelho recalcula ao vivo): crie outra escala e vincule.
+      if (id && UUID.test(id)) {
+        const cur = await one(tx, sql`select days from hr_schedules where id = ${id}`);
+        if (cur && stable(cur.days) !== stable(b.days) &&
+          await one(tx, sql`select 1 from hr_payroll_lines l join hr_payrolls p on p.id = l.payroll_id join hr_employees e on e.id = l.employee_id where p.status = 'closed' and e.schedule_id = ${id} limit 1`)) {
+          throw new ApiException(409, "period_closed", "escala usada em folha fechada: crie uma nova escala e vincule aos funcionarios (ou reabra a folha)");
+        }
+      }
       const r = id
         ? await one(tx, sql`update hr_schedules set name = ${b.name}, days = ${JSON.stringify(b.days)}::jsonb, active = ${b.active} where id = ${id} returning *`)
         : await one(tx, sql`insert into hr_schedules (tenant_id, name, days, active) values (${user.tenantId}, ${b.name}, ${JSON.stringify(b.days)}::jsonb, ${b.active}) returning *`);
@@ -298,10 +316,22 @@ export class HrService {
       return { items: r.map((o) => ({ id: o.id, employeeId: o.employee_id, employeeName: o.employee_name, kind: o.kind, from: String(o.from_date).slice(0, 10), to: String(o.to_date).slice(0, 10), paid: o.paid, note: o.note })) };
     });
   }
+  /** V15-6: competencias (YYYY-MM) tocadas por um intervalo que ja estao fechadas. */
+  private async closedMonthIn(tx: Tx, from: string, to: string): Promise<boolean> {
+    const months: string[] = [];
+    for (let m = from.slice(0, 7); m <= to.slice(0, 7) && months.length < 600; m = nextMonth(m)) months.push(m);
+    return !!(await one(tx, sql`select 1 from hr_payrolls where status = 'closed' and period = any(${arr(months)}::text[])`));
+  }
+  /** V15-7: quem tem so hr.team nao mexe no proprio vinculo (ponto, ocorrencia). */
+  private noSelfEdit(user: SessionUser, emp: any): void {
+    if (emp.user_id === user.id && !this.isManage(user)) throw forbidden("segregacao: voce nao pode alterar o proprio ponto/ocorrencias; peca a outro gestor ou ao RH");
+  }
   async addOccurrence(user: SessionUser, b: z.infer<typeof occurrenceSchema>, ip?: string) {
     this.requireStaff(user);
     return this.db.withTenant(user.tenantId, async (tx) => {
-      await this.access(tx, user, b.employeeId);
+      const { emp } = await this.access(tx, user, b.employeeId);
+      this.noSelfEdit(user, emp);
+      if (await this.closedMonthIn(tx, b.from, b.to)) throw new ApiException(409, "period_closed", "competencia fechada: reabra a folha para lancar ocorrencia");
       const r = (await one(tx, sql`insert into hr_occurrences (tenant_id, employee_id, kind, from_date, to_date, paid, note, created_by)
         values (${user.tenantId}, ${b.employeeId}, ${b.kind}, ${b.from}, ${b.to}, ${b.paid}, ${b.note ?? null}, ${user.id}) returning id`))!;
       await this.audit.log(tx, user.tenantId, user, "hr.occurrence_add", { type: "hr_employee", id: b.employeeId }, { kind: b.kind, from: b.from, to: b.to, paid: b.paid }, ip);
@@ -313,7 +343,9 @@ export class HrService {
     return this.db.withTenant(user.tenantId, async (tx) => {
       const o = UUID.test(id) ? await one(tx, sql`select * from hr_occurrences where id = ${id}`) : null;
       if (!o) throw notFound("ocorrencia");
-      await this.access(tx, user, o.employee_id);
+      const { emp } = await this.access(tx, user, o.employee_id);
+      this.noSelfEdit(user, emp);
+      if (await this.closedMonthIn(tx, String(o.from_date).slice(0, 10), String(o.to_date).slice(0, 10))) throw new ApiException(409, "period_closed", "competencia fechada: reabra a folha para remover a ocorrencia");
       await tx.execute(sql`delete from hr_occurrences where id = ${id}`);
       await this.audit.log(tx, user.tenantId, user, "hr.occurrence_remove", { type: "hr_employee", id: o.employee_id }, { kind: o.kind, from: String(o.from_date).slice(0, 10), to: String(o.to_date).slice(0, 10) }, ip);
       return { ok: true };
@@ -383,11 +415,15 @@ export class HrService {
   async publicPunch(b: z.infer<typeof publicPunchSchema>, ip?: string, device?: string) {
     const t = (await this.db.rawRows(sql`select hr_tenant_by_punch_key(${b.key}) as t`))[0]?.t as string | null | undefined;
     const bad = () => new ApiException(401, "invalid_credentials", "matricula ou PIN invalidos");
-    if (!t) throw bad();
+    // V15-12: limite por chave+matricula (Redis; vale com varios processos), igual exista ou nao a matricula.
+    const rl = createHash("sha256").update(`${b.key}|${b.code.toLowerCase()}`).digest("hex").slice(0, 32);
+    if ((await sharedHit(`punch:${rl}`, 900)) > 30) throw new ApiException(429, "too_many_attempts", "muitas tentativas; aguarde alguns minutos");
+    if (!t) { checkPin(b.pin, DUMMY_PIN_HASH); throw bad(); }
     return this.db.withTenant(t, async (tx) => {
       const emp = await one(tx, sql`select * from hr_employees where lower(code) = lower(${b.code})`);
-      if (!emp || !emp.pin_hash) throw bad();
-      if (emp.pin_locked_until && new Date(emp.pin_locked_until) > now()) throw new ApiException(429, "pin_locked", "PIN bloqueado temporariamente");
+      // resposta e custo (scrypt) iguais para matricula inexistente, sem PIN ou bloqueada: nao ha oraculo de existencia
+      if (!emp || !emp.pin_hash) { checkPin(b.pin, DUMMY_PIN_HASH); throw bad(); }
+      if (emp.pin_locked_until && new Date(emp.pin_locked_until) > now()) { checkPin(b.pin, DUMMY_PIN_HASH); throw bad(); }
       if (!checkPin(b.pin, emp.pin_hash)) {
         await tx.execute(sql`update hr_employees set pin_failed = pin_failed + 1, pin_locked_until = case when pin_failed + 1 >= 5 then now() + interval '15 minutes' else pin_locked_until end where id = ${emp.id}`);
         // a transacao precisa confirmar o contador: devolvemos o erro depois do commit
@@ -426,6 +462,7 @@ export class HrService {
     this.requireStaff(user);
     return this.db.withTenant(user.tenantId, async (tx) => {
       const { emp } = await this.access(tx, user, employeeId);
+      this.noSelfEdit(user, emp); // V15-7
       if (b.action === "add") {
         if (!b.newAt || !b.newKind) throw badRequest("add exige newAt e newKind");
       } else {
@@ -435,6 +472,14 @@ export class HrService {
         if (b.action === "edit" && !b.newAt && !b.newKind) throw badRequest("edit exige newAt ou newKind");
       }
       if (b.newAt && new Date(b.newAt).getTime() > now().getTime() + 5 * 60_000) throw badRequest("horario no futuro");
+      // V15-7: limite de retroatividade (so hr.manage passa dele).
+      if (!this.isManage(user)) {
+        const maxBack = (await this.settings(tx, user.tenantId)).cfg.adjustMaxBackDays;
+        const refs: number[] = [];
+        if (b.newAt) refs.push(new Date(b.newAt).getTime());
+        if (b.punchId) { const p = await one(tx, sql`select at from hr_punches where id = ${b.punchId}`); if (p) refs.push(new Date(p.at).getTime()); }
+        if (refs.some((t) => now().getTime() - t > maxBack * 86_400_000)) throw new ApiException(403, "retroactive_limit", `ajuste retroativo alem de ${maxBack} dias exige RH (hr.manage)`);
+      }
       if (await this.periodClosed(tx, b.newAt ? localDay(new Date(b.newAt), emp.timezone) : null, emp, b.punchId)) throw new ApiException(409, "period_closed", "competencia fechada: reabra a folha para ajustar");
       const r = (await one(tx, sql`insert into hr_punch_adjustments (tenant_id, employee_id, punch_id, action, new_at, new_kind, reason, by_user, by_name)
         values (${user.tenantId}, ${employeeId}, ${b.punchId ?? null}, ${b.action}, ${b.newAt ?? null}, ${b.newKind ?? null}, ${b.reason}, ${user.id}, ${user.name}) returning id`))!;

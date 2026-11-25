@@ -17,6 +17,7 @@ export interface HrConfig {
   minBreakMin: number;               // intervalo minimo
   breakRequiredAfterMin: number;     // jornada a partir da qual o intervalo minimo vale
   autoDeductMinBreak: boolean;       // descontar o que faltou do intervalo minimo
+  adjustMaxBackDays: number;         // V15-7: ajuste de ponto por gestor (hr.team) so ate N dias para tras
   maxSessionHours: number;           // turno aberto alem disso = incompleto (esqueceu de bater a saida)
   overtimeMode: "pay" | "bank";      // extras pagas na folha ou para o banco de horas
   overtimeMultiplier: number;        // multiplicador das extras (1.5 = +50%)
@@ -32,7 +33,7 @@ export interface HrConfig {
 export const DEFAULT_HR_CONFIG: HrConfig = {
   lateToleranceMin: 10, overtimeToleranceMin: 10, minBreakMin: 0, breakRequiredAfterMin: 360, autoDeductMinBreak: false, maxSessionHours: 20,
   overtimeMode: "pay", overtimeMultiplier: 1, nightStart: "22:00", nightEnd: "05:00", nightPct: 0,
-  absenceDeductPct: 100, lateDeductPct: 100, monthDivisorDays: 30, monthlyHours: 220, dailyHours: 8,
+  absenceDeductPct: 100, lateDeductPct: 100, monthDivisorDays: 30, monthlyHours: 220, dailyHours: 8, adjustMaxBackDays: 45,
 };
 
 // ------------------------------------------------------------------ fusos

@@ -1,0 +1,119 @@
+{
+ "id": "profit-proof",
+ "scenes": [
+  {
+   "kind": "title"
+  },
+  {
+   "kind": "screen",
+   "route": "/profit-proof",
+   "actions": [
+    {
+     "wait": 800
+    }
+   ],
+   "highlight": "[data-tour=proof-cards]",
+   "narration": {
+    "pt-BR": "Bônus que só parece lucrativo custa caro. A Prova de lucro compara quem recebeu a automação com um grupo de controle sorteado e mostra o lucro incremental real.",
+    "en": "A bonus that only looks profitable is expensive. Profit proof compares players who got the automation with a randomly drawn control group and shows the real incremental profit.",
+    "zh-CN": "只是看起来赚钱的红利代价很高。利润验证把收到自动化的会员与随机抽取的对照组比较,显示真实的增量利润。",
+    "es": "Un bono que solo parece rentable sale caro. La Prueba de ganancia compara a quienes recibieron la automatización con un grupo de control sorteado y muestra la ganancia incremental real."
+   }
+  },
+  {
+   "kind": "screen",
+   "route": "/profit-proof",
+   "actions": [
+    {
+     "wait": 800
+    }
+   ],
+   "highlight": "[data-tour=proof-settings]",
+   "narration": {
+    "pt-BR": "Defina o controle global, o controle por automação e o orçamento mensal de bônus. O grupo de controle fica sem bônus para servir de comparação honesta.",
+    "en": "Set the global control, the per-automation control and the monthly bonus budget. The control group gets no bonus so the comparison is honest.",
+    "zh-CN": "设置全局对照、每个自动化的对照比例和每月红利预算。对照组不发红利,保证比较公平。",
+    "es": "Defina el control global, el control por automatización y el presupuesto mensual de bonos. El grupo de control no recibe bono, para una comparación honesta."
+   }
+  },
+  {
+   "kind": "screen",
+   "route": "/profit-proof",
+   "actions": [
+    {
+     "wait": 800
+    }
+   ],
+   "highlight": "[data-tour=proof-variants]",
+   "narration": {
+    "pt-BR": "Cada automação mostra um estado: aprendendo, provado lucro, sem prova ou prejuízo provado. Com variantes de oferta, o piloto realoca o tráfego todo dia.",
+    "en": "Each automation shows a state: learning, profit proven, no proof or loss proven. With offer variants, the pilot reallocates traffic every day.",
+    "zh-CN": "每个自动化都有状态:学习中、已证明盈利、无证据或已证明亏损。若有多个优惠版本,系统每天自动调整流量分配。",
+    "es": "Cada automatización muestra un estado: aprendiendo, ganancia probada, sin prueba o pérdida probada. Con variantes de oferta, el piloto reasigna el tráfico cada día."
+   }
+  },
+  {
+   "kind": "screen",
+   "route": "/profit-proof",
+   "actions": [
+    {
+     "wait": 800
+    }
+   ],
+   "highlight": "[data-tour=proof-log]",
+   "narration": {
+    "pt-BR": "Se a automação der prejuízo provado e a amostra for suficiente, o piloto a pausa sozinho e avisa você. No registro, use Desfazer para reativar.",
+    "en": "If an automation shows proven loss with enough sample, the pilot pauses it and notifies you. In the log, use Undo to reactivate it.",
+    "zh-CN": "若某自动化被证明亏损且样本足够,系统会自动暂停并通知您。在记录中点击「撤销」即可重新启用。",
+    "es": "Si una automatización da pérdida probada con muestra suficiente, el piloto la pausa solo y le avisa. En el registro, use Deshacer para reactivarla."
+   }
+  },
+  {
+   "kind": "screen",
+   "route": "/profit-proof",
+   "actions": [
+    {
+     "wait": 800
+    }
+   ],
+   "highlight": "[data-tour=proof-copy]",
+   "narration": {
+    "pt-BR": "Quando uma automação estiver provada, leve para outras casas. Veja a prévia e crie rascunhos: cada cópia mede de novo, com o próprio grupo de controle.",
+    "en": "Once an automation is proven, bring it to other brands. Check the preview and create drafts: each copy measures again with its own control group.",
+    "zh-CN": "当某个自动化已被证明盈利,可以复制到其他站点。查看预览并创建草稿:每个副本都会用自己的对照组重新验证。",
+    "es": "Cuando una automatización esté probada, llévela a otras casas. Vea la vista previa y cree borradores: cada copia mide de nuevo con su propio grupo de control."
+   }
+  },
+  {
+   "kind": "tips",
+   "bullets": {
+    "pt-BR": [
+     "O grupo de controle global nunca recebe bônus",
+     "Jogo responsável bloqueia autoexcluídos e risco de dano",
+     "Depois de Desfazer, a pausa não repete por 14 dias"
+    ],
+    "en": [
+     "The global control group never gets a bonus",
+     "Responsible gaming blocks self-excluded and harm-risk players",
+     "After Undo, the same pause does not repeat for 14 days"
+    ],
+    "zh-CN": [
+     "全局对照组永远不会收到红利",
+     "负责任博彩规则会先排除自我排除和有伤害风险的会员",
+     "撤销后,14 天内不会再次暂停同一自动化"
+    ],
+    "es": [
+     "El grupo de control global nunca recibe bono",
+     "Juego responsable bloquea autoexcluidos y riesgo de daño",
+     "Tras Deshacer, la misma pausa no se repite por 14 días"
+    ]
+   },
+   "narration": {
+    "pt-BR": "Confie na prova, não na intuição. Olhe esta tela toda semana e deixe o piloto pausar o que dá prejuízo. Antes de qualquer modelo, o jogo responsável bloqueia autoexcluídos e risco de dano. Resultados passados não garantem lucro futuro.",
+    "en": "Trust the proof, not the gut. Check this screen every week and let the pilot pause what loses money. Before any model, responsible gaming blocks self-excluded and harm-risk players. Past results do not guarantee future profit.",
+    "zh-CN": "请相信验证结果,而不是直觉。每周查看一次,让系统暂停亏损的自动化。任何模型之前,负责任博彩规则会先排除自我排除和有伤害风险的会员。过去的结果不保证未来的利润。",
+    "es": "Confíe en la prueba, no en la intuición. Mire esta pantalla cada semana y deje que el piloto pause lo que da pérdida. Antes de cualquier modelo, el juego responsable bloquea autoexcluidos y riesgo de daño. Los resultados pasados no garantizan ganancias futuras."
+   }
+  }
+ ]
+}

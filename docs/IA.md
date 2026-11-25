@@ -25,3 +25,9 @@ Menu: **Configurações > IA**.
 
 ## Suporte do vendedor
 Definido na instalação (`SUPPORT_WHATSAPP`, `SUPPORT_TELEGRAM`, `SUPPORT_EMAIL` ou `install.sh --support-whatsapp ...`) e editável pelo administrador. Aparece como "Falar com o suporte" no menu.
+
+## Segurança (V1.5)
+- **Destino e chave:** trocar a base URL / provedor com a chave guardada exige **dono ou admin** e reenviar a chave (ou apagá-la). A troca fica na auditoria (`ai.settings`, `destinationChanged`). Vale também para SMS (apiBase/URL/cabeçalhos), SMTP próprio e o token do serviço de voz.
+- **Rede de saída:** o nome é resolvido uma vez, o IP é validado e a conexão usa esse IP (sem janela de rebinding de DNS); portas 443/8443; redirects nunca são seguidos.
+- **Dados enviados ao provedor:** a IA recebe jogadores como pseudônimos (`J-xxxxxx`). Em texto livre (pergunta, tradução, redator) são removidos e-mail, telefone, CPF/CNPJ, cartão, IBAN e UUID (chave PIX aleatória). **Nome, endereço e chave PIX em texto livre não são detectados**: oriente a equipe a não colá-los.
+- **Rótulos externos** (origem/UTM, nome de campanha) são tratados como dado não confiável; se algo suspeito é removido, nenhuma ação do gerente do dia sai sem aprovação, mesmo no piloto. Texto escrito pela IA nunca leva link, e-mail ou telefone. O gerente do dia exige quem escreve para jogadores (`players.write`); há teto por usuário/hora (`AI_USER_HOURLY_CALLS`, padrão 120).

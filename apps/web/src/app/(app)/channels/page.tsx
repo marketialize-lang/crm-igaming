@@ -198,7 +198,7 @@ function EmailConfigCard({ brandId, cfg }: { brandId: string; cfg: ChannelsConfi
 // ---------------------------------------------------------------- e-mail: modelos
 const SAMPLE = { nome: "Ana", bonus: "100%", codigo_bonus: "BEMVINDO", jogo_recomendado: "Fortune Tiger (RTP 96.8%)", link: "https://go.example/x7", valor_ultimo_deposito: "R$ 150", dias_sem_depositar: "9", unsubscribe_url: "https://crm.example/e/u/…" };
 type Draft = { id?: string; name: string; active: boolean; content: Record<TemplateLang, { subject: string; html: string; text: string }> };
-const blankDraft = (): Draft => ({ name: "", active: true, content: { "pt-BR": { subject: "", html: "", text: "" }, en: { subject: "", html: "", text: "" }, "zh-CN": { subject: "", html: "", text: "" } } });
+const blankDraft = (): Draft => ({ name: "", active: true, content: { "pt-BR": { subject: "", html: "", text: "" }, en: { subject: "", html: "", text: "" }, "zh-CN": { subject: "", html: "", text: "" }, es: { subject: "", html: "", text: "" } } });
 const fromTemplate = (x: EmailTemplate): Draft => {
   const d = blankDraft();
   d.id = x.id;
@@ -242,7 +242,7 @@ function TemplatesCard({ brandId }: { brandId: string }) {
           <div className="flex gap-1">
             {TEMPLATE_LANGS.map((l) => (
               <span key={l} className={cn("pill", x.content[l] ? "bg-up/15 text-up" : "bg-white/5 text-muted")}>
-                {l === "zh-CN" ? "中文" : l === "pt-BR" ? "PT" : "EN"}
+                {l === "zh-CN" ? "中文" : l === "pt-BR" ? "PT" : l === "es" ? "ES" : "EN"}
               </span>
             ))}
           </div>
@@ -346,7 +346,7 @@ function TemplateModal({ brandId, draft, onClose, onSaved }: { brandId: string; 
           <div className="flex gap-1">
             {TEMPLATE_LANGS.map((l) => (
               <button key={l} type="button" onClick={() => setLang(l)} className={cn("chip py-0.5", lang === l && "border-accent text-white")}>
-                {l === "zh-CN" ? "中文" : l === "pt-BR" ? "PT" : "EN"}
+                {l === "zh-CN" ? "中文" : l === "pt-BR" ? "PT" : l === "es" ? "ES" : "EN"}
                 {filled(l) ? " ✓" : ""}
               </button>
             ))}

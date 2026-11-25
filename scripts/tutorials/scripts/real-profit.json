@@ -1,0 +1,141 @@
+{
+ "id": "real-profit",
+ "scenes": [
+  {
+   "kind": "title"
+  },
+  {
+   "kind": "screen",
+   "route": "/profit",
+   "actions": [
+    {
+     "wait": 800
+    }
+   ],
+   "highlight": "[data-tour=profit-cards]",
+   "narration": {
+    "pt-BR": "O GGR engana. Depois de bônus, royalty, taxas de pagamento, imposto e comissões, muito jogador que parece lucrativo dá prejuízo. Aqui você vê o que sobra de verdade.",
+    "en": "GGR can fool you. After bonuses, royalties, payment fees, tax and commissions, many players who look profitable actually lose you money. Here you see what is really left.",
+    "zh-CN": "公司输赢(GGR)会骗人。扣除红利、版税、支付费用、税费和佣金后,很多看起来赚钱的会员其实在亏。这里显示真正剩下的利润。",
+    "es": "El GGR engaña. Después de bonos, regalías, comisiones de pago, impuestos y comisiones, muchos jugadores que parecen rentables dan pérdida. Aquí ve lo que realmente sobra."
+   }
+  },
+  {
+   "kind": "screen",
+   "route": "/profit",
+   "actions": [
+    {
+     "wait": 800
+    }
+   ],
+   "highlight": "[data-tour=profit-waterfall]",
+   "narration": {
+    "pt-BR": "A cascata mostra o caminho do GGR até o lucro real. Cada degrau é um custo: assim você vê onde o dinheiro escapa.",
+    "en": "The waterfall shows the path from GGR to real profit. Each step is a cost, so you see exactly where money leaks out.",
+    "zh-CN": "瀑布图展示从公司输赢到真实利润的路径。每一级都是一项成本,您能清楚看到钱漏在哪里。",
+    "es": "La cascada muestra el camino del GGR hasta la ganancia real. Cada escalón es un costo: así ve por dónde se escapa el dinero."
+   }
+  },
+  {
+   "kind": "screen",
+   "route": "/profit",
+   "actions": [
+    {
+     "wait": 800
+    },
+    {
+     "click": "[data-tour=profit-toggle] button:nth-child(2)"
+    },
+    {
+     "wait": 900
+    }
+   ],
+   "highlight": "[data-tour=profit-toggle]",
+   "narration": {
+    "pt-BR": "Alterne entre com royalty e sem royalty para ver quanto o royalty pesa no seu resultado. Use também o período e o país nos filtros.",
+    "en": "Switch between with and without royalty to see how much royalty weighs on your result. Also use the period and country filters.",
+    "zh-CN": "在含版税和不含版税之间切换,看看版税对结果的影响。也可以用筛选器选择时间段和国家。",
+    "es": "Alterne entre con regalías y sin regalías para ver cuánto pesan en su resultado. Use también los filtros de período y país."
+   }
+  },
+  {
+   "kind": "screen",
+   "route": "/profit",
+   "actions": [
+    {
+     "wait": 800
+    }
+   ],
+   "highlight": "[data-tour=profit-slider]",
+   "narration": {
+    "pt-BR": "O controle deslizante simula mover uma parte dos jogadores para jogos do criador, sem royalty. É só uma estimativa por mês, não uma promessa de ganho.",
+    "en": "The slider simulates moving a share of players to creator games with no royalty. It is only a monthly estimate, not a promise of gain.",
+    "zh-CN": "滑块可模拟把一部分会员转到免版税的创作者游戏。这只是每月估算,不是收益承诺。",
+    "es": "El control deslizante simula mover a una parte de los jugadores a juegos del creador, sin regalías. Es solo una estimación mensual, no una promesa de ganancia."
+   }
+  },
+  {
+   "kind": "screen",
+   "route": "/profit",
+   "actions": [
+    {
+     "wait": 800
+    }
+   ],
+   "highlight": "[data-tour=profit-losers]",
+   "narration": {
+    "pt-BR": "Na lista de jogadores que dão prejuízo, marque quem quiser e aplique a tag sem bônus. As réguas passam a pular essas pessoas e você para de gastar à toa.",
+    "en": "In the list of players who lose you money, tick the ones you want and apply the no-bonus tag. Flows then skip them and you stop wasting spend.",
+    "zh-CN": "在亏损会员列表中勾选目标并打上「不发红利」标签。自动化流程会跳过这些人,避免白白花钱。",
+    "es": "En la lista de jugadores que dan pérdida, marque a quienes quiera y aplique la etiqueta sin bono. Los flujos los saltan y deja de gastar en vano."
+   }
+  },
+  {
+   "kind": "screen",
+   "route": "/settings?tab=costs",
+   "actions": [
+    {
+     "wait": 800
+    }
+   ],
+   "highlight": "[data-tour=costs-panel]",
+   "narration": {
+    "pt-BR": "Tudo depende de custos corretos. Em Configurações, Custos, confira royalty por provedor, taxas de pagamento e imposto de cada país.",
+    "en": "Everything depends on correct costs. Under Settings, Costs, check royalty per provider, payment fees and each country's tax.",
+    "zh-CN": "一切都取决于成本是否准确。在设置的「成本」中核对各服务商版税、支付费用和各国税率。",
+    "es": "Todo depende de costos correctos. En Configuración, Costos, revise la regalía por proveedor, las comisiones de pago y el impuesto de cada país."
+   }
+  },
+  {
+   "kind": "tips",
+   "bullets": {
+    "pt-BR": [
+     "Confirme os custos antes de confiar no número",
+     "Depois de mudar um custo, aplique ao histórico",
+     "Priorizar um jogo é sempre decisão sua"
+    ],
+    "en": [
+     "Confirm costs before trusting the number",
+     "After changing a cost, apply it to history",
+     "Prioritizing a game is always your decision"
+    ],
+    "zh-CN": [
+     "先确认成本,再相信数字",
+     "修改成本后,请应用到历史数据",
+     "是否主推某个游戏,始终由您决定"
+    ],
+    "es": [
+     "Confirme los costos antes de confiar en el número",
+     "Tras cambiar un costo, aplíquelo al historial",
+     "Priorizar un juego es siempre decisión suya"
+    ]
+   },
+   "narration": {
+    "pt-BR": "Revise esta tela toda semana. Confirme os custos, use a tag sem bônus nos que dão prejuízo e lembre: os números são estimativas, e jogo responsável vem sempre antes de qualquer oferta.",
+    "en": "Review this screen every week. Confirm the costs, tag the loss-making players as no-bonus, and remember: the numbers are estimates, and responsible gaming always comes before any offer.",
+    "zh-CN": "请每周查看一次。先核对成本,给亏损会员打上不发红利标签。记住:这些数字只是估算,任何优惠之前都要先保证负责任博彩。",
+    "es": "Revise esta pantalla cada semana. Confirme los costos, etiquete sin bono a quienes dan pérdida y recuerde: los números son estimaciones, y el juego responsable va siempre antes que cualquier oferta."
+   }
+  }
+ ]
+}

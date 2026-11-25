@@ -1,0 +1,119 @@
+{
+ "id": "pocket-boss",
+ "scenes": [
+  {
+   "kind": "title"
+  },
+  {
+   "kind": "screen",
+   "route": "/settings/pocket",
+   "actions": [
+    {
+     "wait": 800
+    }
+   ],
+   "highlight": "[data-tour=pocket-telegram]",
+   "narration": {
+    "pt-BR": "Acompanhe o negócio mesmo longe do computador. O dono configura o canal: cole o token do bot do Telegram e salve.",
+    "en": "Keep track of the business even away from your computer. The owner sets up the channel: paste the Telegram bot token and save.",
+    "zh-CN": "即使不在电脑前也能掌握业务。由老板配置渠道:粘贴 Telegram 机器人令牌并保存。",
+    "es": "Siga el negocio aunque esté lejos del computador. El dueño configura el canal: pegue el token del bot de Telegram y guarde."
+   }
+  },
+  {
+   "kind": "screen",
+   "route": "/settings/pocket",
+   "actions": [
+    {
+     "wait": 800
+    }
+   ],
+   "highlight": "[data-tour=pocket-whatsapp]",
+   "narration": {
+    "pt-BR": "Se preferir, use o WhatsApp com os dados da sua BM. Fora da janela de 24 horas, só o modelo aprovado é enviado.",
+    "en": "If you prefer, use WhatsApp with your BM details. Outside the 24-hour window, only the approved template is sent.",
+    "zh-CN": "如果愿意,也可以用 WhatsApp 并填入您的 BM 信息。超出 24 小时窗口时,只会发送已批准的模板消息。",
+    "es": "Si prefiere, use WhatsApp con los datos de su BM. Fuera de la ventana de 24 horas, solo se envía la plantilla aprobada."
+   }
+  },
+  {
+   "kind": "screen",
+   "route": "/settings/pocket",
+   "actions": [
+    {
+     "wait": 800
+    }
+   ],
+   "highlight": "[data-tour=pocket-link-code]",
+   "narration": {
+    "pt-BR": "Cada gestor vincula o próprio celular: clique em vincular e envie o código de 6 dígitos ao bot ou ao número.",
+    "en": "Each manager links their own phone: click link and send the 6-digit code to the bot or number.",
+    "zh-CN": "每位经理绑定自己的手机:点击「绑定」,并把 6 位验证码发给机器人或号码。",
+    "es": "Cada gestor vincula su propio celular: haga clic en vincular y envíe el código de 6 dígitos al bot o al número."
+   }
+  },
+  {
+   "kind": "screen",
+   "route": "/settings/pocket",
+   "actions": [
+    {
+     "wait": 800
+    }
+   ],
+   "highlight": "[data-tour=pocket-alerts]",
+   "narration": {
+    "pt-BR": "Escolha o horário do relatório diário, o idioma e quais alertas quer receber. Nada de ruído: só o que importa.",
+    "en": "Choose the time of the daily report, the language and which alerts you want. No noise: only what matters.",
+    "zh-CN": "选择日报的发送时间、语言以及要接收的警报。没有杂音,只推送重要内容。",
+    "es": "Elija el horario del informe diario, el idioma y qué alertas quiere recibir. Sin ruido: solo lo que importa."
+   }
+  },
+  {
+   "kind": "screen",
+   "route": "/settings/pocket",
+   "actions": [
+    {
+     "wait": 800
+    }
+   ],
+   "highlight": "[data-tour=pocket-voice]",
+   "narration": {
+    "pt-BR": "Opcional: ligue um serviço de voz para receber respostas em áudio. No chat, envie hoje, alertas ou fila para consultar.",
+    "en": "Optional: turn on a voice service to get audio replies. In the chat, send today, alerts or queue to check in.",
+    "zh-CN": "可选:开启语音服务以接收语音回复。在聊天中发送「今天」「警报」或「队列」即可查询。",
+    "es": "Opcional: active un servicio de voz para recibir respuestas en audio. En el chat, envíe hoy, alertas o cola para consultar."
+   }
+  },
+  {
+   "kind": "tips",
+   "bullets": {
+    "pt-BR": [
+     "O código de aprovação vale 15 minutos e só uma vez",
+     "As mensagens nunca trazem nome, telefone ou e-mail",
+     "Aprove só o que você entendeu"
+    ],
+    "en": [
+     "The approval code is valid for 15 minutes, once",
+     "Messages never include a player's name, phone or email",
+     "Approve only what you understood"
+    ],
+    "zh-CN": [
+     "批准码 15 分钟内有效,且只能使用一次",
+     "消息中绝不包含会员的姓名、电话或邮箱",
+     "只批准您已理解的操作"
+    ],
+    "es": [
+     "El código de aprobación vale 15 minutos y una sola vez",
+     "Los mensajes nunca traen nombre, teléfono ni correo",
+     "Apruebe solo lo que entendió"
+    ]
+   },
+   "narration": {
+    "pt-BR": "Para agir pelo celular, na fila cada ação vem com um código: aprovar ou recusar. O código vale 15 minutos e só uma vez. Aprove apenas o que entendeu e respeite sempre o jogo responsável.",
+    "en": "To act from your phone, each action in the queue comes with a code: approve or decline. The code is valid for 15 minutes, once. Approve only what you understood and always respect responsible gaming.",
+    "zh-CN": "想用手机操作时,队列中的每项行动都会带一个代码:批准或拒绝。代码 15 分钟内有效,仅限一次。只批准您已理解的操作,并始终遵守负责任博彩。",
+    "es": "Para actuar desde el celular, en la cola cada acción trae un código: aprobar o rechazar. El código vale 15 minutos y una sola vez. Apruebe solo lo que entendió y respete siempre el juego responsable."
+   }
+  }
+ ]
+}

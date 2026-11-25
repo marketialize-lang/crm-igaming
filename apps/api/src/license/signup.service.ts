@@ -78,6 +78,7 @@ export const verifySchema = z.object({ email: z.string().trim().toLowerCase().em
 export const HOSTED_TRIAL_NOTICE = {
   "pt-BR": "No teste hospedado os dados ficam no servidor do fornecedor. Para dados reais de jogadores, recomendamos o teste no seu proprio servidor (licenca de teste instalada la). O teste dura 7 dias; depois o acesso fica somente leitura por mais 7 dias para exportar seus dados e entao tudo e apagado automaticamente.",
   en: "In the hosted trial your data is stored on the vendor's server. For real player data we recommend the trial on your own server (trial license installed there). The trial lasts 7 days; afterwards access is read-only for 7 more days so you can export your data, then everything is deleted automatically.",
+  es: "En la prueba alojada los datos quedan en el servidor del proveedor. Para datos reales de jugadores, recomendamos hacer la prueba en su propio servidor (licencia de prueba instalada allí). La prueba dura 7 días; después el acceso queda en solo lectura por otros 7 días para exportar sus datos y luego se borra todo automáticamente.",
   "zh-CN": "托管试用期间，数据存放在供应商的服务器上。如需使用真实会员数据，建议在您自己的服务器上试用（在本地安装试用许可证）。试用期 7 天；到期后再保留 7 天只读权限供您导出数据，之后全部数据将自动删除。",
 } as const;
 

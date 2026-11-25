@@ -7,7 +7,9 @@ import { DbService, one, rows, type Row, type Tx } from "../../db/db.service.js"
 import { CryptoService } from "../../common/crypto.service.js";
 import { AuditService } from "../../audit/audit.service.js";
 import { BrandsService } from "../../brands/brands.service.js";
-import { ApiException, badRequest } from "../../common/http.js";
+import { ApiException, badRequest, forbidden } from "../../common/http.js";
+import { can } from "../../auth/permissions.js";
+import { sharedFirstSeen } from "../../common/shared-counter.js";
 import { config } from "../../config.js";
 import { SMS_PROVIDERS, SMS_PROVIDER_REGISTRY, type SmsCreds, type SmsProviderId } from "./providers.js";
 import { estimateSms, type SmsRateTable } from "./cost.js";
@@ -119,7 +121,31 @@ export class SmsService {
   }
 
   /** Mescla o que veio com o que ja esta gravado (segredos omitidos sao mantidos; vazio apaga). */
-  buildConfig(b: z.infer<typeof smsConfigSchema>, cur: SmsCfg): SmsCfg {
+  buildConfig(b: z.infer<typeof smsConfigSchema>, cur: SmsCfg, user?: SessionUser): { next: SmsCfg; destinationChanged: boolean } {
+    const next = this.buildConfigRaw(b, cur);
+    // V15-2: trocar o destino (apiBase/url/metodo) com segredo guardado exige dono/admin E reenviar o segredo (ou apaga-lo).
+    const norm = (u: string | undefined, d = "") => (u || d).trim().replace(/\/+$/, "").toLowerCase();
+    let destinationChanged = false;
+    const need = (what: string) => {
+      destinationChanged = true;
+      if (!user || !can(user, "users.manage")) throw forbidden(`so dono/admin troca o destino do SMS (${what}) com credencial guardada`);
+    };
+    if (b.provider === "twilio" && cur.twilio?.authTokenEnc && norm(cur.twilio.apiBase, "https://api.twilio.com") !== norm(next.twilio?.apiBase, "https://api.twilio.com")) {
+      need("Twilio apiBase");
+      if (b.twilio?.authToken === undefined) throw new ApiException(400, "credential_required", "ao trocar a apiBase reenvie o authToken (ou apague o atual)");
+    }
+    if (b.provider === "vonage" && cur.vonage?.apiSecretEnc && norm(cur.vonage.apiBase, "https://rest.nexmo.com") !== norm(next.vonage?.apiBase, "https://rest.nexmo.com")) {
+      need("Vonage apiBase");
+      if (b.vonage?.apiSecret === undefined) throw new ApiException(400, "credential_required", "ao trocar a apiBase reenvie o apiSecret (ou apague o atual)");
+    }
+    if (b.provider === "http" && cur.http?.headersEnc && (norm(cur.http.url) !== norm(next.http?.url) || (cur.http.method ?? "POST") !== next.http?.method)) {
+      need("URL/metodo HTTP");
+      if (b.http?.headers === undefined) throw new ApiException(400, "credential_required", "ao trocar a URL/metodo reenvie os cabecalhos (ou envie {} para apagar)");
+    }
+    return { next, destinationChanged };
+  }
+
+  private buildConfigRaw(b: z.infer<typeof smsConfigSchema>, cur: SmsCfg): SmsCfg {
     const secret = (given: string | undefined, enc: string | undefined) => (given === undefined ? enc : given === "" ? undefined : this.crypto.encrypt(given));
     const next: SmsCfg = { enabled: b.enabled, provider: b.provider, senderId: b.senderId, webhookSecretEnc: cur.webhookSecretEnc, webhookSecretLast4: cur.webhookSecretLast4 };
     if (b.provider === "twilio") {
@@ -230,10 +256,13 @@ export class SmsService {
   }
 
   async removeOptOut(user: SessionUser, brandId: string, id: string, ip?: string) {
+    // V15-15: apagar um bloqueio (STOP do cliente) reabre envio para quem pediu para sair: so dono/admin, e fica na auditoria com a origem.
+    if (!can(user, "users.manage")) throw forbidden("so dono/admin remove um bloqueio de SMS (opt-out)");
     await this.db.withTenant(user.tenantId, async (tx) => {
       await this.brands.getBrand(tx, brandId, user);
+      const cur = await one(tx, sql`select source from sms_blocklist where brand_id = ${brandId} and phone_hash = ${id}`);
       await tx.execute(sql`delete from sms_blocklist where brand_id = ${brandId} and phone_hash = ${id}`);
-      await this.audit.log(tx, user.tenantId, user, "channels.sms_optout_remove", { type: "brand", id: brandId }, {}, ip);
+      await this.audit.log(tx, user.tenantId, user, "channels.sms_optout_remove", { type: "brand", id: brandId }, { ref: id.slice(0, 8), source: cur?.source ?? null }, ip);
     });
     return this.listOptOuts(user, brandId);
   }
@@ -289,6 +318,9 @@ export class SmsService {
         const check = verifySignature(this.crypto.decrypt(cfg.webhookSecretEnc), h("x-timestamp"), h("x-signature"), rawBody ? rawBody.toString("utf8") : "");
         if (!check.ok) throw new ApiException(401, `signature_${check.reason}`, "assinatura invalida");
       }
+      // V15-13: mesma requisicao assinada (replay dentro da janela de tolerancia) nao e processada duas vezes.
+      const sig = h("x-twilio-signature") ?? h("x-signature") ?? "";
+      if (sig && !(await sharedFirstSeen(`smswh:${brandId}:${createHmac("sha256", "smswh").update(`${sig}|${rawBody?.length ?? 0}`).digest("hex")}`, 900))) return { ok: true, receipts: 0, optOuts: 0, duplicate: true };
       const events = normalizeSmsEvents(body);
       const out = { receipts: 0, optOuts: 0 };
       for (const e of events) {

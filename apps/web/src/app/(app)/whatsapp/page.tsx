@@ -384,7 +384,7 @@ function Templates() {
               <div className="flex gap-1">
                 {TEMPLATE_LANGS.map((l) => (
                   <span key={l} className={cn("rounded-md border px-1.5 text-[10px]", tpl.bodies[l] ? "border-accent/50 text-accent" : "border-line text-muted line-through")}>
-                    {l === "zh-CN" ? "中" : l === "pt-BR" ? "PT" : "EN"}
+                    {l === "zh-CN" ? "中" : l === "pt-BR" ? "PT" : l === "es" ? "ES" : "EN"}
                   </span>
                 ))}
                 {tpl.media && (
@@ -478,7 +478,7 @@ function TemplateEditor({ tpl, onClose }: { tpl: MessageTemplate | null; onClose
           <div className="flex gap-1">
             {TEMPLATE_LANGS.map((l) => (
               <button key={l} type="button" onClick={() => setLang(l)} className={cn("chip", lang === l && "border-accent text-white")}>
-                {l === "zh-CN" ? "中文" : l === "pt-BR" ? "Português" : "English"}
+                {l === "zh-CN" ? "中文" : l === "pt-BR" ? "Português" : l === "es" ? "Español" : "English"}
                 {bodies[l] ? <CheckCircle2 size={11} className="text-emerald-400" /> : null}
               </button>
             ))}

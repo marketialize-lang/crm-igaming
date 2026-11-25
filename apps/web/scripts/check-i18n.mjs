@@ -1,10 +1,10 @@
-// Confere: (1) os 3 idiomas tem as mesmas chaves; (2) toda chave usada no codigo existe.
+// Confere: (1) os 4 idiomas tem as mesmas chaves; (2) toda chave usada no codigo existe.
 import { readFileSync, readdirSync, statSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 // Funciona de qualquer pasta (raiz do monorepo ou apps/web).
 process.chdir(join(dirname(fileURLToPath(import.meta.url)), ".."));
-const langs = ["pt-BR", "en", "zh-CN"];
+const langs = ["pt-BR", "en", "zh-CN", "es"];
 const flat = (o, p = "") => Object.entries(o).flatMap(([k, v]) => (v && typeof v === "object" ? flat(v, p + k + ".") : [p + k]));
 const keys = Object.fromEntries(langs.map((l) => [l, new Set(flat(JSON.parse(readFileSync(`messages/${l}.json`, "utf8"))))]));
 let errors = 0;

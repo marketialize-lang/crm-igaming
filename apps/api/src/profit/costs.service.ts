@@ -4,7 +4,8 @@ import { z } from "zod";
 import type { SessionUser } from "@crm/shared";
 import { DbService, one, rows, type Tx } from "../db/db.service.js";
 import { AuditService } from "../audit/audit.service.js";
-import { badRequest, notFound, parseBody } from "../common/http.js";
+import { badRequest, forbidden, notFound, parseBody } from "../common/http.js";
+import { hasAllBrands } from "../auth/permissions.js";
 import { ensureCostDefaults } from "./profit.service.js";
 
 const pct = z.string().regex(/^\d{1,3}(\.\d{1,4})?$/).refine((v) => Number(v) <= 100, "ate 100");
@@ -41,6 +42,9 @@ export type CostResource = (typeof RES)[number];
 export class CostsService {
   constructor(private readonly db: DbService, private readonly audit: AuditService) {}
 
+  /** V15-8: custos, taxas e royalties valem para o tenant inteiro: so quem enxerga todas as casas altera. */
+  private needAll(user: SessionUser) { if (!hasAllBrands(user)) throw forbidden("custos globais: exige acesso a todas as casas"); }
+
   private res(r: string): CostResource {
     if (!(RES as readonly string[]).includes(r)) throw notFound("recurso de custo");
     return r as CostResource;
@@ -61,6 +65,7 @@ export class CostsService {
   }
 
   async putSettings(user: SessionUser, body: unknown, ip?: string) {
+    this.needAll(user);
     const b = parseBody(settingsSchema, body);
     await this.db.withTenant(user.tenantId, async (tx) => {
       await ensureCostDefaults(tx, user.tenantId);
@@ -74,6 +79,7 @@ export class CostsService {
 
   /** Criar (ou substituir, pela chave natural) uma linha. */
   async upsert(user: SessionUser, resource: string, body: unknown, ip?: string) {
+    this.needAll(user);
     const r = this.res(resource);
     return this.db.withTenant(user.tenantId, async (tx) => {
       await ensureCostDefaults(tx, user.tenantId);
@@ -109,6 +115,7 @@ export class CostsService {
 
   /** Edicao parcial por id (hoje usada para alternar prioridade e ajustar royalty do provedor). */
   async patchProvider(user: SessionUser, id: string, body: unknown, ip?: string) {
+    this.needAll(user);
     const b = parseBody(providerPatchSchema, body);
     return this.db.withTenant(user.tenantId, async (tx) => {
       const cur = await one(tx, sql`select id from cost_providers where id = ${id}::uuid`);
@@ -122,6 +129,7 @@ export class CostsService {
   }
 
   async remove(user: SessionUser, resource: string, id: string, ip?: string) {
+    this.needAll(user);
     const r = this.res(resource);
     if (!/^[0-9a-f-]{36}$/i.test(id)) throw badRequest("id invalido");
     const table = { providers: "cost_providers", games: "cost_games", "payment-fees": "cost_payment_fees", taxes: "cost_country_taxes" }[r];

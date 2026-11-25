@@ -13,7 +13,7 @@ export interface TutorialEntry {
   captions: L<string>;
 }
 
-export const LOCALES: GuideLocale[] = ["pt-BR", "en", "zh-CN"];
+export const LOCALES: GuideLocale[] = ["pt-BR", "en", "zh-CN", "es"];
 export const TUTORIALS = (catalogJson as { tutorials: TutorialEntry[] }).tutorials;
 
 export const tutorialById = (id: string | null | undefined) => TUTORIALS.find((t) => t.id === id);

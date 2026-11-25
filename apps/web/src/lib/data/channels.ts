@@ -85,7 +85,7 @@ export interface EmailTemplate {
   id: string;
   brandId: string;
   name: string;
-  content: Partial<Record<"pt-BR" | "en" | "zh-CN", EmailLangContent>>;
+  content: Partial<Record<"pt-BR" | "en" | "zh-CN" | "es", EmailLangContent>>;
   active: boolean;
   createdAt: string;
   updatedAt: string;

@@ -1,6 +1,6 @@
 """Captura de telas para os videos tutoriais.
 Uso: python3 -I scripts/tutorials/capture.py <roteiro.json> <locale> <saida_dir> [base_url]
-Roteiro: {"id": "...", "scenes": [{"kind":"title"} | {"kind":"screen","route":"/board","actions":[{"click":sel}|{"wait":ms}|{"scroll":sel}],
+Roteiro: {"id": "...", "scenes": [{"kind":"title"} | {"kind":"screen","route":"/board","actions":[{"click":sel}|{"select":[sel,valor]}|{"wait":ms}|{"scroll":sel}],
           "highlight": sel|null, "narration": {...}} | {"kind":"tips",...}]}
 Para cada cena "screen" de indice i grava <saida_dir>/scene-<i>.jpg (1920x1080, JPEG q92) e scene-<i>.json com o retangulo do destaque
 ({x,y,w,h} em pixels da imagem) ou null. Seletor inexistente nao falha: registra aviso e segue.
@@ -75,6 +75,11 @@ def run_actions(page, actions):
                 if loc.count() == 0: warn(f"click: seletor nao encontrado: {a['click']}"); continue
                 loc.scroll_into_view_if_needed(timeout=4000); loc.click(timeout=5000)
                 page.wait_for_timeout(500)
+            elif "select" in a:
+                sel, value = a["select"]
+                loc = page.locator(sel).first
+                if loc.count() == 0: warn(f"select: seletor nao encontrado: {sel}"); continue
+                loc.select_option(value, timeout=5000); page.wait_for_timeout(500)
             elif "wait" in a:
                 page.wait_for_timeout(int(a["wait"]))
             elif "scroll" in a:

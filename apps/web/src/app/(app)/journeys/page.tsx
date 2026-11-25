@@ -642,7 +642,7 @@ function MessageEditor({ step, brandId, onChange }: { step: Extract<JourneyStep,
       <div className="flex gap-1">
         {TEMPLATE_LANGS.map((l) => (
           <button key={l} type="button" onClick={() => setLang(l)} className={cn("chip py-0.5", lang === l && "border-accent text-white")}>
-            {l === "zh-CN" ? "中文" : l === "pt-BR" ? "PT" : "EN"}
+            {l === "zh-CN" ? "中文" : l === "pt-BR" ? "PT" : l === "es" ? "ES" : "EN"}
             {step.body[l]?.trim() ? " ✓" : ""}
           </button>
         ))}

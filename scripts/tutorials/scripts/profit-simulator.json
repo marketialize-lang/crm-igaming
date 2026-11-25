@@ -1,0 +1,146 @@
+{
+ "id": "profit-simulator",
+ "scenes": [
+  {
+   "kind": "title"
+  },
+  {
+   "kind": "screen",
+   "route": "/campaigns",
+   "actions": [
+    {
+     "wait": 800
+    }
+   ],
+   "highlight": "[data-tour=campaign-new]",
+   "narration": {
+    "pt-BR": "Enviar sem saber o resultado custa caro. Antes de disparar uma campanha, o simulador mostra a faixa de lucro real que ela pode gerar. Comece uma nova campanha.",
+    "en": "Sending blind is expensive. Before you send a campaign, the simulator shows the range of real profit it may generate. Start a new campaign.",
+    "zh-CN": "盲目发送代价高昂。发送营销活动前,模拟器会显示它可能带来的真实利润区间。先新建一个营销活动。",
+    "es": "Enviar sin saber el resultado sale caro. Antes de lanzar una campaña, el simulador muestra el rango de ganancia real que puede generar. Empiece una campaña nueva."
+   }
+  },
+  {
+   "kind": "screen",
+   "route": "/campaigns",
+   "actions": [
+    {
+     "wait": 800
+    },
+    {
+     "click": "[data-tour=campaign-new]"
+    },
+    {
+     "wait": 900
+    },
+    {
+     "scroll": "[data-tour=forecast-panel]"
+    }
+   ],
+   "highlight": "[data-tour=forecast-panel]",
+   "narration": {
+    "pt-BR": "Escolha o público e clique em simular lucro. Autoexcluídos e jogadores em risco de dano saem da conta antes de tudo.",
+    "en": "Pick the audience and click simulate profit. Self-excluded players and those at risk of harm are removed from the calculation first.",
+    "zh-CN": "选择人群并点击「模拟利润」。自我排除和有伤害风险的会员会先被剔除。",
+    "es": "Elija el público y haga clic en simular ganancia. Los autoexcluidos y jugadores con riesgo de daño salen del cálculo antes que nada."
+   }
+  },
+  {
+   "kind": "screen",
+   "route": "/campaigns",
+   "actions": [
+    {
+     "wait": 800
+    },
+    {
+     "click": "[data-tour=campaign-new]"
+    },
+    {
+     "wait": 900
+    },
+    {
+     "scroll": "[data-tour=forecast-panel]"
+    }
+   ],
+   "highlight": "[data-tour=forecast-run]",
+   "narration": {
+    "pt-BR": "O resultado é uma faixa, de p10 a p90, que cobre 80% dos cenários. Veja também o custo do bônus e das mensagens, não só a receita.",
+    "en": "The result is a range, p10 to p90, covering 80% of scenarios. Look at bonus and message costs too, not just revenue.",
+    "zh-CN": "结果是一个区间(p10 到 p90),涵盖 80% 的情形。除了收入,也要看红利和消息的成本。",
+    "es": "El resultado es un rango, de p10 a p90, que cubre el 80% de los escenarios. Mire también el costo del bono y de los mensajes, no solo el ingreso."
+   }
+  },
+  {
+   "kind": "screen",
+   "route": "/campaigns",
+   "actions": [
+    {
+     "wait": 800
+    },
+    {
+     "click": "[data-tour=campaign-new]"
+    },
+    {
+     "wait": 900
+    },
+    {
+     "scroll": "[data-tour=forecast-adjust]"
+    }
+   ],
+   "highlight": "[data-tour=forecast-adjust]",
+   "narration": {
+    "pt-BR": "Sem histórico suficiente aparece estimativa fraca e vale um valor conservador, que você pode ajustar. Um grupo de controle maior melhora a previsão.",
+    "en": "Without enough history it shows weak estimate and uses a conservative value you can adjust. A larger control group improves the forecast.",
+    "zh-CN": "历史不足时会显示「弱估计」,并使用保守数值,您可以调整。更大的对照组能让预测更准。",
+    "es": "Sin historial suficiente aparece estimación débil y vale un valor conservador, que puede ajustar. Un grupo de control mayor mejora el pronóstico."
+   }
+  },
+  {
+   "kind": "screen",
+   "route": "/profit-proof",
+   "actions": [
+    {
+     "wait": 800
+    }
+   ],
+   "highlight": "[data-tour=proof-cards]",
+   "narration": {
+    "pt-BR": "Salve como prometido. Depois do envio, a Prova de lucro compara o prometido com o entregue, e você aprende a cada campanha.",
+    "en": "Save it as promised. After sending, Profit proof compares promised with delivered, and you learn with every campaign.",
+    "zh-CN": "保存为承诺值。发送后,「利润验证」会对比承诺与实际结果,每次营销活动都让您学到东西。",
+    "es": "Guárdelo como prometido. Tras el envío, la Prueba de ganancia compara lo prometido con lo entregado, y usted aprende en cada campaña."
+   }
+  },
+  {
+   "kind": "tips",
+   "bullets": {
+    "pt-BR": [
+     "A faixa é estimativa: a prova final vem do controle",
+     "Simule antes de cada disparo grande",
+     "Respeite as regras da Meta e o jogo responsável"
+    ],
+    "en": [
+     "The range is an estimate: final proof comes from the control group",
+     "Simulate before every large send",
+     "Respect Meta rules and responsible gaming"
+    ],
+    "zh-CN": [
+     "区间只是估算:最终证明来自对照组",
+     "每次大规模发送前先模拟",
+     "遵守 Meta 规则和负责任博彩"
+    ],
+    "es": [
+     "El rango es una estimación: la prueba final viene del control",
+     "Simule antes de cada envío grande",
+     "Respete las reglas de Meta y el juego responsable"
+    ]
+   },
+   "narration": {
+    "pt-BR": "Simule antes de cada disparo grande e compare depois com o entregue. A faixa é uma estimativa, não um lucro garantido. Respeite sempre as regras da Meta e o jogo responsável.",
+    "en": "Simulate before every large send and compare with what was delivered. The range is an estimate, not guaranteed profit. Always respect Meta rules and responsible gaming.",
+    "zh-CN": "每次大规模发送前先模拟,事后与实际交付对比。这个区间只是估算,不是保证的利润。请始终遵守 Meta 规则和负责任博彩。",
+    "es": "Simule antes de cada envío grande y compare después con lo entregado. El rango es una estimación, no una ganancia garantizada. Respete siempre las reglas de Meta y el juego responsable."
+   }
+  }
+ ]
+}
