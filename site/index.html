@@ -1,0 +1,645 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080808">
+<title>CAIYUAN 财源 · CRM de jogadores que mostra o lucro real</title>
+<meta name="description" content="CRM de jogadores para operadores de iGaming: lucro real por jogador e por país, prova de lucro com grupo de controle e licença vitalícia no seu servidor.">
+<link rel="icon" href="favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;650;700;800&family=Noto+Sans+SC:wght@700;900&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0b0b0b;--near-black:#080808;--paper:#f3f2ef;--paper-bright:#f7f6f3;--white:#fff;--signal:#ff6a00;--signal-tint:#ffb36b;--muted:#9a9996;--muted-dark:#666;--line:rgba(11,11,11,.13);--line-light:rgba(255,255,255,.12);
+--font-sans:"Inter Tight",Arial,sans-serif;--font-zh:"Noto Sans SC",sans-serif;--ease:cubic-bezier(.22,1,.36,1);--radius-pill:99px}
+*{box-sizing:border-box}html{scroll-behavior:smooth;background:var(--near-black)}
+body{margin:0;color:var(--paper);background:var(--near-black);font-family:var(--font-sans);-webkit-font-smoothing:antialiased}
+::selection{color:#fff;background:var(--signal)}
+.topbar{position:sticky;z-index:20;top:0;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;min-height:52px;padding:0 clamp(18px,2.25vw,30px);color:#fff;background:rgba(8,8,8,.92);border-bottom:1px solid var(--line-light);backdrop-filter:blur(16px)}
+.brand{display:flex;align-items:center;gap:10px;width:max-content;font-size:14px;font-weight:800;letter-spacing:.14em;text-decoration:none;color:#fff}
+.brand img{width:26px;height:26px}.brand em{color:var(--signal);font-style:normal;font-family:var(--font-zh);letter-spacing:.06em}
+.topnav{display:flex;gap:clamp(18px,4vw,54px);font-size:11px;text-transform:uppercase;letter-spacing:.08em}
+.topnav a{position:relative;color:#fff;text-decoration:none}
+.topnav a::after{content:"";position:absolute;right:100%;bottom:-6px;left:0;height:1px;background:var(--signal);transition:right .35s var(--ease)}
+.topnav a:hover::after{right:0}
+.live{justify-self:end;display:flex;align-items:center;gap:9px;font-size:10px;text-transform:uppercase;letter-spacing:.08em}
+.live i{width:6px;height:6px;border-radius:50%;background:var(--signal);box-shadow:0 0 0 5px rgba(255,106,0,.14);animation:pulse 1.8s ease infinite}
+@keyframes pulse{50%{transform:scale(.55);opacity:.5}}
+@media (max-width:900px){.topbar{grid-template-columns:1fr auto}.topnav{display:none}}
+/* ajustes do hero ao sistema */
+.upw-sec-globe .upw-gl-eyebrow{border-radius:0;border-color:rgba(255,106,0,.35);background:transparent;color:var(--signal);font-size:10px;letter-spacing:.09em}
+.upw-sec-globe .upw-gl-sub{max-width:520px}
+.upw-gl-copy{max-width:640px}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#"><img src="favicon.png" alt="">CAIYUAN<em>财源</em></a>
+  <nav class="topnav" aria-label="Seções"><a href="#como-funciona">Como funciona</a><a href="#motores">Motores de lucro</a><a href="#licenca">Licença</a><a href="#contato">Contato</a></nav>
+  <span class="live"><i></i> PT · EN · 中文 · ES</span>
+</header>
+<!-- Hero: globo de pontos (Upward Creative Academy, licença de uso em projeto próprio) -->
+<style>/* upw:upw2e17c277d14f */
+/* CORES: troque aqui (formato #rrggbb). O globo, os arcos e os detalhes seguem estas variáveis. */
+.upw-sec-globe{--upw-bg:#080808;--upw-text:#f3f2ef;--upw-mut:#9a9996;--upw-dot:#f5b041;--upw-arc1:#ff6a00;--upw-arc2:#ffd27a;
+--upw-dl:color-mix(in srgb,var(--upw-dot) 55%,#fff);--upw-dt:color-mix(in srgb,var(--upw-dot) 26%,#0000);--upw-dt2:color-mix(in srgb,var(--upw-dot) 9%,#0000);
+--upw-pk:color-mix(in srgb,var(--upw-arc1) 26%,#0000);--upw-g2:linear-gradient(100deg,var(--upw-pk),color-mix(in srgb,var(--upw-arc2) 26%,#0000));
+--upw-line:#94a3b82e;--upw-e:cubic-bezier(.2,.75,.2,1);--upw-f:'Inter Tight',Inter,system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
+position:relative;isolation:isolate;overflow:hidden;overflow:clip;display:flex;align-items:center;min-height:min(100vh,980px);min-height:min(100svh,980px);margin:0;
+padding:8px 16px 48px;background:var(--upw-bg);color:var(--upw-text);font:400 16px/1.55 var(--upw-f);text-align:left;letter-spacing:normal;-webkit-font-smoothing:antialiased}
+.upw-sec-globe,.upw-sec-globe *,.upw-sec-globe ::before,.upw-sec-globe ::after{box-sizing:border-box}
+.upw-gl-bg{position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(40% 55% at 72% 46%,var(--upw-dt2),transparent 70%),
+radial-gradient(32% 42% at 96% 96%,color-mix(in srgb,var(--upw-arc2) 12%,#0000),transparent 70%),radial-gradient(30% 40% at 4% 0,color-mix(in srgb,var(--upw-arc1) 7%,#0000),transparent 70%)}
+.upw-gl-wrap{position:relative;display:grid;grid-template-columns:minmax(0,1fr);gap:22px;width:100%;max-width:1200px;margin:0 auto}
+.upw-gl-copy{position:relative;z-index:2;max-width:560px}
+/* textos */
+.upw-sec-globe .upw-gl-eyebrow{display:inline-flex;align-items:center;gap:10px;margin:0 0 20px;padding:7px 14px 7px 12px;border:1px solid var(--upw-dt);border-radius:99px;background:var(--upw-dt2);color:var(--upw-dl);font:600 12px/1.2 var(--upw-f);letter-spacing:.14em;text-transform:uppercase}
+.upw-gl-live{position:relative;flex:none;width:8px;height:8px;border-radius:50%;background:var(--upw-arc1)}
+.upw-gl-live::after{content:'';position:absolute;inset:0;border-radius:50%;background:inherit;animation:upw-gl-live 2s ease-out infinite}
+.upw-sec-globe .upw-gl-title{margin:0;padding:0;border:0;color:var(--upw-text);font:650 clamp(48px,6.4vw,112px)/.84 var(--upw-f);letter-spacing:-.07em;word-spacing:.02em;text-transform:uppercase;text-wrap:balance}
+.upw-gl-hl{position:relative;display:inline-block;white-space:nowrap;padding-bottom:.04em;color:var(--upw-arc1);background:linear-gradient(100deg,var(--upw-arc1) 15%,var(--upw-arc2) 80%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.upw-gl-swoosh{position:absolute;left:-1%;bottom:-.2em;width:102%;height:.34em;overflow:visible;pointer-events:none}
+.upw-gl-swoosh path{fill:none;stroke:var(--upw-arc1);stroke-width:3;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.upw-gl-swoosh stop{stop-color:var(--upw-arc1)}.upw-gl-swoosh stop+stop{stop-color:var(--upw-arc2)}
+.upw-sec-globe .upw-gl-sub{max-width:480px;margin:22px 0 0;padding:0;color:var(--upw-mut);font:400 clamp(16px,1.3vw,18px)/1.6 var(--upw-f);letter-spacing:0;text-wrap:pretty}
+.upw-gl-sub strong{color:var(--upw-text);font-weight:600}
+/* botões */
+.upw-gl-ctas{display:flex;flex-wrap:wrap;gap:12px;margin:32px 0 0}
+/* .upw-sec-globe na frente: vence o estilo de links e botões do tema/Elementor */
+.upw-sec-globe .upw-gl-btn,.upw-sec-globe .upw-gl-ghost{position:relative;display:inline-flex;align-items:center;justify-content:center;min-height:56px;margin:0;border-radius:99px;font:650 16px/1.15 var(--upw-f);letter-spacing:-.01em;text-decoration:none;text-transform:none;cursor:pointer}
+.upw-sec-globe .upw-gl-btn{isolation:isolate;overflow:hidden;gap:14px;padding:6px 6px 6px 24px;border:0;background:#f3f2ef;color:#080808;box-shadow:0 0 0 1px #ffffff40,0 14px 44px -14px var(--upw-arc1);transition:box-shadow .4s,transform .4s var(--upw-e)}
+.upw-gl-btn::before{content:'';position:absolute;inset:0;z-index:-1;transform:translateX(-100%);background:linear-gradient(100deg,transparent 30%,var(--upw-pk) 50%,transparent 70%);transition:transform .9s var(--upw-e)}
+.upw-gl-arrow{display:grid;place-items:center;flex:none;width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,var(--upw-arc1),var(--upw-arc2));color:#080808;transition:transform .5s var(--upw-e)}
+.upw-gl-btn svg,.upw-gl-ghost svg{display:block;width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.upw-sec-globe .upw-gl-btn:hover{color:#080808;transform:translateY(-2px);box-shadow:0 0 0 1px #fff,0 0 0 7px var(--upw-pk),0 20px 60px -12px var(--upw-arc1)}
+.upw-gl-btn:hover::before{transform:translateX(100%)}
+.upw-gl-btn:hover .upw-gl-arrow{transform:rotate(-45deg)}
+.upw-sec-globe .upw-gl-ghost{gap:10px;padding:0 22px 0 18px;border:1px solid #94a3b84d;background:#ffffff05;color:#e2e8f0;font-size:15px;font-weight:600;transition:border-color .3s,background .3s,color .3s}
+.upw-gl-ghost svg{width:16px;height:16px;color:var(--upw-dot)}
+.upw-sec-globe .upw-gl-ghost:hover{border-color:var(--upw-dot);background:var(--upw-dt2);color:#fff}
+/* prova social + contador */
+.upw-gl-proof{display:flex;align-items:center;gap:14px;margin:34px 0 0}
+.upw-gl-avatars{display:flex;flex:none}
+.upw-gl-av{display:grid;place-items:center;width:38px;height:38px;margin:0 0 0 -10px;border:2px solid var(--upw-bg);border-radius:50%;background:linear-gradient(135deg,#be185d,#7c3aed);color:#fff;font:700 12px/1 var(--upw-f)}
+.upw-gl-av:first-child{margin-left:0}
+.upw-gl-av:nth-child(2){background:linear-gradient(135deg,#0e7490,#1d4ed8)}
+.upw-gl-av:nth-child(3){background:linear-gradient(135deg,#6d28d9,#be185d)}
+.upw-gl-av:nth-child(4){background:linear-gradient(135deg,#0369a1,#6d28d9)}
+.upw-sec-globe .upw-gl-count{margin:0;padding:0;color:var(--upw-mut);font:400 14px/1.35 var(--upw-f)}
+.upw-gl-num{display:inline-flex;overflow:hidden;vertical-align:-3px;line-height:1.2;color:#fff;font-size:20px;font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.upw-gl-num span{display:inline-block}
+.upw-gl-num .upw-gl-roll{animation:upw-gl-roll .5s var(--upw-e)}
+.upw-gl-week{color:var(--upw-dl);font-weight:600}
+/* globo */
+.upw-gl-visual{position:relative;order:-1;margin:0 -16px}
+.upw-gl-stage{position:relative;width:100%;aspect-ratio:1/.88;-webkit-user-select:none;user-select:none}
+.upw-gl-body,.upw-gl-orbit{position:absolute;left:50%;top:50%;aspect-ratio:1;border-radius:50%;pointer-events:none;translate:-50% -50%}
+.upw-gl-body{width:var(--upw-gs,80%);background:radial-gradient(circle at 36% 30%,color-mix(in srgb,var(--upw-dot) 10%,var(--upw-bg)),var(--upw-bg) 62%,color-mix(in srgb,var(--upw-dot) 6%,var(--upw-bg)));box-shadow:inset 0 0 0 1px var(--upw-dt),inset 0 0 26px var(--upw-dt2);will-change:transform}
+.upw-gl-body::before{content:'';position:absolute;inset:-32%;z-index:-1;border-radius:50%;background:radial-gradient(closest-side,color-mix(in srgb,var(--upw-dot) 10%,#0000) 60%,color-mix(in srgb,var(--upw-arc2) 5%,#0000) 80%,transparent)}
+/* sem JavaScript: uma esfera de pontos no lugar do globo */
+.upw-sec-globe:not(.upw-js) .upw-gl-body::after{content:'';position:absolute;inset:0;border-radius:50%;background:radial-gradient(var(--upw-dot) 1.3px,#0000 1.8px) 0 0/12px 12px;-webkit-mask:radial-gradient(circle at 36% 32%,#000a,#0000 74%);mask:radial-gradient(circle at 36% 32%,#000a,#0000 74%)}
+.upw-gl-orbit{width:calc(var(--upw-gs,80%)*1.2);border:1px solid #94a3b817}
+.upw-gl-orbit::before{content:'';position:absolute;inset:-9%;border:1px dashed color-mix(in srgb,var(--upw-arc2) 22%,#0000);border-radius:50%}
+.upw-gl-canvas,.upw-gl-layer{position:absolute;left:-10%;top:-10%;width:120%;height:120%;pointer-events:none}
+.upw-gl-canvas{display:block;z-index:1;will-change:transform}
+.upw-gl-hit{position:absolute;inset:0;z-index:2;cursor:grab;touch-action:pan-y;-webkit-tap-highlight-color:transparent}
+.upw-gl-hit.upw-grab{cursor:grabbing}
+.upw-gl-hit.upw-pt{cursor:pointer}
+.upw-gl-layer{z-index:3}
+.upw-sec-globe .upw-gl-hint{position:absolute;right:4%;top:6%;z-index:3;display:flex;align-items:center;gap:8px;margin:0;padding:0;color:var(--upw-mut);font:500 12px/1 var(--upw-f);letter-spacing:.02em;pointer-events:none;transition:opacity .5s}
+.upw-gl-hint svg{width:16px;height:16px;fill:none;stroke:var(--upw-dot);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.upw-sec-globe:not(.upw-js) .upw-gl-hint,.upw-gl-hint.upw-off{opacity:0}
+/* cartão da cidade e "+1 aluno" (criados pelo script) */
+.upw-gl-tip,.upw-gl-ping{position:absolute;left:0;top:0;width:0;height:0;will-change:transform}
+.upw-gl-tip{opacity:0;transition:opacity .25s}
+.upw-gl-tip.upw-on{opacity:1}
+.upw-gl-tip::after{content:'';position:absolute;left:-.5px;bottom:6px;width:1px;height:17px;background:linear-gradient(transparent,var(--upw-arc1))}
+.upw-gl-tipbox{position:absolute;left:0;bottom:23px;display:grid;grid-template-columns:auto auto;justify-content:space-between;gap:2px 18px;min-width:178px;padding:12px 14px;border:1px solid var(--upw-line);border-radius:14px;background:#0b0b0bf0;box-shadow:0 20px 44px -14px #000d;
+color:var(--upw-mut);font:500 12px/1.3 var(--upw-f);white-space:nowrap;translate:calc(-50% + var(--upw-dx,0px)) 0;transform:translateY(6px) scale(.95);transform-origin:50% 100%;transition:transform .35s var(--upw-e)}
+.upw-gl-tip.upw-on .upw-gl-tipbox{transform:none}
+.upw-gl-tipname{color:#fff;font-size:14px;font-weight:700}
+.upw-gl-tiphoje{grid-row:span 2;align-self:start;padding:4px 8px;border-radius:99px;background:var(--upw-dt2);color:var(--upw-dl);font-size:11px;font-weight:700}
+.upw-gl-tipnum{grid-column:1/-1;margin-top:8px;padding-top:8px;border-top:1px solid var(--upw-line)}
+.upw-gl-tipnum b{margin-right:4px;color:#fff;font-size:18px;font-weight:700;letter-spacing:-.02em}
+.upw-gl-pingbox{position:absolute;left:9px;bottom:9px;display:inline-flex;align-items:center;gap:7px;padding:6px 11px 6px 6px;opacity:0;border:1px solid var(--upw-dt);border-radius:99px;background:#0b0b0be6;color:#f3f2ef;font:600 12px/1 var(--upw-f);white-space:nowrap}
+.upw-gl-pdot{width:14px;height:14px;border-radius:50%;background:radial-gradient(var(--upw-dot) 32%,var(--upw-dt) 36%)}
+.upw-gl-l .upw-gl-pingbox{left:auto;right:9px}
+.upw-gl-ping.upw-on .upw-gl-pingbox{animation:upw-gl-pop 2.8s var(--upw-e) forwards}
+.upw-gl-ping.upw-gl-you .upw-gl-pingbox{left:0;bottom:auto;top:14px;translate:-50% 0;border-color:var(--upw-arc1);background:var(--upw-g2),#0b0b0bf0;color:#fff;font-size:13px}
+.upw-gl-ping.upw-gl-you .upw-gl-pdot{background:radial-gradient(#fff 30%,var(--upw-pk) 36%)}
+.upw-gl-ping.upw-hid{visibility:hidden}
+/* barra de cidades */
+.upw-gl-bar{position:relative;z-index:4;display:flex;align-items:center;gap:4px;width:max-content;max-width:calc(100% - 24px);margin:0 auto;padding:5px;border:1px solid var(--upw-line);border-radius:99px;background:#0b0b0be6;box-shadow:0 16px 40px -18px #000}
+.upw-sec-globe:not(.upw-js) .upw-gl-bar{display:none}
+.upw-gl-cities{display:flex;gap:2px;min-width:0;overflow-x:auto;scrollbar-width:none;border-radius:99px}
+.upw-gl-cities::-webkit-scrollbar{display:none}
+.upw-sec-globe .upw-gl-city,.upw-sec-globe .upw-gl-pause{-webkit-appearance:none;appearance:none;flex:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-width:44px;min-height:44px;margin:0;padding:0 14px;border:0;border-radius:99px;
+background:transparent;box-shadow:none;color:#cbd5e1;font:600 13px/1 var(--upw-f);letter-spacing:0;text-transform:none;cursor:pointer;transition:background .25s,color .25s}
+.upw-gl-city::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--upw-dot);opacity:.6;transition:background .25s,box-shadow .25s}
+.upw-sec-globe .upw-gl-city:focus,.upw-sec-globe .upw-gl-pause:focus{outline:none;border-color:var(--upw-line);background:transparent;color:#cbd5e1}
+.upw-sec-globe .upw-gl-city:hover,.upw-sec-globe .upw-gl-pause:hover{border-color:var(--upw-line);background:#ffffff12;color:#fff}
+.upw-sec-globe .upw-gl-city[aria-pressed=true]{background:var(--upw-g2);color:#fff}
+.upw-gl-city[aria-pressed=true]::before{background:var(--upw-arc1);opacity:1;box-shadow:0 0 0 3px var(--upw-pk)}
+.upw-sec-globe .upw-gl-pause{padding:0;border-left:1px solid var(--upw-line);border-radius:0 99px 99px 0}
+.upw-gl-pause svg{width:16px;height:16px;fill:currentColor}
+.upw-gl-pause .upw-gl-play,.upw-gl-pause[aria-pressed=true] .upw-gl-bars{display:none}
+.upw-gl-pause[aria-pressed=true] .upw-gl-play{display:block}
+.upw-sec-globe .upw-gl-btn:focus,.upw-sec-globe .upw-gl-ghost:focus{outline:none}
+.upw-sec-globe .upw-gl-btn:focus-visible,.upw-sec-globe .upw-gl-ghost:focus-visible{outline:2px solid var(--upw-dot);outline-offset:3px}
+.upw-sec-globe .upw-gl-city:focus-visible,.upw-sec-globe .upw-gl-pause:focus-visible{outline:2px solid var(--upw-dot);outline-offset:-3px}
+.upw-gl-sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+/* entrada (só com o script ligado) */
+.upw-sec-globe.upw-js .upw-gl-rv{opacity:0;transform:translateY(18px);transition:opacity .8s var(--upw-e),transform .9s var(--upw-e);transition-delay:var(--upw-d,0s)}
+.upw-sec-globe.upw-js .upw-gl-w{display:inline-block;opacity:0;transform:translateY(.35em) rotate(2deg);transform-origin:0 100%;transition:opacity .7s var(--upw-e),transform .9s var(--upw-e);transition-delay:calc(.15s + var(--upw-i,0)*60ms)}
+.upw-sec-globe.upw-js .upw-gl-swoosh path{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.1s var(--upw-e) 1.05s}
+.upw-sec-globe.upw-js .upw-gl-body,.upw-sec-globe.upw-js .upw-gl-orbit{opacity:0;scale:.86;transition:opacity 1.3s .5s,scale 1.6s var(--upw-e) .4s}
+.upw-sec-globe.upw-in .upw-gl-rv,.upw-sec-globe.upw-in .upw-gl-w{opacity:1;transform:none}
+.upw-sec-globe.upw-in .upw-gl-swoosh path{stroke-dashoffset:0}
+.upw-sec-globe.upw-in .upw-gl-body,.upw-sec-globe.upw-in .upw-gl-orbit{opacity:1;scale:1}
+.upw-sec-globe.upw-paused .upw-gl-live::after{animation-play-state:paused}
+@keyframes upw-gl-live{from{transform:scale(1);opacity:.7}to{transform:scale(3.2);opacity:0}}
+@keyframes upw-gl-roll{from{transform:translateY(100%)}}
+@keyframes upw-gl-pop{0%{opacity:0;transform:translateY(8px) scale(.9)}12%{opacity:1;transform:none}78%{opacity:1;transform:translateY(-6px)}to{opacity:0;transform:translateY(-14px)}}
+@media (min-width:600px){.upw-sec-globe{padding:24px clamp(20px,5vw,64px) 56px}.upw-gl-visual{width:min(100%,560px);margin:0 auto}}
+@media (min-width:900px){
+.upw-sec-globe{padding:32px clamp(24px,5vw,64px)}
+.upw-gl-wrap{grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);align-items:center;gap:clamp(16px,3vw,48px)}
+.upw-gl-visual{order:0;justify-self:end;width:min(100% + 5vw,86vh,760px);width:min(100% + 5vw,86svh,760px);margin:0 -5vw 0 0}
+.upw-gl-stage{aspect-ratio:1}
+.upw-gl-bar{position:absolute;left:50%;bottom:3%;translate:-50% 0}}
+@media (max-width:599px){
+.upw-gl-ctas{flex-direction:column}
+.upw-sec-globe .upw-gl-btn{justify-content:space-between}
+.upw-gl-cities{-webkit-mask-image:linear-gradient(90deg,#000 80%,transparent);mask-image:linear-gradient(90deg,#000 80%,transparent);padding-right:28px}
+.upw-sec-globe .upw-gl-city{padding:0 12px}
+.upw-gl-tipbox{scale:.86}
+.upw-sec-globe .upw-gl-hint{top:3%}}
+@media (prefers-reduced-motion:reduce){.upw-sec-globe *,.upw-sec-globe ::before,.upw-sec-globe ::after{animation:none!important;transition-duration:.01s!important;transition-delay:0s!important}}
+</style>
+<section class="upw-sec-globe">
+  <div class="upw-gl-bg" aria-hidden="true"></div>
+  <div class="upw-gl-wrap">
+    <div class="upw-gl-copy">
+      <p class="upw-gl-eyebrow upw-gl-rv"><span class="upw-gl-live" aria-hidden="true"></span>CRM de jogadores · 财源</p>
+      <h1 class="upw-gl-title">Seu GGR <span class="upw-gl-hl">mente<svg class="upw-gl-swoosh" viewBox="0 0 200 24" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient class="upw-gl-grad"><stop offset="0"/><stop offset="1"/></linearGradient></defs><path d="M3 21C55 4 140 1 197 13" pathLength="1"/></svg></span> para você.</h1>
+      <p class="upw-gl-sub upw-gl-rv" style="--upw-d:.55s">Entre o GGR e o seu bolso saem royalty de provedor, taxa de cada método de pagamento, imposto de cada país e bônus que foi para quem ia depositar de qualquer jeito. O CAIYUAN calcula o <strong>lucro real de cada jogador, em cada país</strong>, e coloca na sua frente a próxima ação que traz dinheiro de volta, com um clique para aprovar.</p>
+      <div class="upw-gl-ctas upw-gl-rv" style="--upw-d:.7s">
+        <a class="upw-gl-btn" href="#contato">Quero ver na minha operação<span class="upw-gl-arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+        <a class="upw-gl-ghost" href="#como-funciona"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M10 8.5l5 3.5-5 3.5z" fill="currentColor"/></svg>Ver como funciona</a>
+      </div>
+      <div class="upw-gl-proof upw-gl-rv" style="--upw-d:.85s"><p class="upw-gl-count">Depósitos de volta nesta simulação: <strong class="upw-gl-num">0</strong><br><b class="upw-gl-week">Ilustração do painel.</b> Os números da sua casa saem no diagnóstico.</p></div>
+    </div>
+    <div class="upw-gl-visual">
+      <div class="upw-gl-stage">
+        <div class="upw-gl-orbit" aria-hidden="true"></div>
+        <div class="upw-gl-body" aria-hidden="true"></div>
+        <canvas class="upw-gl-canvas" role="img" aria-label="Globo com os mercados onde o CAIYUAN opera, em várias moedas e idiomas"></canvas>
+        <div class="upw-gl-hit" aria-hidden="true"></div>
+        <div class="upw-gl-layer" aria-hidden="true"></div>
+        <p class="upw-gl-hint" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 0 1 14-5.3M20 12a8 8 0 0 1-14 5.3M18 3v4h-4M6 21v-4h4"/></svg>Simulação · arraste para girar</p>
+      </div>
+      <div class="upw-gl-bar">
+        <div class="upw-gl-cities" role="group" aria-label="Ver moeda e idiomas de um mercado">
+          <button class="upw-gl-city" type="button" aria-pressed="false" data-lat="-23.55" data-lon="-46.63" data-pais="Brasil" data-alunos="BRL" data-hoje="PT">São Paulo</button>
+          <button class="upw-gl-city" type="button" aria-pressed="false" data-lat="19.43" data-lon="-99.13" data-pais="México" data-alunos="MXN" data-hoje="ES">Cidade do México</button>
+          <button class="upw-gl-city" type="button" aria-pressed="false" data-lat="-12.05" data-lon="-77.04" data-pais="Peru" data-alunos="PEN" data-hoje="ES">Lima</button>
+          <button class="upw-gl-city" type="button" aria-pressed="false" data-lat="6.52" data-lon="3.38" data-pais="Nigéria" data-alunos="NGN" data-hoje="EN">Lagos</button>
+          <button class="upw-gl-city" type="button" aria-pressed="false" data-lat="14.6" data-lon="120.98" data-pais="Filipinas" data-alunos="PHP" data-hoje="EN · 中文">Manila</button>
+        </div>
+        <button class="upw-gl-pause" type="button" aria-pressed="false" aria-label="Pausar animação"><svg class="upw-gl-bars" viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="2" width="3.5" height="12" rx="1"/><rect x="9.5" y="2" width="3.5" height="12" rx="1"/></svg><svg class="upw-gl-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9.5-5.5z"/></svg></button>
+      </div>
+    </div>
+  </div>
+</section>
+<script>
+(function () {
+var CONFIG = {
+  speed: 6,        // giro automático (graus por segundo)
+  startLon: -38,   // longitude que começa de frente (-47 = Brasil, -9 = Portugal, 0 = Europa)
+  startLat: 12,    // inclinação inicial (positivo mostra mais o norte)
+  arcEvery: .8,    // um arco novo a cada X segundos
+  pingEvery: 2.8,  // um "+1 aluno" a cada X segundos (o contador sobe junto)
+  you: 'Sua operação aqui', // aparece quando o mouse passa no botão principal
+  // cidades que trocam arcos (além das cidades dos botões): [nome, latitude, longitude]
+  hubs: [['Nova York', 40.7, -74], ['Londres', 51.5, -.1], ['Paris', 48.9, 2.4], ['Berlim', 52.5, 13.4], ['Buenos Aires', -34.6, -58.4],
+    ['Santiago', -33.5, -70.7], ['Bogotá', 4.7, -74.1], ['Cidade do México', 19.4, -99.1], ['Toronto', 43.7, -79.4], ['Maputo', -26, 32.6],
+    ['Lagos', 6.5, 3.4], ['Dubai', 25.2, 55.3], ['Sydney', -33.9, 151.2], ['Recife', -8.1, -34.9], ['Manaus', -3.1, -60], ['Cidade do Cabo', -33.9, 18.4]],
+  // cidades onde aparecem os "+1 aluno em ..."
+  pings: [['Recife', -8.1, -34.9], ['Fortaleza', -3.7, -38.5], ['Manila', 14.6, 121], ['Cebu', 10.3, 123.9], ['Davao', 7.1, 125.6], ['Lima', -12, -77], ['Arequipa', -16.4, -71.5], ['Cidade do México', 19.4, -99.1], ['Guadalajara', 20.7, -103.3], ['Monterrey', 25.7, -100.3], ['Buenos Aires', -34.6, -58.4], ['Córdoba', -31.4, -64.2], ['Lagos', 6.5, 3.4], ['Nairóbi', -1.3, 36.8], ['Bogotá', 4.7, -74.1], ['Santiago', -33.5, -70.7], ['Toronto', 43.7, -79.4]]
+};
+// mapa-múndi compacto (quadrados de 1,5 grau, de 84°N a 58°S) dizendo onde tem terra. Não mexa.
+var MASK = '_62m9___9i1q33__Xi2x_a3_G33f2ykaK7_s22192484zl322Q3_p7181b732sQ7ffg3_0422721agpO3hji1-a12271adnN3826w83n1A31a31122damO37G1dve64213a343d8mrai14-74227H2813378jrg322g1_d5T585evj1_s153U3a7a97hf4_udM23212688c5g81_FbN513233b5w82_GbMa6d5v92_s29g6116vb622Ja2_p43p4atabB271234_gb4o2fw7bA362133_fc5Gy2fw21273211_fd4Jw2gu3134_r1183Lw1gu3142_u82NK11y31_u11YF43x_y11ZE44x_w_1HDl221_4_2C12Fa1a5_332ZAFa32288_043YAF86326242Y61_0yH65232131_01572_0wI6a1322Z4371_2vJ42621512_03343_2vK129gU4235_3sLchU4124_8pLg427W61_boLj1_5_j11c1332LE1M_j11a92IG1L_l118a2Iw1a4G_m127Ty1a212E_n126Sz2d6x21_q59113EA1e6u_v64262DA2c9a4921_y62393zB1bb86821_zaLB29c77892_u9JC17e6811782_x7ID14h4b872_A4IFk4b891_B173AD32g3d1248111_A24bvHh2c141b1_C31cvHh111c1f2_FdvFk2b2f1_Fhs73uv12282_KiEqw21273_KjEoy455_JkDnB3461321_BnBmD24682_ypzmD425136212_usxkF343134118_ruwiH2a19722_lvviJ4h7_puwiL31111317412_qtwiU1e2_psxi__AqyiY432_upyj52O11532_voyj43N923_wmyi34Nb14_wlyh44Mh_wlzf54Kk_vkAf53Jna1_jjCe53Ip_tgFe53Iq_sfGcSq_sfGcSr_qfIbSr_qfIaUp_reK8V92e_rdL6X67b_sa_R1d9_rb__57g1_bb__66g3_98__v2_a7__d2g111_97__e2f2_c6__t3_c5__u3_d6___J6___J5___K461___F4___M4__________e';
+var D = Math.PI / 180, S = 40, LAND, still = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+function land(lat, lon) {
+  if (!LAND) {
+    LAND=new Uint8Array(22800);
+    for (var i=0, p=0, v=0, n; i<MASK.length; i++) { n='0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ-_'.indexOf(MASK.charAt(i)); LAND.fill(v, p, p+n); p+=n; if (n<63) v ^= 1; }
+  }
+  var r=Math.floor((84-lat)/1.5);
+  return r>=0&&r<95&&LAND[r*240+Math.floor((lon+180)/1.5)%240]===1;
+}
+function hex(s, d) { var m = /#([0-9a-f]{6})/i.exec(s), n = parseInt(m ? m[1] : d, 16); return [n >> 16, n >> 8 & 255, n & 255]; }
+function rgba(a, b, t, al) { return 'rgba('+[0, 1, 2].map(function (i) { return Math.round(a[i]+(b[i]-a[i])*t); })+','+al.toFixed(3)+')'; }
+function vec(lat, lon, o, i) { lat*=D; lon*=D; o[i]=Math.cos(lat)*Math.sin(lon); o[i+1]=Math.sin(lat); o[i+2]=Math.cos(lat)*Math.cos(lon); }
+function ease(t) { return t<.5 ? 4*t*t*t : 1-Math.pow(2-2*t, 3)/2; }
+function cl(v, a, b) { return v<a ? a : v>b ? b : v; }
+function fmt(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '.'); }
+function ang(a, i, b, j) { return Math.acos(cl(a[i]*b[j]+a[i+1]*b[j+1]+a[i+2]*b[j+2], -1, 1)); }
+function set3(o, v, i) { o[0]=v[i]; o[1]=v[i+1]; o[2]=v[i+2]; }
+
+document.querySelectorAll('.upw-sec-globe').forEach(function (root) {
+if (root.dataset.upwOn) return;
+root.dataset.upwOn='1';
+function q(s) { return root.querySelector(s); }
+var stage=q('.upw-gl-stage'), cv=q('.upw-gl-canvas'), ctx=cv&&cv.getContext('2d', { willReadFrequently: true });
+if (!ctx||!stage) return;
+var hit=q('.upw-gl-hit'), layer=q('.upw-gl-layer'), pauseBtn=q('.upw-gl-pause'), num=q('.upw-gl-num'), week=q('.upw-gl-week span'),
+  title=q('.upw-gl-title'), hint=q('.upw-gl-hint'), grad=q('.upw-gl-grad'), uid='upwgl'+Math.random().toString(36).slice(2, 8), i;
+root.classList.add('upw-js');
+// ids únicos por cópia (título e gradiente do traço)
+title.id=uid+'t'; root.setAttribute('aria-labelledby', title.id);
+if (grad) { grad.id=uid+'g'; q('.upw-gl-swoosh path').style.stroke='url(#'+grad.id+')'; }
+// título: cada palavra entra separada
+var wi=0;
+[].slice.call(title.childNodes).forEach(function (nd) {
+  if (nd.nodeType===1) { nd.classList.add('upw-gl-w'); nd.style.setProperty('--upw-i', wi++); return; }
+  if (nd.nodeType!==3) return;
+  var frag=document.createDocumentFragment();
+  nd.textContent.split(/\s+/).forEach(function (w, k) {
+    if (k) frag.appendChild(document.createTextNode(' '));
+    if (!w) return;
+    var s=document.createElement('span'); s.className='upw-gl-w'; s.style.setProperty('--upw-i', wi++); s.textContent=w; frag.appendChild(s);
+  });
+  title.replaceChild(frag, nd);
+});
+
+// cores lidas do CSS
+var cs=getComputedStyle(root), cD=hex(cs.getPropertyValue('--upw-dot'), '67e8f9'), c1=hex(cs.getPropertyValue('--upw-arc1'), 'f472b6'),
+  c2=hex(cs.getPropertyValue('--upw-arc2'), 'a78bfa'), DOTC=[], ARC=[], GLOW=[];
+for (i=0; i<10; i++) DOTC.push(rgba(cD, [255, 255, 255], Math.max(0, i-5)*.12, Math.pow(i/9, .85)));
+for (i=0; i<8; i++) { ARC.push(rgba(c1, c2, i/7, .95)); GLOW.push(rgba(c1, c2, i/7, .2)); }
+var PINK=rgba(c1, c1, 0, 1), CYAN=rgba(cD, cD, 0, .7), spr=document.createElement('canvas');
+spr.width=spr.height=64;
+var sg=spr.getContext('2d', { willReadFrequently: true }), g=sg.createRadialGradient(32, 32, 0, 32, 32, 32);
+g.addColorStop(0, '#fff'); g.addColorStop(.16, rgba(c1, c1, 0, .95)); g.addColorStop(.45, rgba(c2, c2, 0, .3)); g.addColorStop(1, rgba(c2, c2, 0, 0));
+sg.fillStyle=g; sg.fillRect(0, 0, 64, 64);
+
+// cidades: botões (EV 0..NC-1) + hubs; pings à parte
+var btns=[].slice.call(root.querySelectorAll('.upw-gl-city')), NC=btns.length, NE=NC+CONFIG.hubs.length, NP=CONFIG.pings.length,
+  EV=new Float32Array(NE*3), EP=new Float32Array(NE*3), PV=new Float32Array(NP*3);
+btns.forEach(function (b, k) { vec(+b.getAttribute('data-lat')||0, +b.getAttribute('data-lon')||0, EV, k*3); });
+CONFIG.hubs.forEach(function (h, k) { vec(h[1], h[2], EV, (NC+k)*3); });
+CONFIG.pings.forEach(function (h, k) { vec(h[1], h[2], PV, k*3); });
+
+// cartão, "+1 aluno" e aviso para leitor de tela
+var tip=document.createElement('div'), CH=[], live=document.createElement('p');
+tip.className='upw-gl-tip';
+tip.innerHTML='<div class="upw-gl-tipbox"><span class="upw-gl-tipname"></span><span class="upw-gl-tiphoje"></span><span></span><span class="upw-gl-tipnum"><b></b>moeda local no painel</span></div>';
+layer.appendChild(tip);
+var TS=tip.querySelectorAll('span, b'); // 0 nome, 1 hoje, 2 país, 4 alunos
+for (i=0; i<4; i++) {
+  var el=document.createElement('div'); el.className='upw-gl-ping';
+  el.innerHTML='<span class="upw-gl-pingbox"><span class="upw-gl-pdot"></span><span></span></span>';
+  layer.appendChild(el); CH.push({ el: el, t: el.firstChild.lastChild, v: new Float32Array(3), t0: -9, on: 0, hid: 0 });
+}
+live.className='upw-gl-sr'; live.setAttribute('role', 'status'); root.appendChild(live);
+
+// estado
+var W=0, H=0, R=0, CX=0, CY=0, dpr=1, step=0, N=0, PT, LO, LA, SX, SY, SR, SB, Q=new Float32Array(4),
+  yaw=-CONFIG.startLon*D, pitch=CONFIG.startLat*D, p0=pitch, vy=0, vp=0, aw=0, hold=0, cyw=1, syw=0, cpt=1, spt=0,
+  clock=0, prev=0, raf=0, seen=0, paused=0, entered=0, morph=still ? 1 : 0, nArc=0, nPing=0, nTip=0, convAt=-9,
+  tc=-1, tUntil=0, tShown=0, sel=-1, hov=-1, over=0, tw=null, drag=null,
+  count = parseInt(num.textContent.replace(/\D/g, ''), 10) || 0, wk = week ? parseInt(week.textContent, 10) || 0 : 0,
+  ARCS=[], RIP=[], AX=new Float32Array(S+1), AY=new Float32Array(S+1), AV=new Uint8Array(S+1);
+for (i=0; i<16; i++) ARCS.push({ on: 0, p: new Float32Array(S*3+3), d: new Float32Array(3), t0: 0, g: 1, hd: 0, rip: 0, landed: 0, fixed: 0 });
+for (i=0; i<14; i++) RIP.push({ on: 0, v: new Float32Array(3), t0: 0, big: 0 });
+
+function build(st) { // pontos do globo: fileiras de latitude, só onde tem terra
+  var list=[], k=0, lat, n, j, lon;
+  for (lat=83; lat>-58; lat-=st, k++) {
+    n=Math.floor(360*Math.cos(lat*D)/st);
+    for (j=0; j<n; j++) { lon=-180+(j+k%2*.5)*360/n; if (land(lat, lon)) list.push(lat, lon); }
+  }
+  N=list.length/2; PT=new Float32Array(N*3); LO=new Float32Array(N); LA=new Float32Array(N);
+  SX=new Float32Array(N); SY=new Float32Array(N); SR=new Float32Array(N); SB=new Uint8Array(N);
+  for (j=0; j<N; j++) { LA[j]=list[j*2]; LO[j]=list[j*2+1]; vec(LA[j], LO[j], PT, j*3); }
+  step=st;
+}
+function proj(v, i) { // gira e projeta: Q = [x, y, frente (1) ou trás (-1), distância² do centro]
+  var x1=v[i]*cyw+v[i+2]*syw, z1=v[i+2]*cyw-v[i]*syw, y2=v[i+1]*cpt-z1*spt;
+  Q[0]=CX+x1*R; Q[1]=CY-y2*R; Q[2]=v[i+1]*spt+z1*cpt; Q[3]=x1*x1+y2*y2;
+}
+function face(k) { return EP[k*3+2]; }
+function arc(a, ai, b, bi, delay, rip, fixed, fast) { // arco em grande círculo, levantado no meio
+  var w=ang(a, ai, b, bi), o=ARCS[0], k, t, f0, f1, e, h=.04+.3*w/Math.PI, sw=Math.sin(w);
+  if (w<.05) return;
+  for (k=0; k<16; k++) { if (!ARCS[k].on) { o=ARCS[k]; break; } if (ARCS[k].t0<o.t0) o=ARCS[k]; }
+  for (k=0; k<=S; k++) {
+    t=k/S; f0=Math.sin((1-t)*w)/sw; f1=Math.sin(t*w)/sw; e=1+h*Math.sin(Math.PI*t);
+    o.p[k*3]=(a[ai]*f0+b[bi]*f1)*e; o.p[k*3+1]=(a[ai+1]*f0+b[bi+1]*f1)*e; o.p[k*3+2]=(a[ai+2]*f0+b[bi+2]*f1)*e;
+  }
+  set3(o.d, b, bi); o.on=1; o.t0=clock+(delay||0); o.g=fast ? .45+w*.35 : .8+w*.55; o.hd=fast ? 1.4 : .25; o.rip=rip||0; o.landed=0; o.fixed=fixed ? 1 : 0;
+}
+function ripple(v, i, big) {
+  var o=RIP[0], k;
+  for (k=0; k<14; k++) { if (!RIP[k].on) { o=RIP[k]; break; } if (RIP[k].t0<o.t0) o=RIP[k]; }
+  set3(o.v, v, i); o.on=1; o.t0=clock; o.big=big ? 1 : 0;
+}
+function chip(v, i, text, you) {
+  var o=CH[0], k;
+  for (k=1; k<4; k++) if (CH[k].t0<o.t0) o=CH[k];
+  set3(o.v, v, i); o.t.textContent=text; o.t0=clock; o.on=1;
+  proj(v, i); o.el.classList.toggle('upw-gl-l', !you&&Q[0]>W*.92-190); // na borda direita, a etiqueta abre para a esquerda
+  o.el.classList.remove('upw-on'); o.el.classList.toggle('upw-gl-you', !!you); void o.el.offsetWidth; o.el.classList.add('upw-on');
+}
+
+// piloto automático: arcos, alunos novos e cartão de cidade
+function autoArc() {
+  for (var n=0, a, b, w; n<14; n++) {
+    a=Math.floor(Math.random()*NE); b=Math.floor(Math.random()*NE); w=ang(EV, a*3, EV, b*3);
+    if (face(a)>.25&&face(b)>-.15&&w>.35&&w<1.9) return arc(EV, a*3, EV, b*3, 0, 1);
+  }
+}
+function ping() {
+  for (var n=0, k; n<10; n++) {
+    k=Math.floor(Math.random()*NP); proj(PV, k*3);
+    if (Q[2]>.35&&(tc<0||Math.abs(Q[0]-EP[tc*3])+Math.abs(Q[1]-EP[tc*3+1])>R*.9)) { ripple(PV, k*3); chip(PV, k*3, '+1 depósito de volta em '+CONFIG.pings[k][0]); return setCount(count+1); }
+  }
+}
+function setCount(n) { // o dígito que mudou sobe rolando
+  var old=fmt(count), s=fmt(n), k, sp;
+  count=n; num.textContent='';
+  for (k=0; k<s.length; k++) {
+    sp=document.createElement('span'); sp.textContent=s.charAt(k);
+    if (s.charAt(k)!==old.charAt(k-s.length+old.length)) sp.className='upw-gl-roll';
+    num.appendChild(sp);
+  }
+  if (week) week.textContent=++wk;
+}
+function showTip(k, until) {
+  if (k>=0&&k!==tc) {
+    var b=btns[k], h=b.getAttribute('data-hoje');
+    TS[0].textContent=b.textContent.trim(); TS[2].textContent=b.getAttribute('data-pais')||''; TS[4].textContent=b.getAttribute('data-alunos')||'';
+    TS[1].textContent=h; TS[1].style.display=h ? '' : 'none';
+  }
+  tc=k; tUntil=until||0;
+}
+function best(skip) { for (var k=0, b=-1, z=.3; k<NC; k++) if (k!==skip&&face(k)>z) { z=face(k); b=k; } return b; }
+// o mundo inteiro manda um arco para a cidade mais de frente
+function converge() {
+  var t=best(-1), got=[], n=0, k, j, ok;
+  if (morph<1||still||paused||clock-convAt<3||t<0) return;
+  convAt=clock; hold=clock+2.5; nPing=clock+4; nTip=clock+6;
+  for (k=0; k<NE&&n<8; k++) { // origens espalhadas (nada de arcos paralelos)
+    if (k===t||face(k)<-.05||ang(EV, k*3, EV, t*3)<.2) continue;
+    for (ok=1, j=0; j<n; j++) if (ang(EV, k*3, EV, got[j]*3)<.26) ok=0;
+    if (ok) { got.push(k); arc(EV, k*3, EV, t*3, n*.06, n ? 0 : 2, 0, 1); n++; }
+  }
+  setTimeout(function () { if (!paused) { chip(EV, t*3, CONFIG.you, 1); showTip(t, clock+3.4); } }, 1100);
+  return 1;
+}
+function burst(k) { // arcos saindo da cidade escolhida
+  for (var j=0, n=0, x; j<NE&&n<4; j++) {
+    x=(j*7+k*3)%NE;
+    if (x!==k&&face(x)>.05) { arc(EV, k*3, EV, x*3, n*.15, 1, still); n++; }
+  }
+  ripple(EV, k*3, 1);
+}
+function press() { btns.forEach(function (b, j) { b.setAttribute('aria-pressed', j===sel ? 'true' : 'false'); }); }
+function select(k) {
+  if (k===sel) { sel=-1; press(); showTip(-1); hold=clock+.5; live.textContent=''; return redraw(); }
+  var b=btns[k], dy=(-Math.atan2(EV[k*3], EV[k*3+2])-yaw)%(2*Math.PI), tp=cl(Math.asin(EV[k*3+1])*.8, -.5, .8);
+  if (dy>Math.PI) dy-=2*Math.PI; if (dy<-Math.PI) dy+=2*Math.PI;
+  sel=k; press(); vy=vp=0; hold=clock+7; showTip(k, clock+7);
+  live.textContent=b.textContent.trim()+', '+b.getAttribute('data-pais')+': '+b.getAttribute('data-alunos')+'';
+  if (still||paused) { yaw+=dy; pitch=tp; draw(); burst(k); redraw(); }
+  else tw={ y0: yaw, y1: yaw+dy, p0: pitch, p1: tp, t0: clock, d: .8+Math.abs(dy)*.35, k: k };
+}
+
+function draw() {
+  cyw=Math.cos(yaw); syw=Math.sin(yaw); cpt=Math.cos(pitch); spt=Math.sin(pitch);
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H); ctx.globalAlpha=1; ctx.globalCompositeOperation='source-over';
+  var r0=Math.max(.8, R*step*D*.235), m=morph, fl=Math.min(1, m*5), k, j, x, y, z, x1, z1, y2, z2, sx, sy, b, r, l, dl, e;
+  for (k=0; k<N; k++) {
+    x=PT[k*3]; y=PT[k*3+1]; z=PT[k*3+2];
+    x1=x*cyw+z*syw; z1=z*cyw-x*syw; y2=y*cpt-z1*spt; z2=y*spt+z1*cpt;
+    sx=CX+x1*R; sy=CY-y2*R;
+    if (z2<0) { b=.13+.1*z2; r=r0*.5; } // lado de trás: bem apagado
+    else { l=-.42*x1+.5*y2+.76*z2; b=(.42+.58*(l>0 ? l : 0))*(.22+.78*z2); r=r0*(.45+.55*z2); } // luz de cima/esquerda
+    if (m<1) { // entrada: mapa plano que se enrola na esfera
+      dl=((LO[k]+yaw/D)%360+540)%360-180;
+      e=ease(cl(m*1.9-.3-(1-Math.abs(dl)/180)*.6, 0, 1));
+      l=dl/180*R*1.36*(.3+.7*Math.cos(LA[k]*D)); sx=CX+l+(sx-CX-l)*e;
+      l=LA[k]/90*R*.72; sy=CY-l+(sy-CY+l)*e;
+      b=(.62+(b-.62)*e)*fl; r=r0*.78+(r-r0*.78)*e;
+    }
+    SX[k]=sx; SY[k]=sy; SR[k]=r; j=Math.round(b*9);
+    SB[k]=(j>9 ? 9 : j<0 ? 0 : j)+(z2<0 ? 16 : 0);
+  }
+  for (j=17; j!==10; j=j===25 ? 1 : j+1) { // pontos por brilho: de trás (17-25), depois da frente (1-9)
+    ctx.fillStyle=DOTC[j%16]; ctx.beginPath();
+    for (k=0; k<N; k++) if (SB[k]===j) {
+      if (j>16&&m>=1) ctx.rect(SX[k]-SR[k], SY[k]-SR[k], SR[k]*2, SR[k]*2);
+      else { ctx.moveTo(SX[k]+SR[k], SY[k]); ctx.arc(SX[k], SY[k], SR[k], 0, 6.2832); }
+    }
+    ctx.fill();
+  }
+  for (k=0; k<NE; k++) { proj(EV, k*3); EP[k*3]=Q[0]; EP[k*3+1]=Q[1]; EP[k*3+2]=Q[2]; }
+  if (m<1) return;
+  ctx.globalCompositeOperation='lighter'; ctx.lineCap=ctx.lineJoin='round';
+  for (k=0; k<16; k++) if (ARCS[k].on) drawArc(ARCS[k]);
+  for (k=0; k<14; k++) if (RIP[k].on) drawRipple(RIP[k]);
+  ctx.globalCompositeOperation='source-over';
+  for (k=0; k<NC; k++) { // marcadores das cidades dos botões
+    z=EP[k*3+2]; if (z<.02) continue;
+    e=.55+.45*z; b=k===sel||k===hov||k===tc;
+    ctx.globalAlpha=Math.min(1, z*3); ctx.strokeStyle=b ? PINK : CYAN; ctx.lineWidth=b ? 1.6 : 1;
+    ctx.beginPath(); ctx.arc(EP[k*3], EP[k*3+1], (b ? 9 : 6)*e, 0, 6.2832); ctx.stroke();
+    ctx.fillStyle='#fff'; ctx.beginPath(); ctx.arc(EP[k*3], EP[k*3+1], 2.4*e, 0, 6.2832); ctx.fill();
+  }
+  ctx.globalAlpha=1;
+}
+function drawArc(o) { // a linha cresce com uma luz na ponta e depois some
+  var age=clock-o.t0; if (age<0) return;
+  var head=o.fixed ? 1 : ease(Math.min(1, age/o.g)), tail=o.fixed ? 0 : ease(cl((age-o.g-o.hd)/.9, 0, 1));
+  if (tail>=1) { o.on=0; return; }
+  if (head>=1&&!o.landed) { o.landed=1; if (o.rip) ripple(o.d, 0, o.rip>1); }
+  var fh=head*S, ft=tail*S, i0=Math.floor(ft), i1=Math.ceil(fh), k, c, cur, open, pass, f;
+  if (i1<=i0) return;
+  for (k=i0; k<=i1; k++) { proj(o.p, k*3); AX[k]=Q[0]; AY[k]=Q[1]; AV[k]=Q[2]>0||Q[3]>1 ? 1 : 0; } // atrás do globo não aparece
+  f=fh-i1+1; if (i1>0&&f<1) { AX[i1]=AX[i1-1]+(AX[i1]-AX[i1-1])*f; AY[i1]=AY[i1-1]+(AY[i1]-AY[i1-1])*f; }
+  f=ft-i0; if (i0<S&&f>0) { AX[i0]+=(AX[i0+1]-AX[i0])*f; AY[i0]+=(AY[i0+1]-AY[i0])*f; }
+  for (pass=0; pass<2; pass++) { // 1ª passada: brilho largo; 2ª: linha fina
+    ctx.lineWidth=pass ? 1.5 : 5; open=0; cur=-1;
+    for (k=i0; k<i1; k++) {
+      if (!AV[k]||!AV[k+1]) { if (open) ctx.stroke(); open=0; continue; }
+      c=k*8/S | 0;
+      if (!open||c!==cur) { if (open) ctx.stroke(); ctx.strokeStyle=pass ? ARC[c] : GLOW[c]; ctx.beginPath(); ctx.moveTo(AX[k], AY[k]); cur=c; open=1; }
+      ctx.lineTo(AX[k+1], AY[k+1]);
+    }
+    if (open) ctx.stroke();
+  }
+  if (head<1&&AV[i1]) ctx.drawImage(spr, AX[i1]-13, AY[i1]-13, 26, 26);
+}
+function drawRipple(o) { // onda deitada na superfície do globo
+  var p=(clock-o.t0)/(o.big ? 1.6 : 1.3), k, pp, rad, a;
+  if (p>=1) { o.on=0; return; }
+  proj(o.v, 0); if (Q[2]<.05) return;
+  a=Math.atan2(Q[1]-CY, Q[0]-CX);
+  for (k=0; k<=o.big; k++) {
+    pp=p-k*.22; if (pp<=0) continue;
+    rad=R*(o.big ? .13 : .07)*(1-Math.pow(1-pp, 3))+1;
+    ctx.globalAlpha=Math.pow(1-pp, 1.6)*Q[2]; ctx.strokeStyle=o.big ? PINK : CYAN; ctx.lineWidth=o.big ? 2 : 1.4;
+    ctx.beginPath(); ctx.ellipse(Q[0], Q[1], rad*Math.max(.08, Q[2]), rad, a, 0, 6.2832); ctx.stroke();
+  }
+  if (p<.35) { ctx.globalAlpha=(1-p/.35)*Q[2]; ctx.drawImage(spr, Q[0]-16, Q[1]-16, 32, 32); }
+  ctx.globalAlpha=1;
+}
+function place() { // cartão e "+1 aluno" acompanham o giro
+  var k, o, x, lw=W/1.2, mg=lw<600 ? 78 : 100, on=tc>=0&&(clock<tUntil||tc===hov||tc===sel), show=on&&EP[tc*3+2]>.12;
+  if (!on) tc=-1;
+  if (show) {
+    k=tc*3; x=EP[k];
+    tip.style.transform='translate('+x.toFixed(1)+'px,'+EP[k+1].toFixed(1)+'px)';
+    tip.style.setProperty('--upw-dx', (cl(x, lw*.1+mg, lw*1.1-mg)-x).toFixed(1)+'px'); 
+  }
+  if (show!==tShown) { tShown=show; tip.classList.toggle('upw-on', show); }
+  for (k=0; k<4; k++) {
+    o=CH[k]; if (!o.on) continue;
+    if (clock-o.t0>2.8) { o.on=0; o.el.classList.remove('upw-on'); continue; }
+    proj(o.v, 0);
+    if ((Q[2]<.08)!==!!o.hid) { o.hid=!o.hid; o.el.classList.toggle('upw-hid', o.hid); }
+    o.el.style.transform='translate('+Q[0].toFixed(1)+'px,'+Q[1].toFixed(1)+'px)';
+  }
+}
+
+function frame(now) {
+  raf=requestAnimationFrame(frame);
+  var md=prev ? Math.min(.5, (now-prev)/1000) : .016, dt=Math.min(.1, md), t, c;
+  prev=now; clock+=dt;
+  if (morph<1) { morph=Math.min(1, morph+md/1.7); if (morph>=1) { nArc=clock+.1; nPing=clock+1.2; nTip=clock+2.6; } } // entrada: só anda com a dobra na tela
+  if (tw) { // indo até a cidade escolhida
+    t=Math.min(1, (clock-tw.t0)/tw.d); c=ease(t);
+    yaw=tw.y0+(tw.y1-tw.y0)*c; pitch=tw.p0+(tw.p1-tw.p0)*c;
+    if (t>=1) { burst(tw.k); tw=null; }
+  } else if (!drag) { // inércia + giro automático (bem devagar com o mouse em cima)
+    yaw+=vy*dt; pitch=cl(pitch+vp*dt, -.6, .9); vy*=Math.exp(-dt*2.6); vp*=Math.exp(-dt*3);
+    aw+=((morph<1||clock<hold ? 0 : over ? .15 : 1)-aw)*(1-Math.exp(-dt*1.8));
+    yaw+=CONFIG.speed*D*dt*aw; pitch+=(p0-pitch)*(1-Math.exp(-dt*.5))*aw;
+  }
+  if (morph>=1) {
+    if (clock>nArc) { autoArc(); nArc=clock+CONFIG.arcEvery*(.6+Math.random()*.8); }
+    if (clock>nPing) { ping(); nPing=clock+CONFIG.pingEvery*(.8+Math.random()*.4); }
+    if (clock>nTip&&sel<0&&hov<0&&!drag) { c=best(tc); if (c>=0) showTip(c, clock+3); nTip=clock+6.5; }
+  }
+  draw(); place();
+}
+function start() { if (!raf&&seen&&entered&&!paused&&!still&&!document.hidden) { prev=0; raf=requestAnimationFrame(frame); } }
+function stop() { if (raf) cancelAnimationFrame(raf); raf=0; }
+function redraw() { if (!raf) { draw(); place(); } }
+function resize() {
+  var w=stage.clientWidth, h=stage.clientHeight, st;
+  if (!w||!h) return;
+  W=w*1.2; H=h*1.2; CX=W/2; CY=H/2; R=w<600 ? Math.min(w*.44, h*.48) : Math.min(w*.41, h*.45);
+  dpr=Math.min(window.devicePixelRatio||1, 2); if (W*dpr>1800) dpr=1800/W;
+  cv.width=Math.round(W*dpr); cv.height=Math.round(H*dpr);
+  stage.style.setProperty('--upw-gs', (R*2).toFixed(1)+'px');
+  st=R<190 ? 2.5 : R<240 ? 2.2 : 2; // globo pequeno = menos pontos
+  if (st!==step) build(st);
+  if (entered) redraw();
+}
+function enter() {
+  if (entered) return;
+  entered=1; root.classList.add('upw-in');
+  if (still) { // movimento reduzido: globo parado, com alguns arcos fixos e o cartão de uma cidade
+    draw();
+    for (i=1; i<Math.min(NC, 4); i++) arc(EV, 0, EV, i*3, 0, 0, 1);
+    showTip(0, 1e9); redraw();
+  }
+  start();
+}
+
+// arrastar (com inércia), passar o mouse e clicar/tocar
+function local(e) { var r=cv.getBoundingClientRect(); return [e.clientX-r.left, e.clientY-r.top]; }
+function pick(p) {
+  for (var k=0, b=-1, bd=576, d; k<NC; k++) { d=Math.pow(EP[k*3]-p[0], 2)+Math.pow(EP[k*3+1]-p[1], 2); if (EP[k*3+2]>.12&&d<bd) { bd=d; b=k; } }
+  return b;
+}
+function unhover() { if (tc===hov) tUntil=clock+(still ? 0 : .6); }
+hit.addEventListener('pointerdown', function (e) {
+  if (e.button>0||morph<1) return;
+  drag={ id: e.pointerId, x: e.clientX, y: e.clientY, lx: e.clientX, ly: e.clientY, lt: e.timeStamp, moved: 0, touch: e.pointerType==='touch' };
+  vy=vp=0; tw=null;
+  if (!drag.touch) try { hit.setPointerCapture(e.pointerId); } catch (er) {}
+}, { passive: true });
+hit.addEventListener('pointermove', function (e) {
+  var d=drag, dx, dy, dt, k;
+  if (d&&e.pointerId===d.id) {
+    dx=e.clientX-d.lx; dy=e.clientY-d.ly; dt=Math.max(1, e.timeStamp-d.lt);
+    if (!d.moved&&Math.abs(e.clientX-d.x)+Math.abs(e.clientY-d.y)<6) return;
+    if (!d.moved) { d.moved=1; hit.classList.add('upw-grab'); unhover(); hov=-1; if (hint) hint.classList.add('upw-off'); }
+    yaw+=dx/R; vy=vy*.4+dx/R/dt*600;
+    if (!d.touch) { pitch=cl(pitch+dy/R, -.6, .9); vp=vp*.4+dy/R/dt*600; }
+    d.lx=e.clientX; d.ly=e.clientY; d.lt=e.timeStamp; hold=clock+1.5;
+    return redraw();
+  }
+  if (e.pointerType!=='mouse') return;
+  over=1; k=pick(local(e));
+  if (k!==hov) { if (k<0) unhover(); hov=k; hit.classList.toggle('upw-pt', k>=0); if (k>=0) showTip(k, clock+1.5); redraw(); }
+}, { passive: true });
+function up(e) {
+  var d=drag, p, k, x, y, z, z1, T, n, j;
+  if (!d||e.pointerId!==d.id) return;
+  drag=null; hit.classList.remove('upw-grab');
+  if (e.type==='pointercancel'||e.timeStamp-d.lt>120||still||paused) vy=vp=0;
+  if (d.moved||e.type==='pointercancel') return;
+  p=local(e); k=pick(p);
+  if (k>=0) return select(k); // toque numa cidade: abre o cartão
+  x=(p[0]-CX)/R; y=(CY-p[1])/R; z=1-x*x-y*y;
+  if (z<=0||still||paused) return;
+  z=Math.sqrt(z); z1=z*cpt-y*spt; // ponto tocado no globo: liga as cidades próximas
+  T=new Float32Array([x*cyw-z1*syw, y*cpt+z*spt, x*syw+z1*cyw]);
+  for (n=0, j=0; j<NE&&n<3; j++) if (face(j)>.1&&ang(EV, j*3, T, 0)>.25&&ang(EV, j*3, T, 0)<1.4) { arc(EV, j*3, T, 0, n*.12, n ? 0 : 2); n++; }
+  if (!n) ripple(T, 0, 1);
+  hold=clock+2;
+}
+hit.addEventListener('pointerup', up);
+hit.addEventListener('pointercancel', up);
+hit.addEventListener('pointerleave', function () { over=0; if (hov>=0) { unhover(); hov=-1; hit.classList.remove('upw-pt'); redraw(); } });
+btns.forEach(function (b, k) {
+  b.addEventListener('click', function () { select(k); });
+  b.addEventListener('keydown', function (e) { // setas andam entre as cidades
+    var d={ ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1, Home: -k, End: NC-1-k }[e.key];
+    if (d===undefined) return;
+    e.preventDefault(); btns[(k+d+NC)%NC].focus();
+  });
+});
+pauseBtn.addEventListener('click', function () {
+  paused=paused ? 0 : 1;
+  pauseBtn.setAttribute('aria-pressed', paused ? 'true' : 'false');
+  pauseBtn.setAttribute('aria-label', paused ? 'Retomar animação' : 'Pausar animação');
+  root.classList.toggle('upw-paused', !!paused);
+  if (paused) { stop(); tw=null; vy=vp=0; if (morph<1) { morph=1; redraw(); } } else start();
+});
+var cta=q('.upw-gl-btn');
+if (cta) { cta.addEventListener('pointerenter', converge, { passive: true }); cta.addEventListener('focus', converge); }
+root.upwConverge=converge; // usado só pela prévia
+
+cv.addEventListener('contextrestored', function () { if (entered) redraw(); }); // o navegador apagou o canvas: desenha de novo
+new ResizeObserver(resize).observe(stage); resize();
+new IntersectionObserver(function (en) { seen=en[en.length-1].isIntersecting; if (seen) { enter(); start(); } else stop(); }).observe(root);
+document.addEventListener('visibilitychange', function () { if (document.hidden) stop(); else start(); });
+});
+})();
+</script>
+
+
+<script>
+  // Só para a prévia: se ninguém passar o mouse no botão principal, o "mundo ligando para você" acontece sozinho
+  // assim que o globo termina de se formar (tenta de novo algumas vezes até ele ficar pronto). Não precisa copiar.
+  setTimeout(function () {
+    var s = document.querySelector('.upw-sec-globe'), n = 0, t = setInterval(function () { if (!s || !s.upwConverge || s.upwConverge() || ++n > 12) clearInterval(t); }, 250);
+  }, 1700);
+</script>
+</body>
+</html>
