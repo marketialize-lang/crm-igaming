@@ -644,5 +644,82 @@ document.addEventListener('visibilitychange', function () { if (document.hidden)
     var s = document.querySelector('.upw-sec-globe'), n = 0, t = setInterval(function () { if (!s || !s.upwConverge || s.upwConverge() || ++n > 12) clearInterval(t); }, 250);
   }, 1700);
 </script>
+<!-- Dobra 2: para onde vai o dinheiro (cascata no scroll) -->
+<style>
+.cf{position:relative;height:340vh;background:var(--paper);color:var(--ink)}
+.cf-pin{position:sticky;top:52px;height:calc(100vh - 52px);display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,5vw,80px);align-items:center;max-width:1480px;margin:0 auto;padding:clamp(24px,4vw,60px) clamp(18px,2.25vw,30px)}
+.cf-index{display:block;margin-bottom:14px;color:var(--signal);font-size:10px;font-weight:700;letter-spacing:.09em;text-transform:uppercase}
+.cf h2{margin:0;font-size:clamp(40px,5.4vw,92px);font-weight:650;letter-spacing:-.075em;line-height:.84;text-transform:uppercase}
+.cf h2 em{color:var(--signal);font-style:normal}
+.cf-lead{max-width:440px;margin:28px 0 0;color:var(--muted-dark);font-size:16px;line-height:1.5}
+.cf-big{margin-top:clamp(28px,5vh,56px);padding-top:18px;border-top:1px solid var(--line)}
+.cf-big small{display:block;color:var(--muted-dark);font-size:10px;font-weight:700;letter-spacing:.09em;text-transform:uppercase}
+.cf-num{display:block;margin-top:10px;font-size:clamp(54px,7vw,120px);font-weight:650;letter-spacing:-.08em;line-height:.8;font-variant-numeric:tabular-nums;transition:color .4s}
+.cf-num.end{color:var(--signal)}
+.cf-rows{border-top:1px solid var(--line)}
+.cf-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 18px;align-items:center;padding:clamp(10px,1.6vh,16px) 0;border-bottom:1px solid var(--line);opacity:.18;transform:translateX(18px);transition:opacity .6s var(--ease),transform .6s var(--ease)}
+.cf-row.on{opacity:1;transform:none}
+.cf-row b{font-size:clamp(15px,1.25vw,19px);font-weight:600;letter-spacing:-.02em}
+.cf-row span{grid-column:1;color:var(--muted-dark);font-size:12px}
+.cf-row i{grid-row:1/3;grid-column:2;justify-self:end;white-space:nowrap;font-style:normal;font-size:clamp(17px,1.5vw,22px);font-weight:600;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.cf-bar{grid-column:1/-1;height:6px;background:rgba(11,11,11,.07)}
+.cf-bar s{display:block;height:100%;width:0;background:var(--ink);transition:width .9s var(--ease)}
+.cf-row.cost .cf-bar s{background:var(--signal)}
+.cf-row.cost i{color:var(--signal)}
+.cf-row.total{border-bottom:0}
+.cf-row.total b{font-size:clamp(20px,1.8vw,28px)}
+.cf-row.total i{font-size:clamp(22px,2vw,30px);color:var(--ink)}
+.cf-row.own{background:var(--ink);color:#fff;padding-left:16px;padding-right:16px;margin-top:10px}
+.cf-row.own span{color:#c8c6c2}.cf-row.own i{color:var(--signal)}.cf-row.own .cf-bar{background:rgba(255,255,255,.1)}.cf-row.own .cf-bar s{background:var(--signal)}
+.cf-note{margin:14px 0 0;color:var(--muted-dark);font-size:11px}
+@media (max-width:900px){.cf{height:auto}.cf-pin{position:static;height:auto;grid-template-columns:1fr}.cf-row{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.cf{height:auto}.cf-pin{position:static;height:auto}.cf-row{opacity:1;transform:none;transition:none}.cf-bar s{transition:none}}
+</style>
+<section class="cf" id="como-funciona" aria-labelledby="cf-t">
+  <div class="cf-pin">
+    <div>
+      <span class="cf-index">02 / Para onde vai o dinheiro</span>
+      <h2 id="cf-t">Um milhão de GGR <em>chega menor</em> no seu bolso.</h2>
+      <p class="cf-lead">Acompanhe um mês de uma casa com R$ 1 milhão de GGR. Cada linha que acende é um desconto que o painel de GGR esconde e que o CAIYUAN mostra por jogador, por país e por jogo.</p>
+      <div class="cf-big"><small id="cf-lbl">GGR do mês</small><span class="cf-num" id="cf-num">R$ 1.000.000</span></div>
+    </div>
+    <div>
+      <div class="cf-rows">
+        <div class="cf-row" data-v="1000000"><b>GGR do mês</b><span>O número que todo dono olha primeiro</span><i>R$ 1.000.000</i><div class="cf-bar"><s></s></div></div>
+        <div class="cf-row cost" data-v="-140000"><b>Royalty dos provedores</b><span>Cada estúdio cobra uma fatia do GGR dos jogos dele</span><i>− R$ 140.000</i><div class="cf-bar"><s></s></div></div>
+        <div class="cf-row cost" data-v="-120000"><b>Imposto do país</b><span>Taxa diferente em cada licença e com data de vigência</span><i>− R$ 120.000</i><div class="cf-bar"><s></s></div></div>
+        <div class="cf-row cost" data-v="-45000"><b>Taxas de pagamento</b><span>PIX, carteiras e cartões, no depósito e no saque</span><i>− R$ 45.000</i><div class="cf-bar"><s></s></div></div>
+        <div class="cf-row cost" data-v="-100000"><b>Bônus</b><span>Parte dele foi para quem ia depositar de qualquer jeito</span><i>− R$ 100.000</i><div class="cf-bar"><s></s></div></div>
+        <div class="cf-row cost" data-v="-150000"><b>Afiliados e influenciadores</b><span>CPA e RevShare, inclusive de depositante que nunca voltou</span><i>− R$ 150.000</i><div class="cf-bar"><s></s></div></div>
+        <div class="cf-row total" data-v="445000" data-total="1"><b>Lucro real</b><span>O que sobra antes de equipe, mídia e servidor</span><i>R$ 445.000</i><div class="cf-bar"><s></s></div></div>
+        <div class="cf-row own" data-v="140000" data-own="1"><b>Com jogos sem royalty</b><span>O mesmo volume nos jogos originais do CAIYUAN devolve a linha do royalty</span><i>+ R$ 140.000</i><div class="cf-bar"><s></s></div></div>
+      </div>
+      <p class="cf-note">Exemplo ilustrativo com percentuais dentro das faixas de mercado. Os números da sua casa saem no diagnóstico gratuito.</p>
+    </div>
+  </div>
+</section>
+<script>
+(function(){
+  var sec=document.querySelector('.cf'); if(!sec) return;
+  var rows=[].slice.call(sec.querySelectorAll('.cf-row')), num=document.getElementById('cf-num'), lbl=document.getElementById('cf-lbl'),
+      still=matchMedia('(prefers-reduced-motion: reduce)').matches, shown=-1, cur=1000000, target=1000000, raf=0;
+  function fmt(n){return 'R$ '+Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g,'.');}
+  function tick(){ cur+= (target-cur)*.12; if(Math.abs(target-cur)<500) cur=target; num.textContent=fmt(cur); raf=cur!==target?requestAnimationFrame(tick):0; }
+  function show(k){
+    if(k===shown) return; shown=k; var total=1000000;
+    rows.forEach(function(r,i){ var on=i<=k, v=+r.dataset.v; r.classList.toggle('on',on);
+      r.querySelector('s').style.width=on?(Math.min(100,Math.abs(v)/10000)+'%'):'0';
+      if(on&&i>0&&!r.dataset.total&&!r.dataset.own) total+=v; });
+    var last=rows[k]||rows[0];
+    target = last.dataset.own ? total+140000 : total;
+    lbl.textContent = last.dataset.own ? 'Lucro real com jogos sem royalty' : (k>=rows.length-2 ? 'Lucro real do mês' : 'Sobrando até aqui');
+    num.classList.toggle('end', k>=rows.length-2);
+    if(!raf) raf=requestAnimationFrame(tick);
+  }
+  if(still||innerWidth<=900){ show(rows.length-1); return; }
+  function onScroll(){ var r=sec.getBoundingClientRect(), p=(-r.top)/(r.height-innerHeight); p=Math.max(0,Math.min(1,p)); show(Math.min(rows.length-1,Math.floor(p*rows.length*1.05))); }
+  addEventListener('scroll',onScroll,{passive:true}); onScroll();
+})();
+</script>
 </body>
 </html>
