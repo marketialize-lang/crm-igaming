@@ -1,0 +1,58 @@
+WEBVTT
+
+1
+00:00:00.450 --> 00:00:01.666
+Ganancia por juego.
+
+2
+00:00:01.946 --> 00:00:08.175
+Ganancia real por juego y proveedor, con RTP, y recomendación de juegos donde el margen solo desempata.
+
+3
+00:00:09.617 --> 00:00:14.374
+No todos los juegos dejan la misma ganancia, porque la regalía cambia por proveedor.
+
+4
+00:00:14.654 --> 00:00:19.411
+Aquí ve, por juego, la apuesta, el GGR, la regalía, la ganancia real y el RTP.
+
+5
+00:00:20.850 --> 00:00:26.525
+En cada casa activa o desactiva priorizar juegos sin regalías y ajusta la tolerancia de RTP.
+
+6
+00:00:26.805 --> 00:00:29.279
+El panel solo destaca: nada cambia solo.
+
+7
+00:00:30.717 --> 00:00:33.447
+La recomendación para el jugador usa su afinidad.
+
+8
+00:00:33.727 --> 00:00:39.850
+El margen solo desempata entre juegos de RTP equivalente y nunca pasa por delante de un RTP mejor.
+
+9
+00:00:41.283 --> 00:00:48.643
+Para que los números cuadren, registre los juegos, el RTP y la categoría en Costos, y pida a la casa que envíe el resumen por juego.
+
+10
+00:00:50.083 --> 00:00:56.185
+Siga el enlace a Ganancia real y simule cuánto cambia al migrar parte de los jugadores a juegos sin regalías.
+
+11
+00:00:56.465 --> 00:00:58.363
+Es una estimación, no una garantía.
+
+12
+00:00:59.783 --> 00:01:04.477
+Use la variable de juego recomendado en los mensajes y el texto sale con el RTP.
+
+13
+00:01:04.757 --> 00:01:10.005
+Recuerde: quien está autoexcluido, es menor o tiene bloqueo de riesgo no recibe recomendación.
+
+14
+00:01:10.285 --> 00:01:12.269
+El juego responsable va primero.
+

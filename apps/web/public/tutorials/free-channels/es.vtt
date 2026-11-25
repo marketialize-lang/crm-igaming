@@ -1,0 +1,62 @@
+WEBVTT
+
+1
+00:00:00.450 --> 00:00:03.181
+Canales gratis: correo, notificación y pop-up.
+
+2
+00:00:03.461 --> 00:00:07.706
+Configure el correo, la notificación web y el pop-up con el SDK del sitio.
+
+3
+00:00:09.150 --> 00:00:14.099
+El correo, la notificación en el navegador y el pop-up en el sitio no cobran por mensaje.
+
+4
+00:00:14.379 --> 00:00:16.769
+Sirven para lo que no necesita WhatsApp.
+
+5
+00:00:17.049 --> 00:00:20.206
+Use estos canales para lo que no pide respuesta inmediata.
+
+6
+00:00:21.650 --> 00:00:28.455
+En el correo, use el SMTP de la instalación o el propio de la casa, complete el remitente, guarde y envíe una prueba.
+
+7
+00:00:29.883 --> 00:00:32.145
+En la notificación web, active el canal.
+
+8
+00:00:32.425 --> 00:00:36.521
+El jugador debe aceptar la notificación en el sitio antes de recibirla.
+
+9
+00:00:37.950 --> 00:00:42.643
+En el pop-up, active el canal y defina por cuántas horas el mensaje queda disponible.
+
+10
+00:00:44.083 --> 00:00:51.038
+Para pop-up y notificación, pida al programador que coloque el SDK en las páginas de la casa, siguiendo estas instrucciones.
+
+11
+00:00:52.483 --> 00:00:55.598
+En los flujos y campañas, elija el orden de los canales.
+
+12
+00:00:55.878 --> 00:00:58.673
+Marque solo gratis para nunca gastar en WhatsApp.
+
+13
+00:01:00.117 --> 00:01:03.189
+El pop-up solo aparece cuando el jugador vuelve al sitio.
+
+14
+00:01:03.469 --> 00:01:06.903
+En el correo, configure SPF y DKIM para no caer en spam.
+
+15
+00:01:07.183 --> 00:01:10.106
+Empiece por el correo: es lo más simple de configurar.
+

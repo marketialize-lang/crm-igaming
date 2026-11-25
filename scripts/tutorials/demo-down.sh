@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Derruba a demonstracao dos tutoriais (API, worker, gateway, meta-capi, simulador, painel). Nao apaga dados.
 RUN=/tmp/demo
-for n in web sim capi gw api; do
+for n in web sim capi gw api mock; do
   if [ -f "$RUN/$n.pid" ]; then
     pid=$(cat "$RUN/$n.pid"); kill "$pid" 2>/dev/null && echo "parado: $n ($pid)"; rm -f "$RUN/$n.pid"
   fi

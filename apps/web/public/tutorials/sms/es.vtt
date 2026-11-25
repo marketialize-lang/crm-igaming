@@ -1,0 +1,58 @@
+WEBVTT
+
+1
+00:00:00.450 --> 00:00:02.221
+SMS con su proveedor.
+
+2
+00:00:02.501 --> 00:00:07.343
+Conectar Twilio, Vonage o HTTP propio, ver el costo antes y respetar PARAR.
+
+3
+00:00:08.783 --> 00:00:11.834
+El SMS llega a quien no usa WhatsApp ni correo.
+
+4
+00:00:12.114 --> 00:00:17.469
+Usa su propio proveedor: elija Twilio, Vonage o HTTP propio y pegue las credenciales.
+
+5
+00:00:18.883 --> 00:00:21.486
+Complete el costo por segmento de cada país.
+
+6
+00:00:21.766 --> 00:00:26.758
+El sistema cuenta los segmentos y estima el gasto antes del envío, sin sustos en la factura.
+
+7
+00:00:28.183 --> 00:00:32.279
+En el panel del proveedor, configure el webhook firmado de recibos de entrega.
+
+8
+00:00:32.559 --> 00:00:34.266
+Así sabe qué llegó de verdad.
+
+9
+00:00:35.683 --> 00:00:40.419
+Quien responda PARAR o STOP entra en la lista de bloqueo y nunca más recibe SMS.
+
+10
+00:00:40.699 --> 00:00:42.982
+Es automático y respeta al jugador.
+
+11
+00:00:44.417 --> 00:00:46.635
+Use el estimador para probar un texto.
+
+12
+00:00:46.915 --> 00:00:52.889
+Los acentos y emojis hacen que el mensaje use más segmentos y cueste más; los mensajes cortos ahorran.
+
+13
+00:00:54.317 --> 00:00:59.522
+En campañas y flujos, incluya el SMS y confirme la estimación de costo antes de enviar.
+
+14
+00:00:59.802 --> 00:01:07.845
+Respete el horario silencioso y el límite diario, y nunca prometa ganancias: mensajes claros y honestos protegen al jugador y a su casa.
+

@@ -1,0 +1,70 @@
+WEBVTT
+
+1
+00:00:00.450 --> 00:00:03.309
+Radar de saque: liquidez dos canais de pagamento.
+
+2
+00:00:03.589 --> 00:00:08.623
+Preveja quando o saldo de cada canal vai acabar e quanto recarregar, sem mexer nos saques.
+
+3
+00:00:10.050 --> 00:00:14.743
+Saque que não sai porque o canal ficou sem saldo derruba a confiança e o redepósito.
+
+4
+00:00:15.023 --> 00:00:17.199
+O radar prevê quando o saldo acaba.
+
+5
+00:00:17.479 --> 00:00:20.274
+Ele só avisa: nunca segura nem atrasa saques.
+
+6
+00:00:21.717 --> 00:00:25.045
+Crie os canais da casa, como PIX, e-wallet ou USDT.
+
+7
+00:00:25.325 --> 00:00:30.274
+Em cada um, liste os métodos como chegam nos eventos de saque e defina o piso de alerta.
+
+8
+00:00:31.717 --> 00:00:38.885
+Cada card mostra a hora prevista de zerar, no caso esperado e no pior caso, a saída das próximas horas e a recarga sugerida.
+
+9
+00:00:40.317 --> 00:00:45.330
+Assim que recarregar um canal, clique em registrar recarga para o saldo estimado acompanhar.
+
+10
+00:00:45.610 --> 00:00:48.277
+Você evita recarregar de menos ou de mais.
+
+11
+00:00:49.717 --> 00:00:55.605
+Teste cenários de estresse: mais saques numa promoção ou um canal fora do ar redistribuindo para os outros.
+
+12
+00:00:55.885 --> 00:00:57.485
+Prepare-se antes do pico.
+
+13
+00:00:58.917 --> 00:01:04.719
+Nos ajustes do radar, defina a janela do alerta, a janela de recarga e as semanas usadas na média.
+
+14
+00:01:04.999 --> 00:01:08.029
+Com menos de 14 dias de histórico, não há alerta.
+
+15
+00:01:09.450 --> 00:01:12.351
+Abra o radar toda manhã e depois de cada promoção.
+
+16
+00:01:12.631 --> 00:01:15.767
+Pagar saque no prazo protege a confiança do jogador.
+
+17
+00:01:16.047 --> 00:01:21.039
+O radar é uma previsão, não uma garantia, então mantenha uma margem de segurança no saldo.
+

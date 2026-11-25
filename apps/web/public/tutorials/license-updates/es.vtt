@@ -1,0 +1,62 @@
+WEBVTT
+
+1
+00:00:00.450 --> 00:00:02.306
+Licencia y actualizaciones.
+
+2
+00:00:02.586 --> 00:00:07.727
+Instale la licencia, vea la versión y actualice solo, con respaldo y reversión automática.
+
+3
+00:00:09.150 --> 00:00:14.526
+La licencia habilita el uso en su servidor, y las actualizaciones traen mejoras y correcciones.
+
+4
+00:00:14.806 --> 00:00:18.561
+Aquí ve la versión instalada y hasta cuándo tiene derecho a actualizar.
+
+5
+00:00:19.983 --> 00:00:24.869
+Copie el ID de la instalación y envíelo al vendedor para recibir el archivo de licencia.
+
+6
+00:00:26.283 --> 00:00:28.971
+Cargue el archivo de licencia o pegue el contenido.
+
+7
+00:00:29.251 --> 00:00:32.707
+Sin licencia, el sistema corre en modo demostración o prueba.
+
+8
+00:00:34.150 --> 00:00:39.505
+Para actualizar, descargue el paquete y ejecute en el servidor el script update, apuntando al archivo.
+
+9
+00:00:40.950 --> 00:00:44.513
+El script hace respaldo, aplica, migra, reinicia y verifica.
+
+10
+00:00:44.793 --> 00:00:46.286
+Si falla, vuelve solo.
+
+11
+00:00:46.566 --> 00:00:49.297
+Se puede deshacer después con la opción de rollback.
+
+12
+00:00:50.717 --> 00:00:56.519
+Como no hay soporte del vendedor, planifique la actualización en un horario tranquilo, con el respaldo a mano.
+
+13
+00:00:57.950 --> 00:01:01.619
+Ejecute antes con dry-run para solo revisar el paquete.
+
+14
+00:01:01.899 --> 00:01:04.566
+Y copie los respaldos también fuera del servidor.
+
+15
+00:01:04.846 --> 00:01:08.067
+Anote la versión instalada antes de cada actualización.
+

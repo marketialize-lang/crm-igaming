@@ -1,0 +1,66 @@
+WEBVTT
+
+1
+00:00:00.450 --> 00:00:02.306
+Profit simulator before sending.
+
+2
+00:00:02.586 --> 00:00:07.685
+See the incremental real-profit range before sending and compare with what was delivered.
+
+3
+00:00:09.117 --> 00:00:10.930
+Sending blind is expensive.
+
+4
+00:00:11.210 --> 00:00:16.309
+Before you send a campaign, the simulator shows the range of real profit it may generate.
+
+5
+00:00:16.589 --> 00:00:17.869
+Start a new campaign.
+
+6
+00:00:19.283 --> 00:00:21.779
+Pick the audience and click simulate profit.
+
+7
+00:00:22.059 --> 00:00:27.158
+Self-excluded players and those at risk of harm are removed from the calculation first.
+
+8
+00:00:28.583 --> 00:00:33.597
+The result is a range, p10 to p90, covering 80% of scenarios.
+
+9
+00:00:33.877 --> 00:00:37.077
+Look at bonus and message costs too, not just revenue.
+
+10
+00:00:38.517 --> 00:00:43.999
+Without enough history it shows weak estimate and uses a conservative value you can adjust.
+
+11
+00:00:44.279 --> 00:00:46.839
+A larger control group improves the forecast.
+
+12
+00:00:48.283 --> 00:00:49.563
+Save it as promised.
+
+13
+00:00:49.843 --> 00:00:55.326
+After sending, Profit proof compares promised with delivered, and you learn with every campaign.
+
+14
+00:00:56.750 --> 00:01:00.718
+Simulate before every large send and compare with what was delivered.
+
+15
+00:01:00.998 --> 00:01:03.942
+The range is an estimate, not guaranteed profit.
+
+16
+00:01:04.222 --> 00:01:07.294
+Always respect Meta rules and responsible gaming.
+

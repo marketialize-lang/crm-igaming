@@ -1,0 +1,70 @@
+WEBVTT
+
+1
+00:00:00.450 --> 00:00:03.202
+Radar de retiros: liquidez de los canales de pago.
+
+2
+00:00:03.482 --> 00:00:08.410
+Prevea cuándo se acabará el saldo de cada canal y cuánto recargar, sin tocar los retiros.
+
+3
+00:00:09.850 --> 00:00:14.565
+Un retiro que no sale porque el canal quedó sin saldo daña la confianza y el redepósito.
+
+4
+00:00:14.845 --> 00:00:17.106
+El radar prevé cuándo se acaba el saldo.
+
+5
+00:00:17.386 --> 00:00:20.159
+Solo avisa: nunca retiene ni retrasa retiros.
+
+6
+00:00:21.583 --> 00:00:24.826
+Cree los canales de la casa, como PIX, e-wallet o USDT.
+
+7
+00:00:25.106 --> 00:00:30.354
+En cada uno, liste los métodos como llegan en los eventos de retiro y defina el piso de alerta.
+
+8
+00:00:31.783 --> 00:00:39.527
+Cada tarjeta muestra la hora prevista de agotarse, en el caso esperado y en el peor, la salida de las próximas horas y la recarga sugerida.
+
+9
+00:00:40.950 --> 00:00:46.070
+Apenas recargue un canal, haga clic en registrar recarga para que el saldo estimado acompañe.
+
+10
+00:00:46.350 --> 00:00:48.441
+Evita recargar de menos o de más.
+
+11
+00:00:49.883 --> 00:00:55.579
+Pruebe escenarios de estrés: más retiros en una promoción o un canal caído que redistribuye a los otros.
+
+12
+00:00:55.859 --> 00:00:57.545
+Prepárese antes del pico.
+
+13
+00:00:58.983 --> 00:01:04.701
+En los ajustes del radar, defina la ventana de alerta, la de recarga y las semanas usadas en el promedio.
+
+14
+00:01:04.981 --> 00:01:07.839
+Con menos de 14 días de historial no hay alerta.
+
+15
+00:01:09.283 --> 00:01:12.377
+Abra el radar cada mañana y después de cada promoción.
+
+16
+00:01:12.657 --> 00:01:16.198
+Pagar los retiros a tiempo protege la confianza del jugador.
+
+17
+00:01:16.478 --> 00:01:21.726
+El radar es un pronóstico, no una garantía, así que mantenga un margen de seguridad en el saldo.
+

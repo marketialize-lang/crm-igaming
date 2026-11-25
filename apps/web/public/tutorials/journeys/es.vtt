@@ -1,0 +1,62 @@
+WEBVTT
+
+1
+00:00:00.450 --> 00:00:01.773
+Flujos automáticos.
+
+2
+00:00:02.053 --> 00:00:05.871
+Cree secuencias que actúan solas cuando el jugador cambia de situación.
+
+3
+00:00:07.317 --> 00:00:11.839
+Un flujo es una secuencia automática: disparador, espera, condición y acción.
+
+4
+00:00:12.119 --> 00:00:16.941
+Atiende al jugador en el momento justo, todos los días, sin que nadie tenga que acordarse.
+
+5
+00:00:18.383 --> 00:00:25.039
+Para empezar rápido, abra la biblioteca y elija una plantilla lista, como recordar a quien se registró y no depositó.
+
+6
+00:00:26.483 --> 00:00:28.275
+Haga clic en Usar este flujo.
+
+7
+00:00:28.555 --> 00:00:32.822
+Después ajusta el disparador, las esperas y la condición, como ¿ya depositó?
+
+8
+00:00:34.250 --> 00:00:37.749
+En cada paso, elija el canal: WhatsApp o los canales gratis.
+
+9
+00:00:38.029 --> 00:00:41.485
+Escriba el texto en los idiomas con las variables de nombre y bono.
+
+10
+00:00:42.917 --> 00:00:47.375
+Active el flujo y siga cuántos jugadores entraron, recibieron y depositaron.
+
+11
+00:00:47.655 --> 00:00:49.810
+Se puede pausar en cualquier momento.
+
+12
+00:00:51.250 --> 00:00:58.546
+Pause o active cada flujo cuando quiera, y use el botón de pausar todo si necesita detener los envíos de una casa al instante.
+
+13
+00:00:59.983 --> 00:01:04.655
+El sistema respeta el silencio nocturno y un límite diario de mensajes por persona.
+
+14
+00:01:04.935 --> 00:01:08.007
+Empiece con un solo flujo y mida durante una semana.
+
+15
+00:01:08.287 --> 00:01:13.130
+Demasiados mensajes cansan al jugador: pocos flujos bien pensados vencen a muchos.
+

@@ -19,11 +19,12 @@ redis-cli ping >/dev/null 2>&1 || { redis-server --daemonize yes >/dev/null; sle
 set -a; source "$HERE/demo.env"; set +a
 
 say "builds (so o que faltar)"
-[ -f packages/shared/dist/index.js ] || pnpm --filter @crm/shared build
-[ -f apps/api/dist/src/main.js ] || pnpm --filter @crm/api build
+REB="${DEMO_REBUILD_WEB:-0}"
+{ [ "$REB" = "1" ] || [ ! -f packages/shared/dist/index.js ]; } && pnpm --filter @crm/shared build
+{ [ "$REB" = "1" ] || [ ! -f apps/api/dist/src/main.js ]; } && pnpm --filter @crm/api build
+{ [ "$REB" = "1" ] || [ ! -f apps/simulator/dist/cli.js ]; } && pnpm --filter @crm/simulator build
 [ -f apps/whatsapp-gateway/dist/main.js ] || pnpm --filter @crm/whatsapp-gateway build
 [ -f apps/meta-capi/dist/main.js ] || pnpm --filter @crm/meta-capi build
-[ -f apps/simulator/dist/cli.js ] || pnpm --filter @crm/simulator build
 if [ "${DEMO_REBUILD_WEB:-0}" = "1" ] || [ ! -f apps/web/.next/BUILD_ID ]; then (cd apps/web && npx next build); fi
 
 say "banco novo (crm_demo) e Redis db 6 limpo"
@@ -38,6 +39,7 @@ LIC="$HERE/.demo-run/license"; mkdir -p "$LIC"
 export LICENSE_PUBLIC_KEY="$(cat "$LIC/vendor-public.pem")"
 
 say "subindo API, gateway, meta-capi e painel"
+nohup python3 -I "$HERE/demo-mock.py" > $RUN/mock.log 2>&1 & echo $! > $RUN/mock.pid
 nohup node apps/api/dist/src/main.js > $RUN/api.log 2>&1 & echo $! > $RUN/api.pid
 nohup node apps/whatsapp-gateway/dist/main.js > $RUN/gw.log 2>&1 & echo $! > $RUN/gw.pid
 nohup node apps/meta-capi/dist/main.js > $RUN/capi.log 2>&1 & echo $! > $RUN/capi.pid
@@ -54,7 +56,7 @@ ps = []
 for b in c["brands"]:
     n, co, cu, s = plan[b["name"]]
     ps.append(subprocess.Popen(["node", "apps/simulator/dist/cli.js", "--api", "http://localhost:4000", "--brand-key=" + b["publicKey"], "--secret=" + b["secret"],
-        "--players", str(n), "--seed-days", "45", "--country", co, "--currency", cu, "--seed", str(s)], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL))
+        "--players", str(n), "--seed-days", "45", "--country", co, "--currency", cu, "--seed", str(s)] + (["--radar"] if co == "BR" else []), stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL))
 for p in ps:
     assert p.wait() == 0, "simulador falhou"
 # fluxo ao vivo curto na Casa Brasil (cadastros e depositos de hoje), ritmo comprimido
@@ -73,6 +75,11 @@ done
 
 say "povoando (senhas, assistente, BM, canais, campanhas, extratos...)"
 python3 -I "$HERE/demo-provision.py"
+
+say "modulos novos (lucro real, prova de lucro, radar, RH, financeiro, IA, SMS, chefe no bolso...)"
+python3 -I "$HERE/demo-provision-modules.py" custos
+node apps/api/dist/src/scripts/seed-uplift-demo.js
+python3 -I "$HERE/demo-provision-modules.py" "!custos"
 
 say "PRONTO"
 echo "Painel: http://localhost:3000   API: http://localhost:4000/api/v1"

@@ -1,0 +1,70 @@
+WEBVTT
+
+1
+00:00:00.450 --> 00:00:03.031
+Withdrawal radar: payment channel liquidity.
+
+2
+00:00:03.311 --> 00:00:08.986
+Forecast when each channel's balance runs out and how much to top up, without touching withdrawals.
+
+3
+00:00:10.417 --> 00:00:15.686
+A withdrawal that fails because a channel ran out of balance hurts trust and redeposits.
+
+4
+00:00:15.966 --> 00:00:18.377
+The radar forecasts when balance runs out.
+
+5
+00:00:18.657 --> 00:00:22.027
+It only warns: it never holds or delays withdrawals.
+
+6
+00:00:23.450 --> 00:00:27.311
+Create your brand's channels, such as PIX, e-wallet or USDT.
+
+7
+00:00:27.591 --> 00:00:32.733
+In each one, list the methods as they arrive in withdrawal events and set the alert floor.
+
+8
+00:00:34.150 --> 00:00:42.385
+Each card shows the forecast time to run out, in the expected and worst case, the outflow for the coming hours and the suggested top-up.
+
+9
+00:00:43.817 --> 00:00:48.681
+As soon as you top up a channel, click record top-up so the estimated balance follows.
+
+10
+00:00:48.961 --> 00:00:51.201
+You avoid topping up too little or too much.
+
+11
+00:00:52.617 --> 00:00:59.571
+Test stress scenarios: more withdrawals during a promotion, or a channel going down and shifting load to the others.
+
+12
+00:00:59.851 --> 00:01:01.345
+Get ready before the peak.
+
+13
+00:01:02.783 --> 00:01:08.074
+In radar settings, set the alert window, the top-up window and the weeks used in the average.
+
+14
+00:01:08.354 --> 00:01:11.341
+With under 14 days of history there is no alert.
+
+15
+00:01:12.783 --> 00:01:16.005
+Open the radar every morning and after each promotion.
+
+16
+00:01:16.285 --> 00:01:18.951
+Paying withdrawals on time protects player trust.
+
+17
+00:01:19.231 --> 00:01:24.138
+The radar is a forecast, not a guarantee, so keep a safety margin in your balance.
+

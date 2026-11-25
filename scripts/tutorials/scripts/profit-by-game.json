@@ -6,10 +6,16 @@
   },
   {
    "kind": "screen",
-   "route": "/profit-games",
+   "route": "/profit",
    "actions": [
     {
-     "wait": 800
+     "wait": 1200
+    },
+    {
+     "scroll": "[data-tour=profit-games]"
+    },
+    {
+     "wait": 600
     }
    ],
    "highlight": "[data-tour=profit-games]",
@@ -38,10 +44,16 @@
   },
   {
    "kind": "screen",
-   "route": "/profit-games",
+   "route": "/profit",
    "actions": [
     {
-     "wait": 800
+     "wait": 1200
+    },
+    {
+     "scroll": "[data-tour=profit-priority]"
+    },
+    {
+     "wait": 600
     }
    ],
    "highlight": "[data-tour=profit-priority]",

@@ -1,0 +1,58 @@
+WEBVTT
+
+1
+00:00:00.450 --> 00:00:01.623
+Lucro por jogo.
+
+2
+00:00:01.903 --> 00:00:07.791
+Lucro real por jogo e provedor, com RTP, e recomendação de jogos em que a margem só desempata.
+
+3
+00:00:09.217 --> 00:00:13.206
+Nem todo jogo deixa o mesmo lucro, porque o royalty muda por provedor.
+
+4
+00:00:13.486 --> 00:00:18.073
+Aqui você vê, por jogo, a aposta, o GGR, o royalty, o lucro real e o RTP.
+
+5
+00:00:19.517 --> 00:00:25.533
+Em cada casa você liga ou desliga priorizar jogos sem royalty e ajusta a tolerância de RTP.
+
+6
+00:00:25.813 --> 00:00:28.458
+O painel só destaca: nada é trocado sozinho.
+
+7
+00:00:29.883 --> 00:00:32.955
+A recomendação para o jogador usa a afinidade dele.
+
+8
+00:00:33.235 --> 00:00:39.294
+A margem só desempata entre jogos de RTP equivalente, nunca passa na frente de um RTP melhor.
+
+9
+00:00:40.717 --> 00:00:47.863
+Para os números fecharem, cadastre os jogos, o RTP e a categoria em Custos, e peça à casa para enviar o resumo por jogo.
+
+10
+00:00:49.283 --> 00:00:55.022
+Siga o link para o Lucro real e simule quanto muda ao migrar parte dos jogadores para jogos sem royalty.
+
+11
+00:00:55.302 --> 00:00:57.350
+É uma estimativa, não uma garantia.
+
+12
+00:00:58.783 --> 00:01:03.349
+Use a variável de jogo recomendado nas mensagens e o texto sai com o RTP.
+
+13
+00:01:03.629 --> 00:01:08.663
+Lembre: quem está autoexcluído, é menor ou tem trava de risco não recebe recomendação.
+
+14
+00:01:08.943 --> 00:01:11.226
+Jogo responsável sempre vem primeiro.
+

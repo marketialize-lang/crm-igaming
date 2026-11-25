@@ -1,0 +1,62 @@
+WEBVTT
+
+1
+00:00:00.450 --> 00:00:02.178
+BM de envío (WhatsApp).
+
+2
+00:00:02.458 --> 00:00:06.319
+Conecte su Business Manager y envíe plantillas aprobadas por Meta.
+
+3
+00:00:07.750 --> 00:00:13.062
+Para enviar en volumen por el WhatsApp oficial, usted usa el Business Manager de su propia cuenta.
+
+4
+00:00:13.342 --> 00:00:16.841
+El CRM solo organiza: la cuenta y el gasto son suyos.
+
+5
+00:00:18.283 --> 00:00:22.593
+En Meta Business, tenga un BM con una cuenta de WhatsApp Business verificada.
+
+6
+00:00:22.873 --> 00:00:25.945
+Aquí, conecte el BM con el token de acceso del sistema.
+
+7
+00:00:27.383 --> 00:00:31.394
+Después de conectar, revise los números del BM y la calidad de cada uno.
+
+8
+00:00:32.817 --> 00:00:36.315
+Registre las plantillas de mensaje y espere la aprobación de Meta.
+
+9
+00:00:36.595 --> 00:00:39.091
+Solo se puede usar una plantilla aprobada.
+
+10
+00:00:40.517 --> 00:00:46.127
+Use la plantilla aprobada en una campaña o flujo, y siga la calidad y el costo en la misma pantalla.
+
+11
+00:00:47.550 --> 00:00:50.878
+En la pestaña de números sigue cada cuenta conectada y su estado.
+
+12
+00:00:51.158 --> 00:00:56.235
+Recuerde: el token y el secreto de la app de Meta quedan en el archivo de entorno del servidor.
+
+13
+00:00:57.650 --> 00:00:59.122
+Este paso es opcional.
+
+14
+00:00:59.402 --> 00:01:04.970
+Los números con calidad baja pierden límite de envío, así que escriba solo a quien aceptó recibir.
+
+15
+00:01:05.250 --> 00:01:08.173
+Respete las reglas de Meta: sin opt-in, no hay envío.
+

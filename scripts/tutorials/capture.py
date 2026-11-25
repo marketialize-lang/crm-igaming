@@ -5,6 +5,7 @@ Roteiro: {"id": "...", "scenes": [{"kind":"title"} | {"kind":"screen","route":"/
 Para cada cena "screen" de indice i grava <saida_dir>/scene-<i>.jpg (1920x1080, JPEG q92) e scene-<i>.json com o retangulo do destaque
 ({x,y,w,h} em pixels da imagem) ou null. Seletor inexistente nao falha: registra aviso e segue.
 Credenciais: scripts/tutorials/demo-credentials.json (gerado por demo-up.sh). Chrome em /usr/bin/google-chrome."""
+import sys
 import json, os, sys
 from playwright.sync_api import sync_playwright
 
@@ -46,13 +47,21 @@ def warn(msg):
 
 def login(ctx, base, cred):
     page = ctx.new_page()
-    page.goto(base + "/login", wait_until="domcontentloaded")
-    page.fill("#email", cred["email"]); page.fill("#password", cred["password"])
-    page.click("button[type=submit]")
-    try:
-        page.wait_for_url(lambda u: "/login" not in u, timeout=20000)
-    except Exception:
-        warn("login: ainda em /login depois de 20s")
+    ok = False
+    for attempt in range(3):  # a 1a tentativa as vezes acontece antes da pagina hidratar
+        page.goto(base + "/login", wait_until="networkidle")
+        page.wait_for_timeout(800)
+        page.fill("#email", cred["email"]); page.fill("#password", cred["password"])
+        page.click("button[type=submit]")
+        try:
+            page.wait_for_url(lambda u: "/login" not in u, timeout=15000)
+            ok = True
+            break
+        except Exception:
+            warn(f"login: tentativa {attempt + 1} falhou")
+    if not ok:
+        print("ERRO: login falhou 3 vezes", file=sys.stderr)
+        sys.exit(2)
     page.wait_for_timeout(1500)
     # casa padrao dos tutoriais (seletor de casa no cabecalho), se existir
     try:
