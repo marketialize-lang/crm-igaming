@@ -1,0 +1,47 @@
+# Textos que o extract.py não pega sozinho (palavras soltas dentro dos scripts): pt -> (en, zh, es)
+EXTRA = {
+ 'Novo': ('New', '新会员', 'Nuevo'), 'Quente': ('Hot', '热', 'Caliente'), 'Morno': ('Warm', '温', 'Tibio'), 'Frio': ('Cold', '冷', 'Frío'), 'Congelado': ('Frozen', '冷冻', 'Congelado'),
+ '→ ação: conceder_rodadas_gratis': ('→ action: conceder_rodadas_gratis', '→ 动作:conceder_rodadas_gratis', '→ acción: conceder_rodadas_gratis'),
+ 'Depositou': ('Deposited', '已充值', 'Depositó'), 'Gatilho': ('Trigger', '触发', 'Disparador'),
+ 'hoje': ('today', '今天', 'hoy'), 'Com GGR de R$ ': ('With GGR of R$ ', '月 GGR 为 R$ ', 'Con GGR de R$ '),
+}
+# Trocas de código bruto, por idioma (quando a ordem das palavras muda)
+RAW = {'zh': [], 'en': [], 'es': []}
+EXTRA.update({
+ 'CPA de R$ 10': ('R$ 10 CPA', 'CPA R$ 10', 'CPA de R$ 10'),
+ 'Brasil': ('Brazil', '巴西', 'Brasil'), 'México': ('Mexico', '墨西哥', 'México'), 'Peru': ('Peru', '秘鲁', 'Perú'), 'Nigéria': ('Nigeria', '尼日利亚', 'Nigeria'), 'Filipinas': ('Philippines', '菲律宾', 'Filipinas'),
+ 'English': ('English', '英语', 'Inglés'),
+ 'moeda local no painel': ('local currency on the panel', '面板显示当地币种', 'moneda local en el panel'),
+ 'zero: não fez diferença': ('zero: made no difference', '零:没有差别', 'cero: no hizo diferencia'),
+ 'lucro real a mais por jogador (R$), com a faixa de incerteza': ('extra real profit per player (R$), with the uncertainty band', '每个会员多出的真实利润(R$),含不确定区间', 'ganancia real extra por jugador (R$), con la franja de incertidumbre'),
+ 'Efeito do bônus por grupo · medido com grupo de controle': ('Bonus effect by group · measured with a control group', '各人群彩金效果 · 用对照组测得', 'Efecto del bono por grupo · medido con grupo de control'),
+ 'medindo': ('measuring', '测量中', 'midiendo'), 'ao vivo': ('live', '实时', 'en vivo'),
+ 'Bônus que deixa de sair por mês': ('Bonus no longer paid out per month', '每月不再白发的彩金', 'Bono que deja de salir por mes'),
+ 'Mesma oferta, dois custos': ('Same offer, two costs', '同一个优惠,两种成本', 'Misma oferta, dos costos'),
+ 'jogador: #51325': ('player: #51325', '会员:#51325', 'jugador: #51325'),
+ 'R$ 20 de bônus em dinheiro': ('R$ 20 cash bonus', 'R$ 20 现金彩金', 'R$ 20 de bono en dinero'),
+ 'Valor dado': ('Amount given', '发放金额', 'Valor entregado'), 'Royalty do provedor': ('Provider royalty', '厂商分成', 'Royalty del proveedor'), 'Custo para a casa': ('Cost to the house', '平台成本', 'Costo para la casa'),
+ '20 rodadas de R$ 1 no jogo do criador': ('20 spins of R$ 1 on the creator’s game', '创作者游戏 20 次 R$ 1 旋转', '20 giros de R$ 1 en el juego del creador'),
+ 'Retorno esperado pelo RTP': ('Expected return by RTP', '按 RTP 的预期返还', 'Retorno esperado por el RTP'), 'Parte que volta em apostas': ('Share that comes back in bets', '回流到下注的部分', 'Parte que vuelve en apuestas'), 'Taxa de rodada ao provedor': ('Spin fee to the provider', '给厂商的旋转费', 'Tarifa de giro al proveedor'),
+ 'Valores ilustrativos. O custo real sai do RTP e da aposta de cada jogo cadastrado, e o jogo do criador não paga taxa de rodada ao provedor.': ('Illustrative values. The real cost comes from the RTP and bet of each registered game, and the creator’s game pays no spin fee to a provider.', '示例数值。真实成本按每款游戏的 RTP 和下注额计算,创作者游戏不向厂商支付旋转费。', 'Valores ilustrativos. El costo real sale del RTP y la apuesta de cada juego registrado, y el juego del creador no paga tarifa de giro al proveedor.'),
+ '✓ rodadas concedidas. Economia nesta oferta: R$ 12,30': ('✓ spins granted. Savings on this offer: R$ 12.30', '✓ 旋转已发放。本次优惠节省:R$ 12.30', '✓ giros otorgados. Ahorro en esta oferta: R$ 12,30'),
+ 'Fila de dinheiro · hoje': ('Money queue · today', '资金队列 · 今天', 'Fila de dinero · hoy'), 'aprovado hoje': ('approved today', '今日已批准', 'aprobado hoy'), 'Aprovar': ('Approve', '批准', 'Aprobar'),
+ 'Saldo do canal x saques previstos para 24h': ('Channel balance vs. withdrawals forecast for 24h', '通道余额 vs 24 小时预计提现', 'Saldo del canal vs. retiros previstos para 24 h'),
+ 'atualiza a cada saque': ('updates on every withdrawal', '每笔提现都更新', 'se actualiza con cada retiro'),
+ 'A linha branca é o total de saques previstos para as próximas 24 horas.': ('The white line is the total withdrawals forecast for the next 24 hours.', '白线是未来 24 小时预计提现总额。', 'La línea blanca es el total de retiros previstos para las próximas 24 horas.'),
+ 'GCash: o saldo cruza o piso por volta das 18h. Recarga sugerida: ₱ 200 mil. O radar só avisa: nenhum saque é segurado nem atrasado.': ('GCash: the balance crosses the floor around 6pm. Suggested top-up: ₱ 200k. The radar only warns: no withdrawal is held or delayed.', 'GCash:余额大约 18 点跌破底线。建议补充:₱ 20 万。雷达只提醒,不会扣住或拖延任何提现。', 'GCash: el saldo cruza el piso cerca de las 18 h. Recarga sugerida: ₱ 200 mil. El radar solo avisa: ningún retiro se retiene ni se atrasa.'),
+ 'Jogos do mês · em mil R$': ('Games this month · in R$ thousands', '本月游戏 · 单位:千 R$', 'Juegos del mes · en miles de R$'), 'ordenado por GGR': ('sorted by GGR', '按 GGR 排序', 'ordenado por GGR'), 'Jogo': ('Game', '游戏', 'Juego'),
+ 'Valores ilustrativos. Lucro real aqui é o GGR menos o royalty do provedor. Na sua casa entram também bônus, taxas e impostos.': ('Illustrative values. Real profit here is GGR minus the provider royalty. At your house, bonuses, fees and taxes also count.', '示例数值。这里的真实利润 = GGR 减厂商分成。在你的平台上还会扣除彩金、通道费和税。', 'Valores ilustrativos. Aquí la ganancia real es el GGR menos el royalty del proveedor. En tu casa entran también bonos, comisiones e impuestos.'),
+ 'criador': ('creator', '创作者', 'creador'), 'Próximo jogo sugerido para #50030': ('Next game suggested for #50030', '为 #50030 推荐的下一款游戏', 'Próximo juego sugerido para #50030'), 'gosta de slots de fruta': ('likes fruit slots', '喜欢水果老虎机', 'le gustan los slots de frutas'),
+ 'Com royalty': ('With royalty', '有分成', 'Con royalty'), 'Sem royalty': ('No royalty', '免分成', 'Sin royalty'), 'Fruit Party de provedor': ('Provider’s Fruit Party', '厂商的 Fruit Party', 'Fruit Party de proveedor'),
+ 'Afinidade com o jogador': ('Affinity with the player', '与会员的匹配度', 'Afinidad con el jugador'), 'Jogo do criador do CAIYUAN': ('CAIYUAN creator’s game', 'CAIYUAN 创作者游戏', 'Juego del creador de CAIYUAN'),
+ 'Lucro real a mais por mês com a prioridade ligada': ('Extra real profit per month with priority on', '开启优先后每月多出的真实利润', 'Ganancia real extra por mes con la prioridad activada'),
+ 'Regra fixa no código: nunca sugere um jogo com RTP menor que o de uma alternativa equivalente. O selo é visível e a prioridade se liga e desliga por casa.': ('A fixed rule in the code: it never suggests a game with a lower RTP than an equivalent alternative. The badge is visible and the priority is turned on or off per house.', '代码里的固定规则:绝不推荐 RTP 低于同类游戏的游戏。标识公开可见,优先级按站点开关。', 'Regla fija en el código: nunca sugiere un juego con RTP menor que el de una alternativa equivalente. El sello es visible y la prioridad se activa y desactiva por casa.'),
+ 'lucro real': ('real profit', '真实利润', 'ganancia real'), 'Dia ': ('Day ', '第 ', 'Día '), ' de ': (' of ', ' 天 / 共 ', ' de '), 'agora': ('now', '刚刚', 'ahora'),
+})
+RAW['en'] += [("'+dt[j]+' jogadores</text>", "'+dt[j]+' players</text>"), ("'+s.t+' depositantes</text>", "'+s.t+' depositors</text>")]
+RAW['zh'] += [("'+dt[j]+' jogadores</text>", "'+dt[j]+' 个会员</text>"), ("'+s.t+' depositantes</text>", "'+s.t+' 个首充</text>"), ("(m?'mês '+m:'hoje')", "(m?m+' 月':'今天')"), ("'+D;", "'+D+' 天';")]
+RAW['es'] += [("'+dt[j]+' jogadores</text>", "'+dt[j]+' jugadores</text>"), ("'+s.t+' depositantes</text>", "'+s.t+' depositantes</text>")]
+
+for _c, _l in (('en', 'EN'), ('zh', 'EN'), ('es', 'ES')):
+    RAW[_c] += [('<span class="cb-lg">PT</span>', '<span class="cb-lg">' + _l + '</span>'), ("lg.textContent=lang==='pt'?'PT':'中文'", "lg.textContent=lang==='pt'?'" + _l + "':'中文'")]

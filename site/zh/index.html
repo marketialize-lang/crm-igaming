@@ -1,0 +1,2162 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080808">
+<title>CAIYUAN 财源 · 看清真实利润的会员 CRM</title>
+<meta name="description" content="面向 iGaming 运营商的会员 CRM:按会员、按国家计算真实利润,用对照组验证利润,永久授权,部署在你自己的服务器上。">
+<link rel="icon" href="../favicon.png">
+<link rel="alternate" hreflang="pt-BR" href="../"><link rel="alternate" hreflang="en" href="../en/"><link rel="alternate" hreflang="zh-CN" href="../zh/"><link rel="alternate" hreflang="es" href="../es/">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;650;700;800&family=Noto+Sans+SC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0b0b0b;--near-black:#080808;--paper:#f3f2ef;--paper-bright:#f7f6f3;--white:#fff;--signal:#ff6a00;--signal-tint:#ffb36b;--muted:#9a9996;--muted-dark:#666;--line:rgba(11,11,11,.13);--line-light:rgba(255,255,255,.12);
+--font-sans:"Inter Tight",Arial,sans-serif;--font-zh:"Noto Sans SC",sans-serif;--ease:cubic-bezier(.22,1,.36,1);--radius-pill:99px}
+*{box-sizing:border-box}html{scroll-behavior:smooth;background:var(--near-black)}
+body{margin:0;color:var(--paper);background:var(--near-black);font-family:var(--font-sans);-webkit-font-smoothing:antialiased}
+::selection{color:#fff;background:var(--signal)}
+.topbar{position:sticky;z-index:20;top:0;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;min-height:52px;padding:0 clamp(18px,2.25vw,30px);color:#fff;background:rgba(8,8,8,.92);border-bottom:1px solid var(--line-light);backdrop-filter:blur(16px)}
+.brand{display:flex;align-items:center;gap:10px;width:max-content;font-size:14px;font-weight:800;letter-spacing:.14em;text-decoration:none;color:#fff}
+.brand img{width:26px;height:26px}.brand em{color:var(--signal);font-style:normal;font-family:var(--font-zh);letter-spacing:.06em}
+.topnav{display:flex;gap:clamp(18px,4vw,54px);font-size:11px;text-transform:uppercase;letter-spacing:.08em}
+.topnav a{position:relative;color:#fff;text-decoration:none}
+.topnav a::after{content:"";position:absolute;right:100%;bottom:-6px;left:0;height:1px;background:var(--signal);transition:right .35s var(--ease)}
+.topnav a:hover::after{right:0}
+.live{justify-self:end;display:flex;align-items:center;gap:9px;font-size:10px;text-transform:uppercase;letter-spacing:.08em}
+.live i{width:6px;height:6px;border-radius:50%;background:var(--signal);box-shadow:0 0 0 5px rgba(255,106,0,.14);animation:pulse 1.8s ease infinite}
+.langs{gap:7px}.langs a{color:rgba(255,255,255,.55);text-decoration:none;transition:color .2s}.langs a:hover,.langs a[aria-current]{color:#fff}.langs a[aria-current]{text-decoration:underline;text-decoration-color:var(--signal);text-underline-offset:4px}
+@keyframes pulse{50%{transform:scale(.55);opacity:.5}}
+@media (max-width:900px){.topbar{grid-template-columns:1fr auto}.topnav{display:none}}
+/* ajustes do hero ao sistema */
+.upw-sec-globe .upw-gl-eyebrow{border-radius:0;border-color:rgba(255,106,0,.35);background:transparent;color:var(--signal);font-size:10px;letter-spacing:.09em}
+.upw-sec-globe .upw-gl-sub{max-width:520px}
+.upw-gl-copy{max-width:640px}
+html[lang=zh-CN] body{font-family:"Inter Tight","Noto Sans SC",sans-serif}html[lang=zh-CN] h1,html[lang=zh-CN] h2{letter-spacing:-.02em!important;line-height:1.05!important}html[lang=zh-CN] h3,html[lang=zh-CN] b{letter-spacing:0}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#"><img src="../favicon.png" alt="">CAIYUAN<em>财源</em></a>
+  <nav class="topnav" aria-label="栏目"><a href="#como-funciona">运作方式</a><a href="#jogadores">会员</a><a href="#disparos">消息触达</a><a href="#prova">利润验证</a><a href="#licenca">授权</a><a href="#contato">联系</a></nav>
+  <nav class="live langs" aria-label="语言"><i></i><a href="../" hreflang="pt-BR" lang="pt-BR">PT</a>·<a href="../en/" hreflang="en" lang="en">EN</a>·<a href="../zh/" hreflang="zh-CN" lang="zh-CN" aria-current="true">中文</a>·<a href="../es/" hreflang="es" lang="es">ES</a></nav>
+</header>
+<!-- Hero: globo de pontos (Upward Creative Academy, licença de uso em projeto próprio) -->
+<style>/* upw:upw2e17c277d14f */
+/* CORES: troque aqui (formato #rrggbb). O globo, os arcos e os detalhes seguem estas variáveis. */
+.upw-sec-globe{--upw-bg:#080808;--upw-text:#f3f2ef;--upw-mut:#9a9996;--upw-dot:#f5b041;--upw-arc1:#ff6a00;--upw-arc2:#ffd27a;
+--upw-dl:color-mix(in srgb,var(--upw-dot) 55%,#fff);--upw-dt:color-mix(in srgb,var(--upw-dot) 26%,#0000);--upw-dt2:color-mix(in srgb,var(--upw-dot) 9%,#0000);
+--upw-pk:color-mix(in srgb,var(--upw-arc1) 26%,#0000);--upw-g2:linear-gradient(100deg,var(--upw-pk),color-mix(in srgb,var(--upw-arc2) 26%,#0000));
+--upw-line:#94a3b82e;--upw-e:cubic-bezier(.2,.75,.2,1);--upw-f:'Inter Tight',Inter,system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
+position:relative;isolation:isolate;overflow:hidden;overflow:clip;display:flex;align-items:center;min-height:min(100vh,980px);min-height:min(100svh,980px);margin:0;
+padding:8px 16px 48px;background:var(--upw-bg);color:var(--upw-text);font:400 16px/1.55 var(--upw-f);text-align:left;letter-spacing:normal;-webkit-font-smoothing:antialiased}
+.upw-sec-globe,.upw-sec-globe *,.upw-sec-globe ::before,.upw-sec-globe ::after{box-sizing:border-box}
+.upw-gl-bg{position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(40% 55% at 72% 46%,var(--upw-dt2),transparent 70%),
+radial-gradient(32% 42% at 96% 96%,color-mix(in srgb,var(--upw-arc2) 12%,#0000),transparent 70%),radial-gradient(30% 40% at 4% 0,color-mix(in srgb,var(--upw-arc1) 7%,#0000),transparent 70%)}
+.upw-gl-wrap{position:relative;display:grid;grid-template-columns:minmax(0,1fr);gap:22px;width:100%;max-width:1200px;margin:0 auto}
+.upw-gl-copy{position:relative;z-index:2;max-width:560px}
+/* textos */
+.upw-sec-globe .upw-gl-eyebrow{display:inline-flex;align-items:center;gap:10px;margin:0 0 20px;padding:7px 14px 7px 12px;border:1px solid var(--upw-dt);border-radius:99px;background:var(--upw-dt2);color:var(--upw-dl);font:600 12px/1.2 var(--upw-f);letter-spacing:.14em;text-transform:uppercase}
+.upw-gl-live{position:relative;flex:none;width:8px;height:8px;border-radius:50%;background:var(--upw-arc1)}
+.upw-gl-live::after{content:'';position:absolute;inset:0;border-radius:50%;background:inherit;animation:upw-gl-live 2s ease-out infinite}
+.upw-sec-globe .upw-gl-title{margin:0;padding:0;border:0;color:var(--upw-text);font:650 clamp(48px,6.4vw,112px)/.84 var(--upw-f);letter-spacing:-.07em;word-spacing:.02em;text-transform:uppercase;text-wrap:balance}
+.upw-gl-hl{position:relative;display:inline-block;white-space:nowrap;padding-bottom:.04em;color:var(--upw-arc1);background:linear-gradient(100deg,var(--upw-arc1) 15%,var(--upw-arc2) 80%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.upw-gl-swoosh{position:absolute;left:-1%;bottom:-.2em;width:102%;height:.34em;overflow:visible;pointer-events:none}
+.upw-gl-swoosh path{fill:none;stroke:var(--upw-arc1);stroke-width:3;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.upw-gl-swoosh stop{stop-color:var(--upw-arc1)}.upw-gl-swoosh stop+stop{stop-color:var(--upw-arc2)}
+.upw-sec-globe .upw-gl-sub{max-width:480px;margin:22px 0 0;padding:0;color:var(--upw-mut);font:400 clamp(16px,1.3vw,18px)/1.6 var(--upw-f);letter-spacing:0;text-wrap:pretty}
+.upw-gl-sub strong{color:var(--upw-text);font-weight:600}
+/* botões */
+.upw-gl-ctas{display:flex;flex-wrap:wrap;gap:12px;margin:32px 0 0}
+/* .upw-sec-globe na frente: vence o estilo de links e botões do tema/Elementor */
+.upw-sec-globe .upw-gl-btn,.upw-sec-globe .upw-gl-ghost{position:relative;display:inline-flex;align-items:center;justify-content:center;min-height:56px;margin:0;border-radius:99px;font:650 16px/1.15 var(--upw-f);letter-spacing:-.01em;text-decoration:none;text-transform:none;cursor:pointer}
+.upw-sec-globe .upw-gl-btn{isolation:isolate;overflow:hidden;gap:14px;padding:6px 6px 6px 24px;border:0;background:#f3f2ef;color:#080808;box-shadow:0 0 0 1px #ffffff40,0 14px 44px -14px var(--upw-arc1);transition:box-shadow .4s,transform .4s var(--upw-e)}
+.upw-gl-btn::before{content:'';position:absolute;inset:0;z-index:-1;transform:translateX(-100%);background:linear-gradient(100deg,transparent 30%,var(--upw-pk) 50%,transparent 70%);transition:transform .9s var(--upw-e)}
+.upw-gl-arrow{display:grid;place-items:center;flex:none;width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,var(--upw-arc1),var(--upw-arc2));color:#080808;transition:transform .5s var(--upw-e)}
+.upw-gl-btn svg,.upw-gl-ghost svg{display:block;width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.upw-sec-globe .upw-gl-btn:hover{color:#080808;transform:translateY(-2px);box-shadow:0 0 0 1px #fff,0 0 0 7px var(--upw-pk),0 20px 60px -12px var(--upw-arc1)}
+.upw-gl-btn:hover::before{transform:translateX(100%)}
+.upw-gl-btn:hover .upw-gl-arrow{transform:rotate(-45deg)}
+.upw-sec-globe .upw-gl-ghost{gap:10px;padding:0 22px 0 18px;border:1px solid #94a3b84d;background:#ffffff05;color:#e2e8f0;font-size:15px;font-weight:600;transition:border-color .3s,background .3s,color .3s}
+.upw-gl-ghost svg{width:16px;height:16px;color:var(--upw-dot)}
+.upw-sec-globe .upw-gl-ghost:hover{border-color:var(--upw-dot);background:var(--upw-dt2);color:#fff}
+/* prova social + contador */
+.upw-gl-proof{display:flex;align-items:center;gap:14px;margin:34px 0 0}
+.upw-gl-avatars{display:flex;flex:none}
+.upw-gl-av{display:grid;place-items:center;width:40px;height:40px;margin:0 0 0 -10px;border:2px solid var(--upw-bg);border-radius:50%;background:linear-gradient(135deg,#ff6a00,#b34700);color:#fff;font:700 10px/1 var(--upw-f);letter-spacing:.02em}
+.upw-gl-av:first-child{margin-left:0}
+.upw-gl-av:nth-child(2){background:linear-gradient(135deg,#f5b041,#b37400)}
+.upw-gl-av:nth-child(3){background:linear-gradient(135deg,#ffd27a,#c98a00)}
+.upw-gl-av:nth-child(4){background:linear-gradient(135deg,#ff8c3a,#8a3a00)}
+.upw-sec-globe .upw-gl-count{margin:0;padding:0;color:var(--upw-mut);font:400 14px/1.35 var(--upw-f)}
+.upw-gl-num{display:inline-flex;overflow:hidden;vertical-align:-3px;line-height:1.2;color:#fff;font-size:20px;font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.upw-gl-num span{display:inline-block}
+.upw-gl-num .upw-gl-roll{animation:upw-gl-roll .5s var(--upw-e)}
+.upw-gl-week{color:var(--upw-dl);font-weight:600}
+/* globo */
+.upw-gl-visual{position:relative;order:-1;margin:0 -16px}
+.upw-gl-stage{position:relative;width:100%;aspect-ratio:1/.88;-webkit-user-select:none;user-select:none}
+.upw-gl-body,.upw-gl-orbit{position:absolute;left:50%;top:50%;aspect-ratio:1;border-radius:50%;pointer-events:none;translate:-50% -50%}
+.upw-gl-body{width:var(--upw-gs,80%);background:radial-gradient(circle at 36% 30%,color-mix(in srgb,var(--upw-dot) 10%,var(--upw-bg)),var(--upw-bg) 62%,color-mix(in srgb,var(--upw-dot) 6%,var(--upw-bg)));box-shadow:inset 0 0 0 1px var(--upw-dt),inset 0 0 26px var(--upw-dt2);will-change:transform}
+.upw-gl-body::before{content:'';position:absolute;inset:-32%;z-index:-1;border-radius:50%;background:radial-gradient(closest-side,color-mix(in srgb,var(--upw-dot) 10%,#0000) 60%,color-mix(in srgb,var(--upw-arc2) 5%,#0000) 80%,transparent)}
+/* sem JavaScript: uma esfera de pontos no lugar do globo */
+.upw-sec-globe:not(.upw-js) .upw-gl-body::after{content:'';position:absolute;inset:0;border-radius:50%;background:radial-gradient(var(--upw-dot) 1.3px,#0000 1.8px) 0 0/12px 12px;-webkit-mask:radial-gradient(circle at 36% 32%,#000a,#0000 74%);mask:radial-gradient(circle at 36% 32%,#000a,#0000 74%)}
+.upw-gl-orbit{width:calc(var(--upw-gs,80%)*1.2);border:1px solid #94a3b817}
+.upw-gl-orbit::before{content:'';position:absolute;inset:-9%;border:1px dashed color-mix(in srgb,var(--upw-arc2) 22%,#0000);border-radius:50%}
+.upw-gl-canvas,.upw-gl-layer{position:absolute;left:-10%;top:-10%;width:120%;height:120%;pointer-events:none}
+.upw-gl-canvas{display:block;z-index:1;will-change:transform}
+.upw-gl-hit{position:absolute;inset:0;z-index:2;cursor:grab;touch-action:pan-y;-webkit-tap-highlight-color:transparent}
+.upw-gl-hit.upw-grab{cursor:grabbing}
+.upw-gl-hit.upw-pt{cursor:pointer}
+.upw-gl-layer{z-index:3}
+.upw-sec-globe .upw-gl-hint{position:absolute;right:4%;top:6%;z-index:3;display:flex;align-items:center;gap:8px;margin:0;padding:0;color:var(--upw-mut);font:500 12px/1 var(--upw-f);letter-spacing:.02em;pointer-events:none;transition:opacity .5s}
+.upw-gl-hint svg{width:16px;height:16px;fill:none;stroke:var(--upw-dot);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.upw-sec-globe:not(.upw-js) .upw-gl-hint,.upw-gl-hint.upw-off{opacity:0}
+/* cartão da cidade e "+1 aluno" (criados pelo script) */
+.upw-gl-tip,.upw-gl-ping{position:absolute;left:0;top:0;width:0;height:0;will-change:transform}
+.upw-gl-tip{opacity:0;transition:opacity .25s}
+.upw-gl-tip.upw-on{opacity:1}
+.upw-gl-tip::after{content:'';position:absolute;left:-.5px;bottom:6px;width:1px;height:17px;background:linear-gradient(transparent,var(--upw-arc1))}
+.upw-gl-tipbox{position:absolute;left:0;bottom:23px;display:grid;grid-template-columns:auto auto;justify-content:space-between;gap:2px 18px;min-width:178px;padding:12px 14px;border:1px solid var(--upw-line);border-radius:14px;background:#0b0b0bf0;box-shadow:0 20px 44px -14px #000d;
+color:var(--upw-mut);font:500 12px/1.3 var(--upw-f);white-space:nowrap;translate:calc(-50% + var(--upw-dx,0px)) 0;transform:translateY(6px) scale(.95);transform-origin:50% 100%;transition:transform .35s var(--upw-e)}
+.upw-gl-tip.upw-on .upw-gl-tipbox{transform:none}
+.upw-gl-tipname{color:#fff;font-size:14px;font-weight:700}
+.upw-gl-tiphoje{grid-row:span 2;align-self:start;padding:4px 8px;border-radius:99px;background:var(--upw-dt2);color:var(--upw-dl);font-size:11px;font-weight:700}
+.upw-gl-tipnum{grid-column:1/-1;margin-top:8px;padding-top:8px;border-top:1px solid var(--upw-line)}
+.upw-gl-tipnum b{margin-right:4px;color:#fff;font-size:18px;font-weight:700;letter-spacing:-.02em}
+.upw-gl-pingbox{position:absolute;left:9px;bottom:9px;display:inline-flex;align-items:center;gap:7px;padding:6px 11px 6px 6px;opacity:0;border:1px solid var(--upw-dt);border-radius:99px;background:#0b0b0be6;color:#f3f2ef;font:600 12px/1 var(--upw-f);white-space:nowrap}
+.upw-gl-pdot{width:14px;height:14px;border-radius:50%;background:radial-gradient(var(--upw-dot) 32%,var(--upw-dt) 36%)}
+.upw-gl-l .upw-gl-pingbox{left:auto;right:9px}
+.upw-gl-ping.upw-on .upw-gl-pingbox{animation:upw-gl-pop 2.8s var(--upw-e) forwards}
+.upw-gl-ping.upw-gl-you .upw-gl-pingbox{left:0;bottom:auto;top:14px;translate:-50% 0;border-color:var(--upw-arc1);background:var(--upw-g2),#0b0b0bf0;color:#fff;font-size:13px}
+.upw-gl-ping.upw-gl-you .upw-gl-pdot{background:radial-gradient(#fff 30%,var(--upw-pk) 36%)}
+.upw-gl-ping.upw-hid{visibility:hidden}
+/* barra de cidades */
+.upw-gl-bar{position:relative;z-index:4;display:flex;align-items:center;gap:4px;width:max-content;max-width:calc(100% - 24px);margin:0 auto;padding:5px;border:1px solid var(--upw-line);border-radius:99px;background:#0b0b0be6;box-shadow:0 16px 40px -18px #000}
+.upw-sec-globe:not(.upw-js) .upw-gl-bar{display:none}
+.upw-gl-cities{display:flex;gap:2px;min-width:0;overflow-x:auto;scrollbar-width:none;border-radius:99px}
+.upw-gl-cities::-webkit-scrollbar{display:none}
+.upw-sec-globe .upw-gl-city,.upw-sec-globe .upw-gl-pause{-webkit-appearance:none;appearance:none;flex:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-width:44px;min-height:44px;margin:0;padding:0 14px;border:0;border-radius:99px;
+background:transparent;box-shadow:none;color:#cbd5e1;font:600 13px/1 var(--upw-f);letter-spacing:0;text-transform:none;cursor:pointer;transition:background .25s,color .25s}
+.upw-gl-city::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--upw-dot);opacity:.6;transition:background .25s,box-shadow .25s}
+.upw-sec-globe .upw-gl-city:focus,.upw-sec-globe .upw-gl-pause:focus{outline:none;border-color:var(--upw-line);background:transparent;color:#cbd5e1}
+.upw-sec-globe .upw-gl-city:hover,.upw-sec-globe .upw-gl-pause:hover{border-color:var(--upw-line);background:#ffffff12;color:#fff}
+.upw-sec-globe .upw-gl-city[aria-pressed=true]{background:var(--upw-g2);color:#fff}
+.upw-gl-city[aria-pressed=true]::before{background:var(--upw-arc1);opacity:1;box-shadow:0 0 0 3px var(--upw-pk)}
+.upw-sec-globe .upw-gl-pause{padding:0;border-left:1px solid var(--upw-line);border-radius:0 99px 99px 0}
+.upw-gl-pause svg{width:16px;height:16px;fill:currentColor}
+.upw-gl-pause .upw-gl-play,.upw-gl-pause[aria-pressed=true] .upw-gl-bars{display:none}
+.upw-gl-pause[aria-pressed=true] .upw-gl-play{display:block}
+.upw-sec-globe .upw-gl-btn:focus,.upw-sec-globe .upw-gl-ghost:focus{outline:none}
+.upw-sec-globe .upw-gl-btn:focus-visible,.upw-sec-globe .upw-gl-ghost:focus-visible{outline:2px solid var(--upw-dot);outline-offset:3px}
+.upw-sec-globe .upw-gl-city:focus-visible,.upw-sec-globe .upw-gl-pause:focus-visible{outline:2px solid var(--upw-dot);outline-offset:-3px}
+.upw-gl-sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+/* entrada (só com o script ligado) */
+.upw-sec-globe.upw-js .upw-gl-rv{opacity:0;transform:translateY(18px);transition:opacity .8s var(--upw-e),transform .9s var(--upw-e);transition-delay:var(--upw-d,0s)}
+.upw-sec-globe.upw-js .upw-gl-w{display:inline-block;opacity:0;transform:translateY(.35em) rotate(2deg);transform-origin:0 100%;transition:opacity .7s var(--upw-e),transform .9s var(--upw-e);transition-delay:calc(.15s + var(--upw-i,0)*60ms)}
+.upw-sec-globe.upw-js .upw-gl-swoosh path{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.1s var(--upw-e) 1.05s}
+.upw-sec-globe.upw-js .upw-gl-body,.upw-sec-globe.upw-js .upw-gl-orbit{opacity:0;scale:.86;transition:opacity 1.3s .5s,scale 1.6s var(--upw-e) .4s}
+.upw-sec-globe.upw-in .upw-gl-rv,.upw-sec-globe.upw-in .upw-gl-w{opacity:1;transform:none}
+.upw-sec-globe.upw-in .upw-gl-swoosh path{stroke-dashoffset:0}
+.upw-sec-globe.upw-in .upw-gl-body,.upw-sec-globe.upw-in .upw-gl-orbit{opacity:1;scale:1}
+.upw-sec-globe.upw-paused .upw-gl-live::after{animation-play-state:paused}
+@keyframes upw-gl-live{from{transform:scale(1);opacity:.7}to{transform:scale(3.2);opacity:0}}
+@keyframes upw-gl-roll{from{transform:translateY(100%)}}
+@keyframes upw-gl-pop{0%{opacity:0;transform:translateY(8px) scale(.9)}12%{opacity:1;transform:none}78%{opacity:1;transform:translateY(-6px)}to{opacity:0;transform:translateY(-14px)}}
+@media (min-width:600px){.upw-sec-globe{padding:24px clamp(20px,5vw,64px) 56px}.upw-gl-visual{width:min(100%,560px);margin:0 auto}}
+@media (min-width:900px){
+.upw-sec-globe{padding:32px clamp(24px,5vw,64px)}
+.upw-gl-wrap{grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);align-items:center;gap:clamp(16px,3vw,48px)}
+.upw-gl-visual{order:0;justify-self:end;width:min(100% + 5vw,86vh,760px);width:min(100% + 5vw,86svh,760px);margin:0 -5vw 0 0}
+.upw-gl-stage{aspect-ratio:1}
+.upw-gl-bar{position:absolute;left:50%;bottom:3%;translate:-50% 0}}
+@media (max-width:599px){
+.upw-gl-ctas{flex-direction:column}
+.upw-sec-globe .upw-gl-btn{justify-content:space-between}
+.upw-gl-cities{-webkit-mask-image:linear-gradient(90deg,#000 80%,transparent);mask-image:linear-gradient(90deg,#000 80%,transparent);padding-right:28px}
+.upw-sec-globe .upw-gl-city{padding:0 12px}
+.upw-gl-tipbox{scale:.86}
+.upw-sec-globe .upw-gl-hint{top:3%}}
+@media (prefers-reduced-motion:reduce){.upw-sec-globe *,.upw-sec-globe ::before,.upw-sec-globe ::after{animation:none!important;transition-duration:.01s!important;transition-delay:0s!important}}
+</style>
+<section class="upw-sec-globe">
+  <div class="upw-gl-bg" aria-hidden="true"></div>
+  <div class="upw-gl-wrap">
+    <div class="upw-gl-copy">
+      <p class="upw-gl-eyebrow upw-gl-rv"><span class="upw-gl-live" aria-hidden="true"></span>会员 CRM · 财源</p>
+      <h1 class="upw-gl-title">你看到的 GGR <span class="upw-gl-hl">在骗你<svg class="upw-gl-swoosh" viewBox="0 0 200 24" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient class="upw-gl-grad"><stop offset="0"/><stop offset="1"/></linearGradient></defs><path d="M3 21C55 4 140 1 197 13" pathLength="1"/></svg></span> 。</h1>
+      <p class="upw-gl-sub upw-gl-rv" style="--upw-d:.55s">从 GGR 到你口袋之间,要扣掉游戏厂商分成、每种支付方式的通道费、每个国家的税,还有发给本来就会充值的会员的彩金。CAIYUAN 计算 <strong>每个会员、每个国家的真实利润</strong>,并把下一步能把钱赚回来的动作摆在你面前,一键批准。</p>
+      <div class="upw-gl-ctas upw-gl-rv" style="--upw-d:.7s">
+        <a class="upw-gl-btn" href="#contato">在我的平台上看看<span class="upw-gl-arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+        <a class="upw-gl-ghost" href="#como-funciona"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M10 8.5l5 3.5-5 3.5z" fill="currentColor"/></svg>看看怎么运作</a>
+      </div>
+      <div class="upw-gl-proof upw-gl-rv" style="--upw-d:.85s">
+        <div class="upw-gl-avatars" aria-hidden="true"><span class="upw-gl-av">BRL</span><span class="upw-gl-av">PHP</span><span class="upw-gl-av">MXN</span><span class="upw-gl-av">NGN</span></div>
+        <p class="upw-gl-count"><strong class="upw-gl-num">12.847</strong> 本次模拟中找回的充值<br><b class="upw-gl-week">+<span>214</span></b> 本周唤醒的会员</p>
+      </div>
+    </div>
+    <div class="upw-gl-visual">
+      <div class="upw-gl-stage">
+        <div class="upw-gl-orbit" aria-hidden="true"></div>
+        <div class="upw-gl-body" aria-hidden="true"></div>
+        <canvas class="upw-gl-canvas" role="img" aria-label="CAIYUAN 运营市场地球仪,多币种、多语言"></canvas>
+        <div class="upw-gl-hit" aria-hidden="true"></div>
+        <div class="upw-gl-layer" aria-hidden="true"></div>
+        <p class="upw-gl-hint" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 0 1 14-5.3M20 12a8 8 0 0 1-14 5.3M18 3v4h-4M6 21v-4h4"/></svg>拖动旋转</p>
+      </div>
+      <div class="upw-gl-bar">
+        <div class="upw-gl-cities" role="group" aria-label="查看该市场的币种和语言">
+          <button class="upw-gl-city" type="button" aria-pressed="false" data-lat="-23.55" data-lon="-46.63" data-pais="巴西" data-alunos="BRL" data-hoje="PT">圣保罗</button>
+          <button class="upw-gl-city" type="button" aria-pressed="false" data-lat="19.43" data-lon="-99.13" data-pais="墨西哥" data-alunos="MXN" data-hoje="ES">墨西哥城</button>
+          <button class="upw-gl-city" type="button" aria-pressed="false" data-lat="-12.05" data-lon="-77.04" data-pais="秘鲁" data-alunos="PEN" data-hoje="ES">利马</button>
+          <button class="upw-gl-city" type="button" aria-pressed="false" data-lat="6.52" data-lon="3.38" data-pais="尼日利亚" data-alunos="NGN" data-hoje="EN">拉各斯</button>
+          <button class="upw-gl-city" type="button" aria-pressed="false" data-lat="14.6" data-lon="120.98" data-pais="菲律宾" data-alunos="PHP" data-hoje="EN · 中文">马尼拉</button>
+        </div>
+        <button class="upw-gl-pause" type="button" aria-pressed="false" aria-label="暂停动画"><svg class="upw-gl-bars" viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="2" width="3.5" height="12" rx="1"/><rect x="9.5" y="2" width="3.5" height="12" rx="1"/></svg><svg class="upw-gl-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9.5-5.5z"/></svg></button>
+      </div>
+    </div>
+  </div>
+</section>
+<script>
+(function () {
+var CONFIG = {
+  speed: 6,        // giro automático (graus por segundo)
+  startLon: -38,   // longitude que começa de frente (-47 = Brasil, -9 = Portugal, 0 = Europa)
+  startLat: 12,    // inclinação inicial (positivo mostra mais o norte)
+  arcEvery: .8,    // um arco novo a cada X segundos
+  pingEvery: 2.8,  // um "+1 aluno" a cada X segundos (o contador sobe junto)
+  you: '你的平台在这里', // aparece quando o mouse passa no botão principal
+  // cidades que trocam arcos (além das cidades dos botões): [nome, latitude, longitude]
+  hubs: [['纽约', 40.7, -74], ['Londres', 51.5, -.1], ['Paris', 48.9, 2.4], ['Berlim', 52.5, 13.4], ['布宜诺斯艾利斯', -34.6, -58.4],
+    ['Santiago', -33.5, -70.7], ['波哥大', 4.7, -74.1], ['墨西哥城', 19.4, -99.1], ['Toronto', 43.7, -79.4], ['Maputo', -26, 32.6],
+    ['拉各斯', 6.5, 3.4], ['Dubai', 25.2, 55.3], ['Sydney', -33.9, 151.2], ['Recife', -8.1, -34.9], ['Manaus', -3.1, -60], ['开普敦', -33.9, 18.4]],
+  // cidades onde aparecem os "+1 aluno em ..."
+  pings: [['Recife', -8.1, -34.9], ['Fortaleza', -3.7, -38.5], ['马尼拉', 14.6, 121], ['Cebu', 10.3, 123.9], ['Davao', 7.1, 125.6], ['利马', -12, -77], ['Arequipa', -16.4, -71.5], ['墨西哥城', 19.4, -99.1], ['Guadalajara', 20.7, -103.3], ['Monterrey', 25.7, -100.3], ['布宜诺斯艾利斯', -34.6, -58.4], ['科尔多瓦', -31.4, -64.2], ['拉各斯', 6.5, 3.4], ['内罗毕', -1.3, 36.8], ['波哥大', 4.7, -74.1], ['Santiago', -33.5, -70.7], ['Toronto', 43.7, -79.4]]
+};
+// mapa-múndi compacto (quadrados de 1,5 grau, de 84°N a 58°S) dizendo onde tem terra. Não mexa.
+var MASK = '_62m9___9i1q33__Xi2x_a3_G33f2ykaK7_s22192484zl322Q3_p7181b732sQ7ffg3_0422721agpO3hji1-a12271adnN3826w83n1A31a31122damO37G1dve64213a343d8mrai14-74227H2813378jrg322g1_d5T585evj1_s153U3a7a97hf4_udM23212688c5g81_FbN513233b5w82_GbMa6d5v92_s29g6116vb622Ja2_p43p4atabB271234_gb4o2fw7bA362133_fc5Gy2fw21273211_fd4Jw2gu3134_r1183Lw1gu3142_u82NK11y31_u11YF43x_y11ZE44x_w_1HDl221_4_2C12Fa1a5_332ZAFa32288_043YAF86326242Y61_0yH65232131_01572_0wI6a1322Z4371_2vJ42621512_03343_2vK129gU4235_3sLchU4124_8pLg427W61_boLj1_5_j11c1332LE1M_j11a92IG1L_l118a2Iw1a4G_m127Ty1a212E_n126Sz2d6x21_q59113EA1e6u_v64262DA2c9a4921_y62393zB1bb86821_zaLB29c77892_u9JC17e6811782_x7ID14h4b872_A4IFk4b891_B173AD32g3d1248111_A24bvHh2c141b1_C31cvHh111c1f2_FdvFk2b2f1_Fhs73uv12282_KiEqw21273_KjEoy455_JkDnB3461321_BnBmD24682_ypzmD425136212_usxkF343134118_ruwiH2a19722_lvviJ4h7_puwiL31111317412_qtwiU1e2_psxi__AqyiY432_upyj52O11532_voyj43N923_wmyi34Nb14_wlyh44Mh_wlzf54Kk_vkAf53Jna1_jjCe53Ip_tgFe53Iq_sfGcSq_sfGcSr_qfIbSr_qfIaUp_reK8V92e_rdL6X67b_sa_R1d9_rb__57g1_bb__66g3_98__v2_a7__d2g111_97__e2f2_c6__t3_c5__u3_d6___J6___J5___K461___F4___M4__________e';
+var D = Math.PI / 180, S = 40, LAND, still = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+function land(lat, lon) {
+  if (!LAND) {
+    LAND=new Uint8Array(22800);
+    for (var i=0, p=0, v=0, n; i<MASK.length; i++) { n='0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ-_'.indexOf(MASK.charAt(i)); LAND.fill(v, p, p+n); p+=n; if (n<63) v ^= 1; }
+  }
+  var r=Math.floor((84-lat)/1.5);
+  return r>=0&&r<95&&LAND[r*240+Math.floor((lon+180)/1.5)%240]===1;
+}
+function hex(s, d) { var m = /#([0-9a-f]{6})/i.exec(s), n = parseInt(m ? m[1] : d, 16); return [n >> 16, n >> 8 & 255, n & 255]; }
+function rgba(a, b, t, al) { return 'rgba('+[0, 1, 2].map(function (i) { return Math.round(a[i]+(b[i]-a[i])*t); })+','+al.toFixed(3)+')'; }
+function vec(lat, lon, o, i) { lat*=D; lon*=D; o[i]=Math.cos(lat)*Math.sin(lon); o[i+1]=Math.sin(lat); o[i+2]=Math.cos(lat)*Math.cos(lon); }
+function ease(t) { return t<.5 ? 4*t*t*t : 1-Math.pow(2-2*t, 3)/2; }
+function cl(v, a, b) { return v<a ? a : v>b ? b : v; }
+function fmt(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '.'); }
+function ang(a, i, b, j) { return Math.acos(cl(a[i]*b[j]+a[i+1]*b[j+1]+a[i+2]*b[j+2], -1, 1)); }
+function set3(o, v, i) { o[0]=v[i]; o[1]=v[i+1]; o[2]=v[i+2]; }
+
+document.querySelectorAll('.upw-sec-globe').forEach(function (root) {
+if (root.dataset.upwOn) return;
+root.dataset.upwOn='1';
+function q(s) { return root.querySelector(s); }
+var stage=q('.upw-gl-stage'), cv=q('.upw-gl-canvas'), ctx=cv&&cv.getContext('2d', { willReadFrequently: true });
+if (!ctx||!stage) return;
+var hit=q('.upw-gl-hit'), layer=q('.upw-gl-layer'), pauseBtn=q('.upw-gl-pause'), num=q('.upw-gl-num'), week=q('.upw-gl-week span'),
+  title=q('.upw-gl-title'), hint=q('.upw-gl-hint'), grad=q('.upw-gl-grad'), uid='upwgl'+Math.random().toString(36).slice(2, 8), i;
+root.classList.add('upw-js');
+// ids únicos por cópia (título e gradiente do traço)
+title.id=uid+'t'; root.setAttribute('aria-labelledby', title.id);
+if (grad) { grad.id=uid+'g'; q('.upw-gl-swoosh path').style.stroke='url(#'+grad.id+')'; }
+// título: cada palavra entra separada
+var wi=0;
+[].slice.call(title.childNodes).forEach(function (nd) {
+  if (nd.nodeType===1) { nd.classList.add('upw-gl-w'); nd.style.setProperty('--upw-i', wi++); return; }
+  if (nd.nodeType!==3) return;
+  var frag=document.createDocumentFragment();
+  nd.textContent.split(/\s+/).forEach(function (w, k) {
+    if (k) frag.appendChild(document.createTextNode(' '));
+    if (!w) return;
+    var s=document.createElement('span'); s.className='upw-gl-w'; s.style.setProperty('--upw-i', wi++); s.textContent=w; frag.appendChild(s);
+  });
+  title.replaceChild(frag, nd);
+});
+
+// cores lidas do CSS
+var cs=getComputedStyle(root), cD=hex(cs.getPropertyValue('--upw-dot'), '67e8f9'), c1=hex(cs.getPropertyValue('--upw-arc1'), 'f472b6'),
+  c2=hex(cs.getPropertyValue('--upw-arc2'), 'a78bfa'), DOTC=[], ARC=[], GLOW=[];
+for (i=0; i<10; i++) DOTC.push(rgba(cD, [255, 255, 255], Math.max(0, i-5)*.12, Math.pow(i/9, .85)));
+for (i=0; i<8; i++) { ARC.push(rgba(c1, c2, i/7, .95)); GLOW.push(rgba(c1, c2, i/7, .2)); }
+var PINK=rgba(c1, c1, 0, 1), CYAN=rgba(cD, cD, 0, .7), spr=document.createElement('canvas');
+spr.width=spr.height=64;
+var sg=spr.getContext('2d', { willReadFrequently: true }), g=sg.createRadialGradient(32, 32, 0, 32, 32, 32);
+g.addColorStop(0, '#fff'); g.addColorStop(.16, rgba(c1, c1, 0, .95)); g.addColorStop(.45, rgba(c2, c2, 0, .3)); g.addColorStop(1, rgba(c2, c2, 0, 0));
+sg.fillStyle=g; sg.fillRect(0, 0, 64, 64);
+
+// cidades: botões (EV 0..NC-1) + hubs; pings à parte
+var btns=[].slice.call(root.querySelectorAll('.upw-gl-city')), NC=btns.length, NE=NC+CONFIG.hubs.length, NP=CONFIG.pings.length,
+  EV=new Float32Array(NE*3), EP=new Float32Array(NE*3), PV=new Float32Array(NP*3);
+btns.forEach(function (b, k) { vec(+b.getAttribute('data-lat')||0, +b.getAttribute('data-lon')||0, EV, k*3); });
+CONFIG.hubs.forEach(function (h, k) { vec(h[1], h[2], EV, (NC+k)*3); });
+CONFIG.pings.forEach(function (h, k) { vec(h[1], h[2], PV, k*3); });
+
+// cartão, "+1 aluno" e aviso para leitor de tela
+var tip=document.createElement('div'), CH=[], live=document.createElement('p');
+tip.className='upw-gl-tip';
+tip.innerHTML='<div class="upw-gl-tipbox"><span class="upw-gl-tipname"></span><span class="upw-gl-tiphoje"></span><span></span><span class="upw-gl-tipnum"><b></b>面板显示当地币种</span></div>';
+layer.appendChild(tip);
+var TS=tip.querySelectorAll('span, b'); // 0 nome, 1 hoje, 2 país, 4 alunos
+for (i=0; i<4; i++) {
+  var el=document.createElement('div'); el.className='upw-gl-ping';
+  el.innerHTML='<span class="upw-gl-pingbox"><span class="upw-gl-pdot"></span><span></span></span>';
+  layer.appendChild(el); CH.push({ el: el, t: el.firstChild.lastChild, v: new Float32Array(3), t0: -9, on: 0, hid: 0 });
+}
+live.className='upw-gl-sr'; live.setAttribute('role', 'status'); root.appendChild(live);
+
+// estado
+var W=0, H=0, R=0, CX=0, CY=0, dpr=1, step=0, N=0, PT, LO, LA, SX, SY, SR, SB, Q=new Float32Array(4),
+  yaw=-CONFIG.startLon*D, pitch=CONFIG.startLat*D, p0=pitch, vy=0, vp=0, aw=0, hold=0, cyw=1, syw=0, cpt=1, spt=0,
+  clock=0, prev=0, raf=0, seen=0, paused=0, entered=0, morph=still ? 1 : 0, nArc=0, nPing=0, nTip=0, convAt=-9,
+  tc=-1, tUntil=0, tShown=0, sel=-1, hov=-1, over=0, tw=null, drag=null,
+  count = parseInt(num.textContent.replace(/\D/g, ''), 10) || 0, wk = week ? parseInt(week.textContent, 10) || 0 : 0,
+  ARCS=[], RIP=[], AX=new Float32Array(S+1), AY=new Float32Array(S+1), AV=new Uint8Array(S+1);
+for (i=0; i<16; i++) ARCS.push({ on: 0, p: new Float32Array(S*3+3), d: new Float32Array(3), t0: 0, g: 1, hd: 0, rip: 0, landed: 0, fixed: 0 });
+for (i=0; i<14; i++) RIP.push({ on: 0, v: new Float32Array(3), t0: 0, big: 0 });
+
+function build(st) { // pontos do globo: fileiras de latitude, só onde tem terra
+  var list=[], k=0, lat, n, j, lon;
+  for (lat=83; lat>-58; lat-=st, k++) {
+    n=Math.floor(360*Math.cos(lat*D)/st);
+    for (j=0; j<n; j++) { lon=-180+(j+k%2*.5)*360/n; if (land(lat, lon)) list.push(lat, lon); }
+  }
+  N=list.length/2; PT=new Float32Array(N*3); LO=new Float32Array(N); LA=new Float32Array(N);
+  SX=new Float32Array(N); SY=new Float32Array(N); SR=new Float32Array(N); SB=new Uint8Array(N);
+  for (j=0; j<N; j++) { LA[j]=list[j*2]; LO[j]=list[j*2+1]; vec(LA[j], LO[j], PT, j*3); }
+  step=st;
+}
+function proj(v, i) { // gira e projeta: Q = [x, y, frente (1) ou trás (-1), distância² do centro]
+  var x1=v[i]*cyw+v[i+2]*syw, z1=v[i+2]*cyw-v[i]*syw, y2=v[i+1]*cpt-z1*spt;
+  Q[0]=CX+x1*R; Q[1]=CY-y2*R; Q[2]=v[i+1]*spt+z1*cpt; Q[3]=x1*x1+y2*y2;
+}
+function face(k) { return EP[k*3+2]; }
+function arc(a, ai, b, bi, delay, rip, fixed, fast) { // arco em grande círculo, levantado no meio
+  var w=ang(a, ai, b, bi), o=ARCS[0], k, t, f0, f1, e, h=.04+.3*w/Math.PI, sw=Math.sin(w);
+  if (w<.05) return;
+  for (k=0; k<16; k++) { if (!ARCS[k].on) { o=ARCS[k]; break; } if (ARCS[k].t0<o.t0) o=ARCS[k]; }
+  for (k=0; k<=S; k++) {
+    t=k/S; f0=Math.sin((1-t)*w)/sw; f1=Math.sin(t*w)/sw; e=1+h*Math.sin(Math.PI*t);
+    o.p[k*3]=(a[ai]*f0+b[bi]*f1)*e; o.p[k*3+1]=(a[ai+1]*f0+b[bi+1]*f1)*e; o.p[k*3+2]=(a[ai+2]*f0+b[bi+2]*f1)*e;
+  }
+  set3(o.d, b, bi); o.on=1; o.t0=clock+(delay||0); o.g=fast ? .45+w*.35 : .8+w*.55; o.hd=fast ? 1.4 : .25; o.rip=rip||0; o.landed=0; o.fixed=fixed ? 1 : 0;
+}
+function ripple(v, i, big) {
+  var o=RIP[0], k;
+  for (k=0; k<14; k++) { if (!RIP[k].on) { o=RIP[k]; break; } if (RIP[k].t0<o.t0) o=RIP[k]; }
+  set3(o.v, v, i); o.on=1; o.t0=clock; o.big=big ? 1 : 0;
+}
+function chip(v, i, text, you) {
+  var o=CH[0], k;
+  for (k=1; k<4; k++) if (CH[k].t0<o.t0) o=CH[k];
+  set3(o.v, v, i); o.t.textContent=text; o.t0=clock; o.on=1;
+  proj(v, i); o.el.classList.toggle('upw-gl-l', !you&&Q[0]>W*.92-190); // na borda direita, a etiqueta abre para a esquerda
+  o.el.classList.remove('upw-on'); o.el.classList.toggle('upw-gl-you', !!you); void o.el.offsetWidth; o.el.classList.add('upw-on');
+}
+
+// piloto automático: arcos, alunos novos e cartão de cidade
+function autoArc() {
+  for (var n=0, a, b, w; n<14; n++) {
+    a=Math.floor(Math.random()*NE); b=Math.floor(Math.random()*NE); w=ang(EV, a*3, EV, b*3);
+    if (face(a)>.25&&face(b)>-.15&&w>.35&&w<1.9) return arc(EV, a*3, EV, b*3, 0, 1);
+  }
+}
+function ping() {
+  for (var n=0, k; n<10; n++) {
+    k=Math.floor(Math.random()*NP); proj(PV, k*3);
+    if (Q[2]>.35&&(tc<0||Math.abs(Q[0]-EP[tc*3])+Math.abs(Q[1]-EP[tc*3+1])>R*.9)) { ripple(PV, k*3); chip(PV, k*3, '+1 笔充值找回 · '+CONFIG.pings[k][0]); return setCount(count+1); }
+  }
+}
+function setCount(n) { // o dígito que mudou sobe rolando
+  var old=fmt(count), s=fmt(n), k, sp;
+  count=n; num.textContent='';
+  for (k=0; k<s.length; k++) {
+    sp=document.createElement('span'); sp.textContent=s.charAt(k);
+    if (s.charAt(k)!==old.charAt(k-s.length+old.length)) sp.className='upw-gl-roll';
+    num.appendChild(sp);
+  }
+  if (week) week.textContent=++wk;
+}
+function showTip(k, until) {
+  if (k>=0&&k!==tc) {
+    var b=btns[k], h=b.getAttribute('data-hoje');
+    TS[0].textContent=b.textContent.trim(); TS[2].textContent=b.getAttribute('data-pais')||''; TS[4].textContent=b.getAttribute('data-alunos')||'';
+    TS[1].textContent=h; TS[1].style.display=h ? '' : 'none';
+  }
+  tc=k; tUntil=until||0;
+}
+function best(skip) { for (var k=0, b=-1, z=.3; k<NC; k++) if (k!==skip&&face(k)>z) { z=face(k); b=k; } return b; }
+// o mundo inteiro manda um arco para a cidade mais de frente
+function converge() {
+  var t=best(-1), got=[], n=0, k, j, ok;
+  if (morph<1||still||paused||clock-convAt<3||t<0) return;
+  convAt=clock; hold=clock+2.5; nPing=clock+4; nTip=clock+6;
+  for (k=0; k<NE&&n<8; k++) { // origens espalhadas (nada de arcos paralelos)
+    if (k===t||face(k)<-.05||ang(EV, k*3, EV, t*3)<.2) continue;
+    for (ok=1, j=0; j<n; j++) if (ang(EV, k*3, EV, got[j]*3)<.26) ok=0;
+    if (ok) { got.push(k); arc(EV, k*3, EV, t*3, n*.06, n ? 0 : 2, 0, 1); n++; }
+  }
+  setTimeout(function () { if (!paused) { chip(EV, t*3, CONFIG.you, 1); showTip(t, clock+3.4); } }, 1100);
+  return 1;
+}
+function burst(k) { // arcos saindo da cidade escolhida
+  for (var j=0, n=0, x; j<NE&&n<4; j++) {
+    x=(j*7+k*3)%NE;
+    if (x!==k&&face(x)>.05) { arc(EV, k*3, EV, x*3, n*.15, 1, still); n++; }
+  }
+  ripple(EV, k*3, 1);
+}
+function press() { btns.forEach(function (b, j) { b.setAttribute('aria-pressed', j===sel ? 'true' : 'false'); }); }
+function select(k) {
+  if (k===sel) { sel=-1; press(); showTip(-1); hold=clock+.5; live.textContent=''; return redraw(); }
+  var b=btns[k], dy=(-Math.atan2(EV[k*3], EV[k*3+2])-yaw)%(2*Math.PI), tp=cl(Math.asin(EV[k*3+1])*.8, -.5, .8);
+  if (dy>Math.PI) dy-=2*Math.PI; if (dy<-Math.PI) dy+=2*Math.PI;
+  sel=k; press(); vy=vp=0; hold=clock+7; showTip(k, clock+7);
+  live.textContent=b.textContent.trim()+', '+b.getAttribute('data-pais')+': '+b.getAttribute('data-alunos')+'';
+  if (still||paused) { yaw+=dy; pitch=tp; draw(); burst(k); redraw(); }
+  else tw={ y0: yaw, y1: yaw+dy, p0: pitch, p1: tp, t0: clock, d: .8+Math.abs(dy)*.35, k: k };
+}
+
+function draw() {
+  cyw=Math.cos(yaw); syw=Math.sin(yaw); cpt=Math.cos(pitch); spt=Math.sin(pitch);
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H); ctx.globalAlpha=1; ctx.globalCompositeOperation='source-over';
+  var r0=Math.max(.8, R*step*D*.235), m=morph, fl=Math.min(1, m*5), k, j, x, y, z, x1, z1, y2, z2, sx, sy, b, r, l, dl, e;
+  for (k=0; k<N; k++) {
+    x=PT[k*3]; y=PT[k*3+1]; z=PT[k*3+2];
+    x1=x*cyw+z*syw; z1=z*cyw-x*syw; y2=y*cpt-z1*spt; z2=y*spt+z1*cpt;
+    sx=CX+x1*R; sy=CY-y2*R;
+    if (z2<0) { b=.13+.1*z2; r=r0*.5; } // lado de trás: bem apagado
+    else { l=-.42*x1+.5*y2+.76*z2; b=(.42+.58*(l>0 ? l : 0))*(.22+.78*z2); r=r0*(.45+.55*z2); } // luz de cima/esquerda
+    if (m<1) { // entrada: mapa plano que se enrola na esfera
+      dl=((LO[k]+yaw/D)%360+540)%360-180;
+      e=ease(cl(m*1.9-.3-(1-Math.abs(dl)/180)*.6, 0, 1));
+      l=dl/180*R*1.36*(.3+.7*Math.cos(LA[k]*D)); sx=CX+l+(sx-CX-l)*e;
+      l=LA[k]/90*R*.72; sy=CY-l+(sy-CY+l)*e;
+      b=(.62+(b-.62)*e)*fl; r=r0*.78+(r-r0*.78)*e;
+    }
+    SX[k]=sx; SY[k]=sy; SR[k]=r; j=Math.round(b*9);
+    SB[k]=(j>9 ? 9 : j<0 ? 0 : j)+(z2<0 ? 16 : 0);
+  }
+  for (j=17; j!==10; j=j===25 ? 1 : j+1) { // pontos por brilho: de trás (17-25), depois da frente (1-9)
+    ctx.fillStyle=DOTC[j%16]; ctx.beginPath();
+    for (k=0; k<N; k++) if (SB[k]===j) {
+      if (j>16&&m>=1) ctx.rect(SX[k]-SR[k], SY[k]-SR[k], SR[k]*2, SR[k]*2);
+      else { ctx.moveTo(SX[k]+SR[k], SY[k]); ctx.arc(SX[k], SY[k], SR[k], 0, 6.2832); }
+    }
+    ctx.fill();
+  }
+  for (k=0; k<NE; k++) { proj(EV, k*3); EP[k*3]=Q[0]; EP[k*3+1]=Q[1]; EP[k*3+2]=Q[2]; }
+  if (m<1) return;
+  ctx.globalCompositeOperation='lighter'; ctx.lineCap=ctx.lineJoin='round';
+  for (k=0; k<16; k++) if (ARCS[k].on) drawArc(ARCS[k]);
+  for (k=0; k<14; k++) if (RIP[k].on) drawRipple(RIP[k]);
+  ctx.globalCompositeOperation='source-over';
+  for (k=0; k<NC; k++) { // marcadores das cidades dos botões
+    z=EP[k*3+2]; if (z<.02) continue;
+    e=.55+.45*z; b=k===sel||k===hov||k===tc;
+    ctx.globalAlpha=Math.min(1, z*3); ctx.strokeStyle=b ? PINK : CYAN; ctx.lineWidth=b ? 1.6 : 1;
+    ctx.beginPath(); ctx.arc(EP[k*3], EP[k*3+1], (b ? 9 : 6)*e, 0, 6.2832); ctx.stroke();
+    ctx.fillStyle='#fff'; ctx.beginPath(); ctx.arc(EP[k*3], EP[k*3+1], 2.4*e, 0, 6.2832); ctx.fill();
+  }
+  ctx.globalAlpha=1;
+}
+function drawArc(o) { // a linha cresce com uma luz na ponta e depois some
+  var age=clock-o.t0; if (age<0) return;
+  var head=o.fixed ? 1 : ease(Math.min(1, age/o.g)), tail=o.fixed ? 0 : ease(cl((age-o.g-o.hd)/.9, 0, 1));
+  if (tail>=1) { o.on=0; return; }
+  if (head>=1&&!o.landed) { o.landed=1; if (o.rip) ripple(o.d, 0, o.rip>1); }
+  var fh=head*S, ft=tail*S, i0=Math.floor(ft), i1=Math.ceil(fh), k, c, cur, open, pass, f;
+  if (i1<=i0) return;
+  for (k=i0; k<=i1; k++) { proj(o.p, k*3); AX[k]=Q[0]; AY[k]=Q[1]; AV[k]=Q[2]>0||Q[3]>1 ? 1 : 0; } // atrás do globo não aparece
+  f=fh-i1+1; if (i1>0&&f<1) { AX[i1]=AX[i1-1]+(AX[i1]-AX[i1-1])*f; AY[i1]=AY[i1-1]+(AY[i1]-AY[i1-1])*f; }
+  f=ft-i0; if (i0<S&&f>0) { AX[i0]+=(AX[i0+1]-AX[i0])*f; AY[i0]+=(AY[i0+1]-AY[i0])*f; }
+  for (pass=0; pass<2; pass++) { // 1ª passada: brilho largo; 2ª: linha fina
+    ctx.lineWidth=pass ? 1.5 : 5; open=0; cur=-1;
+    for (k=i0; k<i1; k++) {
+      if (!AV[k]||!AV[k+1]) { if (open) ctx.stroke(); open=0; continue; }
+      c=k*8/S | 0;
+      if (!open||c!==cur) { if (open) ctx.stroke(); ctx.strokeStyle=pass ? ARC[c] : GLOW[c]; ctx.beginPath(); ctx.moveTo(AX[k], AY[k]); cur=c; open=1; }
+      ctx.lineTo(AX[k+1], AY[k+1]);
+    }
+    if (open) ctx.stroke();
+  }
+  if (head<1&&AV[i1]) ctx.drawImage(spr, AX[i1]-13, AY[i1]-13, 26, 26);
+}
+function drawRipple(o) { // onda deitada na superfície do globo
+  var p=(clock-o.t0)/(o.big ? 1.6 : 1.3), k, pp, rad, a;
+  if (p>=1) { o.on=0; return; }
+  proj(o.v, 0); if (Q[2]<.05) return;
+  a=Math.atan2(Q[1]-CY, Q[0]-CX);
+  for (k=0; k<=o.big; k++) {
+    pp=p-k*.22; if (pp<=0) continue;
+    rad=R*(o.big ? .13 : .07)*(1-Math.pow(1-pp, 3))+1;
+    ctx.globalAlpha=Math.pow(1-pp, 1.6)*Q[2]; ctx.strokeStyle=o.big ? PINK : CYAN; ctx.lineWidth=o.big ? 2 : 1.4;
+    ctx.beginPath(); ctx.ellipse(Q[0], Q[1], rad*Math.max(.08, Q[2]), rad, a, 0, 6.2832); ctx.stroke();
+  }
+  if (p<.35) { ctx.globalAlpha=(1-p/.35)*Q[2]; ctx.drawImage(spr, Q[0]-16, Q[1]-16, 32, 32); }
+  ctx.globalAlpha=1;
+}
+function place() { // cartão e "+1 aluno" acompanham o giro
+  var k, o, x, lw=W/1.2, mg=lw<600 ? 78 : 100, on=tc>=0&&(clock<tUntil||tc===hov||tc===sel), show=on&&EP[tc*3+2]>.12;
+  if (!on) tc=-1;
+  if (show) {
+    k=tc*3; x=EP[k];
+    tip.style.transform='translate('+x.toFixed(1)+'px,'+EP[k+1].toFixed(1)+'px)';
+    tip.style.setProperty('--upw-dx', (cl(x, lw*.1+mg, lw*1.1-mg)-x).toFixed(1)+'px'); 
+  }
+  if (show!==tShown) { tShown=show; tip.classList.toggle('upw-on', show); }
+  for (k=0; k<4; k++) {
+    o=CH[k]; if (!o.on) continue;
+    if (clock-o.t0>2.8) { o.on=0; o.el.classList.remove('upw-on'); continue; }
+    proj(o.v, 0);
+    if ((Q[2]<.08)!==!!o.hid) { o.hid=!o.hid; o.el.classList.toggle('upw-hid', o.hid); }
+    o.el.style.transform='translate('+Q[0].toFixed(1)+'px,'+Q[1].toFixed(1)+'px)';
+  }
+}
+
+function frame(now) {
+  raf=requestAnimationFrame(frame);
+  var md=prev ? Math.min(.5, (now-prev)/1000) : .016, dt=Math.min(.1, md), t, c;
+  prev=now; clock+=dt;
+  if (morph<1) { morph=Math.min(1, morph+md/1.7); if (morph>=1) { nArc=clock+.1; nPing=clock+1.2; nTip=clock+2.6; } } // entrada: só anda com a dobra na tela
+  if (tw) { // indo até a cidade escolhida
+    t=Math.min(1, (clock-tw.t0)/tw.d); c=ease(t);
+    yaw=tw.y0+(tw.y1-tw.y0)*c; pitch=tw.p0+(tw.p1-tw.p0)*c;
+    if (t>=1) { burst(tw.k); tw=null; }
+  } else if (!drag) { // inércia + giro automático (bem devagar com o mouse em cima)
+    yaw+=vy*dt; pitch=cl(pitch+vp*dt, -.6, .9); vy*=Math.exp(-dt*2.6); vp*=Math.exp(-dt*3);
+    aw+=((morph<1||clock<hold ? 0 : over ? .15 : 1)-aw)*(1-Math.exp(-dt*1.8));
+    yaw+=CONFIG.speed*D*dt*aw; pitch+=(p0-pitch)*(1-Math.exp(-dt*.5))*aw;
+  }
+  if (morph>=1) {
+    if (clock>nArc) { autoArc(); nArc=clock+CONFIG.arcEvery*(.6+Math.random()*.8); }
+    if (clock>nPing) { ping(); nPing=clock+CONFIG.pingEvery*(.8+Math.random()*.4); }
+    if (clock>nTip&&sel<0&&hov<0&&!drag) { c=best(tc); if (c>=0) showTip(c, clock+3); nTip=clock+6.5; }
+  }
+  draw(); place();
+}
+function start() { if (!raf&&seen&&entered&&!paused&&!still&&!document.hidden) { prev=0; raf=requestAnimationFrame(frame); } }
+function stop() { if (raf) cancelAnimationFrame(raf); raf=0; }
+function redraw() { if (!raf) { draw(); place(); } }
+function resize() {
+  var w=stage.clientWidth, h=stage.clientHeight, st;
+  if (!w||!h) return;
+  W=w*1.2; H=h*1.2; CX=W/2; CY=H/2; R=w<600 ? Math.min(w*.44, h*.48) : Math.min(w*.41, h*.45);
+  dpr=Math.min(window.devicePixelRatio||1, 2); if (W*dpr>1800) dpr=1800/W;
+  cv.width=Math.round(W*dpr); cv.height=Math.round(H*dpr);
+  stage.style.setProperty('--upw-gs', (R*2).toFixed(1)+'px');
+  st=R<190 ? 2.5 : R<240 ? 2.2 : 2; // globo pequeno = menos pontos
+  if (st!==step) build(st);
+  if (entered) redraw();
+}
+function enter() {
+  if (entered) return;
+  entered=1; root.classList.add('upw-in');
+  if (still) { // movimento reduzido: globo parado, com alguns arcos fixos e o cartão de uma cidade
+    draw();
+    for (i=1; i<Math.min(NC, 4); i++) arc(EV, 0, EV, i*3, 0, 0, 1);
+    showTip(0, 1e9); redraw();
+  }
+  start();
+}
+
+// arrastar (com inércia), passar o mouse e clicar/tocar
+function local(e) { var r=cv.getBoundingClientRect(); return [e.clientX-r.left, e.clientY-r.top]; }
+function pick(p) {
+  for (var k=0, b=-1, bd=576, d; k<NC; k++) { d=Math.pow(EP[k*3]-p[0], 2)+Math.pow(EP[k*3+1]-p[1], 2); if (EP[k*3+2]>.12&&d<bd) { bd=d; b=k; } }
+  return b;
+}
+function unhover() { if (tc===hov) tUntil=clock+(still ? 0 : .6); }
+hit.addEventListener('pointerdown', function (e) {
+  if (e.button>0||morph<1) return;
+  drag={ id: e.pointerId, x: e.clientX, y: e.clientY, lx: e.clientX, ly: e.clientY, lt: e.timeStamp, moved: 0, touch: e.pointerType==='touch' };
+  vy=vp=0; tw=null;
+  if (!drag.touch) try { hit.setPointerCapture(e.pointerId); } catch (er) {}
+}, { passive: true });
+hit.addEventListener('pointermove', function (e) {
+  var d=drag, dx, dy, dt, k;
+  if (d&&e.pointerId===d.id) {
+    dx=e.clientX-d.lx; dy=e.clientY-d.ly; dt=Math.max(1, e.timeStamp-d.lt);
+    if (!d.moved&&Math.abs(e.clientX-d.x)+Math.abs(e.clientY-d.y)<6) return;
+    if (!d.moved) { d.moved=1; hit.classList.add('upw-grab'); unhover(); hov=-1; if (hint) hint.classList.add('upw-off'); }
+    yaw+=dx/R; vy=vy*.4+dx/R/dt*600;
+    if (!d.touch) { pitch=cl(pitch+dy/R, -.6, .9); vp=vp*.4+dy/R/dt*600; }
+    d.lx=e.clientX; d.ly=e.clientY; d.lt=e.timeStamp; hold=clock+1.5;
+    return redraw();
+  }
+  if (e.pointerType!=='mouse') return;
+  over=1; k=pick(local(e));
+  if (k!==hov) { if (k<0) unhover(); hov=k; hit.classList.toggle('upw-pt', k>=0); if (k>=0) showTip(k, clock+1.5); redraw(); }
+}, { passive: true });
+function up(e) {
+  var d=drag, p, k, x, y, z, z1, T, n, j;
+  if (!d||e.pointerId!==d.id) return;
+  drag=null; hit.classList.remove('upw-grab');
+  if (e.type==='pointercancel'||e.timeStamp-d.lt>120||still||paused) vy=vp=0;
+  if (d.moved||e.type==='pointercancel') return;
+  p=local(e); k=pick(p);
+  if (k>=0) return select(k); // toque numa cidade: abre o cartão
+  x=(p[0]-CX)/R; y=(CY-p[1])/R; z=1-x*x-y*y;
+  if (z<=0||still||paused) return;
+  z=Math.sqrt(z); z1=z*cpt-y*spt; // ponto tocado no globo: liga as cidades próximas
+  T=new Float32Array([x*cyw-z1*syw, y*cpt+z*spt, x*syw+z1*cyw]);
+  for (n=0, j=0; j<NE&&n<3; j++) if (face(j)>.1&&ang(EV, j*3, T, 0)>.25&&ang(EV, j*3, T, 0)<1.4) { arc(EV, j*3, T, 0, n*.12, n ? 0 : 2); n++; }
+  if (!n) ripple(T, 0, 1);
+  hold=clock+2;
+}
+hit.addEventListener('pointerup', up);
+hit.addEventListener('pointercancel', up);
+hit.addEventListener('pointerleave', function () { over=0; if (hov>=0) { unhover(); hov=-1; hit.classList.remove('upw-pt'); redraw(); } });
+btns.forEach(function (b, k) {
+  b.addEventListener('click', function () { select(k); });
+  b.addEventListener('keydown', function (e) { // setas andam entre as cidades
+    var d={ ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1, Home: -k, End: NC-1-k }[e.key];
+    if (d===undefined) return;
+    e.preventDefault(); btns[(k+d+NC)%NC].focus();
+  });
+});
+pauseBtn.addEventListener('click', function () {
+  paused=paused ? 0 : 1;
+  pauseBtn.setAttribute('aria-pressed', paused ? 'true' : 'false');
+  pauseBtn.setAttribute('aria-label', paused ? '继续动画' : '暂停动画');
+  root.classList.toggle('upw-paused', !!paused);
+  if (paused) { stop(); tw=null; vy=vp=0; if (morph<1) { morph=1; redraw(); } } else start();
+});
+var cta=q('.upw-gl-btn');
+if (cta) { cta.addEventListener('pointerenter', converge, { passive: true }); cta.addEventListener('focus', converge); }
+root.upwConverge=converge; // usado só pela prévia
+
+cv.addEventListener('contextrestored', function () { if (entered) redraw(); }); // o navegador apagou o canvas: desenha de novo
+new ResizeObserver(resize).observe(stage); resize();
+new IntersectionObserver(function (en) { seen=en[en.length-1].isIntersecting; if (seen) { enter(); start(); } else stop(); }).observe(root);
+document.addEventListener('visibilitychange', function () { if (document.hidden) stop(); else start(); });
+});
+})();
+</script>
+
+
+<script>
+  // Só para a prévia: se ninguém passar o mouse no botão principal, o "mundo ligando para você" acontece sozinho
+  // assim que o globo termina de se formar (tenta de novo algumas vezes até ele ficar pronto). Não precisa copiar.
+  setTimeout(function () {
+    var s = document.querySelector('.upw-sec-globe'), n = 0, t = setInterval(function () { if (!s || !s.upwConverge || s.upwConverge() || ++n > 12) clearInterval(t); }, 250);
+  }, 1700);
+</script>
+<!-- Dobra 2: para onde vai o dinheiro (cascata no scroll) -->
+<style>
+.cf{position:relative;height:340vh;background:var(--paper);color:var(--ink)}
+.cf-pin{position:sticky;top:52px;height:calc(100vh - 52px);display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,5vw,80px);align-items:center;max-width:1480px;margin:0 auto;padding:clamp(24px,4vw,60px) clamp(18px,2.25vw,30px)}
+.cf-index{display:block;margin-bottom:14px;color:var(--signal);font-size:10px;font-weight:700;letter-spacing:.09em;text-transform:uppercase}
+.cf h2{margin:0;font-size:clamp(40px,5.4vw,92px);font-weight:650;letter-spacing:-.075em;line-height:.84;text-transform:uppercase}
+.cf h2 em{color:var(--signal);font-style:normal}
+.cf-lead{max-width:440px;margin:28px 0 0;color:var(--muted-dark);font-size:16px;line-height:1.5}
+.cf-big{margin-top:clamp(28px,5vh,56px);padding-top:18px;border-top:1px solid var(--line)}
+.cf-big small{display:block;color:var(--muted-dark);font-size:10px;font-weight:700;letter-spacing:.09em;text-transform:uppercase}
+.cf-num{display:block;margin-top:10px;font-size:clamp(54px,7vw,120px);font-weight:650;letter-spacing:-.08em;line-height:.8;font-variant-numeric:tabular-nums;transition:color .4s}
+.cf-num.end{color:var(--signal)}
+.cf-rows{border-top:1px solid var(--line)}
+.cf-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 18px;align-items:center;padding:clamp(10px,1.6vh,16px) 0;border-bottom:1px solid var(--line);opacity:.18;transform:translateX(18px);transition:opacity .6s var(--ease),transform .6s var(--ease)}
+.cf-row.on{opacity:1;transform:none}
+.cf-row b{font-size:clamp(15px,1.25vw,19px);font-weight:600;letter-spacing:-.02em}
+.cf-row span{grid-column:1;color:var(--muted-dark);font-size:12px}
+.cf-row i{grid-row:1/3;grid-column:2;justify-self:end;white-space:nowrap;font-style:normal;font-size:clamp(17px,1.5vw,22px);font-weight:600;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.cf-bar{grid-column:1/-1;height:6px;background:rgba(11,11,11,.07)}
+.cf-bar s{display:block;height:100%;width:0;background:var(--ink);transition:width .9s var(--ease)}
+.cf-row.cost .cf-bar s{background:var(--signal)}
+.cf-row.cost i{color:var(--signal)}
+.cf-row.total{border-bottom:0}
+.cf-row.total b{font-size:clamp(20px,1.8vw,28px)}
+.cf-row.total i{font-size:clamp(22px,2vw,30px);color:var(--ink)}
+.cf-row.own{background:var(--ink);color:#fff;padding-left:16px;padding-right:16px;margin-top:10px}
+.cf-row.own span{color:#c8c6c2}.cf-row.own i{color:var(--signal)}.cf-row.own .cf-bar{background:rgba(255,255,255,.1)}.cf-row.own .cf-bar s{background:var(--signal)}
+.cf-note{margin:14px 0 0;color:var(--muted-dark);font-size:11px}
+@media (max-width:900px){.cf{height:auto}.cf-pin{position:static;height:auto;grid-template-columns:1fr}.cf-row{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.cf{height:auto}.cf-pin{position:static;height:auto}.cf-row{opacity:1;transform:none;transition:none}.cf-bar s{transition:none}}
+</style>
+<section class="cf" id="como-funciona" aria-labelledby="cf-t">
+  <div class="cf-pin">
+    <div>
+      <span class="cf-index">02 / 钱去哪儿了</span>
+      <h2 id="cf-t" data-anot-box><span data-anot="riscado" data-nota="只剩 44.5 万">一百万</span> GGR <em>到手缩水</em> 。</h2>
+      <p class="cf-lead">看一家月 GGR R$ 100 万的平台。每亮起一行,就是 GGR 面板藏起来、而 CAIYUAN 按会员算清的一笔扣除。</p>
+      <div class="cf-big"><small id="cf-lbl">本月 GGR</small><span class="cf-num" id="cf-num">R$ 1.000.000</span></div>
+    </div>
+    <div>
+      <div class="cf-rows">
+        <div class="cf-row" data-v="1000000"><b>本月 GGR</b><span>每个老板第一眼看的数字</span><i>R$ 1.000.000</i><div class="cf-bar"><s></s></div></div>
+        <div class="cf-row cost" data-v="-140000"><b>游戏厂商分成</b><span>每家游戏厂商都要从它的游戏 GGR 里抽一份</span><i>− R$ 140.000</i><div class="cf-bar"><s></s></div></div>
+        <div class="cf-row cost" data-v="-120000"><b>当地税费</b><span>每张牌照税率不同,还有生效日期</span><i>− R$ 120.000</i><div class="cf-bar"><s></s></div></div>
+        <div class="cf-row cost" data-v="-45000"><b>支付通道费</b><span>PIX、电子钱包和银行卡,充值和提现都收</span><i>− R$ 45.000</i><div class="cf-bar"><s></s></div></div>
+        <div class="cf-row cost" data-v="-100000"><b>彩金</b><span>其中一部分发给了本来就会充值的会员</span><i>− R$ 100.000</i><div class="cf-bar"><s></s></div></div>
+        <div class="cf-row cost" data-v="-150000"><b>代理与主播</b><span>CPA 和 RevShare,连一去不回的首充也要付</span><i>− R$ 150.000</i><div class="cf-bar"><s></s></div></div>
+        <div class="cf-row total" data-v="445000" data-total="1"><b>真实利润</b><span>扣除人员、投放和服务器之前剩下的钱</span><i>R$ 445.000</i><div class="cf-bar"><s></s></div></div>
+        <div class="cf-row own" data-v="140000" data-own="1"><b>用免分成游戏</b><span>同样的流水放在 CAIYUAN 自研游戏上,分成这一行就回来了</span><i>+ R$ 140.000</i><div class="cf-bar"><s></s></div></div>
+      </div>
+      <p class="cf-note">示例,比例在市场常见范围内。你平台的真实数字在免费诊断里给出。</p>
+    </div>
+  </div>
+</section>
+<script>
+(function(){
+  var sec=document.querySelector('.cf'); if(!sec) return;
+  var rows=[].slice.call(sec.querySelectorAll('.cf-row')), num=document.getElementById('cf-num'), lbl=document.getElementById('cf-lbl'),
+      still=matchMedia('(prefers-reduced-motion: reduce)').matches, shown=-1, cur=1000000, target=1000000, raf=0;
+  function fmt(n){return 'R$ '+Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g,'.');}
+  function tick(){ cur+= (target-cur)*.12; if(Math.abs(target-cur)<500) cur=target; num.textContent=fmt(cur); raf=cur!==target?requestAnimationFrame(tick):0; }
+  function show(k){
+    if(k===shown) return; shown=k; var total=1000000;
+    rows.forEach(function(r,i){ var on=i<=k, v=+r.dataset.v; r.classList.toggle('on',on);
+      r.querySelector('s').style.width=on?(Math.min(100,Math.abs(v)/10000)+'%'):'0';
+      if(on&&i>0&&!r.dataset.total&&!r.dataset.own) total+=v; });
+    var last=rows[k]||rows[0];
+    target = last.dataset.own ? total+140000 : total;
+    lbl.textContent = last.dataset.own ? '用免分成游戏后的真实利润' : (k>=rows.length-2 ? '本月真实利润' : '目前还剩');
+    num.classList.toggle('end', k>=rows.length-2);
+    if(!raf) raf=requestAnimationFrame(tick);
+  }
+  if(still||innerWidth<=900){ show(rows.length-1); return; }
+  function onScroll(){ var r=sec.getBoundingClientRect(), p=(-r.top)/(r.height-innerHeight); p=Math.max(0,Math.min(1,p)); show(Math.min(rows.length-1,Math.floor(p*rows.length*1.05))); }
+  addEventListener('scroll',onScroll,{passive:true}); onScroll();
+})();
+</script>
+<!-- Dobra 3: bento (Upward Creative Academy, licença de uso em projeto próprio) -->
+<div style="background:#080808">
+<style>/* upw:upw84d8b5830046 */
+  .upw-bento {
+    --upw-bg: #111111; --upw-line: rgba(255, 255, 255, .09);          /* blocos */
+    --upw-text: #f3f2ef; --upw-muted: #9a9996;                      /* textos */
+    --upw-accent: #ff6a00; --upw-accent-2: #ffb36b;                  /* destaque (índigo) */
+    --upw-ok: #20c374; --upw-warn: #f5a524;                          /* status */
+    --upw-radius: 2px;
+    --upw-font: 'Inter Tight', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    box-sizing: border-box; width: 100%; max-width: 1480px; margin: 0 auto; padding: clamp(72px, 10vw, 140px) clamp(18px, 2.25vw, 30px);
+    color: var(--upw-text); font: 400 15px/1.45 var(--upw-font);
+  }
+  .upw-bento *, .upw-bento *::before, .upw-bento *::after { box-sizing: border-box; }
+  .upw-bento__head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 8px 30px; margin: 0 0 clamp(28px,4vw,48px); padding-bottom: 18px; border-bottom: 1px solid var(--upw-line); }
+  .upw-bento__eyebrow { width: 100%; margin: 0 0 6px; color: var(--upw-accent); font-weight: 700; font-size: 10px; letter-spacing: .09em; text-transform: uppercase; }
+  .upw-bento__t { margin: 0; max-width: 16ch; font: 650 clamp(40px, 5.4vw, 92px)/.84 var(--upw-font); letter-spacing: -.075em; text-transform: uppercase; }
+  .upw-bento__lead { max-width: 36ch; margin: 0; color: var(--upw-muted); }
+  .upw-bento__grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: minmax(156px, auto); gap: 12px; }
+  .upw-bento__c {
+    position: relative; display: flex; flex-direction: column; overflow: hidden; padding: 18px; border-radius: var(--upw-radius); background: var(--upw-bg);
+    box-shadow: 0 0 0 1px var(--upw-line), 0 1px 2px rgba(17, 19, 24, .04); transition: transform .5s cubic-bezier(.2, .7, .2, 1), box-shadow .5s;
+  }
+  .upw-bento__c:hover { transform: translateY(-4px); box-shadow: 0 0 0 1px var(--upw-line), 0 0 0 1px rgba(255,106,0,.35), 0 22px 40px -22px rgba(255, 106, 0, .35); }
+  .upw-bento__c h3 { margin: 0; font: 600 16px/1.2 var(--upw-font); letter-spacing: -.01em; }
+  .upw-bento__c p { margin: 4px 0 0; color: var(--upw-muted); font-size: 14px; }
+  .upw-bento__vis { position: relative; flex: 1; min-height: 96px; margin-top: 10px; }
+  .upw-bento__c.is-a { grid-column: 1 / 3; grid-row: 1 / 3; }
+  .upw-bento__c.is-b { grid-column: 3; grid-row: 1; } .upw-bento__c.is-c { grid-column: 4; grid-row: 1 / 3; } .upw-bento__c.is-d { grid-column: 3; grid-row: 2; }
+  .upw-bento__c.is-e { grid-column: 1 / 3; grid-row: 3; } .upw-bento__c.is-f { grid-column: 3 / 5; grid-row: 3; }
+  /* gráfico */
+  .upw-bento__num { display: flex; align-items: baseline; gap: 10px; margin-top: 12px; }
+  .upw-bento__num b { font: 700 clamp(30px, 3.6vw, 44px)/1 var(--upw-font); letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+  .upw-bento__badge { padding: 4px 8px; border-radius: 99px; background: color-mix(in srgb, var(--upw-ok) 14%, transparent); color: #5fe3a1; font-size: 12px; font-weight: 600; }
+  .upw-bento__live { display: inline-flex; align-items: center; gap: 6px; color: var(--upw-muted); font-size: 12px; font-weight: 500; }
+  .upw-bento__live::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: var(--upw-ok); box-shadow: 0 0 0 0 color-mix(in srgb, var(--upw-ok) 50%, transparent); animation: upw-bento-pulse 1.8s ease-out infinite; }
+  @keyframes upw-bento-pulse { 70%, 100% { box-shadow: 0 0 0 7px transparent; } }
+  .upw-bento__chart { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; cursor: crosshair; }
+  .upw-bento__tip { position: absolute; top: 0; padding: 6px 9px; border-radius: 9px; background: var(--upw-accent); color: #080808; font-size: 12px; font-weight: 700; white-space: nowrap; transform: translate(-50%, -110%); pointer-events: none; opacity: 0; transition: opacity .2s; }
+  .upw-bento__c.is-a:hover .upw-bento__tip { opacity: 1; }
+  /* integrações */
+  .upw-bento__orbit { position: absolute; left: 50%; top: 50%; width: 118px; height: 118px; margin: -59px 0 0 -59px; border-radius: 50%; border: 1px dashed var(--upw-line); }
+  .upw-bento__orbit.is-in { width: 66px; height: 66px; margin: -33px 0 0 -33px; }
+  .upw-bento__hub { position: absolute; left: 50%; top: 50%; display: grid; place-items: center; width: 38px; height: 38px; margin: -19px 0 0 -19px; border-radius: 14px; background: var(--upw-accent); color: #fff; box-shadow: 0 10px 24px -10px var(--upw-accent); }
+  .upw-bento__hub svg { width: 20px; height: 20px; }
+  .upw-bento__ring { position: absolute; inset: 0; animation: upw-bento-spin 14s linear infinite; }
+  .upw-bento__orbit.is-in .upw-bento__ring { animation-duration: 9s; animation-direction: reverse; }
+  .upw-bento__c.is-b:hover .upw-bento__ring { animation-duration: 4s; }
+  .upw-bento__app { position: absolute; display: grid; place-items: center; width: 26px; height: 26px; margin: -13px 0 0 -13px; border-radius: 9px; background: #1b1b1b; box-shadow: 0 0 0 1px var(--upw-line), 0 6px 14px -8px rgba(0, 0, 0, .6); font-size: 11px; font-weight: 700; animation: upw-bento-spin 14s linear infinite reverse; }
+  .upw-bento__orbit.is-in .upw-bento__app { animation-duration: 9s; animation-direction: normal; }
+  .upw-bento__c.is-b:hover .upw-bento__app { animation-duration: 4s; }
+  @keyframes upw-bento-spin { to { transform: rotate(360deg); } }
+  /* automação */
+  .upw-bento__switch { position: relative; align-self: flex-start; width: 56px; height: 32px; margin-top: 14px; padding: 0; border: 0; border-radius: 99px; background: #333; cursor: pointer; transition: background-color .35s; }
+  .upw-bento__switch::after { content: ''; position: absolute; left: 3px; top: 3px; width: 26px; height: 26px; border-radius: 50%; background: #fff; box-shadow: 0 2px 6px rgba(0, 0, 0, .2); transition: transform .45s cubic-bezier(.3, 1.6, .5, 1); }
+  .upw-bento__switch[aria-checked="true"] { background: var(--upw-accent); }
+  .upw-bento__switch[aria-checked="true"]::after { transform: translateX(24px); }
+  .upw-bento__switch:focus-visible { outline: 2px solid var(--upw-accent); outline-offset: 3px; }
+  .upw-bento__flow { display: flex; flex-direction: column; gap: 0; margin-top: 14px; }
+  .upw-bento__step { position: relative; display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 14px; background: #181818; box-shadow: 0 0 0 1px var(--upw-line); font-size: 13px; font-weight: 500; transition: opacity .4s; }
+  .upw-bento__step i { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 8px; background: #222; box-shadow: 0 0 0 1px var(--upw-line); font-style: normal; font-size: 13px; }
+  .upw-bento__wire { position: relative; width: 2px; height: 20px; margin-left: 24px; background: repeating-linear-gradient(180deg, #444 0 4px, transparent 4px 8px); }
+  .upw-bento__wire::after { content: ''; position: absolute; left: -3px; top: 0; width: 8px; height: 8px; border-radius: 50%; background: var(--upw-accent); box-shadow: 0 0 10px var(--upw-accent); opacity: 0; }
+  .upw-bento__c.is-on .upw-bento__wire::after { opacity: 1; animation: upw-bento-drop 1.4s cubic-bezier(.6, 0, .4, 1) infinite; }
+  .upw-bento__c.is-on .upw-bento__wire + .upw-bento__step + .upw-bento__wire::after { animation-delay: .7s; }
+  @keyframes upw-bento-drop { from { transform: translateY(-4px); } to { transform: translateY(18px); } }
+  .upw-bento__c.is-c:not(.is-on) .upw-bento__step { opacity: .45; }
+  .upw-bento__state { margin-top: auto; padding-top: 14px; color: var(--upw-muted); font-size: 13px; }
+  .upw-bento__state b { color: var(--upw-text); }
+  /* equipe */
+  .upw-bento__avs { display: flex; align-items: center; margin-top: auto; padding-top: 14px; }
+  .upw-bento__av { flex: none; display: grid; place-items: center; width: 40px; height: 40px; margin-left: -10px; border-radius: 50%; border: 3px solid var(--upw-bg); color: #fff; font-size: 13px; font-weight: 600; transition: margin .5s cubic-bezier(.3, 1.4, .5, 1), transform .5s cubic-bezier(.3, 1.4, .5, 1); }
+  .upw-bento__av:first-child { margin-left: 0; }
+  .upw-bento__c.is-d:hover .upw-bento__av { margin-left: 4px; }
+  .upw-bento__c.is-d:hover .upw-bento__av:first-child { margin-left: 0; }
+  .upw-bento__c.is-d:hover .upw-bento__av:nth-child(odd) { transform: translateY(-6px); }
+  .upw-bento__more { margin-left: 8px; padding: 6px 10px; border-radius: 99px; background: #1e1e1e; color: var(--upw-muted); font-size: 12px; font-weight: 600; }
+  /* globo */
+  .upw-bento__globe { position: absolute; right: -30px; top: -14px; width: 220px; height: 220px; border-radius: 50%; overflow: hidden;
+    background: radial-gradient(circle at 35% 30%, rgba(255, 106, 0, .16), transparent 60%), #0d0d0d; box-shadow: inset 0 0 0 1px var(--upw-line), inset -20px -30px 60px rgba(255, 106, 0, .12); }
+  .upw-bento__dots { position: absolute; inset: 0; width: 200%; background: radial-gradient(circle, #f5b041 1.2px, transparent 1.6px) 0 0 / 11px 11px; animation: upw-bento-earth 18s linear infinite;
+    -webkit-mask-image: radial-gradient(circle at 25% 50%, #000 32%, transparent 33%), radial-gradient(ellipse at 70% 40%, #000 22%, transparent 23%), radial-gradient(ellipse at 60% 75%, #000 14%, transparent 15%);
+    mask-image: radial-gradient(circle at 25% 50%, #000 32%, transparent 33%), radial-gradient(ellipse at 70% 40%, #000 22%, transparent 23%), radial-gradient(ellipse at 60% 75%, #000 14%, transparent 15%); }
+  @keyframes upw-bento-earth { to { transform: translateX(-50%); } }
+  .upw-bento__ping { position: absolute; width: 10px; height: 10px; margin: -5px 0 0 -5px; border-radius: 50%; background: var(--upw-accent); pointer-events: none; }
+  .upw-bento__ping::after { content: ''; position: absolute; inset: 0; border-radius: 50%; border: 2px solid var(--upw-accent); animation: upw-bento-ring 1.6s ease-out forwards; }
+  @keyframes upw-bento-ring { to { transform: scale(3.4); opacity: 0; } }
+  .upw-bento__c.is-e .upw-bento__txt { position: relative; z-index: 1; max-width: 55%; }
+  .upw-bento__big { margin-top: 10px; font: 700 34px/1 var(--upw-font); letter-spacing: -.03em; }
+  /* disponibilidade */
+  .upw-bento__bars { position: relative; display: flex; gap: 3px; align-items: stretch; height: 40px; margin-top: auto; }
+  .upw-bento__bar { flex: 1; border-radius: 3px; background: var(--upw-ok); opacity: .85; transition: opacity .2s, transform .2s; }
+  .upw-bento__bar.is-warn { background: var(--upw-warn); } .upw-bento__bar:hover { opacity: 1; transform: scaleY(1.12); }
+  .upw-bento__uptop { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+  .upw-bento__pct { font: 700 28px/1 var(--upw-font); letter-spacing: -.03em; }
+  .upw-bento__bt { position: absolute; bottom: 56px; padding: 6px 9px; border-radius: 9px; background: var(--upw-accent); color: #080808; font-size: 12px; font-weight: 700; white-space: nowrap; transform: translateX(-50%); pointer-events: none; opacity: 0; transition: opacity .15s; }
+  .upw-bento__c.is-f:hover .upw-bento__bt.is-show { opacity: 1; }
+  .upw-bento:not(.is-near) *, .upw-bento.is-still * { animation-play-state: paused !important; }
+  @media (max-width: 860px) {
+    .upw-bento__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-flow: dense; }
+    .upw-bento__c.is-a { grid-column: 1 / 3; grid-row: auto; min-height: 300px; } .upw-bento__c.is-b, .upw-bento__c.is-d { grid-column: auto; grid-row: auto; }
+    .upw-bento__c.is-c { grid-column: 1 / 3; grid-row: auto; } .upw-bento__c.is-e, .upw-bento__c.is-f { grid-column: 1 / 3; grid-row: auto; }
+    .upw-bento__av { width: 32px; height: 32px; margin-left: -12px; font-size: 11px; } .upw-bento__more { flex: none; }
+  }
+  @media (prefers-reduced-motion: reduce) { .upw-bento *, .upw-bento *::before, .upw-bento *::after { animation: none !important; transition: none !important; } }
+</style>
+<section class="upw-bento" aria-label="CAIYUAN 能做的一切" id="motores">
+  <header class="upw-bento__head">
+    <p class="upw-bento__eyebrow">03 / 整个平台</p>
+    <h2 class="upw-bento__t" data-anot-box>一个屏幕,整个平台 <span data-anot="marca-texto">实时</span>.</h2>
+    <p class="upw-bento__lead">充值、消息、自动流程、团队、提现和国家都在一个面板里,自动更新,你只管做别的。</p>
+  </header>
+  <div class="upw-bento__grid">
+    <article class="upw-bento__c is-a" data-start="128430">
+      <div style="display:flex;justify-content:space-between;gap:12px"><h3>今日充值</h3><span class="upw-bento__live">实时</span></div>
+      <div class="upw-bento__num"><b class="upw-bento__val">R$ 128.430</b><span class="upw-bento__badge">+12,4%</span></div>
+      <p>每笔充值即时进来,带着会员、来源和带来他的主播。面板示意图。</p>
+      <div class="upw-bento__vis"><svg class="upw-bento__chart" aria-hidden="true"></svg><span class="upw-bento__tip">R$ 0</span></div>
+    </article>
+    <article class="upw-bento__c is-b">
+      <h3>连接你在用的工具</h3><p>你的平台、Meta BM、Pixel、短信、邮件和 Telegram。</p>
+      <div class="upw-bento__vis" aria-hidden="true">
+        <div class="upw-bento__orbit"><div class="upw-bento__ring">
+          <span class="upw-bento__app" style="left:50%;top:0;color:#25d366">W</span><span class="upw-bento__app" style="left:100%;top:50%;color:#4d8bff">M</span>
+          <span class="upw-bento__app" style="left:50%;top:100%;color:#ffb36b">S</span><span class="upw-bento__app" style="left:0;top:50%;color:#2aabee">T</span>
+        </div></div>
+        <div class="upw-bento__orbit is-in"><div class="upw-bento__ring"><span class="upw-bento__app" style="left:85%;top:15%;color:#f5b041">P</span><span class="upw-bento__app" style="left:15%;top:85%;color:#ff6a00">@</span></div></div>
+        <span class="upw-bento__hub"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4v4M13 4v4M5 8h10v2a5 5 0 0 1-10 0V8ZM10 15v3"/></svg></span>
+      </div>
+    </article>
+    <article class="upw-bento__c is-c is-on">
+      <h3>自动流程</h3><p>会员不见了,CAIYUAN 把他叫回来。</p>
+      <button class="upw-bento__switch" type="button" role="switch" aria-checked="true" aria-label="召回流程"></button>
+      <div class="upw-bento__flow" aria-hidden="true">
+        <div class="upw-bento__step"><i>⏳</i>7 天未充值</div>
+        <div class="upw-bento__wire"></div>
+        <div class="upw-bento__step"><i>💬</i>通过你的 BM 发 WhatsApp</div>
+        <div class="upw-bento__wire"></div>
+        <div class="upw-bento__step"><i>📩</i>未打开就发短信</div>
+      </div>
+      <p class="upw-bento__state">状态: <b class="upw-bento__st">已开启</b> · 遵守免打扰时段和负责任博彩</p>
+    </article>
+    <article class="upw-bento__c is-d">
+      <h3>团队、考勤和工资</h3><p>上班、休息、下班、提成和每人权限。</p>
+      <div class="upw-bento__avs" aria-hidden="true">
+        <span class="upw-bento__av" style="background:#ff6a00">AL</span><span class="upw-bento__av" style="background:#b34700">RB</span><span class="upw-bento__av" style="background:#f5b041;color:#080808">MF</span><span class="upw-bento__av" style="background:#3a3a3a">JS</span><span class="upw-bento__av" style="background:#ffd27a;color:#080808">TC</span><span class="upw-bento__more">+12</span>
+      </div>
+    </article>
+    <article class="upw-bento__c is-e">
+      <div class="upw-bento__globe" aria-hidden="true"><div class="upw-bento__dots"></div></div>
+      <div class="upw-bento__txt"><h3>任何国家,任何币种</h3><p>多个站点一个面板,每个站有自己的币种、时区和语言。</p><div class="upw-bento__big">PT · EN · 中文 · ES</div></div>
+    </article>
+    <article class="upw-bento__c is-f">
+      <div class="upw-bento__uptop"><div><h3>提现雷达</h3><p>支付通道余额用完之前提前提醒。</p></div><div class="upw-bento__pct">24h · 7d</div></div>
+      <div class="upw-bento__bars" aria-hidden="true"></div><span class="upw-bento__bt" aria-hidden="true"></span>
+    </article>
+  </div>
+</section>
+
+<script>
+  (function () {
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches, NS = 'http://www.w3.org/2000/svg';
+    var brl = new Intl.NumberFormat('zh-CN', { style: 'currency', currency: 'BRL', maximumFractionDigits: 0 });
+    document.querySelectorAll('.upw-bento').forEach(function (root) {
+      if (root.dataset.upwOn) return; root.dataset.upwOn = '1';
+      var visible = false, raf = 0, lastT = 0, tickAt = 0, pingAt = 0, barAt = 0;
+      // ---- gráfico ao vivo ----
+      var A = root.querySelector('.is-a'), svg = A && A.querySelector('.upw-bento__chart'), valEl = A && A.querySelector('.upw-bento__val'), tip = A && A.querySelector('.upw-bento__tip');
+      var total = A ? +A.getAttribute('data-start') || 100000 : 0, pts = [], seed = 7, slide = 0, hoverX = -1;
+      function rnd() { seed = (seed * 16807) % 2147483647; return seed / 2147483647; }
+      for (var i = 0; i < 26; i++) pts.push(i ? Math.max(.12, Math.min(.95, pts[i - 1] + (rnd() - .42) * .16)) : .4);
+      var area, line, dot, cross, gid = 'upw-bento-g' + Math.random().toString(36).slice(2, 7);
+      if (svg) {
+        svg.innerHTML = '<defs><linearGradient id="' + gid + '" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--upw-accent)" stop-opacity=".28"/><stop offset="1" stop-color="var(--upw-accent)" stop-opacity="0"/></linearGradient></defs>';
+        area = document.createElementNS(NS, 'path'); area.setAttribute('fill', 'url(#' + gid + ')');
+        line = document.createElementNS(NS, 'path'); line.setAttribute('fill', 'none'); line.setAttribute('stroke', 'var(--upw-accent)'); line.setAttribute('stroke-width', '2.2'); line.setAttribute('stroke-linejoin', 'round');
+        cross = document.createElementNS(NS, 'line'); cross.setAttribute('stroke', 'var(--upw-accent)'); cross.setAttribute('stroke-dasharray', '3 4'); cross.setAttribute('opacity', '0');
+        dot = document.createElementNS(NS, 'circle'); dot.setAttribute('r', '5'); dot.setAttribute('fill', '#fff'); dot.setAttribute('stroke', 'var(--upw-accent)'); dot.setAttribute('stroke-width', '2.5');
+        svg.appendChild(area); svg.appendChild(line); svg.appendChild(cross); svg.appendChild(dot);
+        svg.addEventListener('pointermove', function (e) { var r = svg.getBoundingClientRect(); hoverX = e.clientX - r.left; kick(); });
+        svg.addEventListener('pointerleave', function () { hoverX = -1; kick(); });
+      }
+      function drawChart() {
+        if (!svg) return; var w = svg.clientWidth || 300, h = svg.clientHeight || 150, n = pts.length, step = w / (n - 2);
+        var xy = pts.map(function (v, i) { return [(i - slide) * step, h - v * h * .92]; }), d = 'M' + xy[0][0].toFixed(1) + ' ' + xy[0][1].toFixed(1);
+        for (var i = 1; i < n; i++) { var a = xy[i - 1], b = xy[i], mx = (a[0] + b[0]) / 2; d += ' C' + mx.toFixed(1) + ' ' + a[1].toFixed(1) + ' ' + mx.toFixed(1) + ' ' + b[1].toFixed(1) + ' ' + b[0].toFixed(1) + ' ' + b[1].toFixed(1); }
+        line.setAttribute('d', d); area.setAttribute('d', d + ' L' + xy[n - 1][0].toFixed(1) + ' ' + h + ' L' + xy[0][0].toFixed(1) + ' ' + h + 'Z');
+        var hx = hoverX >= 0 ? Math.min(w, hoverX) : w, k = Math.max(1, Math.min(n - 1, Math.ceil(hx / step + slide))), a2 = xy[k - 1], b2 = xy[k], f = (hx - a2[0]) / Math.max(1, b2[0] - a2[0]);
+        var py = a2[1] + (b2[1] - a2[1]) * f; dot.setAttribute('cx', hx.toFixed(1)); dot.setAttribute('cy', py.toFixed(1));
+        cross.setAttribute('x1', hx.toFixed(1)); cross.setAttribute('x2', hx.toFixed(1)); cross.setAttribute('y1', '0'); cross.setAttribute('y2', h); cross.setAttribute('opacity', hoverX >= 0 ? '.5' : '0');
+        if (tip) { tip.style.left = hx + 'px'; tip.style.top = py + 'px'; tip.textContent = brl.format(Math.round(total * (.55 + (1 - py / h) * .5) / 100) * 100); }
+      }
+      // ---- disponibilidade ----
+      var F = root.querySelector('.is-f'), bars = F && F.querySelector('.upw-bento__bars'), bt = F && F.querySelector('.upw-bento__bt'), barEls = [];
+      if (bars) {
+        for (var b = 0; b < 60; b++) { var s = document.createElement('span'); s.className = 'upw-bento__bar' + (b === 17 || b === 41 ? ' is-warn' : ''); bars.appendChild(s); barEls.push(s); }
+        bars.addEventListener('pointermove', function (e) {
+          var el = e.target.closest('.upw-bento__bar'); if (!el || !bt) return; var i = barEls.indexOf(el), r = el.getBoundingClientRect(), fr = F.getBoundingClientRect();
+          bt.textContent = 'Há ' + (60 - i) + ' 天 · ' + (el.classList.contains('is-warn') ? '补充余额提醒' : '提现准时'); bt.style.left = (r.left - fr.left + r.width / 2) + 'px'; bt.classList.add('is-show');
+        });
+        bars.addEventListener('pointerleave', function () { if (bt) bt.classList.remove('is-show'); });
+      }
+      // ---- globo: clientes aparecendo ----
+      var globe = root.querySelector('.upw-bento__globe');
+      function ping() { if (!globe) return; var p = document.createElement('span'), a = rnd() * Math.PI * 2, r = Math.sqrt(rnd()) * 100; p.className = 'upw-bento__ping'; p.style.left = (110 + Math.cos(a) * r * .85) + 'px'; p.style.top = (110 + Math.sin(a) * r * .85) + 'px'; globe.appendChild(p); setTimeout(function () { p.remove(); }, 1700); }
+      // ---- automação ----
+      var C = root.querySelector('.is-c'), sw = C && C.querySelector('.upw-bento__switch'), st = C && C.querySelector('.upw-bento__st');
+      if (sw) sw.addEventListener('click', function () { var on = sw.getAttribute('aria-checked') !== 'true'; sw.setAttribute('aria-checked', on ? 'true' : 'false'); C.classList.toggle('is-on', on); if (st) st.textContent = on ? '已开启' : 'pausada'; });
+
+      function frame(t) {
+        raf = 0; if (!visible) { lastT = 0; return; }
+        var dt = lastT ? Math.min(.05, (t - lastT) / 1000) : 1 / 60; lastT = t;
+        slide += dt / 1.4; // o gráfico anda devagar para a esquerda
+        if (slide >= 1) { slide -= 1; pts.shift(); pts.push(Math.max(.12, Math.min(.95, pts[pts.length - 1] + (rnd() - .4) * .18))); total += Math.round(180 + rnd() * 900); if (valEl) valEl.textContent = brl.format(total); }
+        drawChart();
+        if (t > pingAt) { ping(); pingAt = t + 700 + rnd() * 700; }
+        raf = requestAnimationFrame(frame);
+      }
+      function kick() { if (!raf && visible) raf = requestAnimationFrame(frame); }
+      if (reduce) { root.classList.add('is-still'); drawChart(); window.addEventListener('resize', drawChart); if (svg) svg.addEventListener('pointermove', drawChart); return; }
+      new IntersectionObserver(function (es) { visible = es[0].isIntersecting; root.classList.toggle('is-near', visible); if (visible) { lastT = 0; kick(); } }).observe(root);
+      drawChart();
+    });
+  })();
+</script>
+</div>
+<!-- Dobra 4: Kanban de jogadores por temperatura (cards se movem sozinhos e podem ser arrastados) -->
+<style>
+.kb{background:var(--paper);color:var(--ink);padding:clamp(72px,10vw,140px) clamp(18px,2.25vw,30px)}
+.kb-in{max-width:1480px;margin:0 auto}
+.kb-head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:8px 30px;padding-bottom:18px;margin-bottom:clamp(28px,4vw,48px);border-bottom:1px solid var(--line)}
+.kb-idx{width:100%;margin:0 0 6px;color:var(--signal);font-size:10px;font-weight:700;letter-spacing:.09em;text-transform:uppercase}
+.kb h2{margin:0;max-width:15ch;font-size:clamp(40px,5.4vw,92px);font-weight:650;letter-spacing:-.075em;line-height:.84;text-transform:uppercase}
+.kb h2 em{color:var(--signal);font-style:normal}
+.kb-lead{max-width:42ch;margin:0;color:var(--muted-dark);font-size:15px;line-height:1.5}
+.kb-board{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
+.kb-col{display:flex;flex-direction:column;gap:8px;min-height:330px;padding:12px;background:var(--paper-bright);transition:background .25s}
+.kb-col.over{background:#fff3e8}
+.kb-ch{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:4px;font-size:12px;font-weight:700;letter-spacing:.02em;text-transform:uppercase}
+.kb-ch span{display:flex;align-items:center;gap:8px}.kb-ch i{width:8px;height:8px;border-radius:50%;background:var(--c)}
+.kb-ch b{color:var(--muted-dark);font-weight:600;font-variant-numeric:tabular-nums}
+.kb-card{position:relative;padding:10px 11px;background:#fff;border:1px solid var(--line);border-left:3px solid var(--c);cursor:grab;user-select:none;transition:box-shadow .3s,transform .3s}
+.kb-card:hover{box-shadow:0 14px 28px -18px rgba(11,11,11,.45)}
+.kb-card.drag{opacity:.4}
+.kb-card.flash{box-shadow:0 0 0 2px var(--signal),0 14px 28px -16px rgba(255,106,0,.6)}
+.kb-card p{margin:0;font-size:13px;font-weight:600;letter-spacing:-.01em}
+.kb-card small{display:block;margin-top:3px;color:var(--muted-dark);font-size:11px}
+.kb-card em{position:absolute;right:10px;top:9px;font-style:normal;font-size:11px;font-weight:700;font-variant-numeric:tabular-nums}
+.kb-feed{display:flex;align-items:center;gap:12px;min-height:48px;margin-top:14px;padding:12px 16px;color:#fff;background:var(--ink);font-size:13px}
+.kb-feed i{flex:none;width:8px;height:8px;border-radius:50%;background:var(--signal);box-shadow:0 0 0 5px rgba(255,106,0,.18);animation:pulse 1.8s ease infinite}
+.kb-feed span{opacity:0;transform:translateY(6px);transition:opacity .4s,transform .4s}.kb-feed span.on{opacity:1;transform:none}
+.kb-note{margin:10px 0 0;color:var(--muted-dark);font-size:11px}
+@media (max-width:1100px){.kb-board{grid-template-columns:repeat(3,minmax(0,1fr))}.kb-col{min-height:260px}}
+@media (max-width:620px){.kb-board{display:flex;overflow-x:auto;scroll-snap-type:x mandatory}.kb-col{flex:0 0 78%;scroll-snap-align:start}}
+</style>
+<section class="kb" id="jogadores" aria-labelledby="kb-t">
+ <div class="kb-in">
+  <header class="kb-head">
+    <p class="kb-idx">04 / 会员</p>
+    <h2 id="kb-t" data-anot-box>每个会员 <em>自动换列</em> <span data-anot="marca-texto">不用你动手</span>.</h2>
+    <p class="kb-lead">CAIYUAN 读取每一笔充值和每一天没充值,立刻移动卡片。谁正火热、谁在降温、哪条流程正在跟进,一眼看清。想手动也可以拖动。</p>
+  </header>
+  <div class="kb-board" aria-label="会员温度看板"></div>
+  <div class="kb-feed" aria-live="polite"><i aria-hidden="true"></i><span></span></div>
+  <p class="kb-note">面板模拟,会员均为虚构。</p>
+ </div>
+</section>
+<script>
+(function(){
+  var board=document.querySelector('.kb-board'); if(!board) return;
+  var COLS=[['novo','新会员','#9a9996'],['fogo','火热','#ff3b30'],['quente','热','#ff6a00'],['morno','温','#f5b041'],['frio','冷','#6cb4ff'],['gelo','冷冻','#a9d8ff']];
+  var ORIG=['主播 Fonseca','主页链接','主播 Lia','Meta Pixel','推荐','主播 Neto'], C=['BR','PH','MX','PE','NG'];
+  var seed=11; function r(){seed=(seed*16807)%2147483647;return seed/2147483647;}
+  var cols={}, n=0;
+  COLS.forEach(function(c){var el=document.createElement('div');el.className='kb-col';el.dataset.col=c[0];el.style.setProperty('--c',c[2]);
+    el.innerHTML='<div class="kb-ch"><span><i></i>'+c[1]+'</span><b>0</b></div>';board.appendChild(el);cols[c[0]]=el;});
+  function info(col){ return {novo:'注册于 '+(1+Math.floor(r()*50))+' 分钟前',fogo:(2+Math.floor(r()*4))+' 笔充值 / 24 小时',quente:(r()<.5?'昨天充值':'2 天前充值'),morno:(3+Math.floor(r()*4))+' 天未充值',frio:(8+Math.floor(r()*20))+' 天未充值',gelo:(31+Math.floor(r()*60))+' 天未充值'}[col]; }
+  function card(col){ var el=document.createElement('div'); el.className='kb-card'; el.draggable=true; el.dataset.v=(20+Math.floor(r()*48)*10); el.dataset.c=C[Math.floor(r()*C.length)];
+    el.innerHTML='<p>#'+(48000+Math.floor(r()*9000))+' · '+el.dataset.c+'</p><small></small><small>'+ORIG[Math.floor(r()*ORIG.length)]+'</small><em></em>';
+    place(el,col,true); return el; }
+  function paint(el,col){ el.style.setProperty('--c',cols[col].style.getPropertyValue('--c')); el.querySelector('small').textContent=info(col); el.querySelector('em').textContent=({BR:'R$ ',PH:'₱ ',MX:'MX$ ',PE:'S/ ',NG:'₦ '})[el.dataset.c]+el.dataset.v; }
+  function count(){ COLS.forEach(function(c){cols[c[0]].querySelector('b').textContent=cols[c[0]].querySelectorAll('.kb-card').length;}); }
+  function place(el,col,first){ // FLIP: anima do lugar antigo até o novo
+    var a=first?null:el.getBoundingClientRect(); paint(el,col);
+    var head=cols[col].querySelector('.kb-ch'); head.after(el);
+    if(a){ var b=el.getBoundingClientRect(); el.style.transition='none'; el.style.transform='translate('+(a.left-b.left)+'px,'+(a.top-b.top)+'px)';
+      requestAnimationFrame(function(){ el.style.transition='transform .7s cubic-bezier(.22,1,.36,1),box-shadow .3s'; el.style.transform=''; });
+      el.classList.add('flash'); setTimeout(function(){el.classList.remove('flash');},1400); }
+    count(); }
+  [['novo',2],['fogo',2],['quente',3],['morno',3],['frio',2],['gelo',2]].forEach(function(p){for(var i=0;i<p[1];i++)card(p[0]);});
+  // drag manual
+  var dragged=null;
+  board.addEventListener('dragstart',function(e){var c=e.target.closest('.kb-card');if(!c)return;dragged=c;c.classList.add('drag');e.dataTransfer.effectAllowed='move';});
+  board.addEventListener('dragend',function(){if(dragged)dragged.classList.remove('drag');dragged=null;board.querySelectorAll('.over').forEach(function(x){x.classList.remove('over');});});
+  board.addEventListener('dragover',function(e){var c=e.target.closest('.kb-col');if(!c||!dragged)return;e.preventDefault();board.querySelectorAll('.over').forEach(function(x){if(x!==c)x.classList.remove('over');});c.classList.add('over');});
+  board.addEventListener('drop',function(e){var c=e.target.closest('.kb-col');if(!c||!dragged)return;e.preventDefault();c.classList.remove('over');dragged.classList.remove('drag');place(dragged,c.dataset.col);say('你把会员移到了 '+c.querySelector('.kb-ch span').textContent);});
+  // movimento automático
+  var feed=document.querySelector('.kb-feed span');
+  function say(t){feed.classList.remove('on');setTimeout(function(){feed.textContent=t;feed.classList.add('on');},180);}
+  var EV=[['quente','fogo',function(v){return '又充值了,移到火热';}],
+          ['morno','quente',function(v){return '收到 WhatsApp 流程后回来充值了';}],
+          ['quente','morno',function(){return '已 3 天未充值,召回流程已启动';}],
+          ['novo','fogo',function(v){return '注册 12 分钟后完成首充';}],
+          ['frio','quente',function(v){return '被短信召回并充值了';}],
+          ['morno','frio',function(){return '超过 7 天未充值,开始降温';}],
+          ['frio','gelo',function(){return '超过 30 天,已冷冻,进入挽回队列';}]];
+  var still=matchMedia('(prefers-reduced-motion: reduce)').matches, vis=false, t=0;
+  function step(){ if(!vis||dragged) return; for(var k=0;k<10;k++){ var e=EV[Math.floor(r()*EV.length)], list=cols[e[0]].querySelectorAll('.kb-card'); if(!list.length) continue;
+      var el=list[Math.floor(r()*list.length)]; var id=el.querySelector('p').textContent.split(' · ')[0]; place(el,e[1]); say('会员 '+id+' '+e[2](el.dataset.v)); return; }
+    var c=card('novo'); say('新注册 '+c.querySelector('p').textContent+' 来自 '+c.querySelectorAll('small')[1].textContent); }
+  say('每笔充值,面板自动更新');
+  if(!still){ new IntersectionObserver(function(es){vis=es[0].isIntersecting;}).observe(board); setInterval(step,2300); }
+})();
+</script>
+<!-- Dobra 5: Disparos e canais (régua ao vivo + celular do jogador) -->
+<style>
+.ds{background:var(--ink);color:#fff;padding:clamp(72px,10vw,140px) clamp(18px,2.25vw,30px)}
+.ds-in{max-width:1480px;margin:0 auto}
+.ds-head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:8px 30px;padding-bottom:18px;margin-bottom:clamp(28px,4vw,56px);border-bottom:1px solid rgba(255,255,255,.14)}
+.ds-idx{width:100%;margin:0 0 6px;color:var(--signal);font-size:10px;font-weight:700;letter-spacing:.09em;text-transform:uppercase}
+.ds h2{margin:0;max-width:16ch;font-size:clamp(40px,5.4vw,92px);font-weight:650;letter-spacing:-.075em;line-height:.84;text-transform:uppercase}
+.ds h2 em{color:var(--signal);font-style:normal}
+.ds-lead{max-width:44ch;margin:0;color:rgba(255,255,255,.62);font-size:15px;line-height:1.5}
+.ds-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:center}
+.ds-flow{position:relative;margin:0;padding:0;list-style:none}
+.ds-flow:before{content:"";position:absolute;left:19px;top:20px;bottom:20px;width:2px;background:rgba(255,255,255,.12)}
+.ds-fill{position:absolute;left:19px;top:20px;width:2px;height:0;background:var(--signal);box-shadow:0 0 12px var(--signal);transition:height .6s cubic-bezier(.22,1,.36,1)}
+.ds-step{position:relative;display:grid;grid-template-columns:40px auto auto;justify-content:start;gap:14px;align-items:center;padding:11px 0;opacity:.38;transition:opacity .4s}
+.ds-step.on,.ds-step.done{opacity:1}
+.ds-dot{position:relative;z-index:1;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:#161616;border:1px solid rgba(255,255,255,.16);font-size:15px;transition:background .3s,border-color .3s,box-shadow .3s}
+.ds-step.on .ds-dot{border-color:var(--signal);box-shadow:0 0 0 6px rgba(255,106,0,.16)}
+.ds-step.done .ds-dot{background:var(--signal);border-color:var(--signal)}
+.ds-step b{display:block;font-size:16px;font-weight:650;letter-spacing:-.02em}
+.ds-step small{display:block;margin-top:2px;color:rgba(255,255,255,.55);font-size:12.5px}
+.ds-tag{padding:5px 9px;border:1px solid rgba(255,255,255,.16);border-radius:99px;color:rgba(255,255,255,.7);font-size:11px;white-space:nowrap}
+.ds-step.win .ds-dot{background:#19c37d;border-color:#19c37d;box-shadow:0 0 0 7px rgba(25,195,125,.18)}
+.ds-step.win b{color:#5be3a6}
+.ds-step.cut{opacity:.55}
+.ds-step.cut b,.ds-step.cut small{position:relative}
+.ds-step.cut .ds-txt{position:relative}
+.ds-step .ds-txt:after{content:"";position:absolute;left:-4px;right:-4px;top:52%;height:2px;background:#ff3b30;transform:scaleX(0);transform-origin:left;transition:transform .5s cubic-bezier(.55,.1,.35,1)}
+.ds-step.cut .ds-txt:after{transform:scaleX(1)}
+.ds-phone{position:relative;justify-self:center;width:min(320px,100%);aspect-ratio:9/18.5;padding:14px;border-radius:46px;background:#1b1b1b;box-shadow:0 0 0 1px rgba(255,255,255,.1),0 40px 90px -30px rgba(255,106,0,.35)}
+.ds-screen{position:relative;height:100%;overflow:hidden;border-radius:34px;background:radial-gradient(120% 70% at 50% 0%,#3a1d08 0%,#120c08 55%,#0a0a0a 100%)}
+.ds-notch{position:absolute;left:50%;top:10px;width:92px;height:26px;margin-left:-46px;border-radius:20px;background:#000}
+.ds-clock{margin:58px 0 0;text-align:center;font-size:64px;font-weight:600;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.ds-date{margin:0;text-align:center;color:rgba(255,255,255,.6);font-size:13px}
+.ds-stack{position:absolute;left:10px;right:10px;top:200px;display:flex;flex-direction:column;gap:8px}
+.ds-n{display:grid;grid-template-columns:34px 1fr;gap:10px;padding:11px 12px;border-radius:18px;background:rgba(255,255,255,.13);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);animation:dsIn .55s cubic-bezier(.22,1,.36,1) both}
+.ds-n i{display:grid;place-items:center;width:34px;height:34px;border-radius:9px;color:#fff;font-style:normal;font-size:13px;font-weight:800}
+.ds-n p{margin:0;font-size:12px;line-height:1.35}
+.ds-n p b{display:flex;justify-content:space-between;font-size:12px}
+.ds-n p b span{color:rgba(255,255,255,.5);font-weight:500}
+@keyframes dsIn{from{opacity:0;transform:translateY(-18px) scale(.96)}to{opacity:1;transform:none}}
+.ds-lang{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);padding:5px 11px;border-radius:99px;background:rgba(255,255,255,.1);color:rgba(255,255,255,.75);font-size:11px;white-space:nowrap}
+.ds-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:clamp(28px,4vw,48px);padding-top:22px;border-top:1px solid rgba(255,255,255,.14)}
+.ds-chips span{padding:8px 13px;border:1px solid rgba(255,255,255,.16);border-radius:99px;color:rgba(255,255,255,.82);font-size:13px}
+.ds-chips span:first-child{border-color:var(--signal);color:#fff}
+.ds-note{margin:12px 0 0;color:rgba(255,255,255,.45);font-size:11px}
+@media (max-width:900px){.ds-grid{grid-template-columns:1fr}.ds-phone{width:min(290px,86%)}}
+</style>
+<section class="ds" id="disparos" aria-labelledby="ds-t">
+ <div class="ds-in">
+  <header class="ds-head">
+    <p class="ds-idx">05 / 消息与渠道</p>
+    <h2 id="ds-t" data-anot-box>流程替你持续跟进,会员一充值 <span data-anot="marca-texto">立刻</span> 停止。</h2>
+    <p class="ds-lead">流程只需搭一次。WhatsApp 走你自己的 BM,短信走你选的服务商,还有邮件、推送和站内弹窗。每个会员都用自己的语言收到,带着他的名字和他的彩金。中途一充值,流程立刻停止。</p>
+  </header>
+  <div class="ds-grid">
+    <ol class="ds-flow" aria-label="召回流程示例"><span class="ds-fill" aria-hidden="true"></span></ol>
+    <div class="ds-phone" aria-hidden="true"><div class="ds-screen"><span class="ds-notch"></span><p class="ds-clock">14:02</p><p class="ds-date"></p><div class="ds-stack"></div><span class="ds-lang"></span></div></div>
+  </div>
+  <div class="ds-chips"><span>通过你的 BM 发 WhatsApp</span><span>你选的短信服务商</span><span>邮件</span><span>浏览器推送</span><span>站内弹窗</span><span>仅用免费渠道模式</span><span>每个会员的触达上限</span><span>用会员的语言发送</span></div>
+  <p class="ds-note">模拟,会员均为虚构。文案、时间和渠道由你设定。</p>
+ </div>
+</section>
+<script>
+(function(){
+  var flow=document.querySelector('.ds-flow'); if(!flow) return;
+  var fill=flow.querySelector('.ds-fill'), stack=document.querySelector('.ds-stack'), clock=document.querySelector('.ds-clock'), date=document.querySelector('.ds-date'), lang=document.querySelector('.ds-lang');
+  var STEPS=[['⏱','触发','3 天未充值','自动'],['W','通过你的 BM 发 WhatsApp','带上会员的名字和彩金','付费渠道'],['⌛','等待 2 小时','',''],['?','还没充值?','每次发送前都会检查','条件'],['S','通过你的服务商发短信','带链接的简短提醒','付费渠道'],['✓','已充值','该会员流程已结束',''],['@','明天 10 点发邮件','不用再发了','cancelado']];
+  var SC=[{who:'Marina',d:'Quarta, 25 de novembro',l:'葡萄牙语',dep:'R$ 120',wa:'Oi Marina, separei 50 rodadas grátis para você hoje. Toque para pegar.',sms:'Marina, suas 50 rodadas vencem às 23h. Toque no link para usar.'},
+          {who:'Diego',d:'Miércoles, 25 de noviembre',l:'西班牙语',dep:'MX$ 300',wa:'Hola Diego, te guardé 50 giros gratis para hoy. Toca para activarlos.',sms:'Diego, tus giros vencen a las 23h. Toca el enlace para usarlos.'},
+          {who:'Joy',d:'Wednesday, November 25',l:'英语',dep:'₱ 500',wa:'Hi Joy, we saved 50 free spins for you today. Tap to claim them.',sms:'Joy, your free spins expire at 11pm. Tap the link to use them.'}];
+  var li=STEPS.map(function(s){var el=document.createElement('li');el.className='ds-step';
+    el.innerHTML='<span class="ds-dot">'+s[0]+'</span><span class="ds-txt"><b>'+s[1]+'</b><small>'+s[2]+'</small></span>'+(s[3]?'<span class="ds-tag">'+s[3]+'</span>':'<span></span>');flow.appendChild(el);return el;});
+  function notif(icon,bg,app,txt,when){var n=document.createElement('div');n.className='ds-n';n.innerHTML='<i style="background:'+bg+'">'+icon+'</i><p><b>'+app+'<span>'+when+'</span></b>'+txt+'</p>';stack.prepend(n);}
+  function upto(k){var a=li[0].getBoundingClientRect(),b=li[k].getBoundingClientRect();fill.style.height=(b.top-a.top)+'px';}
+  var si=0,timers=[];
+  function at(ms,f){timers.push(setTimeout(f,ms));}
+  function run(){
+    var s=SC[si++%SC.length]; stack.innerHTML=''; clock.textContent='14:02'; date.textContent=s.d; lang.textContent='会员语言:'+s.l;
+    li.forEach(function(e){e.className='ds-step';}); li[5].querySelector('b').textContent='已充值 '+s.dep; fill.style.height='0';
+    var T=1300;
+    [0,1,2,3,4,5].forEach(function(k,i){at(i*T,function(){ if(k) li[k-1].classList.replace('on','done'); li[k].classList.add('on'); upto(k);
+      if(k===1) notif('W','#25d366','WhatsApp',s.wa,'刚刚');
+      if(k===2) at(500,function(){clock.textContent='16:02';});
+      if(k===4) notif('S','#34c759','Mensagens',s.sms,'刚刚');
+      if(k===5){ li[5].classList.add('win'); notif('✓','#ff6a00','你的平台','充值 '+s.dep+' 已到账。','刚刚'); at(700,function(){li[6].classList.add('cut');}); }
+    });});
+    at(6*T+3200,run);
+  }
+  var started=false;
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches){ run(); return; }
+  new IntersectionObserver(function(es){ if(es[0].isIntersecting&&!started){started=true;run();} }).observe(flow);
+})();
+</script>
+<!-- Dobra: Prova de lucro (grupo de controle, intervalo que estreita, pausa automática) -->
+<style>
+.pv{background:var(--paper-bright);color:var(--ink);padding:clamp(72px,10vw,140px) clamp(18px,2.25vw,30px);border-top:1px solid var(--line)}
+.pv-in{max-width:1480px;margin:0 auto}
+.pv-head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:8px 30px;padding-bottom:18px;margin-bottom:clamp(28px,4vw,52px);border-bottom:1px solid var(--line)}
+.pv-idx{width:100%;margin:0 0 6px;color:var(--signal);font-size:10px;font-weight:700;letter-spacing:.09em;text-transform:uppercase}
+.pv h2{margin:0;max-width:16ch;font-size:clamp(40px,5.2vw,88px);font-weight:650;letter-spacing:-.075em;line-height:.86;text-transform:uppercase}
+.pv h2 em{color:var(--signal);font-style:normal}
+.pv-lead{max-width:48ch;margin:0;color:var(--muted-dark);font-size:15px;line-height:1.5}
+.pv-grid{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:clamp(20px,3vw,44px)}
+.pv-lab{padding:22px;color:#f5f3ec;background:radial-gradient(70% 60% at 100% 0%,rgba(255,106,0,.18),transparent 60%),#0b0b0b}
+.pv-cap{display:flex;justify-content:space-between;gap:12px;margin:0 0 16px;color:rgba(245,243,236,.55);font-size:10px;font-weight:700;letter-spacing:.09em;text-transform:uppercase}
+.pv-cap b{color:#fff;font-variant-numeric:tabular-nums}
+.pv-groups{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:18px}
+.pv-g p{display:flex;justify-content:space-between;margin:0 0 8px;font-size:12px;color:rgba(245,243,236,.7)}
+.pv-g p b{color:#fff;font-variant-numeric:tabular-nums}
+.pv-dots{display:grid;grid-template-columns:repeat(16,1fr);gap:4px}
+.pv-dots i{aspect-ratio:1;border-radius:50%;background:rgba(245,243,236,.12);transition:background .35s,box-shadow .35s}
+.pv-dots i.on{background:var(--signal);box-shadow:0 0 8px rgba(255,106,0,.6)}
+.pv-g.ctl .pv-dots i.on{background:#f5f3ec;box-shadow:none}
+.pv-chart{display:block;width:100%;height:auto}
+.pv-chart text{fill:rgba(245,243,236,.5);font:500 10px 'Inter Tight',sans-serif}
+.pv-verdict{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:12px;padding:12px 14px;border-radius:10px;background:rgba(245,243,236,.06);font-size:13.5px;min-height:48px}
+.pv-verdict b{font-size:18px;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.pv-verdict.ok{background:rgba(91,227,166,.12)}.pv-verdict.ok b{color:#5be3a6}
+.pv-list{margin:0;padding:0;list-style:none;border-top:1px solid var(--line)}
+.pv-list li{display:grid;grid-template-columns:1fr auto;gap:4px 12px;padding:16px 2px;border-bottom:1px solid var(--line)}
+.pv-list .n{position:relative;font-size:15px;font-weight:650;letter-spacing:-.02em}
+.pv-list small{grid-column:1;color:var(--muted-dark);font-size:12px}
+.pv-st{grid-row:1/3;grid-column:2;align-self:center;padding:6px 10px;border-radius:99px;font-size:11.5px;font-weight:700;white-space:nowrap;background:rgba(11,11,11,.06);color:var(--muted-dark);transition:background .3s,color .3s}
+.pv-st.ok{background:rgba(25,195,125,.14);color:#0e8a58}.pv-st.bad{background:rgba(255,59,48,.12);color:#d92d20}
+.pv-list .n:after{content:"";position:absolute;left:-2px;right:-2px;top:55%;height:3px;background:var(--signal);transform:scaleX(0);transform-origin:left;transition:transform .5s cubic-bezier(.65,0,.35,1)}
+.pv-list li.cut .n:after{transform:scaleX(1)}
+.pv-arms{margin-top:22px}
+.pv-arms p{margin:0 0 10px;color:var(--muted-dark);font-size:10px;font-weight:700;letter-spacing:.09em;text-transform:uppercase}
+.pv-arm{display:grid;grid-template-columns:130px 1fr 44px;align-items:center;gap:10px;margin-bottom:8px;font-size:12.5px}
+.pv-arm .bar{height:10px;border-radius:10px;background:rgba(11,11,11,.07);overflow:hidden}
+.pv-arm .bar i{display:block;height:100%;border-radius:10px;background:var(--ink);transition:width .8s cubic-bezier(.22,1,.36,1)}
+.pv-arm:first-of-type .bar i{background:var(--signal)}
+.pv-arm b{text-align:right;font-variant-numeric:tabular-nums}
+.pv-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:clamp(28px,4vw,44px)}
+.pv-chips span{padding:8px 13px;border:1px solid var(--line);border-radius:99px;font-size:13px}
+.pv-note{margin:12px 0 0;color:var(--muted-dark);font-size:11px}
+@media (max-width:1050px){.pv-grid{grid-template-columns:1fr}}
+@media (max-width:560px){.pv-groups{grid-template-columns:1fr}.pv-arm{grid-template-columns:100px 1fr 40px}}
+</style>
+<section class="pv" id="prova" aria-labelledby="pv-t">
+ <div class="pv-in">
+  <header class="pv-head">
+    <p class="pv-idx">06 / 利润验证</p>
+    <h2 id="pv-t" data-anot-box>每条流程都要 <span data-anot="marca-texto">证明</span> 自己赚了钱。 <em>否则自动停止。</em></h2>
+    <p class="pv-lead">每条流程都随机抽出一部分会员不发送,分组固定。CAIYUAN 对比收到和没收到的会员,算出这条流程扣除彩金和分成后多带来了多少真实利润。一旦在统计上确认是亏的,流程自动暂停。同一流程里的多个优惠,赚得多的会自动分到更多会员。</p>
+  </header>
+  <div class="pv-grid">
+    <div class="pv-lab" aria-live="polite">
+      <p class="pv-cap"><span>流程:7 天召回 · WhatsApp + 优惠</span><b class="pv-day">第 1 天 / 共 14 天</b></p>
+      <div class="pv-groups">
+        <div class="pv-g"><p>收到流程 <b class="pv-ra">0%</b></p><div class="pv-dots" data-g="t"></div></div>
+        <div class="pv-g ctl"><p>对照组 <b class="pv-rc">0%</b></p><div class="pv-dots" data-g="c"></div></div>
+      </div>
+      <svg class="pv-chart" viewBox="0 0 560 190" aria-hidden="true"></svg>
+      <div class="pv-verdict"><span class="pv-vt">测量中,还不能下结论。</span><b class="pv-vv"></b></div>
+    </div>
+    <div>
+      <ul class="pv-list">
+        <li data-at="9" data-st="ok" data-txt="已证明盈利"><span class="n">7 天召回</span><small>WhatsApp + 优惠 · 10% 对照</small><span class="pv-st">测量中</span></li>
+        <li data-at="6" data-st="ok" data-txt="已证明盈利"><span class="n">注册未充值</span><small>WhatsApp + 短信 · 10% 对照</small><span class="pv-st">测量中</span></li>
+        <li data-at="11" data-st="bad" data-txt="已自动暂停"><span class="n">50% 续充彩金</span><small>在亏钱:收到的人本来就会充值</small><span class="pv-st">测量中</span></li>
+        <li data-at="99" data-st="" data-txt=""><span class="n">周五返水</span><small>6 天前开始</small><span class="pv-st">测量中</span></li>
+      </ul>
+      <div class="pv-arms"><p>召回流程的优惠 · 谁分到更多会员</p>
+        <div class="pv-arm"><span>20 次免费旋转</span><span class="bar"><i style="width:50%"></i></span><b>50%</b></div>
+        <div class="pv-arm"><span>10% 彩金</span><span class="bar"><i style="width:50%"></i></span><b>50%</b></div>
+      </div>
+    </div>
+  </div>
+  <div class="pv-chips"><span>对照组随机抽取且固定</span><span>结果按真实利润计</span><span>序贯区间:每天都能看,不会被误导</span><span>亏钱的自动暂停</span><span>赚得多的优惠分到更多会员</span><span>每条流程的月预算</span><span>任何优惠之前先检查负责任博彩</span></div>
+  <p class="pv-note">模拟,数字均为虚构。在你的平台上,结果来自你自己的会员。</p>
+ </div>
+</section>
+<script>
+(function(){
+  var sec=document.querySelector('.pv'); if(!sec) return;
+  var N=96, gT=sec.querySelector('[data-g=t]'), gC=sec.querySelector('[data-g=c]'), svg=sec.querySelector('.pv-chart');
+  function fill(g){for(var i=0;i<N;i++)g.appendChild(document.createElement('i'));} fill(gT); fill(gC);
+  var seed=7; function r(){seed=(seed*16807)%2147483647;return seed/2147483647;}
+  var oT=[],oC=[]; for(var i=0;i<N;i++){oT.push(i);oC.push(i);} oT.sort(function(){return r()-.5;}); oC.sort(function(){return r()-.5;});
+  var D=14, X=function(d){return 40+(d-1)*(500/(D-1));}, Y=function(v){return 150-(v+8)*(130/24);};
+  var est=[1.2,6.5,2.8,5.9,4.1,5.6,4.4,5.2,4.9,4.6,5.0,4.8,4.9,4.8], hw=function(d){return 13.5/Math.sqrt(d);};
+  var day=sec.querySelector('.pv-day'), ra=sec.querySelector('.pv-ra'), rc=sec.querySelector('.pv-rc'), vt=sec.querySelector('.pv-vt'), vv=sec.querySelector('.pv-vv'), vbox=sec.querySelector('.pv-verdict');
+  var items=sec.querySelectorAll('.pv-list li'), arms=sec.querySelectorAll('.pv-arm');
+  function chart(d){
+    var o='<path d="M40 '+Y(0)+'H540" stroke="rgba(245,243,236,.35)" stroke-dasharray="4 5"/><text x="540" y="'+(Y(0)-6)+'" text-anchor="end">零:没有差别</text>';
+    var up='',lo='',ln='';
+    for(var k=1;k<=d;k++){up+=(k>1?'L':'M')+X(k).toFixed(1)+' '+Y(est[k-1]+hw(k)).toFixed(1); ln+=(k>1?'L':'M')+X(k).toFixed(1)+' '+Y(est[k-1]).toFixed(1);}
+    for(k=d;k>=1;k--) lo+='L'+X(k).toFixed(1)+' '+Y(est[k-1]-hw(k)).toFixed(1);
+    if(d>=1){ o+='<path d="'+up+lo+'Z" fill="rgba(255,106,0,.18)"/><path d="'+ln+'" fill="none" stroke="#ff6a00" stroke-width="2.5" stroke-linejoin="round"/>';
+      o+='<circle cx="'+X(d).toFixed(1)+'" cy="'+Y(est[d-1]).toFixed(1)+'" r="5" fill="#0b0b0b" stroke="#ff6a00" stroke-width="2.5"/>'; }
+    o+='<text x="40" y="14">每个会员多出的真实利润(R$),含不确定区间</text>';
+    [1,7,14].forEach(function(k){o+='<text x="'+X(k)+'" y="178" text-anchor="middle">dia '+k+'</text>';});
+    svg.innerHTML=o; }
+  function render(d){
+    day.textContent='第 '+d+' 天 / 共 '+D+' 天';
+    var pt=Math.round(N*.31*d/D), pc=Math.round(N*.22*d/D);
+    gT.querySelectorAll('i').forEach(function(e,i){e.classList.toggle('on',oT.indexOf(i)<pt);});
+    gC.querySelectorAll('i').forEach(function(e,i){e.classList.toggle('on',oC.indexOf(i)<pc);});
+    ra.textContent=Math.round(pt/N*100)+'% 已充值'; rc.textContent=Math.round(pc/N*100)+'% 已充值';
+    chart(d);
+    var low=est[d-1]-hw(d);
+    if(low>0){ vbox.classList.add('ok'); vt.textContent='已证明:这条流程赚钱。'; vv.textContent='+R$ '+est[d-1].toFixed(2).replace('.',',')+' / 每个会员'; }
+    else { vbox.classList.remove('ok'); vt.textContent='测量中,还不能下结论。'; vv.textContent=''; }
+    items.forEach(function(li){ var at=+li.dataset.at, st=li.querySelector('.pv-st'); var on=d>=at; st.className='pv-st'+(on?' '+li.dataset.st:''); st.textContent=on?li.dataset.txt:(at===99?'测量中 · 第 6 天':'测量中'); li.classList.toggle('cut',on&&li.dataset.st==='bad'); });
+    var a=Math.min(80,50+Math.max(0,d-3)*3); arms[0].querySelector('i').style.width=a+'%'; arms[0].querySelector('b').textContent=a+'%'; arms[1].querySelector('i').style.width=(100-a)+'%'; arms[1].querySelector('b').textContent=(100-a)+'%';
+  }
+  var still=matchMedia('(prefers-reduced-motion: reduce)').matches, vis=false, d=1;
+  render(still?D:1); if(still) return;
+  new IntersectionObserver(function(es){vis=es[0].isIntersecting;}).observe(sec.querySelector('.pv-lab'));
+  setInterval(function(){ if(!vis) return; d=d>=D+3?1:d+1; render(Math.min(d,D)); },700);
+})();
+</script>
+<!-- Dobra: Motores de lucro (abas com progresso automático + palco animado por motor) -->
+<style>
+.mt{background:var(--ink);color:#fff;padding:clamp(72px,10vw,140px) clamp(18px,2.25vw,30px)}
+.mt-in{max-width:1480px;margin:0 auto}
+.mt-head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:8px 30px;padding-bottom:18px;margin-bottom:clamp(28px,4vw,52px);border-bottom:1px solid rgba(255,255,255,.14)}
+.mt-idx{width:100%;margin:0 0 6px;color:var(--signal);font-size:10px;font-weight:700;letter-spacing:.09em;text-transform:uppercase}
+.mt h2{margin:0;max-width:17ch;font-size:clamp(40px,5.2vw,88px);font-weight:650;letter-spacing:-.075em;line-height:.86;text-transform:uppercase}
+.mt h2 em{color:var(--signal);font-style:normal}
+.mt-lead{max-width:46ch;margin:0;color:rgba(255,255,255,.62);font-size:15px;line-height:1.5}
+.mt-grid{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(20px,3vw,48px);align-items:start}
+.mt-tabs{margin:0;padding:0;list-style:none;border-top:1px solid rgba(255,255,255,.12)}
+.mt-tab{position:relative;display:grid;grid-template-columns:34px 1fr;gap:2px 10px;width:100%;padding:16px 4px 18px;border:0;border-bottom:1px solid rgba(255,255,255,.12);background:none;color:inherit;text-align:left;cursor:pointer;font:inherit;opacity:.45;transition:opacity .3s}
+.mt-tab:hover,.mt-tab.on{opacity:1}
+.mt-tab span{grid-row:1/3;color:var(--signal);font-size:12px;font-weight:700;font-variant-numeric:tabular-nums;padding-top:3px}
+.mt-tab b{font-size:19px;font-weight:650;letter-spacing:-.03em}
+.mt-tab small{display:none;color:rgba(255,255,255,.6);font-size:13.5px;line-height:1.45}
+.mt-tab.on small{display:block}
+.mt-tab i{position:absolute;left:0;bottom:-1px;height:2px;width:0;background:var(--signal)}
+.mt-tab:focus-visible{outline:2px solid var(--signal);outline-offset:2px}
+.mt-stage{position:relative;min-height:470px;padding:24px;border-radius:24px;background:radial-gradient(70% 60% at 100% 0%,rgba(255,106,0,.16),transparent 60%),#141414;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08);overflow:hidden}
+.mt-cap{display:flex;justify-content:space-between;gap:10px;margin:0 0 16px;color:rgba(255,255,255,.5);font-size:10px;font-weight:700;letter-spacing:.09em;text-transform:uppercase}
+.mt-cap b{color:var(--signal)}
+.mt-fade{animation:mtIn .5s cubic-bezier(.22,1,.36,1) both}
+@keyframes mtIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.mt-row{display:grid;grid-template-columns:1fr 130px 92px;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.08);font-size:13.5px;transition:opacity .4s}
+.mt-row .nm{position:relative}
+.mt-row .nm:after{content:"";position:absolute;left:-2px;right:-2px;top:52%;height:2px;background:var(--signal);transform:scaleX(0);transform-origin:left;transition:transform .45s cubic-bezier(.65,0,.35,1)}
+.mt-row.cut .nm:after{transform:scaleX(1)}.mt-row.cut{opacity:.6}
+.mt-row small{display:block;color:rgba(255,255,255,.45);font-size:11.5px}
+.mt-bar{position:relative;height:8px;border-radius:8px;background:rgba(255,255,255,.08)}
+.mt-bar i{position:absolute;top:0;bottom:0;left:50%;border-radius:8px;transition:width .7s cubic-bezier(.22,1,.36,1),left .7s cubic-bezier(.22,1,.36,1)}
+.mt-bar:after{content:"";position:absolute;left:50%;top:-3px;bottom:-3px;width:1px;background:rgba(255,255,255,.35)}
+.mt-tag{justify-self:end;padding:5px 9px;border-radius:99px;font-size:11px;font-weight:700;white-space:nowrap;background:rgba(255,255,255,.08);color:rgba(255,255,255,.7)}
+.mt-tag.ok{background:rgba(91,227,166,.14);color:#5be3a6}.mt-tag.bad{background:rgba(255,106,0,.16);color:#ffb27a}
+.mt-big{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-top:18px;padding:14px 16px;border-radius:14px;background:rgba(255,255,255,.05)}
+.mt-big span{color:rgba(255,255,255,.6);font-size:12.5px}.mt-big b{font-size:28px;font-weight:750;letter-spacing:-.04em;font-variant-numeric:tabular-nums;color:#5be3a6}
+.mt-vs{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.mt-box{padding:16px;border-radius:14px;background:rgba(255,255,255,.05);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08);transition:box-shadow .4s,background .4s}
+.mt-box.win{background:rgba(255,106,0,.1);box-shadow:inset 0 0 0 1px var(--signal)}
+.mt-box p{margin:0 0 10px;font-size:14px;font-weight:650}.mt-box dl{margin:0;display:grid;grid-template-columns:1fr auto;gap:6px 10px;font-size:12.5px}.mt-box dt{color:rgba(255,255,255,.55)}.mt-box dd{margin:0;text-align:right;font-variant-numeric:tabular-nums}
+.mt-box .tot{grid-column:1/3;display:flex;justify-content:space-between;margin-top:6px;padding-top:8px;border-top:1px solid rgba(255,255,255,.1);font-weight:700}
+.mt-term{margin-top:14px;padding:12px 14px;border-radius:10px;background:#0b0b0b;font:500 12px/1.6 ui-monospace,Menlo,Consolas,monospace;color:rgba(255,255,255,.75);min-height:66px}
+.mt-term .g{color:#5be3a6}
+.mt-q{display:flex;flex-direction:column;gap:8px}
+.mt-qi{max-height:90px;display:grid;grid-template-columns:1fr auto auto;align-items:center;gap:12px;padding:13px 14px;border-radius:12px;background:rgba(255,255,255,.05);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08);font-size:13.5px;transition:transform .5s cubic-bezier(.65,0,.35,1),opacity .5s}
+.mt-qi small{display:block;color:rgba(255,255,255,.45);font-size:11.5px}
+.mt-qi b{color:#5be3a6;font-variant-numeric:tabular-nums;white-space:nowrap}
+.mt-qi u{padding:7px 12px;border-radius:99px;background:var(--signal);color:#fff;font-size:12px;font-weight:700;text-decoration:none;transition:transform .2s}
+.mt-qi u.press{transform:scale(.9)}
+.mt-qi.out{transform:translateX(110%);opacity:0;max-height:0;padding-top:0;padding-bottom:0;margin-top:-8px;box-shadow:none}
+.mt-qi{transition:transform .5s cubic-bezier(.65,0,.35,1),opacity .5s,max-height .45s .35s,padding .45s .35s,margin .45s .35s}
+.mt-ch{display:grid;grid-template-columns:90px 1fr 120px;align-items:center;gap:12px;padding:14px 0;border-bottom:1px solid rgba(255,255,255,.08);font-size:13.5px}
+.mt-ch .tr{position:relative;height:14px;border-radius:14px;background:rgba(255,255,255,.08);overflow:hidden}
+.mt-ch .tr i{position:absolute;inset:0 auto 0 0;border-radius:14px;background:#5be3a6;transition:width 1.4s cubic-bezier(.22,1,.36,1),background .4s}
+.mt-ch .tr em{position:absolute;top:-3px;bottom:-3px;width:2px;background:#fff;font-style:normal}
+.mt-ch.low .tr i{background:#ff3b30}
+.mt-ch small{text-align:right;color:rgba(255,255,255,.6);font-variant-numeric:tabular-nums}
+.mt-alert{margin-top:16px;padding:13px 15px;border-radius:12px;background:rgba(255,59,48,.12);color:#ffb3ad;font-size:13.5px;opacity:0;transform:translateY(8px);transition:opacity .4s,transform .4s}
+.mt-alert.on{opacity:1;transform:none}
+.mt-tbl{position:relative}
+.mt-gr{position:absolute;left:0;right:0;display:grid;grid-template-columns:1fr 100px 90px 110px;align-items:center;gap:10px;height:52px;padding:0 4px;border-bottom:1px solid rgba(255,255,255,.08);font-size:13.5px;transition:top .8s cubic-bezier(.65,0,.35,1)}
+.mt-gr.hd{position:relative;height:30px;color:rgba(255,255,255,.45);font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.mt-gr span:not(:first-child){text-align:right;font-variant-numeric:tabular-nums}
+.mt-gr .lr{font-weight:700;color:#5be3a6}
+.mt-badge{display:inline-block;margin-left:8px;padding:2px 7px;border-radius:99px;background:var(--signal);color:#fff;font-size:10px;font-weight:700;vertical-align:1px}
+.mt-sw{display:inline-flex;margin-bottom:16px;padding:4px;border-radius:99px;background:rgba(255,255,255,.07)}
+.mt-sw span{padding:7px 12px;border-radius:99px;font-size:12px;font-weight:700;color:rgba(255,255,255,.6);transition:background .3s,color .3s}
+.mt-sw span.on{background:#fff;color:#0b0b0b}
+.mt-note2{margin:14px 0 0;color:rgba(255,255,255,.45);font-size:11.5px;line-height:1.45}
+@media (max-width:1000px){.mt-grid{grid-template-columns:1fr}.mt-stage{min-height:0}}
+@media (max-width:560px){.mt-row{grid-template-columns:1fr 70px}.mt-row .mt-tag{grid-column:1/3;justify-self:start}.mt-vs{grid-template-columns:1fr}.mt-gr{grid-template-columns:1fr 70px 80px}.mt-gr span:nth-child(3){display:none}.mt-ch{grid-template-columns:60px 1fr 90px}}
+</style>
+<section class="mt" id="motores-lucro" aria-labelledby="mt-t">
+ <div class="mt-in">
+  <header class="mt-head">
+    <p class="mt-idx">07 / 利润引擎</p>
+    <h2 id="mt-t" data-anot-box>哪里在 <span data-anot="marca-texto">漏钱</span>,就有一个引擎 <em>把它堵上</em>.</h2>
+    <p class="mt-lead">六个引擎基于每个会员、每款游戏的真实利润自动运行。一旦发现钱,动作就带着预期金额出现在队列里。你一键批准,或者交给自动驾驶。</p>
+  </header>
+  <div class="mt-grid">
+    <div class="mt-tabs" role="tablist" aria-label="利润引擎"></div>
+    <div class="mt-stage" role="tabpanel" aria-live="polite"></div>
+  </div>
+ </div>
+</section>
+<script>
+(function(){
+  var sec=document.querySelector('.mt'); if(!sec) return;
+  var tabs=sec.querySelector('.mt-tabs'), stage=sec.querySelector('.mt-stage'), T=[];
+  function brl(v,c){return (v<0?'−':'')+(c||'R$ ')+Math.abs(Math.round(v)).toLocaleString('zh-CN');}
+  function later(ms,f){T.push(setTimeout(f,ms));}
+  function count(el,to,ms,c){var s=performance.now();(function st(n){var k=Math.min(1,(n-s)/ms),e=1-Math.pow(1-k,3);el.textContent=brl(to*e,c);if(k<1)T.push(requestAnimationFrame(st));})(s);}
+  var M=[
+   {n:'浪费的彩金',d:'找出彩金不起作用的人群(会员本来就会充值),在那里停发。',run:function(){
+     var R=[['每周都充值的 VIP','彩金效果接近零',2,'bad','cortar'],['周五晚续充','彩金效果接近零',-3,'bad','cortar'],['注册未充值','彩金能带来充值',38,'ok','manter'],['温,3 到 7 天','彩金能召回',24,'ok','manter'],['冷冻,超过 30 天','彩金召回很少',9,'ok','manter']];
+     stage.innerHTML='<p class="mt-cap"><span>各人群彩金效果 · 用对照组测得</span><b>实时</b></p>'+R.map(function(r){return '<div class="mt-row"><span class="nm">'+r[0]+'<small>'+r[1]+'</small></span><span class="mt-bar"><i></i></span><span class="mt-tag">测量中</span></div>';}).join('')+'<div class="mt-big"><span>每月不再白发的彩金</span><b class="v">R$ 0</b></div>';
+     var rows=stage.querySelectorAll('.mt-row');
+     R.forEach(function(r,i){later(300+i*250,function(){var b=rows[i].querySelector('i'),w=Math.abs(r[2])*1.1;b.style.background=r[2]>10?'#5be3a6':'#ffb27a';b.style.left=(r[2]>=0?50:50-w)+'%';b.style.width=w+'%';});
+       later(2000+i*350,function(){var t=rows[i].querySelector('.mt-tag');t.className='mt-tag '+r[3];t.textContent=r[3]==='bad'?'已停发':'保留';if(r[3]==='bad')rows[i].classList.add('cut');});});
+     later(2900,function(){count(stage.querySelector('.v'),31200,1400);});}},
+   {n:'用免费旋转代替现金',d:'当免费旋转比现金彩金便宜时,CAIYUAN 把指令发给你的平台去发放。',run:function(){
+     stage.innerHTML='<p class="mt-cap"><span>同一个优惠,两种成本</span><b>会员:#51325</b></p><div class="mt-vs"><div class="mt-box a"><p>R$ 20 现金彩金</p><dl><dt>发放金额</dt><dd>R$ 20,00</dd><dt>厂商分成</dt><dd>—</dd><div class="tot"><span>平台成本</span><span>R$ 20,00</span></div></dl></div><div class="mt-box b"><p>创作者游戏 20 次 R$ 1 旋转</p><dl><dt>按 RTP 的预期返还</dt><dd>R$ 19,30</dd><dt>回流到下注的部分</dt><dd>−R$ 11,60</dd><dt>给厂商的旋转费</dt><dd>R$ 0,00</dd><div class="tot"><span>平台成本</span><span>R$ 7,70</span></div></dl></div></div><div class="mt-term"></div><p class="mt-note2">示例数值。真实成本按每款游戏的 RTP 和下注额计算,创作者游戏不向厂商支付旋转费。</p>';
+     later(1600,function(){stage.querySelector('.b').classList.add('win');});
+     var term=stage.querySelector('.mt-term'), L=['→ 动作:conceder_rodadas_gratis','  会员 #51325 · 20 次旋转 · 创作者游戏','  你的平台已校验 HMAC 签名','<span class="g">✓ 旋转已发放。本次优惠节省:R$ 12.30</span>'];
+     L.forEach(function(l,i){later(2400+i*650,function(){term.innerHTML+=(i?'<br>':'')+l;});});}},
+   {n:'一键资金队列',d:'每天早上,值钱的动作按金额排好,每一条都写着预计能赚多少。',run:function(){
+     var Q=[['18 点前给 GCash 通道补充余额','提现雷达',null],['把已验证的流程复制到 2 号站','7 天召回在 1 号站已证明盈利',18400],['停发每周 VIP 组的彩金','浪费的彩金',12600],['联系 3 个 9 天没动的大客户','由 VIP 经理跟进',9800],['暂停 50% 续充彩金','对照测试显示亏钱',4200]];
+     stage.innerHTML='<p class="mt-cap"><span>资金队列 · 今天</span><b>今日已批准 <span class="ap">R$ 0</span></b></p><div class="mt-q">'+Q.map(function(q){return '<div class="mt-qi"><span>'+q[0]+'<small>'+q[1]+'</small></span><b>'+(q[2]?'+'+brl(q[2])+'/月':'避免提现卡住')+'</b><u>批准</u></div>';}).join('')+'</div>';
+     var items=stage.querySelectorAll('.mt-qi'), ap=stage.querySelector('.ap'), tot=0;
+     [1,2,3].forEach(function(i,k){later(1300+k*1500,function(){var u=items[i].querySelector('u');u.classList.add('press');later(220,function(){u.classList.remove('press');items[i].classList.add('out');tot+=Q[i][2];ap.textContent=brl(tot);});});});}},
+   {n:'提现雷达',d:'按支付通道预测接下来几小时的提现,在通道余额用完之前提醒你。',run:function(){
+     var C=[['PIX','R$ 42 万','24 小时预测:R$ 19 万',82,40],['GCash','₱ 26 万','24 小时预测:₱ 44 万',30,58],['USDT','US$ 6.1 万','24 小时预测:US$ 2.2 万',74,30]];
+     stage.innerHTML='<p class="mt-cap"><span>通道余额 vs 24 小时预计提现</span><b>每笔提现都更新</b></p>'+C.map(function(c){return '<div class="mt-ch"><b>'+c[0]+'</b><span class="tr"><i style="width:0"></i><em style="left:'+c[4]+'%"></em></span><small>'+c[1]+'<br>'+c[2]+'</small></div>';}).join('')+'<p class="mt-note2">白线是未来 24 小时预计提现总额。</p><div class="mt-alert">GCash:余额大约 18 点跌破底线。建议补充:₱ 20 万。雷达只提醒,不会扣住或拖延任何提现。</div>';
+     var rows=stage.querySelectorAll('.mt-ch');
+     C.forEach(function(c,i){later(300+i*200,function(){rows[i].querySelector('i').style.width=c[3]+'%';});});
+     later(1900,function(){rows[1].classList.add('low');rows[1].querySelector('i').style.width='22%';});
+     later(2500,function(){stage.querySelector('.mt-alert').classList.add('on');});}},
+   {n:'按游戏算利润',d:'流水最高的游戏不一定最赚钱。算上分成,排名就变了。',run:function(){
+     var G=[['Fortune Slot X',410,18],['真人轮盘',380,25],['Crash Rocket',300,14],['黄金水果',290,0,1],['Mines Pro',150,10]];
+     G.forEach(function(g){g.lr=g[1]*(1-g[2]/100);});
+     stage.innerHTML='<p class="mt-cap"><span>本月游戏 · 单位:千 R$</span><b class="lbl">按 GGR 排序</b></p><div class="mt-tbl"><div class="mt-gr hd"><span>游戏</span><span>GGR</span><span>Royalty</span><span>真实利润</span></div></div><p class="mt-note2">示例数值。这里的真实利润 = GGR 减厂商分成。在你的平台上还会扣除彩金、通道费和税。</p>';
+     var tbl=stage.querySelector('.mt-tbl'), el=G.map(function(g,i){var d=document.createElement('div');d.className='mt-gr';d.style.top=(30+i*52)+'px';d.innerHTML='<span>'+g[0]+(g[3]?'<span class="mt-badge">创作者</span>':'')+'</span><span>'+g[1]+'</span><span>'+g[2]+'%</span><span class="lr">'+Math.round(g.lr)+'</span>';tbl.appendChild(d);return d;});
+     tbl.style.height=(30+G.length*52)+'px';
+     later(2000,function(){stage.querySelector('.lbl').textContent='按真实利润排序';var o=G.map(function(g,i){return i;}).sort(function(a,b){return G[b].lr-G[a].lr;});o.forEach(function(gi,pos){el[gi].style.top=(30+pos*52)+'px';});});}},
+   {n:'免分成的创作者游戏',d:'推荐游戏时,会员的喜好排第一。免分成游戏只在平手时胜出,而且绝不会是更低的 RTP。',run:function(){
+     stage.innerHTML='<p class="mt-cap"><span>为 #50030 推荐的下一款游戏</span><b>喜欢水果老虎机</b></p><div class="mt-sw"><span class="on">有分成</span><span>免分成</span></div><div class="mt-vs"><div class="mt-box a"><p>厂商的 Fruit Party</p><dl><dt>与会员的匹配度</dt><dd>0,82</dd><dt>RTP</dt><dd>96,5%</dd><dt>Royalty</dt><dd>14%</dd></dl></div><div class="mt-box b"><p>黄金水果 <span class="mt-badge">CAIYUAN 创作者游戏</span></p><dl><dt>与会员的匹配度</dt><dd>0,81</dd><dt>RTP</dt><dd>96,5%</dd><dt>Royalty</dt><dd>0%</dd></dl></div></div><div class="mt-big"><span>开启优先后每月多出的真实利润</span><b class="v">R$ 0</b></div><p class="mt-note2">代码里的固定规则:绝不推荐 RTP 低于同类游戏的游戏。标识公开可见,优先级按站点开关。</p>';
+     var sw=stage.querySelectorAll('.mt-sw span');
+     later(1500,function(){sw[0].classList.remove('on');sw[1].classList.add('on');stage.querySelector('.b').classList.add('win');});
+     later(2100,function(){count(stage.querySelector('.v'),21000,1300);});}}];
+  M.forEach(function(m,i){var b=document.createElement('button');b.className='mt-tab';b.type='button';b.setAttribute('role','tab');
+    b.innerHTML='<span>0'+(i+1)+'</span><b>'+m.n+'</b><small>'+m.d+'</small><i></i>';b.addEventListener('click',function(){user=true;go(i);});tabs.appendChild(b);});
+  var bts=tabs.querySelectorAll('.mt-tab'), cur=-1, DUR=7500, t0=0, user=false, vis=false, still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function go(i){T.forEach(function(x){clearTimeout(x);cancelAnimationFrame(x);});T=[];cur=i;t0=performance.now();
+    bts.forEach(function(b,k){b.classList.toggle('on',k===i);b.setAttribute('aria-selected',k===i);b.querySelector('i').style.width='0';});
+    stage.classList.remove('mt-fade');void stage.offsetWidth;stage.classList.add('mt-fade');M[i].run();}
+  function tick(n){ if(vis&&cur>=0&&!still){var k=(n-t0)/DUR; bts[cur].querySelector('i').style.width=Math.min(100,k*100)+'%'; if(k>=1&&!user) go((cur+1)%M.length);} requestAnimationFrame(tick);}
+  new IntersectionObserver(function(es){vis=es[0].isIntersecting; if(vis&&cur<0) go(0);},{threshold:.3}).observe(stage);
+  requestAnimationFrame(tick);
+})();
+</script>
+<!-- Dobra 6: Simulador de dinheiro de volta (base: Upward "Simulador de Economia Solar", adaptado) -->
+<style>
+.sim{--a:#ff6a00;--g:#ffd27a;--mono:ui-monospace,'SF Mono',Menlo,Consolas,monospace;position:relative;isolation:isolate;overflow:hidden;padding:clamp(72px,9vw,130px) clamp(16px,4vw,48px);color:var(--ink);background:linear-gradient(180deg,#f3f2ef 0%,#f6efe4 60%,#fbe6cf 100%)}
+.sim-sun{position:absolute;right:8%;top:-14%;z-index:-1;width:clamp(260px,34vw,500px);aspect-ratio:1;border-radius:50%;pointer-events:none;background:radial-gradient(circle,#fff6e0 0%,#ffd27a 26%,#ffa040 50%,#ff6a00 66%,rgba(255,106,0,0) 71%);box-shadow:0 0 calc(130px*var(--s,1)) calc(40px*var(--s,1)) rgba(255,150,60,.4),0 0 calc(280px*var(--s,1)) calc(120px*var(--s,1)) rgba(255,190,110,.3);transform:scale(calc(.8 + var(--s,1)*.2));transition:transform .9s cubic-bezier(.2,.8,.2,1),box-shadow .9s}
+.sim-sun:after{content:"";position:absolute;inset:-40%;border-radius:50%;background:repeating-conic-gradient(rgba(255,190,110,.17) 0 4deg,transparent 4deg 15deg);-webkit-mask-image:radial-gradient(circle,transparent 34%,#000 36%,transparent 70%);mask-image:radial-gradient(circle,transparent 34%,#000 36%,transparent 70%);animation:simSpin 90s linear infinite}
+@keyframes simSpin{to{transform:rotate(360deg)}}
+.sim.off .sim-sun:after{animation-play-state:paused}
+.sim-big{position:absolute;left:30%;bottom:-.12em;z-index:-1;margin:0;font:900 clamp(180px,28vw,420px)/.8 'Noto Sans SC',sans-serif;letter-spacing:-.04em;pointer-events:none;white-space:nowrap;background:linear-gradient(180deg,rgba(255,255,255,.8),rgba(255,255,255,0) 80%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sim-in{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);align-items:center;gap:clamp(32px,5vw,76px);max-width:1180px;margin:0 auto}
+.sim-idx{margin:0 0 16px;color:var(--a);font-size:10px;font-weight:700;letter-spacing:.09em;text-transform:uppercase}
+.sim h2{margin:0 0 16px;font-size:clamp(34px,4.2vw,60px);font-weight:700;line-height:1;letter-spacing:-.05em}
+.sim h2 span.dim{color:#8a8782;font-weight:500}
+.sim-lead{margin:0 0 28px;max-width:42ch;color:var(--muted-dark);font-size:15.5px;line-height:1.5}
+.sim-ctl{margin:0 0 22px}
+.sim-row{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:10px}
+.sim-row label,.sim-reg legend{color:var(--muted-dark);font:500 11px/1.3 var(--mono);letter-spacing:.1em;text-transform:uppercase}
+.sim-row output{font:700 26px/1 'Inter Tight',sans-serif;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.sim-range{--p:50%;display:block;width:100%;height:30px;margin:0;background:transparent;cursor:pointer;-webkit-appearance:none;appearance:none;touch-action:pan-y}
+.sim-range::-webkit-slider-runnable-track{height:8px;border-radius:8px;background:linear-gradient(90deg,var(--ink) var(--p),rgba(11,11,11,.14) var(--p))}
+.sim-range::-moz-range-track{height:8px;border-radius:8px;background:linear-gradient(90deg,var(--ink) var(--p),rgba(11,11,11,.14) var(--p))}
+.sim-range::-webkit-slider-thumb{width:28px;height:28px;margin-top:-10px;border:0;border-radius:50%;background:radial-gradient(circle,var(--a) 0 6px,#fff 7px);box-shadow:0 0 0 1px rgba(11,11,11,.15),0 8px 18px -6px rgba(11,11,11,.55);-webkit-appearance:none;appearance:none}
+.sim-range::-moz-range-thumb{width:28px;height:28px;border:0;border-radius:50%;background:radial-gradient(circle,var(--a) 0 6px,#fff 7px);box-shadow:0 0 0 1px rgba(11,11,11,.15),0 8px 18px -6px rgba(11,11,11,.55)}
+.sim-range:focus{outline:none}.sim-range:focus-visible{outline:2px solid var(--ink);outline-offset:4px;border-radius:10px}
+.sim-scale{display:flex;justify-content:space-between;margin-top:2px;color:#8a8782;font:500 10.5px/1 var(--mono)}
+.sim-reg{margin:0 0 22px;padding:0;border:0;min-width:0}.sim-reg legend{margin:0 0 10px;padding:0}
+.sim-chips{display:flex;flex-wrap:wrap;gap:6px}
+.sim-chip{position:relative;cursor:pointer}.sim-chip input{position:absolute;opacity:0;width:1px;height:1px}
+.sim-chip span{display:inline-flex;align-items:center;min-height:38px;padding:0 15px;border-radius:99px;background:rgba(255,255,255,.65);box-shadow:inset 0 0 0 1px var(--line);font:600 13.5px/1 'Inter Tight',sans-serif;transition:background .2s,color .2s}
+.sim-chip:hover span{background:#fff}.sim-chip input:checked+span{background:var(--ink);color:#fff;box-shadow:none}
+.sim-chip input:focus-visible+span{outline:2px solid var(--ink);outline-offset:2px}
+.sim-card{position:relative;overflow:hidden;padding:24px 26px 22px;border-radius:28px;color:#f5f3ec;background:radial-gradient(80% 70% at 100% 0%,rgba(255,106,0,.25),transparent 60%),linear-gradient(160deg,#1c1c1c,#0b0b0b 55%,#070707);box-shadow:0 60px 90px -50px rgba(11,11,11,.8),inset 0 1px 0 rgba(255,255,255,.1)}
+.sim-top{display:flex;justify-content:space-between;gap:12px;margin:0;color:rgba(245,243,236,.6);font:500 11px/1.2 var(--mono);letter-spacing:.12em;text-transform:uppercase}.sim-top b{color:var(--g);font-weight:500}
+.sim-total{margin:6px 0 16px;font:800 clamp(40px,4.8vw,62px)/1 'Inter Tight',sans-serif;letter-spacing:-.05em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.sim-total small{margin-right:6px;color:var(--a);font-size:.42em;font-weight:700;letter-spacing:-.01em;vertical-align:.9em}
+.sim-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:16px}
+.sim-stat{padding:11px 12px;border-radius:14px;background:rgba(245,243,236,.05);box-shadow:inset 0 0 0 1px rgba(245,243,236,.13)}
+.sim-stat small{display:block;margin-bottom:4px;color:rgba(245,243,236,.6);font:500 10px/1.25 var(--mono);letter-spacing:.08em;text-transform:uppercase}
+.sim-stat b{font:700 17px/1.1 'Inter Tight',sans-serif;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.sim-chart{display:block;width:100%;height:auto;margin:0 0 12px;overflow:visible}.sim-chart text{fill:rgba(245,243,236,.5);font:500 10px var(--mono)}
+.sim-leg{display:flex;flex-wrap:wrap;gap:6px 16px;margin:0 0 16px;color:rgba(245,243,236,.7);font:500 10.5px/1.3 var(--mono);letter-spacing:.06em;text-transform:uppercase}
+.sim-leg i{display:inline-block;width:9px;height:9px;margin-right:7px;border-radius:2px;vertical-align:-1px}
+.sim-foot{display:flex;align-items:center;justify-content:space-between;gap:14px}
+.sim-cta{display:inline-flex;align-items:center;gap:14px;min-height:54px;padding:0 6px 0 22px;border-radius:99px;background:var(--a);color:#fff;font:700 15px/1 'Inter Tight',sans-serif;text-decoration:none;white-space:nowrap;box-shadow:0 16px 34px -16px rgba(255,106,0,.9);transition:transform .3s cubic-bezier(.3,1.6,.5,1)}
+.sim-cta i{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:#0b0b0b;color:var(--a);transition:transform .3s cubic-bezier(.3,1.6,.5,1)}
+.sim-cta svg{width:16px;height:16px}.sim-cta:hover{transform:translateY(-2px)}.sim-cta:hover i{transform:translateX(3px)}
+.sim-note{margin:0;max-width:26ch;color:rgba(245,243,236,.55);font:500 9.5px/1.4 var(--mono);letter-spacing:.06em;text-transform:uppercase;text-align:right}
+.sim-sr{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media (max-width:900px){.sim-in{grid-template-columns:minmax(0,1fr)}.sim-sun{right:-20%;top:-6%}.sim-big{left:auto;right:-4%;bottom:auto;top:30%;font-size:40vw}}
+@media (max-width:520px){.sim-card{padding:20px 16px 18px;border-radius:22px}.sim-stats{grid-template-columns:1fr 1fr}.sim-stat:first-child{grid-column:span 2}.sim-foot{flex-direction:column;align-items:stretch}.sim-cta{justify-content:space-between}.sim-note{max-width:none;text-align:left}}
+@media (prefers-reduced-motion:reduce){.sim *,.sim *:before,.sim *:after{animation:none!important;transition:none!important}}
+</style>
+<section class="sim" id="simulador" aria-labelledby="sim-t">
+  <span class="sim-sun" aria-hidden="true"></span>
+  <p class="sim-big" aria-hidden="true">财源</p>
+  <div class="sim-in">
+    <div>
+      <p class="sim-idx">08 / 利润模拟器</p>
+      <h2 id="sim-t" data-anot-box>你的平台每个月 <span data-anot="marca-texto">白白丢掉</span> 多少钱? <span class="dim">拖动看看。</span></h2>
+      <p class="sim-lead">填入本月 GGR、你付的分成比例,以及有多少彩金发给了本来就会充值的会员。算出 12 个月能回到账上的钱。在系统里,CAIYUAN 用对照组测出这些数字;这里先用你自己的。</p>
+      <div class="sim-ctl">
+        <div class="sim-row"><label for="sim-ggr">平台月 GGR</label><output class="sim-o-ggr" for="sim-ggr">R$ 1.000.000</output></div>
+        <input class="sim-range" id="sim-ggr" type="range" min="100000" max="10000000" step="50000" value="1000000" data-f="ggr">
+        <div class="sim-scale" aria-hidden="true"><span>R$ 10 万</span><span>R$ 1000 万</span></div>
+      </div>
+      <fieldset class="sim-reg">
+        <legend>你的游戏厂商平均分成</legend>
+        <div class="sim-chips">
+          <label class="sim-chip"><input type="radio" name="sim-roy" value="10"><span>10%</span></label>
+          <label class="sim-chip"><input type="radio" name="sim-roy" value="12"><span>12%</span></label>
+          <label class="sim-chip"><input type="radio" name="sim-roy" value="14" checked><span>14%</span></label>
+          <label class="sim-chip"><input type="radio" name="sim-roy" value="16"><span>16%</span></label>
+          <label class="sim-chip"><input type="radio" name="sim-roy" value="18"><span>18%</span></label>
+        </div>
+      </fieldset>
+      <div class="sim-ctl">
+        <div class="sim-row"><label for="sim-own">免分成游戏占 GGR 的比例</label><output class="sim-o-own" for="sim-own">15%</output></div>
+        <input class="sim-range" id="sim-own" type="range" min="0" max="40" step="1" value="15" data-f="own">
+      </div>
+      <div class="sim-ctl">
+        <div class="sim-row"><label for="sim-bon">发给本来就会充值会员的彩金(占 GGR %)</label><output class="sim-o-bon" for="sim-bon">3%</output></div>
+        <input class="sim-range" id="sim-bon" type="range" min="0" max="10" step="0.5" value="3" data-f="bon">
+      </div>
+    </div>
+    <div class="sim-card" aria-live="polite">
+      <p class="sim-top"><span>12 个月回到账上</span><span>每月 <b class="sim-mes">R$ 51.000</b></span></p>
+      <p class="sim-total"><small>R$</small><span class="sim-tv">0</span></p>
+      <div class="sim-stats">
+        <div class="sim-stat"><small>留在你手里的分成</small><b class="sim-r">R$ 21.000</b></div>
+        <div class="sim-stat"><small>不再白发的彩金</small><b class="sim-b">R$ 30.000</b></div>
+        <div class="sim-stat"><small>GGR 上多出的利润率</small><b class="sim-m">5,1 p.p.</b></div>
+      </div>
+      <svg class="sim-chart" viewBox="0 0 520 168" aria-hidden="true"></svg>
+      <p class="sim-leg"><span><i style="background:#ff6a00"></i>免分成游戏</span><span><i style="background:#ffd27a"></i>浪费彩金检测</span></p>
+      <div class="sim-foot">
+        <a class="sim-cta" href="#contato">我要我平台的诊断<i aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg></i></a>
+        <p class="sim-note">按你填的数字计算。你平台的真实数字在免费诊断里给出。</p>
+      </div>
+      <p class="sim-sr sim-say"></p>
+    </div>
+  </div>
+</section>
+<script>
+(function(){
+  var root=document.querySelector('.sim'); if(!root) return;
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches, q=function(s){return root.querySelector(s);};
+  var ggr=q('[data-f=ggr]'), own=q('[data-f=own]'), bon=q('[data-f=bon]'), svg=q('.sim-chart'), shown={t:0,a:null,b:null}, raf=0, touched=false, intro=false;
+  function brl(v){return Math.round(v).toLocaleString('zh-CN');}
+  function calc(){var G=+ggr.value, roy=+(q('input[name=sim-roy]:checked')||{value:14}).value/100, r=G*(+own.value/100)*roy, b=G*(+bon.value/100), a=[0], c=[0];
+    for(var m=1;m<=12;m++){a.push(r*m);c.push((r+b)*m);} return {G:G,r:r,b:b,mes:r+b,a:a,c:c,total:(r+b)*12};}
+  function X(i){return 30+i*40;}
+  function draw(a,c){var max=Math.max(c[12],1)*1.12, Y=function(v){return 140-v/max*124;}, da='', dc='', i;
+    for(i=0;i<=12;i++){da+=(i?'L':'M')+X(i)+' '+Y(a[i]).toFixed(1); dc+=(i?'L':'M')+X(i)+' '+Y(c[i]).toFixed(1);}
+    var o='<defs><linearGradient id="simg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff6a00" stop-opacity=".55"/><stop offset="1" stop-color="#ff6a00" stop-opacity=".05"/></linearGradient></defs>';
+    [0,.5,1].forEach(function(k){o+='<path d="M30 '+(140-k*124)+'H510" stroke="rgba(245,243,236,.08)"/>';});
+    var back='';for(i=12;i>=0;i--)back+='L'+X(i)+' '+Y(a[i]).toFixed(1);
+    o+='<path d="'+dc+back+'Z" fill="rgba(255,210,122,.22)"/><path d="'+da+'L510 140L30 140Z" fill="url(#simg)"/>';
+    o+='<path d="'+dc+'" fill="none" stroke="#ffd27a" stroke-width="2.5" stroke-linejoin="round"/><path d="'+da+'" fill="none" stroke="#ff6a00" stroke-width="2.5" stroke-linejoin="round"/>';
+    o+='<circle cx="510" cy="'+Y(c[12]).toFixed(1)+'" r="5.5" fill="#0b0b0b" stroke="#ffd27a" stroke-width="2.5"/>';
+    [0,3,6,9,12].forEach(function(m){o+='<text x="'+X(m)+'" y="160" text-anchor="middle">'+(m?m+' 月':'今天')+'</text>';});
+    svg.innerHTML=o;}
+  function update(instant){
+    var s=calc(), fa=shown.a||s.a.map(function(){return 0;}), fc=shown.b||s.c.map(function(){return 0;}), ft=shown.t, t0=performance.now(), dur=instant||reduce?0:520;
+    q('.sim-o-ggr').textContent='R$ '+brl(s.G); q('.sim-o-own').textContent=own.value+'%'; q('.sim-o-bon').textContent=String(+bon.value).replace('.',',')+'%';
+    [ggr,own,bon].forEach(function(el){el.style.setProperty('--p',((el.value-el.min)/(el.max-el.min)*100).toFixed(2)+'%');});
+    q('.sim-mes').textContent='R$ '+brl(s.mes); q('.sim-r').textContent='R$ '+brl(s.r); q('.sim-b').textContent='R$ '+brl(s.b);
+    q('.sim-m').textContent=(s.mes/s.G*100).toFixed(1).replace('.',',')+' p.p.';
+    root.style.setProperty('--s',Math.min(1.25,.75+s.mes/s.G*6).toFixed(3));
+    cancelAnimationFrame(raf);
+    (function step(now){var k=dur?Math.min(1,(now-t0)/dur):1, e=1-Math.pow(1-k,3);
+      var ca=s.a.map(function(v,i){return fa[i]+(v-fa[i])*e;}), cc=s.c.map(function(v,i){return fc[i]+(v-fc[i])*e;});
+      shown.a=ca; shown.b=cc; shown.t=ft+(s.total-ft)*e; q('.sim-tv').textContent=brl(shown.t); draw(ca,cc); if(k<1) raf=requestAnimationFrame(step);})(t0);
+    clearTimeout(root.say); root.say=setTimeout(function(){q('.sim-say').textContent='月 GGR 为 R$ '+brl(s.G)+' / 月,12 个月回到账上 R$ '+brl(s.total)+'。';},700);
+  }
+  root.querySelectorAll('input').forEach(function(el){['input','change'].forEach(function(ev){el.addEventListener(ev,function(e){if(e.isTrusted)touched=true;update();});});});
+  function hint(){ if(intro||touched||reduce) return; intro=true; var v0=+ggr.value, path=[v0,4000000,500000,v0], i=0;
+    (function next(){ if(touched||i>=path.length-1) return; var a=path[i], b=path[i+1], t0=performance.now(); i++;
+      (function slide(now){ if(touched) return; var k=Math.min(1,(now-t0)/900), e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2; ggr.value=Math.round((a+(b-a)*e)/50000)*50000; update(true); if(k<1) requestAnimationFrame(slide); else setTimeout(next,350); })(t0); })(); }
+  new IntersectionObserver(function(es){var v=es[0].isIntersecting; root.classList.toggle('off',!v); if(v) setTimeout(hint,600);},{threshold:.35}).observe(root);
+  update(true);
+})();
+</script>
+<!-- Dobra 7: Tráfego e afiliados (Sankey com partículas: de onde vem o lucro) -->
+<style>
+.tf{background:var(--ink);color:#fff;padding:clamp(72px,10vw,140px) clamp(18px,2.25vw,30px)}
+.tf-in{max-width:1480px;margin:0 auto}
+.tf-head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:8px 30px;padding-bottom:18px;margin-bottom:clamp(28px,4vw,52px);border-bottom:1px solid rgba(255,255,255,.14)}
+.tf-idx{width:100%;margin:0 0 6px;color:var(--signal);font-size:10px;font-weight:700;letter-spacing:.09em;text-transform:uppercase}
+.tf h2{margin:0;max-width:17ch;font-size:clamp(40px,5.2vw,88px);font-weight:650;letter-spacing:-.075em;line-height:.86;text-transform:uppercase}
+.tf h2 em{color:var(--signal);font-style:normal}
+.tf-lead{max-width:46ch;margin:0;color:rgba(255,255,255,.62);font-size:15px;line-height:1.5}
+.tf-grid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:clamp(24px,3.5vw,56px);align-items:start}
+.tf-sk{position:relative}
+.tf-sk svg{display:block;width:100%;height:auto;overflow:visible}
+.tf-sk canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.tf-sk .lk{transition:opacity .4s}
+.tf-sk .nd{cursor:pointer}
+.tf-sk text{fill:#fff;font:600 13px 'Inter Tight',sans-serif}
+.tf-sk text.s{fill:rgba(255,255,255,.5);font-weight:500;font-size:11px}
+.tf-feed{display:flex;align-items:center;gap:12px;min-height:52px;margin-top:16px;padding:12px 16px;border:1px solid rgba(255,255,255,.12);border-radius:12px;font-size:13.5px;color:rgba(255,255,255,.85)}
+.tf-feed i{flex:none;width:8px;height:8px;border-radius:50%;background:var(--signal);box-shadow:0 0 0 5px rgba(255,106,0,.18)}
+.tf-rank{margin:0;padding:0;list-style:none;border-top:1px solid rgba(255,255,255,.14)}
+.tf-rank li{display:grid;grid-template-columns:1fr auto;gap:2px 14px;padding:14px 4px;border-bottom:1px solid rgba(255,255,255,.1);cursor:pointer;transition:background .3s,opacity .3s}
+.tf-rank li.on{background:rgba(255,255,255,.05)}
+.tf-rank.dim li:not(.on){opacity:.4}
+.tf-rank b{font-size:15px;font-weight:650;letter-spacing:-.02em}
+.tf-rank b i{display:inline-block;width:8px;height:8px;margin-right:9px;border-radius:2px;vertical-align:1px}
+.tf-rank small{grid-column:1;color:rgba(255,255,255,.5);font-size:12px}
+.tf-rank strong{grid-row:1/3;grid-column:2;align-self:center;text-align:right;font-size:20px;font-weight:700;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.tf-rank strong span{display:block;color:rgba(255,255,255,.45);font-size:10px;font-weight:600;letter-spacing:.08em;text-transform:uppercase}
+.tf-rank .neg strong{color:#ff5a4f}.tf-rank .pos strong{color:#5be3a6}
+.tf-rank .flag{grid-column:1/3;margin-top:6px;padding:7px 10px;border-radius:8px;background:rgba(255,59,48,.12);color:#ff8a80;font-size:12px}
+.tf-cap{margin:0 0 10px;color:rgba(255,255,255,.5);font-size:10px;font-weight:700;letter-spacing:.09em;text-transform:uppercase}
+.tf-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:clamp(28px,4vw,48px);padding-top:22px;border-top:1px solid rgba(255,255,255,.14)}
+.tf-chips span{padding:8px 13px;border:1px solid rgba(255,255,255,.16);border-radius:99px;color:rgba(255,255,255,.82);font-size:13px}
+.tf-chips span.r{border-color:rgba(255,90,79,.45);color:#ffb3ad}
+.tf-note{margin:12px 0 0;color:rgba(255,255,255,.45);font-size:11px}
+@media (max-width:980px){.tf-grid{grid-template-columns:1fr}}
+</style>
+<section class="tf" id="trafego" aria-labelledby="tf-t">
+ <div class="tf-in">
+  <header class="tf-head">
+    <p class="tf-idx">09 / 流量与代理</p>
+    <h2 id="tf-t" data-anot-box>最便宜的 <span data-anot="marca-texto">首充</span> 可能正是 <em>让你亏钱的那个</em>.</h2>
+    <p class="tf-lead">CAIYUAN 把每个会员和带来他的来源对应起来,不管是广告、主播、代理还是自然流量,并算出每个来源扣除分成、通道费、税、彩金和佣金后的真实利润。只带首充的来源直接砍掉,带来留存会员的来源加倍投入。</p>
+  </header>
+  <div class="tf-grid">
+    <div>
+      <div class="tf-sk"><svg viewBox="0 0 900 470" role="img" aria-label="按来源流向盈利、亏损或拦截欺诈的首充会员"></svg><canvas aria-hidden="true"></canvas></div>
+      <div class="tf-feed" aria-live="polite"><i aria-hidden="true"></i><span></span></div>
+    </div>
+    <div>
+      <p class="tf-cap">按真实利润排名 · 30 天</p>
+      <ol class="tf-rank"></ol>
+    </div>
+  </div>
+  <div class="tf-chips"><span>CPA、RevShare 或混合佣金</span><span>每个主播和代理有专属链接和优惠码</span><span>从你的服务器回传 Meta Pixel 和转化 API</span><span class="r">重复的设备或证件</span><span class="r">24 小时内同一 IP 注册 3 个账号</span><span class="r">最低首充后不再充值</span><span class="r">不下注就快速提现</span><span class="r">首充突然集中爆发</span><span class="r">Chargeback</span></div>
+  <p class="tf-note">欺诈信号会开一个审核案件,该会员的 CPA 等你决定后再结算。模拟,来源和数字均为虚构。</p>
+ </div>
+</section>
+<script>
+(function(){
+  var sk=document.querySelector('.tf-sk'); if(!sk) return;
+  var svg=sk.querySelector('svg'), cv=sk.querySelector('canvas'), ctx=cv.getContext('2d'), NS='http://www.w3.org/2000/svg';
+  var SRC=[{n:'Meta Ads',c:'#6cb4ff',v:[260,150,10],cpa:'每个首充 R$ 85',lr:41200},
+           {n:'Google',c:'#f5b041',v:[120,55,5],cpa:'每个首充 R$ 120',lr:18900},
+           {n:'代理 Lia',c:'#c792ea',v:[110,45,5],cpa:'RevShare 30%',lr:15300},
+           {n:'自然流量',c:'#9a9996',v:[100,40,0],cpa:'无投放成本',lr:12600},
+           {n:'主播 Fonseca',c:'#ff6a00',v:[60,150,90],cpa:'CPA R$ 10',lr:-6800,flag:'90 个首充有欺诈信号,CPA 暂停审核。'}];
+  var DST=[{n:'盈利',c:'#5be3a6'},{n:'亏损',c:'#ff8a80'},{n:'拦截欺诈',c:'#ff3b30'}];
+  var W=900,H=470,NW=14,GAP=14,LX=150,RX=W-150, tot=0; SRC.forEach(function(s){s.t=s.v[0]+s.v[1]+s.v[2];tot+=s.t;});
+  var k=(H-GAP*(SRC.length-1))/tot, y=0;
+  SRC.forEach(function(s){s.y=y;s.h=s.t*k;y+=s.h+GAP;s.o=s.y;});
+  var dt=[0,0,0];SRC.forEach(function(s){s.v.forEach(function(v,i){dt[i]+=v;});});
+  var gap2=(H-tot*k)/2; y=0; DST.forEach(function(d,i){d.y=y;d.h=dt[i]*k;y+=d.h+gap2;d.o=d.y;});
+  var links=[]; DST.forEach(function(d,j){SRC.forEach(function(s,i){var v=s.v[j]; if(!v) return; var h=v*k; links.push({s:i,d:j,v:v,h:h,y0:s.o+h/2,y1:d.o+h/2}); s.o+=h; d.o+=h;});});
+  // corrige: a ordem de saída na fonte segue o destino
+  SRC.forEach(function(s){s.o=s.y;}); links.sort(function(a,b){return a.s-b.s||a.d-b.d;}).forEach(function(l){var s=SRC[l.s]; l.y0=s.o+l.h/2; s.o+=l.h;});
+  var x0=LX+NW, x1=RX, mx=(x0+x1)/2, html='';
+  function bez(t,a,b){var u=1-t;return {x:u*u*u*x0+3*u*u*t*mx+3*u*t*t*mx+t*t*t*x1, y:u*u*u*a+3*u*u*t*a+3*u*t*t*b+t*t*t*b};}
+  links.forEach(function(l,i){var a=l.y0,b=l.y1,h=l.h/2;
+    html+='<path class="lk" data-s="'+l.s+'" d="M'+x0+' '+(a-h)+'C'+mx+' '+(a-h)+' '+mx+' '+(b-h)+' '+x1+' '+(b-h)+'L'+x1+' '+(b+h)+'C'+mx+' '+(b+h)+' '+mx+' '+(a+h)+' '+x0+' '+(a+h)+'Z" fill="'+DST[l.d].c+'" fill-opacity=".16"/>';});
+  SRC.forEach(function(s,i){html+='<g class="nd" data-s="'+i+'"><rect x="'+LX+'" y="'+s.y+'" width="'+NW+'" height="'+s.h+'" rx="3" fill="'+s.c+'"/><text x="'+(LX-12)+'" y="'+(s.y+s.h/2-2)+'" text-anchor="end">'+s.n+'</text><text class="s" x="'+(LX-12)+'" y="'+(s.y+s.h/2+13)+'" text-anchor="end">'+s.t+' 个首充</text></g>';});
+  DST.forEach(function(d,j){html+='<rect x="'+RX+'" y="'+d.y+'" width="'+NW+'" height="'+d.h+'" rx="3" fill="'+d.c+'"/><text x="'+(RX+NW+12)+'" y="'+(d.y+d.h/2-2)+'">'+d.n+'</text><text class="s" x="'+(RX+NW+12)+'" y="'+(d.y+d.h/2+13)+'">'+dt[j]+' 个会员</text>';});
+  svg.innerHTML=html;
+  // ranking
+  var rank=document.querySelector('.tf-rank'), order=SRC.map(function(s,i){return i;}).sort(function(a,b){return SRC[b].lr-SRC[a].lr;});
+  order.forEach(function(i){var s=SRC[i],li=document.createElement('li');li.dataset.s=i;li.className=s.lr<0?'neg':'pos';
+    li.innerHTML='<b><i style="background:'+s.c+'"></i>'+s.n+'</b><small>'+s.cpa+' · '+s.t+' 个首充</small><strong><span>真实利润</span>'+(s.lr<0?'−':'+')+'R$ '+Math.abs(s.lr).toLocaleString('zh-CN')+'</strong>'+(s.flag?'<span class="flag">'+s.flag+'</span>':'');rank.appendChild(li);});
+  // partículas
+  var P=[], still=matchMedia('(prefers-reduced-motion: reduce)').matches, sel=-1;
+  links.forEach(function(l,i){var n=Math.max(1,Math.round(l.v/9));for(var j=0;j<n;j++)P.push({l:l,t:Math.random(),sp:.0018+Math.random()*.0022,off:(Math.random()-.5)*l.h*.8,r:1.3+Math.random()*1.4});});
+  function size(){var r=sk.getBoundingClientRect(),d=Math.min(2,devicePixelRatio||1);cv.width=r.width*d;cv.height=r.width*(H/W)*d;cv.style.height=(r.width*(H/W))+'px';ctx.setTransform(r.width/W*d,0,0,r.width/W*d,0,0);}
+  size(); addEventListener('resize',size);
+  var vis=false; new IntersectionObserver(function(es){vis=es[0].isIntersecting;}).observe(sk);
+  function frame(){ if(vis){ ctx.clearRect(0,0,W,H);
+      P.forEach(function(p){ p.t+=p.sp; if(p.t>1)p.t-=1; var q=bez(p.t,p.l.y0+p.off,p.l.y1+p.off), on=sel<0||p.l.s===sel;
+        ctx.globalAlpha=on?Math.min(1,Math.sin(p.t*Math.PI)*1.6):.08; ctx.fillStyle=p.t<.5?SRC[p.l.s].c:DST[p.l.d].c; ctx.beginPath(); ctx.arc(q.x,q.y,p.r,0,6.283); ctx.fill(); }); }
+    requestAnimationFrame(frame); }
+  if(!still) requestAnimationFrame(frame);
+  // destaque
+  var feed=document.querySelector('.tf-feed span');
+  var SAY=['Meta Ads:首充最贵,但真实利润回报最高。','Google:量少,但每 3 个首充有 2 个赚钱。','代理 Lia:RevShare 只在平台赢钱时才付,利润写在合同里。','自然流量:没有投放成本,会员留得住。','主播 Fonseca:CPA 最便宜,却是唯一真实利润为负的来源。'];
+  function pick(i){ sel=i; svg.querySelectorAll('.lk').forEach(function(p){p.style.opacity=i<0||+p.dataset.s===i?1:.15;});
+    rank.classList.toggle('dim',i>=0); rank.querySelectorAll('li').forEach(function(li){li.classList.toggle('on',+li.dataset.s===i);});
+    if(i>=0) feed.textContent=SAY[i]; }
+  var auto=0, user=false, seq=[0,4,1,2,3];
+  function cyc(){ if(!user&&vis) pick(seq[auto++%seq.length]); }
+  setInterval(cyc,3200); pick(0);
+  function hov(el){ el.addEventListener('mouseenter',function(){user=true;pick(+el.dataset.s);}); el.addEventListener('mouseleave',function(){user=false;}); el.addEventListener('click',function(){pick(+el.dataset.s);}); }
+  svg.querySelectorAll('.nd').forEach(hov); rank.querySelectorAll('li').forEach(hov);
+})();
+</script>
+<!-- Dobra 8: Equipe e financeiro (ponto do dia com marcador "agora" + holerite que fecha sozinho) -->
+<style>
+.eq{background:var(--paper);color:var(--ink);padding:clamp(72px,10vw,140px) clamp(18px,2.25vw,30px)}
+.eq-in{max-width:1480px;margin:0 auto}
+.eq-head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:8px 30px;padding-bottom:18px;margin-bottom:clamp(28px,4vw,52px);border-bottom:1px solid var(--line)}
+.eq-idx{width:100%;margin:0 0 6px;color:var(--signal);font-size:10px;font-weight:700;letter-spacing:.09em;text-transform:uppercase}
+.eq h2{margin:0;max-width:16ch;font-size:clamp(40px,5.2vw,88px);font-weight:650;letter-spacing:-.075em;line-height:.86;text-transform:uppercase}
+.eq h2 em{color:var(--signal);font-style:normal;white-space:nowrap}
+.eq-lead{max-width:46ch;margin:0;color:var(--muted-dark);font-size:15px;line-height:1.5}
+.eq-grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(20px,3vw,44px);align-items:stretch}
+.eq-card{padding:20px 22px;border:1px solid var(--line);background:var(--paper-bright)}
+.eq-cap{display:flex;justify-content:space-between;gap:12px;margin:0 0 14px;font-size:10px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--muted-dark)}
+.eq-cap b{color:var(--ink);font-variant-numeric:tabular-nums}
+.eq-tl{position:relative}
+.eq-axis,.eq-row{display:grid;grid-template-columns:150px 1fr;align-items:center;gap:12px}
+.eq-axis{margin-bottom:14px;color:#8a8782;font-size:10.5px;font-variant-numeric:tabular-nums}
+.eq-ticks{display:flex;justify-content:space-between}
+.eq-row{height:60px;border-top:1px solid var(--line)}
+.eq-who{display:flex;align-items:center;gap:10px;min-width:0}
+.eq-av{flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;color:#fff;font-size:11px;font-weight:700}
+.eq-who p{margin:0;min-width:0;font-size:13px;font-weight:650;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.eq-who small{display:block;color:#8a8782;font-size:10.5px;font-weight:500}
+.eq-lane{position:relative;height:22px;border-radius:6px;background:repeating-linear-gradient(135deg,rgba(11,11,11,.045) 0 6px,transparent 6px 12px)}
+.eq-seg{position:absolute;top:0;height:100%;border-radius:6px;background:var(--ink);transition:width .12s linear}
+.eq-seg.brk{background:repeating-linear-gradient(135deg,#ffd27a 0 5px,#fbe6b8 5px 10px)}
+.eq-seg.ot{background:var(--signal)}
+.eq-sched{position:absolute;top:-4px;bottom:-4px;border-left:1px dashed rgba(11,11,11,.35);border-right:1px dashed rgba(11,11,11,.35)}
+.eq-pin{position:absolute;top:-19px;transform:translateX(-50%);padding:2px 7px;border-radius:99px;font-size:9.5px;font-weight:700;white-space:nowrap;color:#fff;background:var(--ink);opacity:0;transition:opacity .3s,transform .3s}
+.eq-pin.on{opacity:1;transform:translate(-50%,-3px)}
+.eq-pin.late{background:#ff3b30}.eq-pin.ot{background:var(--signal)}
+.eq-now{position:absolute;top:22px;bottom:0;width:2px;margin-left:-1px;background:var(--signal);pointer-events:none}
+.eq-now:before{content:"agora";position:absolute;top:-22px;left:50%;transform:translateX(-50%);padding:3px 7px;border-radius:99px;background:var(--signal);color:#fff;font-size:9.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.eq-now:after{content:"";position:absolute;bottom:-5px;left:-4px;width:10px;height:10px;border-radius:50%;background:var(--signal);box-shadow:0 0 0 6px rgba(255,106,0,.18)}
+.eq-leg{display:flex;flex-wrap:wrap;gap:6px 16px;margin:14px 0 0;color:var(--muted-dark);font-size:11px}
+.eq-leg i{display:inline-block;width:14px;height:8px;margin-right:6px;border-radius:2px;vertical-align:0}
+.eq-pay{position:relative;overflow:hidden;display:flex;flex-direction:column;color:#f5f3ec;background:radial-gradient(80% 60% at 100% 0%,rgba(255,106,0,.22),transparent 60%),#0b0b0b;border-color:#0b0b0b}
+.eq-pay .eq-cap{color:rgba(245,243,236,.55)}.eq-pay .eq-cap b{color:#ffd27a}
+.eq-ln{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid rgba(245,243,236,.1);font-size:14px;opacity:.3;transition:opacity .4s}
+.eq-ln.on{opacity:1}
+.eq-ln span{color:rgba(245,243,236,.7)}.eq-ln b{font-variant-numeric:tabular-nums;font-weight:650}
+.eq-ln.neg b{color:#ff8a80}.eq-ln.cm b{color:#ffd27a}
+.eq-tot{display:flex;align-items:baseline;justify-content:space-between;margin:16px 0 0}
+.eq-tot span{color:rgba(245,243,236,.6);font-size:11px;font-weight:700;letter-spacing:.09em;text-transform:uppercase}
+.eq-tot b{font-size:clamp(30px,3vw,44px);font-weight:800;letter-spacing:-.05em;font-variant-numeric:tabular-nums}
+.eq-docs{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:22px}.eq-docs span{padding:7px 11px;border-radius:99px;background:rgba(245,243,236,.07);box-shadow:inset 0 0 0 1px rgba(245,243,236,.13);color:rgba(245,243,236,.8);font-size:12px}
+.eq-stamp{position:absolute;right:20px;bottom:96px;padding:8px 14px;border:3px solid var(--signal);border-radius:8px;color:var(--signal);font-size:15px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;transform:rotate(-8deg) scale(1.8);opacity:0;transition:transform .35s cubic-bezier(.3,1.6,.5,1),opacity .2s}
+.eq-stamp.on{opacity:1;transform:rotate(-8deg) scale(1)}
+.eq-dre{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;margin-top:clamp(20px,3vw,44px);background:var(--line);border:1px solid var(--line)}
+.eq-dre>div{padding:18px 20px;background:var(--paper-bright)}
+.eq-dre small{display:block;margin-bottom:8px;color:var(--muted-dark);font-size:10px;font-weight:700;letter-spacing:.09em;text-transform:uppercase}
+.eq-dre b{font-size:clamp(22px,2.2vw,32px);font-weight:750;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.eq-dre .bar{height:6px;margin-top:12px;border-radius:6px;background:rgba(11,11,11,.08);overflow:hidden}
+.eq-dre .bar i{display:block;height:100%;width:0;background:var(--ink);transition:width 1.2s cubic-bezier(.22,1,.36,1)}
+.eq-dre>div:last-child{background:var(--ink);color:#fff}.eq-dre>div:last-child small{color:rgba(255,255,255,.55)}.eq-dre>div:last-child .bar{background:rgba(255,255,255,.12)}.eq-dre>div:last-child .bar i{background:var(--signal)}
+.eq-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.eq-chips span{padding:8px 13px;border:1px solid var(--line);border-radius:99px;background:var(--paper-bright);font-size:13px}
+.eq-note{margin:12px 0 0;color:var(--muted-dark);font-size:11px}
+@media (max-width:1050px){.eq-grid{grid-template-columns:1fr}.eq-dre{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.eq-axis,.eq-row{grid-template-columns:96px 1fr}.eq-who small{display:none}}
+</style>
+<section class="eq" id="equipe" aria-labelledby="eq-t">
+ <div class="eq-in">
+  <header class="eq-head">
+    <p class="eq-idx">10 / 团队与财务</p>
+    <h2 id="eq-t" data-anot-box>考勤、工资和 <em>提成</em> 自动 <span data-anot="marca-texto">结算</span>.</h2>
+    <p class="eq-lead">每个员工在面板上打卡上班、休息和下班,用他自己的时区。CAIYUAN 对照你设定的排班,分出迟到、缺勤和加班,加上达标员工的提成,直接给出做好的工资表。规则由你定:容差、加班倍数、调休和扣款。</p>
+  </header>
+  <div class="eq-grid">
+    <div class="eq-card">
+      <p class="eq-cap"><span>今日考勤 · 客服团队</span><b class="eq-clock">08:00</b></p>
+      <div class="eq-tl">
+        <div class="eq-axis"><span></span><div class="eq-ticks"><span>08h</span><span>10h</span><span>12h</span><span>14h</span><span>16h</span><span>18h</span><span>20h</span></div></div>
+        <div class="eq-rows"></div>
+        <span class="eq-now" aria-hidden="true"></span>
+      </div>
+      <p class="eq-leg"><span><i style="background:#0b0b0b"></i>工作中</span><span><i style="background:repeating-linear-gradient(135deg,#ffd27a 0 3px,#fbe6b8 3px 6px)"></i>休息</span><span><i style="background:#ff6a00"></i>加班</span><span><i style="border:1px dashed rgba(11,11,11,.45)"></i>排班</span></p>
+    </div>
+    <div class="eq-card eq-pay" aria-live="polite">
+      <p class="eq-cap"><span>11 月工资 · 6 人</span><b>实时预览</b></p>
+      <div class="eq-ln" data-k="base"><span>基本工资</span><b>R$ 0</b></div>
+      <div class="eq-ln" data-k="he"><span>加班费</span><b>R$ 0</b></div>
+      <div class="eq-ln cm" data-k="cm"><span>按目标计提成</span><b>R$ 0</b></div>
+      <div class="eq-ln neg" data-k="ds"><span>迟到、缺勤和预支</span><b>R$ 0</b></div>
+      <div class="eq-tot"><span>应付总额</span><b class="eq-total">R$ 0</b></div>
+      <div class="eq-docs"><span>工资单和考勤表</span><span>PT · EN · 中文 · ES</span><span>给会计的 PDF 和 CSV</span></div>
+      <span class="eq-stamp" aria-hidden="true">工资已结算</span>
+    </div>
+  </div>
+  <div class="eq-dre" aria-label="本月结果">
+    <div><small>平台真实利润</small><b data-v="445000">R$ 0</b><div class="bar"><i data-w="100"></i></div></div>
+    <div><small>团队工资</small><b data-v="-38400">R$ 0</b><div class="bar"><i data-w="9"></i></div></div>
+    <div><small>服务器、短信和供应商</small><b data-v="-21600">R$ 0</b><div class="bar"><i data-w="5"></i></div></div>
+    <div><small>本月结果</small><b data-v="385000">R$ 0</b><div class="bar"><i data-w="86"></i></div></div>
+  </div>
+  <div class="eq-chips"><span>按星期排班</span><span>跨夜班</span><span>调休</span><span>容差和倍数由你设定</span><span>按目标计提成</span><span>银行流水对账</span><span>分期和定期账单</span><span>月度损益表对比</span></div>
+  <p class="eq-note">模拟,团队和金额均为虚构。系统不内置任何劳动法规则:每个参数都由你按运营所在国家设定。</p>
+ </div>
+</section>
+<script>
+(function(){
+  var sec=document.querySelector('.eq'); if(!sec) return;
+  var rowsEl=sec.querySelector('.eq-rows'), now=sec.querySelector('.eq-now'), clock=sec.querySelector('.eq-clock'), tl=sec.querySelector('.eq-tl');
+  var D0=8*60, D1=20*60;
+  function fmt(m){var h=Math.floor(m/60),mm=Math.round(m%60);return (h<10?'0':'')+h+':'+(mm<10?'0':'')+mm;}
+  // in, lanche ini, lanche fim, saída, escala ini/fim, cor, nome, função, fuso
+  var P=[{n:'Ana Souza',f:'客服 · 圣保罗',c:'#6cb4ff',e:[540,720,780,1080],s:[540,1080]},
+         {n:'Wei Chen',f:'VIP · 马尼拉',c:'#c792ea',e:[480,690,720,1020],s:[480,1020]},
+         {n:'Rafael Lima',f:'留存 · 圣保罗',c:'#f5b041',e:[612,780,840,1140],s:[600,1140],late:'迟到 12 分钟'},
+         {n:'María Torres',f:'代理 · 利马',c:'#5be3a6',e:[600,810,840,1200],s:[600,1140],ot:'+1 小时加班'},
+         {n:'Joy Santos',f:'客服 · 马尼拉',c:'#ff8a80',e:[720,900,930,1200],s:[720,1200]},
+         {n:'Lucas Prado',f:'财务 · 圣保罗',c:'#9a9996',e:[540,750,810,1050],s:[540,1080],early:'早退 30 分钟'}];
+  var lanes=P.map(function(p){
+    var r=document.createElement('div'); r.className='eq-row';
+    r.innerHTML='<div class="eq-who"><span class="eq-av" style="background:'+p.c+'">'+p.n.split(' ').map(function(w){return w[0];}).join('')+'</span><p>'+p.n+'<small>'+p.f+'</small></p></div><div class="eq-lane"></div>';
+    rowsEl.appendChild(r); var lane=r.querySelector('.eq-lane');
+    var sc=document.createElement('span'); sc.className='eq-sched'; sc.style.left=pct(p.s[0]); sc.style.width=w(p.s[0],p.s[1]); lane.appendChild(sc);
+    function seg(cls){var s=document.createElement('span');s.className='eq-seg '+(cls||'');lane.appendChild(s);return s;}
+    var segs=[[p.e[0],p.e[1],seg()],[p.e[1],p.e[2],seg('brk')],[p.e[2],Math.min(p.e[3],p.s[1]),seg()]];
+    if(p.e[3]>p.s[1]) segs.push([p.s[1],p.e[3],seg('ot')]);
+    segs.forEach(function(s){s[2].style.left=pct(s[0]);s[2].style.width='0';});
+    var pins=[]; function pin(at,t,cls){var e=document.createElement('span');e.className='eq-pin '+(cls||'');e.textContent=t;e.style.left=pct(at);lane.appendChild(e);pins.push([at,e]);}
+    pin(p.e[0],(p.late?p.late:'上班 '+fmt(p.e[0])),p.late?'late':'');
+    if(p.ot) pin(p.e[3],p.ot,'ot'); if(p.early) pin(p.e[3],p.early,'late');
+    return {segs:segs,pins:pins};
+  });
+  function pct(m){return ((m-D0)/(D1-D0)*100).toFixed(2)+'%';}
+  function w(a,b){return ((b-a)/(D1-D0)*100).toFixed(2)+'%';}
+  // folha
+  var PAY={base:24600,he:3150,cm:12400,ds:-1750}, lines=sec.querySelectorAll('.eq-ln'), tot=sec.querySelector('.eq-total'), stamp=sec.querySelector('.eq-stamp');
+  function brl(v){return (v<0?'−':'')+'R$ '+Math.abs(Math.round(v)).toLocaleString('zh-CN');}
+  function setPay(k){ var sum=0; lines.forEach(function(l){var key=l.dataset.k, v=PAY[key]*k; l.querySelector('b').textContent=brl(v); l.classList.toggle('on',k>0); sum+=v;}); tot.textContent=brl(sum); }
+  function render(m){ var x=(m-D0)/(D1-D0); now.style.left='calc(162px + (100% - 162px) * '+x.toFixed(4)+')'; clock.textContent=fmt(m);
+    lanes.forEach(function(L){ L.segs.forEach(function(s){ s[2].style.width=m<=s[0]?'0':w(s[0],Math.min(m,s[1])); }); L.pins.forEach(function(p){p[1].classList.toggle('on',m>=p[0]);}); });
+    setPay(x); }
+  var still=matchMedia('(prefers-reduced-motion: reduce)').matches, vis=false, t0=0, DUR=11000, done=false;
+  if(matchMedia('(max-width:560px)').matches) now.style.display='none';
+  function loop(ts){ if(vis){ if(!t0) t0=ts; var k=Math.min(1,(ts-t0)/DUR); render(D0+(D1-D0)*k);
+      if(k>=1&&!done){done=true;stamp.classList.add('on');setTimeout(function(){stamp.classList.remove('on');done=false;t0=0;},3800);} if(k>=1&&done){} }
+    requestAnimationFrame(loop); }
+  // DRE
+  var dreOn=false; function dre(){ if(dreOn) return; dreOn=true; sec.querySelectorAll('.eq-dre b').forEach(function(b){var v=+b.dataset.v,s=performance.now();(function st(n){var k=Math.min(1,(n-s)/1200),e=1-Math.pow(1-k,3);b.textContent=brl(v*e);if(k<1)requestAnimationFrame(st);})(s);}); sec.querySelectorAll('.eq-dre .bar i').forEach(function(i){i.style.width=i.dataset.w+'%';}); }
+  new IntersectionObserver(function(es){vis=es[0].isIntersecting;}).observe(tl);
+  new IntersectionObserver(function(es){ if(es[0].isIntersecting) dre(); },{threshold:.4}).observe(sec.querySelector('.eq-dre'));
+  if(still){ render(D1); stamp.classList.add('on'); } else { render(D0); requestAnimationFrame(loop); }
+})();
+</script>
+<!-- Dobra 11: IA e chefe no bolso (conversa no celular que se escreve sozinha, alterna PT e 中文) -->
+<style>
+.cb{background:var(--ink);color:#fff;padding:clamp(72px,10vw,140px) clamp(18px,2.25vw,30px)}
+.cb-in{max-width:1480px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(28px,5vw,90px);align-items:center}
+.cb-idx{margin:0 0 14px;color:var(--signal);font-size:10px;font-weight:700;letter-spacing:.09em;text-transform:uppercase}
+.cb h2{margin:0 0 22px;max-width:15ch;font-size:clamp(40px,5vw,84px);font-weight:650;letter-spacing:-.075em;line-height:.86;text-transform:uppercase}
+.cb h2 em{color:var(--signal);font-style:normal}
+.cb-lead{max-width:50ch;margin:0 0 26px;color:rgba(255,255,255,.65);font-size:15.5px;line-height:1.55}
+.cb-pts{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.12)}
+.cb-pts div{padding:16px 18px;background:var(--ink)}
+.cb-pts b{display:block;margin-bottom:6px;font-size:15px;letter-spacing:-.02em}
+.cb-pts span{color:rgba(255,255,255,.58);font-size:13px;line-height:1.45}
+.cb-buy{display:inline-flex;align-items:center;gap:10px;margin-top:22px;padding:12px 18px;border:1px solid rgba(255,255,255,.2);border-radius:99px;color:#fff;font-size:14px;font-weight:650;text-decoration:none;transition:border-color .3s,background .3s}
+.cb-buy:hover{border-color:var(--signal);background:rgba(255,106,0,.1)}
+.cb-ph{justify-self:center;width:min(360px,100%);aspect-ratio:9/18.5;padding:13px;border-radius:48px;background:#1b1b1b;box-shadow:0 0 0 1px rgba(255,255,255,.1),0 40px 90px -30px rgba(255,106,0,.35)}
+.cb-sc{position:relative;display:flex;flex-direction:column;height:100%;overflow:hidden;border-radius:36px;background:#0e1621}
+.cb-top{display:flex;align-items:center;gap:10px;padding:44px 16px 12px;background:#17212b}
+.cb-av{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--signal);font-weight:800;font-size:15px}
+.cb-top p{margin:0;font-size:14px;font-weight:650}.cb-top small{display:block;color:#6c8aa6;font-size:11.5px;font-weight:500}
+.cb-lg{margin-left:auto;padding:4px 8px;border-radius:99px;background:rgba(255,255,255,.08);font-size:11px;font-weight:700}
+.cb-msgs{flex:1;display:flex;flex-direction:column;justify-content:flex-end;gap:8px;padding:12px;overflow:hidden}
+.cb-m{max-width:86%;padding:9px 12px;border-radius:14px;font-size:12.5px;line-height:1.45;white-space:pre-line;animation:cbIn .45s cubic-bezier(.22,1,.36,1) both}
+.cb-m.bot{align-self:flex-start;background:#182533;border-bottom-left-radius:4px}
+.cb-m.me{align-self:flex-end;background:#2b5278;border-bottom-right-radius:4px}
+.cb-m b{color:#ffb27a}.cb-m code{padding:1px 5px;border-radius:5px;background:rgba(255,106,0,.2);color:#ffb27a;font-weight:700}
+.cb-m.ok{background:rgba(91,227,166,.16);color:#9ff0c9}
+.cb-voice{display:flex;align-items:center;gap:8px}
+.cb-voice i{flex:none;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--signal);font-style:normal;font-size:11px}
+.cb-voice span{display:flex;align-items:center;gap:2px;height:22px}
+.cb-voice span u{width:3px;border-radius:2px;background:#6c8aa6;text-decoration:none;animation:cbW 1s ease-in-out infinite}
+@keyframes cbW{50%{transform:scaleY(.35)}}
+.cb-typing{align-self:flex-start;display:none;gap:4px;padding:11px 13px;border-radius:14px;background:#182533}
+.cb-typing.on{display:flex}.cb-typing i{width:6px;height:6px;border-radius:50%;background:#6c8aa6;animation:cbT 1s infinite}.cb-typing i:nth-child(2){animation-delay:.15s}.cb-typing i:nth-child(3){animation-delay:.3s}
+@keyframes cbT{50%{opacity:.25;transform:translateY(-3px)}}
+@keyframes cbIn{from{opacity:0;transform:translateY(12px) scale(.97)}to{opacity:1;transform:none}}
+@media (max-width:980px){.cb-in{grid-template-columns:1fr}.cb-pts{grid-template-columns:1fr}}
+</style>
+<section class="cb" id="chefe" aria-labelledby="cb-t">
+ <div class="cb-in">
+  <div>
+    <p class="cb-idx">11 / AI 与口袋老板</p>
+    <h2 id="cb-t" data-anot-box>整个平台 <span data-anot="marca-texto">装进你的手机</span>. <em>中文、英文都可以。</em></h2>
+    <p class="cb-lead">每天在你选的时间,日报发到你的 Telegram 或你 BM 的 WhatsApp:充值、真实利润、提醒,以及资金队列里最好的 3 个动作。回复一个代码就能批准。想听的话,它会用中文、英文或葡萄牙语发语音。</p>
+    <div class="cb-pts">
+      <div><b>凭代码批准</b><span>每个资金动作都附带一次性代码,15 分钟内有效。没有代码,什么都不会发生。</span></div>
+      <div><b>问数据</b><span>AI 只能选择预设的安全查询,从不写 SQL,也看不到会员的电话、邮箱或姓名。</span></div>
+      <div><b>你的密钥,你的上限</b><span>用你自己的 AI 密钥(Anthropic 或兼容 OpenAI 的服务),自己设每月花费上限。</span></div>
+      <div><b>只对绑定的人</b><span>手机必须先用面板里的代码绑定才会收到消息。没绑定的,一律不回复。</span></div>
+    </div>
+    <a class="cb-buy" data-contato="whatsapp" href="#contato">我要购买 AI 额度 <span aria-hidden="true">→</span></a>
+  </div>
+  <div class="cb-ph" aria-hidden="true"><div class="cb-sc">
+    <div class="cb-top"><span class="cb-av">财</span><p>CAIYUAN 财源<small>你平台的机器人</small></p><span class="cb-lg">EN</span></div>
+    <div class="cb-msgs"><div class="cb-typing"><i></i><i></i><i></i></div></div>
+  </div></div>
+ </div>
+</section>
+<script>
+(function(){
+  var sec=document.querySelector('.cb'); if(!sec) return;
+  var box=sec.querySelector('.cb-msgs'), typing=sec.querySelector('.cb-typing'), lg=sec.querySelector('.cb-lg');
+  var S={pt:[['bot','<b>Daily report · yesterday</b>\nDeposits: R$ 486,200 (+8%)\nReal profit: R$ 92,400\nAlert: GCash balance runs out at 6pm'],['voice','0:24'],['me','fila'],['bot','1. Top up GCash · <code>K7Q2M</code>\n2. Stop VIP group bonus · <code>P4X9T</code>\n3. Take proven flow to house 2 · <code>R2B8N</code>'],['me','P4X9T'],['ok','✓ VIP group bonus stopped. Expected savings: R$ 12,600/mo']],
+         zh:[['bot','<b>日报 · 昨日</b>\n充值:R$ 486,200(+8%)\n真实利润:R$ 92,400\n提醒:GCash 余额预计 18 点用完'],['voice','0:21'],['me','队列'],['bot','1. 给 GCash 补充余额 · <code>K7Q2M</code>\n2. 停止 VIP 组的彩金 · <code>P4X9T</code>\n3. 把已验证的流程复制到 2 号站 · <code>R2B8N</code>'],['me','P4X9T'],['ok','✓ 已停止 VIP 组彩金。预计每月节省 R$ 12,600']]};
+  var T=[], lang='pt', vis=false, running=false;
+  function later(ms,f){T.push(setTimeout(f,ms));}
+  function add(m){ var d=document.createElement('div');
+    if(m[0]==='voice'){d.className='cb-m bot';d.innerHTML='<div class="cb-voice"><i>▶</i><span>'+Array.from({length:22},function(_,i){return '<u style="height:'+(5+Math.round(Math.abs(Math.sin(i*1.7))*16))+'px;animation-delay:'+(i*.05)+'s"></u>';}).join('')+'</span><small>'+m[1]+'</small></div>';}
+    else{d.className='cb-m '+(m[0]==='ok'?'bot ok':m[0]);d.innerHTML=m[1];}
+    box.insertBefore(d,typing); }
+  function run(){ running=true; box.querySelectorAll('.cb-m').forEach(function(e){e.remove();}); lg.textContent=lang==='pt'?'EN':'中文';
+    var t=400; S[lang].forEach(function(m){ var bot=m[0]!=='me'; if(bot){later(t,function(){typing.classList.add('on');}); t+=900;} later(t,function(){typing.classList.remove('on');add(m);}); t+=bot?1100:900; });
+    later(t+2600,function(){lang=lang==='pt'?'zh':'pt'; running=false; if(vis) run();}); }
+  new IntersectionObserver(function(es){vis=es[0].isIntersecting; if(vis&&!running) run();},{threshold:.35}).observe(sec.querySelector('.cb-ph'));
+})();
+</script>
+<!-- Dobra 12: Como você começa (rolagem horizontal presa na tela) -->
+<style>
+.cc{position:relative;height:420vh;background:var(--paper);color:var(--ink)}
+.cc-stick{position:sticky;top:0;height:100vh;overflow:hidden;display:flex;flex-direction:column;justify-content:center}
+.cc-head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:8px 30px;max-width:1480px;width:100%;margin:0 auto 30px;padding:0 clamp(18px,2.25vw,30px)}
+.cc-idx{width:100%;margin:0 0 6px;color:var(--signal);font-size:10px;font-weight:700;letter-spacing:.09em;text-transform:uppercase}
+.cc h2{margin:0;font-size:clamp(40px,5vw,84px);font-weight:650;letter-spacing:-.075em;line-height:.86;text-transform:uppercase}
+.cc h2 em{color:var(--signal);font-style:normal}
+.cc-prog{width:min(360px,100%);height:4px;border-radius:4px;background:rgba(11,11,11,.08);overflow:hidden}.cc-prog i{display:block;height:100%;width:0;background:var(--signal)}
+.cc-track{display:flex;gap:20px;padding:0 clamp(18px,2.25vw,30px);will-change:transform}
+.cc-step{position:relative;flex:0 0 min(440px,82vw);min-height:390px;padding:28px;border:1px solid var(--line);background:var(--paper-bright);display:flex;flex-direction:column}
+.cc-step .n{font-size:84px;font-weight:800;letter-spacing:-.07em;line-height:.9;color:rgba(11,11,11,.08)}
+.cc-step.on .n{color:var(--signal)}
+.cc-step h3{margin:14px 0 10px;font-size:25px;font-weight:700;letter-spacing:-.04em}
+.cc-step p{margin:0;color:var(--muted-dark);font-size:14.5px;line-height:1.55}
+.cc-step ul{margin:16px 0 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:6px}
+.cc-step li{padding:6px 10px;border-radius:99px;background:rgba(11,11,11,.05);font-size:12px;font-weight:600}
+.cc-step .t{margin-top:auto;padding-top:18px;color:var(--signal);font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.cc-step pre{margin:16px 0 0;padding:12px 14px;border-radius:10px;background:#0b0b0b;color:#cfe;font:500 12px/1.6 ui-monospace,Menlo,Consolas,monospace;white-space:pre-wrap}
+.cc-step pre b{color:#5be3a6;font-weight:500}
+@media (max-width:760px),(prefers-reduced-motion:reduce){.cc{height:auto;padding:clamp(72px,10vw,140px) 0}.cc-stick{position:static;height:auto}.cc-track{flex-direction:column;transform:none!important}.cc-step{flex-basis:auto;min-height:0}.cc-prog{display:none}}
+</style>
+<section class="cc" id="comeco" aria-labelledby="cc-t">
+ <div class="cc-stick">
+  <header class="cc-head">
+    <p class="cc-idx">12 / 怎么开始</p>
+    <h2 id="cc-t" data-anot-box>从试用到 <span data-anot="marca-texto">第一笔被验证的</span> 利润。</h2>
+    <div class="cc-prog" aria-hidden="true"><i></i></div>
+  </header>
+  <div class="cc-track">
+    <article class="cc-step"><span class="n">01</span><h3>7 天试用</h3><p>用你的币种和国家的示例数据实时运行,也可以接入你的真实平台。试用期间不会发出任何真实消息。</p><ul><li>实时看板</li><li>流程</li><li>真实利润</li></ul><span class="t">今天</span></article>
+    <article class="cc-step"><span class="n">02</span><h3>装到你的服务器</h3><p>一台普通 Linux 服务器加一个免费 Cloudflare 账号。按步骤大约 30 分钟,不开放服务器任何端口。</p><pre><b>$</b> curl -fsSL https://get.docker.com | sh
+<b>$</b> ./infra/install.sh --tunnel YOUR_TOKEN --host crm.yourhouse.com ✓ 面板已上线,HTTPS</pre><span class="t">第 1 天 · 30 分钟</span></article>
+    <article class="cc-step"><span class="n">03</span><h3>接入平台事件</h3><p>平台把注册、充值、提现和下注发给 CAIYUAN。事件协议和网站 SDK 都已备好,附带示例,交给平台技术即可。</p><ul><li>注册</li><li>充值</li><li>提现</li><li>下注</li><li>通道余额</li></ul><span class="t">第 1 到 3 天</span></article>
+    <article class="cc-step"><span class="n">04</span><h3>30 天诊断</h3><p>根据平台历史数据,CAIYUAN 指出钱从哪里漏掉:浪费的彩金、有流水没利润的游戏、亏钱的流量来源。</p><ul><li>4 种语言的报告</li><li>不含个人数据</li></ul><span class="t">第一周</span></article>
+    <article class="cc-step"><span class="n">05</span><h3>启动引擎</h3><p>带对照组的流程、资金队列和口袋老板。每个功能都有 4 种语言的视频教程,我本人在 WhatsApp 和 Telegram 提供支持。</p><ul><li>31 个教程</li><li>PT · EN · 中文 · ES</li><li>直接支持</li></ul><span class="t">之后一直</span></article>
+  </div>
+ </div>
+</section>
+<script>
+(function(){
+  var sec=document.querySelector('.cc'); if(!sec) return;
+  var track=sec.querySelector('.cc-track'), bar=sec.querySelector('.cc-prog i'), steps=sec.querySelectorAll('.cc-step');
+  var mq=matchMedia('(max-width:760px),(prefers-reduced-motion:reduce)'), raf=0;
+  function upd(){ raf=0; if(mq.matches){track.style.transform='';steps.forEach(function(s){s.classList.add('on');});return;}
+    var r=sec.getBoundingClientRect(), total=sec.offsetHeight-innerHeight, p=Math.min(1,Math.max(0,-r.top/total));
+    var max=track.scrollWidth-innerWidth+40; track.style.transform='translate3d('+(-p*Math.max(0,max))+'px,0,0)'; bar.style.width=(p*100)+'%';
+    var act=Math.min(steps.length-1,Math.floor(p*steps.length*0.999)); steps.forEach(function(s,i){s.classList.toggle('on',i<=act);}); }
+  addEventListener('scroll',function(){ if(!raf) raf=requestAnimationFrame(upd); },{passive:true}); addEventListener('resize',upd); upd();
+})();
+</script>
+<!-- Dobra 13: Licença e segurança (cartão de licença com brilho que segue o mouse + camadas de segurança que se fecham no scroll) -->
+<style>
+.ls{background:var(--ink);color:#fff;padding:clamp(72px,10vw,140px) clamp(18px,2.25vw,30px)}
+.ls-in{max-width:1480px;margin:0 auto}
+.ls-head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:8px 30px;padding-bottom:18px;margin-bottom:clamp(28px,4vw,52px);border-bottom:1px solid rgba(255,255,255,.14)}
+.ls-idx{width:100%;margin:0 0 6px;color:var(--signal);font-size:10px;font-weight:700;letter-spacing:.09em;text-transform:uppercase}
+.ls h2{margin:0;max-width:16ch;font-size:clamp(40px,5.2vw,88px);font-weight:650;letter-spacing:-.075em;line-height:.86;text-transform:uppercase}
+.ls h2 em{color:var(--signal);font-style:normal}
+.ls-lead{max-width:46ch;margin:0;color:rgba(255,255,255,.62);font-size:15px;line-height:1.5}
+.ls-grid{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:clamp(24px,4vw,64px);align-items:start}
+.ls-card{--mx:50%;--my:30%;--rx:0deg;--ry:0deg;position:relative;padding:30px;border-radius:26px;overflow:hidden;background:radial-gradient(400px circle at var(--mx) var(--my),rgba(255,106,0,.28),transparent 45%),linear-gradient(150deg,#1d1d1d,#0f0f0f 60%);box-shadow:0 0 0 1px rgba(255,255,255,.1),0 50px 90px -40px rgba(255,106,0,.45);transform:perspective(900px) rotateX(var(--rx)) rotateY(var(--ry));transition:transform .2s ease-out}
+.ls-card:before{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.08) 45%,transparent 60%);background-size:250% 100%;animation:lsShine 6s linear infinite;pointer-events:none}
+@keyframes lsShine{from{background-position:150% 0}to{background-position:-100% 0}}
+.ls-brand{display:flex;justify-content:space-between;align-items:center;margin-bottom:34px;color:rgba(255,255,255,.55);font-size:11px;font-weight:700;letter-spacing:.09em;text-transform:uppercase}
+.ls-brand b{color:#fff;font-size:20px;letter-spacing:-.02em;text-transform:none}.ls-brand b span{color:var(--signal)}
+.ls-card h3{margin:0 0 6px;font-size:clamp(30px,3vw,44px);font-weight:750;letter-spacing:-.05em;line-height:1}
+.ls-card>p{margin:0 0 24px;color:rgba(255,255,255,.6);font-size:14.5px}
+.ls-li{margin:0 0 26px;padding:0;list-style:none}
+.ls-li li{display:flex;gap:12px;padding:12px 0;border-top:1px solid rgba(255,255,255,.09);font-size:14.5px}
+.ls-li li:before{content:"✓";flex:none;display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:rgba(255,106,0,.18);color:var(--signal);font-size:12px;font-weight:800}
+.ls-cta{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.ls-cta a{display:inline-flex;align-items:center;gap:12px;min-height:52px;padding:0 6px 0 22px;border-radius:99px;background:var(--signal);color:#fff;font-weight:700;font-size:15px;text-decoration:none}
+.ls-cta a i{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:#0b0b0b;font-style:normal}
+.ls-cta small{color:rgba(255,255,255,.5);font-size:12px}
+.ls-sec{margin:0;padding:0;list-style:none}
+.ls-sec li{display:grid;grid-template-columns:44px 1fr;gap:4px 14px;padding:18px 0;border-bottom:1px solid rgba(255,255,255,.1);opacity:.25;transform:translateX(14px);transition:opacity .6s,transform .6s cubic-bezier(.22,1,.36,1)}
+.ls-sec li.on{opacity:1;transform:none}
+.ls-sec .ic{grid-row:1/3;display:grid;place-items:center;width:44px;height:44px;border-radius:12px;background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1px rgba(255,255,255,.1)}
+.ls-sec .ic svg{width:20px;height:20px;stroke:var(--signal)}
+.ls-sec li.on .ic{background:rgba(255,106,0,.12)}
+.ls-sec b{font-size:16px;letter-spacing:-.02em}.ls-sec span{color:rgba(255,255,255,.58);font-size:13.5px;line-height:1.5}
+@media (max-width:1000px){.ls-grid{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){.ls-card:before{animation:none}.ls-sec li{opacity:1;transform:none}}
+</style>
+<section class="ls" id="licenca" aria-labelledby="ls-t">
+ <div class="ls-in">
+  <header class="ls-head">
+    <p class="ls-idx">13 / 授权与安全</p>
+    <h2 id="ls-t" data-anot-box>系统是你的, <span data-anot="marca-texto">数据</span> 也是你的。</h2>
+    <p class="ls-lead">你拿到源代码,装在自己的服务器上。没有月费,会员数据不经过任何人的服务器,包括我的。</p>
+  </header>
+  <div class="ls-grid">
+    <div class="ls-card">
+      <div class="ls-brand"><b>CAIYUAN <span>财源</span></b>永久授权</div>
+      <h3>源代码,永久拥有。</h3>
+      <p>一次购买,想用多久用多久。</p>
+      <ul class="ls-li">
+        <li>装在你的服务器,用你的域名</li>
+        <li>无月费,不按会员收费</li>
+        <li>多个站点一个面板,彼此隔离</li>
+        <li>更新前自动备份,失败自动回滚</li>
+        <li>面板、教程和报告支持 PT、EN、中文和 ES</li>
+        <li>我本人在 WhatsApp 和 Telegram 直接支持</li>
+        <li>购买前 7 天试用</li>
+      </ul>
+      <div class="ls-cta"><a data-contato="whatsapp" href="#contato">了解授权价格 <i aria-hidden="true">→</i></a><small>我亲自回复。</small></div>
+    </div>
+    <ul class="ls-sec">
+      <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M7 7.5h.01M7 16.5h.01"/></svg></span><b>数据在你的服务器</b><span>会员、充值和对话都在你自己的数据库里。谁能看、保存多久,你说了算。</span></li>
+      <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h7v7H4zM13 13h7v7h-7zM13 4h7v7h-7zM4 13h7v7H4z"/></svg></span><b>每个站点在数据库层隔离</b><span>隔离由数据库本身逐行强制执行。一个站点永远看不到另一个站点的会员。</span></li>
+      <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/><path d="M9 12l2 2 4-4"/></svg></span><b>不开放端口</b><span>推荐的安装方式下,访问走 Cloudflare 隧道,带 HTTPS 和攻击防护。服务器不向互联网开放任何端口。</span></li>
+      <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg></span><b>密钥加密</b><span>BM、短信和 AI 的令牌全部加密,不会再显示在屏幕上。日志记录谁改了什么。</span></li>
+      <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><b>AI 不碰个人数据</b><span>AI 只能通过预设查询读取汇总数字。会员的电话、邮箱和姓名永远不会发给它。</span></li>
+    </ul>
+  </div>
+ </div>
+</section>
+<script>
+(function(){
+  var sec=document.querySelector('.ls'); if(!sec) return;
+  var card=sec.querySelector('.ls-card'), fine=matchMedia('(pointer:fine)').matches&&!matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(fine){ card.addEventListener('pointermove',function(e){var r=card.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
+      card.style.setProperty('--mx',(x*100)+'%');card.style.setProperty('--my',(y*100)+'%');card.style.setProperty('--ry',((x-.5)*8)+'deg');card.style.setProperty('--rx',((.5-y)*8)+'deg');});
+    card.addEventListener('pointerleave',function(){card.style.setProperty('--rx','0deg');card.style.setProperty('--ry','0deg');}); }
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var li=e.target,i=[].indexOf.call(li.parentNode.children,li);setTimeout(function(){li.classList.add('on');},i*140);io.unobserve(li);}});},{threshold:.5});
+  sec.querySelectorAll('.ls-sec li').forEach(function(li){io.observe(li);});
+})();
+</script>
+<!-- Dobra 14: FAQ (acordeão com altura animada) -->
+<style>
+.fq{background:var(--paper);color:var(--ink);padding:clamp(72px,10vw,140px) clamp(18px,2.25vw,30px)}
+.fq-in{max-width:1480px;margin:0 auto;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,5vw,90px)}
+.fq-idx{margin:0 0 14px;color:var(--signal);font-size:10px;font-weight:700;letter-spacing:.09em;text-transform:uppercase}
+.fq h2{position:sticky;top:110px;margin:0;font-size:clamp(40px,5vw,84px);font-weight:650;letter-spacing:-.075em;line-height:.86;text-transform:uppercase}
+.fq h2 em{color:var(--signal);font-style:normal}
+.fq-side p{max-width:36ch;margin:26px 0 0;color:var(--muted-dark);font-size:15px;line-height:1.5}
+.fq-list{border-top:1px solid var(--line)}
+.fq-it{border-bottom:1px solid var(--line)}
+.fq-q{display:flex;justify-content:space-between;align-items:center;gap:18px;width:100%;padding:22px 2px;border:0;background:none;color:inherit;font:inherit;font-size:clamp(17px,1.5vw,21px);font-weight:650;letter-spacing:-.02em;text-align:left;cursor:pointer}
+.fq-q i{flex:none;position:relative;width:34px;height:34px;border-radius:50%;background:rgba(11,11,11,.06);transition:background .3s,transform .4s cubic-bezier(.22,1,.36,1)}
+.fq-q i:before,.fq-q i:after{content:"";position:absolute;left:50%;top:50%;width:12px;height:2px;margin:-1px 0 0 -6px;background:currentColor;border-radius:2px}
+.fq-q i:after{transform:rotate(90deg);transition:transform .4s}
+.fq-it.open .fq-q i{background:var(--signal);color:#fff;transform:rotate(180deg)}.fq-it.open .fq-q i:after{transform:rotate(0)}
+.fq-q:focus-visible{outline:2px solid var(--signal);outline-offset:4px}
+.fq-a{display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s cubic-bezier(.22,1,.36,1)}
+.fq-it.open .fq-a{grid-template-rows:1fr}
+.fq-a>div{overflow:hidden}
+.fq-a p{margin:0;padding:0 50px 24px 2px;color:var(--muted-dark);font-size:15px;line-height:1.6}
+@media (max-width:900px){.fq-in{grid-template-columns:1fr}.fq h2{position:static}}
+</style>
+<section class="fq" id="faq" aria-labelledby="fq-t">
+ <div class="fq-in">
+  <div class="fq-side"><p class="fq-idx">14 / 常见问题</p><h2 id="fq-t">在你开口 <em>之前</em>.</h2><p>没找到你的问题?在 WhatsApp 或 Telegram 找我,我亲自回答。</p></div>
+  <div class="fq-list">
+   <div class="fq-it"><button class="fq-q" type="button" aria-expanded="false">需要程序员吗?<i aria-hidden="true"></i></button><div class="fq-a"><div><p>日常使用不需要:一切都在面板上完成,每个功能都有 4 种语言的视频。安装按步骤大约 30 分钟,会登录服务器的人都能完成。接入平台时,平台技术按现成的协议和示例发送事件即可。卡在哪里,我来帮你。</p></div></div></div>
+   <div class="fq-it"><button class="fq-q" type="button" aria-expanded="false">支持我的平台吗?<i aria-hidden="true"></i></button><div class="fq-a"><div><p>任何能在注册、充值、提现或下注时通知 CAIYUAN 的平台都支持,自研平台、白标和包网都可以。购买前可以在 7 天试用期内测试对接。</p></div></div></div>
+   <div class="fq-it"><button class="fq-q" type="button" aria-expanded="false">我的数据会经过你们吗?<i aria-hidden="true"></i></button><div class="fq-a"><div><p>不会。系统运行在你的服务器上,数据留在你的数据库里。你不给我看的东西,我一样都碰不到。</p></div></div></div>
+   <div class="fq-it"><button class="fq-q" type="button" aria-expanded="false">有月费吗?<i aria-hidden="true"></i></button><div class="fq-a"><div><p>没有,授权是永久的。剩下的成本都是你自己的:服务器、Meta 的 WhatsApp 消息费、你选的短信服务商,以及你使用的 AI 密钥。每一项你都看得见、管得住。</p></div></div></div>
+   <div class="fq-it"><button class="fq-q" type="button" aria-expanded="false">AI 要花多少钱?<i aria-hidden="true"></i></button><div class="fq-a"><div><p>你填入自己的密钥(Anthropic 或任何兼容 OpenAI 的服务),设定每月花费上限。不想自己弄,也可以直接向我购买 AI 额度。不用 AI,其他一切照常运行,只是"问数据"关闭。</p></div></div></div>
+   <div class="fq-it"><button class="fq-q" type="button" aria-expanded="false">可以多站点吗?<i aria-hidden="true"></i></button><div class="fq-a"><div><p>可以。多个站点在同一个面板,数据库层隔离,各自有币种、时区和语言。在一个站证明盈利的流程,一键复制到另一个站。</p></div></div></div>
+   <div class="fq-it"><button class="fq-q" type="button" aria-expanded="false">支持哪些语言?<i aria-hidden="true"></i></button><div class="fq-a"><div><p>面板、报告和教程支持葡萄牙语、英语、中文和西班牙语。每个用户选自己的语言,每个会员用自己的语言收到消息。</p></div></div></div>
+   <div class="fq-it"><button class="fq-q" type="button" aria-expanded="false">怎么更新?<i aria-hidden="true"></i></button><div class="fq-a"><div><p>你拿到新版本的安装包,运行一条命令。脚本会先备份,如果出错,自动回滚到上一个版本。</p></div></div></div>
+   <div class="fq-it"><button class="fq-q" type="button" aria-expanded="false">CAIYUAN 会为了平台赚钱去坑会员吗?<i aria-hidden="true"></i></button><div class="fq-a"><div><p>不会。任何优惠之前都先过负责任博彩过滤。游戏推荐绝不会把 RTP 更低的游戏排在同类游戏前面。提现雷达只提醒,不会扣住或拖延任何提现。</p></div></div></div>
+   <div class="fq-it"><button class="fq-q" type="button" aria-expanded="false">任何国家都能用吗?<i aria-hidden="true"></i></button><div class="fq-a"><div><p>CAIYUAN 是 CRM 和管理工具。平台运营方需要自行遵守所在国家的法律和牌照要求。本系统为合规经营的运营商而设计。</p></div></div></div>
+  </div>
+ </div>
+</section>
+<script>
+(function(){
+  document.querySelectorAll('.fq-it').forEach(function(it,i){ var b=it.querySelector('.fq-q');
+    if(i===0){it.classList.add('open');b.setAttribute('aria-expanded','true');}
+    b.addEventListener('click',function(){ var o=!it.classList.contains('open'); it.classList.toggle('open',o); b.setAttribute('aria-expanded',o); }); });
+})();
+</script>
+<!-- Dobra final: CTA (letreiro dos idiomas + chamada) e rodapé -->
+<style>
+.fc{position:relative;overflow:hidden;background:var(--ink);color:#fff;padding:clamp(80px,11vw,160px) 0 0}
+.fc-glow{position:absolute;left:50%;top:-30%;width:min(1100px,140vw);aspect-ratio:1;margin-left:min(-550px,-70vw);border-radius:50%;background:radial-gradient(circle,rgba(255,106,0,.32),rgba(255,106,0,0) 60%);pointer-events:none}
+.fc-in{position:relative;max-width:1100px;margin:0 auto;padding:0 clamp(18px,2.25vw,30px);text-align:center}
+.fc-idx{margin:0 0 18px;color:var(--signal);font-size:10px;font-weight:700;letter-spacing:.09em;text-transform:uppercase}
+.fc h2{margin:0 auto;max-width:14ch;font-size:clamp(46px,7vw,120px);font-weight:700;letter-spacing:-.075em;line-height:.85;text-transform:uppercase}
+.fc h2 em{color:var(--signal);font-style:normal}
+.fc-lead{max-width:52ch;margin:28px auto 0;color:rgba(255,255,255,.66);font-size:16.5px;line-height:1.55}
+.fc-btns{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:36px}
+.fc-btn{display:inline-flex;align-items:center;gap:14px;min-height:60px;padding:0 8px 0 26px;border-radius:99px;font-weight:700;font-size:16px;text-decoration:none;transition:transform .3s cubic-bezier(.3,1.6,.5,1)}
+.fc-btn:hover{transform:translateY(-3px)}
+.fc-btn i{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;font-style:normal}
+.fc-btn.wa{background:var(--signal);color:#fff;box-shadow:0 20px 40px -18px rgba(255,106,0,.9)}.fc-btn.wa i{background:#0b0b0b}
+.fc-btn.tg{border:1px solid rgba(255,255,255,.22);color:#fff}.fc-btn.tg i{background:rgba(255,255,255,.1)}
+.fc-small{margin:16px 0 0;color:rgba(255,255,255,.45);font-size:12.5px}
+.fc-mq{margin-top:clamp(60px,8vw,110px);padding:22px 0;border-top:1px solid rgba(255,255,255,.1);border-bottom:1px solid rgba(255,255,255,.1);overflow:hidden;white-space:nowrap}
+.fc-mq div{display:inline-flex;gap:48px;padding-right:48px;animation:fcMq 38s linear infinite;font-size:clamp(28px,3.4vw,52px);font-weight:700;letter-spacing:-.04em;color:rgba(255,255,255,.18)}
+.fc-mq b{color:#fff;font-weight:700}.fc-mq span{color:var(--signal)}
+@keyframes fcMq{to{transform:translateX(-100%)}}
+.ft{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:30px;max-width:1480px;margin:0 auto;padding:46px clamp(18px,2.25vw,30px) 40px;color:rgba(255,255,255,.55);font-size:13px;line-height:1.6}
+.ft b{display:block;margin-bottom:10px;color:#fff;font-size:14px}
+.ft a{display:block;color:rgba(255,255,255,.7);text-decoration:none}.ft a:hover{color:var(--signal)}
+.ft .legal{grid-column:1/-1;padding-top:22px;border-top:1px solid rgba(255,255,255,.1);font-size:11.5px;color:rgba(255,255,255,.4)}
+@media (max-width:760px){.ft{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){.fc-mq div{animation:none}}
+</style>
+<section class="fc" id="contato" aria-labelledby="fc-t">
+  <span class="fc-glow" aria-hidden="true"></span>
+  <div class="fc-in">
+    <p class="fc-idx">下一步</p>
+    <h2 id="fc-t" data-anot-box>看看你的平台 <em>白白丢掉了多少</em>.</h2>
+    <p class="fc-lead">联系我,我给你演示 CAIYUAN,开通 7 天试用;拿到你平台 30 天的数据后,给你一份钱从哪里漏掉的诊断。没有任何附加条件。</p>
+    <div class="fc-btns">
+      <a class="fc-btn wa" data-contato="whatsapp" href="#contato">WhatsApp 联系 <i aria-hidden="true">→</i></a>
+      <a class="fc-btn tg" data-contato="telegram" href="#contato">Telegram 联系 <i aria-hidden="true">→</i></a>
+    </div>
+    <p class="fc-small">支持葡萄牙语、英语、中文和西班牙语。</p>
+  </div>
+  <div class="fc-mq" aria-hidden="true"><div><b>CAIYUAN</b><span>财源</span><b>真实利润</b><span>真实利润</span><b>Real profit</b><span>Ganancia real</span><b>利润验证</b><span>利润验证</span><b>永久授权</b><span>永久授权</span></div><div><b>CAIYUAN</b><span>财源</span><b>真实利润</b><span>真实利润</span><b>Real profit</b><span>Ganancia real</span><b>利润验证</b><span>利润验证</span><b>永久授权</b><span>永久授权</span></div></div>
+  <footer class="ft">
+    <div><b>CAIYUAN 财源</b>面向博彩平台和在线娱乐场的真实利润 CRM。源代码永久授权,部署在你的服务器上。</div>
+    <div><b>产品</b><a href="#como-funciona">钱去哪儿了</a><a href="#prova">利润验证</a><a href="#motores-lucro">利润引擎</a><a href="#licenca">授权与安全</a></div>
+    <div><b>联系</b><a data-contato="whatsapp" href="#contato">WhatsApp</a><a data-contato="telegram" href="#contato">Telegram</a><a href="#faq">常见问题</a></div>
+    <p class="legal">© 2026 CAIYUAN 财源。CAIYUAN 是一款软件工具。每个运营方都需自行遵守所在国家的法律、牌照和负责任博彩规定。本页的界面和数字均为虚构数据的模拟。</p>
+  </footer>
+</section>
+<script>
+/* Contato: preencha aqui o link do WhatsApp (https://wa.me/55DDDNUMERO) e do Telegram (https://t.me/usuario). Vazio = o botão leva para esta seção. */
+(function(){ var C={whatsapp:'https://wa.me/message/JZNAO4JTXDA4L1',telegram:'https://t.me/fonseca_tetelestai'};
+  document.querySelectorAll('[data-contato]').forEach(function(a){var u=C[a.dataset.contato]; if(u){a.href=u;a.target='_blank';a.rel='noopener';}}); })();
+/* Entrada suave dos blocos ao rolar a página */
+(function(){ if(matchMedia('(prefers-reduced-motion: reduce)').matches||!('IntersectionObserver' in window)) return;
+  var st=document.createElement('style'); st.textContent='.rv{opacity:0;transform:translateY(34px);transition:opacity .9s cubic-bezier(.22,1,.36,1),transform .9s cubic-bezier(.22,1,.36,1)}.rv.in{opacity:1;transform:none}'; document.head.appendChild(st);
+  var sel='.kb-head,.kb-board,.ds-head,.ds-grid,.pv-head,.pv-grid,.mt-head,.mt-grid,.sim-in,.tf-head,.tf-grid,.eq-head,.eq-grid,.eq-dre,.cb-in,.ls-head,.ls-grid,.fq-in,.fc-in';
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.12,rootMargin:'0px 0px -8% 0px'});
+  document.querySelectorAll(sel).forEach(function(el){ if(el.getBoundingClientRect().top>innerHeight){el.classList.add('rv');io.observe(el);} });
+})();
+</script>
+<!-- Marcações nos títulos: só 2 tipos, na cor de sinal do design system, medidos pela fonte (Inter Tight) para não invadir a linha de baixo -->
+<style>
+[data-anot-box]{position:relative;isolation:isolate;--mk:rgba(255,106,0,.26)}
+.ink-bg [data-anot-box],.cb h2[data-anot-box],.ls h2[data-anot-box],.fc h2[data-anot-box],.upw-bento__t[data-anot-box],.ds h2[data-anot-box],.tf h2[data-anot-box],.mt h2[data-anot-box]{--mk:rgba(255,106,0,.42)}
+.mk-hl,.mk-pen{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.mk-hl{z-index:-1}.mk-pen{z-index:2}
+.mk-n{position:absolute;z-index:3;white-space:nowrap;color:var(--signal);font:700 max(11px,.26em)/1 'Inter Tight',sans-serif;letter-spacing:.06em;text-transform:uppercase;pointer-events:none}
+.mk-n:before{content:"";display:inline-block;width:.55em;height:.55em;margin-right:.45em;border-radius:50%;background:var(--signal);vertical-align:.05em}
+#cf-t{padding-top:.42em}
+/* sem script: o destaque continua */
+[data-anot-box]:not(.mk-on) [data-anot="marca-texto"]{background:linear-gradient(transparent 52%,var(--mk) 52%,var(--mk) 96%,transparent 96%)}
+[data-anot-box]:not(.mk-on) [data-anot="riscado"]{text-decoration:line-through var(--signal) .07em}
+</style>
+<script>
+(function(){
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches, NS='http://www.w3.org/2000/svg';
+  var mctx=document.createElement('canvas').getContext('2d');
+  document.querySelectorAll('[data-anot-box]').forEach(function(box){
+    var hl=document.createElementNS(NS,'svg'), pen=document.createElementNS(NS,'svg');
+    hl.setAttribute('class','mk-hl'); pen.setAttribute('class','mk-pen'); hl.setAttribute('aria-hidden','true'); pen.setAttribute('aria-hidden','true');
+    box.insertBefore(hl,box.firstChild); box.appendChild(pen); box.classList.add('mk-on');
+    var items=Array.from(box.querySelectorAll('[data-anot]')).map(function(el){return {el:el,t:el.getAttribute('data-anot'),parts:[],anims:[]};}), played=false;
+    function clear(a){a.anims.forEach(function(x){x.cancel();});a.anims=[];a.parts.forEach(function(n){n.remove();});a.parts=[];}
+    function line(a,layer,x0,y0,x1,y1,w,color,delay,dur,cap){
+      var p=document.createElementNS(NS,'path'); p.setAttribute('d','M'+x0.toFixed(1)+' '+y0.toFixed(1)+'L'+x1.toFixed(1)+' '+y1.toFixed(1));
+      p.setAttribute('stroke',color); p.setAttribute('stroke-width',w.toFixed(1)); p.setAttribute('stroke-linecap',cap||'round'); p.setAttribute('fill','none');
+      layer.appendChild(p); a.parts.push(p);
+      if(dur>0){var len=Math.hypot(x1-x0,y1-y0)+2; p.style.strokeDasharray=len; p.style.strokeDashoffset=len;
+        a.anims.push(p.animate([{strokeDashoffset:len},{strokeDashoffset:0}],{duration:dur,delay:delay,easing:'cubic-bezier(.65,0,.35,1)',fill:'forwards'}));}
+      return delay+dur;}
+    function draw(a,t,anim){
+      clear(a); var b=box.getBoundingClientRect(), st=getComputedStyle(a.el), fs=parseFloat(st.fontSize)||40, cs=getComputedStyle(box), end=t;
+      // linha de base pela métrica da própria fonte (a caixa da linha termina na descendente) e altura das maiúsculas
+      var rs=Array.from(a.el.getClientRects()).filter(function(r){return r.width>1;}); if(!rs.length) return t;
+      mctx.font=st.fontWeight+' '+fs+'px '+st.fontFamily; var mt=mctx.measureText('H'), CAPH=mt.actualBoundingBoxAscent||fs*.72, dsc=mt.fontBoundingBoxDescent!=null?mt.fontBoundingBoxDescent*(rs[0].height/((mt.fontBoundingBoxAscent+mt.fontBoundingBoxDescent)||rs[0].height)):fs*.24;
+      var R=rs.map(function(r){return {x:r.left-b.left,w:r.width,base:r.bottom-dsc-b.top};});
+      var S=function(ms){return anim&&!reduce?ms:0;};
+      R.forEach(function(r){
+        if(a.t==='marca-texto'){ // faixa da metade de baixo das maiúsculas até a linha de base
+          var y=r.base-CAPH*.3; end=line(a,hl,r.x-fs*.04,y,r.x+r.w+fs*.04,y,CAPH*.6,cs.getPropertyValue('--mk').trim(),end,S(520),'butt')+S(40);
+        } else if(a.t==='riscado'){
+          var y2=r.base-CAPH*.5; end=line(a,pen,r.x-fs*.03,y2,r.x+r.w+fs*.03,y2-fs*.015,Math.max(3,fs*.07),getComputedStyle(document.documentElement).getPropertyValue('--signal').trim()||'#ff6a00',end,S(380));
+        }});
+      var txt=a.el.getAttribute('data-nota');
+      if(txt&&R.length){ var r0=R[0], n=document.createElement('span'); n.className='mk-n'; n.setAttribute('aria-hidden','true'); n.textContent=txt; box.appendChild(n); a.parts.push(n);
+        n.style.left=r0.x.toFixed(1)+'px'; n.style.top=(r0.base-CAPH-n.offsetHeight-fs*.12).toFixed(1)+'px';
+        if(S(1)) a.anims.push(n.animate([{opacity:0,transform:'translateY(6px)'},{opacity:1,transform:'none'}],{duration:420,delay:end,easing:'cubic-bezier(.22,1,.36,1)',fill:'both'}));
+        end+=S(420); }
+      return end;}
+    function play(anim){var t=0; items.forEach(function(a){t=draw(a,t,anim)+(anim&&!reduce?120:0);}); played=true;}
+    new IntersectionObserver(function(es,io){ if(es[0].intersectionRatio>=.6&&!played){io.disconnect(); setTimeout(function(){play(true);},reduce?0:250);} },{threshold:[0,.6]}).observe(box);
+    var lw=box.clientWidth; if(window.ResizeObserver) new ResizeObserver(function(){ if(played&&Math.abs(box.clientWidth-lw)>1){lw=box.clientWidth; play(false);} }).observe(box);
+    if(document.fonts&&document.fonts.ready) document.fonts.ready.then(function(){ if(played) play(false); });
+  });
+})();
+</script>
+<script>/* idioma: na primeira visita, leva para a versão do idioma do navegador; a escolha manual fica salva */
+(function(){try{var k='caiyuan-lang',links=document.querySelectorAll('.langs a');links.forEach(function(a){a.addEventListener('click',function(){localStorage.setItem(k,a.getAttribute('hreflang'));});});
+if(document.documentElement.lang!=='zh-CN'||localStorage.getItem(k))return;var n=(navigator.languages&&navigator.languages[0]||navigator.language||'').toLowerCase();
+var to=n.indexOf('zh')===0?'./zh/':n.indexOf('es')===0?'./es/':(n.indexOf('pt')===0?'':(n?'./en/':''));if(to)location.replace(to+location.hash);}catch(e){}})();</script>
+</body>
+</html>

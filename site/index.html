@@ -7,6 +7,7 @@
 <title>CAIYUAN 财源 · CRM de jogadores que mostra o lucro real</title>
 <meta name="description" content="CRM de jogadores para operadores de iGaming: lucro real por jogador e por país, prova de lucro com grupo de controle e licença vitalícia no seu servidor.">
 <link rel="icon" href="favicon.png">
+<link rel="alternate" hreflang="pt-BR" href="./"><link rel="alternate" hreflang="en" href="./en/"><link rel="alternate" hreflang="zh-CN" href="./zh/"><link rel="alternate" hreflang="es" href="./es/">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;650;700;800&family=Noto+Sans+SC:wght@700;900&display=swap" rel="stylesheet">
 <style>
@@ -24,6 +25,7 @@ body{margin:0;color:var(--paper);background:var(--near-black);font-family:var(--
 .topnav a:hover::after{right:0}
 .live{justify-self:end;display:flex;align-items:center;gap:9px;font-size:10px;text-transform:uppercase;letter-spacing:.08em}
 .live i{width:6px;height:6px;border-radius:50%;background:var(--signal);box-shadow:0 0 0 5px rgba(255,106,0,.14);animation:pulse 1.8s ease infinite}
+.langs{gap:7px}.langs a{color:rgba(255,255,255,.55);text-decoration:none;transition:color .2s}.langs a:hover,.langs a[aria-current]{color:#fff}.langs a[aria-current]{text-decoration:underline;text-decoration-color:var(--signal);text-underline-offset:4px}
 @keyframes pulse{50%{transform:scale(.55);opacity:.5}}
 @media (max-width:900px){.topbar{grid-template-columns:1fr auto}.topnav{display:none}}
 /* ajustes do hero ao sistema */
@@ -36,7 +38,7 @@ body{margin:0;color:var(--paper);background:var(--near-black);font-family:var(--
 <header class="topbar">
   <a class="brand" href="#"><img src="favicon.png" alt="">CAIYUAN<em>财源</em></a>
   <nav class="topnav" aria-label="Seções"><a href="#como-funciona">Como funciona</a><a href="#jogadores">Jogadores</a><a href="#disparos">Disparos</a><a href="#prova">Prova de lucro</a><a href="#licenca">Licença</a><a href="#contato">Contato</a></nav>
-  <span class="live"><i></i> PT · EN · 中文 · ES</span>
+  <nav class="live langs" aria-label="Idioma"><i></i><a href="./" hreflang="pt-BR" lang="pt-BR" aria-current="true">PT</a>·<a href="./en/" hreflang="en" lang="en">EN</a>·<a href="./zh/" hreflang="zh-CN" lang="zh-CN">中文</a>·<a href="./es/" hreflang="es" lang="es">ES</a></nav>
 </header>
 <!-- Hero: globo de pontos (Upward Creative Academy, licença de uso em projeto próprio) -->
 <style>/* upw:upw2e17c277d14f */
@@ -1835,7 +1837,7 @@ document.addEventListener('visibilitychange', function () { if (document.hidden)
       <div><b>Sua chave, seu teto</b><span>Você usa a sua chave de IA (Anthropic ou compatível com OpenAI) e define o teto de gasto por mês.</span></div>
       <div><b>Só quem você liga</b><span>O celular só recebe depois de vincular com um código do painel. Quem não está vinculado não recebe resposta.</span></div>
     </div>
-    <a class="cb-buy" href="#contato">Quero comprar créditos de IA <span aria-hidden="true">→</span></a>
+    <a class="cb-buy" data-contato="whatsapp" href="#contato">Quero comprar créditos de IA <span aria-hidden="true">→</span></a>
   </div>
   <div class="cb-ph" aria-hidden="true"><div class="cb-sc">
     <div class="cb-top"><span class="cb-av">财</span><p>CAIYUAN 财源<small>bot da sua casa</small></p><span class="cb-lg">PT</span></div>
@@ -1968,7 +1970,7 @@ document.addEventListener('visibilitychange', function () { if (document.hidden)
         <li>Suporte direto comigo no WhatsApp e no Telegram</li>
         <li>Teste de 7 dias antes de comprar</li>
       </ul>
-      <div class="ls-cta"><a href="#contato">Quero o valor da licença <i aria-hidden="true">→</i></a><small>Respondo pessoalmente.</small></div>
+      <div class="ls-cta"><a data-contato="whatsapp" href="#contato">Quero o valor da licença <i aria-hidden="true">→</i></a><small>Respondo pessoalmente.</small></div>
     </div>
     <ul class="ls-sec">
       <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M7 7.5h.01M7 16.5h.01"/></svg></span><b>Dados no seu servidor</b><span>Jogadores, depósitos e conversas ficam no seu banco de dados. Você decide quem acessa e por quanto tempo guarda.</span></li>
@@ -2086,7 +2088,7 @@ document.addEventListener('visibilitychange', function () { if (document.hidden)
 </section>
 <script>
 /* Contato: preencha aqui o link do WhatsApp (https://wa.me/55DDDNUMERO) e do Telegram (https://t.me/usuario). Vazio = o botão leva para esta seção. */
-(function(){ var C={whatsapp:'',telegram:''};
+(function(){ var C={whatsapp:'https://wa.me/message/JZNAO4JTXDA4L1',telegram:'https://t.me/fonseca_tetelestai'};
   document.querySelectorAll('[data-contato]').forEach(function(a){var u=C[a.dataset.contato]; if(u){a.href=u;a.target='_blank';a.rel='noopener';}}); })();
 /* Entrada suave dos blocos ao rolar a página */
 (function(){ if(matchMedia('(prefers-reduced-motion: reduce)').matches||!('IntersectionObserver' in window)) return;
@@ -2152,5 +2154,9 @@ document.addEventListener('visibilitychange', function () { if (document.hidden)
   });
 })();
 </script>
+<script>/* idioma: na primeira visita, leva para a versão do idioma do navegador; a escolha manual fica salva */
+(function(){try{var k='caiyuan-lang',links=document.querySelectorAll('.langs a');links.forEach(function(a){a.addEventListener('click',function(){localStorage.setItem(k,a.getAttribute('hreflang'));});});
+if(document.documentElement.lang!=='pt-BR'||localStorage.getItem(k))return;var n=(navigator.languages&&navigator.languages[0]||navigator.language||'').toLowerCase();
+var to=n.indexOf('zh')===0?'./zh/':n.indexOf('es')===0?'./es/':(n.indexOf('pt')===0?'':(n?'./en/':''));if(to)location.replace(to+location.hash);}catch(e){}})();</script>
 </body>
 </html>
