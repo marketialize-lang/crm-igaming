@@ -1,0 +1,76 @@
+<!--STYLE-->
+.bar{position:absolute;width:150px;border-radius:22px;background:linear-gradient(180deg,#2a2a2a,#151515);box-shadow:inset 0 0 0 1px rgba(255,255,255,.1);overflow:hidden}
+.bar b{position:absolute;left:0;right:0;bottom:0;height:100%;background:linear-gradient(180deg,#fff,#cfcfcf);border-radius:22px}
+.lane{position:absolute;left:0;width:1500px;height:150px;border-radius:30px;background:#121212;box-shadow:inset 0 0 0 1px rgba(255,255,255,.1)}
+.lane .lb{position:absolute;left:40px;top:50%;transform:translateY(-50%);font-size:54px;font-weight:800;letter-spacing:-.03em}
+.lane .flow{position:absolute;left:520px;right:40px;top:50%;height:16px;margin-top:-8px;border-radius:16px;overflow:hidden}
+.lane .flow i{position:absolute;top:0;bottom:0;width:60px;border-radius:16px}
+.cut{position:absolute;width:12px;height:240px;background:var(--sig);border-radius:8px;transform:rotate(18deg);opacity:0;box-shadow:0 0 40px var(--sig)}
+<!--WORLD-->
+    <div class="abs ghost" id="ghost" style="left:-60px;top:150px;font-size:760px">GGR</div>
+    <div class="card" id="panel" style="left:480px;top:290px;min-width:960px">
+      <div class="cap">{{GGR_MES}}<span class="live"><i></i>{{AO_VIVO}}</span></div>
+      <div class="big" id="ggrNum"></div>
+    </div>
+    <div class="line" id="l1" style="left:120px;top:770px;width:1700px">{{L1}}</div>
+    <div class="line" id="l2" style="left:2420px;top:120px;width:1700px;font-size:72px">{{L2}}</div>
+    <div class="stamp" id="ex" style="left:3560px;top:122px">{{EXEMPLO}}</div>
+    <div class="bar" id="bar" style="left:2420px;top:290px;height:640px"><b id="barFill"></b></div>
+    <div class="abs" id="cntBox" style="left:2610px;top:290px"><div class="cap" id="cntCap">{{GGR_MES}}</div><div class="big" id="cnt" style="font-size:100px"></div></div>
+    <div class="chip" id="c1" style="left:3360px;top:250px"><span class="n">{{C1N}}<small>{{C1D}}</small></span><span class="v" id="v1"></span></div>
+    <div class="chip" id="c2" style="left:3360px;top:386px"><span class="n">{{C2N}}<small>{{C2D}}</small></span><span class="v" id="v2"></span></div>
+    <div class="chip" id="c3" style="left:3360px;top:522px"><span class="n">{{C3N}}<small>{{C3D}}</small></span><span class="v" id="v3"></span></div>
+    <div class="chip" id="c4" style="left:3360px;top:658px"><span class="n">{{C4N}}<small>{{C4D}}</small></span><span class="v" id="v4"></span></div>
+    <div class="chip" id="c5" style="left:3360px;top:794px"><span class="n">{{C5N}}<small>{{C5D}}</small></span><span class="v" id="v5"></span></div>
+    <div class="pill" id="q1" style="left:2520px;top:180px">{{Q1}}</div>
+    <div class="pill" id="q2" style="left:3500px;top:240px">{{Q2}}</div>
+    <div class="pill" id="q3" style="left:2700px;top:760px">{{Q3}}</div>
+    <div class="abs" id="lanes" style="left:4560px;top:330px;width:1500px;height:420px">
+      <div class="lane" id="laneOk" style="top:0"><span class="lb ok">{{DA_LUCRO}}</span><div class="flow" id="flowOk"></div></div>
+      <div class="lane" id="laneBad" style="top:230px"><span class="lb bad">{{DA_PREJUIZO}}</span><div class="flow" id="flowBad"></div></div>
+      <div class="cut" id="cut" style="left:700px;top:-45px"></div>
+    </div>
+    <div class="line" id="l5" style="left:4560px;top:820px;width:1700px;font-size:64px">{{L5}}</div>
+    <div class="abs" id="next" style="left:4560px;top:160px;opacity:0"><div class="cap sig">{{PROX}}</div></div>
+<!--SCRIPT-->
+/* A · o GGR */
+camAt(960,470,1.55);
+fly('#panel',.1,{x:0,y:60,rotate:-2,scale:.92},1);
+tl.fromTo('#ghost',{opacity:0,x:-120},{opacity:1,x:0,duration:2.4,ease:'power2.out'},.2);
+count('#ggrNum',0,1000000,.3,2.2);
+look(S(0,1)-.6,960,560,1,1.4,'power2.inOut');
+say('#l1',S(0,1));
+breath(S(0,1)+.8,P[1].start-.4,1.03);
+/* B · a cascata */
+unsay('#l1',P[1].start-.5);into(P[1].start,2400,540,1.3);settle(P[1].start,3290,540,1);
+say('#l2',S(1,0)+.15);stampIn('#ex',E(1,0)-.2);
+const VALS=[140000,120000,45000,100000,150000];VALS.forEach((v,i)=>tl.set('#v'+(i+1),{textContent:money(-v)},0));
+const CH=[S(1,1)+.9,S(1,2)+.4,S(1,3)+.8,S(2,0)+.3,S(2,1)+.6];
+let left=1000000;tl.set('#cnt',{textContent:money(1000000)},0);
+CH.forEach((at,i)=>{const sel='#c'+(i+1);fly(sel,at,{x:260,y:0,rotate:2,scale:.96},.7);const from=left;left-=VALS[i];const o={v:from},to=left;
+  tl.to(o,{v:to,duration:.8,ease:'power3.out',onUpdate(){$('#cnt').textContent=money(o.v);}},at+.25);
+  tl.to('#barFill',{height:(to/10000)+'%',duration:.8,ease:'power3.out'},at+.25);
+  tl.fromTo('#bar',{x:0},{x:-10,duration:.08,yoyo:true,repeat:3,ease:'none',immediateRender:false},at+.25);
+  look(at,3290,540+i*14,1-i*.012,.8,'power2.out');});
+/* C · sobra e as perguntas */
+unsay('#l2',P[3].start-.3);out('#ex',P[3].start-.3,.25);
+look(P[3].start,2900,440,1.5,1.2,'power2.inOut');
+const RL=Math.min(S(3,0)+2.3,E(3,0)-.3);
+tl.to('#cnt',{color:'#ff6a00',duration:.4},RL);tl.set('#cntCap',{textContent:'{{LUCRO_REAL}}'},RL);
+tl.fromTo('#cnt',{scale:1},{scale:1.08,duration:.25,yoyo:true,repeat:1,ease:'power2.out',transformOrigin:'0% 50%',immediateRender:false},RL);
+look(S(3,1)-.2,3290,540,.95,1.2,'power2.inOut');
+tl.to(['.chip','#bar'],{opacity:.18,duration:.6},S(3,1));
+['#q1','#q2','#q3'].forEach((q,i)=>{tl.fromTo(q,{opacity:0,scale:.4,rotate:i%2?8:-8},{opacity:1,scale:1,rotate:i%2?3:-3,duration:.55,ease:'back.out(2)',immediateRender:false},S(3,1)+.6+i*.5);tl.to(q,{y:-14,duration:1.4,ease:'sine.inOut',yoyo:true,repeat:3},S(3,1)+1.2+i*.5);});
+/* D · corta o lucro, paga o prejuízo */
+['#q1','#q2','#q3'].forEach(q=>tl.to(q,{opacity:0,scale:.6,duration:.3},P[4].start-.5));
+into(P[4].start,4300,540,1.3);settle(P[4].start,5310,540,1);
+fly('#laneOk',P[4].start+.1,{x:-200,y:0,rotate:0,scale:1},.7);fly('#laneBad',P[4].start+.35,{x:-200,y:0,rotate:0,scale:1},.7);
+const mk=(id,c)=>{const f=$(id);for(let i=0;i<7;i++){const d=document.createElement('i');d.style.background=c;d.style.left=(i*15)+'%';f.appendChild(d);}};mk('#flowOk','#5be3a6');mk('#flowBad','#ff4d3d');
+tl.fromTo('#flowOk i',{xPercent:0},{xPercent:180,duration:1.2,ease:'none',repeat:24,immediateRender:false},P[4].start+.4);
+tl.fromTo('#flowBad i',{xPercent:0},{xPercent:180,duration:1.2,ease:'none',repeat:24,immediateRender:false},P[4].start+.6);
+tl.fromTo('#cut',{opacity:0,y:-200},{opacity:1,y:0,duration:.25,ease:'power4.in',immediateRender:false},S(4,0)+1.6);
+tl.to('#flowOk',{opacity:.12,duration:.3},S(4,0)+1.85);tl.to('#laneOk',{x:-30,rotate:-1.5,duration:.4,ease:'back.out(3)'},S(4,0)+1.85);
+tl.to('#laneBad',{boxShadow:'inset 0 0 0 3px #ff4d3d, 0 0 80px -20px #ff4d3d',duration:.5},S(4,0)+3.2);
+say('#l5',S(4,0)+.3);
+tl.fromTo('#next',{opacity:0,y:20},{opacity:1,y:0,duration:.5,immediateRender:false},TIMING.duration-1.4);
+breath(P[4].start+1.2,DUR,1.04);

@@ -1,0 +1,338 @@
+{
+ "CHAPNAME": {
+  "pt": "A prova de lucro",
+  "en": "Proof of profit",
+  "zh": "利润证明",
+  "es": "La prueba de ganancia"
+ },
+ "L0": {
+  "pt": "O que nenhum painel de <span class=\"hl\"><i></i>GGR</span> faz",
+  "en": "What no <span class=\"hl\"><i></i>GGR</span> panel does",
+  "zh": "任何 <span class=\"hl\"><i></i>GGR</span> 面板都做不到的",
+  "es": "Lo que ningún panel de <span class=\"hl\"><i></i>GGR</span> hace"
+ },
+ "LG1": {
+  "pt": "recebeu a régua",
+  "en": "got the flow",
+  "zh": "收到流程",
+  "es": "recibió el flujo"
+ },
+ "LG2": {
+  "pt": "ficou de fora (sorteado)",
+  "en": "left out (random draw)",
+  "zh": "随机留空对照组",
+  "es": "quedó fuera (sorteado)"
+ },
+ "VB1": {
+  "pt": "recebeu",
+  "en": "got it",
+  "zh": "收到的",
+  "es": "recibió"
+ },
+ "VB2": {
+  "pt": "ficou de fora",
+  "en": "left out",
+  "zh": "未收到的",
+  "es": "quedó fuera"
+ },
+ "DIFF": {
+  "pt": "por jogador · lucro real a mais",
+  "en": "per player · extra real profit",
+  "zh": "每会员 · 多出的真实利润",
+  "es": "por jugador · ganancia real extra"
+ },
+ "MES": {
+  "pt": " / mês",
+  "en": " / month",
+  "zh": " / 月",
+  "es": " / mes"
+ },
+ "R1C": {
+  "pt": "Deu lucro",
+  "en": "Made money",
+  "zh": "赚钱",
+  "es": "Dio ganancia"
+ },
+ "R1T": {
+  "pt": "Régua de reativação",
+  "en": "Reactivation flow",
+  "zh": "召回流程",
+  "es": "Flujo de reactivación"
+ },
+ "R2C": {
+  "pt": "Deu prejuízo · confirmado",
+  "en": "Lost money · confirmed",
+  "zh": "亏钱 · 已确认",
+  "es": "Dio pérdida · confirmado"
+ },
+ "R2T": {
+  "pt": "Bônus diário para todos",
+  "en": "Daily bonus for everyone",
+  "zh": "全员每日彩金",
+  "es": "Bono diario para todos"
+ },
+ "PAUSED": {
+  "pt": "pausada sozinha",
+  "en": "paused itself",
+  "zh": "已自动暂停",
+  "es": "se pausó sola"
+ },
+ "ABCAP": {
+  "pt": "Duas ofertas · quem rende mais recebe mais jogadores",
+  "en": "Two offers · the better one gets more players",
+  "zh": "两个优惠 · 赚得多的分到更多会员",
+  "es": "Dos ofertas · la que rinde más recibe más jugadores"
+ },
+ "OFA": {
+  "pt": "Oferta A",
+  "en": "Offer A",
+  "zh": "优惠 A",
+  "es": "Oferta A"
+ },
+ "OFB": {
+  "pt": "Oferta B",
+  "en": "Offer B",
+  "zh": "优惠 B",
+  "es": "Oferta B"
+ },
+ "L2": {
+  "pt": "Os <span class=\"hl\"><i></i>motores de lucro</span>",
+  "en": "The <span class=\"hl\"><i></i>profit engines</span>",
+  "zh": "<span class=\"hl\"><i></i>利润引擎</span>",
+  "es": "Los <span class=\"hl\"><i></i>motores de ganancia</span>"
+ },
+ "BDCAP": {
+  "pt": "Detector de bônus desperdiçado",
+  "en": "Wasted bonus detector",
+  "zh": "无效彩金检测",
+  "es": "Detector de bono desperdiciado"
+ },
+ "SG1": {
+  "pt": "VIPs semanais",
+  "en": "Weekly VIPs",
+  "zh": "每周 VIP",
+  "es": "VIP semanales"
+ },
+ "SG2": {
+  "pt": "Quem joga só no fim de semana",
+  "en": "Weekend-only players",
+  "zh": "只在周末玩的会员",
+  "es": "Quien juega solo el fin de semana"
+ },
+ "SG3": {
+  "pt": "Novos com até 7 dias",
+  "en": "New players, up to 7 days",
+  "zh": "注册 7 天内的新会员",
+  "es": "Nuevos de hasta 7 días"
+ },
+ "CHG": {
+  "pt": "o bônus muda o depósito",
+  "en": "bonus changes deposits",
+  "zh": "彩金带来充值",
+  "es": "el bono cambia el depósito"
+ },
+ "NOCHG": {
+  "pt": "o bônus não muda nada",
+  "en": "bonus changes nothing",
+  "zh": "彩金毫无作用",
+  "es": "el bono no cambia nada"
+ },
+ "CUTST": {
+  "pt": "corta aqui",
+  "en": "cut here",
+  "zh": "在这里砍掉",
+  "es": "corta aquí"
+ },
+ "OF1C": {
+  "pt": "Bônus em dinheiro",
+  "en": "Cash bonus",
+  "zh": "现金彩金",
+  "es": "Bono en efectivo"
+ },
+ "OF1T": {
+  "pt": "custo real",
+  "en": "real cost",
+  "zh": "真实成本",
+  "es": "costo real"
+ },
+ "OF1D": {
+  "pt": "sai do caixa inteiro",
+  "en": "comes fully out of your cash",
+  "zh": "全部从现金里出",
+  "es": "sale entero de la caja"
+ },
+ "OF2C": {
+  "pt": "Rodadas grátis",
+  "en": "Free spins",
+  "zh": "免费旋转",
+  "es": "Giros gratis"
+ },
+ "OF2T": {
+  "pt": "custo real · mesmo valor para o jogador",
+  "en": "real cost · same value to the player",
+  "zh": "真实成本 · 对会员价值相同",
+  "es": "costo real · mismo valor para el jugador"
+ },
+ "OF2D": {
+  "pt": "mais barato neste grupo",
+  "en": "cheaper for this group",
+  "zh": "对这个人群更便宜",
+  "es": "más barato en este grupo"
+ },
+ "ORD": {
+  "pt": "ordem enviada para a sua plataforma conceder",
+  "en": "order sent to your platform to grant",
+  "zh": "指令已发给你的平台发放",
+  "es": "orden enviada a tu plataforma para otorgar"
+ },
+ "RDCAP": {
+  "pt": "Radar de saque · próximas 24 h",
+  "en": "Withdrawal radar · next 24 h",
+  "zh": "提现雷达 · 未来 24 小时",
+  "es": "Radar de retiros · próximas 24 h"
+ },
+ "CH2": {
+  "pt": "Carteira",
+  "en": "E-wallet",
+  "zh": "电子钱包",
+  "es": "Billetera"
+ },
+ "OK24": {
+  "pt": "saldo cobre",
+  "en": "balance covers it",
+  "zh": "余额够用",
+  "es": "el saldo alcanza"
+ },
+ "ALERT": {
+  "pt": "acaba em ~6 h · recarregue",
+  "en": "runs out in ~6 h · top up",
+  "zh": "约 6 小时后用完 · 请充值",
+  "es": "se agota en ~6 h · recarga"
+ },
+ "BALL": {
+  "pt": "saldo do canal",
+  "en": "channel balance",
+  "zh": "通道余额",
+  "es": "saldo del canal"
+ },
+ "FCL": {
+  "pt": "saques previstos",
+  "en": "forecast withdrawals",
+  "zh": "预计提现",
+  "es": "retiros previstos"
+ },
+ "SHIELD": {
+  "pt": "Só avisa · nenhum saque é segurado",
+  "en": "Alerts only · no withdrawal is held",
+  "zh": "只提醒 · 不扣留任何提现",
+  "es": "Solo avisa · ningún retiro se retiene"
+ },
+ "GLA": {
+  "pt": "Mais fatura",
+  "en": "Highest revenue",
+  "zh": "流水最高",
+  "es": "Más factura"
+ },
+ "GLB": {
+  "pt": "Mais deixa lucro real",
+  "en": "Most real profit",
+  "zh": "真实利润最高",
+  "es": "Más ganancia real"
+ },
+ "G1": {
+  "pt": "Slot do Dragão",
+  "en": "Dragon Slot",
+  "zh": "龙之老虎机",
+  "es": "Slot del Dragón"
+ },
+ "G2": {
+  "pt": "Crash Turbo",
+  "en": "Crash Turbo",
+  "zh": "极速 Crash",
+  "es": "Crash Turbo"
+ },
+ "G3": {
+  "pt": "Roleta ao vivo",
+  "en": "Live roulette",
+  "zh": "真人轮盘",
+  "es": "Ruleta en vivo"
+ },
+ "G4": {
+  "pt": "Mines Original",
+  "en": "Mines Original",
+  "zh": "原创扫雷",
+  "es": "Mines Original"
+ },
+ "ORIG": {
+  "pt": "Jogo original CAIYUAN · sem royalty",
+  "en": "CAIYUAN original game · no royalty",
+  "zh": "CAIYUAN 原创游戏 · 无分成",
+  "es": "Juego original CAIYUAN · sin royalty"
+ },
+ "RTP": {
+  "pt": "preferência só no empate · nunca com RTP menor",
+  "en": "preferred only on a tie · never a lower RTP",
+  "zh": "只在打平时优先 · 绝不降低 RTP",
+  "es": "preferencia solo en empate · nunca con RTP menor"
+ },
+ "L6": {
+  "pt": "A <span class=\"hl\"><i></i>fila de dinheiro</span>",
+  "en": "The <span class=\"hl\"><i></i>money queue</span>",
+  "zh": "<span class=\"hl\"><i></i>赚钱队列</span>",
+  "es": "La <span class=\"hl\"><i></i>fila de dinero</span>"
+ },
+ "Q1": {
+  "pt": "Reativar 312 jogadores esfriando",
+  "en": "Reactivate 312 cooling players",
+  "zh": "召回 312 个降温会员",
+  "es": "Reactivar 312 jugadores enfriándose"
+ },
+ "Q2": {
+  "pt": "Trocar bônus por rodadas no grupo VIP",
+  "en": "Swap bonus for spins in the VIP group",
+  "zh": "VIP 组把彩金换成免费旋转",
+  "es": "Cambiar bono por giros en el grupo VIP"
+ },
+ "Q3": {
+  "pt": "Cortar bônus de fim de semana",
+  "en": "Cut the weekend bonus",
+  "zh": "砍掉周末彩金",
+  "es": "Cortar el bono de fin de semana"
+ },
+ "APROVAR": {
+  "pt": "Aprovar",
+  "en": "Approve",
+  "zh": "批准",
+  "es": "Aprobar"
+ },
+ "APROVADO": {
+  "pt": "Aprovado",
+  "en": "Approved",
+  "zh": "已批准",
+  "es": "Aprobado"
+ },
+ "APROVADO2": {
+  "pt": "Aprovado. Executando a ação 1.",
+  "en": "Approved. Running action 1.",
+  "zh": "已批准,正在执行第 1 项。",
+  "es": "Aprobado. Ejecutando la acción 1."
+ },
+ "REP": {
+  "pt": "📊 Relatório de hoje<br>1. Reativar 312 jogadores · +R$ 9.800<br>2. Rodadas no grupo VIP · +R$ 6.200<br>3. Cortar bônus de fim de semana · +R$ 3.100<br><br>Responda 1, 2 ou 3 para aprovar.",
+  "en": "📊 Today's report<br>1. Reactivate 312 players · +$9,800<br>2. Spins for the VIP group · +$6,200<br>3. Cut the weekend bonus · +$3,100<br><br>Reply 1, 2 or 3 to approve.",
+  "zh": "📊 今日报告<br>1. 召回 312 个会员 · +$9,800<br>2. VIP 组换免费旋转 · +$6,200<br>3. 砍掉周末彩金 · +$3,100<br><br>回复 1、2 或 3 即可批准。",
+  "es": "📊 Informe de hoy<br>1. Reactivar 312 jugadores · +US$ 9.800<br>2. Giros para el grupo VIP · +US$ 6.200<br>3. Cortar bono de fin de semana · +US$ 3.100<br><br>Responde 1, 2 o 3 para aprobar."
+ },
+ "LANGCAP": {
+  "pt": "Relatório diário no Telegram ou WhatsApp",
+  "en": "Daily report on Telegram or WhatsApp",
+  "zh": "每日报告 · Telegram 或 WhatsApp",
+  "es": "Informe diario en Telegram o WhatsApp"
+ },
+ "PROX": {
+  "pt": "A seguir · Como você começa",
+  "en": "Next · How you start",
+  "zh": "下一章 · 如何开始",
+  "es": "A continuación · Cómo empiezas"
+ }
+}

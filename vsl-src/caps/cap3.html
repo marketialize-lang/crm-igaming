@@ -1,0 +1,172 @@
+<!--STYLE-->
+.dots{position:absolute;display:grid;grid-template-columns:repeat(16,44px);gap:16px}
+.dots i{width:44px;height:44px;border-radius:50%;background:var(--sig);opacity:0}
+.legend{position:absolute;display:flex;gap:34px;font-size:30px;font-weight:600;white-space:nowrap;opacity:0}
+.legend span:before{content:"";display:inline-block;width:22px;height:22px;border-radius:50%;margin-right:12px;vertical-align:-3px;background:var(--sig)}
+.legend span.g:before{background:#3a3a3a}
+.vbar{position:absolute;bottom:0;width:190px;border-radius:22px 22px 8px 8px;transform-origin:bottom;transform:scaleY(0)}
+.vlab{position:absolute;width:300px;text-align:center;font-size:30px;font-weight:600;color:var(--mut);white-space:nowrap}
+.vval{position:absolute;width:300px;text-align:center;font-size:52px;font-weight:800;letter-spacing:-.03em;opacity:0}
+.res{width:1080px;height:150px;display:flex;align-items:center;justify-content:space-between}
+.res .t{font-size:42px;white-space:nowrap}.res .cap{white-space:nowrap}
+.res .v{font-size:56px;font-weight:800;letter-spacing:-.03em}
+.sw{position:relative;width:110px;height:60px;border-radius:40px;background:var(--ok);flex:none}
+.sw i{position:absolute;top:7px;left:57px;width:46px;height:46px;border-radius:50%;background:#fff}
+.ab{position:absolute;display:flex;width:1080px;height:96px;border-radius:24px;overflow:hidden;opacity:0;font-size:34px;font-weight:800}
+.ab span{display:flex;align-items:center;padding:0 30px;white-space:nowrap;overflow:hidden}
+.seg{width:1400px;height:120px;display:flex;align-items:center;justify-content:space-between}
+.seg .t{font-size:40px}
+.scis{position:absolute;height:8px;border-radius:8px;background:var(--sig);box-shadow:0 0 30px var(--sig);transform-origin:left;transform:scaleX(0)}
+.offer{width:680px;height:380px;box-sizing:border-box}
+.offer .v{margin-top:22px;font-size:70px;font-weight:800;letter-spacing:-.04em}
+.arrow{position:absolute;font-size:120px;font-weight:800;color:var(--sig);opacity:0}
+.rad{width:1500px;height:150px}
+.rad .t{font-size:40px}
+.rad .track{position:absolute;left:330px;right:480px;top:62px;height:26px;border-radius:26px;background:#222}
+.rad .bal{position:absolute;left:0;top:0;bottom:0;border-radius:26px;background:var(--ok);transform-origin:left;transform:scaleX(0)}
+.rad .fc{position:absolute;top:-14px;width:6px;height:54px;border-radius:4px;background:#fff;opacity:0}
+.rad .r{position:absolute;right:34px;top:50%;transform:translateY(-50%);font-size:30px;font-weight:700;text-align:right;white-space:nowrap}
+.gl{position:absolute;width:620px}
+.gl h5{margin:0 0 22px;font-size:30px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);white-space:nowrap}
+.gi{position:absolute;left:0;width:620px;height:100px;display:flex;align-items:center;justify-content:space-between;padding:0 28px;box-sizing:border-box;border-radius:20px;background:#131313;box-shadow:inset 0 0 0 1px rgba(255,255,255,.1);font-size:34px;font-weight:700;opacity:0}
+.gi b{font-weight:800}
+.q{width:1300px;height:118px;display:flex;align-items:center;gap:30px}
+.q .rk{flex:none;width:64px;height:64px;border-radius:50%;display:grid;place-items:center;background:#222;font-size:32px;font-weight:800}
+.q .t{flex:1;font-size:36px}
+.q .v{font-size:44px;font-weight:800;color:var(--ok);white-space:nowrap}
+.btn{position:absolute;padding:26px 50px;border-radius:999px;background:var(--sig);font-size:44px;font-weight:800;white-space:nowrap;opacity:0;box-shadow:0 20px 60px -20px var(--sig)}
+.cursor{position:absolute;width:0;height:0;border-left:26px solid transparent;border-right:26px solid transparent;border-bottom:60px solid #fff;transform:rotate(-30deg);opacity:0;filter:drop-shadow(0 6px 10px #0008)}
+.phone{position:absolute;width:560px;height:880px;border-radius:70px;background:#0e1621;box-shadow:inset 0 0 0 3px #2a2f38,0 60px 120px -40px rgba(0,0,0,.8);opacity:0}
+.phone:before{content:"";position:absolute;left:50%;top:22px;width:150px;height:34px;margin-left:-75px;border-radius:20px;background:#000}
+.phone .hd{position:absolute;left:0;right:0;top:80px;padding:0 40px;font-size:30px;font-weight:700;color:#cfe3ff}
+.msg{position:absolute;left:30px;right:80px;padding:24px 28px;border-radius:26px 26px 26px 8px;background:#182533;font-size:29px;font-weight:600;line-height:1.35;opacity:0}
+.msg.me{left:auto;right:30px;width:auto;padding:20px 34px;border-radius:26px 26px 8px 26px;background:#2b5278;font-size:40px;font-weight:800}
+<!--WORLD-->
+    <!-- Z0 · grupo de controle -->
+    <div class="line" id="l0" style="left:150px;top:110px;width:1700px;font-size:72px">{{L0}}</div>
+    <div class="dots" id="dots" style="left:150px;top:300px"></div>
+    <div class="legend" id="lg" style="left:150px;top:560px"><span>{{LG1}}</span><span class="g">{{LG2}}</span></div>
+    <div class="abs" id="bars" style="left:1240px;top:300px;width:620px;height:480px">
+      <div class="vbar" id="vb1" style="left:30px;height:380px;background:var(--sig)"></div>
+      <div class="vbar" id="vb2" style="left:350px;height:280px;background:#3a3a3a"></div>
+      <div class="vval" id="vv1" style="left:-25px;top:-90px" data-m="42"></div>
+      <div class="vval" id="vv2" style="left:295px;top:10px" data-m="31"></div>
+    </div>
+    <div class="vlab" style="left:1215px;top:800px" id="vl1">{{VB1}}</div>
+    <div class="vlab" style="left:1535px;top:800px" id="vl2">{{VB2}}</div>
+    <div class="pill" id="diff" style="left:150px;top:700px;font-size:46px"><span data-m="11" data-plus></span> {{DIFF}}</div>
+    <!-- Z1 · resultado de cada régua -->
+    <div class="tile res" id="r1" style="left:2820px;top:180px"><div><div class="cap">{{R1C}}</div><div class="t">{{R1T}}</div></div><div class="v ok num" data-m="18400" data-plus data-s="{{MES}}"></div></div>
+    <div class="tile res" id="r2" style="left:2820px;top:370px"><div><div class="cap">{{R2C}}</div><div class="t">{{R2T}}</div></div><div style="display:flex;align-items:center;gap:30px"><div class="v bad num" data-m="-3100" data-s="{{MES}}"></div><div class="sw" id="sw"><i id="swk"></i></div></div></div>
+    <div class="stamp" id="paused" style="left:3560px;top:520px">{{PAUSED}}</div>
+    <div class="cap abs o0" id="abcap" style="left:2820px;top:640px">{{ABCAP}}</div>
+    <div class="ab" id="ab" style="left:2820px;top:700px"><span id="abA" style="width:50%;background:#2a2a2a">{{OFA}}</span><span id="abB" style="width:50%;background:var(--sig)">{{OFB}}</span></div>
+    <!-- Z2 · detector de bônus desperdiçado -->
+    <div class="line" id="l2" style="left:4660px;top:110px;width:1700px;font-size:90px">{{L2}}</div>
+    <div class="cap abs o0" id="bdcap" style="left:4660px;top:300px">{{BDCAP}}</div>
+    <div class="tile seg" id="s1" style="left:4660px;top:360px"><div class="t">{{SG1}}</div><span class="tag t-ok">{{CHG}}</span></div>
+    <div class="tile seg" id="s2" style="left:4660px;top:500px"><div class="t">{{SG2}}</div><span class="tag t-bad">{{NOCHG}}</span></div>
+    <div class="tile seg" id="s3" style="left:4660px;top:640px"><div class="t">{{SG3}}</div><span class="tag t-ok">{{CHG}}</span></div>
+    <div class="scis" id="scis" style="left:4620px;top:556px;width:1480px"></div>
+    <div class="stamp" id="cutst" style="left:5800px;top:780px">{{CUTST}}</div>
+    <!-- Z3 · rodadas grátis x bônus em dinheiro -->
+    <div class="tile offer" id="of1" style="left:7020px;top:200px"><div class="cap">{{OF1C}}</div><div class="t">{{OF1T}}</div><div class="v num" data-m="20"></div><div class="d">{{OF1D}}</div></div>
+    <div class="tile offer" id="of2" style="left:7900px;top:200px;box-shadow:inset 0 0 0 3px var(--ok)"><div class="cap">{{OF2C}}</div><div class="t">{{OF2T}}</div><div class="v ok num" data-m="8"></div><div class="d">{{OF2D}}</div></div>
+    <div class="arrow" id="arr" style="left:7712px;top:330px;font-size:90px">→</div>
+    <div class="pill" id="ord" style="left:7100px;top:680px;background:#141414;box-shadow:inset 0 0 0 3px var(--ok);font-size:44px">✓ {{ORD}}</div>
+    <!-- Z4 · radar de saque -->
+    <div class="cap abs o0" id="rdcap" style="left:9510px;top:130px">{{RDCAP}}</div>
+    <div class="tile rad" id="c1" style="left:9510px;top:200px"><div class="t">PIX</div><div class="track"><div class="bal" id="b1"></div><div class="fc" id="f1" style="left:62%"></div></div><div class="r ok">{{OK24}}</div></div>
+    <div class="tile rad" id="c2" style="left:9510px;top:380px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.1)"><div class="t">{{CH2}}</div><div class="track"><div class="bal" id="b2" style="background:var(--sig)"></div><div class="fc" id="f2" style="left:92%"></div></div><div class="r bad" id="r2t">{{ALERT}}</div></div>
+    <div class="tile rad" id="c3" style="left:9510px;top:560px"><div class="t">USDT</div><div class="track"><div class="bal" id="b3"></div><div class="fc" id="f3" style="left:40%"></div></div><div class="r ok">{{OK24}}</div></div>
+    <div class="legend" id="rdl" style="left:9510px;top:740px"><span style="color:var(--mut)">{{BALL}}</span><span class="g" style="color:var(--mut)">▮ {{FCL}}</span></div>
+    <div class="pill" id="shield" style="left:9510px;top:820px;background:#141414;box-shadow:inset 0 0 0 3px var(--gold);color:var(--gold);font-size:44px">🛡 {{SHIELD}}</div>
+    <!-- Z5 · lucro por jogo -->
+    <div class="gl" id="gla" style="left:11880px;top:170px"><h5>{{GLA}}</h5></div>
+    <div class="gl" id="glb" style="left:12640px;top:170px"><h5>{{GLB}}</h5></div>
+    <div class="gi" id="ga1" style="left:11880px;top:240px">1 · {{G1}}<b data-m="96000"></b></div>
+    <div class="gi" id="ga2" style="left:11880px;top:356px">2 · {{G2}}<b data-m="71000"></b></div>
+    <div class="gi" id="ga3" style="left:11880px;top:472px">3 · {{G3}}<b data-m="54000"></b></div>
+    <div class="gi" id="gb1" style="left:12640px;top:240px"><span>1 · {{G3}}</span><b class="ok" data-m="21000"></b></div>
+    <div class="gi" id="gb2" style="left:12640px;top:356px"><span>2 · {{G4}}</span><b class="ok" data-m="17000"></b></div>
+    <div class="gi" id="gb3" style="left:12640px;top:472px"><span>3 · {{G1}}</span><b class="ok" data-m="9000"></b></div>
+    <div class="tag t-sig abs o0" id="orig" style="white-space:nowrap;left:12640px;top:600px;font-size:30px;padding:12px 24px">★ {{ORIG}}</div>
+    <div class="tag t-ok abs o0" id="rtp" style="white-space:nowrap;left:12640px;top:670px;font-size:30px;padding:12px 24px">{{RTP}}</div>
+    <!-- Z6 · fila de dinheiro -->
+    <div class="line" id="l6" style="left:14260px;top:100px;width:1700px;font-size:80px">{{L6}}</div>
+    <div class="tile q" id="q1" style="left:14260px;top:260px"><div class="rk" style="background:var(--sig)">1</div><div class="t">{{Q1}}</div><div class="v" data-m="9800" data-plus></div></div>
+    <div class="tile q" id="q2" style="left:14260px;top:398px"><div class="rk">2</div><div class="t">{{Q2}}</div><div class="v" data-m="6200" data-plus></div></div>
+    <div class="tile q" id="q3" style="left:14260px;top:536px"><div class="rk">3</div><div class="t">{{Q3}}</div><div class="v" data-m="3100" data-plus></div></div>
+    <div class="btn" id="apr" style="left:14260px;top:700px">{{APROVAR}}</div>
+    <div class="cursor" id="cur" style="left:14560px;top:760px"></div>
+    <div class="pill" id="aprd" style="left:14260px;top:700px;background:var(--ok);color:#06210f">✓ {{APROVADO}}</div>
+    <!-- Z7 · relatório no celular -->
+    <div class="phone" id="ph" style="left:16860px;top:90px">
+      <div class="hd">CAIYUAN bot · Telegram</div>
+      <div class="msg" id="m1" style="top:150px">{{REP}}</div>
+      <div class="msg me" id="m2" style="top:560px">1</div>
+      <div class="msg" id="m3" style="top:680px;color:var(--ok)">✓ {{APROVADO2}}</div>
+    </div>
+    <div class="abs" id="langs" style="left:17500px;top:300px;opacity:0;white-space:nowrap"><div class="cap">{{LANGCAP}}</div><div style="margin-top:14px;font-size:64px;font-weight:800;letter-spacing:-.02em">PT · EN · 中文</div></div>
+    <div class="abs" id="next" style="left:17500px;top:860px;opacity:0;white-space:nowrap"><div class="cap sig">{{PROX}}</div></div>
+<!--SCRIPT-->
+/* Z0 · grupo de controle */
+camAt(960,520,1.05);
+say('#l0',S(0,0)+.1);
+const D=$('#dots');for(let i=0;i<64;i++){const d=document.createElement('i');D.appendChild(d);}const DI=$$('#dots i');
+tl.to(DI,{opacity:1,duration:.3,stagger:{each:.012,from:'random'}},S(0,1)-.2);
+const OFF=[3,9,14,22,27,35,41,46,53,60];
+tl.to(OFF.map(i=>DI[i]),{background:'#3a3a3a',scale:.85,duration:.35,stagger:.08},S(0,1)+.6);fadeIn('#lg',S(0,1)+1.2);
+tl.to('#vb1',{scaleY:1,duration:.8,ease:'power3.out'},S(0,2)+.4);tl.to('#vb2',{scaleY:1,duration:.8,ease:'power3.out'},S(0,2)+.7);
+fadeIn(['#vv1','#vv2'],S(0,2)+1.1);
+pop('#diff',Math.min(E(0,2)-1.2,S(0,2)+2.6),-2);
+/* Z1 · resultado */
+unsay('#l0',P[1].start-.4);travel(P[1].start,3360,520,1);
+fly('#r1',S(1,0),{x:-150,y:0,rotate:0,scale:1},.6);
+fly('#r2',S(1,1),{x:-150,y:0,rotate:0,scale:1},.6);
+tl.to('#swk',{left:7,duration:.3,ease:'power2.inOut'},S(1,1)+1.4);tl.to('#sw',{background:'#444',duration:.3},S(1,1)+1.4);stampIn('#paused',S(1,1)+1.7,-5);
+fadeIn('#abcap',S(1,2));fly('#ab',S(1,2)+.1,{x:0,y:40,rotate:0,scale:1},.5);
+tl.to('#abA',{width:'22%',duration:1.2,ease:'power3.inOut'},S(1,2)+1.1);tl.to('#abB',{width:'78%',duration:1.2,ease:'power3.inOut'},S(1,2)+1.1);
+/* Z2 · motores e detector */
+travel(P[2].start,5460,520,1);
+say('#l2',S(2,0));
+fadeIn('#bdcap',S(2,1));['#s1','#s2','#s3'].forEach((s,i)=>fly(s,S(2,1)+.2+i*.25,{x:0,y:40,rotate:0,scale:1},.5));
+tl.to('#scis',{scaleX:1,duration:.5,ease:'power3.in'},S(2,1)+Math.max(1.6,(E(2,1)-S(2,1))*.6));tl.to('#s2',{opacity:.35,x:40,duration:.4},S(2,1)+Math.max(2.1,(E(2,1)-S(2,1))*.6+.5));
+stampIn('#cutst',S(2,1)+Math.max(2.2,(E(2,1)-S(2,1))*.6+.6),-4);
+/* Z3 · rodadas grátis */
+travel(P[3].start,7800,520,1);
+fly('#of1',S(3,0)+.1,{x:-140,y:0,rotate:0,scale:1},.6);
+fly('#of2',S(3,0)+.9,{x:140,y:0,rotate:0,scale:1},.6);
+tl.fromTo('#arr',{opacity:0,x:-40},{opacity:1,x:0,duration:.4,immediateRender:false},S(3,0)+1.5);
+pop('#ord',S(3,0)+(E(3,0)-S(3,0))*.65);
+/* Z4 · radar de saque */
+travel(P[4].start,10160,540,1);
+fadeIn('#rdcap',S(4,0));
+[['#c1','#b1',.8],['#c2','#b2',.3],['#c3','#b3',.7]].forEach(([c,b,v],i)=>{fly(c,S(4,0)+.1+i*.2,{x:-120,y:0,rotate:0,scale:1},.5);tl.to(b,{scaleX:v,duration:.8,ease:'power3.out'},S(4,0)+.5+i*.2);});
+tl.to(['#f1','#f2','#f3'],{opacity:1,duration:.3,stagger:.15},S(4,0)+1.6);fadeIn('#rdl',S(4,0)+1.8);
+tl.to('#c2',{boxShadow:'inset 0 0 0 3px #ff4d3d, 0 0 80px -20px #ff4d3d',duration:.4,yoyo:true,repeat:3},S(4,0)+(E(4,0)-S(4,0))*.6);
+pop('#shield',S(4,1)+.2);
+/* Z5 · lucro por jogo */
+travel(P[5].start,12560,520,1);
+fadeIn(['#gla','#glb'],S(5,0));
+['#ga1','#ga2','#ga3'].forEach((g,i)=>fly(g,S(5,0)+.2+i*.15,{x:-80,y:0,rotate:0,scale:1},.45));
+['#gb1','#gb2','#gb3'].forEach((g,i)=>fly(g,S(5,0)+1.4+i*.2,{x:80,y:0,rotate:0,scale:1},.45));
+tl.to('#gb2',{boxShadow:'inset 0 0 0 3px #ff6a00',duration:.4},S(5,1)+.3);
+fadeIn('#orig',S(5,1)+.6);fadeIn('#rtp',S(5,1)+(E(5,1)-S(5,1))*.7);
+/* Z6 · fila de dinheiro */
+travel(P[6].start,15160,520,1);
+say('#l6',S(6,0));
+['#q1','#q2','#q3'].forEach((q,i)=>fly(q,S(6,0)+.6+i*.3,{x:0,y:50,rotate:0,scale:1},.5));
+fadeIn('#apr',S(6,1)-.2,.3);
+tl.fromTo('#cur',{opacity:0,x:260,y:160},{opacity:1,x:0,y:0,duration:.6,ease:'power3.out',immediateRender:false},S(6,1)-.1);
+tl.to('#apr',{scale:.92,duration:.1,yoyo:true,repeat:1},S(6,1)+.55);tl.to('#apr',{opacity:0,duration:.15},S(6,1)+.75);pop('#aprd',S(6,1)+.75);
+tl.to('#cur',{opacity:0,duration:.3},S(6,1)+1.3);
+/* Z7 · celular */
+unsay('#l6',P[7].start-.4);travel(P[7].start,17460,520,1);
+fly('#ph',S(7,0),{x:0,y:100,rotate:-3,scale:.95},.7);
+tl.fromTo('#m1',{opacity:0,y:30},{opacity:1,y:0,duration:.45,ease:'power3.out',immediateRender:false},S(7,1)+.2);
+fadeIn('#langs',S(7,1)+(E(7,1)-S(7,1))*.5);
+tl.fromTo('#m2',{opacity:0,scale:.6},{opacity:1,scale:1,duration:.35,ease:'back.out(2)',immediateRender:false},S(7,2)+.2);
+tl.fromTo('#m3',{opacity:0,y:20},{opacity:1,y:0,duration:.4,immediateRender:false},S(7,2)+(E(7,2)-S(7,2))*.6);
+tl.fromTo('#next',{opacity:0,y:20},{opacity:1,y:0,duration:.5,immediateRender:false},TIMING.duration-1.6);
+breath(S(7,2),DUR,1.04);

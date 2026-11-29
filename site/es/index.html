@@ -677,6 +677,127 @@ document.addEventListener('visibilitychange', function () { if (document.hidden)
 @media (max-width:900px){.cf{height:auto}.cf-pin{position:static;height:auto;grid-template-columns:1fr}.cf-row{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.cf{height:auto}.cf-pin{position:static;height:auto}.cf-row{opacity:1;transform:none;transition:none}.cf-bar s{transition:none}}
 </style>
+<!-- VSL:INICIO -->
+<style>
+.vsl{background:#080808;color:#fff;padding:clamp(56px,8vw,110px) 20px clamp(48px,6vw,90px);font-family:"Inter Tight",system-ui,sans-serif}
+.vsl-in{max-width:1180px;margin:0 auto}
+.vsl-eye{margin:0 0 14px;font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#ff6a00}
+.vsl h2{margin:0 0 28px;max-width:900px;font-size:clamp(28px,3.6vw,48px);font-weight:800;letter-spacing:-.035em;line-height:1.05}
+.vsl-frame{position:relative;border-radius:clamp(14px,2vw,26px);overflow:hidden;background:#000;box-shadow:0 0 0 1px rgba(255,255,255,.1),0 50px 120px -50px rgba(255,106,0,.55)}
+.vsl-screen{position:relative;aspect-ratio:16/9}
+.vsl-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0;opacity:0;transition:opacity .25s}
+.vsl-frame iframe.on{opacity:1}
+.vsl-play{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;border:0;background:radial-gradient(60% 60% at 50% 50%,rgba(0,0,0,.25),rgba(0,0,0,.65));color:#fff;font:inherit;cursor:pointer;z-index:2}
+.vsl-play b{display:grid;place-items:center;width:clamp(70px,9vw,110px);height:clamp(70px,9vw,110px);border-radius:50%;background:#ff6a00;box-shadow:0 0 0 0 rgba(255,106,0,.6);animation:vslp 2s infinite}
+.vsl-play b:before{content:"";margin-left:8%;border-left:clamp(22px,2.8vw,34px) solid #fff;border-top:clamp(14px,1.7vw,21px) solid transparent;border-bottom:clamp(14px,1.7vw,21px) solid transparent}
+.vsl-play span{font-size:clamp(15px,1.6vw,20px);font-weight:700;letter-spacing:-.01em;padding:8px 16px;border-radius:999px;background:rgba(0,0,0,.55)}
+@keyframes vslp{70%{box-shadow:0 0 0 26px rgba(255,106,0,0)}100%{box-shadow:0 0 0 0 rgba(255,106,0,0)}}
+.vsl-frame.playing .vsl-play,.vsl-frame.paused .vsl-play{display:none}
+.vsl-tap{position:absolute;inset:0;z-index:1;cursor:pointer}
+.vsl-bar{position:absolute;left:0;right:0;bottom:0;z-index:3;display:flex;align-items:center;gap:12px;height:56px;padding:0 14px;background:linear-gradient(transparent,rgba(0,0,0,.85));opacity:0;transition:opacity .25s}
+.vsl-frame.playing .vsl-bar,.vsl-frame.paused .vsl-bar,.vsl-frame:hover .vsl-bar{opacity:1}
+.vsl-bar button{flex:none;height:34px;min-width:34px;padding:0 10px;border:0;border-radius:10px;background:rgba(255,255,255,.12);color:#fff;font:600 13px/1 "Inter Tight",system-ui,sans-serif;cursor:pointer}
+.vsl-bar button[aria-pressed=true]{background:#ff6a00}
+.vsl-segs{flex:1;display:flex;gap:4px;height:34px;align-items:center}
+.vsl-seg{position:relative;height:6px;border-radius:6px;background:rgba(255,255,255,.22);cursor:pointer}
+.vsl-seg i{position:absolute;left:0;top:0;bottom:0;width:0;border-radius:6px;background:#ff6a00}
+.vsl-seg:hover{height:10px}
+.vsl-time{flex:none;font:600 13px/1 "Inter Tight",system-ui,sans-serif;font-variant-numeric:tabular-nums;color:rgba(255,255,255,.8)}
+.vsl-chaps{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:14px}
+.vsl-chaps button{display:flex;flex-direction:column;align-items:flex-start;gap:4px;padding:14px 16px;border:0;border-radius:14px;background:#141414;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08);color:#fff;font:600 15px/1.25 "Inter Tight",system-ui,sans-serif;text-align:left;cursor:pointer}
+.vsl-chaps button small{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.5)}
+.vsl-chaps button.on{box-shadow:inset 0 0 0 2px #ff6a00}
+.vsl-chaps button.on small{color:#ff6a00}
+.vsl-cta{display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px;margin-top:26px}
+.vsl-cta a{display:inline-flex;align-items:center;gap:10px;padding:16px 26px;border-radius:999px;background:#ff6a00;color:#fff;font-weight:800;font-size:17px;text-decoration:none;letter-spacing:-.01em}
+.vsl-cta a.alt{background:#141414;box-shadow:inset 0 0 0 1px rgba(255,255,255,.18)}
+.vsl-cta p{margin:0;color:rgba(255,255,255,.55);font-size:14px}
+@media (max-width:700px){.vsl-chaps{grid-template-columns:1fr 1fr}.vsl-bar{position:relative;opacity:1;height:46px;gap:8px;padding:0 8px;background:#111}.vsl-time{display:none}}
+.vsl-frame:fullscreen{display:flex;align-items:center;border-radius:0}.vsl-frame:fullscreen .vsl-screen{width:100%;max-height:100vh}.vsl-frame:fullscreen .vsl-bar{position:absolute;background:linear-gradient(transparent,rgba(0,0,0,.85))}
+</style>
+<section class="vsl" id="video" aria-labelledby="vsl-t">
+  <div class="vsl-in">
+    <p class="vsl-eye">Video · 4 capítulos cortos</p>
+    <h2 id="vsl-t">En pocos minutos ves dónde tu casa pierde dinero y cómo CAIYUAN lo recupera.</h2>
+    <div class="vsl-frame" id="vsl-frame">
+      <div class="vsl-screen">
+      <iframe class="on" title="CAIYUAN VSL" allow="autoplay; fullscreen" tabindex="-1"></iframe>
+      <iframe title="CAIYUAN VSL" allow="autoplay; fullscreen" tabindex="-1"></iframe>
+      <div class="vsl-tap"></div>
+      <button class="vsl-play" type="button"><b></b><span class="vsl-lbl"></span></button>
+      </div>
+      <div class="vsl-bar">
+        <button type="button" class="vsl-pp" aria-label="play">▶</button>
+        <div class="vsl-segs"></div>
+        <span class="vsl-time">0:00</span>
+        <button type="button" class="vsl-cc" aria-pressed="true">CC</button>
+        <button type="button" class="vsl-fs" aria-label="fullscreen">⛶</button>
+      </div>
+    </div>
+    <div class="vsl-chaps"></div>
+    <div class="vsl-cta">
+      <a data-contato="whatsapp" href="#contato">Hablar por WhatsApp</a>
+      <a class="alt" data-contato="telegram" href="#contato">Hablar por Telegram</a>
+      <p>Atención directa conmigo · prueba de 7 días</p>
+    </div>
+  </div>
+</section>
+<script>
+(function(){
+  var fr=document.getElementById('vsl-frame');if(!fr)return;
+  var LG={'es-ES':'pt','en':'en','zh-CN':'zh','es':'es'}[document.documentElement.lang]||'pt';
+  var BASE=(LG==='pt'?'':'../')+'vsl/'+LG+'/';
+  var DURS={"pt": [45.099, 64.267, 81.842, 55.157], "en": [51.63, 67.96, 89.31, 59.31], "zh": [43.94, 58.18, 76.59, 50.52], "es": [53.278, 74.963, 93.526, 63.247]};
+  var TIT={pt:['Para onde vai o seu dinheiro','O que o CAIYUAN faz','A prova de lucro','Como você começa'],en:['Where your money goes','What CAIYUAN does','Proof of profit','How you start'],zh:['你的钱去哪儿了','CAIYUAN 能做什么','利润证明','如何开始'],es:['A dónde va tu dinero','Qué hace CAIYUAN','La prueba de ganancia','Cómo empiezas']}[LG];
+  var UI={pt:'Assistir com som · %m min',en:'Watch with sound · %m min',zh:'开声音观看 · %m 分钟',es:'Ver con sonido · %m min'}[LG];
+  var CH={pt:'Capítulo',en:'Chapter',zh:'第',es:'Capítulo'}[LG];
+  var D=DURS[LG],TOT=D.reduce(function(a,b){return a+b},0);
+  var ifr=fr.querySelectorAll('iframe'),show=0,cur=0,sub=true,started=false,loaded=false;
+  var au=new Audio();au.preload='none';
+  var segs=fr.querySelector('.vsl-segs'),chaps=document.querySelector('.vsl-chaps'),pp=fr.querySelector('.vsl-pp'),tm=fr.querySelector('.vsl-time');
+  fr.querySelector('.vsl-lbl').textContent=UI.replace('%m',Math.round(TOT/60));
+  function fmt(s){s=Math.max(0,Math.floor(s));return Math.floor(s/60)+':'+('0'+s%60).slice(-2)}
+  D.forEach(function(d,i){
+    var s=document.createElement('div');s.className='vsl-seg';s.style.flex=d;s.innerHTML='<i></i>';
+    s.addEventListener('click',function(e){var r=s.getBoundingClientRect();go(i,(e.clientX-r.left)/r.width*d,true)});segs.appendChild(s);
+    var b=document.createElement('button');b.type='button';b.innerHTML='<small>'+(LG==='zh'?CH+(i+1)+'章':CH+' '+(i+1))+' · '+fmt(d)+'</small>'+TIT[i];
+    b.addEventListener('click',function(){go(i,0,true);fr.scrollIntoView({behavior:'smooth',block:'center'})});chaps.appendChild(b);
+  });
+  function src(i){return BASE+'cap'+(i+1)+'.html?embed=1'}
+  function op(f){try{return f.contentWindow&&f.contentWindow.OPENER}catch(e){return null}}
+  function ensure(f,i){if(f.dataset.cap!==String(i)){f.dataset.cap=i;f.src=src(i)}}
+  function lazy(){if(loaded)return;loaded=true;ensure(ifr[0],0);var t=setInterval(function(){var o=op(ifr[0]);if(o&&o.ready){clearInterval(t);if(!started)o.seek(2.8)}},150)}
+  if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){if(es[0].isIntersecting){lazy();io.disconnect()}},{rootMargin:'400px'});io.observe(fr)}else lazy();
+  function go(i,t,play){
+    lazy();cur=i;started=true;
+    var target=ifr[show].dataset.cap===String(i)?show:1-show;ensure(ifr[target],i);
+    if(target!==show){var w=setInterval(function(){var o=op(ifr[target]);if(o&&o.ready){clearInterval(w);o.setSub(sub);o.seek(au.currentTime||0);ifr[target].classList.add('on');ifr[show].classList.remove('on');show=target}},60)}
+    var u=BASE+'cap'+(i+1)+'.mp3';if(au.getAttribute('src')!==u){au.src=u;au.preload='auto'}
+    var seekTo=function(){try{au.currentTime=t||0}catch(e){}};if(au.readyState>0)seekTo();else au.addEventListener('loadedmetadata',seekTo,{once:true});
+    if(play){var p=au.play();if(p&&p.catch)p.catch(function(){})}
+    mark();
+  }
+  function mark(){[].forEach.call(chaps.children,function(b,i){b.classList.toggle('on',i===cur)})}
+  function toggle(){if(!started){go(0,0,true);return}if(au.paused)au.play();else au.pause()}
+  fr.querySelector('.vsl-play').addEventListener('click',function(){go(0,0,true)});
+  fr.querySelector('.vsl-tap').addEventListener('click',toggle);pp.addEventListener('click',toggle);
+  fr.querySelector('.vsl-cc').addEventListener('click',function(){sub=!sub;this.setAttribute('aria-pressed',sub);[0,1].forEach(function(k){var o=op(ifr[k]);if(o)o.setSub(sub)})});
+  fr.querySelector('.vsl-fs').addEventListener('click',function(){var d=document;if(d.fullscreenElement||d.webkitFullscreenElement){(d.exitFullscreen||d.webkitExitFullscreen).call(d)}else{(fr.requestFullscreen||fr.webkitRequestFullscreen||function(){}).call(fr)}});
+  au.addEventListener('play',function(){fr.classList.add('playing');fr.classList.remove('paused');pp.textContent='❚❚'});
+  au.addEventListener('pause',function(){if(!au.ended){fr.classList.add('paused');fr.classList.remove('playing')}pp.textContent='▶'});
+  au.addEventListener('ended',function(){if(cur<3)go(cur+1,0,true);else{fr.classList.remove('playing','paused');started=false;pp.textContent='▶'}});
+  (function loop(){
+    var o=op(ifr[show]);if(started&&o&&o.ready&&ifr[show].dataset.cap===String(cur))o.seek(au.currentTime);
+    var done=0;for(var i=0;i<cur;i++)done+=D[i];
+    [].forEach.call(segs.children,function(s,i){s.firstChild.style.width=(i<cur?100:i>cur?0:Math.min(100,(au.currentTime/D[i])*100))+'%'});
+    if(started)tm.textContent=fmt(done+au.currentTime)+' / '+fmt(TOT);
+    if(started&&cur<3&&au.currentTime>D[cur]*.5){ensure(ifr[1-show],cur+1)}
+    requestAnimationFrame(loop);
+  })();
+  mark();
+})();
+</script>
+<!-- VSL:FIM -->
 <section class="cf" id="como-funciona" aria-labelledby="cf-t">
   <div class="cf-pin">
     <div>

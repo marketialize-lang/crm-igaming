@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>CAIYUAN 财源 · VSL 04</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/engine.css">
+<style>
+.lic{width:820px;height:480px}
+.lic ul{list-style:none;margin:26px 0 0;padding:0}
+.lic li{display:flex;align-items:center;gap:20px;margin:0 0 22px;font-size:44px;font-weight:700;opacity:0}
+.lic li b{flex:none;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:rgba(91,227,166,.16);color:var(--ok);font-size:30px}
+.srv{position:absolute;width:640px;height:480px;border-radius:34px;box-shadow:inset 0 0 0 3px rgba(255,106,0,.6);opacity:0}
+.srv .cap{position:absolute;left:36px;top:30px}
+.db{position:absolute;left:220px;top:120px;width:200px;height:240px}
+.db i{position:absolute;left:0;width:200px;height:70px;border-radius:50%;background:#1d1d1d;box-shadow:inset 0 0 0 3px var(--sig)}
+.db span{position:absolute;left:0;top:35px;width:200px;height:170px;background:#1d1d1d;box-shadow:inset 3px 0 0 var(--sig),inset -3px 0 0 var(--sig)}
+.lock{position:absolute;left:36px;bottom:30px;font-size:34px;font-weight:700;color:var(--ok);white-space:nowrap}
+.ext{position:absolute;padding:28px 34px;border-radius:26px;background:#141414;box-shadow:inset 0 0 0 2px rgba(255,255,255,.12);font-size:34px;font-weight:700;color:var(--mut);white-space:nowrap;opacity:0}
+.term{width:900px;height:380px;background:#0b0b0b;font-family:ui-monospace,Menlo,Consolas,monospace}
+.term .ln{font-size:30px;font-weight:600;color:#9fe6bf;margin-top:10px;opacity:0;white-space:nowrap}
+.prog{position:absolute;left:52px;right:52px;bottom:52px;height:22px;border-radius:22px;background:#222;overflow:hidden}
+.prog b{position:absolute;left:0;top:0;bottom:0;width:100%;background:var(--ok);transform-origin:left;transform:scaleX(0)}
+.clock{position:absolute;font-size:120px;font-weight:800;letter-spacing:-.05em;white-space:nowrap;opacity:0}
+.json{width:900px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:30px;line-height:1.5;color:#d8d8d8;white-space:pre}
+.json .k{color:var(--gold)}.json .s{color:var(--ok)}
+.house{width:540px;height:250px}
+.house .t{font-size:44px}
+.house .d{margin-top:16px;display:flex;gap:12px;flex-wrap:wrap}
+.lng{position:absolute;white-space:nowrap;padding:34px 54px;border-radius:30px;background:#141414;box-shadow:inset 0 0 0 2px rgba(255,255,255,.12);font-size:72px;font-weight:800;letter-spacing:-.02em;opacity:0}
+.thumb{position:absolute;width:400px;height:226px;border-radius:24px;background:linear-gradient(150deg,#1d1d1d,#0f0f0f);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12);opacity:0}
+.thumb:before{content:"";position:absolute;left:50%;top:50%;margin:-34px 0 0 -24px;border-left:58px solid var(--sig);border-top:34px solid transparent;border-bottom:34px solid transparent}
+.thumb span{position:absolute;left:22px;bottom:16px;font-size:26px;font-weight:700;color:var(--mut)}
+.sup{position:absolute;display:flex;align-items:center;gap:24px;padding:28px 40px;border-radius:999px;background:#141414;box-shadow:inset 0 0 0 2px rgba(255,255,255,.14);font-size:46px;font-weight:800;white-space:nowrap;opacity:0}
+.sup i{width:30px;height:30px;border-radius:50%}
+.seven{position:absolute;font-size:420px;font-weight:800;letter-spacing:-.07em;line-height:.8;color:var(--sig);opacity:0}
+.doc{width:760px;height:620px}
+.doc .row{display:flex;align-items:center;justify-content:space-between;margin-top:26px;padding:26px 30px;border-radius:20px;background:#1a1a1a;font-size:36px;font-weight:700;opacity:0}
+.doc .row span{font-size:30px;color:var(--sig)}
+.cta{position:absolute;display:flex;align-items:center;gap:26px;padding:40px 70px;border-radius:999px;background:var(--sig);font-size:64px;font-weight:800;letter-spacing:-.02em;white-space:nowrap;opacity:0;box-shadow:0 30px 90px -20px var(--sig)}
+.down{position:absolute;font-size:140px;font-weight:800;color:var(--sig);opacity:0}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" id="filters"><defs></defs></svg>
+<div id="stage">
+  <div id="bg"><div class="orb" id="o1" style="left:300px;top:200px;width:700px;height:700px;background:#ff6a00"></div><div class="orb" id="o2" style="left:1300px;top:700px;width:600px;height:600px;background:#7a2a00"></div><div class="grain"></div></div>
+  <div id="world">
+    <!-- Z0 · é seu -->
+    <div class="line" id="l0" style="left:160px;top:120px;width:1700px;font-size:110px">CAIYUAN 属于<span class="hl"><i></i>你</span>。</div>
+    <div class="tile lic" id="lic" style="left:160px;top:330px"><div class="cap">授权</div><ul><li><b>✓</b>完整源代码</li><li><b>✓</b>永久授权</li><li><b>✓</b>无月费</li><li><b>✓</b>装在你自己的服务器</li></ul></div>
+    <div class="srv" id="srv" style="left:1120px;top:330px"><div class="cap">你的服务器</div><div class="db"><span></span><i style="top:0"></i><i style="top:170px"></i></div><div class="lock">🔒 会员数据留在你手里</div></div>
+    <div class="ext" id="ext" style="left:1180px;top:835px">✕ 第三方服务器</div>
+    <!-- Z1 · instalação, eventos, várias casas -->
+    <div class="tile term" id="term" style="left:2520px;top:200px"><div class="cap" style="color:#9fe6bf">安装</div>
+      <div class="ln" id="tl1">$ ./install.sh</div><div class="ln" id="tl2">✓ 数据库就绪</div><div class="ln" id="tl3">✓ 面板已上线</div><div class="prog"><b id="pg"></b></div></div>
+    <div class="clock" id="clk" style="left:3520px;top:260px">~30 min</div>
+    <div class="tile json" id="js" style="left:2520px;top:640px">{ <span class="k">"event"</span>: <span class="s">"deposit"</span>, <span class="k">"player_id"</span>: <span class="s">"48213"</span>,
+  <span class="k">"amount"</span>: 200, <span class="k">"currency"</span>: <span class="s">"BRL"</span> }</div>
+    <div class="pill" id="ctr" style="left:3500px;top:700px;background:#141414;box-shadow:inset 0 0 0 3px var(--ok);font-size:40px">✓ 事件协议 + 现成示例</div>
+    <div class="tile house" id="hs1" style="left:2500px;top:250px"><div class="t">巴西站</div><div class="d"><span class="tag t-mut">BRL</span><span class="tag t-mut">UTC−3</span><span class="tag t-mut">PT</span></div></div>
+    <div class="tile house" id="hs2" style="left:3090px;top:250px"><div class="t">菲律宾站</div><div class="d"><span class="tag t-mut">PHP</span><span class="tag t-mut">UTC+8</span><span class="tag t-mut">EN · 中文</span></div></div>
+    <div class="tile house" id="hs3" style="left:3680px;top:250px"><div class="t">墨西哥站</div><div class="d"><span class="tag t-mut">MXN</span><span class="tag t-mut">UTC−6</span><span class="tag t-mut">ES</span></div></div>
+    <div class="pill" id="iso" style="left:2500px;top:560px;background:#141414;box-shadow:inset 0 0 0 3px var(--sig);font-size:40px">一个面板 · 每个站点相互隔离</div>
+    <!-- Z2 · idiomas, tutoriais, suporte -->
+    <div class="lng" id="g1" style="left:4740px;top:170px">PT</div>
+    <div class="lng" id="g2" style="left:5040px;top:170px">EN</div>
+    <div class="lng" id="g3" style="left:5340px;top:170px">中文</div>
+    <div class="lng" id="g4" style="left:5720px;top:170px">ES</div>
+    <div class="thumb" id="v1" style="left:4740px;top:440px"><span>教程 · 看板</span></div>
+    <div class="thumb" id="v2" style="left:5170px;top:440px"><span>教程 · 自动流程</span></div>
+    <div class="thumb" id="v3" style="left:5600px;top:440px"><span>教程 · 真实利润</span></div>
+    <div class="thumb" id="v4" style="left:6030px;top:440px"><span>教程 · 安装</span></div>
+    <div class="sup" id="w1" style="left:4740px;top:760px"><i style="background:#25d366"></i>WhatsApp</div>
+    <div class="sup" id="w2" style="left:5300px;top:760px"><i style="background:#2aabee"></i>Telegram</div>
+    <div class="cap abs o0" id="supcap" style="left:5850px;top:800px">我本人直接支持</div>
+    <!-- Z3 · teste e diagnóstico -->
+    <div class="seven" id="sev" style="left:7020px;top:250px">7</div>
+    <div class="abs o0" id="sevl" style="left:7040px;top:640px;font-size:64px;font-weight:800;letter-spacing:-.03em;white-space:nowrap">天试用</div>
+    <div class="tile doc" id="doc" style="left:7900px;top:200px"><div class="cap">免费诊断</div><div class="t" style="font-size:48px;margin-top:10px">你平台 30 天的数据</div>
+      <div class="row" id="dr1">不起作用的彩金<span>🔎</span></div><div class="row" id="dr2">亏钱的流量来源<span>🔎</span></div><div class="row" id="dr3">没人跟进的降温会员<span>🔎</span></div></div>
+    <!-- Z4 · chamada final -->
+    <div class="line" id="l4" style="left:9660px;top:200px;width:1800px;font-size:96px;text-align:center">你的平台<span class="hl"><i></i>白白漏掉</span>了多少?</div>
+    <div class="abs" style="left:9660px;top:520px;width:1800px;display:flex;justify-content:center"><div class="cta" id="cta" style="position:relative">联系我</div></div>
+    <div class="abs" style="left:9660px;top:740px;width:1800px;display:flex;justify-content:center"><div class="down" id="dn" style="position:relative">↓</div></div>
+    <div class="abs o0" id="brandEnd" style="left:9660px;top:90px;width:1800px;text-align:center;font-size:44px;font-weight:800;letter-spacing:.02em;white-space:nowrap">CAIYUAN <span style="color:var(--sig);font-family:'Noto Sans SC',sans-serif">财源</span></div>
+  </div>
+  <div id="chap"><b>04</b>如何开始</div>
+  
+  <div class="vig"></div>
+  <div id="sub"></div>
+</div>
+<audio id="vo" src="cap4.mp3" preload="auto"></audio>
+<script src="../assets/gsap.min.js"></script>
+<script>const TIMING={"duration": 50.52, "paragraphs": [{"start": 0.3, "sentences": [{"text": "CAIYUAN 是你的。", "start": 0.3, "end": 1.31}, {"text": "你拿到源代码和永久授权,没有月费,装在你自己的服务器上。", "start": 1.61, "end": 6.31}, {"text": "会员数据留在你手里,不经过任何人的服务器。", "start": 6.61, "end": 10.17}]}, {"start": 10.75, "sentences": [{"text": "在一台普通服务器上,安装大约三十分钟。", "start": 10.75, "end": 14.1}, {"text": "平台按照现成的协议和示例发送事件。", "start": 14.4, "end": 17.66}, {"text": "多个站点放在一个面板里,彼此隔离,各有自己的币种、时区和语言。", "start": 17.96, "end": 22.76}]}, {"start": 23.34, "sentences": [{"text": "面板支持葡萄牙语、英语、中文和西班牙语。", "start": 23.34, "end": 26.42}, {"text": "每个功能都有四种语言的视频教程。", "start": 26.72, "end": 29.46}, {"text": "技术支持由我本人直接负责,通过 WhatsApp 和 Telegram。", "start": 29.76, "end": 33.39}]}, {"start": 33.97, "sentences": [{"text": "开始之前,你可以先试用七天。", "start": 33.97, "end": 36.38}, {"text": "拿到你平台三十天的数据后,我会给你一份诊断,告诉你钱从哪里漏掉了。", "start": 36.68, "end": 42.47}]}, {"start": 43.05, "sentences": [{"text": "点击视频下方的按钮,联系我。", "start": 43.05, "end": 45.48}, {"text": "我们一起算一算,你的平台每个月白白丢掉了多少钱。", "start": 45.78, "end": 49.94}]}]},SUB=[["CAIYUAN 是你的。", "你拿到源代码和永久授权,没有月费,装在你自己的服务器上。", "会员数据留在你手里,不经过任何人的服务器。"], ["在一台普通服务器上,安装大约三十分钟。", "平台按照现成的协议和示例发送事件。", "多个站点放在一个面板里,彼此隔离,各有自己的币种、时区和语言。"], ["面板支持葡萄牙语、英语、中文和西班牙语。", "每个功能都有四种语言的视频教程。", "技术支持由我本人直接负责,通过 WhatsApp 和 Telegram。"], ["开始之前,你可以先试用七天。", "拿到你平台三十天的数据后,我会给你一份诊断,告诉你钱从哪里漏掉了。"], ["点击视频下方的按钮,联系我。", "我们一起算一算,你的平台每个月白白丢掉了多少钱。"]],LOC='zh-CN',CUR='$';</script>
+<script src="../assets/engine.js"></script>
+<script>
+/* Z0 */
+camAt(960,540,1.05);
+say('#l0',S(0,0));
+fly('#lic',S(0,1)-.1,{x:-120,y:0,rotate:0,scale:1},.6);
+tl.to('#lic li',{opacity:1,duration:.35,stagger:Math.min(.5,(E(0,1)-S(0,1))/5)},S(0,1)+.3);
+fly('#srv',S(0,1)+(E(0,1)-S(0,1))*.7,{x:120,y:0,rotate:0,scale:1},.6);
+breath(S(0,1),P[1].start-.5,1.03);
+pop('#ext',S(0,2)+(E(0,2)-S(0,2))*.5,-2);tl.to('#ext',{x:-20,duration:.08,yoyo:true,repeat:5},S(0,2)+(E(0,2)-S(0,2))*.5+.5);
+/* Z1 */
+unsay('#l0',P[1].start-.4);travel(P[1].start,3360,540,1);
+fly('#term',S(1,0),{x:0,y:60,rotate:0,scale:1},.6);
+['#tl1','#tl2','#tl3'].forEach((l,i)=>fadeIn(l,S(1,0)+.4+i*.5,.2));
+tl.to('#pg',{scaleX:1,duration:Math.max(1,E(1,0)-S(1,0)-.5),ease:'power1.inOut'},S(1,0)+.4);
+pop('#clk',S(1,0)+.8);
+fly('#js',S(1,1),{x:-160,y:0,rotate:0,scale:1},.6);pop('#ctr',S(1,1)+(E(1,1)-S(1,1))*.6);
+tl.to(['#term','#clk','#js','#ctr'],{opacity:0,duration:.4},S(1,2)-.3);
+['#hs1','#hs2','#hs3'].forEach((h,i)=>fly(h,S(1,2)+.1+i*.25,{x:0,y:60,rotate:0,scale:.95},.55));
+pop('#iso',S(1,2)+(E(1,2)-S(1,2))*.55);
+/* Z2 */
+travel(P[2].start,5640,540,1);
+['#g1','#g2','#g3','#g4'].forEach((g,i)=>{const at=spread(2,0,4,i,.8);pop(g,at);tl.to(g,{background:'#ff6a00',duration:.2},at+.1);tl.to(g,{background:'#141414',duration:.3},at+.6);});
+['#v1','#v2','#v3','#v4'].forEach((v,i)=>fly(v,S(2,1)+.1+i*.15,{x:0,y:50,rotate:0,scale:.95},.5));
+fly('#w1',S(2,2)+.2,{x:0,y:40,rotate:0,scale:1},.5);fly('#w2',S(2,2)+.45,{x:0,y:40,rotate:0,scale:1},.5);fadeIn('#supcap',S(2,2)+.8);
+/* Z3 */
+travel(P[3].start,7960,540,1);
+tl.fromTo('#sev',{opacity:0,scale:2.2},{opacity:1,scale:1,duration:.7,ease:'power4.out',immediateRender:false},S(3,0)+.1);fadeIn('#sevl',S(3,0)+.5);
+fly('#doc',S(3,1),{x:120,y:0,rotate:2,scale:.96},.6);
+['#dr1','#dr2','#dr3'].forEach((r,i)=>tl.fromTo(r,{opacity:0,x:40},{opacity:1,x:0,duration:.4,immediateRender:false},spread(3,1,3,i,.75)+.5));
+/* Z4 */
+travel(P[4].start,10560,520,1);
+fadeIn('#brandEnd',P[4].start+.2);
+pop('#cta',S(4,0)+.2);tl.to('#cta',{scale:1.05,duration:.6,yoyo:true,repeat:9,ease:'sine.inOut'},S(4,0)+.8);
+tl.fromTo('#dn',{opacity:0,y:-30},{opacity:1,y:0,duration:.5,immediateRender:false},S(4,0)+.7);tl.to('#dn',{y:30,duration:.6,yoyo:true,repeat:9,ease:'sine.inOut'},S(4,0)+1.2);
+say('#l4',S(4,1));
+breath(S(4,1),DUR,1.03);
+
+finish();
+</script>
+</body>
+</html>

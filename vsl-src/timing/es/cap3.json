@@ -1,0 +1,135 @@
+{
+ "duration": 93.526,
+ "paragraphs": [
+  {
+   "start": 0.3,
+   "sentences": [
+    {
+     "text": "Ahora la parte que ningún panel de GGR hace.",
+     "start": 0.3,
+     "end": 3.453
+    },
+    {
+     "text": "Cada flujo deja afuera una parte de los jugadores, por sorteo.",
+     "start": 3.753,
+     "end": 7.973
+    },
+    {
+     "text": "CAIYUAN compara a quien lo recibió con quien no y muestra cuánta ganancia real trajo el flujo.",
+     "start": 8.273,
+     "end": 13.625
+    }
+   ]
+  },
+  {
+   "start": 14.205,
+   "sentences": [
+    {
+     "text": "Si dio ganancia, ves el valor.",
+     "start": 14.205,
+     "end": 16.61
+    },
+    {
+     "text": "Si dio pérdida con seguridad estadística, el flujo se pausa solo.",
+     "start": 16.91,
+     "end": 21.49
+    },
+    {
+     "text": "Y entre dos ofertas, la que rinde más empieza a recibir más jugadores.",
+     "start": 21.79,
+     "end": 26.515
+    }
+   ]
+  },
+  {
+   "start": 27.095,
+   "sentences": [
+    {
+     "text": "Encima de eso funcionan los motores de ganancia.",
+     "start": 27.095,
+     "end": 29.998
+    },
+    {
+     "text": "El detector de bono desperdiciado encuentra los grupos donde el bono no cambia nada y lo corta ahí.",
+     "start": 30.298,
+     "end": 36.546
+    }
+   ]
+  },
+  {
+   "start": 37.126,
+   "sentences": [
+    {
+     "text": "Cuando los giros gratis salen más baratos que un bono en dinero, envía la orden para que tu plataforma los otorgue.",
+     "start": 37.126,
+     "end": 44.208
+    }
+   ]
+  },
+  {
+   "start": 44.788,
+   "sentences": [
+    {
+     "text": "El radar de retiros prevé los retiros de cada canal de pago y avisa antes de que se acabe el saldo.",
+     "start": 44.788,
+     "end": 51.719
+    },
+    {
+     "text": "Solo avisa: ningún retiro se retiene.",
+     "start": 52.019,
+     "end": 55.052
+    }
+   ]
+  },
+  {
+   "start": 55.632,
+   "sentences": [
+    {
+     "text": "La ganancia por juego muestra que el juego que más factura no siempre es el que más dinero deja.",
+     "start": 55.632,
+     "end": 60.706
+    },
+    {
+     "text": "Y si usas los juegos originales de CAIYUAN, sin royalty, la recomendación los prefiere en el empate, nunca con un RTP menor.",
+     "start": 61.006,
+     "end": 69.68
+    }
+   ]
+  },
+  {
+   "start": 70.26,
+   "sentences": [
+    {
+     "text": "Todo esto se convierte en una fila de dinero: las acciones ordenadas por valor, cada una diciendo cuánto debe rendir.",
+     "start": 70.26,
+     "end": 78.027
+    },
+    {
+     "text": "Apruebas con un clic.",
+     "start": 78.327,
+     "end": 79.864
+    }
+   ]
+  },
+  {
+   "start": 80.444,
+   "sentences": [
+    {
+     "text": "O desde el celular.",
+     "start": 80.444,
+     "end": 81.95
+    },
+    {
+     "text": "Cada día llega el informe a tu Telegram o WhatsApp, en portugués, inglés o chino, con las mejores acciones.",
+     "start": 82.25,
+     "end": 89.883
+    },
+    {
+     "text": "Respondes un código y queda aprobado.",
+     "start": 90.183,
+     "end": 92.946
+    }
+   ]
+  }
+ ]
+}

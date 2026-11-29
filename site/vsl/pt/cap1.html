@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>CAIYUAN 财源 · VSL 01</title>
+
+<link rel="stylesheet" href="../assets/engine.css">
+<style>
+.bar{position:absolute;width:150px;border-radius:22px;background:linear-gradient(180deg,#2a2a2a,#151515);box-shadow:inset 0 0 0 1px rgba(255,255,255,.1);overflow:hidden}
+.bar b{position:absolute;left:0;right:0;bottom:0;height:100%;background:linear-gradient(180deg,#fff,#cfcfcf);border-radius:22px}
+.lane{position:absolute;left:0;width:1500px;height:150px;border-radius:30px;background:#121212;box-shadow:inset 0 0 0 1px rgba(255,255,255,.1)}
+.lane .lb{position:absolute;left:40px;top:50%;transform:translateY(-50%);font-size:54px;font-weight:800;letter-spacing:-.03em}
+.lane .flow{position:absolute;left:520px;right:40px;top:50%;height:16px;margin-top:-8px;border-radius:16px;overflow:hidden}
+.lane .flow i{position:absolute;top:0;bottom:0;width:60px;border-radius:16px}
+.cut{position:absolute;width:12px;height:240px;background:var(--sig);border-radius:8px;transform:rotate(18deg);opacity:0;box-shadow:0 0 40px var(--sig)}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" id="filters"><defs></defs></svg>
+<div id="stage">
+  <div id="bg"><div class="orb" id="o1" style="left:300px;top:200px;width:700px;height:700px;background:#ff6a00"></div><div class="orb" id="o2" style="left:1300px;top:700px;width:600px;height:600px;background:#7a2a00"></div><div class="grain"></div></div>
+  <div id="world">
+    <div class="abs ghost" id="ghost" style="left:-60px;top:150px;font-size:760px">GGR</div>
+    <div class="card" id="panel" style="left:480px;top:290px;min-width:960px">
+      <div class="cap">GGR do mês<span class="live"><i></i>ao vivo</span></div>
+      <div class="big" id="ggrNum"></div>
+    </div>
+    <div class="line" id="l1" style="left:120px;top:770px;width:1700px">E esse número <span class="hl"><i></i>mente</span> para você.</div>
+    <div class="line" id="l2" style="left:2420px;top:120px;width:1700px;font-size:72px">Uma casa com 1 milhão de GGR</div>
+    <div class="stamp" id="ex" style="left:3560px;top:122px">exemplo</div>
+    <div class="bar" id="bar" style="left:2420px;top:290px;height:640px"><b id="barFill"></b></div>
+    <div class="abs" id="cntBox" style="left:2610px;top:290px"><div class="cap" id="cntCap">GGR do mês</div><div class="big" id="cnt" style="font-size:100px"></div></div>
+    <div class="chip" id="c1" style="left:3360px;top:250px"><span class="n">Royalty dos provedores<small>cada estúdio leva uma fatia</small></span><span class="v" id="v1"></span></div>
+    <div class="chip" id="c2" style="left:3360px;top:386px"><span class="n">Imposto do país<small>cada licença com a sua taxa</small></span><span class="v" id="v2"></span></div>
+    <div class="chip" id="c3" style="left:3360px;top:522px"><span class="n">Taxas de pagamento<small>PIX, carteiras e cartões</small></span><span class="v" id="v3"></span></div>
+    <div class="chip" id="c4" style="left:3360px;top:658px"><span class="n">Bônus<small>parte foi para quem já ia depositar</small></span><span class="v" id="v4"></span></div>
+    <div class="chip" id="c5" style="left:3360px;top:794px"><span class="n">Afiliados e blogueiros<small>até de quem nunca voltou</small></span><span class="v" id="v5"></span></div>
+    <div class="pill" id="q1" style="left:2520px;top:180px">Qual jogador?</div>
+    <div class="pill" id="q2" style="left:3500px;top:240px">Qual país?</div>
+    <div class="pill" id="q3" style="left:2700px;top:760px">Qual jogo?</div>
+    <div class="abs" id="lanes" style="left:4560px;top:330px;width:1500px;height:420px">
+      <div class="lane" id="laneOk" style="top:0"><span class="lb ok">Dá lucro</span><div class="flow" id="flowOk"></div></div>
+      <div class="lane" id="laneBad" style="top:230px"><span class="lb bad">Dá prejuízo</span><div class="flow" id="flowBad"></div></div>
+      <div class="cut" id="cut" style="left:700px;top:-45px"></div>
+    </div>
+    <div class="line" id="l5" style="left:4560px;top:820px;width:1700px;font-size:64px">Corta o lucro. <span class="hl"><i></i>Paga o prejuízo.</span></div>
+    <div class="abs" id="next" style="left:4560px;top:160px;opacity:0"><div class="cap sig">A seguir · O que o CAIYUAN faz</div></div>
+  </div>
+  <div id="chap"><b>01</b>Para onde vai o seu dinheiro</div>
+  <div id="exmark">Valores de exemplo</div>
+  <div class="vig"></div>
+  <div id="sub"></div>
+</div>
+<audio id="vo" src="cap1.mp3" preload="auto"></audio>
+<script src="../assets/gsap.min.js"></script>
+<script>const TIMING={"duration": 45.099, "paragraphs": [{"start": 0.3, "sentences": [{"text": "Todo dono de casa de apostas olha o mesmo número primeiro: o GGR.", "start": 0.3, "end": 4.57}, {"text": "E esse número mente para você.", "start": 4.87, "end": 6.556}]}, {"start": 7.136, "sentences": [{"text": "Pega uma casa com um milhão de GGR no mês.", "start": 7.136, "end": 9.262}, {"text": "Antes de chegar no seu bolso, sai o royalty de cada provedor de jogo.", "start": 9.562, "end": 13.712}, {"text": "Sai o imposto do país.", "start": 14.012, "end": 15.499}, {"text": "Sai a taxa de cada método de pagamento, no depósito e no saque.", "start": 15.799, "end": 19.66}]}, {"start": 20.24, "sentences": [{"text": "Sai o bônus, e uma parte dele foi para quem ia depositar de qualquer jeito.", "start": 20.24, "end": 24.311}, {"text": "Sai a comissão de afiliado e de blogueiro, inclusive de depositante que nunca voltou.", "start": 24.611, "end": 29.49}]}, {"start": 30.07, "sentences": [{"text": "Nesse exemplo, de um milhão sobram quatrocentos e quarenta e cinco mil.", "start": 30.07, "end": 34.27}, {"text": "E o painel de GGR não mostra em qual jogador, em qual país e em qual jogo o resto ficou.", "start": 34.57, "end": 40.197}]}, {"start": 40.777, "sentences": [{"text": "Por isso tanta casa corta o que dá lucro e continua pagando o que dá prejuízo.", "start": 40.777, "end": 44.519}]}]},SUB=[["Todo dono de casa de apostas olha o mesmo número primeiro: o GGR.", "E esse número mente para você."], ["Pega uma casa com um milhão de GGR no mês.", "Antes de chegar no seu bolso, sai o royalty de cada provedor de jogo.", "Sai o imposto do país.", "Sai a taxa de cada método de pagamento, no depósito e no saque."], ["Sai o bônus, e uma parte dele foi para quem ia depositar de qualquer jeito.", "Sai a comissão de afiliado e de blogueiro, inclusive de depositante que nunca voltou."], ["Nesse exemplo, de um milhão sobram quatrocentos e quarenta e cinco mil.", "E o painel de GGR não mostra em qual jogador, em qual país e em qual jogo o resto ficou."], ["Por isso tanta casa corta o que dá lucro e continua pagando o que dá prejuízo."]],LOC='pt-BR',CUR='R$ ';</script>
+<script src="../assets/engine.js"></script>
+<script>
+/* A · o GGR */
+camAt(960,470,1.55);
+fly('#panel',.1,{x:0,y:60,rotate:-2,scale:.92},1);
+tl.fromTo('#ghost',{opacity:0,x:-120},{opacity:1,x:0,duration:2.4,ease:'power2.out'},.2);
+count('#ggrNum',0,1000000,.3,2.2);
+look(S(0,1)-.6,960,560,1,1.4,'power2.inOut');
+say('#l1',S(0,1));
+breath(S(0,1)+.8,P[1].start-.4,1.03);
+/* B · a cascata */
+unsay('#l1',P[1].start-.5);into(P[1].start,2400,540,1.3);settle(P[1].start,3290,540,1);
+say('#l2',S(1,0)+.15);stampIn('#ex',E(1,0)-.2);
+const VALS=[140000,120000,45000,100000,150000];VALS.forEach((v,i)=>tl.set('#v'+(i+1),{textContent:money(-v)},0));
+const CH=[S(1,1)+.9,S(1,2)+.4,S(1,3)+.8,S(2,0)+.3,S(2,1)+.6];
+let left=1000000;tl.set('#cnt',{textContent:money(1000000)},0);
+CH.forEach((at,i)=>{const sel='#c'+(i+1);fly(sel,at,{x:260,y:0,rotate:2,scale:.96},.7);const from=left;left-=VALS[i];const o={v:from},to=left;
+  tl.to(o,{v:to,duration:.8,ease:'power3.out',onUpdate(){$('#cnt').textContent=money(o.v);}},at+.25);
+  tl.to('#barFill',{height:(to/10000)+'%',duration:.8,ease:'power3.out'},at+.25);
+  tl.fromTo('#bar',{x:0},{x:-10,duration:.08,yoyo:true,repeat:3,ease:'none',immediateRender:false},at+.25);
+  look(at,3290,540+i*14,1-i*.012,.8,'power2.out');});
+/* C · sobra e as perguntas */
+unsay('#l2',P[3].start-.3);out('#ex',P[3].start-.3,.25);
+look(P[3].start,2900,440,1.5,1.2,'power2.inOut');
+const RL=Math.min(S(3,0)+2.3,E(3,0)-.3);
+tl.to('#cnt',{color:'#ff6a00',duration:.4},RL);tl.set('#cntCap',{textContent:'Lucro real'},RL);
+tl.fromTo('#cnt',{scale:1},{scale:1.08,duration:.25,yoyo:true,repeat:1,ease:'power2.out',transformOrigin:'0% 50%',immediateRender:false},RL);
+look(S(3,1)-.2,3290,540,.95,1.2,'power2.inOut');
+tl.to(['.chip','#bar'],{opacity:.18,duration:.6},S(3,1));
+['#q1','#q2','#q3'].forEach((q,i)=>{tl.fromTo(q,{opacity:0,scale:.4,rotate:i%2?8:-8},{opacity:1,scale:1,rotate:i%2?3:-3,duration:.55,ease:'back.out(2)',immediateRender:false},S(3,1)+.6+i*.5);tl.to(q,{y:-14,duration:1.4,ease:'sine.inOut',yoyo:true,repeat:3},S(3,1)+1.2+i*.5);});
+/* D · corta o lucro, paga o prejuízo */
+['#q1','#q2','#q3'].forEach(q=>tl.to(q,{opacity:0,scale:.6,duration:.3},P[4].start-.5));
+into(P[4].start,4300,540,1.3);settle(P[4].start,5310,540,1);
+fly('#laneOk',P[4].start+.1,{x:-200,y:0,rotate:0,scale:1},.7);fly('#laneBad',P[4].start+.35,{x:-200,y:0,rotate:0,scale:1},.7);
+const mk=(id,c)=>{const f=$(id);for(let i=0;i<7;i++){const d=document.createElement('i');d.style.background=c;d.style.left=(i*15)+'%';f.appendChild(d);}};mk('#flowOk','#5be3a6');mk('#flowBad','#ff4d3d');
+tl.fromTo('#flowOk i',{xPercent:0},{xPercent:180,duration:1.2,ease:'none',repeat:24,immediateRender:false},P[4].start+.4);
+tl.fromTo('#flowBad i',{xPercent:0},{xPercent:180,duration:1.2,ease:'none',repeat:24,immediateRender:false},P[4].start+.6);
+tl.fromTo('#cut',{opacity:0,y:-200},{opacity:1,y:0,duration:.25,ease:'power4.in',immediateRender:false},S(4,0)+1.6);
+tl.to('#flowOk',{opacity:.12,duration:.3},S(4,0)+1.85);tl.to('#laneOk',{x:-30,rotate:-1.5,duration:.4,ease:'back.out(3)'},S(4,0)+1.85);
+tl.to('#laneBad',{boxShadow:'inset 0 0 0 3px #ff4d3d, 0 0 80px -20px #ff4d3d',duration:.5},S(4,0)+3.2);
+say('#l5',S(4,0)+.3);
+tl.fromTo('#next',{opacity:0,y:20},{opacity:1,y:0,duration:.5,immediateRender:false},TIMING.duration-1.4);
+breath(P[4].start+1.2,DUR,1.04);
+
+finish();
+</script>
+</body>
+</html>

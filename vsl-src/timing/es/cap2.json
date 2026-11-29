@@ -1,0 +1,95 @@
+{
+ "duration": 74.963,
+ "paragraphs": [
+  {
+   "start": 0.3,
+   "sentences": [
+    {
+     "text": "CAIYUAN es un CRM de jugadores que muestra la ganancia real.",
+     "start": 0.3,
+     "end": 4.421
+    },
+    {
+     "text": "De cada jugador, de cada país y de cada juego, ya descontando royalty, comisiones, impuestos, bonos y pagos a afiliados.",
+     "start": 4.721,
+     "end": 14.299
+    }
+   ]
+  },
+  {
+   "start": 14.879,
+   "sentences": [
+    {
+     "text": "Cada depósito entra al instante.",
+     "start": 14.879,
+     "end": 17.363
+    },
+    {
+     "text": "Cada jugador está en una columna, de nuevo registro a congelado, y cambia de columna solo a medida que deposita o desaparece.",
+     "start": 17.663,
+     "end": 26.343
+    }
+   ]
+  },
+  {
+   "start": 26.923,
+   "sentences": [
+    {
+     "text": "Cuando un jugador se enfría, el flujo lo llama de vuelta.",
+     "start": 26.923,
+     "end": 30.904
+    },
+    {
+     "text": "Por el WhatsApp de tu propia BM, por el SMS del proveedor que elijas, por e-mail, push o popup en el sitio.",
+     "start": 31.204,
+     "end": 38.408
+    },
+    {
+     "text": "Cada uno lo recibe en su idioma, con su nombre y su bono.",
+     "start": 38.708,
+     "end": 42.789
+    }
+   ]
+  },
+  {
+   "start": 43.369,
+   "sentences": [
+    {
+     "text": "El flujo verifica antes de cada envío.",
+     "start": 43.369,
+     "end": 46.318
+    },
+    {
+     "text": "Si depositó, se detiene.",
+     "start": 46.618,
+     "end": 48.643
+    },
+    {
+     "text": "No pagas SMS para quien ya volvió.",
+     "start": 48.943,
+     "end": 51.532
+    }
+   ]
+  },
+  {
+   "start": 52.112,
+   "sentences": [
+    {
+     "text": "En el tráfico, CAIYUAN vincula cada jugador a la fuente que lo trajo: anuncio, influencer, afiliado u orgánico.",
+     "start": 52.112,
+     "end": 60.792
+    },
+    {
+     "text": "Ahí aparece lo que nadie te mostraba: a veces el depositante más barato es el que da pérdida.",
+     "start": 61.092,
+     "end": 66.969
+    },
+    {
+     "text": "Y las señales de fraude, como el mismo dispositivo en varias cuentas, retienen el CPA hasta que decidas.",
+     "start": 67.269,
+     "end": 74.383
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,85 @@
+{
+ "duration": 53.278,
+ "paragraphs": [
+  {
+   "start": 0.3,
+   "sentences": [
+    {
+     "text": "Todo dueño de una casa de apuestas mira primero el mismo número: el GGR.",
+     "start": 0.3,
+     "end": 5.009
+    },
+    {
+     "text": "Y ese número te miente.",
+     "start": 5.309,
+     "end": 7.085
+    }
+   ]
+  },
+  {
+   "start": 7.665,
+   "sentences": [
+    {
+     "text": "Toma una casa con un millón de GGR en el mes.",
+     "start": 7.665,
+     "end": 10.828
+    },
+    {
+     "text": "Antes de llegar a tu bolsillo, sale el royalty de cada proveedor de juegos.",
+     "start": 11.128,
+     "end": 16.177
+    },
+    {
+     "text": "Sale el impuesto del país.",
+     "start": 16.477,
+     "end": 18.791
+    },
+    {
+     "text": "Sale la comisión de cada método de pago, en el depósito y en el retiro.",
+     "start": 19.091,
+     "end": 24.2
+    }
+   ]
+  },
+  {
+   "start": 24.78,
+   "sentences": [
+    {
+     "text": "Sale el bono, y una parte fue para quien iba a depositar de todos modos.",
+     "start": 24.78,
+     "end": 30.068
+    },
+    {
+     "text": "Sale la comisión de afiliados e influencers, incluso de depositantes que nunca volvieron.",
+     "start": 30.368,
+     "end": 36.242
+    }
+   ]
+  },
+  {
+   "start": 36.822,
+   "sentences": [
+    {
+     "text": "En este ejemplo, de un millón quedan cuatrocientos cuarenta y cinco mil.",
+     "start": 36.822,
+     "end": 41.472
+    },
+    {
+     "text": "Y el panel de GGR no muestra en qué jugador, en qué país y en qué juego quedó el resto.",
+     "start": 41.772,
+     "end": 47.459
+    }
+   ]
+  },
+  {
+   "start": 48.039,
+   "sentences": [
+    {
+     "text": "Por eso tantas casas cortan lo que da ganancia y siguen pagando lo que da pérdida.",
+     "start": 48.039,
+     "end": 52.698
+    }
+   ]
+  }
+ ]
+}

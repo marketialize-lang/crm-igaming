@@ -1,0 +1,134 @@
+<!--STYLE-->
+.brand{position:absolute;font-weight:800;font-size:210px;letter-spacing:-.06em;line-height:1;white-space:nowrap;opacity:0}
+.brand em{font-style:normal;color:var(--sig);font-family:"Noto Sans SC","Noto Sans CJK SC",sans-serif;font-size:.62em;margin-left:.25em;letter-spacing:.04em}
+.kpi{width:520px;height:300px}
+.kpi .v{margin-top:18px;font-size:76px;font-weight:800;letter-spacing:-.04em}
+.ded{position:absolute;display:flex;gap:16px;opacity:0}
+.ded span{padding:12px 22px;border-radius:999px;background:#151515;box-shadow:inset 0 0 0 1px rgba(255,255,255,.12);font-size:28px;font-weight:600;color:var(--mut);white-space:nowrap}
+.ded span b{color:var(--ok);margin-right:8px}
+.toast{position:absolute;display:flex;align-items:center;gap:22px;padding:22px 30px;border-radius:22px;background:#141414;box-shadow:inset 0 0 0 1px rgba(91,227,166,.35),0 30px 60px -30px rgba(91,227,166,.4);font-size:36px;font-weight:700;white-space:nowrap;opacity:0}
+.toast .a{color:var(--ok);font-size:42px;font-weight:800}
+.col{position:absolute;top:0;width:330px;height:640px;border-radius:26px;background:#101010;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08);opacity:0}
+.col h4{margin:0;padding:24px 24px 18px;font-size:28px;font-weight:700;letter-spacing:-.01em;white-space:nowrap}
+.col h4 i{display:inline-block;width:14px;height:14px;border-radius:50%;margin-right:12px}
+.pc{position:absolute;width:290px;padding:20px 22px;box-sizing:border-box;border-radius:18px;background:#1b1b1b;box-shadow:inset 0 0 0 1px rgba(255,255,255,.1);font-size:30px;font-weight:700;opacity:0}
+.pc small{display:block;margin-top:4px;font-size:24px;font-weight:500;color:var(--mut)}
+.ch{position:absolute;display:flex;align-items:center;gap:22px;width:620px;padding:18px 30px;box-sizing:border-box;border-radius:24px;background:#131313;box-shadow:inset 0 0 0 1px rgba(255,255,255,.1);opacity:0}
+.ch .ic{flex:none;width:64px;height:64px;border-radius:18px;display:grid;place-items:center;font-size:30px;font-weight:800;color:#080808}
+.ch .t{font-size:36px;font-weight:700;letter-spacing:-.02em}.ch .t small{display:block;font-size:26px;font-weight:500;color:var(--mut)}
+.phone{position:absolute;width:520px;height:800px;border-radius:70px;background:#0e0e0e;box-shadow:inset 0 0 0 3px #2a2a2a,0 60px 120px -40px rgba(0,0,0,.8);opacity:0}
+.phone:before{content:"";position:absolute;left:50%;top:22px;width:150px;height:34px;margin-left:-75px;border-radius:20px;background:#000}
+.bub{position:absolute;left:34px;right:34px;padding:22px 26px;border-radius:26px 26px 26px 8px;background:#1e2a22;font-size:30px;font-weight:600;line-height:1.3;opacity:0}
+.bub small{display:block;margin-bottom:6px;font-size:22px;font-weight:700;color:var(--ok);letter-spacing:.04em}
+.node{position:absolute;padding:30px 40px;border-radius:28px;background:#141414;box-shadow:inset 0 0 0 2px rgba(255,255,255,.14);font-size:44px;font-weight:800;letter-spacing:-.02em;white-space:nowrap;opacity:0}
+.wire{position:absolute;height:6px;border-radius:6px;background:rgba(255,255,255,.18);transform-origin:left;transform:scaleX(0)}
+.src{position:absolute;width:420px;padding:24px 30px;box-sizing:border-box;border-radius:22px;background:#141414;box-shadow:inset 0 0 0 1px rgba(255,255,255,.1);font-size:38px;font-weight:700;opacity:0}
+.tb{position:absolute;width:1100px;opacity:0}
+.tr{display:grid;grid-template-columns:1.4fr 1fr 1.3fr;align-items:center;height:96px;padding:0 34px;border-radius:20px;margin-bottom:14px;background:#131313;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08);font-size:36px;font-weight:700}
+.tr.h{background:none;box-shadow:none;height:60px;font-size:26px;font-weight:600;color:var(--mut);letter-spacing:.06em;text-transform:uppercase}
+.tr .pr{opacity:0}
+.fraud{position:absolute;width:760px;padding:40px 44px;box-sizing:border-box;border-radius:30px;background:#170d0b;box-shadow:inset 0 0 0 2px rgba(255,77,61,.5),0 50px 100px -40px rgba(255,77,61,.45);opacity:0}
+.dev{display:flex;gap:18px;margin:26px 0}
+.dev span{flex:1;padding:16px 0;border-radius:16px;background:#221412;text-align:center;font-size:26px;font-weight:700;color:#ffb3aa}
+<!--WORLD-->
+    <!-- Z0 · lucro real -->
+    <div class="brand" id="brand" style="left:520px;top:150px">CAIYUAN<em>财源</em></div>
+    <div class="line" id="l0" style="left:240px;top:400px;width:1500px;font-size:70px">{{L0}}</div>
+    <div class="tile kpi" id="k1" style="left:150px;top:540px"><div class="cap">{{K1C}}</div><div class="t">{{K1T}}</div><div class="v ok num" id="k1v"></div></div>
+    <div class="tile kpi" id="k2" style="left:700px;top:540px"><div class="cap">{{K2C}}</div><div class="t">{{K2T}}</div><div class="v ok num" id="k2v"></div></div>
+    <div class="tile kpi" id="k3" style="left:1250px;top:540px"><div class="cap">{{K3C}}</div><div class="t">{{K3T}}</div><div class="v bad num" id="k3v"></div></div>
+    <div class="ded" id="ded" style="left:150px;top:880px"><span><b>✓</b>{{D1}}</span><span><b>✓</b>{{D2}}</span><span><b>✓</b>{{D3}}</span><span><b>✓</b>{{D4}}</span><span><b>✓</b>{{D5}}</span></div>
+    <!-- Z1 · depósitos e kanban -->
+    <div class="cap abs o0" id="depcap" style="left:2490px;top:150px">{{DEP_CAP}}<span class="live"><i></i>{{AO_VIVO}}</span></div>
+    <div class="toast" id="t1" style="left:3700px;top:150px"><span class="a num" id="t1v"></span>PIX · Ana</div>
+    <div class="toast" id="t2" style="left:3700px;top:150px"><span class="a num" id="t2v"></span>{{T2}} · Bruno</div>
+    <div class="toast" id="t3" style="left:3700px;top:150px"><span class="a num" id="t3v"></span>USDT · Chen</div>
+    <div class="abs" id="kb" style="left:2495px;top:300px;width:1730px;height:640px">
+      <div class="col" id="col0" style="left:0"><h4><i style="background:#9a9996"></i>{{COL0}}</h4></div>
+      <div class="col" id="col1" style="left:350px"><h4><i style="background:var(--gold)"></i>{{COL1}}</h4></div>
+      <div class="col" id="col2" style="left:700px"><h4><i style="background:var(--ok)"></i>{{COL2}}</h4></div>
+      <div class="col" id="col3" style="left:1050px"><h4><i style="background:var(--sig)"></i>{{COL3}}</h4></div>
+      <div class="col" id="col4" style="left:1400px"><h4><i style="background:#6aa8ff"></i>{{COL4}}</h4></div>
+      <div class="pc" id="p1" style="left:20px;top:90px">Lucas<small>{{P1S}}</small></div>
+      <div class="pc" id="p2" style="left:370px;top:90px">Ana<small>{{P2S}}</small></div>
+      <div class="pc" id="p3" style="left:720px;top:90px">Chen<small>{{P3S}}</small></div>
+      <div class="pc" id="p4" style="left:720px;top:230px">Marta<small>{{P4S}}</small></div>
+      <div class="pc" id="p5" style="left:1070px;top:90px">Pedro<small>{{P5S}}</small></div>
+      <div class="pc" id="p6" style="left:1420px;top:90px">Rui<small>{{P6S}}</small></div>
+    </div>
+    <!-- Z2 · régua e canais -->
+    <div class="tile" id="cool" style="left:4800px;top:130px;width:700px;box-shadow:inset 0 0 0 2px rgba(255,106,0,.55)"><div class="t">Pedro <span class="tag t-sig">{{COL3}}</span></div><div class="d">{{COOL_D}}</div></div>
+    <div class="ch" id="h1" style="left:4800px;top:330px"><div class="ic" style="background:#25d366">W</div><div class="t">WhatsApp<small>{{H1S}}</small></div></div>
+    <div class="ch" id="h2" style="left:4800px;top:448px"><div class="ic" style="background:#ffd27a">S</div><div class="t">SMS<small>{{H2S}}</small></div></div>
+    <div class="ch" id="h3" style="left:4800px;top:566px"><div class="ic" style="background:#6aa8ff">@</div><div class="t">E-mail<small>{{H3S}}</small></div></div>
+    <div class="ch" id="h4" style="left:4800px;top:684px"><div class="ic" style="background:#c9a7ff">P</div><div class="t">Push<small>{{H4S}}</small></div></div>
+    <div class="ch" id="h5" style="left:4800px;top:802px"><div class="ic" style="background:#ff6a00">▣</div><div class="t">Popup<small>{{H5S}}</small></div></div>
+    <div class="phone" id="phone" style="left:5880px;top:80px">
+      <div class="bub" id="b1" style="top:130px"><small>PT · Pedro</small>Oi, Pedro! Seu bônus de R$ 50 está te esperando.</div>
+      <div class="bub" id="b2" style="top:330px"><small>EN · Maria</small>Hi Maria! Your $50 bonus is waiting for you.</div>
+      <div class="bub" id="b3" style="top:530px"><small>中文 · 李伟</small>李伟,你的 50 元彩金在等你。</div>
+    </div>
+    <!-- Z3 · confere antes de enviar (abaixo de Z2) -->
+    <div class="node" id="n1" style="left:4800px;top:1450px">{{N1}}</div>
+    <div class="wire" id="w1" style="left:5540px;top:1497px;width:360px"></div>
+    <div class="node" id="n2" style="left:5920px;top:1450px;box-shadow:inset 0 0 0 3px var(--ok);color:var(--ok)">{{N2}}</div>
+    <div class="node" id="n3" style="left:5920px;top:1640px;box-shadow:inset 0 0 0 3px var(--bad)"><span id="smsx" style="position:relative">SMS<i id="strike" style="position:absolute;left:-8px;right:-8px;top:50%;height:7px;margin-top:-3px;background:var(--bad);border-radius:6px;transform:scaleX(0);transform-origin:left"></i></span> {{N3}}</div>
+    <div class="stamp" id="saved" style="left:4900px;top:1820px">{{SAVED}}</div>
+    <!-- Z4 · tráfego e fraude -->
+    <div class="cap abs o0" id="trcap" style="left:7140px;top:150px">{{TR_CAP}}</div>
+    <div class="tb" id="tb" style="left:7140px;top:230px;width:980px">
+      <div class="tr h"><span>{{TH1}}</span><span>CPA</span><span class="pr">{{TH3}}</span></div>
+      <div class="tr" id="r1"><span>{{S1}}</span><span class="num">R$ 38</span><span class="pr ok num">+ R$ 210</span></div>
+      <div class="tr" id="r2"><span>{{S2}}</span><span class="num">R$ 22</span><span class="pr bad num">− R$ 45</span></div>
+      <div class="tr" id="r3"><span>{{S3}}</span><span class="num">R$ 55</span><span class="pr ok num">+ R$ 340</span></div>
+      <div class="tr" id="r4"><span>{{S4}}</span><span class="num">R$ 0</span><span class="pr ok num">+ R$ 180</span></div>
+    </div>
+    <div class="pill" id="cheap" style="left:8150px;top:428px;background:var(--bad);font-size:38px">{{CHEAP}}</div>
+    <div class="fraud" id="fraud" style="left:7900px;top:250px"><div class="cap bad">{{FR_CAP}}</div><div class="t" style="font-size:46px;font-weight:800;margin-top:12px">{{FR_T}}</div>
+      <div class="dev"><span>#1042</span><span>#1077</span><span>#1103</span><span>#1129</span></div><span class="tag t-bad">{{FR_TAG}}</span></div>
+    <div class="abs" id="next" style="left:7900px;top:880px;opacity:0"><div class="cap sig">{{PROX}}</div></div>
+<!--SCRIPT-->
+const CURX=CUR;['#r1','#r2','#r3','#r4'].forEach(r=>$$('.num',$(r)).forEach(n=>n.textContent=n.textContent.replace('R$ ',CURX)));
+/* Z0 */
+camAt(960,520,1.1);
+tl.fromTo('#brand',{opacity:0,scale:.85,letterSpacing:'.1em'},{opacity:1,scale:1,letterSpacing:'-.06em',duration:1.2,ease:'power4.out',immediateRender:false},.15);
+say('#l0',S(0,0)+.6);
+look(S(0,1)-.3,960,620,1,1.2,'power2.inOut');
+tl.to('#brand',{opacity:.25,duration:.6},S(0,1));
+[['#k1',1240],['#k2',312000],['#k3',-8300]].forEach(([k,v],i)=>{const at=spread(0,1,3,i,.5);fly(k,at,{x:0,y:90,rotate:0,scale:.95},.7);count(k+'v',0,v,at+.2,1,x=>(x<0?'− ':'+ ')+CUR+Math.round(Math.abs(x)).toLocaleString(LOC));});
+fadeIn('#ded',S(0,1)+(E(0,1)-S(0,1))*.55,.6);tl.fromTo('#ded span',{y:30},{y:0,duration:.5,stagger:.12,ease:'power3.out',immediateRender:false},S(0,1)+(E(0,1)-S(0,1))*.55);
+/* Z1 */
+unsay('#l0',P[1].start-.4);travel(P[1].start,3360,560,1);
+fadeIn('#depcap',S(1,0));
+[['#t1',200],['#t2',50],['#t3',120]].forEach(([t,v],i)=>{const at=spread(1,0,3,i,.9);tl.set(t+'v',{textContent:'+ '+CUR+v},0);tl.fromTo(t,{opacity:0,x:300,y:0},{opacity:1,x:-i*30,y:i*16,duration:.5,ease:'power3.out',immediateRender:false},at);tl.to(t,{opacity:0,y:-60+i*16,duration:.35},at+1.1);});
+const k0=S(1,1);['#col0','#col1','#col2','#col3','#col4'].forEach((c,i)=>fly(c,k0+i*.08,{x:0,y:60,rotate:0,scale:.97},.6));
+['#p1','#p2','#p3','#p4','#p5','#p6'].forEach((p,i)=>fly(p,k0+.45+i*.07,{x:0,y:40,rotate:0,scale:.95},.5));
+const mv=k0+(E(1,1)-k0)*.45;
+tl.to('#p5',{left:720,top:370,duration:.9,ease:'power3.inOut'},mv);tl.to('#p5',{boxShadow:'inset 0 0 0 3px #5be3a6',duration:.3},mv+.9);
+tl.to('#p4',{left:1070,top:90,duration:.9,ease:'power3.inOut'},mv+.7);
+tl.to('#p1',{left:370,top:230,duration:.9,ease:'power3.inOut'},mv+1.3);
+/* Z2 */
+tl.to(['#kb','#depcap'],{opacity:0,duration:.4},P[2].start-.4);
+travel(P[2].start,5560,540,1);
+fly('#cool',S(2,0)+.2,{x:-120,y:0,rotate:0,scale:1},.6);
+['#h1','#h2','#h3','#h4','#h5'].forEach((h,i)=>{fly(h,spread(2,1,5,i,.85),{x:-160,y:0,rotate:0,scale:1},.55);});
+fadeIn('#phone',S(2,2)-.3,.5);
+['#b1','#b2','#b3'].forEach((b,i)=>tl.fromTo(b,{opacity:0,y:40,scale:.9},{opacity:1,y:0,scale:1,duration:.45,ease:'back.out(1.8)',immediateRender:false},spread(2,2,3,i,.75)));
+/* Z3 */
+tl.to(['#phone','#cool','.ch'],{opacity:0,duration:.4},P[3].start+.6);
+tl.to(C,{y:1640,x:5500,z:1,duration:1.1,ease:'power3.inOut',onUpdate:applyCam},P[3].start-.6);
+fly('#n1',S(3,0),{x:0,y:60,rotate:0,scale:.95},.6);
+tl.to('#w1',{scaleX:1,duration:.4,ease:'power2.out'},S(3,1)-.1);pop('#n2',S(3,1)+.2);
+fly('#n3',S(3,2),{x:0,y:40,rotate:0,scale:.95},.5);tl.to('#strike',{scaleX:1,duration:.35,ease:'power2.out'},S(3,2)+.6);
+stampIn('#saved',S(3,2)+1.1,-4);
+/* Z4 */
+tl.to(C,{x:7900,y:560,z:1,duration:1.3,ease:'power3.inOut',onUpdate:applyCam},P[4].start-.5);C._x=7900;
+fadeIn('#trcap',S(4,0));fadeIn('#tb',S(4,0)+.2,.4);
+['#r1','#r2','#r3','#r4'].forEach((r,i)=>fly(r,spread(4,0,4,i,.8),{x:-100,y:0,rotate:0,scale:1},.5));
+tl.to('#tb .pr',{opacity:1,duration:.4,stagger:.15},S(4,1)+.2);
+tl.to('#r2',{boxShadow:'inset 0 0 0 3px #ff4d3d',x:20,duration:.4},S(4,1)+1.2);pop('#cheap',S(4,1)+1.4,3);
+tl.to(['#tb','#cheap','#trcap'],{opacity:.15,duration:.5},S(4,2)-.2);
+fly('#fraud',S(4,2)+.1,{x:0,y:80,rotate:-2,scale:.95},.7);
+tl.fromTo('.dev span',{opacity:0,y:20},{opacity:1,y:0,duration:.35,stagger:.15,immediateRender:false},S(4,2)+.7);
+tl.fromTo('#next',{opacity:0,y:20},{opacity:1,y:0,duration:.5,immediateRender:false},TIMING.duration-1.6);
+breath(S(4,2)+1,DUR,1.04);

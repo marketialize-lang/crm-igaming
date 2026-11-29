@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>CAIYUAN 财源 · VSL 01</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/engine.css">
+<style>
+.bar{position:absolute;width:150px;border-radius:22px;background:linear-gradient(180deg,#2a2a2a,#151515);box-shadow:inset 0 0 0 1px rgba(255,255,255,.1);overflow:hidden}
+.bar b{position:absolute;left:0;right:0;bottom:0;height:100%;background:linear-gradient(180deg,#fff,#cfcfcf);border-radius:22px}
+.lane{position:absolute;left:0;width:1500px;height:150px;border-radius:30px;background:#121212;box-shadow:inset 0 0 0 1px rgba(255,255,255,.1)}
+.lane .lb{position:absolute;left:40px;top:50%;transform:translateY(-50%);font-size:54px;font-weight:800;letter-spacing:-.03em}
+.lane .flow{position:absolute;left:520px;right:40px;top:50%;height:16px;margin-top:-8px;border-radius:16px;overflow:hidden}
+.lane .flow i{position:absolute;top:0;bottom:0;width:60px;border-radius:16px}
+.cut{position:absolute;width:12px;height:240px;background:var(--sig);border-radius:8px;transform:rotate(18deg);opacity:0;box-shadow:0 0 40px var(--sig)}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" id="filters"><defs></defs></svg>
+<div id="stage">
+  <div id="bg"><div class="orb" id="o1" style="left:300px;top:200px;width:700px;height:700px;background:#ff6a00"></div><div class="orb" id="o2" style="left:1300px;top:700px;width:600px;height:600px;background:#7a2a00"></div><div class="grain"></div></div>
+  <div id="world">
+    <div class="abs ghost" id="ghost" style="left:-60px;top:150px;font-size:760px">GGR</div>
+    <div class="card" id="panel" style="left:480px;top:290px;min-width:960px">
+      <div class="cap">本月 GGR<span class="live"><i></i>实时</span></div>
+      <div class="big" id="ggrNum"></div>
+    </div>
+    <div class="line" id="l1" style="left:120px;top:770px;width:1700px">可这个数字在<span class="hl"><i></i>骗你</span>。</div>
+    <div class="line" id="l2" style="left:2420px;top:120px;width:1700px;font-size:72px">一个月 GGR 一百万的平台</div>
+    <div class="stamp" id="ex" style="left:3560px;top:122px">示例</div>
+    <div class="bar" id="bar" style="left:2420px;top:290px;height:640px"><b id="barFill"></b></div>
+    <div class="abs" id="cntBox" style="left:2610px;top:290px"><div class="cap" id="cntCap">本月 GGR</div><div class="big" id="cnt" style="font-size:100px"></div></div>
+    <div class="chip" id="c1" style="left:3360px;top:250px"><span class="n">游戏厂商分成<small>每家厂商都要分一块</small></span><span class="v" id="v1"></span></div>
+    <div class="chip" id="c2" style="left:3360px;top:386px"><span class="n">当地税费<small>每个牌照税率不同</small></span><span class="v" id="v2"></span></div>
+    <div class="chip" id="c3" style="left:3360px;top:522px"><span class="n">支付通道费<small>充值和提现都要扣</small></span><span class="v" id="v3"></span></div>
+    <div class="chip" id="c4" style="left:3360px;top:658px"><span class="n">彩金<small>部分发给了本来就会充值的人</small></span><span class="v" id="v4"></span></div>
+    <div class="chip" id="c5" style="left:3360px;top:794px"><span class="n">代理和主播佣金<small>连一去不回的首充也要付</small></span><span class="v" id="v5"></span></div>
+    <div class="pill" id="q1" style="left:2520px;top:180px">哪个会员?</div>
+    <div class="pill" id="q2" style="left:3500px;top:240px">哪个国家?</div>
+    <div class="pill" id="q3" style="left:2700px;top:760px">哪款游戏?</div>
+    <div class="abs" id="lanes" style="left:4560px;top:330px;width:1500px;height:420px">
+      <div class="lane" id="laneOk" style="top:0"><span class="lb ok">赚钱的</span><div class="flow" id="flowOk"></div></div>
+      <div class="lane" id="laneBad" style="top:230px"><span class="lb bad">亏钱的</span><div class="flow" id="flowBad"></div></div>
+      <div class="cut" id="cut" style="left:700px;top:-45px"></div>
+    </div>
+    <div class="line" id="l5" style="left:4560px;top:820px;width:1700px;font-size:64px">砍掉赚钱的,<span class="hl"><i></i>继续为亏钱的买单。</span></div>
+    <div class="abs" id="next" style="left:4560px;top:160px;opacity:0"><div class="cap sig">下一章 · CAIYUAN 能做什么</div></div>
+  </div>
+  <div id="chap"><b>01</b>你的钱去哪儿了</div>
+  <div id="exmark">示例数据</div>
+  <div class="vig"></div>
+  <div id="sub"></div>
+</div>
+<audio id="vo" src="cap1.mp3" preload="auto"></audio>
+<script src="../assets/gsap.min.js"></script>
+<script>const TIMING={"duration": 43.94, "paragraphs": [{"start": 0.3, "sentences": [{"text": "每个博彩平台的老板,第一眼看的都是同一个数字:GGR。", "start": 0.3, "end": 4.34}, {"text": "可这个数字在骗你。", "start": 4.64, "end": 6.23}]}, {"start": 6.81, "sentences": [{"text": "假设一个平台,这个月 GGR 一百万。", "start": 6.81, "end": 9.09}, {"text": "钱到你口袋之前,先要付每家游戏厂商的分成。", "start": 9.39, "end": 13.24}, {"text": "再扣当地的税。", "start": 13.54, "end": 14.91}, {"text": "再扣每种支付方式的通道费,充值要扣,提现也要扣。", "start": 15.21, "end": 19.45}]}, {"start": 20.03, "sentences": [{"text": "再扣彩金,而且其中一部分,发给了本来就会充值的会员。", "start": 20.03, "end": 24.49}, {"text": "再扣代理和主播的佣金,连那些一去不回的首充也要付。", "start": 24.79, "end": 29.12}]}, {"start": 29.7, "sentences": [{"text": "在这个例子里,一百万最后只剩四十四万五千。", "start": 29.7, "end": 33.29}, {"text": "而 GGR 面板不会告诉你,剩下的钱丢在了哪个会员、哪个国家、哪款游戏上。", "start": 33.59, "end": 38.64}]}, {"start": 39.22, "sentences": [{"text": "所以很多平台砍掉了赚钱的,却还在为亏钱的买单。", "start": 39.22, "end": 43.36}]}]},SUB=[["每个博彩平台的老板,第一眼看的都是同一个数字:GGR。", "可这个数字在骗你。"], ["假设一个平台,这个月 GGR 一百万。", "钱到你口袋之前,先要付每家游戏厂商的分成。", "再扣当地的税。", "再扣每种支付方式的通道费,充值要扣,提现也要扣。"], ["再扣彩金,而且其中一部分,发给了本来就会充值的会员。", "再扣代理和主播的佣金,连那些一去不回的首充也要付。"], ["在这个例子里,一百万最后只剩四十四万五千。", "而 GGR 面板不会告诉你,剩下的钱丢在了哪个会员、哪个国家、哪款游戏上。"], ["所以很多平台砍掉了赚钱的,却还在为亏钱的买单。"]],LOC='zh-CN',CUR='$';</script>
+<script src="../assets/engine.js"></script>
+<script>
+/* A · o GGR */
+camAt(960,470,1.55);
+fly('#panel',.1,{x:0,y:60,rotate:-2,scale:.92},1);
+tl.fromTo('#ghost',{opacity:0,x:-120},{opacity:1,x:0,duration:2.4,ease:'power2.out'},.2);
+count('#ggrNum',0,1000000,.3,2.2);
+look(S(0,1)-.6,960,560,1,1.4,'power2.inOut');
+say('#l1',S(0,1));
+breath(S(0,1)+.8,P[1].start-.4,1.03);
+/* B · a cascata */
+unsay('#l1',P[1].start-.5);into(P[1].start,2400,540,1.3);settle(P[1].start,3290,540,1);
+say('#l2',S(1,0)+.15);stampIn('#ex',E(1,0)-.2);
+const VALS=[140000,120000,45000,100000,150000];VALS.forEach((v,i)=>tl.set('#v'+(i+1),{textContent:money(-v)},0));
+const CH=[S(1,1)+.9,S(1,2)+.4,S(1,3)+.8,S(2,0)+.3,S(2,1)+.6];
+let left=1000000;tl.set('#cnt',{textContent:money(1000000)},0);
+CH.forEach((at,i)=>{const sel='#c'+(i+1);fly(sel,at,{x:260,y:0,rotate:2,scale:.96},.7);const from=left;left-=VALS[i];const o={v:from},to=left;
+  tl.to(o,{v:to,duration:.8,ease:'power3.out',onUpdate(){$('#cnt').textContent=money(o.v);}},at+.25);
+  tl.to('#barFill',{height:(to/10000)+'%',duration:.8,ease:'power3.out'},at+.25);
+  tl.fromTo('#bar',{x:0},{x:-10,duration:.08,yoyo:true,repeat:3,ease:'none',immediateRender:false},at+.25);
+  look(at,3290,540+i*14,1-i*.012,.8,'power2.out');});
+/* C · sobra e as perguntas */
+unsay('#l2',P[3].start-.3);out('#ex',P[3].start-.3,.25);
+look(P[3].start,2900,440,1.5,1.2,'power2.inOut');
+const RL=Math.min(S(3,0)+2.3,E(3,0)-.3);
+tl.to('#cnt',{color:'#ff6a00',duration:.4},RL);tl.set('#cntCap',{textContent:'真实利润'},RL);
+tl.fromTo('#cnt',{scale:1},{scale:1.08,duration:.25,yoyo:true,repeat:1,ease:'power2.out',transformOrigin:'0% 50%',immediateRender:false},RL);
+look(S(3,1)-.2,3290,540,.95,1.2,'power2.inOut');
+tl.to(['.chip','#bar'],{opacity:.18,duration:.6},S(3,1));
+['#q1','#q2','#q3'].forEach((q,i)=>{tl.fromTo(q,{opacity:0,scale:.4,rotate:i%2?8:-8},{opacity:1,scale:1,rotate:i%2?3:-3,duration:.55,ease:'back.out(2)',immediateRender:false},S(3,1)+.6+i*.5);tl.to(q,{y:-14,duration:1.4,ease:'sine.inOut',yoyo:true,repeat:3},S(3,1)+1.2+i*.5);});
+/* D · corta o lucro, paga o prejuízo */
+['#q1','#q2','#q3'].forEach(q=>tl.to(q,{opacity:0,scale:.6,duration:.3},P[4].start-.5));
+into(P[4].start,4300,540,1.3);settle(P[4].start,5310,540,1);
+fly('#laneOk',P[4].start+.1,{x:-200,y:0,rotate:0,scale:1},.7);fly('#laneBad',P[4].start+.35,{x:-200,y:0,rotate:0,scale:1},.7);
+const mk=(id,c)=>{const f=$(id);for(let i=0;i<7;i++){const d=document.createElement('i');d.style.background=c;d.style.left=(i*15)+'%';f.appendChild(d);}};mk('#flowOk','#5be3a6');mk('#flowBad','#ff4d3d');
+tl.fromTo('#flowOk i',{xPercent:0},{xPercent:180,duration:1.2,ease:'none',repeat:24,immediateRender:false},P[4].start+.4);
+tl.fromTo('#flowBad i',{xPercent:0},{xPercent:180,duration:1.2,ease:'none',repeat:24,immediateRender:false},P[4].start+.6);
+tl.fromTo('#cut',{opacity:0,y:-200},{opacity:1,y:0,duration:.25,ease:'power4.in',immediateRender:false},S(4,0)+1.6);
+tl.to('#flowOk',{opacity:.12,duration:.3},S(4,0)+1.85);tl.to('#laneOk',{x:-30,rotate:-1.5,duration:.4,ease:'back.out(3)'},S(4,0)+1.85);
+tl.to('#laneBad',{boxShadow:'inset 0 0 0 3px #ff4d3d, 0 0 80px -20px #ff4d3d',duration:.5},S(4,0)+3.2);
+say('#l5',S(4,0)+.3);
+tl.fromTo('#next',{opacity:0,y:20},{opacity:1,y:0,duration:.5,immediateRender:false},TIMING.duration-1.4);
+breath(P[4].start+1.2,DUR,1.04);
+
+finish();
+</script>
+</body>
+</html>
