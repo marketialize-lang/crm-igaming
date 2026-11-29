@@ -1786,10 +1786,320 @@ document.addEventListener('visibilitychange', function () { if (document.hidden)
   if(still){ render(D1); stamp.classList.add('on'); } else { render(D0); requestAnimationFrame(loop); }
 })();
 </script>
+<!-- Dobra 11: IA e chefe no bolso (conversa no celular que se escreve sozinha, alterna PT e 中文) -->
+<style>
+.cb{background:var(--ink);color:#fff;padding:clamp(72px,10vw,140px) clamp(18px,2.25vw,30px)}
+.cb-in{max-width:1480px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(28px,5vw,90px);align-items:center}
+.cb-idx{margin:0 0 14px;color:var(--signal);font-size:10px;font-weight:700;letter-spacing:.09em;text-transform:uppercase}
+.cb h2{margin:0 0 22px;max-width:15ch;font-size:clamp(40px,5vw,84px);font-weight:650;letter-spacing:-.075em;line-height:.86;text-transform:uppercase}
+.cb h2 em{color:var(--signal);font-style:normal}
+.cb-lead{max-width:50ch;margin:0 0 26px;color:rgba(255,255,255,.65);font-size:15.5px;line-height:1.55}
+.cb-pts{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.12)}
+.cb-pts div{padding:16px 18px;background:var(--ink)}
+.cb-pts b{display:block;margin-bottom:6px;font-size:15px;letter-spacing:-.02em}
+.cb-pts span{color:rgba(255,255,255,.58);font-size:13px;line-height:1.45}
+.cb-buy{display:inline-flex;align-items:center;gap:10px;margin-top:22px;padding:12px 18px;border:1px solid rgba(255,255,255,.2);border-radius:99px;color:#fff;font-size:14px;font-weight:650;text-decoration:none;transition:border-color .3s,background .3s}
+.cb-buy:hover{border-color:var(--signal);background:rgba(255,106,0,.1)}
+.cb-ph{justify-self:center;width:min(360px,100%);aspect-ratio:9/18.5;padding:13px;border-radius:48px;background:#1b1b1b;box-shadow:0 0 0 1px rgba(255,255,255,.1),0 40px 90px -30px rgba(255,106,0,.35)}
+.cb-sc{position:relative;display:flex;flex-direction:column;height:100%;overflow:hidden;border-radius:36px;background:#0e1621}
+.cb-top{display:flex;align-items:center;gap:10px;padding:44px 16px 12px;background:#17212b}
+.cb-av{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--signal);font-weight:800;font-size:15px}
+.cb-top p{margin:0;font-size:14px;font-weight:650}.cb-top small{display:block;color:#6c8aa6;font-size:11.5px;font-weight:500}
+.cb-lg{margin-left:auto;padding:4px 8px;border-radius:99px;background:rgba(255,255,255,.08);font-size:11px;font-weight:700}
+.cb-msgs{flex:1;display:flex;flex-direction:column;justify-content:flex-end;gap:8px;padding:12px;overflow:hidden}
+.cb-m{max-width:86%;padding:9px 12px;border-radius:14px;font-size:12.5px;line-height:1.45;white-space:pre-line;animation:cbIn .45s cubic-bezier(.22,1,.36,1) both}
+.cb-m.bot{align-self:flex-start;background:#182533;border-bottom-left-radius:4px}
+.cb-m.me{align-self:flex-end;background:#2b5278;border-bottom-right-radius:4px}
+.cb-m b{color:#ffb27a}.cb-m code{padding:1px 5px;border-radius:5px;background:rgba(255,106,0,.2);color:#ffb27a;font-weight:700}
+.cb-m.ok{background:rgba(91,227,166,.16);color:#9ff0c9}
+.cb-voice{display:flex;align-items:center;gap:8px}
+.cb-voice i{flex:none;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--signal);font-style:normal;font-size:11px}
+.cb-voice span{display:flex;align-items:center;gap:2px;height:22px}
+.cb-voice span u{width:3px;border-radius:2px;background:#6c8aa6;text-decoration:none;animation:cbW 1s ease-in-out infinite}
+@keyframes cbW{50%{transform:scaleY(.35)}}
+.cb-typing{align-self:flex-start;display:none;gap:4px;padding:11px 13px;border-radius:14px;background:#182533}
+.cb-typing.on{display:flex}.cb-typing i{width:6px;height:6px;border-radius:50%;background:#6c8aa6;animation:cbT 1s infinite}.cb-typing i:nth-child(2){animation-delay:.15s}.cb-typing i:nth-child(3){animation-delay:.3s}
+@keyframes cbT{50%{opacity:.25;transform:translateY(-3px)}}
+@keyframes cbIn{from{opacity:0;transform:translateY(12px) scale(.97)}to{opacity:1;transform:none}}
+@media (max-width:980px){.cb-in{grid-template-columns:1fr}.cb-pts{grid-template-columns:1fr}}
+</style>
+<section class="cb" id="chefe" aria-labelledby="cb-t">
+ <div class="cb-in">
+  <div>
+    <p class="cb-idx">11 / IA e chefe no bolso</p>
+    <h2 id="cb-t" data-anot-box>A casa inteira <span data-anot="marca-texto">no seu celular</span>. <em>Em chinês, se quiser.</em></h2>
+    <p class="cb-lead">Todo dia, no horário que você escolher, o 日报 chega no seu Telegram ou no WhatsApp da sua BM: depósitos, lucro real, alertas e as 3 melhores ações da fila de dinheiro. Você aprova respondendo um código. Se preferir ouvir, ele manda em áudio, em português, inglês ou chinês.</p>
+    <div class="cb-pts">
+      <div><b>Aprovação por código</b><span>Cada ação de dinheiro vem com um código de uso único que vale 15 minutos. Sem código, nada acontece.</span></div>
+      <div><b>Pergunte aos dados</b><span>A IA só escolhe consultas prontas e seguras, nunca escreve SQL e nunca vê telefone, e-mail ou nome de jogador.</span></div>
+      <div><b>Sua chave, seu teto</b><span>Você usa a sua chave de IA (Anthropic ou compatível com OpenAI) e define o teto de gasto por mês.</span></div>
+      <div><b>Só quem você liga</b><span>O celular só recebe depois de vincular com um código do painel. Quem não está vinculado não recebe resposta.</span></div>
+    </div>
+    <a class="cb-buy" href="#contato">Quero comprar créditos de IA <span aria-hidden="true">→</span></a>
+  </div>
+  <div class="cb-ph" aria-hidden="true"><div class="cb-sc">
+    <div class="cb-top"><span class="cb-av">财</span><p>CAIYUAN 财源<small>bot da sua casa</small></p><span class="cb-lg">PT</span></div>
+    <div class="cb-msgs"><div class="cb-typing"><i></i><i></i><i></i></div></div>
+  </div></div>
+ </div>
+</section>
+<script>
+(function(){
+  var sec=document.querySelector('.cb'); if(!sec) return;
+  var box=sec.querySelector('.cb-msgs'), typing=sec.querySelector('.cb-typing'), lg=sec.querySelector('.cb-lg');
+  var S={pt:[['bot','<b>日报 · ontem</b>\nDepósitos: R$ 486.200 (+8%)\nLucro real: R$ 92.400\nAlerta: saldo do GCash acaba às 18h'],['voice','0:24'],['me','fila'],['bot','1. Recarregar GCash · <code>K7Q2M</code>\n2. Parar bônus do grupo VIP · <code>P4X9T</code>\n3. Levar régua provada para a casa 2 · <code>R2B8N</code>'],['me','P4X9T'],['ok','✓ Bônus do grupo VIP parado. Economia esperada: R$ 12.600/mês']],
+         zh:[['bot','<b>日报 · 昨日</b>\n充值:R$ 486,200(+8%)\n真实利润:R$ 92,400\n提醒:GCash 余额预计 18 点用完'],['voice','0:21'],['me','队列'],['bot','1. 给 GCash 补充余额 · <code>K7Q2M</code>\n2. 停止 VIP 组的彩金 · <code>P4X9T</code>\n3. 把已验证的流程复制到 2 号站 · <code>R2B8N</code>'],['me','P4X9T'],['ok','✓ 已停止 VIP 组彩金。预计每月节省 R$ 12,600']]};
+  var T=[], lang='pt', vis=false, running=false;
+  function later(ms,f){T.push(setTimeout(f,ms));}
+  function add(m){ var d=document.createElement('div');
+    if(m[0]==='voice'){d.className='cb-m bot';d.innerHTML='<div class="cb-voice"><i>▶</i><span>'+Array.from({length:22},function(_,i){return '<u style="height:'+(5+Math.round(Math.abs(Math.sin(i*1.7))*16))+'px;animation-delay:'+(i*.05)+'s"></u>';}).join('')+'</span><small>'+m[1]+'</small></div>';}
+    else{d.className='cb-m '+(m[0]==='ok'?'bot ok':m[0]);d.innerHTML=m[1];}
+    box.insertBefore(d,typing); }
+  function run(){ running=true; box.querySelectorAll('.cb-m').forEach(function(e){e.remove();}); lg.textContent=lang==='pt'?'PT':'中文';
+    var t=400; S[lang].forEach(function(m){ var bot=m[0]!=='me'; if(bot){later(t,function(){typing.classList.add('on');}); t+=900;} later(t,function(){typing.classList.remove('on');add(m);}); t+=bot?1100:900; });
+    later(t+2600,function(){lang=lang==='pt'?'zh':'pt'; running=false; if(vis) run();}); }
+  new IntersectionObserver(function(es){vis=es[0].isIntersecting; if(vis&&!running) run();},{threshold:.35}).observe(sec.querySelector('.cb-ph'));
+})();
+</script>
+<!-- Dobra 12: Como você começa (rolagem horizontal presa na tela) -->
+<style>
+.cc{position:relative;height:420vh;background:var(--paper);color:var(--ink)}
+.cc-stick{position:sticky;top:0;height:100vh;overflow:hidden;display:flex;flex-direction:column;justify-content:center}
+.cc-head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:8px 30px;max-width:1480px;width:100%;margin:0 auto 30px;padding:0 clamp(18px,2.25vw,30px)}
+.cc-idx{width:100%;margin:0 0 6px;color:var(--signal);font-size:10px;font-weight:700;letter-spacing:.09em;text-transform:uppercase}
+.cc h2{margin:0;font-size:clamp(40px,5vw,84px);font-weight:650;letter-spacing:-.075em;line-height:.86;text-transform:uppercase}
+.cc h2 em{color:var(--signal);font-style:normal}
+.cc-prog{width:min(360px,100%);height:4px;border-radius:4px;background:rgba(11,11,11,.08);overflow:hidden}.cc-prog i{display:block;height:100%;width:0;background:var(--signal)}
+.cc-track{display:flex;gap:20px;padding:0 clamp(18px,2.25vw,30px);will-change:transform}
+.cc-step{position:relative;flex:0 0 min(440px,82vw);min-height:390px;padding:28px;border:1px solid var(--line);background:var(--paper-bright);display:flex;flex-direction:column}
+.cc-step .n{font-size:84px;font-weight:800;letter-spacing:-.07em;line-height:.9;color:rgba(11,11,11,.08)}
+.cc-step.on .n{color:var(--signal)}
+.cc-step h3{margin:14px 0 10px;font-size:25px;font-weight:700;letter-spacing:-.04em}
+.cc-step p{margin:0;color:var(--muted-dark);font-size:14.5px;line-height:1.55}
+.cc-step ul{margin:16px 0 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:6px}
+.cc-step li{padding:6px 10px;border-radius:99px;background:rgba(11,11,11,.05);font-size:12px;font-weight:600}
+.cc-step .t{margin-top:auto;padding-top:18px;color:var(--signal);font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.cc-step pre{margin:16px 0 0;padding:12px 14px;border-radius:10px;background:#0b0b0b;color:#cfe;font:500 12px/1.6 ui-monospace,Menlo,Consolas,monospace;white-space:pre-wrap}
+.cc-step pre b{color:#5be3a6;font-weight:500}
+@media (max-width:760px),(prefers-reduced-motion:reduce){.cc{height:auto;padding:clamp(72px,10vw,140px) 0}.cc-stick{position:static;height:auto}.cc-track{flex-direction:column;transform:none!important}.cc-step{flex-basis:auto;min-height:0}.cc-prog{display:none}}
+</style>
+<section class="cc" id="comeco" aria-labelledby="cc-t">
+ <div class="cc-stick">
+  <header class="cc-head">
+    <p class="cc-idx">12 / Como você começa</p>
+    <h2 id="cc-t" data-anot-box>Do teste ao <span data-anot="marca-texto">primeiro lucro</span> provado.</h2>
+    <div class="cc-prog" aria-hidden="true"><i></i></div>
+  </header>
+  <div class="cc-track">
+    <article class="cc-step"><span class="n">01</span><h3>Teste 7 dias</h3><p>Entre com dados de exemplo da sua moeda e do seu país, rodando ao vivo, ou conecte a sua casa real. Nenhuma mensagem de verdade sai durante o teste.</p><ul><li>Kanban ao vivo</li><li>Réguas</li><li>Lucro real</li></ul><span class="t">Hoje</span></article>
+    <article class="cc-step"><span class="n">02</span><h3>Instala no seu servidor</h3><p>Um servidor Linux simples e uma conta grátis na Cloudflare. O passo a passo leva cerca de 30 minutos e não abre nenhuma porta do servidor.</p><pre><b>$</b> curl -fsSL https://get.docker.com | sh
+<b>$</b> ./infra/install.sh --tunnel SEU_TOKEN --host crm.suacasa.com
+✓ painel no ar com HTTPS</pre><span class="t">Dia 1 · 30 minutos</span></article>
+    <article class="cc-step"><span class="n">03</span><h3>Conecta os eventos da casa</h3><p>A plataforma da casa envia cadastro, depósito, saque e aposta para o CAIYUAN. O contrato de eventos e o SDK do site já vêm prontos, com exemplos, para o técnico da plataforma.</p><ul><li>Cadastro</li><li>Depósito</li><li>Saque</li><li>Aposta</li><li>Saldo do canal</li></ul><span class="t">Dia 1 a 3</span></article>
+    <article class="cc-step"><span class="n">04</span><h3>Diagnóstico dos 30 dias</h3><p>Com o histórico da casa, o CAIYUAN mostra onde o dinheiro está escapando: bônus desperdiçado, jogo que fatura e não dá lucro, fonte de tráfego que dá prejuízo.</p><ul><li>Relatório em 4 idiomas</li><li>Sem dados pessoais</li></ul><span class="t">Primeira semana</span></article>
+    <article class="cc-step"><span class="n">05</span><h3>Liga os motores</h3><p>Réguas com grupo de controle, fila de dinheiro e chefe no bolso. Cada função tem vídeo tutorial nos 4 idiomas, e eu dou suporte pelo WhatsApp e pelo Telegram.</p><ul><li>31 tutoriais</li><li>PT · EN · 中文 · ES</li><li>Suporte direto</li></ul><span class="t">Daí em diante</span></article>
+  </div>
+ </div>
+</section>
+<script>
+(function(){
+  var sec=document.querySelector('.cc'); if(!sec) return;
+  var track=sec.querySelector('.cc-track'), bar=sec.querySelector('.cc-prog i'), steps=sec.querySelectorAll('.cc-step');
+  var mq=matchMedia('(max-width:760px),(prefers-reduced-motion:reduce)'), raf=0;
+  function upd(){ raf=0; if(mq.matches){track.style.transform='';steps.forEach(function(s){s.classList.add('on');});return;}
+    var r=sec.getBoundingClientRect(), total=sec.offsetHeight-innerHeight, p=Math.min(1,Math.max(0,-r.top/total));
+    var max=track.scrollWidth-innerWidth+40; track.style.transform='translate3d('+(-p*Math.max(0,max))+'px,0,0)'; bar.style.width=(p*100)+'%';
+    var act=Math.min(steps.length-1,Math.floor(p*steps.length*0.999)); steps.forEach(function(s,i){s.classList.toggle('on',i<=act);}); }
+  addEventListener('scroll',function(){ if(!raf) raf=requestAnimationFrame(upd); },{passive:true}); addEventListener('resize',upd); upd();
+})();
+</script>
+<!-- Dobra 13: Licença e segurança (cartão de licença com brilho que segue o mouse + camadas de segurança que se fecham no scroll) -->
+<style>
+.ls{background:var(--ink);color:#fff;padding:clamp(72px,10vw,140px) clamp(18px,2.25vw,30px)}
+.ls-in{max-width:1480px;margin:0 auto}
+.ls-head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:8px 30px;padding-bottom:18px;margin-bottom:clamp(28px,4vw,52px);border-bottom:1px solid rgba(255,255,255,.14)}
+.ls-idx{width:100%;margin:0 0 6px;color:var(--signal);font-size:10px;font-weight:700;letter-spacing:.09em;text-transform:uppercase}
+.ls h2{margin:0;max-width:16ch;font-size:clamp(40px,5.2vw,88px);font-weight:650;letter-spacing:-.075em;line-height:.86;text-transform:uppercase}
+.ls h2 em{color:var(--signal);font-style:normal}
+.ls-lead{max-width:46ch;margin:0;color:rgba(255,255,255,.62);font-size:15px;line-height:1.5}
+.ls-grid{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:clamp(24px,4vw,64px);align-items:start}
+.ls-card{--mx:50%;--my:30%;--rx:0deg;--ry:0deg;position:relative;padding:30px;border-radius:26px;overflow:hidden;background:radial-gradient(400px circle at var(--mx) var(--my),rgba(255,106,0,.28),transparent 45%),linear-gradient(150deg,#1d1d1d,#0f0f0f 60%);box-shadow:0 0 0 1px rgba(255,255,255,.1),0 50px 90px -40px rgba(255,106,0,.45);transform:perspective(900px) rotateX(var(--rx)) rotateY(var(--ry));transition:transform .2s ease-out}
+.ls-card:before{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.08) 45%,transparent 60%);background-size:250% 100%;animation:lsShine 6s linear infinite;pointer-events:none}
+@keyframes lsShine{from{background-position:150% 0}to{background-position:-100% 0}}
+.ls-brand{display:flex;justify-content:space-between;align-items:center;margin-bottom:34px;color:rgba(255,255,255,.55);font-size:11px;font-weight:700;letter-spacing:.09em;text-transform:uppercase}
+.ls-brand b{color:#fff;font-size:20px;letter-spacing:-.02em;text-transform:none}.ls-brand b span{color:var(--signal)}
+.ls-card h3{margin:0 0 6px;font-size:clamp(30px,3vw,44px);font-weight:750;letter-spacing:-.05em;line-height:1}
+.ls-card>p{margin:0 0 24px;color:rgba(255,255,255,.6);font-size:14.5px}
+.ls-li{margin:0 0 26px;padding:0;list-style:none}
+.ls-li li{display:flex;gap:12px;padding:12px 0;border-top:1px solid rgba(255,255,255,.09);font-size:14.5px}
+.ls-li li:before{content:"✓";flex:none;display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:rgba(255,106,0,.18);color:var(--signal);font-size:12px;font-weight:800}
+.ls-cta{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.ls-cta a{display:inline-flex;align-items:center;gap:12px;min-height:52px;padding:0 6px 0 22px;border-radius:99px;background:var(--signal);color:#fff;font-weight:700;font-size:15px;text-decoration:none}
+.ls-cta a i{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:#0b0b0b;font-style:normal}
+.ls-cta small{color:rgba(255,255,255,.5);font-size:12px}
+.ls-sec{margin:0;padding:0;list-style:none}
+.ls-sec li{display:grid;grid-template-columns:44px 1fr;gap:4px 14px;padding:18px 0;border-bottom:1px solid rgba(255,255,255,.1);opacity:.25;transform:translateX(14px);transition:opacity .6s,transform .6s cubic-bezier(.22,1,.36,1)}
+.ls-sec li.on{opacity:1;transform:none}
+.ls-sec .ic{grid-row:1/3;display:grid;place-items:center;width:44px;height:44px;border-radius:12px;background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1px rgba(255,255,255,.1)}
+.ls-sec .ic svg{width:20px;height:20px;stroke:var(--signal)}
+.ls-sec li.on .ic{background:rgba(255,106,0,.12)}
+.ls-sec b{font-size:16px;letter-spacing:-.02em}.ls-sec span{color:rgba(255,255,255,.58);font-size:13.5px;line-height:1.5}
+@media (max-width:1000px){.ls-grid{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){.ls-card:before{animation:none}.ls-sec li{opacity:1;transform:none}}
+</style>
+<section class="ls" id="licenca" aria-labelledby="ls-t">
+ <div class="ls-in">
+  <header class="ls-head">
+    <p class="ls-idx">13 / Licença e segurança</p>
+    <h2 id="ls-t" data-anot-box>O sistema é seu. <span data-anot="marca-texto">Os dados</span> também.</h2>
+    <p class="ls-lead">Você recebe o código-fonte e instala no seu servidor. Não existe mensalidade, e os dados dos seus jogadores não passam pelo servidor de ninguém. Nem pelo meu.</p>
+  </header>
+  <div class="ls-grid">
+    <div class="ls-card">
+      <div class="ls-brand"><b>CAIYUAN <span>财源</span></b>Licença vitalícia</div>
+      <h3>Código-fonte, para sempre.</h3>
+      <p>Uma compra. Roda enquanto você quiser.</p>
+      <ul class="ls-li">
+        <li>Instalado no seu servidor, com o seu domínio</li>
+        <li>Sem mensalidade e sem cobrança por jogador</li>
+        <li>Várias casas num painel só, cada uma isolada</li>
+        <li>Atualizações com backup e volta automática se algo falhar</li>
+        <li>Painel, tutoriais e relatórios em PT, EN, 中文 e ES</li>
+        <li>Suporte direto comigo no WhatsApp e no Telegram</li>
+        <li>Teste de 7 dias antes de comprar</li>
+      </ul>
+      <div class="ls-cta"><a href="#contato">Quero o valor da licença <i aria-hidden="true">→</i></a><small>Respondo pessoalmente.</small></div>
+    </div>
+    <ul class="ls-sec">
+      <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M7 7.5h.01M7 16.5h.01"/></svg></span><b>Dados no seu servidor</b><span>Jogadores, depósitos e conversas ficam no seu banco de dados. Você decide quem acessa e por quanto tempo guarda.</span></li>
+      <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h7v7H4zM13 13h7v7h-7zM13 4h7v7h-7zM4 13h7v7H4z"/></svg></span><b>Cada casa isolada no banco</b><span>O isolamento é feito pelo próprio banco de dados, linha por linha. Uma casa nunca enxerga os jogadores de outra.</span></li>
+      <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/><path d="M9 12l2 2 4-4"/></svg></span><b>Sem porta aberta</b><span>Na instalação recomendada, o acesso passa pelo túnel da Cloudflare, com HTTPS e proteção contra ataques. O servidor não expõe nenhuma porta para a internet.</span></li>
+      <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg></span><b>Chaves cifradas</b><span>Tokens da BM, do SMS e da IA ficam cifrados e nunca voltam para a tela. O histórico registra quem mudou o quê.</span></li>
+      <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><b>IA sem dado pessoal</b><span>A IA só consulta números agregados por listas de consultas prontas. Telefone, e-mail e nome de jogador nunca vão para ela.</span></li>
+    </ul>
+  </div>
+ </div>
+</section>
+<script>
+(function(){
+  var sec=document.querySelector('.ls'); if(!sec) return;
+  var card=sec.querySelector('.ls-card'), fine=matchMedia('(pointer:fine)').matches&&!matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(fine){ card.addEventListener('pointermove',function(e){var r=card.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
+      card.style.setProperty('--mx',(x*100)+'%');card.style.setProperty('--my',(y*100)+'%');card.style.setProperty('--ry',((x-.5)*8)+'deg');card.style.setProperty('--rx',((.5-y)*8)+'deg');});
+    card.addEventListener('pointerleave',function(){card.style.setProperty('--rx','0deg');card.style.setProperty('--ry','0deg');}); }
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var li=e.target,i=[].indexOf.call(li.parentNode.children,li);setTimeout(function(){li.classList.add('on');},i*140);io.unobserve(li);}});},{threshold:.5});
+  sec.querySelectorAll('.ls-sec li').forEach(function(li){io.observe(li);});
+})();
+</script>
+<!-- Dobra 14: FAQ (acordeão com altura animada) -->
+<style>
+.fq{background:var(--paper);color:var(--ink);padding:clamp(72px,10vw,140px) clamp(18px,2.25vw,30px)}
+.fq-in{max-width:1480px;margin:0 auto;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,5vw,90px)}
+.fq-idx{margin:0 0 14px;color:var(--signal);font-size:10px;font-weight:700;letter-spacing:.09em;text-transform:uppercase}
+.fq h2{position:sticky;top:110px;margin:0;font-size:clamp(40px,5vw,84px);font-weight:650;letter-spacing:-.075em;line-height:.86;text-transform:uppercase}
+.fq h2 em{color:var(--signal);font-style:normal}
+.fq-side p{max-width:36ch;margin:26px 0 0;color:var(--muted-dark);font-size:15px;line-height:1.5}
+.fq-list{border-top:1px solid var(--line)}
+.fq-it{border-bottom:1px solid var(--line)}
+.fq-q{display:flex;justify-content:space-between;align-items:center;gap:18px;width:100%;padding:22px 2px;border:0;background:none;color:inherit;font:inherit;font-size:clamp(17px,1.5vw,21px);font-weight:650;letter-spacing:-.02em;text-align:left;cursor:pointer}
+.fq-q i{flex:none;position:relative;width:34px;height:34px;border-radius:50%;background:rgba(11,11,11,.06);transition:background .3s,transform .4s cubic-bezier(.22,1,.36,1)}
+.fq-q i:before,.fq-q i:after{content:"";position:absolute;left:50%;top:50%;width:12px;height:2px;margin:-1px 0 0 -6px;background:currentColor;border-radius:2px}
+.fq-q i:after{transform:rotate(90deg);transition:transform .4s}
+.fq-it.open .fq-q i{background:var(--signal);color:#fff;transform:rotate(180deg)}.fq-it.open .fq-q i:after{transform:rotate(0)}
+.fq-q:focus-visible{outline:2px solid var(--signal);outline-offset:4px}
+.fq-a{display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s cubic-bezier(.22,1,.36,1)}
+.fq-it.open .fq-a{grid-template-rows:1fr}
+.fq-a>div{overflow:hidden}
+.fq-a p{margin:0;padding:0 50px 24px 2px;color:var(--muted-dark);font-size:15px;line-height:1.6}
+@media (max-width:900px){.fq-in{grid-template-columns:1fr}.fq h2{position:static}}
+</style>
+<section class="fq" id="faq" aria-labelledby="fq-t">
+ <div class="fq-in">
+  <div class="fq-side"><p class="fq-idx">14 / Perguntas</p><h2 id="fq-t">Antes de você <em>perguntar</em>.</h2><p>Não achou a sua? Me chama no WhatsApp ou no Telegram que eu respondo pessoalmente.</p></div>
+  <div class="fq-list">
+   <div class="fq-it"><button class="fq-q" type="button" aria-expanded="false">Preciso de programador para usar?<i aria-hidden="true"></i></button><div class="fq-a"><div><p>Para usar no dia a dia, não: tudo se faz pelo painel, e cada função tem vídeo nos 4 idiomas. Para instalar, o passo a passo leva cerca de 30 minutos e qualquer pessoa que acesse um servidor consegue seguir. Para conectar a casa, o técnico da sua plataforma envia os eventos usando o contrato e os exemplos que vêm prontos. Se travar em algum ponto, eu ajudo.</p></div></div></div>
+   <div class="fq-it"><button class="fq-q" type="button" aria-expanded="false">Funciona com a minha plataforma?<i aria-hidden="true"></i></button><div class="fq-a"><div><p>Funciona com qualquer plataforma que consiga avisar o CAIYUAN quando acontece um cadastro, um depósito, um saque ou uma aposta. Isso vale para plataforma própria, white label e 包网. Antes de comprar, você pode testar a conexão no período de 7 dias.</p></div></div></div>
+   <div class="fq-it"><button class="fq-q" type="button" aria-expanded="false">Meus dados passam por vocês?<i aria-hidden="true"></i></button><div class="fq-a"><div><p>Não. O sistema roda no seu servidor e os dados ficam no seu banco. Eu não tenho acesso a nada que você não me mostre.</p></div></div></div>
+   <div class="fq-it"><button class="fq-q" type="button" aria-expanded="false">Tem mensalidade?<i aria-hidden="true"></i></button><div class="fq-a"><div><p>Não. A licença é vitalícia. Os custos que continuam são os seus: o servidor, as mensagens da Meta no WhatsApp, o SMS do provedor que você escolher e, se usar, a sua chave de IA. Você vê e controla cada um.</p></div></div></div>
+   <div class="fq-it"><button class="fq-q" type="button" aria-expanded="false">E a IA, quanto custa?<i aria-hidden="true"></i></button><div class="fq-a"><div><p>Você coloca a sua própria chave (Anthropic ou qualquer serviço compatível com OpenAI) e define um teto de gasto por mês. Se não quiser lidar com isso, pode comprar créditos de IA diretamente comigo. Sem IA, tudo continua funcionando: só o "pergunte aos dados" fica desligado.</p></div></div></div>
+   <div class="fq-it"><button class="fq-q" type="button" aria-expanded="false">Posso ter várias casas?<i aria-hidden="true"></i></button><div class="fq-a"><div><p>Sim. Várias casas no mesmo painel, cada uma isolada no banco de dados, com moeda, fuso e idioma próprios. Uma régua que provou lucro numa casa pode ser copiada para outra com um clique.</p></div></div></div>
+   <div class="fq-it"><button class="fq-q" type="button" aria-expanded="false">Em quais idiomas?<i aria-hidden="true"></i></button><div class="fq-a"><div><p>O painel, os relatórios e os tutoriais estão em português, inglês, chinês e espanhol. Cada usuário escolhe o seu idioma, e cada jogador recebe as mensagens no idioma dele.</p></div></div></div>
+   <div class="fq-it"><button class="fq-q" type="button" aria-expanded="false">Como chegam as atualizações?<i aria-hidden="true"></i></button><div class="fq-a"><div><p>Você recebe o pacote da nova versão e roda um comando. O script faz backup antes e, se algo falhar, volta sozinho para a versão anterior.</p></div></div></div>
+   <div class="fq-it"><button class="fq-q" type="button" aria-expanded="false">O CAIYUAN prejudica o jogador para a casa lucrar?<i aria-hidden="true"></i></button><div class="fq-a"><div><p>Não. O filtro de jogo responsável roda antes de qualquer oferta. A recomendação de jogos nunca coloca na frente um jogo com RTP menor que o de uma alternativa equivalente. O radar de saque só avisa: nenhum saque é segurado nem atrasado.</p></div></div></div>
+   <div class="fq-it"><button class="fq-q" type="button" aria-expanded="false">Posso usar em qualquer país?<i aria-hidden="true"></i></button><div class="fq-a"><div><p>O CAIYUAN é uma ferramenta de CRM e de gestão. Quem opera a casa é responsável por seguir as leis e as licenças do país onde atua. O sistema foi feito para operadores que trabalham dentro das regras.</p></div></div></div>
+  </div>
+ </div>
+</section>
+<script>
+(function(){
+  document.querySelectorAll('.fq-it').forEach(function(it,i){ var b=it.querySelector('.fq-q');
+    if(i===0){it.classList.add('open');b.setAttribute('aria-expanded','true');}
+    b.addEventListener('click',function(){ var o=!it.classList.contains('open'); it.classList.toggle('open',o); b.setAttribute('aria-expanded',o); }); });
+})();
+</script>
+<!-- Dobra final: CTA (letreiro dos idiomas + chamada) e rodapé -->
+<style>
+.fc{position:relative;overflow:hidden;background:var(--ink);color:#fff;padding:clamp(80px,11vw,160px) 0 0}
+.fc-glow{position:absolute;left:50%;top:-30%;width:min(1100px,140vw);aspect-ratio:1;margin-left:min(-550px,-70vw);border-radius:50%;background:radial-gradient(circle,rgba(255,106,0,.32),rgba(255,106,0,0) 60%);pointer-events:none}
+.fc-in{position:relative;max-width:1100px;margin:0 auto;padding:0 clamp(18px,2.25vw,30px);text-align:center}
+.fc-idx{margin:0 0 18px;color:var(--signal);font-size:10px;font-weight:700;letter-spacing:.09em;text-transform:uppercase}
+.fc h2{margin:0 auto;max-width:14ch;font-size:clamp(46px,7vw,120px);font-weight:700;letter-spacing:-.075em;line-height:.85;text-transform:uppercase}
+.fc h2 em{color:var(--signal);font-style:normal}
+.fc-lead{max-width:52ch;margin:28px auto 0;color:rgba(255,255,255,.66);font-size:16.5px;line-height:1.55}
+.fc-btns{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:36px}
+.fc-btn{display:inline-flex;align-items:center;gap:14px;min-height:60px;padding:0 8px 0 26px;border-radius:99px;font-weight:700;font-size:16px;text-decoration:none;transition:transform .3s cubic-bezier(.3,1.6,.5,1)}
+.fc-btn:hover{transform:translateY(-3px)}
+.fc-btn i{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;font-style:normal}
+.fc-btn.wa{background:var(--signal);color:#fff;box-shadow:0 20px 40px -18px rgba(255,106,0,.9)}.fc-btn.wa i{background:#0b0b0b}
+.fc-btn.tg{border:1px solid rgba(255,255,255,.22);color:#fff}.fc-btn.tg i{background:rgba(255,255,255,.1)}
+.fc-small{margin:16px 0 0;color:rgba(255,255,255,.45);font-size:12.5px}
+.fc-mq{margin-top:clamp(60px,8vw,110px);padding:22px 0;border-top:1px solid rgba(255,255,255,.1);border-bottom:1px solid rgba(255,255,255,.1);overflow:hidden;white-space:nowrap}
+.fc-mq div{display:inline-flex;gap:48px;padding-right:48px;animation:fcMq 38s linear infinite;font-size:clamp(28px,3.4vw,52px);font-weight:700;letter-spacing:-.04em;color:rgba(255,255,255,.18)}
+.fc-mq b{color:#fff;font-weight:700}.fc-mq span{color:var(--signal)}
+@keyframes fcMq{to{transform:translateX(-100%)}}
+.ft{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:30px;max-width:1480px;margin:0 auto;padding:46px clamp(18px,2.25vw,30px) 40px;color:rgba(255,255,255,.55);font-size:13px;line-height:1.6}
+.ft b{display:block;margin-bottom:10px;color:#fff;font-size:14px}
+.ft a{display:block;color:rgba(255,255,255,.7);text-decoration:none}.ft a:hover{color:var(--signal)}
+.ft .legal{grid-column:1/-1;padding-top:22px;border-top:1px solid rgba(255,255,255,.1);font-size:11.5px;color:rgba(255,255,255,.4)}
+@media (max-width:760px){.ft{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){.fc-mq div{animation:none}}
+</style>
+<section class="fc" id="contato" aria-labelledby="fc-t">
+  <span class="fc-glow" aria-hidden="true"></span>
+  <div class="fc-in">
+    <p class="fc-idx">Próximo passo</p>
+    <h2 id="fc-t" data-anot-box>Descubra quanto a sua casa <em>deixa na mesa</em>.</h2>
+    <p class="fc-lead">Me chama e eu te mostro o CAIYUAN funcionando, libero o teste de 7 dias e, com 30 dias de dados da sua casa, te entrego o diagnóstico de onde o dinheiro está escapando. Sem compromisso.</p>
+    <div class="fc-btns">
+      <a class="fc-btn wa" data-contato="whatsapp" href="#contato">Falar no WhatsApp <i aria-hidden="true">→</i></a>
+      <a class="fc-btn tg" data-contato="telegram" href="#contato">Falar no Telegram <i aria-hidden="true">→</i></a>
+    </div>
+    <p class="fc-small">Atendimento em português, inglês, chinês e espanhol.</p>
+  </div>
+  <div class="fc-mq" aria-hidden="true"><div><b>CAIYUAN</b><span>财源</span><b>Lucro real</b><span>真实利润</span><b>Real profit</b><span>Ganancia real</span><b>Prova de lucro</b><span>利润验证</span><b>Licença vitalícia</b><span>永久授权</span></div><div><b>CAIYUAN</b><span>财源</span><b>Lucro real</b><span>真实利润</span><b>Real profit</b><span>Ganancia real</span><b>Prova de lucro</b><span>利润验证</span><b>Licença vitalícia</b><span>永久授权</span></div></div>
+  <footer class="ft">
+    <div><b>CAIYUAN 财源</b>CRM de lucro real para casas de apostas e cassinos online. Código-fonte com licença vitalícia, instalado no seu servidor.</div>
+    <div><b>Produto</b><a href="#como-funciona">Para onde vai o dinheiro</a><a href="#prova">Prova de lucro</a><a href="#motores-lucro">Motores de lucro</a><a href="#licenca">Licença e segurança</a></div>
+    <div><b>Contato</b><a data-contato="whatsapp" href="#contato">WhatsApp</a><a data-contato="telegram" href="#contato">Telegram</a><a href="#faq">Perguntas frequentes</a></div>
+    <p class="legal">© 2026 CAIYUAN 财源. O CAIYUAN é uma ferramenta de software. Cada operador é responsável por cumprir as leis, licenças e regras de jogo responsável do país onde atua. As telas e os números desta página são simulações com dados fictícios.</p>
+  </footer>
+</section>
+<script>
+/* Contato: preencha aqui o link do WhatsApp (https://wa.me/55DDDNUMERO) e do Telegram (https://t.me/usuario). Vazio = o botão leva para esta seção. */
+(function(){ var C={whatsapp:'',telegram:''};
+  document.querySelectorAll('[data-contato]').forEach(function(a){var u=C[a.dataset.contato]; if(u){a.href=u;a.target='_blank';a.rel='noopener';}}); })();
+/* Entrada suave dos blocos ao rolar a página */
+(function(){ if(matchMedia('(prefers-reduced-motion: reduce)').matches||!('IntersectionObserver' in window)) return;
+  var st=document.createElement('style'); st.textContent='.rv{opacity:0;transform:translateY(34px);transition:opacity .9s cubic-bezier(.22,1,.36,1),transform .9s cubic-bezier(.22,1,.36,1)}.rv.in{opacity:1;transform:none}'; document.head.appendChild(st);
+  var sel='.kb-head,.kb-board,.ds-head,.ds-grid,.pv-head,.pv-grid,.mt-head,.mt-grid,.sim-in,.tf-head,.tf-grid,.eq-head,.eq-grid,.eq-dre,.cb-in,.ls-head,.ls-grid,.fq-in,.fc-in';
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.12,rootMargin:'0px 0px -8% 0px'});
+  document.querySelectorAll(sel).forEach(function(el){ if(el.getBoundingClientRect().top>innerHeight){el.classList.add('rv');io.observe(el);} });
+})();
+</script>
 <!-- Marcações nos títulos: só 2 tipos, na cor de sinal do design system, medidos pela fonte (Inter Tight) para não invadir a linha de baixo -->
 <style>
 [data-anot-box]{position:relative;isolation:isolate;--mk:rgba(255,106,0,.26)}
-.ink-bg [data-anot-box],.upw-bento__t[data-anot-box],.ds h2[data-anot-box],.tf h2[data-anot-box],.mt h2[data-anot-box]{--mk:rgba(255,106,0,.42)}
+.ink-bg [data-anot-box],.cb h2[data-anot-box],.ls h2[data-anot-box],.fc h2[data-anot-box],.upw-bento__t[data-anot-box],.ds h2[data-anot-box],.tf h2[data-anot-box],.mt h2[data-anot-box]{--mk:rgba(255,106,0,.42)}
 .mk-hl,.mk-pen{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible;pointer-events:none}
 .mk-hl{z-index:-1}.mk-pen{z-index:2}
 .mk-n{position:absolute;z-index:3;white-space:nowrap;color:var(--signal);font:700 max(11px,.26em)/1 'Inter Tight',sans-serif;letter-spacing:.06em;text-transform:uppercase;pointer-events:none}
