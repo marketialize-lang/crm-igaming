@@ -35,7 +35,7 @@ body{margin:0;color:var(--paper);background:var(--near-black);font-family:var(--
 <body>
 <header class="topbar">
   <a class="brand" href="#"><img src="favicon.png" alt="">CAIYUAN<em>财源</em></a>
-  <nav class="topnav" aria-label="Seções"><a href="#como-funciona">Como funciona</a><a href="#jogadores">Jogadores</a><a href="#disparos">Disparos</a><a href="#motores">Motores de lucro</a><a href="#licenca">Licença</a><a href="#contato">Contato</a></nav>
+  <nav class="topnav" aria-label="Seções"><a href="#como-funciona">Como funciona</a><a href="#jogadores">Jogadores</a><a href="#disparos">Disparos</a><a href="#prova">Prova de lucro</a><a href="#licenca">Licença</a><a href="#contato">Contato</a></nav>
   <span class="live"><i></i> PT · EN · 中文 · ES</span>
 </header>
 <!-- Hero: globo de pontos (Upward Creative Academy, licença de uso em projeto próprio) -->
@@ -1128,6 +1128,126 @@ document.addEventListener('visibilitychange', function () { if (document.hidden)
   new IntersectionObserver(function(es){ if(es[0].isIntersecting&&!started){started=true;run();} }).observe(flow);
 })();
 </script>
+<!-- Dobra: Prova de lucro (grupo de controle, intervalo que estreita, pausa automática) -->
+<style>
+.pv{background:var(--paper-bright);color:var(--ink);padding:clamp(72px,10vw,140px) clamp(18px,2.25vw,30px);border-top:1px solid var(--line)}
+.pv-in{max-width:1480px;margin:0 auto}
+.pv-head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:8px 30px;padding-bottom:18px;margin-bottom:clamp(28px,4vw,52px);border-bottom:1px solid var(--line)}
+.pv-idx{width:100%;margin:0 0 6px;color:var(--signal);font-size:10px;font-weight:700;letter-spacing:.09em;text-transform:uppercase}
+.pv h2{margin:0;max-width:16ch;font-size:clamp(40px,5.2vw,88px);font-weight:650;letter-spacing:-.075em;line-height:.86;text-transform:uppercase}
+.pv h2 em{color:var(--signal);font-style:normal}
+.pv-lead{max-width:48ch;margin:0;color:var(--muted-dark);font-size:15px;line-height:1.5}
+.pv-grid{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:clamp(20px,3vw,44px)}
+.pv-lab{padding:22px;color:#f5f3ec;background:radial-gradient(70% 60% at 100% 0%,rgba(255,106,0,.18),transparent 60%),#0b0b0b}
+.pv-cap{display:flex;justify-content:space-between;gap:12px;margin:0 0 16px;color:rgba(245,243,236,.55);font-size:10px;font-weight:700;letter-spacing:.09em;text-transform:uppercase}
+.pv-cap b{color:#fff;font-variant-numeric:tabular-nums}
+.pv-groups{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:18px}
+.pv-g p{display:flex;justify-content:space-between;margin:0 0 8px;font-size:12px;color:rgba(245,243,236,.7)}
+.pv-g p b{color:#fff;font-variant-numeric:tabular-nums}
+.pv-dots{display:grid;grid-template-columns:repeat(16,1fr);gap:4px}
+.pv-dots i{aspect-ratio:1;border-radius:50%;background:rgba(245,243,236,.12);transition:background .35s,box-shadow .35s}
+.pv-dots i.on{background:var(--signal);box-shadow:0 0 8px rgba(255,106,0,.6)}
+.pv-g.ctl .pv-dots i.on{background:#f5f3ec;box-shadow:none}
+.pv-chart{display:block;width:100%;height:auto}
+.pv-chart text{fill:rgba(245,243,236,.5);font:500 10px 'Inter Tight',sans-serif}
+.pv-verdict{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:12px;padding:12px 14px;border-radius:10px;background:rgba(245,243,236,.06);font-size:13.5px;min-height:48px}
+.pv-verdict b{font-size:18px;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.pv-verdict.ok{background:rgba(91,227,166,.12)}.pv-verdict.ok b{color:#5be3a6}
+.pv-list{margin:0;padding:0;list-style:none;border-top:1px solid var(--line)}
+.pv-list li{display:grid;grid-template-columns:1fr auto;gap:4px 12px;padding:16px 2px;border-bottom:1px solid var(--line)}
+.pv-list .n{position:relative;font-size:15px;font-weight:650;letter-spacing:-.02em}
+.pv-list small{grid-column:1;color:var(--muted-dark);font-size:12px}
+.pv-st{grid-row:1/3;grid-column:2;align-self:center;padding:6px 10px;border-radius:99px;font-size:11.5px;font-weight:700;white-space:nowrap;background:rgba(11,11,11,.06);color:var(--muted-dark);transition:background .3s,color .3s}
+.pv-st.ok{background:rgba(25,195,125,.14);color:#0e8a58}.pv-st.bad{background:rgba(255,59,48,.12);color:#d92d20}
+.pv-list .n:after{content:"";position:absolute;left:-2px;right:-2px;top:55%;height:3px;background:var(--signal);transform:scaleX(0);transform-origin:left;transition:transform .5s cubic-bezier(.65,0,.35,1)}
+.pv-list li.cut .n:after{transform:scaleX(1)}
+.pv-arms{margin-top:22px}
+.pv-arms p{margin:0 0 10px;color:var(--muted-dark);font-size:10px;font-weight:700;letter-spacing:.09em;text-transform:uppercase}
+.pv-arm{display:grid;grid-template-columns:130px 1fr 44px;align-items:center;gap:10px;margin-bottom:8px;font-size:12.5px}
+.pv-arm .bar{height:10px;border-radius:10px;background:rgba(11,11,11,.07);overflow:hidden}
+.pv-arm .bar i{display:block;height:100%;border-radius:10px;background:var(--ink);transition:width .8s cubic-bezier(.22,1,.36,1)}
+.pv-arm:first-of-type .bar i{background:var(--signal)}
+.pv-arm b{text-align:right;font-variant-numeric:tabular-nums}
+.pv-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:clamp(28px,4vw,44px)}
+.pv-chips span{padding:8px 13px;border:1px solid var(--line);border-radius:99px;font-size:13px}
+.pv-note{margin:12px 0 0;color:var(--muted-dark);font-size:11px}
+@media (max-width:1050px){.pv-grid{grid-template-columns:1fr}}
+@media (max-width:560px){.pv-groups{grid-template-columns:1fr}.pv-arm{grid-template-columns:100px 1fr 40px}}
+</style>
+<section class="pv" id="prova" aria-labelledby="pv-t">
+ <div class="pv-in">
+  <header class="pv-head">
+    <p class="pv-idx">06 / Prova de lucro</p>
+    <h2 id="pv-t" data-anot-box>Cada régua <span data-anot="marca-texto">prova</span> que deu lucro. <em>Ou para sozinha.</em></h2>
+    <p class="pv-lead">Uma parte dos jogadores fica de fora de cada régua, sorteada e fixa. O CAIYUAN compara quem recebeu com quem não recebeu e mostra quanto lucro real a régua trouxe a mais, depois de bônus e royalty. Quando a conta fica negativa com segurança estatística, a régua pausa sozinha. Entre as ofertas de uma régua, a que rende mais passa a receber mais jogadores.</p>
+  </header>
+  <div class="pv-grid">
+    <div class="pv-lab" aria-live="polite">
+      <p class="pv-cap"><span>Régua: reativação 7 dias · WhatsApp + oferta</span><b class="pv-day">Dia 1 de 14</b></p>
+      <div class="pv-groups">
+        <div class="pv-g"><p>Recebeu a régua <b class="pv-ra">0%</b></p><div class="pv-dots" data-g="t"></div></div>
+        <div class="pv-g ctl"><p>Grupo de controle <b class="pv-rc">0%</b></p><div class="pv-dots" data-g="c"></div></div>
+      </div>
+      <svg class="pv-chart" viewBox="0 0 560 190" aria-hidden="true"></svg>
+      <div class="pv-verdict"><span class="pv-vt">Medindo. Ainda não dá para afirmar.</span><b class="pv-vv"></b></div>
+    </div>
+    <div>
+      <ul class="pv-list">
+        <li data-at="9" data-st="ok" data-txt="Provou lucro"><span class="n">Reativação 7 dias</span><small>WhatsApp + oferta · 10% no controle</small><span class="pv-st">Medindo</span></li>
+        <li data-at="6" data-st="ok" data-txt="Provou lucro"><span class="n">Cadastrou e não depositou</span><small>WhatsApp + SMS · 10% no controle</small><span class="pv-st">Medindo</span></li>
+        <li data-at="11" data-st="bad" data-txt="Pausada sozinha"><span class="n">Bônus de recarga 50%</span><small>dava prejuízo: quem recebeu ia depositar de qualquer jeito</small><span class="pv-st">Medindo</span></li>
+        <li data-at="99" data-st="" data-txt=""><span class="n">Cashback de sexta</span><small>começou há 6 dias</small><span class="pv-st">Medindo</span></li>
+      </ul>
+      <div class="pv-arms"><p>Ofertas da régua de reativação · quem recebe mais jogadores</p>
+        <div class="pv-arm"><span>20 rodadas grátis</span><span class="bar"><i style="width:50%"></i></span><b>50%</b></div>
+        <div class="pv-arm"><span>10% de bônus</span><span class="bar"><i style="width:50%"></i></span><b>50%</b></div>
+      </div>
+    </div>
+  </div>
+  <div class="pv-chips"><span>Grupo de controle sorteado e fixo</span><span>Resultado em lucro real</span><span>Intervalo sequencial: pode olhar todo dia sem enganar</span><span>Pausa automática do que dá prejuízo</span><span>Oferta que rende mais recebe mais jogadores</span><span>Orçamento mensal por régua</span><span>Jogo responsável checado antes de qualquer oferta</span></div>
+  <p class="pv-note">Simulação com números fictícios. Na sua casa, o resultado aparece com os seus jogadores.</p>
+ </div>
+</section>
+<script>
+(function(){
+  var sec=document.querySelector('.pv'); if(!sec) return;
+  var N=96, gT=sec.querySelector('[data-g=t]'), gC=sec.querySelector('[data-g=c]'), svg=sec.querySelector('.pv-chart');
+  function fill(g){for(var i=0;i<N;i++)g.appendChild(document.createElement('i'));} fill(gT); fill(gC);
+  var seed=7; function r(){seed=(seed*16807)%2147483647;return seed/2147483647;}
+  var oT=[],oC=[]; for(var i=0;i<N;i++){oT.push(i);oC.push(i);} oT.sort(function(){return r()-.5;}); oC.sort(function(){return r()-.5;});
+  var D=14, X=function(d){return 40+(d-1)*(500/(D-1));}, Y=function(v){return 150-(v+8)*(130/24);};
+  var est=[1.2,6.5,2.8,5.9,4.1,5.6,4.4,5.2,4.9,4.6,5.0,4.8,4.9,4.8], hw=function(d){return 13.5/Math.sqrt(d);};
+  var day=sec.querySelector('.pv-day'), ra=sec.querySelector('.pv-ra'), rc=sec.querySelector('.pv-rc'), vt=sec.querySelector('.pv-vt'), vv=sec.querySelector('.pv-vv'), vbox=sec.querySelector('.pv-verdict');
+  var items=sec.querySelectorAll('.pv-list li'), arms=sec.querySelectorAll('.pv-arm');
+  function chart(d){
+    var o='<path d="M40 '+Y(0)+'H540" stroke="rgba(245,243,236,.35)" stroke-dasharray="4 5"/><text x="540" y="'+(Y(0)-6)+'" text-anchor="end">zero: não fez diferença</text>';
+    var up='',lo='',ln='';
+    for(var k=1;k<=d;k++){up+=(k>1?'L':'M')+X(k).toFixed(1)+' '+Y(est[k-1]+hw(k)).toFixed(1); ln+=(k>1?'L':'M')+X(k).toFixed(1)+' '+Y(est[k-1]).toFixed(1);}
+    for(k=d;k>=1;k--) lo+='L'+X(k).toFixed(1)+' '+Y(est[k-1]-hw(k)).toFixed(1);
+    if(d>=1){ o+='<path d="'+up+lo+'Z" fill="rgba(255,106,0,.18)"/><path d="'+ln+'" fill="none" stroke="#ff6a00" stroke-width="2.5" stroke-linejoin="round"/>';
+      o+='<circle cx="'+X(d).toFixed(1)+'" cy="'+Y(est[d-1]).toFixed(1)+'" r="5" fill="#0b0b0b" stroke="#ff6a00" stroke-width="2.5"/>'; }
+    o+='<text x="40" y="14">lucro real a mais por jogador (R$), com a faixa de incerteza</text>';
+    [1,7,14].forEach(function(k){o+='<text x="'+X(k)+'" y="178" text-anchor="middle">dia '+k+'</text>';});
+    svg.innerHTML=o; }
+  function render(d){
+    day.textContent='Dia '+d+' de '+D;
+    var pt=Math.round(N*.31*d/D), pc=Math.round(N*.22*d/D);
+    gT.querySelectorAll('i').forEach(function(e,i){e.classList.toggle('on',oT.indexOf(i)<pt);});
+    gC.querySelectorAll('i').forEach(function(e,i){e.classList.toggle('on',oC.indexOf(i)<pc);});
+    ra.textContent=Math.round(pt/N*100)+'% depositaram'; rc.textContent=Math.round(pc/N*100)+'% depositaram';
+    chart(d);
+    var low=est[d-1]-hw(d);
+    if(low>0){ vbox.classList.add('ok'); vt.textContent='Provado: a régua dá lucro.'; vv.textContent='+R$ '+est[d-1].toFixed(2).replace('.',',')+' por jogador'; }
+    else { vbox.classList.remove('ok'); vt.textContent='Medindo. Ainda não dá para afirmar.'; vv.textContent=''; }
+    items.forEach(function(li){ var at=+li.dataset.at, st=li.querySelector('.pv-st'); var on=d>=at; st.className='pv-st'+(on?' '+li.dataset.st:''); st.textContent=on?li.dataset.txt:(at===99?'Medindo · dia 6':'Medindo'); li.classList.toggle('cut',on&&li.dataset.st==='bad'); });
+    var a=Math.min(80,50+Math.max(0,d-3)*3); arms[0].querySelector('i').style.width=a+'%'; arms[0].querySelector('b').textContent=a+'%'; arms[1].querySelector('i').style.width=(100-a)+'%'; arms[1].querySelector('b').textContent=(100-a)+'%';
+  }
+  var still=matchMedia('(prefers-reduced-motion: reduce)').matches, vis=false, d=1;
+  render(still?D:1); if(still) return;
+  new IntersectionObserver(function(es){vis=es[0].isIntersecting;}).observe(sec.querySelector('.pv-lab'));
+  setInterval(function(){ if(!vis) return; d=d>=D+3?1:d+1; render(Math.min(d,D)); },700);
+})();
+</script>
 <!-- Dobra 6: Simulador de dinheiro de volta (base: Upward "Simulador de Economia Solar", adaptado) -->
 <style>
 .sim{--a:#ff6a00;--g:#ffd27a;--mono:ui-monospace,'SF Mono',Menlo,Consolas,monospace;position:relative;isolation:isolate;overflow:hidden;padding:clamp(72px,9vw,130px) clamp(16px,4vw,48px);color:var(--ink);background:linear-gradient(180deg,#f3f2ef 0%,#f6efe4 60%,#fbe6cf 100%)}
@@ -1184,7 +1304,7 @@ document.addEventListener('visibilitychange', function () { if (document.hidden)
   <p class="sim-big" aria-hidden="true">财源</p>
   <div class="sim-in">
     <div>
-      <p class="sim-idx">06 / Simulador de lucro</p>
+      <p class="sim-idx">07 / Simulador de lucro</p>
       <h2 id="sim-t" data-anot-box>Quanto sua casa deixa <span data-anot="marca-texto">na mesa</span> por mês? <span class="dim">Arraste e veja.</span></h2>
       <p class="sim-lead">Coloque o GGR do mês, o royalty que você paga e quanto do bônus vai para quem ia depositar de qualquer jeito. A conta mostra o que volta para o caixa em 12 meses. Lá dentro, o CAIYUAN mede esses números com grupo de controle; aqui, você usa os seus.</p>
       <div class="sim-ctl">
@@ -1309,7 +1429,7 @@ document.addEventListener('visibilitychange', function () { if (document.hidden)
 <section class="tf" id="trafego" aria-labelledby="tf-t">
  <div class="tf-in">
   <header class="tf-head">
-    <p class="tf-idx">07 / Tráfego e afiliados</p>
+    <p class="tf-idx">08 / Tráfego e afiliados</p>
     <h2 id="tf-t" data-anot-box>O depositante <span data-anot="marca-texto">mais barato</span> pode ser o que <em>dá prejuízo</em>.</h2>
     <p class="tf-lead">O CAIYUAN liga cada jogador à fonte que trouxe ele, seja anúncio, blogueiro, afiliado ou orgânico, e mostra o lucro real de cada fonte depois de royalty, taxa, imposto, bônus e comissão. Aí você corta de uma vez quem só traz depositante e dobra quem traz jogador que fica.</p>
   </header>
@@ -1443,7 +1563,7 @@ document.addEventListener('visibilitychange', function () { if (document.hidden)
 <section class="eq" id="equipe" aria-labelledby="eq-t">
  <div class="eq-in">
   <header class="eq-head">
-    <p class="eq-idx">08 / Equipe e financeiro</p>
+    <p class="eq-idx">09 / Equipe e financeiro</p>
     <h2 id="eq-t" data-anot-box>Ponto, folha e <em>提成</em> fecham <span data-anot="marca-texto">sozinhos</span>.</h2>
     <p class="eq-lead">Cada funcionário bate entrada, lanche e saída no painel, no fuso dele. O CAIYUAN cruza com a escala que você definiu, separa atraso, falta e hora extra, soma a comissão 提成 de quem bateu meta e entrega a folha pronta. As regras são suas: tolerância, multiplicador de hora extra, banco de horas e descontos.</p>
   </header>
