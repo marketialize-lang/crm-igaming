@@ -1248,6 +1248,146 @@ document.addEventListener('visibilitychange', function () { if (document.hidden)
   setInterval(function(){ if(!vis) return; d=d>=D+3?1:d+1; render(Math.min(d,D)); },700);
 })();
 </script>
+<!-- Dobra: Motores de lucro (abas com progresso automático + palco animado por motor) -->
+<style>
+.mt{background:var(--ink);color:#fff;padding:clamp(72px,10vw,140px) clamp(18px,2.25vw,30px)}
+.mt-in{max-width:1480px;margin:0 auto}
+.mt-head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:8px 30px;padding-bottom:18px;margin-bottom:clamp(28px,4vw,52px);border-bottom:1px solid rgba(255,255,255,.14)}
+.mt-idx{width:100%;margin:0 0 6px;color:var(--signal);font-size:10px;font-weight:700;letter-spacing:.09em;text-transform:uppercase}
+.mt h2{margin:0;max-width:17ch;font-size:clamp(40px,5.2vw,88px);font-weight:650;letter-spacing:-.075em;line-height:.86;text-transform:uppercase}
+.mt h2 em{color:var(--signal);font-style:normal}
+.mt-lead{max-width:46ch;margin:0;color:rgba(255,255,255,.62);font-size:15px;line-height:1.5}
+.mt-grid{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(20px,3vw,48px);align-items:start}
+.mt-tabs{margin:0;padding:0;list-style:none;border-top:1px solid rgba(255,255,255,.12)}
+.mt-tab{position:relative;display:grid;grid-template-columns:34px 1fr;gap:2px 10px;width:100%;padding:16px 4px 18px;border:0;border-bottom:1px solid rgba(255,255,255,.12);background:none;color:inherit;text-align:left;cursor:pointer;font:inherit;opacity:.45;transition:opacity .3s}
+.mt-tab:hover,.mt-tab.on{opacity:1}
+.mt-tab span{grid-row:1/3;color:var(--signal);font-size:12px;font-weight:700;font-variant-numeric:tabular-nums;padding-top:3px}
+.mt-tab b{font-size:19px;font-weight:650;letter-spacing:-.03em}
+.mt-tab small{display:none;color:rgba(255,255,255,.6);font-size:13.5px;line-height:1.45}
+.mt-tab.on small{display:block}
+.mt-tab i{position:absolute;left:0;bottom:-1px;height:2px;width:0;background:var(--signal)}
+.mt-tab:focus-visible{outline:2px solid var(--signal);outline-offset:2px}
+.mt-stage{position:relative;min-height:470px;padding:24px;border-radius:24px;background:radial-gradient(70% 60% at 100% 0%,rgba(255,106,0,.16),transparent 60%),#141414;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08);overflow:hidden}
+.mt-cap{display:flex;justify-content:space-between;gap:10px;margin:0 0 16px;color:rgba(255,255,255,.5);font-size:10px;font-weight:700;letter-spacing:.09em;text-transform:uppercase}
+.mt-cap b{color:var(--signal)}
+.mt-fade{animation:mtIn .5s cubic-bezier(.22,1,.36,1) both}
+@keyframes mtIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.mt-row{display:grid;grid-template-columns:1fr 130px 92px;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.08);font-size:13.5px;transition:opacity .4s}
+.mt-row .nm{position:relative}
+.mt-row .nm:after{content:"";position:absolute;left:-2px;right:-2px;top:52%;height:2px;background:var(--signal);transform:scaleX(0);transform-origin:left;transition:transform .45s cubic-bezier(.65,0,.35,1)}
+.mt-row.cut .nm:after{transform:scaleX(1)}.mt-row.cut{opacity:.6}
+.mt-row small{display:block;color:rgba(255,255,255,.45);font-size:11.5px}
+.mt-bar{position:relative;height:8px;border-radius:8px;background:rgba(255,255,255,.08)}
+.mt-bar i{position:absolute;top:0;bottom:0;left:50%;border-radius:8px;transition:width .7s cubic-bezier(.22,1,.36,1),left .7s cubic-bezier(.22,1,.36,1)}
+.mt-bar:after{content:"";position:absolute;left:50%;top:-3px;bottom:-3px;width:1px;background:rgba(255,255,255,.35)}
+.mt-tag{justify-self:end;padding:5px 9px;border-radius:99px;font-size:11px;font-weight:700;white-space:nowrap;background:rgba(255,255,255,.08);color:rgba(255,255,255,.7)}
+.mt-tag.ok{background:rgba(91,227,166,.14);color:#5be3a6}.mt-tag.bad{background:rgba(255,106,0,.16);color:#ffb27a}
+.mt-big{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-top:18px;padding:14px 16px;border-radius:14px;background:rgba(255,255,255,.05)}
+.mt-big span{color:rgba(255,255,255,.6);font-size:12.5px}.mt-big b{font-size:28px;font-weight:750;letter-spacing:-.04em;font-variant-numeric:tabular-nums;color:#5be3a6}
+.mt-vs{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.mt-box{padding:16px;border-radius:14px;background:rgba(255,255,255,.05);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08);transition:box-shadow .4s,background .4s}
+.mt-box.win{background:rgba(255,106,0,.1);box-shadow:inset 0 0 0 1px var(--signal)}
+.mt-box p{margin:0 0 10px;font-size:14px;font-weight:650}.mt-box dl{margin:0;display:grid;grid-template-columns:1fr auto;gap:6px 10px;font-size:12.5px}.mt-box dt{color:rgba(255,255,255,.55)}.mt-box dd{margin:0;text-align:right;font-variant-numeric:tabular-nums}
+.mt-box .tot{grid-column:1/3;display:flex;justify-content:space-between;margin-top:6px;padding-top:8px;border-top:1px solid rgba(255,255,255,.1);font-weight:700}
+.mt-term{margin-top:14px;padding:12px 14px;border-radius:10px;background:#0b0b0b;font:500 12px/1.6 ui-monospace,Menlo,Consolas,monospace;color:rgba(255,255,255,.75);min-height:66px}
+.mt-term .g{color:#5be3a6}
+.mt-q{display:flex;flex-direction:column;gap:8px}
+.mt-qi{max-height:90px;display:grid;grid-template-columns:1fr auto auto;align-items:center;gap:12px;padding:13px 14px;border-radius:12px;background:rgba(255,255,255,.05);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08);font-size:13.5px;transition:transform .5s cubic-bezier(.65,0,.35,1),opacity .5s}
+.mt-qi small{display:block;color:rgba(255,255,255,.45);font-size:11.5px}
+.mt-qi b{color:#5be3a6;font-variant-numeric:tabular-nums;white-space:nowrap}
+.mt-qi u{padding:7px 12px;border-radius:99px;background:var(--signal);color:#fff;font-size:12px;font-weight:700;text-decoration:none;transition:transform .2s}
+.mt-qi u.press{transform:scale(.9)}
+.mt-qi.out{transform:translateX(110%);opacity:0;max-height:0;padding-top:0;padding-bottom:0;margin-top:-8px;box-shadow:none}
+.mt-qi{transition:transform .5s cubic-bezier(.65,0,.35,1),opacity .5s,max-height .45s .35s,padding .45s .35s,margin .45s .35s}
+.mt-ch{display:grid;grid-template-columns:90px 1fr 120px;align-items:center;gap:12px;padding:14px 0;border-bottom:1px solid rgba(255,255,255,.08);font-size:13.5px}
+.mt-ch .tr{position:relative;height:14px;border-radius:14px;background:rgba(255,255,255,.08);overflow:hidden}
+.mt-ch .tr i{position:absolute;inset:0 auto 0 0;border-radius:14px;background:#5be3a6;transition:width 1.4s cubic-bezier(.22,1,.36,1),background .4s}
+.mt-ch .tr em{position:absolute;top:-3px;bottom:-3px;width:2px;background:#fff;font-style:normal}
+.mt-ch.low .tr i{background:#ff3b30}
+.mt-ch small{text-align:right;color:rgba(255,255,255,.6);font-variant-numeric:tabular-nums}
+.mt-alert{margin-top:16px;padding:13px 15px;border-radius:12px;background:rgba(255,59,48,.12);color:#ffb3ad;font-size:13.5px;opacity:0;transform:translateY(8px);transition:opacity .4s,transform .4s}
+.mt-alert.on{opacity:1;transform:none}
+.mt-tbl{position:relative}
+.mt-gr{position:absolute;left:0;right:0;display:grid;grid-template-columns:1fr 100px 90px 110px;align-items:center;gap:10px;height:52px;padding:0 4px;border-bottom:1px solid rgba(255,255,255,.08);font-size:13.5px;transition:top .8s cubic-bezier(.65,0,.35,1)}
+.mt-gr.hd{position:relative;height:30px;color:rgba(255,255,255,.45);font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.mt-gr span:not(:first-child){text-align:right;font-variant-numeric:tabular-nums}
+.mt-gr .lr{font-weight:700;color:#5be3a6}
+.mt-badge{display:inline-block;margin-left:8px;padding:2px 7px;border-radius:99px;background:var(--signal);color:#fff;font-size:10px;font-weight:700;vertical-align:1px}
+.mt-sw{display:inline-flex;margin-bottom:16px;padding:4px;border-radius:99px;background:rgba(255,255,255,.07)}
+.mt-sw span{padding:7px 12px;border-radius:99px;font-size:12px;font-weight:700;color:rgba(255,255,255,.6);transition:background .3s,color .3s}
+.mt-sw span.on{background:#fff;color:#0b0b0b}
+.mt-note2{margin:14px 0 0;color:rgba(255,255,255,.45);font-size:11.5px;line-height:1.45}
+@media (max-width:1000px){.mt-grid{grid-template-columns:1fr}.mt-stage{min-height:0}}
+@media (max-width:560px){.mt-row{grid-template-columns:1fr 70px}.mt-row .mt-tag{grid-column:1/3;justify-self:start}.mt-vs{grid-template-columns:1fr}.mt-gr{grid-template-columns:1fr 70px 80px}.mt-gr span:nth-child(3){display:none}.mt-ch{grid-template-columns:60px 1fr 90px}}
+</style>
+<section class="mt" id="motores-lucro" aria-labelledby="mt-t">
+ <div class="mt-in">
+  <header class="mt-head">
+    <p class="mt-idx">07 / Motores de lucro</p>
+    <h2 id="mt-t" data-anot-box>Onde o dinheiro <span data-anot="marca-texto">escapa</span>, tem um motor <em>fechando a torneira</em>.</h2>
+    <p class="mt-lead">Seis motores rodam sozinhos em cima do lucro real de cada jogador e de cada jogo. Quando um deles acha dinheiro, a ação aparece na fila com o valor esperado. Você aprova com um clique ou deixa no automático.</p>
+  </header>
+  <div class="mt-grid">
+    <div class="mt-tabs" role="tablist" aria-label="Motores de lucro"></div>
+    <div class="mt-stage" role="tabpanel" aria-live="polite"></div>
+  </div>
+ </div>
+</section>
+<script>
+(function(){
+  var sec=document.querySelector('.mt'); if(!sec) return;
+  var tabs=sec.querySelector('.mt-tabs'), stage=sec.querySelector('.mt-stage'), T=[];
+  function brl(v,c){return (v<0?'−':'')+(c||'R$ ')+Math.abs(Math.round(v)).toLocaleString('pt-BR');}
+  function later(ms,f){T.push(setTimeout(f,ms));}
+  function count(el,to,ms,c){var s=performance.now();(function st(n){var k=Math.min(1,(n-s)/ms),e=1-Math.pow(1-k,3);el.textContent=brl(to*e,c);if(k<1)T.push(requestAnimationFrame(st));})(s);}
+  var M=[
+   {n:'Bônus desperdiçado',d:'Acha os grupos em que o bônus não muda nada, porque o jogador ia depositar de qualquer jeito, e corta ali.',run:function(){
+     var R=[['VIP que deposita toda semana','efeito do bônus perto de zero',2,'bad','cortar'],['Recarga de sexta à noite','efeito do bônus perto de zero',-3,'bad','cortar'],['Cadastrou e não depositou','bônus faz depositar',38,'ok','manter'],['Morno, de 3 a 7 dias','bônus faz voltar',24,'ok','manter'],['Congelado, mais de 30 dias','bônus faz voltar pouco',9,'ok','manter']];
+     stage.innerHTML='<p class="mt-cap"><span>Efeito do bônus por grupo · medido com grupo de controle</span><b>ao vivo</b></p>'+R.map(function(r){return '<div class="mt-row"><span class="nm">'+r[0]+'<small>'+r[1]+'</small></span><span class="mt-bar"><i></i></span><span class="mt-tag">medindo</span></div>';}).join('')+'<div class="mt-big"><span>Bônus que deixa de sair por mês</span><b class="v">R$ 0</b></div>';
+     var rows=stage.querySelectorAll('.mt-row');
+     R.forEach(function(r,i){later(300+i*250,function(){var b=rows[i].querySelector('i'),w=Math.abs(r[2])*1.1;b.style.background=r[2]>10?'#5be3a6':'#ffb27a';b.style.left=(r[2]>=0?50:50-w)+'%';b.style.width=w+'%';});
+       later(2000+i*350,function(){var t=rows[i].querySelector('.mt-tag');t.className='mt-tag '+r[3];t.textContent=r[3]==='bad'?'bônus cortado':'bônus mantido';if(r[3]==='bad')rows[i].classList.add('cut');});});
+     later(2900,function(){count(stage.querySelector('.v'),31200,1400);});}},
+   {n:'Rodadas grátis no lugar de dinheiro',d:'Quando rodadas grátis custam menos que bônus em dinheiro, o CAIYUAN manda a ordem para a sua plataforma conceder.',run:function(){
+     stage.innerHTML='<p class="mt-cap"><span>Mesma oferta, dois custos</span><b>jogador: #51325</b></p><div class="mt-vs"><div class="mt-box a"><p>R$ 20 de bônus em dinheiro</p><dl><dt>Valor dado</dt><dd>R$ 20,00</dd><dt>Royalty do provedor</dt><dd>—</dd><div class="tot"><span>Custo para a casa</span><span>R$ 20,00</span></div></dl></div><div class="mt-box b"><p>20 rodadas de R$ 1 no jogo do criador</p><dl><dt>Retorno esperado pelo RTP</dt><dd>R$ 19,30</dd><dt>Parte que volta em apostas</dt><dd>−R$ 11,60</dd><dt>Taxa de rodada ao provedor</dt><dd>R$ 0,00</dd><div class="tot"><span>Custo para a casa</span><span>R$ 7,70</span></div></dl></div></div><div class="mt-term"></div><p class="mt-note2">Valores ilustrativos. O custo real sai do RTP e da aposta de cada jogo cadastrado, e o jogo do criador não paga taxa de rodada ao provedor.</p>';
+     later(1600,function(){stage.querySelector('.b').classList.add('win');});
+     var term=stage.querySelector('.mt-term'), L=['→ ação: conceder_rodadas_gratis','  jogador #51325 · 20 rodadas · jogo do criador','  assinatura HMAC conferida pela sua plataforma','<span class="g">✓ rodadas concedidas. Economia nesta oferta: R$ 12,30</span>'];
+     L.forEach(function(l,i){later(2400+i*650,function(){term.innerHTML+=(i?'<br>':'')+l;});});}},
+   {n:'Fila de dinheiro de 1 clique',d:'Toda manhã, as ações que valem dinheiro em ordem de valor. Cada uma diz quanto deve render.',run:function(){
+     var Q=[['Recarregar o canal GCash antes das 18h','radar de saque',null],['Levar a régua provada para a casa 2','reativação 7 dias provou lucro na casa 1',18400],['Parar bônus no grupo VIP semanal','bônus desperdiçado',12600],['Contatar 3 baleias paradas há 9 dias','pelo gerente VIP',9800],['Pausar o bônus de recarga 50%','dava prejuízo no controle',4200]];
+     stage.innerHTML='<p class="mt-cap"><span>Fila de dinheiro · hoje</span><b>aprovado hoje <span class="ap">R$ 0</span></b></p><div class="mt-q">'+Q.map(function(q){return '<div class="mt-qi"><span>'+q[0]+'<small>'+q[1]+'</small></span><b>'+(q[2]?'+'+brl(q[2])+'/mês':'evita saque parado')+'</b><u>Aprovar</u></div>';}).join('')+'</div>';
+     var items=stage.querySelectorAll('.mt-qi'), ap=stage.querySelector('.ap'), tot=0;
+     [1,2,3].forEach(function(i,k){later(1300+k*1500,function(){var u=items[i].querySelector('u');u.classList.add('press');later(220,function(){u.classList.remove('press');items[i].classList.add('out');tot+=Q[i][2];ap.textContent=brl(tot);});});});}},
+   {n:'Radar de saque',d:'Prevê os saques das próximas horas por canal de pagamento e avisa antes de o saldo do canal acabar.',run:function(){
+     var C=[['PIX','R$ 420 mil','prev. 24h: R$ 190 mil',82,40],['GCash','₱ 260 mil','prev. 24h: ₱ 440 mil',30,58],['USDT','US$ 61 mil','prev. 24h: US$ 22 mil',74,30]];
+     stage.innerHTML='<p class="mt-cap"><span>Saldo do canal x saques previstos para 24h</span><b>atualiza a cada saque</b></p>'+C.map(function(c){return '<div class="mt-ch"><b>'+c[0]+'</b><span class="tr"><i style="width:0"></i><em style="left:'+c[4]+'%"></em></span><small>'+c[1]+'<br>'+c[2]+'</small></div>';}).join('')+'<p class="mt-note2">A linha branca é o total de saques previstos para as próximas 24 horas.</p><div class="mt-alert">GCash: o saldo cruza o piso por volta das 18h. Recarga sugerida: ₱ 200 mil. O radar só avisa: nenhum saque é segurado nem atrasado.</div>';
+     var rows=stage.querySelectorAll('.mt-ch');
+     C.forEach(function(c,i){later(300+i*200,function(){rows[i].querySelector('i').style.width=c[3]+'%';});});
+     later(1900,function(){rows[1].classList.add('low');rows[1].querySelector('i').style.width='22%';});
+     later(2500,function(){stage.querySelector('.mt-alert').classList.add('on');});}},
+   {n:'Lucro por jogo',d:'O jogo que mais fatura nem sempre é o que mais deixa dinheiro. O ranking muda quando entra o royalty.',run:function(){
+     var G=[['Fortune Slot X',410,18],['Roleta ao vivo',380,25],['Crash Rocket',300,14],['Fruta Dourada',290,0,1],['Mines Pro',150,10]];
+     G.forEach(function(g){g.lr=g[1]*(1-g[2]/100);});
+     stage.innerHTML='<p class="mt-cap"><span>Jogos do mês · em mil R$</span><b class="lbl">ordenado por GGR</b></p><div class="mt-tbl"><div class="mt-gr hd"><span>Jogo</span><span>GGR</span><span>Royalty</span><span>Lucro real</span></div></div><p class="mt-note2">Valores ilustrativos. Lucro real aqui é o GGR menos o royalty do provedor. Na sua casa entram também bônus, taxas e impostos.</p>';
+     var tbl=stage.querySelector('.mt-tbl'), el=G.map(function(g,i){var d=document.createElement('div');d.className='mt-gr';d.style.top=(30+i*52)+'px';d.innerHTML='<span>'+g[0]+(g[3]?'<span class="mt-badge">criador</span>':'')+'</span><span>'+g[1]+'</span><span>'+g[2]+'%</span><span class="lr">'+Math.round(g.lr)+'</span>';tbl.appendChild(d);return d;});
+     tbl.style.height=(30+G.length*52)+'px';
+     later(2000,function(){stage.querySelector('.lbl').textContent='ordenado por lucro real';var o=G.map(function(g,i){return i;}).sort(function(a,b){return G[b].lr-G[a].lr;});o.forEach(function(gi,pos){el[gi].style.top=(30+pos*52)+'px';});});}},
+   {n:'Jogos do criador sem royalty',d:'Na recomendação de jogos, o gosto do jogador vem primeiro. O jogo sem royalty só ganha no empate, e nunca com RTP menor.',run:function(){
+     stage.innerHTML='<p class="mt-cap"><span>Próximo jogo sugerido para #50030</span><b>gosta de slots de fruta</b></p><div class="mt-sw"><span class="on">Com royalty</span><span>Sem royalty</span></div><div class="mt-vs"><div class="mt-box a"><p>Fruit Party de provedor</p><dl><dt>Afinidade com o jogador</dt><dd>0,82</dd><dt>RTP</dt><dd>96,5%</dd><dt>Royalty</dt><dd>14%</dd></dl></div><div class="mt-box b"><p>Fruta Dourada <span class="mt-badge">Jogo do criador do CAIYUAN</span></p><dl><dt>Afinidade com o jogador</dt><dd>0,81</dd><dt>RTP</dt><dd>96,5%</dd><dt>Royalty</dt><dd>0%</dd></dl></div></div><div class="mt-big"><span>Lucro real a mais por mês com a prioridade ligada</span><b class="v">R$ 0</b></div><p class="mt-note2">Regra fixa no código: nunca sugere um jogo com RTP menor que o de uma alternativa equivalente. O selo é visível e a prioridade se liga e desliga por casa.</p>';
+     var sw=stage.querySelectorAll('.mt-sw span');
+     later(1500,function(){sw[0].classList.remove('on');sw[1].classList.add('on');stage.querySelector('.b').classList.add('win');});
+     later(2100,function(){count(stage.querySelector('.v'),21000,1300);});}}];
+  M.forEach(function(m,i){var b=document.createElement('button');b.className='mt-tab';b.type='button';b.setAttribute('role','tab');
+    b.innerHTML='<span>0'+(i+1)+'</span><b>'+m.n+'</b><small>'+m.d+'</small><i></i>';b.addEventListener('click',function(){user=true;go(i);});tabs.appendChild(b);});
+  var bts=tabs.querySelectorAll('.mt-tab'), cur=-1, DUR=7500, t0=0, user=false, vis=false, still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function go(i){T.forEach(function(x){clearTimeout(x);cancelAnimationFrame(x);});T=[];cur=i;t0=performance.now();
+    bts.forEach(function(b,k){b.classList.toggle('on',k===i);b.setAttribute('aria-selected',k===i);b.querySelector('i').style.width='0';});
+    stage.classList.remove('mt-fade');void stage.offsetWidth;stage.classList.add('mt-fade');M[i].run();}
+  function tick(n){ if(vis&&cur>=0&&!still){var k=(n-t0)/DUR; bts[cur].querySelector('i').style.width=Math.min(100,k*100)+'%'; if(k>=1&&!user) go((cur+1)%M.length);} requestAnimationFrame(tick);}
+  new IntersectionObserver(function(es){vis=es[0].isIntersecting; if(vis&&cur<0) go(0);},{threshold:.3}).observe(stage);
+  requestAnimationFrame(tick);
+})();
+</script>
 <!-- Dobra 6: Simulador de dinheiro de volta (base: Upward "Simulador de Economia Solar", adaptado) -->
 <style>
 .sim{--a:#ff6a00;--g:#ffd27a;--mono:ui-monospace,'SF Mono',Menlo,Consolas,monospace;position:relative;isolation:isolate;overflow:hidden;padding:clamp(72px,9vw,130px) clamp(16px,4vw,48px);color:var(--ink);background:linear-gradient(180deg,#f3f2ef 0%,#f6efe4 60%,#fbe6cf 100%)}
@@ -1304,7 +1444,7 @@ document.addEventListener('visibilitychange', function () { if (document.hidden)
   <p class="sim-big" aria-hidden="true">财源</p>
   <div class="sim-in">
     <div>
-      <p class="sim-idx">07 / Simulador de lucro</p>
+      <p class="sim-idx">08 / Simulador de lucro</p>
       <h2 id="sim-t" data-anot-box>Quanto sua casa deixa <span data-anot="marca-texto">na mesa</span> por mês? <span class="dim">Arraste e veja.</span></h2>
       <p class="sim-lead">Coloque o GGR do mês, o royalty que você paga e quanto do bônus vai para quem ia depositar de qualquer jeito. A conta mostra o que volta para o caixa em 12 meses. Lá dentro, o CAIYUAN mede esses números com grupo de controle; aqui, você usa os seus.</p>
       <div class="sim-ctl">
@@ -1429,7 +1569,7 @@ document.addEventListener('visibilitychange', function () { if (document.hidden)
 <section class="tf" id="trafego" aria-labelledby="tf-t">
  <div class="tf-in">
   <header class="tf-head">
-    <p class="tf-idx">08 / Tráfego e afiliados</p>
+    <p class="tf-idx">09 / Tráfego e afiliados</p>
     <h2 id="tf-t" data-anot-box>O depositante <span data-anot="marca-texto">mais barato</span> pode ser o que <em>dá prejuízo</em>.</h2>
     <p class="tf-lead">O CAIYUAN liga cada jogador à fonte que trouxe ele, seja anúncio, blogueiro, afiliado ou orgânico, e mostra o lucro real de cada fonte depois de royalty, taxa, imposto, bônus e comissão. Aí você corta de uma vez quem só traz depositante e dobra quem traz jogador que fica.</p>
   </header>
@@ -1563,7 +1703,7 @@ document.addEventListener('visibilitychange', function () { if (document.hidden)
 <section class="eq" id="equipe" aria-labelledby="eq-t">
  <div class="eq-in">
   <header class="eq-head">
-    <p class="eq-idx">09 / Equipe e financeiro</p>
+    <p class="eq-idx">10 / Equipe e financeiro</p>
     <h2 id="eq-t" data-anot-box>Ponto, folha e <em>提成</em> fecham <span data-anot="marca-texto">sozinhos</span>.</h2>
     <p class="eq-lead">Cada funcionário bate entrada, lanche e saída no painel, no fuso dele. O CAIYUAN cruza com a escala que você definiu, separa atraso, falta e hora extra, soma a comissão 提成 de quem bateu meta e entrega a folha pronta. As regras são suas: tolerância, multiplicador de hora extra, banco de horas e descontos.</p>
   </header>
@@ -1649,7 +1789,7 @@ document.addEventListener('visibilitychange', function () { if (document.hidden)
 <!-- Marcações nos títulos: só 2 tipos, na cor de sinal do design system, medidos pela fonte (Inter Tight) para não invadir a linha de baixo -->
 <style>
 [data-anot-box]{position:relative;isolation:isolate;--mk:rgba(255,106,0,.26)}
-.ink-bg [data-anot-box],.upw-bento__t[data-anot-box],.ds h2[data-anot-box],.tf h2[data-anot-box]{--mk:rgba(255,106,0,.42)}
+.ink-bg [data-anot-box],.upw-bento__t[data-anot-box],.ds h2[data-anot-box],.tf h2[data-anot-box],.mt h2[data-anot-box]{--mk:rgba(255,106,0,.42)}
 .mk-hl,.mk-pen{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible;pointer-events:none}
 .mk-hl{z-index:-1}.mk-pen{z-index:2}
 .mk-n{position:absolute;z-index:3;white-space:nowrap;color:var(--signal);font:700 max(11px,.26em)/1 'Inter Tight',sans-serif;letter-spacing:.06em;text-transform:uppercase;pointer-events:none}
