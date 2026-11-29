@@ -5,7 +5,7 @@ Español neutro para Latinoamérica. Las versiones en portugués son la fuente d
 | Documento | Para quién |
 |---|---|
 | [INSTALACION.md](INSTALACION.md) | El operador / administrador de sistemas: instalar en un VPS con Cloudflare Tunnel y respaldos en R2 |
-| [ACTUALIZACION.md](ACTUALIZACION.md) | El operador / administrador de sistemas: actualizar sin soporte, con respaldo y reversión automática |
+| [ACTUALIZACION.md](ACTUALIZACION.md) | El operador / administrador de sistemas: actualizar de forma segura, con respaldo y reversión automática |
 | [GUIA-RAPIDA.md](GUIA-RAPIDA.md) | Todo el equipo: resumen de los módulos del panel |
 
 Otros documentos (en portugués o inglés, por ahora):

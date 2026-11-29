@@ -151,7 +151,7 @@ export const GUIDES: Record<string, Record<GuideLocale, Guide>> = {
       tips: [
         "Os dias precisam crescer: Quente < Morno < Frio.",
         "Quem acabou de cair de Quente para Morno é o melhor momento para uma oferta.",
-        "O emoji de temperatura é o mesmo nos três idiomas, para leitura rápida pela equipe.",
+        "O emoji de temperatura é o mesmo em todos os idiomas, para leitura rápida pela equipe.",
       ],
     },
     en: {
@@ -167,7 +167,7 @@ export const GUIDES: Record<string, Record<GuideLocale, Guide>> = {
       tips: [
         "Days must grow: Hot < Warm < Cold.",
         "A player who just dropped from Hot to Warm is the best moment for an offer.",
-        "The temperature emoji is the same in all three languages for quick reading by your team.",
+        "The temperature emoji is the same in every language for quick reading by your team.",
       ],
     },
     "zh-CN": {
@@ -183,7 +183,7 @@ export const GUIDES: Record<string, Record<GuideLocale, Guide>> = {
       tips: [
         "天数必须递增:热 < 温 < 冷。",
         "刚从「热」降到「温」的会员,是发放优惠的最佳时机。",
-        "三种语言使用相同的热度图标,方便团队快速识别。",
+        "所有语言使用相同的热度图标,方便团队快速识别。",
       ],
     },
     es: {
@@ -334,7 +334,7 @@ export const GUIDES: Record<string, Record<GuideLocale, Guide>> = {
         "Escolha o gatilho: por exemplo, cadastro sem depósito ou queda de temperatura.",
         "Adicione os passos: esperar, conferir uma condição (já depositou?) e enviar uma mensagem ou bônus.",
         "Escolha o canal de cada passo: WhatsApp ou os canais grátis (e-mail, notificação, pop-up).",
-        "Defina o texto nos três idiomas, usando as variáveis (nome, bônus).",
+        "Defina o texto nos idiomas dos seus jogadores, usando as variáveis (nome, bônus).",
         "Ative a régua. Acompanhe quantos jogadores entraram, receberam e depositaram.",
       ],
       tips: [
@@ -350,7 +350,7 @@ export const GUIDES: Record<string, Record<GuideLocale, Guide>> = {
         "Choose the trigger: for example, registered without deposit or a temperature drop.",
         "Add the steps: wait, check a condition (did they deposit?) and send a message or bonus.",
         "Choose the channel of each step: WhatsApp or the free channels (email, push, pop-up).",
-        "Write the text in the three languages, using variables (name, bonus).",
+        "Write the text in your players' languages, using variables (name, bonus).",
         "Activate the flow. Track how many players entered, received and deposited.",
       ],
       tips: [
@@ -366,7 +366,7 @@ export const GUIDES: Record<string, Record<GuideLocale, Guide>> = {
         "选择触发条件:例如注册未充值,或热度下降。",
         "添加步骤:等待、判断条件(是否已充值?)、发送消息或彩金。",
         "为每个步骤选择渠道:WhatsApp 或免费渠道(邮件、通知、弹窗)。",
-        "用三种语言填写文案,可使用变量(姓名、彩金)。",
+        "用会员的语言填写文案,可使用变量(姓名、彩金)。",
         "启用流程,并跟踪进入、收到消息和充值的会员数量。",
       ],
       tips: [
@@ -382,7 +382,7 @@ export const GUIDES: Record<string, Record<GuideLocale, Guide>> = {
         "Elija el disparador: por ejemplo, registro sin depósito o caída de temperatura.",
         "Agregue los pasos: esperar, revisar una condición (¿ya depositó?) y enviar un mensaje o bono.",
         "Elija el canal de cada paso: WhatsApp o los canales gratis (correo, notificación, pop-up).",
-        "Defina el texto en los idiomas, usando las variables (nombre, bono).",
+        "Defina el texto en los idiomas de sus jugadores, usando las variables (nombre, bono).",
         "Active el flujo. Siga cuántos jugadores entraron, recibieron y depositaron.",
       ],
       tips: ["Hay un silencio nocturno obligatorio: no se envía nada de madrugada.", "Existe un límite diario de mensajes por persona, sumando todas las casas.", "Empiece con un solo flujo, mida durante una semana y luego cree los demás."],
@@ -591,7 +591,7 @@ export const GUIDES: Record<string, Record<GuideLocale, Guide>> = {
       ],
       tips: [
         "O pop-up só aparece quando o jogador volta ao site; a notificação exige que ele tenha aceitado antes.",
-        "Escreva o assunto e o texto do e-mail nos três idiomas.",
+        "Escreva o assunto e o texto do e-mail nos idiomas dos seus jogadores.",
         "Use um domínio de e-mail com SPF e DKIM configurados para não cair no spam.",
       ],
     },
@@ -607,7 +607,7 @@ export const GUIDES: Record<string, Record<GuideLocale, Guide>> = {
       ],
       tips: [
         "The pop-up only appears when the player returns to the site; push requires prior acceptance.",
-        "Write the email subject and body in the three languages.",
+        "Write the email subject and body in your players' languages.",
         "Use an email domain with SPF and DKIM set up to stay out of spam.",
       ],
     },
@@ -623,7 +623,7 @@ export const GUIDES: Record<string, Record<GuideLocale, Guide>> = {
       ],
       tips: [
         "弹窗只在会员再次访问站点时出现;通知需要会员事先允许。",
-        "邮件主题和正文请用三种语言填写。",
+        "邮件主题和正文请用会员的语言填写。",
         "邮件域名请配置 SPF 和 DKIM,以免进入垃圾邮件。",
       ],
     },
@@ -637,7 +637,7 @@ export const GUIDES: Record<string, Record<GuideLocale, Guide>> = {
         "SDK del sitio (pop-up y notificación): siga las instrucciones del SDK en Canales (y apps/site-sdk/README.md) y pida al programador que lo coloque en las páginas de la casa.",
         "En los flujos y campañas, elija el orden de los canales; marque \"solo gratis\" para nunca gastar en WhatsApp.",
       ],
-      tips: ["El pop-up solo aparece cuando el jugador vuelve al sitio; la notificación exige que la haya aceptado antes.", "Escriba el asunto y el texto del correo en los idiomas.", "Use un dominio de correo con SPF y DKIM configurados para no caer en spam."],
+      tips: ["El pop-up solo aparece cuando el jugador vuelve al sitio; la notificación exige que la haya aceptado antes.", "Escriba el asunto y el texto del correo en los idiomas de sus jugadores.", "Use un dominio de correo con SPF y DKIM configurados para no caer en spam."],
     },
   },
 
@@ -1146,7 +1146,7 @@ export const GUIDES: Record<string, Record<GuideLocale, Guide>> = {
   },
   "license-updates": {
     "pt-BR": {
-      why: "A licença libera o uso no seu servidor, e as atualizações trazem melhorias e correções. Como não há suporte do vendedor, a atualização é um script que faz backup, migra, confere a saúde e volta sozinho se algo der errado.",
+      why: "A licença libera o uso no seu servidor, e as atualizações trazem melhorias e correções. A atualização é um script seguro sozinho que faz backup, migra, confere a saúde e volta sozinho se algo der errado.",
       how: "Configurações > Licença e atualizações, e o script infra/update.sh no servidor.",
       steps: [
         "Em Configurações > Licença e atualizações, copie o ID da instalação e envie ao vendedor para receber o arquivo de licença.",
@@ -1162,7 +1162,7 @@ export const GUIDES: Record<string, Record<GuideLocale, Guide>> = {
       ],
     },
     en: {
-      why: "The license unlocks use on your server, and updates bring improvements and fixes. Since there is no vendor support, the update is a script that backs up, migrates, checks health and rolls back by itself if something goes wrong.",
+      why: "The license unlocks use on your server, and updates bring improvements and fixes. The update is a script that is safe on its own and that backs up, migrates, checks health and rolls back by itself if something goes wrong.",
       how: "Settings > License and updates, and the infra/update.sh script on the server.",
       steps: [
         "In Settings > License and updates, copy the installation ID and send it to the vendor to receive the license file.",
@@ -1178,7 +1178,7 @@ export const GUIDES: Record<string, Record<GuideLocale, Guide>> = {
       ],
     },
     "zh-CN": {
-      why: "授权允许您在自己的服务器上使用系统,更新则带来改进和修复。由于卖方不提供支持,更新由脚本完成:自动备份、迁移、检查健康状态,出问题时自动回滚。",
+      why: "授权允许您在自己的服务器上使用系统,更新则带来改进和修复。更新由脚本完成,自身足够安全:自动备份、迁移、检查健康状态,出问题时自动回滚。",
       how: "设置 > 授权与更新,以及服务器上的 infra/update.sh 脚本。",
       steps: [
         "在 设置 > 授权与更新 中复制安装 ID,发给卖方以获取授权文件。",
@@ -1194,7 +1194,7 @@ export const GUIDES: Record<string, Record<GuideLocale, Guide>> = {
       ],
     },
     es: {
-      why: "La licencia habilita el uso en su servidor, y las actualizaciones traen mejoras y correcciones. Como no hay soporte del vendedor, la actualización es un script que hace respaldo, migra, verifica la salud y revierte solo si algo sale mal.",
+      why: "La licencia habilita el uso en su servidor, y las actualizaciones traen mejoras y correcciones. La actualización es un script seguro por sí solo, que hace respaldo, migra, verifica la salud y revierte solo si algo sale mal.",
       how: "Configuración > Licencia y actualizaciones, y el script infra/update.sh en el servidor.",
       steps: [
         "En Configuración > Licencia y actualizaciones, copie el ID de la instalación y envíelo al vendedor para recibir el archivo de licencia.",

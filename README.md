@@ -4,7 +4,7 @@
 
 > 财源 = "fonte de riqueza" (财源广进). Marca: `apps/web/public/brand/`.
 
-CRM **self-hosted, white-label e vitalício** para donos de casas de apostas, vendido como **código-fonte**: cada dono **instala no próprio servidor** (os dados nunca saem dele) com **suporte do vendedor**, e o sistema se explica sozinho para reduzir chamados, em pt-BR, English e 中文: assistente de primeira configuração, tutoriais em vídeo e texto, ajuda "?" em cada página e atualização com backup e volta automática. Recursos: Kanban de jogadores por temperatura que se move sozinho, disparos automáticos de WhatsApp, influenciadores com comissão, Pixel da Meta e uma camada de dinheiro (receita em risco, fila do dia, saúde do bônus, pagamentos, cohort, relatório diário). Interface em **português, English e 中文**.
+CRM **self-hosted, white-label e vitalício** para donos de casas de apostas, vendido como **código-fonte**: cada dono **instala no próprio servidor** (os dados nunca saem dele) com **suporte do vendedor**, e o sistema se explica sozinho para reduzir chamados, em pt-BR, English, 中文 e Español: assistente de primeira configuração, tutoriais em vídeo e texto, ajuda "?" em cada página e atualização com backup e volta automática. Recursos: Kanban de jogadores por temperatura que se move sozinho, disparos automáticos de WhatsApp, influenciadores com comissão, Pixel da Meta e uma camada de dinheiro (receita em risco, fila do dia, saúde do bônus, pagamentos, cohort, relatório diário). Interface em **português, English e 中文**.
 
 ## Componentes
 
@@ -26,7 +26,7 @@ CRM **self-hosted, white-label e vitalício** para donos de casas de apostas, ve
 - **Instalação no servidor do próprio cliente** (VPS + Docker, ~30 min): `./infra/install.sh`. É o modelo principal.
 - **Teste de 7 dias** = uma **licença de teste instalada no servidor do cliente**; a licença definitiva é carregada depois em *Configurações > Licença e atualizações*, sem reinstalar.
 - **Teste grátis hospedado** (`install.sh --trial`, `docs/OPERACAO-TRIAL.md`) é **opcional e não é o modelo principal**: serve só ao vendedor que queira uma demonstração na própria infraestrutura.
-- **Atualizações sem suporte**: `./infra/update.sh pacote.tar.gz` (backup, migração, verificação de saúde e volta automática). Guia: `docs/ATUALIZACAO.md` (en: `docs/en/UPDATING.md`, 中文: `docs/zh/UPDATING.md`).
+- **Atualizações seguras sozinhas**: `./infra/update.sh pacote.tar.gz` (backup, migração, verificação de saúde e volta automática). Guia: `docs/ATUALIZACAO.md` (en: `docs/en/UPDATING.md`, 中文: `docs/zh/UPDATING.md`).
 
 ## Começar
 

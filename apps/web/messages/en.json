@@ -543,7 +543,7 @@
     },
     "updateTitle": "Version and updates",
     "installedVersion": "Installed version",
-    "updateText": "No vendor support needed: the script backs up, migrates, checks health and rolls back by itself if anything fails. Run it on the server where the system is installed.",
+    "updateText": "Safe on its own: the script backs up, migrates, checks health and rolls back by itself if anything fails. Run it on the server where the system is installed.",
     "cmd": {
       "update": "Update (.tar.gz package)",
       "rollback": "Undo the last update"
@@ -661,7 +661,7 @@
       "expiresIn": "Expires in {s}s"
     },
     "connectSubmit": "Connect",
-    "templatesIntro": "Templates used by automation flows and campaigns, in up to 3 languages. Each player gets their own language.",
+    "templatesIntro": "Templates used by automation flows and campaigns, in up to 4 languages. Each player gets their own language.",
     "newTemplate": "New template",
     "category": {
       "marketing": "Marketing",
@@ -2076,7 +2076,7 @@
       "hint": "The bot uses the player's language. You can use '{nome}' for their name.",
       "saved": "Saved.",
       "errors": {
-        "empty": "Fill in the text in all 3 languages."
+        "empty": "Fill in the text in all 4 languages."
       }
     },
     "report": {
@@ -2439,7 +2439,7 @@
   "tutorials": {
     "titleA": "Tutorials",
     "titleB": "and guides",
-    "subtitle": "A video and a step-by-step guide for each feature. Everything explains itself, no support needed.",
+    "subtitle": "A video and a step-by-step guide for each feature. Everything explains itself, and support comes straight from the seller.",
     "list": "Tutorial list",
     "openWizard": "Setup assistant",
     "helpHere": "Help for this page",

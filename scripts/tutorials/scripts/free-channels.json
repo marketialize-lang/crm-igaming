@@ -132,22 +132,22 @@
    "bullets": {
     "pt-BR": [
      "Pop-up só aparece quando o jogador volta ao site",
-     "Escreva o e-mail nos três idiomas",
+     "Escreva o e-mail nos idiomas dos seus jogadores",
      "Configure SPF e DKIM para não cair no spam"
     ],
     "en": [
      "Pop-ups only show when the player returns to the site",
-     "Write the email in all three languages",
+     "Write the email in your players' languages",
      "Set up SPF and DKIM to avoid spam"
     ],
     "zh-CN": [
      "弹窗只在会员再次访问站点时出现",
-     "邮件请用三种语言填写",
+     "邮件请用会员的语言填写",
      "配置 SPF 和 DKIM,避免进垃圾箱"
     ],
     "es": [
      "El pop-up solo aparece cuando el jugador vuelve al sitio",
-     "Escriba el correo en los idiomas",
+     "Escriba el correo en los idiomas de sus jugadores",
      "Configure SPF y DKIM para no caer en spam"
     ]
    },

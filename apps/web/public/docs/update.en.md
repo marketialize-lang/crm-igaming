@@ -1,8 +1,8 @@
-# Updating — no support needed, automatic rollback
+# Updating — safe on its own, automatic rollback
 
 > This guide: [pt-BR](../ATUALIZACAO.md) · **English** · [中文](../zh/UPDATING.md)
 
-The system is sold as **source code** and runs on **your own server**. There is no vendor support, so updating is designed to be safe on its own: the `infra/update.sh` script backs up, applies the new version, migrates the database, restarts, checks health and, **if any step fails, rolls itself back to the previous version with your data as it was**.
+The system is sold as **source code** and runs on **your own server**. The seller provides support (WhatsApp and Telegram), but updating is designed to be safe without depending on anyone: the `infra/update.sh` script backs up, applies the new version, migrates the database, restarts, checks health and, **if any step fails, rolls itself back to the previous version with your data as it was**.
 
 Estimated time: 5 to 15 minutes (the system is offline while updating).
 

@@ -64,5 +64,5 @@
 - Números grandes em **万** (ex.: 12,3万) no zh; em pt/en, separadores locais.
 - **Cor de variação**: padrão chinês (vermelho = alta, verde = queda) automático quando o idioma é zh, com opção de trocar.
 - Rótulos curtos: os textos em zh ocupam ~40% do comprimento do pt; os componentes devem aceitar texto curto e longo sem quebrar.
-- Temperaturas: manter emoji/ícone igual nos 3 idiomas (🔥 etc.) para leitura universal.
+- Temperaturas: manter emoji/ícone igual em todos os idiomas (🔥 etc.) para leitura universal.
 

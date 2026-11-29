@@ -80,10 +80,10 @@
    ],
    "highlight": null,
    "narration": {
-    "pt-BR": "Em cada passo, escolha o canal: WhatsApp ou os canais grátis. Escreva o texto nos três idiomas com as variáveis de nome e bônus.",
-    "en": "In each step, choose the channel: WhatsApp or the free channels. Write the text in the three languages using the name and bonus variables.",
-    "zh-CN": "每一步选择渠道:WhatsApp 或免费渠道。用姓名、彩金等变量,用三种语言写好文案。",
-    "es": "En cada paso, elija el canal: WhatsApp o los canales gratis. Escriba el texto en los idiomas con las variables de nombre y bono."
+    "pt-BR": "Em cada passo, escolha o canal: WhatsApp ou os canais grátis. Escreva o texto nos idiomas dos seus jogadores com as variáveis de nome e bônus.",
+    "en": "In each step, choose the channel: WhatsApp or the free channels. Write the text in your players' languages using the name and bonus variables.",
+    "zh-CN": "每一步选择渠道:WhatsApp 或免费渠道。用姓名、彩金等变量,用会员的语言写好文案。",
+    "es": "En cada paso, elija el canal: WhatsApp o los canales gratis. Escriba el texto en los idiomas de sus jugadores con las variables de nombre y bono."
    }
   },
   {

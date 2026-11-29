@@ -1,6 +1,6 @@
 # Canais grátis: e-mail, notificação web (Web Push) e pop-up
 
-> Este sistema roda no **seu próprio servidor**, sem suporte do vendedor. O script do site é instalado pelo seu programador (veja [SDK-DO-SITE.md](SDK-DO-SITE.md)).
+> Este sistema roda no **seu próprio servidor**, com suporte direto do vendedor. O script do site é instalado pelo seu programador (veja [SDK-DO-SITE.md](SDK-DO-SITE.md)).
 > Versões: [en](en/FREE-CHANNELS.md) · [中文](zh/FREE-CHANNELS.md).
 
 E-mail, notificação no navegador (Web Push) e pop-up no site **não têm custo por mensagem**. Servem para o que não precisa de WhatsApp e como alternativa quando uma janela paga não vale a pena.
@@ -16,6 +16,6 @@ Menu: **Canais**. Escolha a casa e configure cada canal.
 
 ## Dicas
 - O pop-up só aparece quando o jogador volta ao site; a notificação exige que ele tenha aceitado antes.
-- Escreva o assunto e o texto do e-mail nos três idiomas.
+- Escreva o assunto e o texto do e-mail nos idiomas dos seus jogadores.
 - Use um domínio de e-mail com SPF, DKIM e DMARC configurados para não cair no spam.
 - "Entregue" no e-mail significa aceito pelo servidor SMTP; "aberto" depende de imagens e pode ser inflado por proteções de privacidade.

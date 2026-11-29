@@ -543,7 +543,7 @@
     },
     "updateTitle": "Versión y actualizaciones",
     "installedVersion": "Versión instalada",
-    "updateText": "Sin soporte del vendedor: el script hace respaldo, migra, verifica la salud y revierte solo si algo falla. Ejecútelo en el servidor donde está instalado el sistema.",
+    "updateText": "Seguro por sí solo: el script hace respaldo, migra, verifica la salud y revierte solo si algo falla. Ejecútelo en el servidor donde está instalado el sistema.",
     "cmd": {
       "update": "Actualizar (paquete .tar.gz)",
       "rollback": "Deshacer la última actualización"
@@ -661,7 +661,7 @@
       "expiresIn": "Expira en {s}s"
     },
     "connectSubmit": "Conectar",
-    "templatesIntro": "Plantillas usadas por los flujos y campañas, en hasta 3 idiomas. El jugador las recibe en su idioma.",
+    "templatesIntro": "Plantillas usadas por los flujos y campañas, en hasta 4 idiomas. El jugador las recibe en su idioma.",
     "newTemplate": "Nueva plantilla",
     "category": {
       "marketing": "Marketing",
@@ -2076,7 +2076,7 @@
       "hint": "El robot usa el idioma del jugador. Puede usar '{nome}' para su nombre.",
       "saved": "Guardado.",
       "errors": {
-        "empty": "Complete el texto en los 3 idiomas."
+        "empty": "Complete el texto en los 4 idiomas."
       }
     },
     "report": {
@@ -2439,7 +2439,7 @@
   "tutorials": {
     "titleA": "Tutoriales",
     "titleB": "y guías",
-    "subtitle": "Video y paso a paso de cada funcionalidad. Todo se explica solo, sin necesidad de soporte.",
+    "subtitle": "Video y paso a paso de cada funcionalidad. Todo se explica solo, y el soporte es directo con el vendedor.",
     "list": "Lista de tutoriales",
     "openWizard": "Asistente de configuración",
     "helpHere": "Ayuda sobre esta página",

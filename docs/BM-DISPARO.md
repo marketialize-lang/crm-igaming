@@ -1,6 +1,6 @@
 # Disparo pela sua própria BM (WhatsApp oficial) com estimativa de custo
 
-> Este sistema roda no **seu próprio servidor**. Não há suporte do vendedor: a conta Meta, os números, os modelos e o gasto são seus. Este guia e os tutoriais do painel são o manual completo.
+> Este sistema roda no **seu próprio servidor**. A conta Meta, os números, os modelos e o gasto são seus; o vendedor dá suporte na configuração. Este guia e os tutoriais do painel são o manual completo.
 > Versões: [en](en/BM-BROADCAST.md) · [中文](zh/BM-BROADCAST.md).
 
 ## O que é

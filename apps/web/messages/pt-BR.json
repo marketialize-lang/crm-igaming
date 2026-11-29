@@ -543,7 +543,7 @@
     },
     "updateTitle": "Versão e atualizações",
     "installedVersion": "Versão instalada",
-    "updateText": "Sem suporte do vendedor: o script faz backup, migra, confere a saúde e volta sozinho se algo falhar. Rode no servidor onde o sistema está instalado.",
+    "updateText": "Seguro sozinho: o script faz backup, migra, confere a saúde e volta sozinho se algo falhar. Rode no servidor onde o sistema está instalado.",
     "cmd": {
       "update": "Atualizar (pacote .tar.gz)",
       "rollback": "Desfazer a última atualização"
@@ -661,7 +661,7 @@
       "expiresIn": "Expira em {s}s"
     },
     "connectSubmit": "Conectar",
-    "templatesIntro": "Modelos usados pelas réguas e campanhas, em até 3 idiomas. O jogador recebe no idioma dele.",
+    "templatesIntro": "Modelos usados pelas réguas e campanhas, em até 4 idiomas. O jogador recebe no idioma dele.",
     "newTemplate": "Novo modelo",
     "category": {
       "marketing": "Marketing",
@@ -2076,7 +2076,7 @@
       "hint": "O robô usa o idioma do jogador. Você pode usar '{nome}' para o nome dele.",
       "saved": "Salvo.",
       "errors": {
-        "empty": "Preencha o texto nos 3 idiomas."
+        "empty": "Preencha o texto nos 4 idiomas."
       }
     },
     "report": {
@@ -2439,7 +2439,7 @@
   "tutorials": {
     "titleA": "Tutoriais",
     "titleB": "e guias",
-    "subtitle": "Vídeo e passo a passo de cada funcionalidade. Tudo se explica sozinho, sem precisar de suporte.",
+    "subtitle": "Vídeo e passo a passo de cada funcionalidade. Tudo se explica sozinho, e o suporte é direto com o vendedor.",
     "list": "Lista de tutoriais",
     "openWizard": "Assistente de configuração",
     "helpHere": "Ajuda sobre esta página",

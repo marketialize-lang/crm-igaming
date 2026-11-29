@@ -1,8 +1,8 @@
-# Atualização — sem suporte, com volta automática
+# Atualização — segura sozinha, com volta automática
 
 > Este guia: **pt-BR** · [English](en/UPDATING.md) · [中文](zh/UPDATING.md)
 
-O sistema é vendido como **código-fonte** e roda no **seu próprio servidor**. Não há suporte do vendedor, então a atualização foi feita para ser segura sozinha: o script `infra/update.sh` faz backup, aplica a versão nova, migra o banco, reinicia, confere a saúde e, **se qualquer passo falhar, volta sozinho para a versão anterior com os dados de antes**.
+O sistema é vendido como **código-fonte** e roda no **seu próprio servidor**. O vendedor dá suporte (WhatsApp e Telegram), mas a atualização foi feita para ser segura sem depender de ninguém: o script `infra/update.sh` faz backup, aplica a versão nova, migra o banco, reinicia, confere a saúde e, **se qualquer passo falhar, volta sozinho para a versão anterior com os dados de antes**.
 
 Tempo estimado: 5 a 15 minutos (o sistema fica fora do ar durante a atualização).
 

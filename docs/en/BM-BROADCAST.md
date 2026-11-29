@@ -1,6 +1,6 @@
 # Broadcast via your own BM (official WhatsApp) with cost estimate
 
-> This system runs on **your own server**. There is no support from the seller: the Meta account, the numbers, the templates and the spend are yours. This guide and the in-app tutorials are the whole manual.
+> This system runs on **your own server**. The Meta account, the numbers, the templates and the spend are yours; the seller supports you through setup. This guide and the in-app tutorials are the whole manual.
 > The Portuguese tutorial in the panel is the source of truth. Screen names below follow the English interface.
 
 ## What it is

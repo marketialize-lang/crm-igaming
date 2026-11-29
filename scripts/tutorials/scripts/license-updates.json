@@ -97,10 +97,10 @@
    ],
    "highlight": "[data-tour=license-status]",
    "narration": {
-    "pt-BR": "Como não há suporte do vendedor, planeje a atualização num horário calmo, com o backup à mão.",
-    "en": "Since there is no seller support, plan the update for a quiet hour, with the backup at hand.",
-    "zh-CN": "由于卖方不提供支持,请在业务清淡的时段更新,并提前备好备份。",
-    "es": "Como no hay soporte del vendedor, planifique la actualización en un horario tranquilo, con el respaldo a mano."
+    "pt-BR": "Mesmo com o suporte por perto, planeje a atualização num horário calmo, com o backup à mão.",
+    "en": "Even with support close by, plan the update for a quiet hour, with the backup ready.",
+    "zh-CN": "即使有技术支持,也请在业务清淡的时段更新,并提前备好备份。",
+    "es": "Aunque tenga soporte cerca, planifique la actualización en un horario tranquilo, con el respaldo a mano."
    }
   },
   {

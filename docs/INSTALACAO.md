@@ -1,6 +1,6 @@
 # Instalação — passo a passo
 
-> **Como o sistema funciona:** você recebe o **código-fonte** e instala no **seu próprio servidor**. Seus dados ficam com você e **não há suporte do vendedor**: por isso o painel traz um assistente de primeira configuração, tutoriais em vídeo e texto (menu *Tutoriais*) e um script de atualização com volta automática (`infra/update.sh`, ver [`ATUALIZACAO.md`](ATUALIZACAO.md)).
+> **Como o sistema funciona:** você recebe o **código-fonte** e instala no **seu próprio servidor**. Seus dados ficam com você e o **suporte é direto com o vendedor** (WhatsApp e Telegram, configurados no painel). Para você depender pouco dele, o painel traz um assistente de primeira configuração, tutoriais em vídeo e texto (menu *Tutoriais*) e um script de atualização com volta automática (`infra/update.sh`, ver [`ATUALIZACAO.md`](ATUALIZACAO.md)).
 >
 > **Teste de 7 dias** = uma **licença de teste instalada no seu servidor**, com o mesmo passo a passo abaixo; ao receber a licença definitiva você a carrega em *Configurações > Licença e atualizações*, sem reinstalar. O modo "teste grátis hospedado" (`install.sh --trial`, ver [`OPERACAO-TRIAL.md`](OPERACAO-TRIAL.md)) é **opcional e não é o modelo principal**: serve só ao vendedor que quer oferecer uma demonstração na própria infraestrutura. Quem compra não precisa dele.
 

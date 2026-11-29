@@ -1,6 +1,6 @@
 # Free channels: email, web push and pop-up
 
-> This system runs on **your own server**, with no support from the seller. Your developer installs the site script (see [SITE-SDK.md](SITE-SDK.md)).
+> This system runs on **your own server**, with support straight from the seller. Your developer installs the site script (see [SITE-SDK.md](SITE-SDK.md)).
 
 Email, browser notifications (web push) and the on-site pop-up have **no per-message cost**. Use them for what does not need WhatsApp, and as an alternative when a paid window is not worth it.
 
@@ -15,6 +15,6 @@ Menu: **Channels**. Pick the brand and set up each channel.
 
 ## Tips
 - The pop-up only appears when the player returns to the site; push requires prior acceptance.
-- Write the email subject and body in the three languages.
+- Write the email subject and body in your players' languages.
 - Use an email domain with SPF, DKIM and DMARC set up to stay out of spam.
 - "Delivered" for email means accepted by the SMTP server; "opened" depends on images and can be inflated by privacy protections.

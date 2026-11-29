@@ -1,4 +1,4 @@
-> Este sistema roda no **seu próprio servidor**, sem suporte do vendedor. O programador da casa segue este guia.
+> Este sistema roda no **seu próprio servidor**, com suporte direto do vendedor. O programador da casa segue este guia.
 > Cópia de `apps/site-sdk/README.md`. Versões: [en](en/SITE-SDK.md) · [中文](zh/SITE-SDK.md).
 
 # @crm/site-sdk — notificações web e pop-up no site da casa

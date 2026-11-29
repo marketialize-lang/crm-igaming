@@ -1,6 +1,6 @@
 # Site SDK: web push and pop-up with the player token
 
-> This system runs on **your own server**, with no support from the seller. The brand's developer follows this guide.
+> This system runs on **your own server**, with support straight from the seller. The brand's developer follows this guide.
 > Translation of `apps/site-sdk/README.md` (Portuguese is the source of truth).
 
 A light script (no dependencies) that the brand's developer adds to the site so the CRM can talk to the player **at no WhatsApp cost**: **web notification (Web Push)** and **on-site pop-up**. Email needs nothing on the site (only consent at registration).

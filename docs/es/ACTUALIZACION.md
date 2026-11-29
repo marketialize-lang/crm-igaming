@@ -1,8 +1,8 @@
-# Actualización — sin soporte, con reversión automática
+# Actualización — segura por sí sola, con reversión automática
 
 > Esta guía: [pt-BR](../ATUALIZACAO.md) · [English](../en/UPDATING.md) · [中文](../zh/UPDATING.md) · **español**
 
-El sistema se vende como **código fuente** y corre en **su propio servidor**. No hay soporte del vendedor, así que la actualización se diseñó para ser segura por sí sola: el script `infra/update.sh` hace respaldo, aplica la versión nueva, migra la base de datos, reinicia, verifica la salud y, **si cualquier paso falla, vuelve solo a la versión anterior con los datos de antes**.
+El sistema se vende como **código fuente** y corre en **su propio servidor**. El vendedor da soporte (WhatsApp y Telegram), pero la actualización se diseñó para ser segura sin depender de nadie: el script `infra/update.sh` hace respaldo, aplica la versión nueva, migra la base de datos, reinicia, verifica la salud y, **si cualquier paso falla, vuelve solo a la versión anterior con los datos de antes**.
 
 Tiempo estimado: 5 a 15 minutos (el sistema queda fuera de línea durante la actualización).
 

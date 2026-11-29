@@ -2,7 +2,7 @@
 
 > Esta guía: [pt-BR](../INSTALACAO.md) · [English](../en/INSTALLATION.md) · [中文](../zh/INSTALLATION.md) · **español**
 
-> **Cómo funciona el sistema:** usted recibe el **código fuente** y lo instala en **su propio servidor**. Sus datos quedan con usted y **no hay soporte del vendedor**: por eso el panel trae un asistente de primera configuración, tutoriales en video y texto (menú *Tutoriales*) y un script de actualización con reversión automática (`infra/update.sh`, vea [`ACTUALIZACION.md`](ACTUALIZACION.md)).
+> **Cómo funciona el sistema:** usted recibe el **código fuente** y lo instala en **su propio servidor**. Sus datos quedan con usted y **el soporte es directo con el vendedor** (WhatsApp y Telegram, configurados en el panel). Para que dependa poco de él, el panel trae un asistente de primera configuración, tutoriales en video y texto (menú *Tutoriales*) y un script de actualización con reversión automática (`infra/update.sh`, vea [`ACTUALIZACION.md`](ACTUALIZACION.md)).
 >
 > **Prueba de 7 días** = una **licencia de prueba instalada en su servidor**, con el mismo paso a paso de abajo; al recibir la licencia definitiva la carga en *Configuración > Licencia y actualizaciones*, sin reinstalar. El modo "prueba gratis alojada" (`install.sh --trial`, vea [`OPERACAO-TRIAL.md`](../OPERACAO-TRIAL.md)) es **opcional y no es el modelo principal**: sirve solo al vendedor que quiere ofrecer una demostración en su propia infraestructura. Quien compra no lo necesita.
 
