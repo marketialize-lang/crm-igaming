@@ -257,7 +257,7 @@ Ao terminar cada uma, atualize a seção "Estado" no fim deste arquivo com: tare
 | T11 | | | |
 | T12 | | | |
 | T13 | | | |
-| T14 | codex/t14-saldo-tokens → main | [PR](https://github.com/marketialize-lang/crm-igaming/compare/main...codex/t14-saldo-tokens) | Saldo estimado, avisos, reservas, recarga via suporte e painel de consumo |
+| T14 | codex/t14-saldo-tokens → main | [#11](https://github.com/marketialize-lang/crm-igaming/pull/11) | Saldo estimado, avisos, reservas, recarga via suporte e painel de consumo |
 | T15 | | | |
 | T16 | | | |
 | T17 | | | |
