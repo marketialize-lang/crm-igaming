@@ -1,58 +1,86 @@
 WEBVTT
 
 1
-00:00:00.450 --> 00:00:02.306
+00:00:00.450 --> 00:00:02.711
 SMS with your own provider.
 
 2
-00:00:02.586 --> 00:00:08.197
+00:00:02.991 --> 00:00:09.413
 Connect Twilio, Vonage or your own HTTP gateway, see the cost first and honor STOP.
 
 3
-00:00:09.617 --> 00:00:13.222
+00:00:10.850 --> 00:00:14.797
 SMS reaches players who do not use WhatsApp or email.
 
 4
-00:00:13.502 --> 00:00:19.923
+00:00:15.077 --> 00:00:22.522
 You use your own provider: pick Twilio, Vonage or your own HTTP gateway and paste the credentials.
 
 5
-00:00:21.350 --> 00:00:23.675
+00:00:23.950 --> 00:00:26.638
 Fill in the cost per segment for each country.
 
 6
-00:00:23.955 --> 00:00:29.417
+00:00:26.918 --> 00:00:32.955
 The system counts segments and estimates the spend before sending, so there are no billing surprises.
 
 7
-00:00:30.850 --> 00:00:34.413
+00:00:34.383 --> 00:00:38.458
 In your provider's panel, set the signed delivery-receipt webhook.
 
 8
-00:00:34.693 --> 00:00:36.591
+00:00:38.738 --> 00:00:40.850
 That way you know what really arrived.
 
 9
-00:00:38.017 --> 00:00:42.945
+00:00:42.283 --> 00:00:47.638
 Anyone who replies STOP goes on the block list and never receives SMS again.
 
 10
-00:00:43.225 --> 00:00:45.571
+00:00:47.918 --> 00:00:50.563
 It is automatic and respects the player.
 
 11
-00:00:47.017 --> 00:00:49.022
+00:00:51.983 --> 00:00:54.373
 Use the estimator to test a text.
 
 12
-00:00:49.302 --> 00:00:55.403
+00:00:54.653 --> 00:01:01.031
 Accents and emojis make the message use more segments and cost more; short messages save money.
 
 13
-00:00:56.817 --> 00:01:02.065
-In campaigns and flows, add SMS and confirm the cost estimate before sending.
+00:01:02.450 --> 00:01:05.351
+To lock it in, here is the full step by step.
 
 14
-00:01:02.345 --> 00:01:10.046
+00:01:05.631 --> 00:01:09.386
+Pick the provider and enter the credentials (stored encrypted).
+
+15
+00:01:09.666 --> 00:01:17.687
+For a custom HTTP gateway, set the URL, method, headers, a body with '{to}' and '{text}', and the success path.
+
+16
+00:01:17.967 --> 00:01:20.655
+Fill in the cost per segment for each country.
+
+17
+00:01:20.935 --> 00:01:26.354
+The system counts segments (GSM-7 or UCS-2) and estimates spend.
+
+18
+00:01:26.634 --> 00:01:31.029
+Set the signed delivery-receipt webhook in your provider's dashboard.
+
+19
+00:01:31.309 --> 00:01:37.026
+In campaigns and flows, include SMS and confirm the estimate before sending.
+
+20
+00:01:38.450 --> 00:01:44.253
+In campaigns and flows, add SMS and confirm the cost estimate before sending.
+
+21
+00:01:44.533 --> 00:01:53.066
 Respect quiet hours and the daily limit, and never promise winnings: clear, honest messages protect the player and your brand.
 

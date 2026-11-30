@@ -1,58 +1,90 @@
 WEBVTT
 
 1
-00:00:00.450 --> 00:00:02.477
+00:00:00.450 --> 00:00:02.861
 Pocket boss: run it from your phone.
 
 2
-00:00:02.757 --> 00:00:08.431
+00:00:03.141 --> 00:00:09.370
 Get the daily report, alerts and best actions on Telegram or WhatsApp and approve by code.
 
 3
-00:00:09.850 --> 00:00:12.794
-Keep track of the business even away from your computer.
+00:00:10.783 --> 00:00:21.002
+Keep an eye on the business and act even away from the computer: the daily report, alerts and the best queue actions arrive on your Telegram or WhatsApp.
 
 4
-00:00:13.074 --> 00:00:17.149
-The owner sets up the channel: paste the Telegram bot token and save.
+00:00:22.417 --> 00:00:25.681
+Keep track of the business even away from your computer.
 
 5
-00:00:18.583 --> 00:00:21.527
-If you prefer, use WhatsApp with your BM details.
+00:00:25.961 --> 00:00:30.419
+The owner sets up the channel: paste the Telegram bot token and save.
 
 6
-00:00:21.807 --> 00:00:25.754
-Outside the 24-hour window, only the approved template is sent.
+00:00:31.850 --> 00:00:35.306
+If you prefer, use WhatsApp with your BM details.
 
 7
-00:00:27.183 --> 00:00:32.879
-Each manager links their own phone: click link and send the 6-digit code to the bot or number.
+00:00:35.586 --> 00:00:40.087
+Outside the 24-hour window, only the approved template is sent.
 
 8
-00:00:34.317 --> 00:00:38.413
-Choose the time of the daily report, the language and which alerts you want.
+00:00:41.517 --> 00:00:47.874
+Each manager links their own phone: click link and send the 6-digit code to the bot or number.
 
 9
-00:00:38.693 --> 00:00:40.613
-No noise: only what matters.
+00:00:49.317 --> 00:00:53.882
+Choose the time of the daily report, the language and which alerts you want.
 
 10
-00:00:42.050 --> 00:00:45.143
-Optional: turn on a voice service to get audio replies.
+00:00:54.162 --> 00:00:56.125
+No noise: only what matters.
 
 11
-00:00:45.423 --> 00:00:48.495
-In the chat, send today, alerts or queue to check in.
+00:00:57.550 --> 00:01:01.241
+Optional: turn on a voice service to get audio replies.
 
 12
-00:00:49.917 --> 00:00:55.101
-To act from your phone, each action in the queue comes with a code: approve or decline.
+00:01:01.521 --> 00:01:04.955
+In the chat, send today, alerts or queue to check in.
 
 13
-00:00:55.381 --> 00:00:57.642
-The code is valid for 15 minutes, once.
+00:01:06.383 --> 00:01:09.285
+To lock it in, here is the full step by step.
 
 14
-00:00:57.922 --> 00:01:02.295
+00:01:09.565 --> 00:01:16.391
+Under Settings, Pocket boss, paste the Telegram bot token (or the WhatsApp BM details) and save.
+
+15
+00:01:16.671 --> 00:01:20.597
+Click Link, then send the 6-digit code to the bot/number.
+
+16
+00:01:20.877 --> 00:01:24.482
+Pick the report time, language and which alerts you want.
+
+17
+00:01:24.762 --> 00:01:28.111
+Send today, yesterday, alerts, queue or withdrawals.
+
+18
+00:01:28.391 --> 00:01:33.959
+With queue, each executable action carries a code: approve CODE or reject CODE.
+
+19
+00:01:34.239 --> 00:01:40.234
+Optional: set up a voice service (for example local Kokoro) to get audio replies.
+
+20
+00:01:41.650 --> 00:01:47.346
+To act from your phone, each action in the queue comes with a code: approve or decline.
+
+21
+00:01:47.626 --> 00:01:50.101
+The code is valid for 15 minutes, once.
+
+22
+00:01:50.381 --> 00:01:55.245
 Approve only what you understood and always respect responsible gaming.
 

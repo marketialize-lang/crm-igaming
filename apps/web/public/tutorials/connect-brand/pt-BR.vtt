@@ -1,70 +1,98 @@
 WEBVTT
 
 1
-00:00:00.450 --> 00:00:02.519
+00:00:00.450 --> 00:00:02.935
 Conectar a casa (API e webhook).
 
 2
-00:00:02.799 --> 00:00:06.447
+00:00:03.215 --> 00:00:07.905
 Gerar a chave, enviar eventos assinados e conferir que chegaram.
 
 3
-00:00:07.883 --> 00:00:11.339
+00:00:09.350 --> 00:00:13.739
 Sem conexão, o CRM não recebe cadastro nem depósito.
 
 4
-00:00:11.619 --> 00:00:16.590
+00:00:14.019 --> 00:00:19.452
 A plataforma da casa envia eventos assinados para o seu servidor, e isso alimenta tudo.
 
 5
-00:00:18.017 --> 00:00:20.683
+00:00:20.883 --> 00:00:23.786
 Escolha a casa no topo e clique em Nova chave.
 
 6
-00:00:20.963 --> 00:00:24.441
+00:00:24.066 --> 00:00:28.512
 Dê um nome, por exemplo Plataforma, e limite os IPs se quiser.
 
 7
-00:00:25.883 --> 00:00:29.083
+00:00:29.950 --> 00:00:34.350
 Copie a chave pública, o segredo e o endereço do webhook.
 
 8
-00:00:29.363 --> 00:00:33.097
+00:00:34.630 --> 00:00:39.181
 O segredo aparece uma única vez, então guarde em lugar seguro.
 
 9
-00:00:34.517 --> 00:00:38.570
+00:00:40.617 --> 00:00:45.296
 Entregue essas três informações e o contrato de eventos ao programador.
 
 10
-00:00:38.850 --> 00:00:41.431
+00:00:45.575 --> 00:00:48.733
 Você pode enviar um evento de teste daqui.
 
 11
-00:00:42.850 --> 00:00:44.343
+00:00:50.150 --> 00:00:52.275
 Aqui chegam os eventos.
 
 12
-00:00:44.623 --> 00:00:49.338
+00:00:52.555 --> 00:00:57.907
 Se algum for recusado, confira o relógio do servidor da plataforma e a assinatura.
 
 13
-00:00:50.783 --> 00:00:56.053
+00:00:59.350 --> 00:01:05.341
 Na lista de chaves você vê quais estão ativas e pode revogar uma sem afetar as outras.
 
 14
-00:00:56.333 --> 00:00:58.231
+00:01:05.621 --> 00:01:08.535
 Por isso, uma chave por sistema.
 
 15
-00:00:59.650 --> 00:01:01.399
-Gere uma chave por sistema.
+00:01:09.950 --> 00:01:13.189
+Para fixar, o passo a passo completo.
 
 16
-00:01:01.679 --> 00:01:05.989
-Evento repetido não duplica, porque cada identificador entra uma vez só.
+00:01:13.469 --> 00:01:17.219
+Escolha a casa no seletor do topo e abra Integrações.
 
 17
-00:01:06.269 --> 00:01:10.770
+00:01:17.499 --> 00:01:24.663
+Clique em Nova chave, dê um nome (por exemplo Plataforma) e, se quiser, limite os IPs permitidos.
+
+18
+00:01:24.943 --> 00:01:29.378
+Copie a chave pública, o segredo e a URL do webhook.
+
+19
+00:01:29.658 --> 00:01:33.860
+O segredo aparece só uma vez: guarde em local seguro.
+
+20
+00:01:34.140 --> 00:01:41.919
+Entregue essas três informações e o contrato de eventos (docs/CONTRATO-DE-EVENTOS-V1.md) ao programador da plataforma.
+
+21
+00:01:42.199 --> 00:01:47.958
+Volte ao painel e espere o primeiro evento chegar; o indicador ao vivo confirma a conexão.
+
+22
+00:01:49.383 --> 00:01:51.566
+Gere uma chave por sistema.
+
+23
+00:01:51.846 --> 00:01:56.571
+Evento repetido não duplica, porque cada identificador entra uma vez só.
+
+24
+00:01:56.851 --> 00:02:01.704
 Quando o primeiro evento chegar, o indicador ao vivo confirma que está tudo certo.
 

@@ -1,62 +1,78 @@
 WEBVTT
 
 1
-00:00:00.450 --> 00:00:01.410
+00:00:00.450 --> 00:00:01.495
 Money queue.
 
 2
-00:00:01.690 --> 00:00:05.935
+00:00:01.775 --> 00:00:06.426
 The actions worth the most money now, one click with confirmation and log.
 
 3
-00:00:07.350 --> 00:00:09.227
+00:00:07.850 --> 00:00:10.218
 You do not have to hunt for what to do.
 
 4
-00:00:09.507 --> 00:00:15.545
+00:00:10.498 --> 00:00:17.111
 The Money queue shows at the top how much the tool has generated and how many times it paid for itself.
 
 5
-00:00:16.983 --> 00:00:23.938
+00:00:18.550 --> 00:00:26.081
 The list shows the actions worth the most money now, with an expected-value range, ranked by value and confidence.
 
 6
-00:00:24.218 --> 00:00:25.562
+00:00:26.361 --> 00:00:28.046
 Start with the first one.
 
 7
-00:00:26.983 --> 00:00:33.191
+00:00:29.483 --> 00:00:36.161
 Each row has a button: run, which applies now, or open pre-filled, which takes you to the right screen.
 
 8
-00:00:33.471 --> 00:00:35.498
+00:00:36.441 --> 00:00:38.681
 There is always a confirmation first.
 
 9
-00:00:36.917 --> 00:00:39.135
+00:00:40.117 --> 00:00:42.527
 The log shows who did each action and when.
 
 10
-00:00:39.415 --> 00:00:42.039
+00:00:42.807 --> 00:00:45.730
 That way the whole team follows what was decided.
 
 11
-00:00:43.483 --> 00:00:49.009
+00:00:47.150 --> 00:00:53.145
 Under licence cost and assumptions, enter what you pay and adjust the heuristic percentages.
 
 12
-00:00:49.289 --> 00:00:51.699
+00:00:53.425 --> 00:00:56.155
 The values are estimates, not promises.
 
 13
-00:00:53.117 --> 00:00:56.509
-Open the queue once a day and run the highest-value actions.
+00:00:57.583 --> 00:01:00.485
+To lock it in, here is the full step by step.
 
 14
-00:00:56.789 --> 00:00:58.751
-Proven value outweighs forecasts.
+00:01:00.765 --> 00:01:07.079
+Enter the licence cost under Licence cost and assumptions to see 'paid for itself N times'.
 
 15
-00:00:59.031 --> 00:01:04.215
+00:01:07.359 --> 00:01:13.695
+Adjust the heuristic percentages (whales, stalled withdrawals, moving to royalty-free games).
+
+16
+00:01:13.975 --> 00:01:17.325
+Confirm the action; the log shows who did it and when.
+
+17
+00:01:18.750 --> 00:01:22.654
+Open the queue once a day and run the highest-value actions.
+
+18
+00:01:22.934 --> 00:01:25.281
+Proven value outweighs forecasts.
+
+19
+00:01:25.561 --> 00:01:31.427
 Every action respects responsible gaming and Meta rules, and no result is guaranteed.
 

@@ -1,74 +1,138 @@
 WEBVTT
 
 1
-00:00:00.450 --> 00:00:03.949
+00:00:00.450 --> 00:00:05.013
 Funcionários (RH): ponto, escalas e folha de pagamento.
 
 2
-00:00:04.229 --> 00:00:09.519
+00:00:05.293 --> 00:00:11.957
 Cadastre sua equipe, controle o ponto, feche o espelho do mês e a folha com as regras do seu país.
 
 3
-00:00:10.950 --> 00:00:15.345
-Aqui ficam o cadastro, o ponto e a folha da equipe, com as regras que você define.
+00:00:13.383 --> 00:00:20.791
+Reúne o cadastro da equipe, o ponto, o espelho do mês e a folha em um lugar só, com as regras que VOCÊ define.
 
 4
-00:00:15.625 --> 00:00:20.062
-Comece pelas configurações: tolerâncias, adicional noturno e horas extras.
+00:00:21.070 --> 00:00:26.330
+O sistema não traz lei trabalhista de nenhum país: confirme tudo com seu contador.
 
 5
-00:00:21.483 --> 00:00:24.705
-Cadastre cada funcionário com moeda, salário e escala.
+00:00:27.750 --> 00:00:33.160
+Aqui ficam o cadastro, o ponto e a folha da equipe, com as regras que você define.
 
 6
-00:00:24.985 --> 00:00:28.014
-Um painel só evita planilhas soltas e erros de folha.
+00:00:33.440 --> 00:00:39.280
+Comece pelas configurações: tolerâncias, adicional noturno e horas extras.
 
 7
-00:00:29.450 --> 00:00:32.245
-Crie as escalas, inclusive turnos que viram o dia.
+00:00:40.717 --> 00:00:44.780
+Cadastre cada funcionário com moeda, salário e escala.
 
 8
-00:00:32.525 --> 00:00:35.682
-A escala é a base para calcular atrasos e horas extras.
+00:00:45.060 --> 00:00:48.833
+Um painel só evita planilhas soltas e erros de folha.
 
 9
-00:00:37.117 --> 00:00:39.165
-Quem tem login bate o ponto aqui.
+00:00:50.250 --> 00:00:54.302
+Crie as escalas, inclusive turnos que viram o dia.
 
 10
-00:00:39.445 --> 00:00:42.261
-Quem não tem usa a página com matrícula e PIN.
+00:00:54.582 --> 00:00:58.483
+A escala é a base para calcular atrasos e horas extras.
 
 11
-00:00:42.541 --> 00:00:45.271
-Ajustes só pelo gestor, com justificativa.
+00:00:59.917 --> 00:01:02.564
+Quem tem login bate o ponto aqui.
 
 12
-00:00:46.717 --> 00:00:50.343
-O espelho do mês reúne horas, atrasos e extras de cada pessoa.
+00:01:02.844 --> 00:01:06.060
+Quem não tem usa a página com matrícula e PIN.
 
 13
-00:00:50.623 --> 00:00:52.565
-Confira antes de fechar a folha.
+00:01:06.340 --> 00:01:10.090
+Ajustes só pelo gestor, com justificativa.
 
 14
-00:00:53.983 --> 00:00:59.253
-Em Folha, escolha o mês, lance bônus ou adiantamentos, clique em calcular, confira e feche.
+00:01:11.517 --> 00:01:16.404
+O espelho do mês reúne horas, atrasos e extras de cada pessoa.
 
 15
-00:00:59.533 --> 00:01:02.349
-Reabrir exige um motivo e fica na auditoria.
+00:01:16.684 --> 00:01:19.134
+Confira antes de fechar a folha.
 
 16
-00:01:03.783 --> 00:01:09.159
-O sistema não traz lei trabalhista de nenhum país, então confirme as regras com o seu contador.
+00:01:20.550 --> 00:01:27.783
+Em Folha, escolha o mês, lance bônus ou adiantamentos, clique em calcular, confira e feche.
 
 17
-00:01:09.439 --> 00:01:13.194
-Folha fechada não muda: para corrigir, reabra com justificativa.
+00:01:28.063 --> 00:01:31.279
+Reabrir exige um motivo e fica na auditoria.
 
 18
-00:01:13.474 --> 00:01:16.631
+00:01:32.717 --> 00:01:34.505
+O caminho é este.
+
+19
+00:01:34.785 --> 00:01:40.938
+Cada funcionário bate o ponto pelo próprio link: entrada, lanche, volta e saída.
+
+20
+00:01:41.218 --> 00:01:44.004
+As escalas organizam os turnos.
+
+21
+00:01:44.284 --> 00:01:47.663
+O banco de horas soma extras e faltas sozinho.
+
+22
+00:01:47.943 --> 00:01:55.013
+A folha segue as regras que você configurar para o seu país, e cada funcionário vê o próprio holerite, no idioma dele.
+
+23
+00:01:55.293 --> 00:01:59.473
+Confira as regras com o seu contador antes de fechar a primeira folha.
+
+24
+00:02:00.917 --> 00:02:04.075
+Para fixar, o passo a passo completo.
+
+25
+00:02:04.355 --> 00:02:14.885
+Em Configurações de RH, defina tolerâncias, adicional noturno, multiplicador das extras e se as extras vão para a folha ou para o banco de horas.
+
+26
+00:02:15.165 --> 00:02:22.084
+Cadastre os encargos e impostos do seu país como % ou valor fixo (Configurações de RH, Encargos).
+
+27
+00:02:22.364 --> 00:02:30.282
+Crie as escalas (turnos que viram o dia são aceitos) e cadastre cada funcionário, com moeda, salário e escala.
+
+28
+00:02:30.562 --> 00:02:38.504
+Quem tem login bate o ponto na aba Ponto; quem não tem usa a página com matrícula + PIN (link nas Configurações de RH).
+
+29
+00:02:38.784 --> 00:02:46.005
+Ajustes de ponto são feitos pelo gestor, com justificativa; o registro original nunca é apagado.
+
+30
+00:02:46.285 --> 00:02:53.669
+Em Folha, escolha a competência, lance bônus ou adiantamentos, clique em Calcular, confira e feche.
+
+31
+00:02:53.949 --> 00:02:57.165
+Reabrir exige motivo e fica na auditoria.
+
+32
+00:02:58.583 --> 00:03:04.528
+O sistema não traz lei trabalhista de nenhum país, então confirme as regras com o seu contador.
+
+33
+00:03:04.808 --> 00:03:09.603
+Folha fechada não muda: para corrigir, reabra com justificativa.
+
+34
+00:03:09.883 --> 00:03:13.377
 Uma equipe bem organizada evita erros e retrabalho.
 

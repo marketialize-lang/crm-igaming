@@ -1,66 +1,98 @@
 WEBVTT
 
 1
-00:00:00.450 --> 00:00:02.221
+00:00:00.450 --> 00:00:02.498
 AI agent (your own key).
 
 2
-00:00:02.501 --> 00:00:07.962
+00:00:02.778 --> 00:00:08.815
 Daily manager, ask your data, writer and translator, using your own key and spending cap.
 
 3
-00:00:09.383 --> 00:00:14.567
+00:00:10.250 --> 00:00:15.861
 The AI summarizes your day, answers questions about your numbers and writes messages.
 
 4
-00:00:14.847 --> 00:00:17.898
+00:00:16.141 --> 00:00:19.767
 You use your own key, so you pay the provider directly.
 
 5
-00:00:18.178 --> 00:00:19.821
+00:00:20.047 --> 00:00:22.010
 Pick the provider and model.
 
 6
-00:00:21.250 --> 00:00:23.703
+00:00:23.450 --> 00:00:26.373
 Paste the key and set a monthly spending cap.
 
 7
-00:00:23.983 --> 00:00:27.674
+00:00:26.653 --> 00:00:30.791
 The bill never goes beyond what you decided, and usage shows here.
 
 8
-00:00:29.117 --> 00:00:33.298
+00:00:32.217 --> 00:00:36.782
 Choose the autonomy: suggest, approve or pilot with a daily limit.
 
 9
-00:00:33.578 --> 00:00:37.418
+00:00:37.062 --> 00:00:41.307
 The default is approve: nothing reaches a player without your okay.
 
 10
-00:00:38.850 --> 00:00:43.778
+00:00:42.750 --> 00:00:48.126
 On the dashboard, the Daily manager reads your numbers and suggests what to do first.
 
 11
-00:00:44.058 --> 00:00:46.362
+00:00:48.406 --> 00:00:50.902
 You save time and decide more clearly.
 
 12
-00:00:47.783 --> 00:00:53.181
+00:00:52.317 --> 00:00:58.375
 In Ask your data, type in plain language, for example: how many players cooled off this week.
 
 13
-00:00:53.461 --> 00:00:55.253
+00:00:58.655 --> 00:01:00.703
 The answer comes from your own data.
 
 14
-00:00:56.683 --> 00:01:00.395
-The AI only gets anonymous codes, never phone or email.
+00:01:02.117 --> 00:01:05.018
+To lock it in, here is the full step by step.
 
 15
-00:01:00.675 --> 00:01:03.107
-Start in approve mode with a monthly cap.
+00:01:05.298 --> 00:01:12.637
+Choose Anthropic, OpenAI or OpenAI-compatible (enter the base URL) and type the model.
 
 16
-00:01:03.387 --> 00:01:08.955
+00:01:12.917 --> 00:01:14.538
+Paste the key and save.
+
+17
+00:01:14.818 --> 00:01:19.341
+It is stored encrypted and only the last 4 characters are shown.
+
+18
+00:01:19.621 --> 00:01:26.703
+Set the estimated monthly cap and autonomy: suggest, approve (default) or pilot with a daily cap.
+
+19
+00:01:26.983 --> 00:01:28.050
+Click Test.
+
+20
+00:01:28.330 --> 00:01:34.133
+Then use the Daily manager at the start, Ask your data and Write with AI in the editor.
+
+21
+00:01:34.413 --> 00:01:39.831
+With no key, the "I want to buy AI credits" button opens the support contact.
+
+22
+00:01:41.250 --> 00:01:45.389
+The AI only gets anonymous codes, never phone or email.
+
+23
+00:01:45.669 --> 00:01:48.293
+Start in approve mode with a monthly cap.
+
+24
+00:01:48.573 --> 00:01:54.610
 Responsible gaming rules always apply: no false urgency and no promise of winnings.
 

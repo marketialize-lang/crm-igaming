@@ -1,62 +1,78 @@
 WEBVTT
 
 1
-00:00:00.450 --> 00:00:01.410
+00:00:00.450 --> 00:00:01.750
 Cola de dinero.
 
 2
-00:00:01.690 --> 00:00:06.042
+00:00:02.030 --> 00:00:07.963
 Las acciones que más dinero valen ahora, con 1 clic, confirmación y registro.
 
 3
-00:00:07.483 --> 00:00:09.233
+00:00:09.383 --> 00:00:11.554
 No necesita buscar qué hacer.
 
 4
-00:00:09.513 --> 00:00:14.291
+00:00:11.834 --> 00:00:17.094
 La Cola de dinero muestra arriba cuánto ya generó la herramienta y cuántas veces se pagó.
 
 5
-00:00:15.717 --> 00:00:22.138
+00:00:18.517 --> 00:00:25.587
 La lista trae las acciones que más dinero valen ahora, con rango de valor esperado, ordenadas por valor y confianza.
 
 6
-00:00:22.418 --> 00:00:23.890
+00:00:25.867 --> 00:00:27.527
 Empiece por la primera.
 
 7
-00:00:25.317 --> 00:00:31.247
+00:00:28.950 --> 00:00:37.042
 Cada fila tiene un botón: ejecutar, que aplica al instante, o abrir completado, que lleva a la pantalla correcta.
 
 8
-00:00:31.527 --> 00:00:33.426
+00:00:37.322 --> 00:00:39.818
 Siempre hay confirmación antes.
 
 9
-00:00:34.850 --> 00:00:37.773
+00:00:41.250 --> 00:00:44.907
 El registro muestra quién hizo cada acción y cuándo.
 
 10
-00:00:38.053 --> 00:00:40.463
+00:00:45.187 --> 00:00:47.997
 Así todo el equipo sigue lo que se decidió.
 
 11
-00:00:41.883 --> 00:00:47.430
+00:00:49.417 --> 00:00:56.417
 En costo de la licencia y supuestos, indique cuánto paga y ajuste los porcentajes de las heurísticas.
 
 12
-00:00:47.710 --> 00:00:50.099
+00:00:56.697 --> 00:00:59.356
 Los valores son estimaciones, no promesas.
 
 13
-00:00:51.517 --> 00:00:55.250
-Abra la cola una vez al día y ejecute las acciones de mayor valor.
+00:01:00.783 --> 00:01:03.976
+Para fijarlo, el paso a paso completo.
 
 14
-00:00:55.530 --> 00:00:57.941
-El valor probado pesa más que el pronóstico.
+00:01:04.256 --> 00:01:10.537
+Indique el costo de la licencia en Costo de la licencia y supuestos para ver el 'si se pagó N veces'.
 
 15
-00:00:58.221 --> 00:01:03.639
+00:01:10.817 --> 00:01:17.528
+Ajuste los porcentajes de las heurísticas (ballenas, retiro trabado, migración a juegos sin regalías).
+
+16
+00:01:17.808 --> 00:01:22.161
+Confirme la acción; el registro muestra quién la hizo y cuándo.
+
+17
+00:01:23.583 --> 00:01:28.506
+Abra la cola una vez al día y ejecute las acciones de mayor valor.
+
+18
+00:01:28.786 --> 00:01:32.025
+El valor probado pesa más que el pronóstico.
+
+19
+00:01:32.305 --> 00:01:38.760
 Toda acción respeta el juego responsable y las reglas de Meta, y ningún resultado está garantizado.
 

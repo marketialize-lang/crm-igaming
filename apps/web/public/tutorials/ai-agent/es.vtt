@@ -1,66 +1,98 @@
 WEBVTT
 
 1
-00:00:00.450 --> 00:00:02.434
+00:00:00.450 --> 00:00:02.726
 Agente de IA (su propia clave).
 
 2
-00:00:02.714 --> 00:00:08.047
+00:00:03.006 --> 00:00:09.054
 Gerente del día, preguntas a los datos, redactor y traductor, con su clave y su límite de gasto.
 
 3
-00:00:09.483 --> 00:00:13.451
+00:00:10.483 --> 00:00:15.998
 La IA resume el día, responde sobre sus números y escribe mensajes.
 
 4
-00:00:13.731 --> 00:00:16.889
+00:00:16.278 --> 00:00:20.446
 Usa su propia clave, así que paga directo al proveedor.
 
 5
-00:00:17.169 --> 00:00:19.003
+00:00:20.726 --> 00:00:23.315
 Elija el proveedor y el modelo.
 
 6
-00:00:20.417 --> 00:00:23.297
+00:00:24.750 --> 00:00:28.256
 Pegue la clave y defina el límite mensual de gasto.
 
 7
-00:00:23.577 --> 00:00:27.097
+00:00:28.536 --> 00:00:33.471
 Así la cuenta nunca pasa de lo que decidió, y el uso aparece aquí.
 
 8
-00:00:28.517 --> 00:00:32.442
+00:00:34.917 --> 00:00:40.234
 Elija la autonomía: sugerir, aprobar o piloto con límite diario.
 
 9
-00:00:32.722 --> 00:00:36.733
+00:00:40.514 --> 00:00:45.019
 Lo predeterminado es aprobar: nada llega al jugador sin su visto bueno.
 
 10
-00:00:38.150 --> 00:00:42.118
+00:00:46.450 --> 00:00:50.804
 En el panel, el Gerente del día lee sus números y sugiere qué hacer primero.
 
 11
-00:00:42.398 --> 00:00:44.681
+00:00:51.084 --> 00:00:54.346
 Ahorra tiempo y decide con más claridad.
 
 12
-00:00:46.117 --> 00:00:51.941
+00:00:55.783 --> 00:01:02.912
 En Pregunte a los datos, escriba en lenguaje simple, por ejemplo: cuántos jugadores se enfriaron esta semana.
 
 13
-00:00:52.221 --> 00:00:54.055
+00:01:03.192 --> 00:01:05.502
 La respuesta viene de sus datos.
 
 14
-00:00:55.483 --> 00:00:59.195
-La IA solo recibe códigos anónimos, nunca teléfono ni correo.
+00:01:06.917 --> 00:01:10.121
+Para fijarlo, el paso a paso completo.
 
 15
-00:00:59.475 --> 00:01:01.929
-Empiece en modo aprobar, con límite mensual.
+00:01:10.401 --> 00:01:16.078
+Elija Anthropic, OpenAI o compatible con OpenAI (indique la URL base) y escriba el modelo.
 
 16
-00:01:02.209 --> 00:01:07.286
+00:01:16.358 --> 00:01:17.984
+Pegue la clave y guarde.
+
+17
+00:01:18.264 --> 00:01:22.455
+Se guarda cifrada y solo aparecen los últimos 4 caracteres.
+
+18
+00:01:22.735 --> 00:01:29.724
+Defina el límite mensual estimado y la autonomía: sugerir, aprobar (estándar) o piloto con límite diario.
+
+19
+00:01:30.004 --> 00:01:32.245
+Haga clic en Probar.
+
+20
+00:01:32.525 --> 00:01:38.667
+Luego use el Gerente del día al inicio, Pregunte a los datos y Escribir con IA en el editor.
+
+21
+00:01:38.947 --> 00:01:44.763
+Sin clave, el botón "Quiero comprar créditos de IA" abre el contacto de soporte.
+
+22
+00:01:46.183 --> 00:01:50.386
+La IA solo recibe códigos anónimos, nunca teléfono ni correo.
+
+23
+00:01:50.666 --> 00:01:53.975
+Empiece en modo aprobar, con límite mensual.
+
+24
+00:01:54.255 --> 00:02:00.107
 Las reglas de juego responsable siempre valen: sin urgencia falsa y sin promesa de ganancia.
 

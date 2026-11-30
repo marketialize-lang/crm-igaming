@@ -1,62 +1,90 @@
 WEBVTT
 
 1
-00:00:00.450 --> 00:00:01.602
+00:00:00.450 --> 00:00:01.815
 Temperature board.
 
 2
-00:00:01.882 --> 00:00:05.871
+00:00:02.095 --> 00:00:06.682
 Understand the columns, the temperature rules and what to do in each one.
 
 3
-00:00:07.317 --> 00:00:10.218
+00:00:08.117 --> 00:00:11.487
 The board shows who is on fire and who is cooling off.
 
 4
-00:00:10.498 --> 00:00:14.850
+00:00:11.767 --> 00:00:16.802
 Cards move between columns on their own as players deposit or go quiet.
 
 5
-00:00:16.283 --> 00:00:20.294
+00:00:18.217 --> 00:00:22.611
 Each column shows player count, total deposited and money at risk.
 
 6
-00:00:20.574 --> 00:00:22.686
+00:00:22.891 --> 00:00:25.323
 Focus first where the risk is highest.
 
 7
-00:00:24.117 --> 00:00:28.490
+00:00:26.750 --> 00:00:31.614
 Use the temperature filters and the search to find a specific player or group.
 
 8
-00:00:29.917 --> 00:00:34.418
+00:00:33.050 --> 00:00:38.234
 Click a card to open the player card and see the full story before you talk to them.
 
 9
-00:00:35.850 --> 00:00:40.223
+00:00:39.650 --> 00:00:44.642
 If your brand has a different play cycle, adjust the days for each temperature here.
 
 10
-00:00:40.503 --> 00:00:42.978
+00:00:44.922 --> 00:00:47.631
 Days must grow: hot, warm, cold.
 
 11
-00:00:44.417 --> 00:00:45.505
+00:00:49.050 --> 00:00:50.415
 Prefer a table?
 
 12
-00:00:45.785 --> 00:00:49.945
+00:00:50.695 --> 00:00:55.175
 Switch to list view, filter it and export the player list whenever you need.
 
 13
-00:00:51.383 --> 00:00:55.799
-The best moment for an offer is right after a player drops from hot to warm.
+00:00:56.617 --> 00:00:59.518
+To lock it in, here is the full step by step.
 
 14
-00:00:56.079 --> 00:00:58.319
-For a whole column, create a campaign.
+00:00:59.798 --> 00:01:01.995
+Open the board and choose the brand.
 
 15
-00:00:58.599 --> 00:01:02.738
+00:01:02.275 --> 00:01:06.243
+Columns run from New (registered, no deposit) to Frozen.
+
+16
+00:01:06.523 --> 00:01:09.019
+Click a card to open the player card.
+
+17
+00:01:09.299 --> 00:01:13.310
+Use filters and search to find a player, or export the list.
+
+18
+00:01:13.590 --> 00:01:19.051
+To act on a whole column, create a campaign for it (see "Campaigns and control group").
+
+19
+00:01:19.331 --> 00:01:24.110
+Tune the days of each temperature in Settings if your play cycle is different.
+
+20
+00:01:25.550 --> 00:01:30.521
+The best moment for an offer is right after a player drops from hot to warm.
+
+21
+00:01:30.801 --> 00:01:33.083
+For a whole column, create a campaign.
+
+22
+00:01:33.363 --> 00:01:38.035
 Check the board every morning: it takes two minutes and shows where the money is.
 

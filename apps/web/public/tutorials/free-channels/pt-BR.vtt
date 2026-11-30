@@ -1,62 +1,94 @@
 WEBVTT
 
 1
-00:00:00.450 --> 00:00:03.245
+00:00:00.450 --> 00:00:04.525
 Canais grátis: e-mail, notificação e pop-up.
 
 2
-00:00:03.525 --> 00:00:07.706
+00:00:04.805 --> 00:00:09.786
 Configure o e-mail, a notificação web e o pop-up com o SDK do site.
 
 3
-00:00:09.150 --> 00:00:13.587
+00:00:11.217 --> 00:00:16.813
 E-mail, notificação no navegador e pop-up no site não cobram por mensagem.
 
 4
-00:00:13.867 --> 00:00:16.257
+00:00:17.093 --> 00:00:19.426
 Servem para o que não precisa de WhatsApp.
 
 5
-00:00:16.537 --> 00:00:19.950
+00:00:19.706 --> 00:00:23.840
 Use esses canais para aquilo que não pede resposta imediata.
 
 6
-00:00:21.383 --> 00:00:27.442
+00:00:25.283 --> 00:00:33.538
 No e-mail, use o SMTP da instalação ou o próprio da casa, preencha o remetente, salve e mande um teste.
 
 7
-00:00:28.883 --> 00:00:31.038
+00:00:34.983 --> 00:00:37.886
 Na notificação web, ligue o canal.
 
 8
-00:00:31.318 --> 00:00:35.521
+00:00:38.166 --> 00:00:42.171
 O jogador precisa aceitar a notificação no site antes de receber.
 
 9
-00:00:36.950 --> 00:00:41.387
+00:00:43.617 --> 00:00:49.155
 No pop-up, ligue o canal e defina por quantas horas a mensagem fica disponível.
 
 10
-00:00:42.817 --> 00:00:49.793
+00:00:50.583 --> 00:00:58.118
 Para pop-up e notificação, peça ao programador para colocar o SDK nas páginas da casa, seguindo estas instruções.
 
 11
-00:00:51.217 --> 00:00:54.161
+00:00:59.550 --> 00:01:03.474
 Nas réguas e campanhas, escolha a ordem dos canais.
 
 12
-00:00:54.441 --> 00:00:57.598
+00:01:03.754 --> 00:01:07.237
 Marque somente grátis para nunca gastar com WhatsApp.
 
 13
-00:00:59.017 --> 00:01:02.089
-O pop-up só aparece quando o jogador volta ao site.
+00:01:08.683 --> 00:01:11.911
+Para fixar, o passo a passo completo.
 
 14
-00:01:02.369 --> 00:01:05.611
-No e-mail, configure SPF e DKIM para não cair no spam.
+00:01:12.191 --> 00:01:20.260
+E-mail: use o SMTP da instalação ou informe o SMTP próprio da casa, preencha remetente e salve.
 
 15
-00:01:05.891 --> 00:01:08.793
+00:01:20.540 --> 00:01:22.467
+Envie um teste.
+
+16
+00:01:22.747 --> 00:01:28.424
+Notificação: ligue o canal; o sistema gera as chaves VAPID da instalação.
+
+17
+00:01:28.704 --> 00:01:31.816
+O jogador precisa aceitar a notificação no site.
+
+18
+00:01:32.096 --> 00:01:37.332
+Pop-up: ligue o canal e defina por quantas horas a mensagem fica disponível.
+
+19
+00:01:37.612 --> 00:01:50.093
+SDK do site (pop-up e notificação): siga as instruções do SDK em Canais (e apps/site-sdk/README.md) e peça ao programador para colocá-lo nas páginas da casa.
+
+20
+00:01:50.373 --> 00:01:57.699
+Nas réguas e campanhas, escolha a ordem dos canais; marque "somente grátis" para nunca gastar com WhatsApp.
+
+21
+00:01:59.117 --> 00:02:02.367
+O pop-up só aparece quando o jogador volta ao site.
+
+22
+00:02:02.647 --> 00:02:07.024
+No e-mail, configure SPF e DKIM para não cair no spam.
+
+23
+00:02:07.304 --> 00:02:11.217
 Comece pelo e-mail: é o mais simples de configurar.
 

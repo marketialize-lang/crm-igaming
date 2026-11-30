@@ -1,74 +1,102 @@
 WEBVTT
 
 1
-00:00:00.450 --> 00:00:01.623
+00:00:00.450 --> 00:00:02.551
 Primeiros passos.
 
 2
-00:00:01.903 --> 00:00:05.445
+00:00:02.831 --> 00:00:07.325
 Visão geral do painel e o que fazer nos primeiros 30 minutos.
 
 3
-00:00:06.883 --> 00:00:12.771
+00:00:08.750 --> 00:00:15.553
 Este CRM junta tudo o que a sua casa sabe de cada jogador e age para trazer o dinheiro de volta.
 
 4
-00:00:13.051 --> 00:00:15.441
+00:00:15.833 --> 00:00:19.026
 Aqui no painel você vê o dia em números.
 
 5
-00:00:16.883 --> 00:00:18.867
+00:00:20.450 --> 00:00:23.341
 Primeiro passo: conectar a casa.
 
 6
-00:00:19.147 --> 00:00:24.011
+00:00:23.621 --> 00:00:28.799
 Gere uma chave de API e peça ao programador da plataforma para enviar os eventos.
 
 7
-00:00:24.291 --> 00:00:26.361
+00:00:29.079 --> 00:00:32.214
 Sem eventos, o painel fica vazio.
 
 8
-00:00:27.783 --> 00:00:32.711
+00:00:33.650 --> 00:00:39.525
 Quando os eventos chegarem, os jogadores aparecem no Kanban, separados por temperatura.
 
 9
-00:00:32.991 --> 00:00:35.253
+00:00:39.805 --> 00:00:42.614
 É daqui que você decide em quem agir.
 
 10
-00:00:36.683 --> 00:00:40.587
+00:00:44.050 --> 00:00:48.915
 Ative uma régua simples, como lembrar quem cadastrou e não depositou.
 
 11
-00:00:40.867 --> 00:00:43.235
+00:00:49.195 --> 00:00:51.958
 Comece com uma só e meça por uma semana.
 
 12
-00:00:44.650 --> 00:00:48.469
+00:00:53.383 --> 00:00:58.120
 Todo dia, comece pela Fila do dia e feche com o Relatório diário.
 
 13
-00:00:48.749 --> 00:00:51.863
+00:00:58.400 --> 00:01:01.906
 Essa rotina simples já mantém a operação em dia.
 
 14
-00:00:53.283 --> 00:00:57.998
+00:01:03.350 --> 00:01:09.155
 Aqui em Tutoriais você encontra um vídeo e um guia de cada função, na ordem certa.
 
 15
-00:00:58.278 --> 00:01:02.246
+00:01:09.435 --> 00:01:13.928
 Se travar em alguma tela, volte aqui antes de mexer no que não conhece.
 
 16
-00:01:03.683 --> 00:01:07.182
-Dica: o botão de interrogação abre o tutorial de cada tela.
+00:01:15.350 --> 00:01:18.496
+Para fixar, o passo a passo completo.
 
 17
-00:01:07.462 --> 00:01:10.875
-Teste com poucos jogadores antes de disparar para todos.
+00:01:18.776 --> 00:01:26.509
+Conclua o assistente de primeira configuração: idioma, empresa, primeira casa, licença e chave de API.
 
 18
-00:01:11.155 --> 00:01:15.870
+00:01:26.789 --> 00:01:33.035
+Peça ao programador da plataforma da casa para enviar eventos (veja o tutorial "Conectar a casa").
+
+19
+00:01:33.315 --> 00:01:36.508
+Sem eventos, o painel fica vazio.
+
+20
+00:01:36.788 --> 00:01:42.465
+Quando o primeiro evento chegar, abra o Kanban e veja os jogadores nas colunas de temperatura.
+
+21
+00:01:42.745 --> 00:01:49.188
+Ative uma régua automática simples (por exemplo lembrete de quem cadastrou e não depositou) em Réguas.
+
+22
+00:01:49.468 --> 00:01:54.240
+Todo dia, comece pela Fila do dia e termine no Relatório diário.
+
+23
+00:01:55.683 --> 00:02:00.165
+Dica: o botão de interrogação abre o tutorial de cada tela.
+
+24
+00:02:00.445 --> 00:02:04.044
+Teste com poucos jogadores antes de disparar para todos.
+
+25
+00:02:04.324 --> 00:02:09.885
 Em trinta minutos, conectar, olhar o Kanban e ativar uma régua já é um ótimo começo.
 

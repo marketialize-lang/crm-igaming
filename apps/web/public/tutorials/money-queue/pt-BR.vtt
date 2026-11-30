@@ -1,62 +1,78 @@
 WEBVTT
 
 1
-00:00:00.450 --> 00:00:01.730
+00:00:00.450 --> 00:00:02.099
 Fila de dinheiro.
 
 2
-00:00:02.010 --> 00:00:06.042
+00:00:02.379 --> 00:00:07.766
 As ações que mais valem dinheiro agora, com 1 clique, confirmação e log.
 
 3
-00:00:07.483 --> 00:00:09.617
+00:00:09.183 --> 00:00:11.749
 Você não precisa caçar o que fazer.
 
 4
-00:00:09.897 --> 00:00:15.273
+00:00:12.029 --> 00:00:17.683
 A Fila de dinheiro mostra no topo quanto a ferramenta já gerou e quantas vezes ela se pagou.
 
 5
-00:00:16.717 --> 00:00:23.437
+00:00:19.117 --> 00:00:27.325
 A lista traz as ações que mais valem dinheiro agora, com faixa de valor esperado, ordenadas por valor e confiança.
 
 6
-00:00:23.717 --> 00:00:25.146
+00:00:27.605 --> 00:00:29.486
 Comece pela primeira.
 
 7
-00:00:26.583 --> 00:00:31.895
+00:00:30.917 --> 00:00:38.452
 Cada linha tem um botão: executar, que aplica na hora, ou abrir preenchido, que leva à tela certa.
 
 8
-00:00:32.175 --> 00:00:33.989
+00:00:38.732 --> 00:00:41.100
 Sempre há confirmação antes.
 
 9
-00:00:35.417 --> 00:00:38.233
+00:00:42.517 --> 00:00:45.779
 O registro mostra quem fez cada ação e quando.
 
 10
-00:00:38.513 --> 00:00:41.307
+00:00:46.059 --> 00:00:49.240
 Assim a equipe inteira acompanha o que foi decidido.
 
 11
-00:00:42.750 --> 00:00:48.745
+00:00:50.683 --> 00:00:58.056
 Em custo da licença e premissas, informe quanto você paga e ajuste as porcentagens das heurísticas.
 
 12
-00:00:49.025 --> 00:00:51.563
+00:00:58.336 --> 00:01:02.074
 Os valores são estimativas, não promessas.
 
 13
-00:00:52.983 --> 00:00:56.653
-Abra a fila uma vez por dia e execute as ações de maior valor.
+00:01:03.517 --> 00:01:06.640
+Para fixar, o passo a passo completo.
 
 14
-00:00:56.933 --> 00:00:59.173
-Valor provado pesa mais que previsão.
+00:01:06.920 --> 00:01:12.864
+Informe o custo da licença em Custo da licença e premissas para ver o 'se pagou N vezes'.
 
 15
-00:00:59.453 --> 00:01:04.573
+00:01:13.144 --> 00:01:20.319
+Ajuste as porcentagens das heurísticas (baleias, saque travado, migração para jogos sem royalty).
+
+16
+00:01:20.599 --> 00:01:24.349
+Confirme a ação; o log mostra quem fez e quando.
+
+17
+00:01:25.783 --> 00:01:30.625
+Abra a fila uma vez por dia e execute as ações de maior valor.
+
+18
+00:01:30.905 --> 00:01:33.807
+Valor provado pesa mais que previsão.
+
+19
+00:01:34.087 --> 00:01:39.892
 Toda ação respeita o jogo responsável e as regras da Meta, e nenhum resultado é garantido.
 

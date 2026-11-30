@@ -1,118 +1,118 @@
 WEBVTT
 
 1
-00:00:00.450 --> 00:00:05.663
+00:00:00.450 --> 00:00:05.651
 Financeiro: contas, fluxo de caixa, DRE e orçamento.
 
 2
-00:00:05.943 --> 00:00:14.279
+00:00:05.931 --> 00:00:14.198
 Plano de contas, contas a pagar e a receber, lançamentos automáticos, DRE por casa e conciliação do extrato.
 
 3
-00:00:15.717 --> 00:00:25.690
+00:00:15.617 --> 00:00:25.404
 O Financeiro mostra quanto a operação realmente ganha: receita, custos, despesas, contas a pagar e a receber e caixa.
 
 4
-00:00:25.970 --> 00:00:30.660
+00:00:25.684 --> 00:00:30.421
 É gestão gerencial, não substitui a contabilidade oficial.
 
 5
-00:00:32.083 --> 00:00:42.335
+00:00:31.850 --> 00:00:42.055
 Em Configurações, escolha quais fontes entram sozinhas, como resultado de jogo, folha e influenciadores, e ajuste o plano de contas.
 
 6
-00:00:43.750 --> 00:00:50.170
+00:00:43.483 --> 00:00:49.915
 Em contas a pagar, lance vencimentos, parcelas ou recorrências e dê baixa total ou parcial.
 
 7
-00:00:50.450 --> 00:00:52.656
+00:00:50.195 --> 00:00:52.332
 Nada de conta esquecida.
 
 8
-00:00:54.083 --> 00:01:01.920
+00:00:53.750 --> 00:01:01.413
 O fluxo de caixa mostra o realizado e o previsto, para você saber se vai ter dinheiro para pagar o que vem pela frente.
 
 9
-00:01:03.350 --> 00:01:07.367
+00:01:02.850 --> 00:01:06.983
 A DRE mostra o resultado por mês, casa ou país.
 
 10
-00:01:07.647 --> 00:01:11.293
+00:01:07.263 --> 00:01:10.746
 Compare com o orçamento e descubra onde gastar menos.
 
 11
-00:01:12.717 --> 00:01:18.057
+00:01:12.183 --> 00:01:17.350
 Importe o extrato em CSV na conciliação e aceite as sugestões de casamento.
 
 12
-00:01:18.337 --> 00:01:21.112
+00:01:17.630 --> 00:01:20.451
 Assim o caixa do sistema bate com o do banco.
 
 13
-00:01:22.550 --> 00:01:25.592
+00:01:21.883 --> 00:01:25.053
 Veja como o financeiro se monta sozinho.
 
 14
-00:01:25.872 --> 00:01:31.270
+00:01:25.333 --> 00:01:30.790
 Depósitos, saques, comissões e a folha viram lançamentos automáticos.
 
 15
-00:01:31.550 --> 00:01:37.088
+00:01:31.070 --> 00:01:36.550
 Você soma as contas a pagar e a receber e enxerga o fluxo de caixa.
 
 16
-00:01:37.368 --> 00:01:40.132
+00:01:36.830 --> 00:01:39.709
 Importa o extrato do banco para conciliar.
 
 17
-00:01:40.412 --> 00:01:44.673
+00:01:39.989 --> 00:01:44.331
 E no fim do mês sai a DRE, com orçamento contra realizado.
 
 18
-00:01:44.953 --> 00:01:50.038
+00:01:44.611 --> 00:01:49.789
 É uma visão gerencial para decidir rápido: não substitui o seu contador.
 
 19
-00:01:51.483 --> 00:01:54.653
+00:01:51.217 --> 00:01:54.293
 Para fixar, o passo a passo completo.
 
 20
-00:01:54.933 --> 00:02:06.868
+00:01:54.573 --> 00:02:06.404
 Em Configurações, escolha quais fontes entram sozinhas (resultado de jogo, folha, influenciadores, 提成, mensagens) e ajuste o plano de contas.
 
 21
-00:02:07.148 --> 00:02:14.869
+00:02:06.684 --> 00:02:14.288
 Cadastre as contas financeiras (bancos, carteiras, canais de pagamento, cripto) com moeda e saldo inicial.
 
 22
-00:02:15.149 --> 00:02:24.831
+00:02:14.568 --> 00:02:24.065
 Em A pagar e A receber, crie contas com vencimento, parcelas ou recorrência; use Pagar/Receber para dar baixa total ou parcial.
 
 23
-00:02:25.111 --> 00:02:34.295
+00:02:24.345 --> 00:02:33.587
 Veja o Fluxo de caixa (realizado e previsto) e a DRE por mês, casa ou país; defina o Orçamento para comparar com o realizado.
 
 24
-00:02:34.575 --> 00:02:39.358
+00:02:33.867 --> 00:02:38.813
 Importe o extrato CSV em Conciliação e aceite as sugestões de casamento.
 
 25
-00:02:39.638 --> 00:02:46.279
+00:02:39.093 --> 00:02:45.734
 Feche o mês em Configurações, Períodos; reabrir exige motivo e fica na auditoria.
 
 26
-00:02:47.717 --> 00:02:51.002
+00:02:47.150 --> 00:02:50.389
 Feche o mês em Configurações, Períodos.
 
 27
-00:02:51.282 --> 00:02:54.417
+00:02:50.669 --> 00:02:53.816
 Reabrir exige motivo e fica na auditoria.
 
 28
-00:02:54.697 --> 00:02:58.923
+00:02:54.096 --> 00:02:58.356
 Resultado de jogo conta na DRE, mas não no caixa.
 
 29
-00:02:59.203 --> 00:03:05.101
+00:02:58.636 --> 00:03:04.523
 Confirme os números com o seu contador: aqui é gestão, não contabilidade oficial.
 

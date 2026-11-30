@@ -1,58 +1,86 @@
 WEBVTT
 
 1
-00:00:00.450 --> 00:00:02.242
+00:00:00.450 --> 00:00:03.202
 SMS com o seu provedor.
 
 2
-00:00:02.522 --> 00:00:07.429
+00:00:03.482 --> 00:00:09.345
 Conectar Twilio, Vonage ou HTTP próprio, ver o custo antes e respeitar PARAR.
 
 3
-00:00:08.850 --> 00:00:11.858
+00:00:10.783 --> 00:00:14.452
 O SMS alcança quem não usa WhatsApp nem e-mail.
 
 4
-00:00:12.138 --> 00:00:17.983
+00:00:14.732 --> 00:00:21.779
 Você usa o seu próprio provedor: escolha Twilio, Vonage ou um HTTP próprio e cole as credenciais.
 
 5
-00:00:19.417 --> 00:00:22.105
+00:00:23.217 --> 00:00:26.572
 Preencha o custo por segmento de cada país.
 
 6
-00:00:22.385 --> 00:00:27.953
+00:00:26.852 --> 00:00:33.922
 O sistema conta os segmentos e estima o gasto antes do envio, então você não leva susto na fatura.
 
 7
-00:00:29.383 --> 00:00:33.373
+00:00:35.350 --> 00:00:39.820
 Configure no painel do provedor o webhook assinado de recibos de entrega.
 
 8
-00:00:33.653 --> 00:00:36.127
+00:00:40.100 --> 00:00:43.014
 Assim você sabe o que chegou de verdade.
 
 9
-00:00:37.550 --> 00:00:42.521
+00:00:44.450 --> 00:00:50.557
 Quem responder PARAR ou STOP entra na lista de bloqueio e nunca mais recebe SMS.
 
 10
-00:00:42.801 --> 00:00:45.297
+00:00:50.837 --> 00:00:53.821
 Isso é automático e respeita o jogador.
 
 11
-00:00:46.717 --> 00:00:48.893
+00:00:55.250 --> 00:00:58.094
 Use o estimador para testar um texto.
 
 12
-00:00:49.173 --> 00:00:55.317
+00:00:58.374 --> 00:01:05.875
 Acentos e emojis fazem a mensagem usar mais segmentos e custar mais; mensagens curtas economizam.
 
 13
-00:00:56.750 --> 00:01:02.062
-Em campanhas e réguas, inclua o SMS e confirme a estimativa de custo antes de enviar.
+00:01:07.317 --> 00:01:10.695
+Para fixar, o passo a passo completo.
 
 14
-00:01:02.342 --> 00:01:10.001
+00:01:10.975 --> 00:01:15.631
+Escolha o provedor e informe as credenciais (guardadas criptografadas).
+
+15
+00:01:15.911 --> 00:01:23.922
+No HTTP próprio, informe URL, método, cabeçalhos, corpo com '{to}' e '{text}' e o caminho de sucesso.
+
+16
+00:01:24.202 --> 00:01:27.499
+Preencha o custo por segmento de cada país.
+
+17
+00:01:27.779 --> 00:01:33.456
+O sistema conta segmentos (GSM-7 ou UCS-2) e estima o gasto.
+
+18
+00:01:33.736 --> 00:01:38.276
+Configure o webhook assinado de recibos de entrega no painel do provedor.
+
+19
+00:01:38.556 --> 00:01:44.222
+Em campanhas e réguas, inclua SMS e confirme a estimativa antes de enviar.
+
+20
+00:01:45.650 --> 00:01:51.896
+Em campanhas e réguas, inclua o SMS e confirme a estimativa de custo antes de enviar.
+
+21
+00:01:52.176 --> 00:02:02.149
 Respeite horário silencioso e limite diário, e nunca prometa ganho: mensagens claras e honestas protegem o jogador e a sua casa.
 

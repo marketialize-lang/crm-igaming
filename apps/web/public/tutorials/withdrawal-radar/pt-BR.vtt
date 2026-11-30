@@ -1,70 +1,126 @@
 WEBVTT
 
 1
-00:00:00.450 --> 00:00:03.309
+00:00:00.450 --> 00:00:04.258
 Radar de saque: liquidez dos canais de pagamento.
 
 2
-00:00:03.589 --> 00:00:08.623
+00:00:04.538 --> 00:00:10.796
 Preveja quando o saldo de cada canal vai acabar e quanto recarregar, sem mexer nos saques.
 
 3
-00:00:10.050 --> 00:00:14.743
+00:00:12.217 --> 00:00:17.720
 Saque que não sai porque o canal ficou sem saldo derruba a confiança e o redepósito.
 
 4
-00:00:15.023 --> 00:00:17.199
+00:00:18.000 --> 00:00:20.624
 O radar prevê quando o saldo acaba.
 
 5
-00:00:17.479 --> 00:00:20.274
+00:00:20.904 --> 00:00:25.269
 Ele só avisa: nunca segura nem atrasa saques.
 
 6
-00:00:21.717 --> 00:00:25.045
+00:00:26.683 --> 00:00:31.304
 Crie os canais da casa, como PIX, e-wallet ou USDT.
 
 7
-00:00:25.325 --> 00:00:30.274
+00:00:31.584 --> 00:00:37.830
 Em cada um, liste os métodos como chegam nos eventos de saque e defina o piso de alerta.
 
 8
-00:00:31.717 --> 00:00:38.885
+00:00:39.250 --> 00:00:47.760
 Cada card mostra a hora prevista de zerar, no caso esperado e no pior caso, a saída das próximas horas e a recarga sugerida.
 
 9
-00:00:40.317 --> 00:00:45.330
+00:00:49.183 --> 00:00:54.466
 Assim que recarregar um canal, clique em registrar recarga para o saldo estimado acompanhar.
 
 10
-00:00:45.610 --> 00:00:48.277
+00:00:54.746 --> 00:00:57.973
 Você evita recarregar de menos ou de mais.
 
 11
-00:00:49.717 --> 00:00:55.605
+00:00:59.417 --> 00:01:07.172
 Teste cenários de estresse: mais saques numa promoção ou um canal fora do ar redistribuindo para os outros.
 
 12
-00:00:55.885 --> 00:00:57.485
+00:01:07.452 --> 00:01:09.705
 Prepare-se antes do pico.
 
 13
-00:00:58.917 --> 00:01:04.719
+00:01:11.150 --> 00:01:18.743
 Nos ajustes do radar, defina a janela do alerta, a janela de recarga e as semanas usadas na média.
 
 14
-00:01:04.999 --> 00:01:08.029
+00:01:19.023 --> 00:01:22.866
 Com menos de 14 dias de histórico, não há alerta.
 
 15
-00:01:09.450 --> 00:01:12.351
-Abra o radar toda manhã e depois de cada promoção.
+00:01:24.283 --> 00:01:25.874
+Um exemplo.
 
 16
-00:01:12.631 --> 00:01:15.767
-Pagar saque no prazo protege a confiança do jogador.
+00:01:26.154 --> 00:01:35.697
+Nas próximas vinte e quatro horas, o PIX tem cento e oitenta mil de saldo para cento e quarenta mil de saques previstos: tudo certo.
 
 17
-00:01:16.047 --> 00:01:21.039
+00:01:35.977 --> 00:01:45.916
+A carteira tem sessenta mil para noventa e cinco previstos: o saldo acaba em cerca de seis horas, e o radar avisa para recarregar antes.
+
+18
+00:01:46.196 --> 00:01:48.239
+O radar só avisa.
+
+19
+00:01:48.519 --> 00:01:51.538
+Ele nunca segura nem atrasa o saque de ninguém.
+
+20
+00:01:52.983 --> 00:01:56.106
+Para fixar, o passo a passo completo.
+
+21
+00:01:56.386 --> 00:02:00.589
+Abra o Radar de saque e clique em "Criar canais padrão" (ou "Novo canal").
+
+22
+00:02:00.869 --> 00:02:08.021
+Em cada canal, liste os métodos/gateways como chegam nos eventos de saque (por exemplo pix, gcash).
+
+23
+00:02:08.301 --> 00:02:11.505
+Defina o piso de alerta e informe o saldo atual.
+
+24
+00:02:11.785 --> 00:02:22.757
+Se a plataforma enviar o evento saldo_canal, o saldo se atualiza sozinho; sem ele, o painel estima: último saldo + recargas − saques pagos.
+
+25
+00:02:23.037 --> 00:02:34.612
+Leia o card: hora prevista de zerar (esperado e pior caso p90), saída das próximas 24 h e 7 dias e a recarga sugerida.
+
+26
+00:02:34.892 --> 00:02:39.757
+Clique em "Registrar recarga" assim que recarregar o canal para o saldo estimado acompanhar.
+
+27
+00:02:40.037 --> 00:02:49.383
+Teste cenários de estresse: +% de saques numa promoção/jackpot ou um canal fora do ar redistribuindo para os outros.
+
+28
+00:02:49.663 --> 00:02:58.788
+Ajuste em "Ajustes do radar": janela do alerta, janela de recarga, semanas da média e histórico mínimo (14 dias).
+
+29
+00:03:00.217 --> 00:03:03.874
+Abra o radar toda manhã e depois de cada promoção.
+
+30
+00:03:04.154 --> 00:03:07.788
+Pagar saque no prazo protege a confiança do jogador.
+
+31
+00:03:08.068 --> 00:03:14.453
 O radar é uma previsão, não uma garantia, então mantenha uma margem de segurança no saldo.
 

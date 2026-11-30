@@ -1,70 +1,126 @@
 WEBVTT
 
 1
-00:00:00.450 --> 00:00:03.031
+00:00:00.450 --> 00:00:03.522
 Withdrawal radar: payment channel liquidity.
 
 2
-00:00:03.311 --> 00:00:08.986
+00:00:03.802 --> 00:00:10.053
 Forecast when each channel's balance runs out and how much to top up, without touching withdrawals.
 
 3
-00:00:10.417 --> 00:00:15.686
+00:00:11.483 --> 00:00:17.222
 A withdrawal that fails because a channel ran out of balance hurts trust and redeposits.
 
 4
-00:00:15.966 --> 00:00:18.377
+00:00:17.502 --> 00:00:20.318
 The radar forecasts when balance runs out.
 
 5
-00:00:18.657 --> 00:00:22.027
+00:00:20.598 --> 00:00:24.651
 It only warns: it never holds or delays withdrawals.
 
 6
-00:00:23.450 --> 00:00:27.311
+00:00:26.083 --> 00:00:30.393
 Create your brand's channels, such as PIX, e-wallet or USDT.
 
 7
-00:00:27.591 --> 00:00:32.733
+00:00:30.673 --> 00:00:36.475
 In each one, list the methods as they arrive in withdrawal events and set the alert floor.
 
 8
-00:00:34.150 --> 00:00:42.385
+00:00:37.917 --> 00:00:46.962
 Each card shows the forecast time to run out, in the expected and worst case, the outflow for the coming hours and the suggested top-up.
 
 9
-00:00:43.817 --> 00:00:48.681
+00:00:48.383 --> 00:00:54.143
 As soon as you top up a channel, click record top-up so the estimated balance follows.
 
 10
-00:00:48.961 --> 00:00:51.201
+00:00:54.423 --> 00:00:57.005
 You avoid topping up too little or too much.
 
 11
-00:00:52.617 --> 00:00:59.571
+00:00:58.450 --> 00:01:06.151
 Test stress scenarios: more withdrawals during a promotion, or a channel going down and shifting load to the others.
 
 12
-00:00:59.851 --> 00:01:01.345
+00:01:06.431 --> 00:01:08.031
 Get ready before the peak.
 
 13
-00:01:02.783 --> 00:01:08.074
+00:01:09.450 --> 00:01:15.466
 In radar settings, set the alert window, the top-up window and the weeks used in the average.
 
 14
-00:01:08.354 --> 00:01:11.341
+00:01:15.746 --> 00:01:19.245
 With under 14 days of history there is no alert.
 
 15
-00:01:12.783 --> 00:01:16.005
-Open the radar every morning and after each promotion.
+00:01:20.683 --> 00:01:21.878
+An example.
 
 16
-00:01:16.285 --> 00:01:18.951
-Paying withdrawals on time protects player trust.
+00:01:22.158 --> 00:01:32.185
+Over the next twenty-four hours, PIX has one hundred eighty thousand in balance for one hundred forty thousand in forecast withdrawals: all good.
 
 17
-00:01:19.231 --> 00:01:24.138
+00:01:32.465 --> 00:01:42.683
+The e-wallet has sixty thousand for ninety-five thousand forecast: the balance runs out in about six hours, and the radar tells you to top up first.
+
+18
+00:01:42.963 --> 00:01:44.755
+The radar only warns.
+
+19
+00:01:45.035 --> 00:01:48.129
+It never holds or delays anyone’s withdrawal.
+
+20
+00:01:49.550 --> 00:01:52.451
+To lock it in, here is the full step by step.
+
+21
+00:01:52.731 --> 00:01:57.979
+Open the Withdrawal radar and click "Create default channels" (or "New channel").
+
+22
+00:01:58.259 --> 00:02:06.067
+For each channel, list the methods/gateways as they arrive in withdrawal events (for example pix, gcash).
+
+23
+00:02:06.347 --> 00:02:09.313
+Set the alert floor and enter the current balance.
+
+24
+00:02:09.593 --> 00:02:20.494
+If the platform sends the saldo_canal event the balance updates itself; without it the panel estimates: last balance + top-ups − paid withdrawals.
+
+25
+00:02:20.774 --> 00:02:31.739
+Read the card: expected time to run out (expected and worst-case p90), outflow for the next 24 h and 7 days, and the suggested top-up.
+
+26
+00:02:32.019 --> 00:02:36.691
+Click "Log top-up" as soon as you fund the channel so the estimate keeps up.
+
+27
+00:02:36.971 --> 00:02:46.017
+Try stress scenarios: +% withdrawals during a promotion/jackpot, or a channel going down and spilling into the others.
+
+28
+00:02:46.297 --> 00:02:53.977
+Tune "Radar settings": alert window, top-up window, moving-average weeks and minimum history (14 days).
+
+29
+00:02:55.417 --> 00:02:59.022
+Open the radar every morning and after each promotion.
+
+30
+00:02:59.302 --> 00:03:02.331
+Paying withdrawals on time protects player trust.
+
+31
+00:03:02.611 --> 00:03:08.286
 The radar is a forecast, not a guarantee, so keep a safety margin in your balance.
 

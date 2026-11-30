@@ -1,70 +1,98 @@
 WEBVTT
 
 1
-00:00:00.450 --> 00:00:02.925
+00:00:00.450 --> 00:00:03.159
 Connect your brand (API and webhook).
 
 2
-00:00:03.205 --> 00:00:06.703
+00:00:03.439 --> 00:00:07.386
 Create the key, send signed events and confirm they arrive.
 
 3
-00:00:08.117 --> 00:00:12.661
+00:00:08.817 --> 00:00:13.595
 Without a connection, the CRM gets no registrations or deposits.
 
 4
-00:00:12.941 --> 00:00:17.037
+00:00:13.875 --> 00:00:18.462
 Your platform sends signed events to your server, and that feeds everything.
 
 5
-00:00:18.450 --> 00:00:20.839
+00:00:19.883 --> 00:00:22.507
 Pick the brand at the top and click New key.
 
 6
-00:00:21.119 --> 00:00:25.301
+00:00:22.787 --> 00:00:27.310
 Give it a name, like Platform, and limit the allowed IPs if you want.
 
 7
-00:00:26.717 --> 00:00:29.874
+00:00:28.750 --> 00:00:32.291
 Copy the public key, the secret and the webhook address.
 
 8
-00:00:30.154 --> 00:00:33.290
+00:00:32.571 --> 00:00:36.326
 The secret is shown only once, so store it somewhere safe.
 
 9
-00:00:34.717 --> 00:00:38.237
+00:00:37.750 --> 00:00:41.697
 Hand those three items and the event contract to your developer.
 
 10
-00:00:38.517 --> 00:00:40.266
+00:00:41.977 --> 00:00:44.259
 You can send a test event from here.
 
 11
-00:00:41.683 --> 00:00:42.835
+00:00:45.683 --> 00:00:47.006
 Events land here.
 
 12
-00:00:43.115 --> 00:00:47.041
+00:00:47.286 --> 00:00:51.638
 If any are rejected, check the platform server clock and the signature.
 
 13
-00:00:48.483 --> 00:00:53.390
+00:00:53.083 --> 00:00:58.651
 In the key list you see which ones are active and can revoke one without affecting the others.
 
 14
-00:00:53.670 --> 00:00:55.846
+00:00:58.931 --> 00:01:01.598
 That is why you use one key per system.
 
 15
-00:00:57.283 --> 00:00:58.862
-Create one key per system.
+00:01:03.017 --> 00:01:05.918
+To lock it in, here is the full step by step.
 
 16
-00:00:59.142 --> 00:01:04.155
-A repeated event does not duplicate, because each identifier is accepted once.
+00:01:06.198 --> 00:01:10.315
+Pick the brand in the selector at the top and open Integrations.
 
 17
-00:01:04.435 --> 00:01:08.915
+00:01:10.595 --> 00:01:16.974
+Click New key, give it a name (for example Platform) and, optionally, restrict the allowed IPs.
+
+18
+00:01:17.254 --> 00:01:21.051
+Copy the public key, the secret and the webhook URL.
+
+19
+00:01:21.331 --> 00:01:24.553
+The secret is shown only once: store it safely.
+
+20
+00:01:24.833 --> 00:01:33.601
+Hand these three items and the event contract (docs/en/EVENT-CONTRACT-V1.md) to your platform developer.
+
+21
+00:01:33.881 --> 00:01:39.662
+Go back to the panel and wait for the first event; the live indicator confirms the connection.
+
+22
+00:01:41.083 --> 00:01:42.854
+Create one key per system.
+
+23
+00:01:43.134 --> 00:01:48.787
+A repeated event does not duplicate, because each identifier is accepted once.
+
+24
+00:01:49.067 --> 00:01:54.081
 When the first event arrives, the live indicator confirms everything is working.
 

@@ -1,66 +1,118 @@
 WEBVTT
 
 1
-00:00:00.450 --> 00:00:04.482
+00:00:00.450 --> 00:00:05.988
 Finanzas: cuentas, flujo de caja, estado de resultados y presupuesto.
 
 2
-00:00:04.762 --> 00:00:12.186
+00:00:06.268 --> 00:00:14.639
 Plan de cuentas, cuentas por pagar y por cobrar, movimientos automáticos, estado de resultados por casa y conciliación del extracto.
 
 3
-00:00:13.617 --> 00:00:20.465
+00:00:16.083 --> 00:00:23.467
 Finanzas muestra cuánto gana realmente la operación: ingresos, costos, gastos, cuentas por pagar y por cobrar y caja.
 
 4
-00:00:20.745 --> 00:00:24.030
+00:00:23.747 --> 00:00:28.101
 Es gestión gerencial, no reemplaza la contabilidad oficial.
 
 5
-00:00:25.450 --> 00:00:32.405
+00:00:29.517 --> 00:00:38.329
 En Configuración, elija qué fuentes entran solas, como resultado de juego, nómina e influencers, y ajuste el plan de cuentas.
 
 6
-00:00:33.850 --> 00:00:39.055
+00:00:39.750 --> 00:00:45.834
 En cuentas por pagar, cargue vencimientos, cuotas o recurrencias y dé de baja total o parcial.
 
 7
-00:00:39.335 --> 00:00:40.914
+00:00:46.114 --> 00:00:47.936
 Ninguna cuenta olvidada.
 
 8
-00:00:42.350 --> 00:00:48.046
+00:00:49.350 --> 00:00:55.875
 El flujo de caja muestra lo realizado y lo previsto, para saber si tendrá dinero para pagar lo que viene.
 
 9
-00:00:49.483 --> 00:00:53.302
+00:00:57.317 --> 00:01:01.879
 El estado de resultados muestra el resultado por mes, casa o país.
 
 10
-00:00:53.582 --> 00:00:56.910
+00:01:02.159 --> 00:01:05.898
 Compare con el presupuesto y descubra dónde gastar menos.
 
 11
-00:00:58.350 --> 00:01:03.043
+00:01:07.317 --> 00:01:13.667
 Importe el extracto en CSV en la conciliación y acepte las sugerencias de cruce.
 
 12
-00:01:03.323 --> 00:01:06.139
+00:01:13.947 --> 00:01:17.663
 Así la caja del sistema coincide con la del banco.
 
 13
-00:01:07.583 --> 00:01:09.909
-Cierre el mes en Configuración, Períodos.
+00:01:19.083 --> 00:01:21.382
+Vea cómo el financiero se arma solo.
 
 14
-00:01:10.189 --> 00:01:12.813
-Reabrir exige motivo y queda en la auditoría.
+00:01:21.662 --> 00:01:26.794
+Depósitos, retiros, comisiones y la nómina se vuelven asientos automáticos.
 
 15
-00:01:13.093 --> 00:01:17.125
-El resultado de juego cuenta en el estado de resultados, pero no en la caja.
+00:01:27.074 --> 00:01:31.021
+Suma las cuentas por pagar y por cobrar y ve el flujo de caja.
 
 16
-00:01:17.405 --> 00:01:21.863
+00:01:31.301 --> 00:01:34.854
+Importa el extracto del banco para conciliar.
+
+17
+00:01:35.134 --> 00:01:40.335
+Y al final del mes sale el estado de resultados, con presupuesto contra real.
+
+18
+00:01:40.615 --> 00:01:45.364
+Es una visión de gestión para decidir rápido: no reemplaza a su contador.
+
+19
+00:01:46.783 --> 00:01:50.208
+Para fijarlo, el paso a paso completo.
+
+20
+00:01:50.488 --> 00:02:01.204
+En Configuración, elija qué fuentes entran solas (resultado de juego, nómina, influencers, 提成, mensajes) y ajuste el plan de cuentas.
+
+21
+00:02:01.484 --> 00:02:08.613
+Registre las cuentas financieras (bancos, billeteras, canales de pago, cripto) con moneda y saldo inicial.
+
+22
+00:02:08.893 --> 00:02:17.693
+En Por pagar y Por cobrar, cree cuentas con vencimiento, cuotas o recurrencia; use Pagar/Cobrar para dar de baja total o parcialmente.
+
+23
+00:02:17.973 --> 00:02:27.598
+Vea el Flujo de caja (realizado y previsto) y el estado de resultados por mes, casa o país; defina el Presupuesto para comparar con lo realizado.
+
+24
+00:02:27.878 --> 00:02:34.287
+Importe el extracto CSV en Conciliación y acepte las sugerencias de coincidencia.
+
+25
+00:02:34.567 --> 00:02:40.929
+Cierre el mes en Configuración, Períodos; reabrir exige motivo y queda en la auditoría.
+
+26
+00:02:42.350 --> 00:02:45.264
+Cierre el mes en Configuración, Períodos.
+
+27
+00:02:45.544 --> 00:02:48.992
+Reabrir exige motivo y queda en la auditoría.
+
+28
+00:02:49.272 --> 00:02:53.847
+El resultado de juego cuenta en el estado de resultados, pero no en la caja.
+
+29
+00:02:54.127 --> 00:02:59.816
 Confirme los números con su contador: aquí es gestión, no contabilidad oficial.
 

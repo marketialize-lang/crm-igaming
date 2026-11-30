@@ -1,74 +1,138 @@
 WEBVTT
 
 1
-00:00:00.450 --> 00:00:03.863
+00:00:00.450 --> 00:00:04.418
 Employees (HR): time clock, schedules and payroll.
 
 2
-00:00:04.143 --> 00:00:09.946
+00:00:04.698 --> 00:00:11.311
 Register your team, track time, close the monthly timesheet and payroll with your own country's rules.
 
 3
-00:00:11.383 --> 00:00:15.479
-Team records, time clock and payroll live here, with rules you define.
+00:00:12.750 --> 00:00:19.854
+Keeps your team records, time clock, monthly timesheet and payroll in one place, using rules YOU define.
 
 4
-00:00:15.759 --> 00:00:19.621
-Start with settings: tolerances, night differential and overtime.
+00:00:20.134 --> 00:00:25.361
+The system embeds no country's labor law: confirm everything with your accountant.
 
 5
-00:00:21.050 --> 00:00:24.506
-Register each employee with currency, salary and schedule.
+00:00:26.783 --> 00:00:31.285
+Team records, time clock and payroll live here, with rules you define.
 
 6
-00:00:24.786 --> 00:00:28.562
-A single panel avoids scattered spreadsheets and payroll mistakes.
+00:00:31.565 --> 00:00:35.789
+Start with settings: tolerances, night differential and overtime.
 
 7
-00:00:29.983 --> 00:00:32.607
-Create schedules, including overnight shifts.
+00:00:37.217 --> 00:00:41.227
+Register each employee with currency, salary and schedule.
 
 8
-00:00:32.887 --> 00:00:36.599
-The schedule is the base for calculating lateness and overtime.
+00:00:41.507 --> 00:00:45.753
+A single panel avoids scattered spreadsheets and payroll mistakes.
 
 9
-00:00:38.017 --> 00:00:39.894
-People with a login clock in here.
+00:00:47.183 --> 00:00:50.042
+Create schedules, including overnight shifts.
 
 10
-00:00:40.174 --> 00:00:42.606
-Others use the ID and PIN page.
+00:00:50.322 --> 00:00:54.375
+The schedule is the base for calculating lateness and overtime.
 
 11
-00:00:42.886 --> 00:00:45.617
-Adjustments only by a manager, with a reason.
+00:00:55.817 --> 00:00:57.865
+People with a login clock in here.
 
 12
-00:00:47.050 --> 00:00:51.615
-The monthly timesheet gathers hours, lateness and overtime for each person.
+00:00:58.145 --> 00:01:00.769
+Others use the ID and PIN page.
 
 13
-00:00:51.895 --> 00:00:53.666
-Check it before closing payroll.
+00:01:01.049 --> 00:01:04.099
+Adjustments only by a manager, with a reason.
 
 14
-00:00:55.083 --> 00:01:00.459
-In Payroll, pick the month, add bonuses or advances, click calculate, review and close.
+00:01:05.517 --> 00:01:10.615
+The monthly timesheet gathers hours, lateness and overtime for each person.
 
 15
-00:01:00.739 --> 00:01:03.321
-Reopening requires a reason and is audited.
+00:01:10.895 --> 00:01:12.794
+Check it before closing payroll.
 
 16
-00:01:04.750 --> 00:01:09.550
-The system embeds no country's labor law, so confirm the rules with your accountant.
+00:01:14.217 --> 00:01:20.169
+In Payroll, pick the month, add bonuses or advances, click calculate, review and close.
 
 17
-00:01:09.830 --> 00:01:13.926
-A closed payroll does not change: to fix it, reopen with a reason.
+00:01:20.449 --> 00:01:23.499
+Reopening requires a reason and is audited.
 
 18
-00:01:14.206 --> 00:01:16.979
+00:01:24.917 --> 00:01:26.111
+This is the path.
+
+19
+00:01:26.391 --> 00:01:30.893
+Each employee clocks in with their own link: in, lunch, back and out.
+
+20
+00:01:31.173 --> 00:01:33.306
+Schedules organize the shifts.
+
+21
+00:01:33.586 --> 00:01:37.127
+The hours bank adds overtime and absences on its own.
+
+22
+00:01:37.407 --> 00:01:44.618
+Payroll follows the rules you set for your country, and each employee sees their own payslip, in their language.
+
+23
+00:01:44.898 --> 00:01:48.866
+Check the rules with your accountant before closing the first payroll.
+
+24
+00:01:50.283 --> 00:01:53.185
+To lock it in, here is the full step by step.
+
+25
+00:01:53.465 --> 00:02:03.769
+Under HR settings, define tolerances, night differential, overtime multiplier and whether overtime goes to payroll or to the time bank.
+
+26
+00:02:04.049 --> 00:02:10.982
+Register your country's charges and taxes as a % or fixed amount (HR settings, Charges).
+
+27
+00:02:11.262 --> 00:02:18.942
+Create schedules (overnight shifts are supported) and register each employee with currency, salary and schedule.
+
+28
+00:02:19.222 --> 00:02:27.521
+People with a login clock in on the Time clock tab; others use the ID + PIN page (link in HR settings).
+
+29
+00:02:27.801 --> 00:02:33.859
+Punch adjustments are made by a manager with a reason; the original record is never deleted.
+
+30
+00:02:34.139 --> 00:02:40.219
+In Payroll, pick the period, add bonuses or advances, click Calculate, review and close.
+
+31
+00:02:40.499 --> 00:02:43.550
+Reopening requires a reason and is audited.
+
+32
+00:02:44.983 --> 00:02:50.381
+The system embeds no country's labor law, so confirm the rules with your accountant.
+
+33
+00:02:50.661 --> 00:02:55.439
+A closed payroll does not change: to fix it, reopen with a reason.
+
+34
+00:02:55.719 --> 00:02:58.962
 A well-organized team avoids errors and rework.
 

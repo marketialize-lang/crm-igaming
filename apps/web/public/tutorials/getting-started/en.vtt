@@ -1,74 +1,102 @@
 WEBVTT
 
 1
-00:00:00.450 --> 00:00:01.559
+00:00:00.450 --> 00:00:01.751
 Getting started.
 
 2
-00:00:01.839 --> 00:00:05.039
+00:00:02.031 --> 00:00:05.701
 A tour of the panel and what to do in your first 30 minutes.
 
 3
-00:00:06.483 --> 00:00:12.137
+00:00:07.117 --> 00:00:13.389
 This CRM gathers everything your brand knows about each player and acts to bring the money back.
 
 4
-00:00:12.417 --> 00:00:14.209
+00:00:13.669 --> 00:00:15.887
 The dashboard shows your day in numbers.
 
 5
-00:00:15.650 --> 00:00:17.463
+00:00:17.317 --> 00:00:19.087
 Step one: connect your brand.
 
 6
-00:00:17.743 --> 00:00:21.925
+00:00:19.367 --> 00:00:24.125
 Create an API key and ask your platform developer to send the events.
 
 7
-00:00:22.205 --> 00:00:24.466
+00:00:24.405 --> 00:00:27.071
 Without events, the panel stays empty.
 
 8
-00:00:25.883 --> 00:00:29.723
+00:00:28.517 --> 00:00:33.018
 Once events arrive, players show up on the board, split by temperature.
 
 9
-00:00:30.003 --> 00:00:32.009
+00:00:33.298 --> 00:00:35.751
 This is where you decide who to act on.
 
 10
-00:00:33.450 --> 00:00:39.039
+00:00:37.183 --> 00:00:43.221
 Turn on one simple flow, like a reminder for players who registered but did not deposit.
 
 11
-00:00:39.319 --> 00:00:41.325
+00:00:43.501 --> 00:00:45.783
 Start with one and measure for a week.
 
 12
-00:00:42.750 --> 00:00:46.590
+00:00:47.217 --> 00:00:51.419
 Every day, start with the Daily queue and finish with the Daily report.
 
 13
-00:00:46.870 --> 00:00:49.835
+00:00:51.699 --> 00:00:54.878
 That simple routine keeps your operation on track.
 
 14
-00:00:51.250 --> 00:00:55.751
+00:00:56.317 --> 00:01:01.479
 Here in Tutorials you find a video and a guide for each feature, in the right order.
 
 15
-00:00:56.031 --> 00:00:59.999
+00:01:01.759 --> 00:01:06.431
 If you get stuck on a screen, come back here before touching what you do not know.
 
 16
-00:01:01.417 --> 00:01:05.150
-Tip: the question mark button opens the tutorial for each screen.
+00:01:07.850 --> 00:01:10.751
+To lock it in, here is the full step by step.
 
 17
-00:01:05.430 --> 00:01:08.374
-Test with a few players before sending to everyone.
+00:01:11.031 --> 00:01:17.261
+Finish the first-setup assistant: language, company, first brand, license and API key.
 
 18
-00:01:08.654 --> 00:01:14.179
+00:01:17.541 --> 00:01:22.682
+Ask your platform developer to send events (see the "Connect your brand" tutorial).
+
+19
+00:01:22.962 --> 00:01:25.415
+Without events the panel stays empty.
+
+20
+00:01:25.695 --> 00:01:31.327
+When the first event arrives, open the board and watch players appear in the temperature columns.
+
+21
+00:01:31.607 --> 00:01:40.354
+Turn on one simple automation flow (for example a reminder for players who registered but did not deposit) under Flows.
+
+22
+00:01:40.634 --> 00:01:44.837
+Every day, start with the Daily queue and finish with the Daily report.
+
+23
+00:01:46.250 --> 00:01:50.581
+Tip: the question mark button opens the tutorial for each screen.
+
+24
+00:01:50.861 --> 00:01:54.125
+Test with a few players before sending to everyone.
+
+25
+00:01:54.405 --> 00:02:00.591
 In thirty minutes, connecting, checking the board and turning on one flow is already a great start.
 

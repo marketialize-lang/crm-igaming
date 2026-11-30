@@ -1,70 +1,126 @@
 WEBVTT
 
 1
-00:00:00.450 --> 00:00:03.202
+00:00:00.450 --> 00:00:04.200
 Radar de retiros: liquidez de los canales de pago.
 
 2
-00:00:03.482 --> 00:00:08.410
+00:00:04.480 --> 00:00:10.250
 Prevea cuándo se acabará el saldo de cada canal y cuánto recargar, sin tocar los retiros.
 
 3
-00:00:09.850 --> 00:00:14.565
+00:00:11.683 --> 00:00:17.616
 Un retiro que no sale porque el canal quedó sin saldo daña la confianza y el redepósito.
 
 4
-00:00:14.845 --> 00:00:17.106
+00:00:17.896 --> 00:00:20.555
 El radar prevé cuándo se acaba el saldo.
 
 5
-00:00:17.386 --> 00:00:20.159
+00:00:20.835 --> 00:00:24.852
 Solo avisa: nunca retiene ni retrasa retiros.
 
 6
-00:00:21.583 --> 00:00:24.826
+00:00:26.283 --> 00:00:31.136
 Cree los canales de la casa, como PIX, e-wallet o USDT.
 
 7
-00:00:25.106 --> 00:00:30.354
+00:00:31.416 --> 00:00:37.709
 En cada uno, liste los métodos como llegan en los eventos de retiro y defina el piso de alerta.
 
 8
-00:00:31.783 --> 00:00:39.527
+00:00:39.150 --> 00:00:47.718
 Cada tarjeta muestra la hora prevista de agotarse, en el caso esperado y en el peor, la salida de las próximas horas y la recarga sugerida.
 
 9
-00:00:40.950 --> 00:00:46.070
+00:00:49.150 --> 00:00:55.675
 Apenas recargue un canal, haga clic en registrar recarga para que el saldo estimado acompañe.
 
 10
-00:00:46.350 --> 00:00:48.441
+00:00:55.955 --> 00:00:58.358
 Evita recargar de menos o de más.
 
 11
-00:00:49.883 --> 00:00:55.579
+00:00:59.783 --> 00:01:06.308
 Pruebe escenarios de estrés: más retiros en una promoción o un canal caído que redistribuye a los otros.
 
 12
-00:00:55.859 --> 00:00:57.545
+00:01:06.588 --> 00:01:08.643
 Prepárese antes del pico.
 
 13
-00:00:58.983 --> 00:01:04.701
+00:01:10.083 --> 00:01:17.061
 En los ajustes del radar, defina la ventana de alerta, la de recarga y las semanas usadas en el promedio.
 
 14
-00:01:04.981 --> 00:01:07.839
+00:01:17.341 --> 00:01:20.673
 Con menos de 14 días de historial no hay alerta.
 
 15
-00:01:09.283 --> 00:01:12.377
-Abra el radar cada mañana y después de cada promoción.
+00:01:22.117 --> 00:01:23.556
+Un ejemplo.
 
 16
-00:01:12.657 --> 00:01:16.198
-Pagar los retiros a tiempo protege la confianza del jugador.
+00:01:23.836 --> 00:01:32.172
+En las próximas veinticuatro horas, PIX tiene ciento ochenta mil de saldo para ciento cuarenta mil de retiros previstos: todo bien.
 
 17
-00:01:16.478 --> 00:01:21.726
+00:01:32.452 --> 00:01:40.568
+La billetera tiene sesenta mil para noventa y cinco previstos: el saldo se agota en unas seis horas, y el radar avisa que recargue antes.
+
+18
+00:01:40.848 --> 00:01:42.485
+El radar solo avisa.
+
+19
+00:01:42.765 --> 00:01:45.923
+Nunca retiene ni atrasa el retiro de nadie.
+
+20
+00:01:47.350 --> 00:01:50.670
+Para fijarlo, el paso a paso completo.
+
+21
+00:01:50.950 --> 00:01:55.838
+Abra el Radar de retiros y haga clic en "Crear canales estándar" (o "Nuevo canal").
+
+22
+00:01:56.118 --> 00:02:03.328
+En cada canal, liste los métodos/pasarelas tal como llegan en los eventos de retiro (ej.: pix, gcash).
+
+23
+00:02:03.608 --> 00:02:06.882
+Defina el piso de alerta e indique el saldo actual.
+
+24
+00:02:07.162 --> 00:02:17.391
+Si la plataforma envía el evento saldo_canal, el saldo se actualiza solo; sin él, el panel estima: último saldo + recargas − retiros pagados.
+
+25
+00:02:17.671 --> 00:02:27.017
+Lea la tarjeta: hora prevista de agotarse (esperado y peor caso p90), salida de las próximas 24 h y 7 días y la recarga sugerida.
+
+26
+00:02:27.297 --> 00:02:33.914
+Haga clic en "Registrar recarga" apenas recargue el canal para que el saldo estimado lo acompañe.
+
+27
+00:02:34.194 --> 00:02:42.437
+Pruebe escenarios de estrés: +% de retiros en una promoción/jackpot o un canal fuera de servicio redistribuyendo a los demás.
+
+28
+00:02:42.717 --> 00:02:50.856
+Ajuste en "Ajustes del radar": ventana de la alerta, ventana de recarga, semanas del promedio e historial mínimo (14 días).
+
+29
+00:02:52.283 --> 00:02:55.778
+Abra el radar cada mañana y después de cada promoción.
+
+30
+00:02:56.058 --> 00:02:59.854
+Pagar los retiros a tiempo protege la confianza del jugador.
+
+31
+00:03:00.134 --> 00:03:06.415
 El radar es un pronóstico, no una garantía, así que mantenga un margen de seguridad en el saldo.
 

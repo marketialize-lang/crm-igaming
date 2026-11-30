@@ -1,66 +1,118 @@
 WEBVTT
 
 1
-00:00:00.450 --> 00:00:03.778
+00:00:00.450 --> 00:00:04.077
 Finance: accounts, cash flow, P&L and budget.
 
 2
-00:00:04.058 --> 00:00:10.991
+00:00:04.357 --> 00:00:11.802
 Chart of accounts, payables and receivables, automatic entries, P&L by brand and bank reconciliation.
 
 3
-00:00:12.417 --> 00:00:19.435
+00:00:13.217 --> 00:00:20.534
 Finance shows what the operation really earns: revenue, costs, expenses, payables, receivables and cash.
 
 4
-00:00:19.715 --> 00:00:23.662
+00:00:20.814 --> 00:00:25.166
 It is management accounting and does not replace official accounting.
 
 5
-00:00:25.083 --> 00:00:33.041
+00:00:26.583 --> 00:00:35.757
 In Settings, choose which sources flow in automatically, such as game result, payroll and influencers, and adjust the chart of accounts.
 
 6
-00:00:34.483 --> 00:00:39.795
+00:00:37.183 --> 00:00:42.922
 In payables, enter due dates, installments or recurrences and settle fully or partially.
 
 7
-00:00:40.075 --> 00:00:41.419
+00:00:43.202 --> 00:00:44.717
 No forgotten bills.
 
 8
-00:00:42.850 --> 00:00:47.949
+00:00:46.150 --> 00:00:51.889
 Cash flow shows actual and forecast, so you know whether you will have money to pay what is coming.
 
 9
-00:00:49.383 --> 00:00:52.839
+00:00:53.317 --> 00:00:57.285
 The P&L shows the result by month, brand or country.
 
 10
-00:00:53.119 --> 00:00:55.850
+00:00:57.565 --> 00:01:00.637
 Compare with the budget and find where to spend less.
 
 11
-00:00:57.283 --> 00:01:02.830
+00:01:02.050 --> 00:01:08.109
 Import the bank statement as CSV in reconciliation and accept the match suggestions.
 
 12
-00:01:03.110 --> 00:01:05.414
+00:01:08.389 --> 00:01:11.098
 That way the system's cash matches the bank's.
 
 13
-00:01:06.850 --> 00:01:08.941
-Close the month in Settings, Periods.
+00:01:12.517 --> 00:01:15.269
+See how the finance module builds itself.
 
 14
-00:01:09.221 --> 00:01:11.802
-Reopening requires a reason and is audited.
+00:01:15.549 --> 00:01:20.391
+Deposits, withdrawals, commissions and payroll become automatic entries.
 
 15
-00:01:12.082 --> 00:01:15.090
-Game result counts in the P&L but not in cash.
+00:01:20.671 --> 00:01:24.362
+Add bills to pay and receive and you see your cash flow.
 
 16
-00:01:15.370 --> 00:01:20.298
+00:01:24.642 --> 00:01:27.095
+Import the bank statement to reconcile.
+
+17
+00:01:27.375 --> 00:01:31.877
+At month end you get the income statement, with budget against actual.
+
+18
+00:01:32.157 --> 00:01:36.999
+It is a management view for quick decisions: it does not replace your accountant.
+
+19
+00:01:38.417 --> 00:01:41.318
+To lock it in, here is the full step by step.
+
+20
+00:01:41.598 --> 00:01:52.862
+In Settings, choose which sources flow in automatically (game result, payroll, influencers, 提成, messaging) and adjust the chart of accounts.
+
+21
+00:01:53.142 --> 00:02:00.033
+Register financial accounts (banks, wallets, payment channels, crypto) with currency and opening balance.
+
+22
+00:02:00.313 --> 00:02:10.233
+In Payables and Receivables, create items with due date, installments or recurrence; use Pay/Receive for full or partial settlement.
+
+23
+00:02:10.513 --> 00:02:19.259
+See Cash flow (realized and forecast) and the P&L by month, brand or country; set the Budget to compare with actuals.
+
+24
+00:02:19.539 --> 00:02:25.150
+Import the CSV statement under Reconciliation and accept the suggested matches.
+
+25
+00:02:25.430 --> 00:02:30.977
+Close the month under Settings, Periods; reopening requires a reason and is audited.
+
+26
+00:02:32.417 --> 00:02:34.657
+Close the month in Settings, Periods.
+
+27
+00:02:34.937 --> 00:02:37.987
+Reopening requires a reason and is audited.
+
+28
+00:02:38.267 --> 00:02:41.617
+Game result counts in the P&L but not in cash.
+
+29
+00:02:41.897 --> 00:02:47.187
 Confirm the numbers with your accountant: this is management, not official accounting.
 

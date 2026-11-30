@@ -1,58 +1,90 @@
 WEBVTT
 
 1
-00:00:00.450 --> 00:00:02.541
+00:00:00.450 --> 00:00:03.747
 Chefe no bolso: opere pelo celular.
 
 2
-00:00:02.821 --> 00:00:09.199
+00:00:04.027 --> 00:00:10.808
 Receba o 日报, alertas e as melhores ações no Telegram ou WhatsApp e aprove por código.
 
 3
-00:00:10.617 --> 00:00:13.390
-Acompanhe o negócio mesmo longe do computador.
+00:00:12.250 --> 00:00:23.198
+Você acompanha o negócio e age mesmo longe do computador: o 日报, os alertas e as melhores ações da fila chegam no seu Telegram ou WhatsApp.
 
 4
-00:00:13.670 --> 00:00:17.638
-O dono configura o canal: cole o token do bot do Telegram e salve.
+00:00:24.617 --> 00:00:27.937
+Acompanhe o negócio mesmo longe do computador.
 
 5
-00:00:19.083 --> 00:00:22.219
-Se preferir, use o WhatsApp com os dados da sua BM.
+00:00:28.217 --> 00:00:32.931
+O dono configura o canal: cole o token do bot do Telegram e salve.
 
 6
-00:00:22.499 --> 00:00:26.446
-Fora da janela de 24 horas, só o modelo aprovado é enviado.
+00:00:34.350 --> 00:00:37.914
+Se preferir, use o WhatsApp com os dados da sua BM.
 
 7
-00:00:27.883 --> 00:00:34.177
-Cada gestor vincula o próprio celular: clique em vincular e envie o código de 6 dígitos ao bot ou ao número.
+00:00:38.194 --> 00:00:42.792
+Fora da janela de 24 horas, só o modelo aprovado é enviado.
 
 8
-00:00:35.617 --> 00:00:39.883
-Escolha o horário do relatório diário, o idioma e quais alertas quer receber.
+00:00:44.217 --> 00:00:51.775
+Cada gestor vincula o próprio celular: clique em vincular e envie o código de 6 dígitos ao bot ou ao número.
 
 9
-00:00:40.163 --> 00:00:42.105
-Nada de ruído: só o que importa.
+00:00:53.217 --> 00:00:58.337
+Escolha o horário do relatório diário, o idioma e quais alertas quer receber.
 
 10
-00:00:43.550 --> 00:00:47.241
-Opcional: ligue um serviço de voz para receber respostas em áudio.
+00:00:58.617 --> 00:01:01.577
+Nada de ruído: só o que importa.
 
 11
-00:00:47.521 --> 00:00:50.699
-No chat, envie hoje, alertas ou fila para consultar.
+00:01:03.017 --> 00:01:08.195
+Opcional: ligue um serviço de voz para receber respostas em áudio.
 
 12
-00:00:52.117 --> 00:00:56.703
-Para agir pelo celular, na fila cada ação vem com um código: aprovar ou recusar.
+00:01:08.475 --> 00:01:12.852
+No chat, envie hoje, alertas ou fila para consultar.
 
 13
-00:00:56.983 --> 00:00:59.629
-O código vale 15 minutos e só uma vez.
+00:01:14.283 --> 00:01:17.395
+Para fixar, o passo a passo completo.
 
 14
-00:00:59.909 --> 00:01:03.706
+00:01:17.675 --> 00:01:25.221
+Em Configurações, Chefe no bolso, cole o token do bot do Telegram (ou os dados da BM do WhatsApp) e salve.
+
+15
+00:01:25.501 --> 00:01:30.343
+Clique em Vincular, e envie o código de 6 dígitos ao bot/número.
+
+16
+00:01:30.623 --> 00:01:35.998
+Escolha o horário do 日报, o idioma e quais alertas quer receber.
+
+17
+00:01:36.278 --> 00:01:40.562
+Envie hoje, ontem, alertas, fila ou saque.
+
+18
+00:01:40.842 --> 00:01:46.891
+Em fila, cada ação executável vem com um código: aprovar CODIGO ou recusar CODIGO.
+
+19
+00:01:47.171 --> 00:01:54.160
+Opcional: configure um serviço de voz (por exemplo Kokoro local) para receber respostas em áudio.
+
+20
+00:01:55.583 --> 00:02:01.295
+Para agir pelo celular, na fila cada ação vem com um código: aprovar ou recusar.
+
+21
+00:02:01.575 --> 00:02:04.536
+O código vale 15 minutos e só uma vez.
+
+22
+00:02:04.816 --> 00:02:09.135
 Aprove apenas o que entendeu e respeite sempre o jogo responsável.
 
