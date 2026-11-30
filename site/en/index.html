@@ -1654,45 +1654,66 @@ document.addEventListener('visibilitychange', function () { if (document.hidden)
   update(true);
 })();
 </script>
+<style>
+#diagnostico .diag-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:0 0 28px}
+#diagnostico .diag-field{display:grid;grid-template-rows:1fr auto;min-width:0}
+#diagnostico .diag-field:first-child{grid-column:1/-1}
+#diagnostico .diag-field .sim-row{margin:0 0 8px}
+#diagnostico .diag-field :is(input,select){box-sizing:border-box;width:100%;min-width:0;min-height:52px;padding:0 14px;border:1px solid var(--line);border-radius:14px;background:#fff;color:var(--ink);font:650 20px/1.2 "Inter Tight",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+#diagnostico .diag-field :is(input,select):focus-visible{border-color:var(--ink);outline:2px solid var(--a);outline-offset:2px}
+#diagnostico .diag-estimates{margin:0 0 20px}
+#diagnostico .diag-month{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:12px;margin:0 0 8px}
+#diagnostico .diag-month .sim-total{order:-1;margin:0;white-space:normal;overflow-wrap:anywhere}
+#diagnostico .diag-badge{padding:5px 9px;border-radius:99px;background:rgba(255,210,122,.14);color:var(--g);font:600 11px/1.3 var(--mono);text-transform:uppercase}
+#diagnostico .diag-year{font-size:12px;line-height:1.4}
+#diagnostico .diag-year b{margin-left:6px;font:700 18px/1.2 "Inter Tight",system-ui,sans-serif}
+#diagnostico #diag-contact{max-width:100%;justify-content:space-between;white-space:normal;color:var(--ink);line-height:1.2}
+#diagnostico #diag-contact i{flex:none}
+#diagnostico #diag-contact:focus-visible{outline:2px solid var(--a);outline-offset:4px}
+@media (max-width:520px){#diagnostico .diag-month .sim-total{font-size:clamp(24px,calc(15vw - 24px),40px)}#diagnostico .diag-badge{max-width:15ch;text-align:center}}
+@media (max-width:360px){#diagnostico .diag-fields{grid-template-columns:minmax(0,1fr)}}
+</style>
 <section class="sim" id="diagnostico" aria-labelledby="diag-title">
   <div class="sim-in">
     <div>
       <p class="sim-idx">09 / Diagnose your operation</p>
       <h2 id="diag-title">Diagnose your operation</h2>
       <p class="sim-lead">See where your operation leaves money on the table using your own numbers.</p>
-      <div class="sim-ctl">
-        <div class="sim-row"><label for="diag-currency">Currency</label></div>
-        <select id="diag-currency">
-          <option value="BRL">BRL (R$)</option>
-          <option value="USD">USD ($)</option>
-          <option value="PHP">PHP (₱)</option>
-          <option value="INR">INR (₹)</option>
-          <option value="MXN">MXN (MX$)</option>
-        </select>
-      </div>
-      <div class="sim-ctl">
-        <div class="sim-row"><label for="diag-signup">Monthly sign-ups</label></div>
-        <input id="diag-signup" type="number" min="0" step="1" placeholder="10000">
-      </div>
-      <div class="sim-ctl">
-        <div class="sim-row"><label for="diag-first">First deposits (% of sign-ups)</label></div>
-        <input id="diag-first" type="number" min="0" max="100" step="any" placeholder="25">
-      </div>
-      <div class="sim-ctl">
-        <div class="sim-row"><label for="diag-deposit">Average deposit</label></div>
-        <input id="diag-deposit" type="number" min="0" step="any" placeholder="120" aria-describedby="diag-currency">
-      </div>
-      <div class="sim-ctl">
-        <div class="sim-row"><label for="diag-second">Second deposits (% of first-time depositors)</label></div>
-        <input id="diag-second" type="number" min="0" max="100" step="any" placeholder="40">
-      </div>
-      <div class="sim-ctl">
-        <div class="sim-row"><label for="diag-bonus">Monthly bonus spending</label></div>
-        <input id="diag-bonus" type="number" min="0" step="any" placeholder="8000" aria-describedby="diag-currency">
-      </div>
-      <div class="sim-ctl">
-        <div class="sim-row"><label for="diag-inactive">Players who last deposited over 30 days ago</label></div>
-        <input id="diag-inactive" type="number" min="0" step="1" placeholder="3000">
+      <div class="diag-fields">
+        <div class="diag-field">
+          <div class="sim-row"><label for="diag-currency">Currency</label></div>
+          <select id="diag-currency">
+            <option value="BRL">BRL (R$)</option>
+            <option value="USD">USD ($)</option>
+            <option value="PHP">PHP (₱)</option>
+            <option value="INR">INR (₹)</option>
+            <option value="MXN">MXN (MX$)</option>
+          </select>
+        </div>
+        <div class="diag-field">
+          <div class="sim-row"><label for="diag-signup">Monthly sign-ups</label></div>
+          <input id="diag-signup" type="number" min="0" step="1" placeholder="10000">
+        </div>
+        <div class="diag-field">
+          <div class="sim-row"><label for="diag-first">First deposits (% of sign-ups)</label></div>
+          <input id="diag-first" type="number" min="0" max="100" step="any" placeholder="25">
+        </div>
+        <div class="diag-field">
+          <div class="sim-row"><label for="diag-deposit">Average deposit</label></div>
+          <input id="diag-deposit" type="number" min="0" step="any" placeholder="120" aria-describedby="diag-currency">
+        </div>
+        <div class="diag-field">
+          <div class="sim-row"><label for="diag-second">Second deposits (% of first-time depositors)</label></div>
+          <input id="diag-second" type="number" min="0" max="100" step="any" placeholder="40">
+        </div>
+        <div class="diag-field">
+          <div class="sim-row"><label for="diag-bonus">Monthly bonus spending</label></div>
+          <input id="diag-bonus" type="number" min="0" step="any" placeholder="8000" aria-describedby="diag-currency">
+        </div>
+        <div class="diag-field">
+          <div class="sim-row"><label for="diag-inactive">Players who last deposited over 30 days ago</label></div>
+          <input id="diag-inactive" type="number" min="0" step="1" placeholder="3000">
+        </div>
       </div>
       <p class="sim-lead">Adjustable assumptions. Change them to see other scenarios. We measure the actual figures using your operation’s data.</p>
       <div class="sim-ctl">
@@ -1713,7 +1734,10 @@ document.addEventListener('visibilitychange', function () { if (document.hidden)
       </div>
     </div>
     <div class="sim-card">
-      <p class="sim-top" role="status"><span>Monthly estimate <b id="diag-month">R$ 0,00</b></span><span>Annual estimate <b id="diag-year">R$ 0,00</b></span></p>
+      <div class="diag-estimates" role="status">
+        <p class="diag-month"><span class="diag-badge">Monthly estimate</span> <b class="sim-total" id="diag-month">R$ 0,00</b></p>
+        <p class="sim-top diag-year"><span>Annual estimate <b id="diag-year">R$ 0,00</b></span></p>
+      </div>
       <p id="diag-largest" hidden><span>Your largest leak is in</span> <strong></strong></p>
       <ol id="diag-results" class="sim-ctl">
         <li class="sim-stat" data-scenario="r">
@@ -1737,7 +1761,7 @@ document.addEventListener('visibilitychange', function () { if (document.hidden)
           <span>Reactivation by player temperature</span>
         </li>
       </ol>
-      <a class="cb-buy" id="diag-contact" data-contato="whatsappDiagnostico" href="#contato">I want a diagnosis using my operation’s real data</a>
+      <a class="sim-cta" id="diag-contact" data-contato="whatsappDiagnostico" href="#contato">I want a diagnosis using my operation’s real data<i aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg></i></a>
     </div>
   </div>
 </section>
