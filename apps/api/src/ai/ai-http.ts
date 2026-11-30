@@ -38,7 +38,7 @@ export interface AiCallInput {
 export interface AiCallOutput { text: string; inputTokens: number; outputTokens: number }
 
 export class AiHttpError extends Error {
-  constructor(readonly status: number, message: string) {
+  constructor(readonly status: number, message: string, readonly exhausted = false) {
     super(message);
   }
 }
@@ -75,8 +75,8 @@ async function post(url: string, headers: Record<string, string>, body: unknown,
 
 /** Mensagem de erro do provedor SEM eco da chave ou do corpo enviado. */
 function providerError(status: number, json: any): AiHttpError {
-  const m = String(json?.error?.message ?? json?.message ?? "").slice(0, 200);
-  return new AiHttpError(status === 401 || status === 403 ? 401 : 502, `provedor de IA recusou (${status})${m ? `: ${m}` : ""}`);
+  const exhausted = status === 402 || (status === 429 && json?.error?.code === "insufficient_quota");
+  return new AiHttpError(exhausted ? 402 : status === 401 || status === 403 ? 401 : 502, `provedor de IA recusou (${status})`, exhausted);
 }
 
 export const aiTransport = {

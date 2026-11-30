@@ -2707,11 +2707,33 @@
     "saved": "Saved ✓"
   },
   "ai": {
+    "tokens": {
+      "title": "Token balance",
+      "vendor": "Vendor tokens",
+      "estimate": "Estimated balance: {amount} tokens",
+      "unconfigured": "Enter the available credit to see an estimated balance.",
+      "credit": "Available credit in tokens",
+      "creditHint": "Enter the total available after topping up. This value starts a new estimate.",
+      "warningPercent": "Warn when this much remains (%)",
+      "criticalPercent": "Critical warning when this much remains (%)",
+      "warning": "The estimated token balance reached the warning threshold.",
+      "critical": "The estimated token balance reached the critical threshold.",
+      "exhausted": "AI requests are paused because the balance is depleted.",
+      "top": "Highest usage this month: {agent} · {model} · {tokens} tokens",
+      "byDay": "Usage by operation and day",
+      "day": "Day (UTC)",
+      "brand": "Operation",
+      "save": "Save balance and alerts",
+      "saved": "Token settings saved.",
+      "recharge": "Top up tokens"
+    },
     "buyCredits": "I want to buy AI credits",
     "buyCreditsMsg": "Hi! I would like to buy AI credits for my CRM.",
     "notConfigured": "AI is not active yet. Use your own key (Anthropic, OpenAI or compatible) or talk to support to buy credits.",
     "setupOwnKey": "Set up my key",
     "errors": {
+      "ai_calls_pending": "Wait for the active AI requests to finish and try again.",
+      "ai_tokens_exhausted": "The token balance is too low for this request.",
       "ai_not_configured": "AI is not set up. Enter your key under Settings > AI.",
       "ai_cap_reached": "The monthly AI spending cap was reached. Raise it under Settings > AI.",
       "tool_not_allowed": "The AI asked for a query that is not on the safe list. Nothing was run.",

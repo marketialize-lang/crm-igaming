@@ -1206,6 +1206,60 @@ export const GUIDES: Record<string, Record<GuideLocale, Guide>> = {
       tips: ["Ejecute antes con --dry-run para solo revisar el paquete.", "Los respaldos quedan en la carpeta backups/ del servidor: cópielos también fuera de él.", "Lea docs/es/ACTUALIZACION.md para el paso a paso completo y la restauración manual."],
     },
   },
+  "ai-token-balance": {
+    "pt-BR": {
+      "why": "Acompanhe o saldo estimado e receba um aviso antes que as chamadas de IA parem.",
+      "how": "Configurações > IA, com acesso de dono ou administrador.",
+      "steps": [
+        "Selecione Tokens do vendedor se o instalador habilitou a opção. Informe o modelo e a sua chave. Use uma chave de demonstração na gravação.",
+        "Informe o total disponível, incluindo o bônus de compra quando aplicável. O CRM apresenta uma estimativa baseada no consumo registrado. Ajuste os avisos de 20 e 10 por cento e salve.",
+        "Clique em Testar e confira o consumo por função, modelo, casa e dia. Se o saldo acabar, novas chamadas de IA ficam suspensas. O saldo não altera a aprovação de ações.",
+        "Recarregar tokens abre o contato do suporte. Depois da recarga com o vendedor, informe o novo total disponível no CRM."
+      ],
+      "tips": [
+        "Recarregar tokens abre o contato do suporte. Depois da recarga com o vendedor, informe o novo total disponível no CRM."
+      ]
+    },
+    "en": {
+      "why": "Track your estimated balance and get a warning before AI requests stop.",
+      "how": "Settings > AI, with owner or admin access.",
+      "steps": [
+        "Select Vendor tokens if your installer enabled the option. Enter your model and key. Use a demo key in the recording.",
+        "Enter the available total, including the purchase bonus when applicable. The CRM estimates the balance from recorded usage. Adjust the 20 and 10 percent alerts and save.",
+        "Click Test and check usage by function, model, operation and day. If the balance runs out, new AI requests pause. The balance does not change action approvals.",
+        "Top up tokens opens the support contact. After topping up with the vendor, enter the new available total in the CRM."
+      ],
+      "tips": [
+        "Top up tokens opens the support contact. After topping up with the vendor, enter the new available total in the CRM."
+      ]
+    },
+    "zh-CN": {
+      "why": "查看估算余额，在 AI 请求停止前收到提醒。",
+      "how": "使用所有者或管理员账户打开设置 > AI。",
+      "steps": [
+        "如果安装时启用了供应商令牌，请选择该选项。输入模型和密钥，录制时使用演示密钥。",
+        "输入可用总额；如果有购买赠送额度，也计入总额。CRM 根据已记录的用量估算余额。调整 20% 和 10% 的提醒阈值并保存。",
+        "点击测试，按功能、模型、站点和日期查看用量。余额用完后，新 AI 请求将暂停。余额设置不影响操作审批。",
+        "点击充值令牌可打开支持联系方式。通过供应商充值后，在 CRM 中填写新的可用总额。"
+      ],
+      "tips": [
+        "点击充值令牌可打开支持联系方式。通过供应商充值后，在 CRM 中填写新的可用总额。"
+      ]
+    },
+    "es": {
+      "why": "Consulte el saldo estimado y reciba un aviso antes de que se detengan las solicitudes de IA.",
+      "how": "Configuración > IA, con acceso de propietario o administrador.",
+      "steps": [
+        "Seleccione Tokens del vendedor si el instalador habilitó la opción. Introduzca el modelo y su clave. Use una clave de demostración al grabar.",
+        "Introduzca el total disponible, incluido el bono de compra cuando corresponda. El CRM estima el saldo con el consumo registrado. Ajuste los avisos del 20 y del 10 por ciento y guarde.",
+        "Pulse Probar y consulte el consumo por función, modelo, casa y día. Si se agota el saldo, se suspenden las nuevas solicitudes de IA. El saldo no cambia la aprobación de acciones.",
+        "Recargar tokens abre el contacto de soporte. Después de recargar con el vendedor, introduzca el nuevo total disponible en el CRM."
+      ],
+      "tips": [
+        "Recargar tokens abre el contacto de soporte. Después de recargar con el vendedor, introduzca el nuevo total disponible en el CRM."
+      ]
+    }
+  },
   "ai-agent": {
     "pt-BR": {
       why: "A IA resume o dia, responde perguntas sobre os seus números e escreve mensagens em vários idiomas. Você usa a sua própria chave, então paga direto ao provedor e controla o gasto.",

@@ -29,16 +29,32 @@ export function useAiError() {
 }
 
 /** "Quero comprar creditos de IA" (sem preco): abre o contato de suporte da instalacao. */
-export function BuyCreditsButton({ className }: { className?: string }) {
+export function BuyCreditsButton({ className, recharge = false }: { className?: string; recharge?: boolean }) {
   const t = useTranslations("ai");
   const [open, setOpen] = useState(false);
   return (
     <>
       <button type="button" data-tour="ai-buy-credits" className={cn("btn-primary", className)} onClick={() => setOpen(true)}>
-        <Sparkles size={15} /> {t("buyCredits")}
+        <Sparkles size={15} /> {t(recharge ? "tokens.recharge" : "buyCredits")}
       </button>
       <SupportModal open={open} onClose={() => setOpen(false)} subject={t("buyCreditsMsg")} />
     </>
+  );
+}
+
+export function TokenBalanceNotice() {
+  const t = useTranslations("ai.tokens");
+  const { can } = useApp();
+  const account = useQuery({
+    queryKey: ["ai-token-account"], queryFn: aiApi.tokenAccount, enabled: can("users.manage"), refetchInterval: 60_000,
+  });
+  const level = account.data?.level;
+  if (!level) return null;
+  return (
+    <aside className="card flex flex-wrap items-center justify-between gap-3 p-4" role="status">
+      <p className="text-sm text-amber-200">{t(level)}</p>
+      <Link className="btn-ghost" href="/settings/ai">{t("title")}</Link>
+    </aside>
   );
 }
 

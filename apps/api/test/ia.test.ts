@@ -364,3 +364,65 @@ function noonZone(): string {
   if (off < -12) off += 24;
   return off === 0 ? "Etc/GMT" : `Etc/GMT${off > 0 ? "-" : "+"}${Math.abs(off)}`;
 }
+
+describe("saldo estimado de tokens", () => {
+  const accountUrl = "/ai/token-account";
+  const setAccount = (credit?: number, warningPercent = 60, criticalPercent = 20, cookie = owner) =>
+    api(ctx.url, cookie, accountUrl, { method: "PUT", body: JSON.stringify({ credit, warningPercent, criticalPercent }) });
+  const translate = () => post("/ai/translate", { text: "Hello", target: "pt-BR" });
+
+  test("saldo, alertas deduplicados, isolamento, reserva concorrente e recarga", async () => {
+    await putSettings();
+    assert.equal((await api(ctx.url, agent, accountUrl)).status, 403);
+    assert.equal((await setAccount(2500, 60, 20, agent)).status, 403);
+    assert.equal((await setAccount(2500, 20, 30)).status, 400);
+    const start = await setAccount(2000);
+    assert.equal(start.status, 200);
+    assert.equal(start.body.source, "estimate");
+    assert.equal(start.body.remaining, 2000);
+
+    const b = ctx.b.users.find((u) => u.role === "owner")!;
+    const otherOwner = await login(ctx.url, b.email, b.password);
+    assert.equal((await api(ctx.url, otherOwner, accountUrl)).body.account, null);
+
+    script = [reply({ translation: "Olá" })];
+    const before = seen.length;
+    const responses = await Promise.all([translate(), translate()]);
+    assert.deepEqual(responses.map((r) => r.status).sort(), [200, 402]);
+    assert.equal(seen.length - before, 1);
+    const after = await api(ctx.url, owner, accountUrl);
+    assert.equal(after.body.account.remaining, 800);
+    assert.deepEqual(after.body.account.alerts.map((alert: { level: string }) => alert.level), ["warning"]);
+    await setAccount();
+    await setAccount();
+    assert.equal((await api(ctx.url, owner, accountUrl)).body.account.alerts.length, 1);
+
+    const noCredit = await setAccount(0);
+    assert.equal(noCredit.body.alerts[0].level, "exhausted");
+    assert.equal((await translate()).status, 402);
+    assert.equal(seen.length - before, 1);
+    const recharged = await setAccount(100_000_000);
+    assert.equal(recharged.body.remaining, 100_000_000);
+    assert.deepEqual(recharged.body.alerts, []);
+  });
+
+  test("erro de saldo do provedor suspende novas chamadas até a recarga", async () => {
+    script = [{ status: 402 }];
+    const before = seen.length;
+    assert.equal((await translate()).body.error.code, "ai_tokens_exhausted");
+    const account = await api(ctx.url, owner, accountUrl);
+    assert.equal(account.body.account.providerBlocked, true);
+    assert.equal(account.body.account.alerts[0].level, "exhausted");
+    assert.equal((await translate()).status, 402);
+    assert.equal(seen.length - before, 1);
+    await setAccount(100_000_000);
+    script = [reply({ translation: "Olá" })];
+    assert.equal((await translate()).status, 200);
+    script = [reply({ summary: "Dia calmo.", actions: [] })];
+    assert.equal((await post("/ai/manager", { brandId: brand.id })).status, 200);
+    const usage = await api(ctx.url, owner, "/ai/usage");
+    assert.equal(usage.status, 200);
+    assert.ok(usage.body.top.tokens > 0);
+    assert.ok(usage.body.days.some((row: { brand_id: string }) => row.brand_id === brand.id));
+  });
+});
