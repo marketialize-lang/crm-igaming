@@ -12,11 +12,12 @@ Formato: `- [ ] (gravidade) o que é · onde · por que importa · origem`
 - [ ] (decisão) Contraste do laranja da marca (#ff6a00) com texto branco/fundo claro abaixo do WCAG · `site/index.html` · aguarda decisão do Rafael
 - [ ] (decisão) `hreflang` com URL absoluta · `site/` · falta o domínio definitivo da página
 
-- [ ] (média, Claude regravando agora) Atualizar a duração no tutorial de instalação · `scripts/tutorials/scripts/installation.json` e versões publicadas em `apps/web/public/tutorials/installation/` · a narração e as legendas ainda indicam o prazo anterior · T8, com Claude
 
 - [ ] (média) Revisar as 33 divergências de variáveis de ambiente já presentes na `main` · `scripts/check-env.mjs`, `infra/docker-compose.yml` e `.env.example` · valores podem faltar no contêiner e o verificador não passa · T8
 
 ## Feito
+
+- [x] Tutorial de instalação regravado com teste de dois dias · Claude
 
 - [x] Tutoriais: WAV em FLOAT, pontuação chinesa ？！, arredondamento do WebVTT · Claude
 - [x] VSL v2 anuncia teste de 2 dias; roteiro atualizado em docs/venda/VSL-ROTEIRO.md · Claude
