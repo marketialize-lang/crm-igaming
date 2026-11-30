@@ -54,6 +54,7 @@ import { TeamsController, TeamsService } from "./automation/teams.service.js";
 import { CampaignsController, CampaignsService } from "./automation/campaigns.service.js";
 import { TenantSettingsController } from "./security/tenant-settings.controller.js";
 import { InfluencersService } from "./influencers/influencers.service.js";
+import { StatementLinkService } from "./influencers/statement-link.service.js";
 import { CommissionService } from "./influencers/commission.service.js";
 import { InfluencersController } from "./influencers/influencers.controller.js";
 import { CapiBusService } from "./meta/capi-bus.service.js";
@@ -185,6 +186,7 @@ import { PocketService } from "./pocket/pocket.service.js";
     CampaignsService,
     InfluencersService,
     CommissionService,
+    StatementLinkService,
     CapiBusService,
     PixelService,
     MoneyService,

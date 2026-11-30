@@ -1919,6 +1919,7 @@ document.addEventListener('visibilitychange', function () { if (document.hidden)
 #diagnostico .diag-field{display:grid;grid-template-rows:1fr auto;min-width:0}
 #diagnostico .diag-field:first-child{grid-column:1/-1}
 #diagnostico .diag-field .sim-row{margin:0 0 8px}
+#diagnostico .diag-field small{margin-top:6px;line-height:1.4}
 #diagnostico .diag-field :is(input,select){box-sizing:border-box;width:100%;min-width:0;min-height:52px;padding:0 14px;border:1px solid var(--line);border-radius:14px;background:#fff;color:var(--ink);font:650 20px/1.2 "Inter Tight",system-ui,sans-serif;font-variant-numeric:tabular-nums}
 #diagnostico .diag-field :is(input,select):focus-visible{border-color:var(--ink);outline:2px solid var(--a);outline-offset:2px}
 #diagnostico .diag-estimates{margin:0 0 20px}
@@ -1930,6 +1931,13 @@ document.addEventListener('visibilitychange', function () { if (document.hidden)
 #diagnostico #diag-contact{max-width:100%;justify-content:space-between;white-space:normal;color:var(--ink);line-height:1.2}
 #diagnostico #diag-contact i{flex:none}
 #diagnostico #diag-contact:focus-visible{outline:2px solid var(--a);outline-offset:4px}
+#diagnostico .diag-live{margin:0 0 20px;padding:14px;border:1px solid var(--g);border-radius:14px}
+#diagnostico .diag-live strong,#diagnostico [data-largest] > strong{color:var(--g)}
+#diagnostico .diag-live small{display:block;margin-top:6px}
+#diagnostico [data-bar]{display:block;height:4px;margin-top:8px;border-radius:4px;background:var(--g);transform:scaleX(var(--share,0));transform-origin:left}
+#diagnostico #diag-download{display:inline-block;min-height:44px;margin:8px 0;color:var(--g);background:none;border:0;text-decoration:underline;cursor:pointer;font:inherit}
+#diagnostico #diag-download:focus-visible{outline:2px solid var(--g);outline-offset:2px}
+#diagnostico #diag-download:disabled{opacity:.5;cursor:default}
 @media (max-width:520px){#diagnostico .diag-month .sim-total{font-size:clamp(24px,calc(15vw - 24px),40px)}#diagnostico .diag-badge{max-width:15ch;text-align:center}}
 @media (max-width:360px){#diagnostico .diag-fields{grid-template-columns:minmax(0,1fr)}}
 </style>
@@ -1968,7 +1976,8 @@ document.addEventListener('visibilitychange', function () { if (document.hidden)
         </div>
         <div class="diag-field">
           <div class="sim-row"><label for="diag-bonus">每月彩金支出</label></div>
-          <input id="diag-bonus" type="number" min="0" step="any" placeholder="8000" aria-describedby="diag-currency">
+          <input id="diag-bonus" type="number" min="0" step="any" placeholder="8000" aria-describedby="diag-currency diag-bonus-reference">
+          <small id="diag-bonus-reference"><a href="https://bettingandgamingcouncil.com/uploads/Impact-of-the-taxation-and-regulatory-environment-on-European-online-betting-and-gaming-markets_2025_2025-11-12-105329_obyj-1.pdf">欧洲示例参考：彩金占博彩总收入的 12% 至 15%（PwC/BGC，2025 年）</a></small>
         </div>
         <div class="diag-field">
           <div class="sim-row"><label for="diag-inactive">超过 30 天未充值的会员</label></div>
@@ -1998,29 +2007,38 @@ document.addEventListener('visibilitychange', function () { if (document.hidden)
         <p class="diag-month"><span class="diag-badge">月度估算</span> <b class="sim-total" id="diag-month">R$ 0,00</b></p>
         <p class="sim-top diag-year"><span>年度估算 <b id="diag-year">R$ 0,00</b></span></p>
       </div>
+      <div class="diag-live" id="diag-live" hidden>
+        <div><span>自您打开此页面以来，您的站点错失的金额估算为</span> <strong id="diag-elapsed"></strong></div>
+        <small>月度估算 ÷ 30 ÷ 24 ÷ 3,600 × 页面打开后的秒数</small>
+      </div>
       <p id="diag-largest" hidden><span>您的最大资金流失项是</span> <strong></strong></p>
       <ol id="diag-results" class="sim-ctl">
         <li class="sim-stat" data-scenario="r">
           <strong>从未充值的注册会员</strong>
           <p><span data-pool></span><br><span data-formula></span> = <b data-amount></b></p>
+          <span data-bar aria-hidden="true"></span>
           <span>PIX 支付挽回</span>
         </li>
         <li class="sim-stat" data-scenario="s">
           <strong>未进行第二次充值的会员</strong>
           <p><span data-pool></span><br><span data-formula></span> = <b data-amount></b></p>
+          <span data-bar aria-hidden="true"></span>
           <span>第二次充值流程</span>
         </li>
         <li class="sim-stat" data-scenario="b">
           <strong>发给本来就会充值的会员的彩金</strong>
           <p><span data-pool></span><br><span data-formula></span> = <b data-amount></b></p>
+          <span data-bar aria-hidden="true"></span>
           <span>使用对照组的彩金浪费检测器</span>
         </li>
         <li class="sim-stat" data-scenario="p">
           <strong>沉默超过 30 天的会员</strong>
           <p><span data-pool></span><br><span data-formula></span> = <b data-amount></b></p>
+          <span data-bar aria-hidden="true"></span>
           <span>按会员温度召回</span>
         </li>
       </ol>
+      <button id="diag-download" type="button" disabled>下载我的诊断报告</button>
       <a class="sim-cta" id="diag-contact" data-contato="whatsappDiagnostico" href="#contato">我想用站点的真实数据做诊断<i aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg></i></a>
     </div>
   </div>
@@ -2036,7 +2054,72 @@ document.addEventListener('visibilitychange', function () { if (document.hidden)
   const fields = ['signup', 'first', 'deposit', 'second', 'bonus', 'inactive'];
   const scenarios = [...root.querySelectorAll('[data-scenario]')];
   const symbols = {BRL: 'R$', USD: '$', PHP: '₱', INR: '₹', MXN: 'MX$'};
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  const elapsed = field('elapsed');
+  const monthlyLabel = field('month').previousElementSibling.textContent;
+  const annualLabel = field('year').parentElement.firstChild.textContent.trim();
   let contact = '#contato';
+  let current;
+  let animation;
+  let timer;
+
+  function showElapsed() {
+    elapsed.textContent = current.format(current.total * (performance.now() / 1000) / 2592000);
+  }
+
+  function reveal(ranked, total, format, animate) {
+    cancelAnimationFrame(animation);
+    const start = performance.now();
+    function frame(now) {
+      let finished = true;
+      ranked.forEach(({card, amount}, index) => {
+        const progress = animate ? Math.max(0, Math.min(1, (now - start - index * 105) / 520)) : 1;
+        const fraction = 1 - (1 - progress) ** 3;
+        finished = finished && progress === 1;
+        card.style.opacity = progress === 0 ? '0' : String(Math.min(1, progress * 5));
+        card.toggleAttribute('data-largest', index === 0 && total > 0);
+        card.querySelector('[data-amount]').textContent = format(amount * fraction);
+        card.querySelector('[data-bar]').style.setProperty('--share', total ? amount / total * fraction : 0);
+      });
+      if (!finished) animation = requestAnimationFrame(frame);
+    }
+    frame(start);
+  }
+
+  function download() {
+    const canvas = document.createElement('canvas');
+    canvas.width = 1080;
+    canvas.height = 1350;
+    const context = canvas.getContext('2d');
+    const {total, ranked, format} = current;
+    context.fillStyle = '#191714';
+    context.fillRect(0, 0, canvas.width, canvas.height);
+    function line(label, y, size, color = '#fff', weight = 600) {
+      context.font = weight + ' ' + size + 'px system-ui, sans-serif';
+      context.fillStyle = color;
+      context.fillText(label, 72, y, 936);
+    }
+    line('CAIYUAN 财源', 128, 38, '#ffd27a', 700);
+    line(field('title').textContent, 228, 54);
+    line(monthlyLabel, 338, 34, '#ffd27a');
+    line(format(total), 427, 80);
+    line(annualLabel + ' · ' + format(total * 12), 510, 40);
+    ranked.forEach(({card, amount}, index) => {
+      const y = 650 + index * 156;
+      line(card.querySelector('strong').textContent, y, 35);
+      line(format(amount), y + 50, 37, '#ffd27a');
+      context.fillRect(72, y + 72, 936 * amount / total, 5);
+    });
+    canvas.toBlob((blob) => {
+      if (!blob) return;
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = 'caiyuan-diagnostico.png';
+      link.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }, 'image/png');
+  }
 
   function value(key) {
     const input = field(key);
@@ -2044,9 +2127,10 @@ document.addEventListener('visibilitychange', function () { if (document.hidden)
     return Number.isFinite(amount) ? Math.max(0, Math.min(amount, input.max ? Number(input.max) : Number.MAX_SAFE_INTEGER)) : 0;
   }
 
-  function render() {
-    const money = new Intl.NumberFormat(locale, {style: 'currency', currency: currency.value, currencyDisplay: 'narrowSymbol'});
-    const format = (amount) => money.formatToParts(amount).map((part) => part.type === 'currency' ? symbols[currency.value] : part.value).join('');
+  function render(event) {
+    const selected = currency.value;
+    const money = new Intl.NumberFormat(locale, {style: 'currency', currency: selected, currencyDisplay: 'narrowSymbol'});
+    const format = (amount) => money.formatToParts(amount).map((part) => part.type === 'currency' ? symbols[selected] : part.value).join('');
     const [signups, firstPercent, deposit, secondPercent, bonus, inactive] = fields.map(value);
     const first = firstPercent / 100;
     const second = secondPercent / 100;
@@ -2069,7 +2153,6 @@ document.addEventListener('visibilitychange', function () { if (document.hidden)
       card.querySelector('[data-pool]').textContent = pool.formula ? pool.formula + ' = ' + base : '';
       card.querySelector('[data-formula]').textContent = base + ' × ' + percent.format(rate)
         + (pool.deposit === null ? '' : ' × ' + format(pool.deposit));
-      card.querySelector('[data-amount]').textContent = format(amount);
       return {card, amount};
     }).sort((a, b) => b.amount - a.amount);
     ranked.forEach(({card}, index) => {
@@ -2082,6 +2165,15 @@ document.addEventListener('visibilitychange', function () { if (document.hidden)
     field('month').textContent = format(total);
     field('year').textContent = format(total * 12);
     field('year').title = format(total) + ' × 12';
+    current = {total, ranked, format};
+    reveal(ranked, total, format, event?.type === 'input' && total > 0 && !reducedMotion.matches);
+    field('download').disabled = total === 0;
+    field('live').hidden = total === 0;
+    clearInterval(timer);
+    if (total > 0) {
+      showElapsed();
+      timer = setInterval(showElapsed, 250);
+    }
 
     if (contact !== '#contato') {
       const url = new URL(contact);
@@ -2094,12 +2186,14 @@ document.addEventListener('visibilitychange', function () { if (document.hidden)
           : key === 'first' || key === 'second' ? percent.format(amount / 100) : number.format(amount);
         message.push(label + ' — ' + formatted);
       });
+      message.push(monthlyLabel + ' — ' + format(total), annualLabel + ' — ' + format(total * 12));
       url.searchParams.set('text', message.join(String.fromCharCode(10)));
       field('contact').href = url.href;
     }
   }
 
   root.addEventListener('input', render);
+  field('download').addEventListener('click', download);
   document.addEventListener('DOMContentLoaded', () => {
     contact = field('contact').getAttribute('href');
     render();

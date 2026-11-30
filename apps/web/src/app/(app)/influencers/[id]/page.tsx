@@ -11,6 +11,7 @@ import { useApp } from "@/components/providers";
 import { CopyButton, Modal, Skeleton, TempBadge } from "@/components/ui";
 import { Field, Pill, QueryError, Stat } from "@/components/p2";
 import { DealEditor, LockedNote, SealPill, StatementModal, StatusPill, useAdvanced, useDealText, useErrText } from "@/components/influencers";
+import { StatementLinkPanel } from "@/components/statement-link-panel";
 import { dateShort, money, num } from "@/lib/format";
 import { cn } from "@/lib/cn";
 
@@ -113,6 +114,7 @@ export default function InfluencerPage() {
         </>
       )}
 
+      {d && can("influencers.approve") && <StatementLinkPanel key={id} id={id} />}
       <Links id={id} />
 
       <div className="grid gap-5 xl:grid-cols-2">

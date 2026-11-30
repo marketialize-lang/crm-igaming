@@ -1,7 +1,8 @@
-import { Body, Controller, Get, HttpCode, Param, Patch, Post, Query, Req, Res } from "@nestjs/common";
+import { Body, Controller, Delete, Get, Header, HttpCode, Param, Patch, Post, Query, Req, Res } from "@nestjs/common";
+import { Throttle } from "@nestjs/throttler";
 import type { Response } from "express";
 import type { SessionUser } from "@crm/shared";
-import { CurrentUser, RequirePermission, type AuthedRequest } from "../auth/permissions.js";
+import { CurrentUser, Public, RequirePermission, type AuthedRequest } from "../auth/permissions.js";
 import { parseBody } from "../common/http.js";
 import {
   InfluencersService,
@@ -15,12 +16,14 @@ import {
 } from "./influencers.service.js";
 import { CommissionService, commentSchema, paySchema, previewDealSchema } from "./commission.service.js";
 
+import { StatementLinkService, statementLinkCreate, statementLinkRead } from "./statement-link.service.js";
+
 const str = (v: unknown) => (typeof v === "string" && v ? v : undefined);
 
 /** Influenciadores (spec fase 3 §2–6). */
 @Controller()
 export class InfluencersController {
-  constructor(private readonly inf: InfluencersService, private readonly comm: CommissionService) {}
+  constructor(private readonly inf: InfluencersService, private readonly comm: CommissionService, private readonly statementLinks: StatementLinkService) {}
 
   // ------------------------------------------------------------------ cadastro
   @Get("influencers")
@@ -109,6 +112,35 @@ export class InfluencersController {
   @RequirePermission("influencers.manage")
   addDelivery(@Req() req: AuthedRequest, @Param("id") id: string, @Body() body: unknown) {
     return this.inf.addDelivery(req.user, id, parseBody(deliverySchema, body), req.ip);
+  }
+
+  @Get("influencers/:id/statement-link")
+  @RequirePermission("influencers.approve")
+  @Header("Cache-Control", "private, no-store")
+  statementLink(@CurrentUser() user: SessionUser, @Param("id") id: string) {
+    return this.statementLinks.status(user, id);
+  }
+
+  @Post("influencers/:id/statement-link")
+  @RequirePermission("influencers.approve")
+  @Header("Cache-Control", "private, no-store")
+  createStatementLink(@Req() req: AuthedRequest, @Param("id") id: string, @Body() body: unknown) {
+    return this.statementLinks.create(req.user, id, parseBody(statementLinkCreate, body).days, req.ip);
+  }
+
+  @Delete("influencers/:id/statement-link")
+  @RequirePermission("influencers.approve")
+  @HttpCode(204)
+  revokeStatementLink(@Req() req: AuthedRequest, @Param("id") id: string) {
+    return this.statementLinks.revoke(req.user, id, req.ip);
+  }
+
+  @Post("shared/influencer-statement")
+  @Public()
+  @Throttle({ default: { limit: 30, ttl: 60_000 } })
+  @HttpCode(200)
+  readStatementLink(@Body() body: unknown) {
+    return this.statementLinks.read(parseBody(statementLinkRead, body));
   }
 
   @Get("influencers/:id/statements/:period")
