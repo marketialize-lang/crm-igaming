@@ -16,6 +16,8 @@ Formato: `- [ ] (gravidade) o que é · onde · por que importa · origem`
 
 - [ ] (baixa) Adicionar um marco semântico de conteúdo principal à página de vendas · `site/index.html` e versões geradas · o Lighthouse sinaliza a ausência de um landmark `main` na base e na T7 · T7
 
+- [ ] (média) Definir como a integração identifica afiliados sem misturá-los com influenciadores · `apps/api/src/influencers/linking.ts` e contrato v1 · o painel separa as origens armazenadas, mas o vínculo atual por `ref_id` classifica a indicação como influenciador · T11
+
 ## Feito
 
 - [x] Redirecionamento de idioma: só a página em português redireciona; testado em 16 combinações · Claude

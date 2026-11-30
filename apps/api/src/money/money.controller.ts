@@ -68,6 +68,12 @@ export class MoneyController {
     return this.money.payments(u, { brandId: str(q.brandId), hours: num(q.hours), days: num(q.days) });
   }
 
+  @Get("money/chargebacks")
+  @RequirePermission("dashboard.read")
+  chargebacks(@CurrentUser() u: SessionUser, @Query() q: Record<string, unknown>) {
+    return this.money.chargebacks(u, { brandId: str(q.brandId), days: num(q.days) });
+  }
+
   @Get("money/withdrawals")
   @RequirePermission("dashboard.read")
   withdrawals(@CurrentUser() u: SessionUser, @Query() q: Record<string, unknown>) {
