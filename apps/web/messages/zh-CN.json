@@ -45,7 +45,8 @@
     "hr": "员工(人事)",
     "profitGames": "按游戏利润",
     "moneyQueue": "资金行动队列",
-    "finance": "财务"
+    "finance": "财务",
+    "paymentExceptions": "支付异常"
   },
   "login": {
     "titleA": "登录",
@@ -4178,6 +4179,43 @@
       "affiliate": "联盟推广",
       "organic": "自然流量",
       "unknown": "未知"
+    }
+  },
+  "paymentExceptions": {
+    "titleA": "支付",
+    "titleB": "异常队列",
+    "subtitle": "按品牌汇总待处理存款、超过 SLA 的提款和拒付。队列只负责整理和提醒,不会扣留或延迟提款。",
+    "gateway": "支付网关",
+    "source": "来源",
+    "kindLabel": "类型",
+    "statusLabel": "状态",
+    "all": "全部",
+    "empty": "目前没有待处理异常。",
+    "unknownGateway": "未提供支付网关",
+    "seen": "收到时间",
+    "due": "截止时间",
+    "owner": "负责人",
+    "unassigned": "未分配",
+    "resolution": "处理记录",
+    "assign": "接手",
+    "resolve": "解决",
+    "resolutionPrompt": "请记录解决前核实的内容:",
+    "saved": "已更新。",
+    "slaLabel": "提款 SLA(小时)",
+    "slaHint": "超过此时间后显示异常。",
+    "saveSla": "保存 SLA",
+    "slaSaved": "SLA 已更新。",
+    "error": "无法保存。",
+    "kind": {
+      "deposit_pending": "待处理存款",
+      "withdrawal_delayed": "延迟提款",
+      "chargeback": "拒付"
+    },
+    "status": {
+      "open": "待处理",
+      "in_progress": "处理中",
+      "resolved": "已解决",
+      "dismissed": "已忽略"
     }
   }
 }

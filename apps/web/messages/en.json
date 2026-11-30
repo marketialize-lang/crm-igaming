@@ -45,7 +45,8 @@
     "hr": "Employees (HR)",
     "profitGames": "Profit by game",
     "moneyQueue": "Money queue",
-    "finance": "Finance"
+    "finance": "Finance",
+    "paymentExceptions": "Payment exceptions"
   },
   "login": {
     "titleA": "Sign in to",
@@ -4178,6 +4179,43 @@
       "affiliate": "Affiliate",
       "organic": "Organic",
       "unknown": "Unknown"
+    }
+  },
+  "paymentExceptions": {
+    "titleA": "Payment",
+    "titleB": "exception queue",
+    "subtitle": "Pending deposits, withdrawals past the SLA, and chargebacks in one operational queue per brand. It organizes and alerts; it never holds or delays a withdrawal.",
+    "gateway": "Gateway",
+    "source": "Source",
+    "kindLabel": "Type",
+    "statusLabel": "Status",
+    "all": "All",
+    "empty": "No open exceptions right now.",
+    "unknownGateway": "Gateway not provided",
+    "seen": "Received",
+    "due": "Due",
+    "owner": "Owner",
+    "unassigned": "Unassigned",
+    "resolution": "Resolution",
+    "assign": "Take ownership",
+    "resolve": "Resolve",
+    "resolutionPrompt": "Record what you verified before resolving:",
+    "saved": "Updated.",
+    "slaLabel": "Withdrawal SLA (hours)",
+    "slaHint": "Exceptions appear after this time.",
+    "saveSla": "Save SLA",
+    "slaSaved": "SLA updated.",
+    "error": "Could not save.",
+    "kind": {
+      "deposit_pending": "Pending deposit",
+      "withdrawal_delayed": "Delayed withdrawal",
+      "chargeback": "Chargeback"
+    },
+    "status": {
+      "open": "Open",
+      "in_progress": "In progress",
+      "resolved": "Resolved",
+      "dismissed": "Dismissed"
     }
   }
 }

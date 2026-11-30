@@ -45,7 +45,8 @@
     "hr": "Empleados (RR. HH.)",
     "profitGames": "Ganancia por juego",
     "moneyQueue": "Cola de dinero",
-    "finance": "Finanzas"
+    "finance": "Finanzas",
+    "paymentExceptions": "Excepciones de pago"
   },
   "login": {
     "titleA": "Entrar a",
@@ -4178,6 +4179,43 @@
       "affiliate": "Afiliado",
       "organic": "Orgánico",
       "unknown": "Desconocido"
+    }
+  },
+  "paymentExceptions": {
+    "titleA": "Cola de",
+    "titleB": "excepciones de pago",
+    "subtitle": "Depósitos pendientes, retiros fuera del SLA y contracargos en una cola operativa por casa. Organiza y avisa; nunca retiene ni retrasa un retiro.",
+    "gateway": "Pasarela",
+    "source": "Origen",
+    "kindLabel": "Tipo",
+    "statusLabel": "Estado",
+    "all": "Todos",
+    "empty": "No hay excepciones abiertas ahora.",
+    "unknownGateway": "Pasarela no indicada",
+    "seen": "Recibido",
+    "due": "Plazo",
+    "owner": "Responsable",
+    "unassigned": "Sin asignar",
+    "resolution": "Resolución",
+    "assign": "Hacerse cargo",
+    "resolve": "Resolver",
+    "resolutionPrompt": "Registre lo que verificó antes de resolver:",
+    "saved": "Actualizado.",
+    "slaLabel": "SLA de retiros (horas)",
+    "slaHint": "Las excepciones aparecen después de este plazo.",
+    "saveSla": "Guardar SLA",
+    "slaSaved": "SLA actualizado.",
+    "error": "No se pudo guardar.",
+    "kind": {
+      "deposit_pending": "Depósito pendiente",
+      "withdrawal_delayed": "Retiro retrasado",
+      "chargeback": "Contracargo"
+    },
+    "status": {
+      "open": "Abierta",
+      "in_progress": "En curso",
+      "resolved": "Resuelta",
+      "dismissed": "Descartada"
     }
   }
 }

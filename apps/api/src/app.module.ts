@@ -87,6 +87,7 @@ import { FreeRoundsService } from "./uplift/free-rounds.service.js";
 import { OutboundActionsService } from "./uplift/actions.service.js";
 import { ForecastController, ForecastService } from "./forecast/forecast.service.js";
 import { MoneyQueueController, MoneyQueueService } from "./money-queue/money-queue.service.js";
+import { PaymentExceptionsController, PaymentExceptionsService } from "./money-queue/payment-exceptions.service.js";
 import { ChannelsService } from "./channels/channels.service.js";
 import { ChannelsController } from "./channels/channels.controller.js";
 import { SiteController } from "./channels/site.controller.js";
@@ -158,6 +159,7 @@ import { PocketService } from "./pocket/pocket.service.js";
     UpliftController,
     ForecastController,
     MoneyQueueController,
+    PaymentExceptionsController,
     GamesController,
   ],
   providers: [
@@ -208,6 +210,7 @@ import { PocketService } from "./pocket/pocket.service.js";
     UpliftService,
     ForecastService,
     MoneyQueueService,
+    PaymentExceptionsService,
     AutomationCopyService,
     GamesService,
     FreeRoundsService,

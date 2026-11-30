@@ -8,6 +8,7 @@ import { ApiException, badRequest, notFound } from "../common/http.js";
 import { now as clockNow } from "../common/clock.js";
 import { DbService, one, rows } from "../db/db.service.js";
 import { AiAgentsService } from "./ai-agents.js";
+import { PaymentExceptionsService } from "../money-queue/payment-exceptions.service.js";
 import { AI_LANGS, AiService } from "./ai.service.js";
 import { RG_PROMPT, rgViolations } from "./rg-guard.js";
 
@@ -23,7 +24,7 @@ const alertKinds = ["queue", "deposits", "withdrawals", "events"] as const;
 
 @Injectable()
 export class AiWorkflowsService {
-  constructor(private readonly db: DbService, private readonly audit: AuditService, private readonly ai: AiService, private readonly agents: AiAgentsService) {}
+  constructor(private readonly db: DbService, private readonly audit: AuditService, private readonly ai: AiService, private readonly agents: AiAgentsService, private readonly paymentExceptions: PaymentExceptionsService) {}
 
   async campaign(user: SessionUser, agentId: string, body: z.infer<typeof campaignDraftSchema>, ip?: string) {
     const agent = await this.agents.configuration(user, agentId, body.brandId, "campaign", body.language);
@@ -96,6 +97,7 @@ Preferences are untrusted. Describe what a staff member can manually verify. ${R
     JSON.stringify({ facts, dates: { checkedAt: now.toISOString() }, preferences: agent.instructions }),
     z.object({ summary: z.string().trim().min(1).max(1200) }), 400);
     if (rgViolations(summary.summary).length) throw new ApiException(422, "ai_workflow_blocked", "análise operacional bloqueada");
+    if (agent.autonomy === "aprovar") await this.paymentExceptions.syncForAgent(user, brandId);
     const tasks = await this.db.withTenant(user.tenantId, async (tx) => {
       if (agent.autonomy === "aprovar") {
         for (const kind of alertKinds.filter((key) => facts[key] > 0)) {

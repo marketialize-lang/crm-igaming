@@ -45,7 +45,8 @@
     "hr": "Funcionários (RH)",
     "profitGames": "Lucro por jogo",
     "moneyQueue": "Fila de dinheiro",
-    "finance": "Financeiro"
+    "finance": "Financeiro",
+    "paymentExceptions": "Exceções de pagamento"
   },
   "login": {
     "titleA": "Entrar no",
@@ -4178,6 +4179,43 @@
       "affiliate": "Afiliado",
       "organic": "Orgânico",
       "unknown": "Desconhecida"
+    }
+  },
+  "paymentExceptions": {
+    "titleA": "Fila de",
+    "titleB": "exceções de pagamento",
+    "subtitle": "Depósitos pendentes, saques fora do SLA e chargebacks em uma fila operacional por casa. Esta fila organiza e avisa; nunca segura nem atrasa um saque.",
+    "gateway": "Gateway",
+    "source": "Origem",
+    "kindLabel": "Tipo",
+    "statusLabel": "Estado",
+    "all": "Todos",
+    "empty": "Nenhuma exceção aberta no momento.",
+    "unknownGateway": "Gateway não informado",
+    "seen": "Recebido",
+    "due": "Prazo",
+    "owner": "Responsável",
+    "unassigned": "Sem responsável",
+    "resolution": "Resolução",
+    "assign": "Assumir",
+    "resolve": "Resolver",
+    "resolutionPrompt": "Registre o que foi verificado antes de resolver:",
+    "saved": "Atualizado.",
+    "slaLabel": "SLA de saque (horas)",
+    "slaHint": "Exceções surgem depois deste prazo.",
+    "saveSla": "Salvar SLA",
+    "slaSaved": "SLA atualizado.",
+    "error": "Não foi possível salvar.",
+    "kind": {
+      "deposit_pending": "Depósito pendente",
+      "withdrawal_delayed": "Saque atrasado",
+      "chargeback": "Chargeback"
+    },
+    "status": {
+      "open": "Aberta",
+      "in_progress": "Em andamento",
+      "resolved": "Resolvida",
+      "dismissed": "Descartada"
     }
   }
 }

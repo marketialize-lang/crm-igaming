@@ -1367,6 +1367,37 @@
         "zh-CN": "/tutorials/finance/zh-CN.vtt",
         "es": "/tutorials/finance/es.vtt"
       }
+    },
+    {
+      "id": "payment-exceptions",
+      "icon": "ListChecks",
+      "routes": [
+        "/money/payment-exceptions"
+      ],
+      "title": {
+        "pt-BR": "Fila de exceções de pagamento",
+        "en": "Payment exception queue",
+        "zh-CN": "支付异常队列",
+        "es": "Cola de excepciones de pago"
+      },
+      "summary": {
+        "pt-BR": "Acompanhe depósitos pendentes, saques atrasados e chargebacks sem afetar os pagamentos.",
+        "en": "Track pending deposits, delayed withdrawals, and chargebacks without affecting payments.",
+        "zh-CN": "跟进待处理存款、延迟提款和拒付,不影响支付处理。",
+        "es": "Siga depósitos pendientes, retiros retrasados y contracargos sin afectar los pagos."
+      },
+      "video": {
+        "pt-BR": "/tutorials/payment-exceptions/pt-BR.mp4",
+        "en": "/tutorials/payment-exceptions/en.mp4",
+        "zh-CN": "/tutorials/payment-exceptions/zh-CN.mp4",
+        "es": "/tutorials/payment-exceptions/es.mp4"
+      },
+      "captions": {
+        "pt-BR": "/tutorials/payment-exceptions/pt-BR.vtt",
+        "en": "/tutorials/payment-exceptions/en.vtt",
+        "zh-CN": "/tutorials/payment-exceptions/zh-CN.vtt",
+        "es": "/tutorials/payment-exceptions/es.vtt"
+      }
     }
   ]
 }

@@ -1,0 +1,81 @@
+{
+  "id": "payment-exceptions",
+  "scenes": [
+    {
+      "kind": "title"
+    },
+    {
+      "kind": "screen",
+      "route": "/money/payment-exceptions",
+      "actions": [
+        {
+          "wait": 800
+        }
+      ],
+      "narration": {
+        "pt-BR": "Acompanhe depósitos pendentes, saques atrasados e chargebacks sem afetar os pagamentos.",
+        "en": "Track pending deposits, delayed withdrawals, and chargebacks without affecting payments.",
+        "zh-CN": "跟进待处理存款、延迟提款和拒付,不影响支付处理。",
+        "es": "Siga depósitos pendientes, retiros retrasados y contracargos sin afectar los pagos."
+      }
+    },
+    {
+      "kind": "steps",
+      "bullets": {
+        "pt-BR": [
+          "Selecione a casa e filtre por gateway, origem, tipo ou estado.",
+          "Ajuste o SLA de saque ao prazo operacional da casa.",
+          "Assuma a exceção, verifique a fonte e registre o motivo ao resolver."
+        ],
+        "en": [
+          "Select a brand and filter by gateway, source, type, or status.",
+          "Set the withdrawal SLA to the brand’s operating timeframe.",
+          "Take ownership, check the source, and record the reason when resolving."
+        ],
+        "zh-CN": [
+          "选择品牌,按支付网关、来源、类型或状态筛选。",
+          "根据品牌的运营时限设置提款 SLA。",
+          "接手异常,核查来源并在解决时记录原因。"
+        ],
+        "es": [
+          "Seleccione una casa y filtre por pasarela, origen, tipo o estado.",
+          "Ajuste el SLA de retiros al plazo operativo de la casa.",
+          "Hágase cargo, compruebe la fuente y registre el motivo al resolver."
+        ]
+      },
+      "narration": {
+        "pt-BR": "Selecione a casa e filtre por gateway, origem, tipo ou estado. Ajuste o SLA de saque ao prazo operacional da casa. Assuma a exceção, verifique a fonte e registre o motivo ao resolver.",
+        "en": "Select a brand and filter by gateway, source, type, or status. Set the withdrawal SLA to the brand’s operating timeframe. Take ownership, check the source, and record the reason when resolving.",
+        "zh-CN": "选择品牌,按支付网关、来源、类型或状态筛选。 根据品牌的运营时限设置提款 SLA。 接手异常,核查来源并在解决时记录原因。",
+        "es": "Seleccione una casa y filtre por pasarela, origen, tipo o estado. Ajuste el SLA de retiros al plazo operativo de la casa. Hágase cargo, compruebe la fuente y registre el motivo al resolver."
+      }
+    },
+    {
+      "kind": "tips",
+      "bullets": {
+        "pt-BR": [
+          "A fila não segura nem atrasa saques.",
+          "O agente de Operação pode organizar os itens; a equipe humana resolve."
+        ],
+        "en": [
+          "The queue never holds or delays withdrawals.",
+          "The Operations agent can organize items; staff resolve them."
+        ],
+        "zh-CN": [
+          "队列不会扣留或延迟提款。",
+          "运营智能体可以整理事项,由员工解决。"
+        ],
+        "es": [
+          "La cola nunca retiene ni retrasa retiros.",
+          "El agente de Operaciones puede organizar los elementos; el equipo los resuelve."
+        ]
+      },
+      "narration": {
+        "pt-BR": "A fila não segura nem atrasa saques. O agente de Operação pode organizar os itens; a equipe humana resolve.",
+        "en": "The queue never holds or delays withdrawals. The Operations agent can organize items; staff resolve them.",
+        "zh-CN": "队列不会扣留或延迟提款。 运营智能体可以整理事项,由员工解决。",
+        "es": "La cola nunca retiene ni retrasa retiros. El agente de Operaciones puede organizar los elementos; el equipo los resuelve."
+      }
+    }
+  ]
+}
