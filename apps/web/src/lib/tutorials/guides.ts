@@ -1610,48 +1610,6 @@ export const GUIDES: Record<string, Record<GuideLocale, Guide>> = {
       ]
     }
   },
-  "ai-supervisor": {
-    "pt-BR": {
-      why: "Acompanhe a atividade dos agentes, gerencie a pausa geral e veja um resumo no relatório diário do Chefe no bolso.",
-      how: "Use o Supervisor em Configurações > IA para revisar cada agente, consumo, falhas e aprovações.",
-      steps: [
-        "Abra Configurações > IA > Supervisor e revise consumo hoje e no mês, custo estimado, falhas recentes e última atividade por agente.",
-        "Use Pausar todos os agentes durante uma investigação. A ação é auditada e bloqueia novas chamadas dos agentes; reative quando a revisão terminar.",
-        "Usuários com permissão de gerenciar configurações veem no relatório diário do Chefe no bolso o estado dos agentes, tokens usados hoje e aprovações pendentes."
-      ],
-      tips: ["O escopo do relatório segue as casas que o usuário pode acessar. A pausa dos agentes não bloqueia as funções diretas de IA do dono."]
-    },
-    en: {
-      why: "Monitor agent activity, manage the global pause and see a summary in the Pocket Boss daily report.",
-      how: "Use the Supervisor in Settings > AI to review each agent, usage, failures and approvals.",
-      steps: [
-        "Open Settings > AI > Supervisor and review usage today and this month, estimated cost, recent failures and last activity per agent.",
-        "Pause all agents during an investigation. The action is audited and blocks new agent calls; resume when the review is complete.",
-        "Users who can manage settings see agent status, tokens used today and pending approvals in the Pocket Boss daily report."
-      ],
-      tips: ["The report follows the brands the user can access. Pausing agents does not block direct AI tools used by the owner."]
-    },
-    "zh-CN": {
-      why: "查看智能体活动，管理全局暂停，并在 Chefe no bolso 日报中查看摘要。",
-      how: "在设置 > AI 的总管中查看各智能体、用量、失败和待批准事项。",
-      steps: [
-        "打开设置 > AI > 总管，查看每个智能体今日及本月用量、估算费用、近期失败和最近活动。",
-        "调查问题时可暂停所有智能体。此操作会留下审计记录并阻止新的智能体调用；审核完成后再恢复。",
-        "有权管理设置的用户可在 Chefe no bolso 日报中查看智能体状态、今日 Tokens 用量和待批准事项。"
-      ],
-      tips: ["报告遵循用户可访问的站点范围。暂停智能体不会阻止所有者直接使用 AI 功能。"]
-    },
-    es: {
-      why: "Supervise la actividad de los agentes, gestione la pausa general y vea un resumen en el informe diario de Chefe no bolso.",
-      how: "Use el Supervisor en Configuración > IA para revisar cada agente, consumo, fallos y aprobaciones.",
-      steps: [
-        "Abra Configuración > IA > Supervisor y revise el consumo de hoy y del mes, el costo estimado, los fallos recientes y la última actividad por agente.",
-        "Pause todos los agentes durante una investigación. La acción queda auditada y bloquea nuevas llamadas; reanude cuando termine la revisión.",
-        "Los usuarios que pueden gestionar la configuración ven el estado de los agentes, los tokens usados hoy y las aprobaciones pendientes en el informe diario de Chefe no bolso."
-      ],
-      tips: ["El informe respeta las casas a las que puede acceder cada usuario. La pausa de agentes no bloquea las funciones de IA directas del propietario."]
-    }
-  },
   "ai-image-agent": {
     "pt-BR": {
       "why": "Gere e revise imagens da identidade da casa.",
