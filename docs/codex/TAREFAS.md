@@ -255,7 +255,7 @@ Ao terminar cada uma, atualize a seção "Estado" no fim deste arquivo com: tare
 | T8 | codex/t8-teste-2-dias → main | [#4](https://github.com/marketialize-lang/crm-igaming/pull/4) | Teste grátis padrão de 2 dias e lembretes a 24 h e 3 h da expiração |
 | T10 | codex/t10-config → main | [#7](https://github.com/marketialize-lang/crm-igaming/pull/7) | Configuração alinhada e verificada automaticamente no CI |
 | T11 | | | |
-| T12 | codex/t12-extrato-link → main | [PR](https://github.com/marketialize-lang/crm-igaming/compare/main...codex/t12-extrato-link) | Extrato público por link expirável e revogável, com comissão e códigos de jogadores |
+| T12 | codex/t12-extrato-link → main | [#12](https://github.com/marketialize-lang/crm-igaming/pull/12) | Extrato público por link expirável e revogável, com comissão e códigos de jogadores |
 | T13 | | | |
 | T14 | | | |
 | T15 | | | |
