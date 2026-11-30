@@ -45,6 +45,22 @@ RAW['es'] += [("'+dt[j]+' jogadores</text>", "'+dt[j]+' jugadores</text>"), ("'+
 
 for _c, _l in (('en', 'EN'), ('zh', 'EN'), ('es', 'ES')):
     RAW[_c] += [('<span class="cb-lg">PT</span>', '<span class="cb-lg">' + _l + '</span>'), ("lg.textContent=lang==='pt'?'PT':'中文'", "lg.textContent=lang==='pt'?'" + _l + "':'中文'")]
+# Controles do player da página de vendas.
+EXTRA.update({
+ 'Assista antes de decidir': ('Watch before you decide', '决定前先看视频', 'Vea el vídeo antes de decidir'),
+ 'Assistir com som': ('Watch with sound', '开启声音观看', 'Ver con sonido'),
+ 'Reproduzir': ('Play', '播放', 'Reproducir'),
+ 'Pausar': ('Pause', '暂停', 'Pausar'),
+ 'Progresso do vídeo': ('Video progress', '视频进度', 'Progreso del vídeo'),
+ 'Legendas': ('Captions', '字幕', 'Subtítulos'),
+ 'Toque para continuar': ('Tap to continue', '轻触继续', 'Toque para continuar'),
+ 'Carregando vídeo…': ('Loading video…', '正在加载视频…', 'Cargando vídeo…'),
+ 'Tentar novamente': ('Try again', '重试', 'Reintentar'),
+ 'Não foi possível carregar o vídeo.': ('The video could not be loaded.', '无法加载视频。', 'No se pudo cargar el vídeo.'),
+ 'Tela cheia': ('Full screen', '全屏', 'Pantalla completa'),
+ 'Sair da tela cheia': ('Exit full screen', '退出全屏', 'Salir de pantalla completa'),
+})
+
 # Player da VSL
 EXTRA.update({
  'Vídeo · 4 capítulos curtos': ('Video · 4 short chapters', '视频 · 4 个短章节', 'Video · 4 capítulos cortos'),
