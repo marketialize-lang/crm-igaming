@@ -178,6 +178,47 @@ Hoje o extrato sai em PDF. Muitos influenciadores querem acompanhar sozinhos.
 **Segurança:** rate limit na rota pública, `noindex`, cabeçalhos de cache privados, testes de token inválido/expirado/revogado e de vazamento entre tenants.
 **Pronto quando:** testes, i18n, CI verde, captura no PR.
 
+---
+
+# Rodada 4 — Agentes de IA (issue #3) · 30/11/2026
+
+Origem: issue #3 (pedido do Rafael). Decisões do Rafael em 30/11: **cada casa pode criar vários agentes**; **um agente cria imagens** para bônus, campanhas e pop-ups; **cada função tem tutorial**; **na compra o cliente ganha 100 milhões de tokens de bônus** (créditos do provedor de tokens do vendedor). Base existente: `docs/IA.md` (BYOK, autonomia sugerir/aprovar/piloto, pseudônimos, auditoria, tabela de consumo, teto por usuário).
+
+Regras extras desta rodada:
+- Tudo passa pela camada de IA atual (chave criptografada, rede de saída validada, pseudônimos, auditoria, consumo). **Não crie um segundo cliente HTTP de IA.**
+- Começa em `sugerir`/`aprovar`. Envio a jogador ou ação de dinheiro **sempre** respeita permissão, consentimento do canal, jogo responsável e aprovação conforme a autonomia.
+- Proibido: segmentar por perdas, prometer ganho, urgência falsa, imagem com menor de idade ou dinheiro "garantido".
+- **Tutoriais:** você escreve o roteiro em `scripts/tutorials/scripts/<id>.json` (mesmo formato dos existentes, 4 idiomas, cenas `why`/`steps`/`code` quando fizer sentido), a entrada em `apps/web/public/tutorials/catalog.json` e o guia em `apps/web/src/lib/tutorials/guides.ts`. **Não grave vídeo**: Claude grava. Essas três coisas ficam liberadas para você nesta rodada.
+
+## T13 — Auditoria + desenho (prioridade alta, faça primeiro)
+`docs/codex/AGENTES-DESENHO.md`: para cada uma das 8 capacidades da issue #3 + criador de agentes + agente de imagens + saldo de tokens, diga **existente / parcial / ausente** (com arquivo e teste), e o desenho do que falta: modelo de dados (tabelas novas com RLS), rotas, telas, permissões, auditoria, testes. Divida em PRs pequenos (T14…T18 abaixo podem ser ajustados por você no documento). PR só com o documento.
+
+## T14 — Saldo de tokens, alertas e bônus de compra
+- Provedor "Tokens do vendedor" como predefinição configurável (`VENDOR_AI_BASE_URL`, padrão vazio; compatível com OpenAI). O Rafael avalia `https://api-mytokenscata.online/v1`: **não** deixe fixo no código, **não** teste com chave real, **não** compre nada.
+- Saldo: real quando o provedor tiver API de saldo validada; senão **estimativa** pelo consumo registrado, sempre rotulada como estimativa. Saldo inicial informado pelo admin (ex.: os 100 milhões do bônus de compra).
+- Avisos ao dono/admin em 20 %, 10 % e esgotado (configuráveis, sem repetição), qual agente/modelo mais consome, suspensão ao esgotar ou bater teto, CTA "Recarregar tokens" que abre o contato de suporte do vendedor (sem compra automática, sem preço).
+- Painel "Consumo de IA" por agente, casa e dia.
+
+## T15 — Criador de agentes + Copiloto do atendente + Agente de suporte
+- **Criador de agentes:** a casa cria vários agentes. Cada um tem nome, modelo base (um dos modelos da issue ou "personalizado"), instruções, ferramentas permitidas (lista fechada e segura), canais, idiomas, autonomia, teto de tokens por dia e por mês, casa(s) onde atua. Histórico de versões e auditoria.
+- **Copiloto do atendente** (resumo, assunto, resposta sugerida, humano aprova) e **Agente de suporte** (responde só com base em conteúdo aprovado da casa — FAQ/base de conhecimento editável — e encaminha exceções para humano).
+
+## T16 — Analista do dono + Analista de influenciadores + Assistente de configuração
+- Analista do dono: explica indicadores e variações citando período e fonte (consultas seguras já existentes, nunca SQL gerado).
+- Analista de influenciadores: desempenho, comissões, divergências, relatório por parceiro (PDF/link da T12 quando existir).
+- Assistente de configuração: guia instalação, conexão, canais e erros usando a documentação real do repositório como base.
+
+## T17 — Agente de campanhas + Agente de imagens + Agente de operação
+- Campanhas: rascunha, traduz e adapta para e-mail, push, pop-up e WhatsApp; passa por aprovação, consentimento e regras de canal.
+- **Imagens:** gera imagens para bônus, campanhas, pop-ups e posts com a identidade da casa (cores, logo enviado pelo dono, proporções 1:1, 4:5, 9:16, 16:9), biblioteca de mídia por casa, uso direto no editor de mensagens. Provedor de imagem configurável (compatível com OpenAI `images`), consumo contado no saldo. Filtro de conteúdo (regras acima) antes de salvar.
+- Operação: acompanha filas, depósitos/saques e eventos atrasados; cria alertas e tarefas; nada de dinheiro sem aprovação.
+
+## T18 — Supervisor de agentes
+Coordena tarefas, limites, fila única de aprovação, histórico, custo por agente/casa, pausa geral ("parar todos os agentes") e relatório diário dos agentes no Chefe no bolso.
+
+## T19 — Pesquisa de concorrentes e diferenciais (pode rodar em paralelo, outra conversa)
+Mapeie o que CRMs e plataformas de retenção de iGaming oferecem em 2026 (ex.: Optimove, Fast Track, Smartico, Xtremepush, Gamanza, Fieldstream, Customer.io/Braze usados por cassinos, plataformas chinesas 包网 com CRM embutido), principalmente **agentes de IA**, gamificação, missões/torneios, VIP, pagamentos e prevenção de fraude. Para cada um: o que faz, preço/modelo de cobrança quando público, fonte (link). Feche com **10 diferenciais propostos para o CAIYUAN** em ordem de valor/esforço, sem copiar marca nem texto. Entregue em `docs/pesquisa/CONCORRENTES-2026-11.md` (PR só com o documento). Fatos sem fonte ficam marcados como "não confirmado".
+
 ## Depois das tarefas
 
 Ao terminar cada uma, atualize a seção "Estado" no fim deste arquivo com: tarefa · branch · link do PR · resumo de uma linha. Claude revisa e faz o merge.
@@ -197,3 +238,10 @@ Ao terminar cada uma, atualize a seção "Estado" no fim deste arquivo com: tare
 | T10 | | | |
 | T11 | | | |
 | T12 | | | |
+| T13 | | | |
+| T14 | | | |
+| T15 | | | |
+| T16 | | | |
+| T17 | | | |
+| T18 | | | |
+| T19 | | | |
