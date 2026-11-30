@@ -3902,5 +3902,33 @@
       "reopenReason": "Reason for reopening (min. 5 characters)",
       "history": "History"
     }
+  },
+  "chargebacks": {
+    "title": "Chargebacks",
+    "back": "Back to Money",
+    "definition": "The rate divides chargebacks by confirmed deposits in the same period.",
+    "total": "Total reversed in base currency",
+    "count": "Chargebacks",
+    "deposits": "Deposits",
+    "rate": "Rate",
+    "method": "Method",
+    "gateway": "Gateway",
+    "source": "Source",
+    "recent": "Recent chargebacks",
+    "empty": "No chargebacks in this period.",
+    "date": "Date",
+    "brand": "Brand",
+    "player": "Player",
+    "amount": "Amount",
+    "reason": "Reason",
+    "repeated": "Repeat chargebacks",
+    "forbidden": "You do not have access to this dashboard.",
+    "origins": {
+      "ad": "Ad",
+      "influencer": "Influencer",
+      "affiliate": "Affiliate",
+      "organic": "Organic",
+      "unknown": "Unknown"
+    }
   }
 }

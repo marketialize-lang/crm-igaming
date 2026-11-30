@@ -6,15 +6,20 @@ Formato: `- [ ] (gravidade) o que é · onde · por que importa · origem`
 
 ## Aberto
 
+- [ ] (baixa) Conferir a entrega do PDF do extrato de influenciadores · `StatementModal` em `apps/web/src/components/influencers.tsx` · a tarefa T12 cita PDF, e o painel atual oferece CSV · T13
+
 - [ ] (decisão) Validar contrato de saldo, autenticação, unidade, medição e códigos de erro do provedor de tokens do vendedor · `apps/api/src/ai/ai-http.ts` · habilita saldo real e reconciliação de consumo externo · T14
 
 - [ ] (média) Recalcular o alerta "baleia esfriando" quando só o ranking muda, sem evento do jogador · `apps/api/src/money/money.service.ts` · hoje pode ficar sem alerta até outra mudança · REVISAO-2026-11-30
 - [ ] (média) Evitar consultas simultâneas do ranking de uma casa grande logo após o cache vencer · `apps/api/src/money/common.ts` · pico de conexões no banco · REVISAO-2026-11-30
 - [ ] (baixa) Confirmar com produto se a fila aceitar ouro/diamante e o alerta exigir o ranking é intencional · `daily-queue.service.ts` × `money.service.ts` · REVISAO-2026-11-30
 - [ ] (decisão) Contraste do laranja da marca (#ff6a00) com texto branco/fundo claro abaixo do WCAG · `site/index.html` · aguarda decisão do Rafael
+- [ ] (média) Validar os fluxos de exceções de pagamento e fechamento de parceiros com operadores · `docs/pesquisa/CONCORRENTES-2026-11.md` · medir tempo de triagem e divergências rastreáveis para confirmar a prioridade de produto · T19
 - [ ] (decisão) `hreflang` com URL absoluta · `site/` · falta o domínio definitivo da página
 
 - [ ] (baixa) Adicionar um marco semântico de conteúdo principal à página de vendas · `site/index.html` e versões geradas · o Lighthouse sinaliza a ausência de um landmark `main` na base e na T7 · T7
+
+- [ ] (média) Definir como a integração identifica afiliados sem misturá-los com influenciadores · `apps/api/src/influencers/linking.ts` e contrato v1 · o painel separa as origens armazenadas, mas o vínculo atual por `ref_id` classifica a indicação como influenciador · T11
 
 ## Feito
 

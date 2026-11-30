@@ -10,6 +10,7 @@ import { useErrText, useFmt, useHas } from "./money-common";
 import { usePlayerDrawer } from "./shell";
 import { useApp } from "./providers";
 import { cn } from "@/lib/cn";
+import { dateTime, money } from "@/lib/format";
 
 const bandTone: Record<string, Tone> = { saudavel: "green", atencao: "yellow", emergencia: "red", sem_dados: "gray", verde: "green", amarelo: "yellow", vermelho: "red", bom: "green", prejuizo: "red" };
 const TT = { contentStyle: { background: "#17171b", border: "1px solid #2a2a31", borderRadius: 12, fontSize: 12 } };
@@ -560,6 +561,72 @@ export function AlertsTab({ brandId }: { brandId?: string }) {
             </ul>
           )
         }
+      </Wrap>
+    </div>
+  );
+}
+
+export function ChargebacksTab({ brandId }: { brandId?: string }) {
+  const t = useTranslations("chargebacks");
+  const fmt = useFmt();
+  const { locale, chinese } = useApp();
+  const { openPlayer } = usePlayerDrawer();
+  const [days, setDays] = useState(30);
+  const q = useQuery({ queryKey: ["chargebacks", brandId, days], queryFn: () => api4.chargebacks(brandId, days) });
+  const metricHead = <><Th right>{t("count")}</Th><Th right>{t("deposits")}</Th><Th right>{t("rate")}</Th></>;
+  const metrics = (r: { chargebacks: number; deposits: number; rate: number | null }) =>
+    <><Td right>{r.chargebacks}</Td><Td right>{r.deposits}</Td><Td right>{fmt.pct(r.rate, 2)}</Td></>;
+
+  return (
+    <div className="space-y-5">
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <p className="text-sm text-muted">{t("definition")}</p>
+        <DaysSelect value={days} onChange={setDays} />
+      </div>
+      <Wrap q={q}>
+        {(data) => <>
+          {data.brands.map((brand) => (
+            <section key={brand.id} className="space-y-3">
+              <h2 className="text-lg font-semibold">{brand.name}</h2>
+              <div className="grid grid-cols-2 gap-3 lg:grid-cols-3">
+                <Stat label={t("total")} value={fmt.money(brand.totalBase)} />
+                <Stat label={t("count")} value={brand.chargebacks} />
+                <Stat label={t("rate")} value={fmt.pct(brand.rate, 2)} />
+              </div>
+              {brand.byPayment.length > 0 && (
+                <Table min={480} head={<><Th>{t("method")}</Th><Th>{t("gateway")}</Th>{metricHead}</>}>
+                  {brand.byPayment.map((r) => (
+                    <tr key={JSON.stringify([r.method, r.gateway])}><Td>{r.method ?? "—"}</Td><Td>{r.gateway ?? "—"}</Td>{metrics(r)}</tr>
+                  ))}
+                </Table>
+              )}
+              {brand.bySource.length > 0 && (
+                <Table min={400} head={<><Th>{t("source")}</Th>{metricHead}</>}>
+                  {brand.bySource.map((r) => <tr key={r.source}><Td>{t(`origins.${r.source}`)}</Td>{metrics(r)}</tr>)}
+                </Table>
+              )}
+            </section>
+          ))}
+          <section className="space-y-3">
+            <h2 className="text-lg font-semibold">{t("recent")}</h2>
+            {data.recent.length === 0 ? <p className="text-sm text-muted">{t("empty")}</p> : (
+              <Table head={<><Th>{t("date")}</Th><Th>{t("brand")}</Th><Th>{t("player")}</Th><Th right>{t("amount")}</Th><Th>{t("reason")}</Th></>}>
+                {data.recent.map((r) => (
+                  <tr key={r.id}>
+                    <Td>{dateTime(r.at, locale)}</Td>
+                    <Td>{data.brands.find((b) => b.id === r.brandId)?.name}</Td>
+                    <Td>
+                      <button className="text-accent underline" onClick={() => openPlayer(r.playerId)}>{r.externalId}</button>
+                      {r.repeated && <span className="ml-2"><Pill tone="yellow">{t("repeated")}</Pill></span>}
+                    </Td>
+                    <Td right>{r.amount && r.currency ? money(r.amount, r.currency, locale, { chinese }) : "—"}</Td>
+                    <Td>{r.reason || "—"}</Td>
+                  </tr>
+                ))}
+              </Table>
+            )}
+          </section>
+        </>}
       </Wrap>
     </div>
   );
