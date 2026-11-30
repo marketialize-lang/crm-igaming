@@ -5,27 +5,6 @@
    "kind": "title"
   },
   {
-   "kind": "why",
-   "text": {
-    "pt-BR": "Nem todo jogo deixa o mesmo lucro: o royalty muda por provedor. Lucro por jogo mostra, por jogo e provedor, quanto foi apostado, o GGR, o royalty, o lucro real e o RTP configurado, com o selo \"Jogo do criador do CAIYUAN\".",
-    "en": "Not every game leaves the same profit: royalty changes by provider. Profit by game shows, per game and provider, the stake, GGR, royalty, real profit and configured RTP, with the \"CAIYUAN creator game\" badge.",
-    "zh-CN": "并非每个游戏利润相同:版税因服务商而异。「按游戏利润」按游戏和服务商显示投注额、GGR、版税、真实利润和已配置的 RTP,并带有「CAIYUAN 创始人游戏」标识。",
-    "es": "No todos los juegos dejan la misma ganancia: las regalías cambian según el proveedor. Ganancia por juego muestra, por juego y proveedor, cuánto se apostó, el GGR, las regalías, la ganancia real y el RTP configurado, con el sello \"Juego del creador de CAIYUAN\"."
-   },
-   "where": {
-    "pt-BR": "Abra Lucro por jogo no menu. Em cada casa você liga ou desliga \"Priorizar jogos sem royalty\" e ajusta a tolerância de RTP (padrão 0,5 p.p.). A recomendação de jogo para o jogador usa a afinidade (jogos, provedor, categoria, popularidade); a margem só desempata entre jogos de RTP equivalente.",
-    "en": "Open Profit by game in the menu. Per brand you switch \"Prioritize royalty-free games\" on or off and set the RTP tolerance (default 0.5 p.p.). The game recommendation for a player uses affinity (games, provider, category, popularity); margin only breaks ties between games with equivalent RTP.",
-    "zh-CN": "在菜单中打开「按游戏利润」。按站点开关「优先零版税游戏」并设置 RTP 容差(默认 0.5 个百分点)。给会员的游戏推荐按偏好(游戏、服务商、类别、热度)排序;利润率只在 RTP 相当的游戏之间作为平局依据。",
-    "es": "Abra Ganancia por juego en el menú. En cada casa usted activa o desactiva \"Priorizar juegos sin regalías\" y ajusta la tolerancia de RTP (estándar 0,5 p. p.). La recomendación de juego para el jugador usa la afinidad (juegos, proveedor, categoría, popularidad); el margen solo desempata entre juegos de RTP equivalente."
-   },
-   "narration": {
-    "pt-BR": "Nem todo jogo deixa o mesmo lucro: o royalty muda por provedor. Lucro por jogo mostra, por jogo e provedor, quanto foi apostado, o GGR, o royalty, o lucro real e o RTP configurado, com o selo \"Jogo do criador do CAIYUAN\".",
-    "en": "Not every game leaves the same profit: royalty changes by provider. Profit by game shows, per game and provider, the stake, GGR, royalty, real profit and configured RTP, with the \"CAIYUAN creator game\" badge.",
-    "zh-CN": "并非每个游戏利润相同:版税因服务商而异。「按游戏利润」按游戏和服务商显示投注额、GGR、版税、真实利润和已配置的 RTP,并带有「CAIYUAN 创始人游戏」标识。",
-    "es": "No todos los juegos dejan la misma ganancia: las regalías cambian según el proveedor. Ganancia por juego muestra, por juego y proveedor, cuánto se apostó, el GGR, las regalías, la ganancia real y el RTP configurado, con el sello \"Juego del creador de CAIYUAN\"."
-   }
-  },
-  {
    "kind": "screen",
    "route": "/profit",
    "actions": [

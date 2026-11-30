@@ -5,27 +5,6 @@
    "kind": "title"
   },
   {
-   "kind": "why",
-   "text": {
-    "pt-BR": "O CRM junta tudo o que a sua casa sabe sobre cada jogador (cadastro, depósitos, tempo sem depositar) e age sozinho para trazer o dinheiro de volta. Como você instalou no seu próprio servidor, o painel foi feito para se explicar sozinho.",
-    "en": "The CRM gathers everything your brand knows about each player (registration, deposits, time since last deposit) and acts on its own to bring money back. Because you installed it on your own server, the panel is built to explain itself.",
-    "zh-CN": "CRM 汇总站点掌握的每位会员的全部信息(注册、充值、未充值天数),并自动行动把资金拉回来。系统部署在您自己的服务器上,面板被设计为可以自我说明。",
-    "es": "El CRM reúne todo lo que su casa sabe sobre cada jugador (registro, depósitos, tiempo sin depositar) y actúa solo para traer el dinero de vuelta. Como lo instaló en su propio servidor, el panel está hecho para explicarse solo."
-   },
-   "where": {
-    "pt-BR": "Siga o assistente de primeira configuração (faixa no topo do painel) e depois use os tutoriais na ordem da lista.",
-    "en": "Follow the first-setup assistant (the banner at the top of the panel), then use the tutorials in list order.",
-    "zh-CN": "先完成首次配置向导(面板顶部的横幅),再按列表顺序观看教程。",
-    "es": "Siga el asistente de primera configuración (franja en la parte superior del panel) y luego use los tutoriales en el orden de la lista."
-   },
-   "narration": {
-    "pt-BR": "O CRM junta tudo o que a sua casa sabe sobre cada jogador (cadastro, depósitos, tempo sem depositar) e age sozinho para trazer o dinheiro de volta. Como você instalou no seu próprio servidor, o painel foi feito para se explicar sozinho.",
-    "en": "The CRM gathers everything your brand knows about each player (registration, deposits, time since last deposit) and acts on its own to bring money back. Because you installed it on your own server, the panel is built to explain itself.",
-    "zh-CN": "CRM 汇总站点掌握的每位会员的全部信息(注册、充值、未充值天数),并自动行动把资金拉回来。系统部署在您自己的服务器上,面板被设计为可以自我说明。",
-    "es": "El CRM reúne todo lo que su casa sabe sobre cada jugador (registro, depósitos, tiempo sin depositar) y actúa solo para traer el dinero de vuelta. Como lo instaló en su propio servidor, el panel está hecho para explicarse solo."
-   }
-  },
-  {
    "kind": "screen",
    "route": "/",
    "actions": [

@@ -5,27 +5,6 @@
    "kind": "title"
   },
   {
-   "kind": "why",
-   "text": {
-    "pt-BR": "Equipes e filas organizam quem atende quem; a prévia de comissão mostra, no mês, quanto cada atendente ganha pela regra da própria equipe (o 提成 chinês). Isso motiva e evita discussão no fechamento.",
-    "en": "Teams and queues organize who handles whom; the commission preview shows, during the month, how much each agent earns under their team's rule (the Chinese 提成). It motivates people and avoids arguments at closing.",
-    "zh-CN": "团队和队列决定谁负责哪些会员;提成预览则显示本月每位客服按所在团队规则能拿到多少提成。这既能激励员工,也能避免结算时的争议。",
-    "es": "Equipos y colas organizan quién atiende a quién; la vista previa de comisión muestra, en el mes, cuánto gana cada agente según la regla de su propio equipo (el 提成 chino). Eso motiva y evita discusiones al cierre."
-   },
-   "where": {
-    "pt-BR": "Menus Equipes e Comissão da equipe.",
-    "en": "Teams and Team commission menus.",
-    "zh-CN": "菜单「团队」与「团队提成」。",
-    "es": "Menús Equipos y Comisión del equipo."
-   },
-   "narration": {
-    "pt-BR": "Equipes e filas organizam quem atende quem; a prévia de comissão mostra, no mês, quanto cada atendente ganha pela regra da própria equipe (o 提成 chinês). Isso motiva e evita discussão no fechamento.",
-    "en": "Teams and queues organize who handles whom; the commission preview shows, during the month, how much each agent earns under their team's rule (the Chinese 提成). It motivates people and avoids arguments at closing.",
-    "zh-CN": "团队和队列决定谁负责哪些会员;提成预览则显示本月每位客服按所在团队规则能拿到多少提成。这既能激励员工,也能避免结算时的争议。",
-    "es": "Equipos y colas organizan quién atiende a quién; la vista previa de comisión muestra, en el mes, cuánto gana cada agente según la regla de su propio equipo (el 提成 chino). Eso motiva y evita discusiones al cierre."
-   }
-  },
-  {
    "kind": "screen",
    "route": "/teams",
    "actions": [

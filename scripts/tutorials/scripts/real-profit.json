@@ -5,27 +5,6 @@
    "kind": "title"
   },
   {
-   "kind": "why",
-   "text": {
-    "pt-BR": "O GGR engana: depois de bônus, royalty dos jogos, taxas de pagamento, imposto e comissões, muito jogador \"lucrativo\" dá prejuízo. O Lucro real mostra o que sobra de verdade, por jogador, casa, país e jogo.",
-    "en": "GGR is misleading: after bonuses, game royalties, payment fees, tax and commissions, many \"profitable\" players actually lose you money. Real profit shows what is truly left, per player, brand, country and game.",
-    "zh-CN": "GGR 会误导:扣掉红利、游戏版税、支付手续费、税费和佣金后,很多「赚钱」的会员其实在亏钱。真实利润按会员、站点、国家和游戏显示真正剩下的钱。",
-    "es": "El GGR engaña: después de bonos, regalías de los juegos, comisiones de pago, impuestos y comisiones, muchos jugadores \"rentables\" dan pérdida. La Ganancia real muestra lo que realmente queda, por jugador, casa, país y juego."
-   },
-   "where": {
-    "pt-BR": "Abra Lucro real no menu. Escolha o período e o país, veja a cascata do GGR até o lucro e use o controle deslizante para simular mover jogadores para jogos sem royalty. Os custos ficam em Configurações > Custos.",
-    "en": "Open Real profit in the menu. Pick the period and country, read the waterfall from GGR to profit and use the slider to simulate moving play to royalty-free games. Costs live under Settings > Costs.",
-    "zh-CN": "在菜单中打开「真实利润」。选择周期和国家,查看从 GGR 到利润的瀑布图,并用滑块模拟把投注转到零版税游戏。成本在「设置 > 成本」中维护。",
-    "es": "Abra Ganancia real en el menú. Elija el período y el país, vea la cascada del GGR a la ganancia y use el control deslizante para simular mover jugadores a juegos sin regalías. Los costos están en Configuración > Costos."
-   },
-   "narration": {
-    "pt-BR": "O GGR engana: depois de bônus, royalty dos jogos, taxas de pagamento, imposto e comissões, muito jogador \"lucrativo\" dá prejuízo. O Lucro real mostra o que sobra de verdade, por jogador, casa, país e jogo.",
-    "en": "GGR is misleading: after bonuses, game royalties, payment fees, tax and commissions, many \"profitable\" players actually lose you money. Real profit shows what is truly left, per player, brand, country and game.",
-    "zh-CN": "GGR 会误导:扣掉红利、游戏版税、支付手续费、税费和佣金后,很多「赚钱」的会员其实在亏钱。真实利润按会员、站点、国家和游戏显示真正剩下的钱。",
-    "es": "El GGR engaña: después de bonos, regalías de los juegos, comisiones de pago, impuestos y comisiones, muchos jugadores \"rentables\" dan pérdida. La Ganancia real muestra lo que realmente queda, por jugador, casa, país y juego."
-   }
-  },
-  {
    "kind": "screen",
    "route": "/profit",
    "actions": [

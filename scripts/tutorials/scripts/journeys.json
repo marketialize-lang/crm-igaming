@@ -5,27 +5,6 @@
    "kind": "title"
   },
   {
-   "kind": "why",
-   "text": {
-    "pt-BR": "Uma régua é uma sequência automática: gatilho, espera, condição e ação. Ela cuida do jogador no momento certo, todos os dias, sem ninguém precisar lembrar.",
-    "en": "A flow is an automatic sequence: trigger, wait, condition and action. It looks after the player at the right moment, every day, with nobody needing to remember.",
-    "zh-CN": "自动化流程是一连串自动执行的步骤:触发条件、等待、判断条件和动作。它在合适的时机自动跟进会员,无需任何人记得去做。",
-    "es": "Un flujo es una secuencia automática: disparador, espera, condición y acción. Atiende al jugador en el momento justo, todos los días, sin que nadie tenga que acordarse."
-   },
-   "where": {
-    "pt-BR": "Menu Réguas > Nova régua (ou comece de um modelo pronto).",
-    "en": "Flows menu > New flow (or start from a ready-made template).",
-    "zh-CN": "菜单「自动化流程」> 新建流程(或从现成模板开始)。",
-    "es": "Menú Flujos > Nuevo flujo (o empiece desde una plantilla lista)."
-   },
-   "narration": {
-    "pt-BR": "Uma régua é uma sequência automática: gatilho, espera, condição e ação. Ela cuida do jogador no momento certo, todos os dias, sem ninguém precisar lembrar.",
-    "en": "A flow is an automatic sequence: trigger, wait, condition and action. It looks after the player at the right moment, every day, with nobody needing to remember.",
-    "zh-CN": "自动化流程是一连串自动执行的步骤:触发条件、等待、判断条件和动作。它在合适的时机自动跟进会员,无需任何人记得去做。",
-    "es": "Un flujo es una secuencia automática: disparador, espera, condición y acción. Atiende al jugador en el momento justo, todos los días, sin que nadie tenga que acordarse."
-   }
-  },
-  {
    "kind": "screen",
    "route": "/journeys",
    "actions": [

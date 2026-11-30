@@ -5,27 +5,6 @@
    "kind": "title"
   },
   {
-   "kind": "why",
-   "text": {
-    "pt-BR": "O SMS alcança quem não usa WhatsApp ou e-mail. Você usa o seu próprio provedor e vê o custo estimado antes de enviar.",
-    "en": "SMS reaches players who do not use WhatsApp or email. You use your own provider and see the estimated cost before sending.",
-    "zh-CN": "短信可触达不使用 WhatsApp 或邮箱的会员。使用您自己的服务商,发送前即可看到预估费用。",
-    "es": "El SMS llega a quien no usa WhatsApp ni correo. Usted usa su propio proveedor y ve el costo estimado antes de enviar."
-   },
-   "where": {
-    "pt-BR": "Abra Canais, aba SMS, escolha Twilio, Vonage ou HTTP próprio, cole as credenciais e preencha a tabela de custo por país.",
-    "en": "Open Channels, SMS tab, pick Twilio, Vonage or your own HTTP gateway, paste the credentials and fill in the per-country cost table.",
-    "zh-CN": "打开「渠道」的 SMS 标签,选择 Twilio、Vonage 或自有 HTTP 网关,填入凭证并填写各国费用表。",
-    "es": "Abra Canales, pestaña SMS, elija Twilio, Vonage o HTTP propio, pegue las credenciales y complete la tabla de costo por país."
-   },
-   "narration": {
-    "pt-BR": "O SMS alcança quem não usa WhatsApp ou e-mail. Você usa o seu próprio provedor e vê o custo estimado antes de enviar.",
-    "en": "SMS reaches players who do not use WhatsApp or email. You use your own provider and see the estimated cost before sending.",
-    "zh-CN": "短信可触达不使用 WhatsApp 或邮箱的会员。使用您自己的服务商,发送前即可看到预估费用。",
-    "es": "El SMS llega a quien no usa WhatsApp ni correo. Usted usa su propio proveedor y ve el costo estimado antes de enviar."
-   }
-  },
-  {
    "kind": "screen",
    "route": "/channels",
    "actions": [

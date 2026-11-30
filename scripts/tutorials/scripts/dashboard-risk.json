@@ -5,27 +5,6 @@
    "kind": "title"
   },
   {
-   "kind": "why",
-   "text": {
-    "pt-BR": "O dashboard responde, logo ao abrir, \"como está o dia?\". A receita em risco soma o dinheiro de jogadores que costumavam depositar e estão esfriando: é o seu alvo mais lucrativo.",
-    "en": "The dashboard answers \"how is today going?\" the moment you open it. Revenue at risk adds up the money from players who used to deposit and are now cooling down: your most profitable target.",
-    "zh-CN": "打开仪表盘就能回答「今天怎么样?」。风险收入汇总了原本经常充值、现在正在变冷的会员的资金,是最有价值的跟进目标。",
-    "es": "El dashboard responde, apenas se abre, \"¿cómo va el día?\". Los ingresos en riesgo suman el dinero de jugadores que solían depositar y se están enfriando: es su objetivo más rentable."
-   },
-   "where": {
-    "pt-BR": "Menu Painel (primeira página). Use o seletor de casa para ver uma casa ou todas.",
-    "en": "Dashboard menu (first page). Use the brand selector to see one brand or all of them.",
-    "zh-CN": "菜单「仪表盘」(首页)。用站点选择器查看单个站点或全部站点。",
-    "es": "Menú Panel (primera página). Use el selector de casa para ver una casa o todas."
-   },
-   "narration": {
-    "pt-BR": "O dashboard responde, logo ao abrir, \"como está o dia?\". A receita em risco soma o dinheiro de jogadores que costumavam depositar e estão esfriando: é o seu alvo mais lucrativo.",
-    "en": "The dashboard answers \"how is today going?\" the moment you open it. Revenue at risk adds up the money from players who used to deposit and are now cooling down: your most profitable target.",
-    "zh-CN": "打开仪表盘就能回答「今天怎么样?」。风险收入汇总了原本经常充值、现在正在变冷的会员的资金,是最有价值的跟进目标。",
-    "es": "El dashboard responde, apenas se abre, \"¿cómo va el día?\". Los ingresos en riesgo suman el dinero de jugadores que solían depositar y se están enfriando: es su objetivo más rentable."
-   }
-  },
-  {
    "kind": "screen",
    "route": "/",
    "actions": [

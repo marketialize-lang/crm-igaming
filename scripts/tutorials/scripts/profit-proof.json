@@ -5,27 +5,6 @@
    "kind": "title"
   },
   {
-   "kind": "why",
-   "text": {
-    "pt-BR": "Bônus que só parece lucrativo custa caro. A Prova de lucro compara quem recebeu a automação com um grupo de controle sorteado e mostra o lucro incremental real, com intervalo de confiança válido para olhar todo dia.",
-    "en": "A bonus that merely looks profitable is expensive. Profit proof compares who received the automation against a randomized control group and shows the real incremental profit, with a confidence interval that is valid to check every day.",
-    "zh-CN": "看起来盈利的红利其实很贵。利润验证把收到自动化的玩家与随机对照组比较，显示真实的增量利润，置信区间可每天查看而不失效。",
-    "es": "Un bono que solo parece rentable sale caro. La Prueba de ganancia compara a quienes recibieron la automatización con un grupo de control sorteado y muestra la ganancia incremental real, con un intervalo de confianza válido para mirar todos los días."
-   },
-   "where": {
-    "pt-BR": "Abra Prova de lucro no menu. Cada régua e campanha mostra o estado: aprendendo, provado lucro, sem prova ou prejuízo provado. Com prejuízo provado e amostra mínima, a automação é pausada sozinha e você é avisado.",
-    "en": "Open Profit proof in the menu. Each flow and campaign shows its state: learning, profit proven, no proof or loss proven. With a proven loss and the minimum sample, the automation is paused by itself and you are notified.",
-    "zh-CN": "在菜单中打开「利润验证」。每个流程和活动显示状态：学习中、已证明盈利、无证据、已证明亏损。证明亏损且样本达标时，自动化会被自动暂停并通知您。",
-    "es": "Abra Prueba de ganancia en el menú. Cada flujo y campaña muestra el estado: aprendiendo, ganancia probada, sin prueba o pérdida probada. Con pérdida probada y muestra mínima, la automatización se pausa sola y usted recibe un aviso."
-   },
-   "narration": {
-    "pt-BR": "Bônus que só parece lucrativo custa caro. A Prova de lucro compara quem recebeu a automação com um grupo de controle sorteado e mostra o lucro incremental real, com intervalo de confiança válido para olhar todo dia.",
-    "en": "A bonus that merely looks profitable is expensive. Profit proof compares who received the automation against a randomized control group and shows the real incremental profit, with a confidence interval that is valid to check every day.",
-    "zh-CN": "看起来盈利的红利其实很贵。利润验证把收到自动化的玩家与随机对照组比较，显示真实的增量利润，置信区间可每天查看而不失效。",
-    "es": "Un bono que solo parece rentable sale caro. La Prueba de ganancia compara a quienes recibieron la automatización con un grupo de control sorteado y muestra la ganancia incremental real, con un intervalo de confianza válido para mirar todos los días."
-   }
-  },
-  {
    "kind": "screen",
    "route": "/profit-proof",
    "actions": [

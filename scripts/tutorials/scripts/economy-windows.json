@@ -5,27 +5,6 @@
    "kind": "title"
   },
   {
-   "kind": "why",
-   "text": {
-    "pt-BR": "Mensagem paga custa dinheiro; mensagem dentro de uma janela gratuita da Meta não custa. Priorizar as janelas grátis reduz o gasto sem reduzir as conversas.",
-    "en": "A paid message costs money; a message inside a free Meta window does not. Prioritizing free windows cuts spend without cutting conversations.",
-    "zh-CN": "付费消息要花钱,而 Meta 免费窗口内的消息不收费。优先使用免费窗口,可以在不减少沟通的前提下降低成本。",
-    "es": "Un mensaje pagado cuesta dinero; un mensaje dentro de una ventana gratuita de Meta no cuesta. Priorizar las ventanas gratis reduce el gasto sin reducir las conversaciones."
-   },
-   "where": {
-    "pt-BR": "Menu WhatsApp > Economia.",
-    "en": "WhatsApp menu > Savings.",
-    "zh-CN": "菜单「WhatsApp」>「节省成本」。",
-    "es": "Menú WhatsApp > Economía."
-   },
-   "narration": {
-    "pt-BR": "Mensagem paga custa dinheiro; mensagem dentro de uma janela gratuita da Meta não custa. Priorizar as janelas grátis reduz o gasto sem reduzir as conversas.",
-    "en": "A paid message costs money; a message inside a free Meta window does not. Prioritizing free windows cuts spend without cutting conversations.",
-    "zh-CN": "付费消息要花钱,而 Meta 免费窗口内的消息不收费。优先使用免费窗口,可以在不减少沟通的前提下降低成本。",
-    "es": "Un mensaje pagado cuesta dinero; un mensaje dentro de una ventana gratuita de Meta no cuesta. Priorizar las ventanas gratis reduce el gasto sin reducir las conversaciones."
-   }
-  },
-  {
    "kind": "screen",
    "route": "/whatsapp",
    "actions": [

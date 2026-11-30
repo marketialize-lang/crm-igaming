@@ -5,27 +5,6 @@
    "kind": "title"
   },
   {
-   "kind": "why",
-   "text": {
-    "pt-BR": "Você não precisa caçar o que fazer. A fila lista as ações que mais valem dinheiro, com faixa de valor esperado, ordenadas por valor × confiança.",
-    "en": "You do not have to hunt for what to do. The queue lists the actions worth the most money, with an expected-value range, ranked by value × confidence.",
-    "zh-CN": "您无需自己找该做什么。队列按预期价值 × 置信度列出最值钱的行动,并给出价值区间。",
-    "es": "No necesita buscar qué hacer. La cola lista las acciones que más dinero valen, con rango de valor esperado, ordenadas por valor × confianza."
-   },
-   "where": {
-    "pt-BR": "Abra Fila de dinheiro no menu. Cada linha tem o valor esperado e um botão: Executar (aplica na hora) ou Abrir preenchido (leva à tela certa). Sempre há confirmação e log.",
-    "en": "Open Money queue in the menu. Each row has its expected value and a button: Run (applies now) or Open pre-filled (takes you to the right screen). There is always a confirmation and a log.",
-    "zh-CN": "在菜单中打开「资金行动队列」。每行都有预期价值和按钮:执行(立即生效)或打开(跳转到已预填的页面)。始终有确认和日志。",
-    "es": "Abra Cola de dinero en el menú. Cada fila tiene el valor esperado y un botón: Ejecutar (aplica al instante) o Abrir completado (lleva a la pantalla correcta). Siempre hay confirmación y registro."
-   },
-   "narration": {
-    "pt-BR": "Você não precisa caçar o que fazer. A fila lista as ações que mais valem dinheiro, com faixa de valor esperado, ordenadas por valor × confiança.",
-    "en": "You do not have to hunt for what to do. The queue lists the actions worth the most money, with an expected-value range, ranked by value × confidence.",
-    "zh-CN": "您无需自己找该做什么。队列按预期价值 × 置信度列出最值钱的行动,并给出价值区间。",
-    "es": "No necesita buscar qué hacer. La cola lista las acciones que más dinero valen, con rango de valor esperado, ordenadas por valor × confianza."
-   }
-  },
-  {
    "kind": "screen",
    "route": "/money-queue",
    "actions": [

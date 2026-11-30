@@ -5,27 +5,6 @@
    "kind": "title"
   },
   {
-   "kind": "why",
-   "text": {
-    "pt-BR": "Para disparar em volume pelo WhatsApp oficial, você usa o Business Manager (BM) da sua própria conta, com números e modelos aprovados pela Meta. O CRM só orquestra: a conta e o gasto são seus.",
-    "en": "To broadcast in volume on official WhatsApp you use the Business Manager (BM) of your own account, with numbers and templates approved by Meta. The CRM only orchestrates: the account and the spend are yours.",
-    "zh-CN": "要通过官方 WhatsApp 大规模群发,需要使用您自己账号的 Business Manager(BM),搭配 Meta 审核通过的号码和模板。CRM 只负责编排,账号和费用都归您所有。",
-    "es": "Para enviar en volumen por WhatsApp oficial, usted usa el Business Manager (BM) de su propia cuenta, con números y plantillas aprobados por Meta. El CRM solo orquesta: la cuenta y el gasto son suyos."
-   },
-   "where": {
-    "pt-BR": "Menu WhatsApp > Contas, Modelos e BMs.",
-    "en": "WhatsApp menu > Accounts, Templates and BMs.",
-    "zh-CN": "菜单「WhatsApp」> 账号、模板与 BM。",
-    "es": "Menú WhatsApp > Cuentas, Plantillas y BM."
-   },
-   "narration": {
-    "pt-BR": "Para disparar em volume pelo WhatsApp oficial, você usa o Business Manager (BM) da sua própria conta, com números e modelos aprovados pela Meta. O CRM só orquestra: a conta e o gasto são seus.",
-    "en": "To broadcast in volume on official WhatsApp you use the Business Manager (BM) of your own account, with numbers and templates approved by Meta. The CRM only orchestrates: the account and the spend are yours.",
-    "zh-CN": "要通过官方 WhatsApp 大规模群发,需要使用您自己账号的 Business Manager(BM),搭配 Meta 审核通过的号码和模板。CRM 只负责编排,账号和费用都归您所有。",
-    "es": "Para enviar en volumen por WhatsApp oficial, usted usa el Business Manager (BM) de su propia cuenta, con números y plantillas aprobados por Meta. El CRM solo orquesta: la cuenta y el gasto son suyos."
-   }
-  },
-  {
    "kind": "screen",
    "route": "/whatsapp",
    "actions": [

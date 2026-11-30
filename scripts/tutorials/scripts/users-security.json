@@ -5,27 +5,6 @@
    "kind": "title"
   },
   {
-   "kind": "why",
-   "text": {
-    "pt-BR": "Cada pessoa da equipe deve ter o seu acesso e só o que precisa ver. A verificação em 2 etapas (2FA) protege a conta do dono e dos administradores, que mexem em dinheiro e em dados de jogadores.",
-    "en": "Each team member should have their own access and see only what they need. Two-step verification (2FA) protects the owner and admin accounts, which handle money and player data.",
-    "zh-CN": "每位团队成员都应拥有自己的账号,且只能看到工作所需的内容。两步验证(2FA)保护负责资金和会员数据的所有者与管理员账号。",
-    "es": "Cada persona del equipo debe tener su propio acceso y ver solo lo que necesita. La verificación en 2 pasos (2FA) protege la cuenta del dueño y de los administradores, que manejan dinero y datos de jugadores."
-   },
-   "where": {
-    "pt-BR": "Menu Usuários e Configurações > Segurança.",
-    "en": "Users menu and Settings > Security.",
-    "zh-CN": "菜单「用户」与 设置 > 安全。",
-    "es": "Menú Usuarios y Configuración > Seguridad."
-   },
-   "narration": {
-    "pt-BR": "Cada pessoa da equipe deve ter o seu acesso e só o que precisa ver. A verificação em 2 etapas (2FA) protege a conta do dono e dos administradores, que mexem em dinheiro e em dados de jogadores.",
-    "en": "Each team member should have their own access and see only what they need. Two-step verification (2FA) protects the owner and admin accounts, which handle money and player data.",
-    "zh-CN": "每位团队成员都应拥有自己的账号,且只能看到工作所需的内容。两步验证(2FA)保护负责资金和会员数据的所有者与管理员账号。",
-    "es": "Cada persona del equipo debe tener su propio acceso y ver solo lo que necesita. La verificación en 2 pasos (2FA) protege la cuenta del dueño y de los administradores, que manejan dinero y datos de jugadores."
-   }
-  },
-  {
    "kind": "screen",
    "route": "/users",
    "actions": [

@@ -5,27 +5,6 @@
    "kind": "title"
   },
   {
-   "kind": "why",
-   "text": {
-    "pt-BR": "Influenciadores e afiliados trazem jogadores. Com links rastreados, o sistema sabe quem trouxe quem deposita de verdade e calcula a comissão certa, sem planilha.",
-    "en": "Influencers and affiliates bring players. With tracked links the system knows who brought players who really deposit and calculates the right commission, with no spreadsheet.",
-    "zh-CN": "主播和代理会带来会员。通过追踪链接,系统知道谁带来了真正充值的会员,并准确计算佣金,不再需要表格。",
-    "es": "Los influencers y afiliados traen jugadores. Con enlaces rastreados, el sistema sabe quién trajo a quien deposita de verdad y calcula la comisión correcta, sin hoja de cálculo."
-   },
-   "where": {
-    "pt-BR": "Menus Influenciadores e Extratos.",
-    "en": "Influencers and Statements menus.",
-    "zh-CN": "菜单「主播」与「佣金账单」。",
-    "es": "Menús Influencers y Extractos."
-   },
-   "narration": {
-    "pt-BR": "Influenciadores e afiliados trazem jogadores. Com links rastreados, o sistema sabe quem trouxe quem deposita de verdade e calcula a comissão certa, sem planilha.",
-    "en": "Influencers and affiliates bring players. With tracked links the system knows who brought players who really deposit and calculates the right commission, with no spreadsheet.",
-    "zh-CN": "主播和代理会带来会员。通过追踪链接,系统知道谁带来了真正充值的会员,并准确计算佣金,不再需要表格。",
-    "es": "Los influencers y afiliados traen jugadores. Con enlaces rastreados, el sistema sabe quién trajo a quien deposita de verdad y calcula la comisión correcta, sin hoja de cálculo."
-   }
-  },
-  {
    "kind": "screen",
    "route": "/influencers",
    "actions": [

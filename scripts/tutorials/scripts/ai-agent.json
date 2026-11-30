@@ -5,27 +5,6 @@
    "kind": "title"
   },
   {
-   "kind": "why",
-   "text": {
-    "pt-BR": "A IA resume o dia, responde perguntas sobre os seus números e escreve mensagens em vários idiomas. Você usa a sua própria chave, então paga direto ao provedor e controla o gasto.",
-    "en": "AI summarizes the day, answers questions about your numbers and writes messages in several languages. You use your own key, so you pay the provider directly and control spending.",
-    "zh-CN": "AI 可总结当天情况、回答关于数据的问题,并用多种语言撰写消息。使用您自己的密钥,直接向服务商付费并自行控制费用。",
-    "es": "La IA resume el día, responde preguntas sobre sus números y escribe mensajes en varios idiomas. Usted usa su propia clave, así que paga directo al proveedor y controla el gasto."
-   },
-   "where": {
-    "pt-BR": "Abra Configurações > IA, escolha o provedor, cole a chave, defina o limite mensal e o nível de autonomia.",
-    "en": "Open Settings > AI, pick the provider, paste the key, set the monthly cap and the autonomy level.",
-    "zh-CN": "打开「设置 > AI」,选择服务商,粘贴密钥,设置月度上限和自主程度。",
-    "es": "Abra Configuración > IA, elija el proveedor, pegue la clave, defina el límite mensual y el nivel de autonomía."
-   },
-   "narration": {
-    "pt-BR": "A IA resume o dia, responde perguntas sobre os seus números e escreve mensagens em vários idiomas. Você usa a sua própria chave, então paga direto ao provedor e controla o gasto.",
-    "en": "AI summarizes the day, answers questions about your numbers and writes messages in several languages. You use your own key, so you pay the provider directly and control spending.",
-    "zh-CN": "AI 可总结当天情况、回答关于数据的问题,并用多种语言撰写消息。使用您自己的密钥,直接向服务商付费并自行控制费用。",
-    "es": "La IA resume el día, responde preguntas sobre sus números y escribe mensajes en varios idiomas. Usted usa su propia clave, así que paga directo al proveedor y controla el gasto."
-   }
-  },
-  {
    "kind": "screen",
    "route": "/settings/ai",
    "actions": [

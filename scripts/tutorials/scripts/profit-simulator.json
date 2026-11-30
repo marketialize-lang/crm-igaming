@@ -5,27 +5,6 @@
    "kind": "title"
   },
   {
-   "kind": "why",
-   "text": {
-    "pt-BR": "Enviar sem saber o resultado custa caro. O simulador mostra a faixa de lucro real incremental (p10 a p90) antes do disparo, com base no histórico da sua casa.",
-    "en": "Sending blind is expensive. The simulator shows the incremental real-profit range (p10 to p90) before sending, based on your house's own history.",
-    "zh-CN": "盲目发送代价高昂。模拟器基于您自己站点的历史,在发送前给出增量真实利润区间(p10 至 p90)。",
-    "es": "Enviar sin saber el resultado sale caro. El simulador muestra el rango de ganancia real incremental (p10 a p90) antes del envío, con base en el historial de su casa."
-   },
-   "where": {
-    "pt-BR": "No assistente de campanha, no disparo BM e no editor de régua, clique em Simular lucro. Autoexcluídos e risco de dano ficam fora antes da conta.",
-    "en": "In the campaign wizard, the BM send and the journey editor, click Simulate profit. Self-excluded and harm-risk players are removed before the calculation.",
-    "zh-CN": "在活动向导、BM 发送和流程编辑器中点击「模拟利润」。自我排除和有伤害风险的会员在计算前先被剔除。",
-    "es": "En el asistente de campaña, en el envío por BM y en el editor de flujo, haga clic en Simular ganancia. Los autoexcluidos y el riesgo de daño quedan fuera antes del cálculo."
-   },
-   "narration": {
-    "pt-BR": "Enviar sem saber o resultado custa caro. O simulador mostra a faixa de lucro real incremental (p10 a p90) antes do disparo, com base no histórico da sua casa.",
-    "en": "Sending blind is expensive. The simulator shows the incremental real-profit range (p10 to p90) before sending, based on your house's own history.",
-    "zh-CN": "盲目发送代价高昂。模拟器基于您自己站点的历史,在发送前给出增量真实利润区间(p10 至 p90)。",
-    "es": "Enviar sin saber el resultado sale caro. El simulador muestra el rango de ganancia real incremental (p10 a p90) antes del envío, con base en el historial de su casa."
-   }
-  },
-  {
    "kind": "screen",
    "route": "/campaigns",
    "actions": [

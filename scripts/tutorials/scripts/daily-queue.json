@@ -5,27 +5,6 @@
    "kind": "title"
   },
   {
-   "kind": "why",
-   "text": {
-    "pt-BR": "A fila do dia diz à equipe quem contatar hoje, em ordem de dinheiro em jogo. Em vez de decidir na hora, cada atendente abre a fila e começa pelo topo.",
-    "en": "The daily queue tells your team whom to contact today, ordered by money at stake. Instead of deciding on the spot, each agent opens the queue and starts at the top.",
-    "zh-CN": "「今日待办」告诉团队今天该联系谁,并按涉及金额排序。客服无需临时判断,打开待办从最上面开始即可。",
-    "es": "La cola del día dice al equipo a quién contactar hoy, en orden de dinero en juego. En lugar de decidir sobre la marcha, cada agente abre la cola y empieza por arriba."
-   },
-   "where": {
-    "pt-BR": "Menu Fila do dia.",
-    "en": "Daily queue menu.",
-    "zh-CN": "菜单「今日待办」。",
-    "es": "Menú Cola del día."
-   },
-   "narration": {
-    "pt-BR": "A fila do dia diz à equipe quem contatar hoje, em ordem de dinheiro em jogo. Em vez de decidir na hora, cada atendente abre a fila e começa pelo topo.",
-    "en": "The daily queue tells your team whom to contact today, ordered by money at stake. Instead of deciding on the spot, each agent opens the queue and starts at the top.",
-    "zh-CN": "「今日待办」告诉团队今天该联系谁,并按涉及金额排序。客服无需临时判断,打开待办从最上面开始即可。",
-    "es": "La cola del día dice al equipo a quién contactar hoy, en orden de dinero en juego. En lugar de decidir sobre la marcha, cada agente abre la cola y empieza por arriba."
-   }
-  },
-  {
    "kind": "screen",
    "route": "/queue",
    "actions": [

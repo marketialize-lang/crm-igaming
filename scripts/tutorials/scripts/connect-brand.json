@@ -5,27 +5,6 @@
    "kind": "title"
   },
   {
-   "kind": "why",
-   "text": {
-    "pt-BR": "Sem a conexão, o CRM não recebe cadastros nem depósitos. A plataforma da casa envia eventos assinados para o seu servidor, e é isso que alimenta tudo o mais.",
-    "en": "Without the connection the CRM receives no registrations or deposits. Your brand's platform sends signed events to your server, and everything else is built on them.",
-    "zh-CN": "没有接入,CRM 就收不到注册和充值。站点平台把签名事件发送到您的服务器,其他一切功能都基于这些事件。",
-    "es": "Sin la conexión, el CRM no recibe registros ni depósitos. La plataforma de la casa envía eventos firmados a su servidor, y eso alimenta todo lo demás."
-   },
-   "where": {
-    "pt-BR": "Integrações (ou o assistente de primeira configuração) > Chaves de API > Nova chave.",
-    "en": "Integrations (or the first-setup assistant) > API keys > New key.",
-    "zh-CN": "「接口对接」(或首次配置向导)> API密钥 > 新建密钥。",
-    "es": "Integraciones (o el asistente de primera configuración) > Claves de API > Nueva clave."
-   },
-   "narration": {
-    "pt-BR": "Sem a conexão, o CRM não recebe cadastros nem depósitos. A plataforma da casa envia eventos assinados para o seu servidor, e é isso que alimenta tudo o mais.",
-    "en": "Without the connection the CRM receives no registrations or deposits. Your brand's platform sends signed events to your server, and everything else is built on them.",
-    "zh-CN": "没有接入,CRM 就收不到注册和充值。站点平台把签名事件发送到您的服务器,其他一切功能都基于这些事件。",
-    "es": "Sin la conexión, el CRM no recibe registros ni depósitos. La plataforma de la casa envía eventos firmados a su servidor, y eso alimenta todo lo demás."
-   }
-  },
-  {
    "kind": "screen",
    "route": "/integrations",
    "actions": [

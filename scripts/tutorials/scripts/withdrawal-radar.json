@@ -5,27 +5,6 @@
    "kind": "title"
   },
   {
-   "kind": "why",
-   "text": {
-    "pt-BR": "Saque que não sai porque o canal ficou sem saldo derruba a confiança do jogador e o redepósito. O radar prevê, por canal, quando o saldo vai chegar ao piso e quanto recarregar para aguentar o pior caso até a próxima janela.",
-    "en": "A withdrawal that stalls because the channel ran dry hurts player trust and redeposits. The radar forecasts, per channel, when the balance will reach its floor and how much to top up to survive the worst case until the next window.",
-    "zh-CN": "通道没钱导致提款卡住,会损害会员信任和再充值。雷达按通道预测余额何时到达警戒线,以及要充值多少才能扛住到下一窗口的最坏情况。",
-    "es": "Un retiro que no sale porque el canal quedó sin saldo destruye la confianza del jugador y el redepósito. El radar prevé, por canal, cuándo el saldo llegará al piso y cuánto recargar para soportar el peor caso hasta la próxima ventana."
-   },
-   "where": {
-    "pt-BR": "Cadastre os canais da casa (PIX, e-wallet, USDT…), informe o saldo e registre as recargas. O radar só avisa e sugere: nunca segura, atrasa nem reordena saques.",
-    "en": "Add the brand's channels (PIX, e-wallet, USDT…), enter the balance and log top-ups. The radar only warns and suggests: it never holds, delays or reorders withdrawals.",
-    "zh-CN": "添加站点的支付通道(PIX、电子钱包、USDT…),填写余额并登记充值。雷达只做提醒和建议:绝不扣留、延迟或调整提款顺序。",
-    "es": "Registre los canales de la casa (transferencia, e-wallet, USDT…), indique el saldo y registre las recargas. El radar solo avisa y sugiere: nunca retiene, retrasa ni reordena retiros."
-   },
-   "narration": {
-    "pt-BR": "Saque que não sai porque o canal ficou sem saldo derruba a confiança do jogador e o redepósito. O radar prevê, por canal, quando o saldo vai chegar ao piso e quanto recarregar para aguentar o pior caso até a próxima janela.",
-    "en": "A withdrawal that stalls because the channel ran dry hurts player trust and redeposits. The radar forecasts, per channel, when the balance will reach its floor and how much to top up to survive the worst case until the next window.",
-    "zh-CN": "通道没钱导致提款卡住,会损害会员信任和再充值。雷达按通道预测余额何时到达警戒线,以及要充值多少才能扛住到下一窗口的最坏情况。",
-    "es": "Un retiro que no sale porque el canal quedó sin saldo destruye la confianza del jugador y el redepósito. El radar prevé, por canal, cuándo el saldo llegará al piso y cuánto recargar para soportar el peor caso hasta la próxima ventana."
-   }
-  },
-  {
    "kind": "screen",
    "route": "/withdrawal-radar",
    "actions": [

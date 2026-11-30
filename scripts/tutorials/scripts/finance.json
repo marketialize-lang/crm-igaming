@@ -5,27 +5,6 @@
    "kind": "title"
   },
   {
-   "kind": "why",
-   "text": {
-    "pt-BR": "Mostra quanto a operação realmente ganha: receita de jogo, custos, despesas, contas a pagar e a receber e caixa, tudo com as categorias que VOCÊ define. É gestão gerencial; não substitui a contabilidade oficial.",
-    "en": "Shows what the operation really earns: gaming revenue, costs, expenses, payables, receivables and cash, using categories YOU define. Management accounting only; it does not replace official accounting.",
-    "zh-CN": "展示运营的真实盈利:游戏收入、成本、费用、应付应收与现金,科目由您自己定义。仅为管理性财务,不能替代正式会计。",
-    "es": "Muestra cuánto gana realmente la operación: ingresos de juego, costos, gastos, cuentas por pagar y por cobrar y caja, todo con las categorías que USTED define. Es gestión gerencial; no sustituye la contabilidad oficial."
-   },
-   "where": {
-    "pt-BR": "Confira as fontes automáticas em Configurações, cadastre contas financeiras, lance o que é manual e acompanhe o resultado na DRE e no fluxo de caixa.",
-    "en": "Check the automatic sources in Settings, register financial accounts, enter what is manual and follow results in the P&L and cash flow.",
-    "zh-CN": "先在设置中确认自动来源,登记资金账户,录入手工项目,并通过利润表和现金流跟踪结果。",
-    "es": "Revise las fuentes automáticas en Configuración, registre cuentas financieras, cargue lo manual y siga el resultado en el estado de resultados y en el flujo de caja."
-   },
-   "narration": {
-    "pt-BR": "Mostra quanto a operação realmente ganha: receita de jogo, custos, despesas, contas a pagar e a receber e caixa, tudo com as categorias que VOCÊ define. É gestão gerencial; não substitui a contabilidade oficial.",
-    "en": "Shows what the operation really earns: gaming revenue, costs, expenses, payables, receivables and cash, using categories YOU define. Management accounting only; it does not replace official accounting.",
-    "zh-CN": "展示运营的真实盈利:游戏收入、成本、费用、应付应收与现金,科目由您自己定义。仅为管理性财务,不能替代正式会计。",
-    "es": "Muestra cuánto gana realmente la operación: ingresos de juego, costos, gastos, cuentas por pagar y por cobrar y caja, todo con las categorías que USTED define. Es gestión gerencial; no sustituye la contabilidad oficial."
-   }
-  },
-  {
    "kind": "screen",
    "route": "/finance",
    "actions": [

@@ -5,27 +5,6 @@
    "kind": "title"
   },
   {
-   "kind": "why",
-   "text": {
-    "pt-BR": "E-mail, notificação no navegador e pop-up no site não têm custo por mensagem. Servem para o que não precisa de WhatsApp e como alternativa quando uma janela paga não vale a pena.",
-    "en": "Email, browser notifications and the on-site pop-up have no per-message cost. Use them for what does not need WhatsApp and as an alternative when a paid window is not worth it.",
-    "zh-CN": "邮件、浏览器通知和站内弹窗没有单条消息费用。适合不需要 WhatsApp 的场景,也可在付费窗口不划算时作为替代。",
-    "es": "El correo, la notificación en el navegador y el pop-up en el sitio no tienen costo por mensaje. Sirven para lo que no necesita WhatsApp y como alternativa cuando una ventana pagada no vale la pena."
-   },
-   "where": {
-    "pt-BR": "Menu Canais. Escolha a casa e configure cada canal.",
-    "en": "Channels menu. Pick the brand and set up each channel.",
-    "zh-CN": "菜单「渠道」。选择站点并配置各渠道。",
-    "es": "Menú Canales. Elija la casa y configure cada canal."
-   },
-   "narration": {
-    "pt-BR": "E-mail, notificação no navegador e pop-up no site não têm custo por mensagem. Servem para o que não precisa de WhatsApp e como alternativa quando uma janela paga não vale a pena.",
-    "en": "Email, browser notifications and the on-site pop-up have no per-message cost. Use them for what does not need WhatsApp and as an alternative when a paid window is not worth it.",
-    "zh-CN": "邮件、浏览器通知和站内弹窗没有单条消息费用。适合不需要 WhatsApp 的场景,也可在付费窗口不划算时作为替代。",
-    "es": "El correo, la notificación en el navegador y el pop-up en el sitio no tienen costo por mensaje. Sirven para lo que no necesita WhatsApp y como alternativa cuando una ventana pagada no vale la pena."
-   }
-  },
-  {
    "kind": "screen",
    "route": "/channels",
    "actions": [
