@@ -6,6 +6,8 @@ Formato: `- [ ] (gravidade) o que é · onde · por que importa · origem`
 
 ## Aberto
 
+- [ ] (baixa) Reavaliar referências de primeiro e segundo depósito quando houver coortes públicas com amostra e janela explícitas · `docs/pesquisa/REFERENCIAS-DIAGNOSTICO.md` · permite contextualizar as taxas por mercado · T21
+
 - [ ] (média) Recalcular o alerta "baleia esfriando" quando só o ranking muda, sem evento do jogador · `apps/api/src/money/money.service.ts` · hoje pode ficar sem alerta até outra mudança · REVISAO-2026-11-30
 - [ ] (média) Evitar consultas simultâneas do ranking de uma casa grande logo após o cache vencer · `apps/api/src/money/common.ts` · pico de conexões no banco · REVISAO-2026-11-30
 - [ ] (baixa) Confirmar com produto se a fila aceitar ouro/diamante e o alerta exigir o ranking é intencional · `daily-queue.service.ts` × `money.service.ts` · REVISAO-2026-11-30

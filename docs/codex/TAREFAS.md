@@ -264,4 +264,4 @@ Ao terminar cada uma, atualize a seção "Estado" no fim deste arquivo com: tare
 | T18 | | | |
 | T19 | | | |
 | T20 | | | |
-| T21 | | | |
+| T21 | codex/t21-diagnostico-ao-vivo → main | [PR](https://github.com/marketialize-lang/crm-igaming/compare/main...codex/t21-diagnostico-ao-vivo) | Contador ao vivo, revelação dos vazamentos, PNG e estimativas no WhatsApp |

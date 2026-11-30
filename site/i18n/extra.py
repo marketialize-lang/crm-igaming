@@ -105,3 +105,21 @@ EXTRA.update({
  "14 / Licença e segurança": ('14 / License and security', '14 / 授权与安全', '14 / Licencia y seguridad'),
  "15 / Perguntas": ('15 / Questions', '15 / 常见问题', '15 / Preguntas'),
 })
+
+EXTRA.update({
+ "Enquanto você está nesta página, sua casa deixou na mesa um valor estimado de": (
+     'While you have been on this page, your operation has left an estimated amount on the table:',
+     '自您打开此页面以来，您的站点错失的金额估算为',
+     'Desde que abrió esta página, su casa ha dejado sobre la mesa un importe estimado de'),
+ "Estimativa mensal ÷ 30 ÷ 24 ÷ 3.600 × segundos desde que a página abriu": (
+     'Monthly estimate ÷ 30 ÷ 24 ÷ 3,600 × seconds since the page opened',
+     '月度估算 ÷ 30 ÷ 24 ÷ 3,600 × 页面打开后的秒数',
+     'Estimación mensual ÷ 30 ÷ 24 ÷ 3.600 × segundos desde que abrió la página'),
+ "Baixar meu diagnóstico": ('Download my diagnosis', '下载我的诊断报告', 'Descargar mi diagnóstico'),
+})
+EXTRA.update({
+ "Referência ilustrativa na Europa: bônus de 12 a 15% do GGR (PwC/BGC, 2025)": (
+     'Illustrative European reference: bonuses at 12–15% of GGR (PwC/BGC, 2025)',
+     '欧洲示例参考：彩金占博彩总收入的 12% 至 15%（PwC/BGC，2025 年）',
+     'Referencia ilustrativa de Europa: bonos del 12 al 15% del GGR (PwC/BGC, 2025)'),
+})
