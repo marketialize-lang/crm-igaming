@@ -719,6 +719,35 @@
       }
     },
     {
+      "id": "ai-supervisor",
+      "icon": "Bot",
+      "routes": ["/settings/ai/supervisor", "/settings/pocket"],
+      "title": {
+        "pt-BR": "Supervisor de agentes",
+        "en": "Agent supervisor",
+        "zh-CN": "智能体总管",
+        "es": "Supervisor de agentes"
+      },
+      "summary": {
+        "pt-BR": "Acompanhe limites, consumo, falhas e pausa geral; veja o resumo no Chefe no bolso.",
+        "en": "Monitor caps, usage, failures and the global pause; see the summary in Pocket Boss.",
+        "zh-CN": "查看用量上限、消耗、失败和全局暂停，并在 Chefe no bolso 中查看摘要。",
+        "es": "Revise límites, consumo, fallos y pausa general; consulte el resumen en Chefe no bolso."
+      },
+      "video": {
+        "pt-BR": "/tutorials/ai-supervisor/pt-BR.mp4",
+        "en": "/tutorials/ai-supervisor/en.mp4",
+        "zh-CN": "/tutorials/ai-supervisor/zh-CN.mp4",
+        "es": "/tutorials/ai-supervisor/es.mp4"
+      },
+      "captions": {
+        "pt-BR": "/tutorials/ai-supervisor/pt-BR.vtt",
+        "en": "/tutorials/ai-supervisor/en.vtt",
+        "zh-CN": "/tutorials/ai-supervisor/zh-CN.vtt",
+        "es": "/tutorials/ai-supervisor/es.vtt"
+      }
+    },
+    {
       "id": "ai-attendant-copilot",
       "icon": "Bot",
       "routes": [
