@@ -16,3 +16,4 @@ scripts/qa/out/
 
 # backups automaticos do infra/update.sh (contem dados: nunca versionar)
 backups/
+__pycache__/

@@ -2,6 +2,8 @@
 
 > Emitidas por Claude (coordenação do projeto) em 30/11/2026.
 > Repositório: `marketialize-lang/crm-igaming` (privado). Branch base: `main`.
+> **Atualização 30/11 10:55:** T1, T2, T4 e T5 foram feitas por Claude. Resta para o Codex a **T3** (revisão independente).
+
 > Como pedir ao Codex: "Leia `TAREFAS-CODEX.md` e execute a tarefa T1" (uma tarefa por vez, ou T1, T2 e T3 em paralelo).
 
 ## Regras para todas as tarefas
@@ -91,8 +93,8 @@ Ao terminar cada uma, atualize a seção "Estado" no fim deste arquivo com: tare
 
 | Tarefa | Branch | PR | Resumo |
 |---|---|---|---|
-| T1 | | | |
-| T2 | | | |
+| T1 | wip/fase-1 → main | b96de4a (feito por Claude) | CI verde: typecheck, testes com Postgres, i18n e build |
+| T2 | wip/fase-1 → main | b96de4a (feito por Claude) | Contrato em espanhol + sync-docs com es |
 | T3 | | | |
-| T4 | | | |
-| T5 | | | |
+| T4 | — | (feito por Claude) | Varredura sem pendências: semelhanças pt/es são palavras iguais; divergências de variáveis são plurais ICU válidos |
+| T5 | wip/fase-1 → main | 71f8545 (feito por Claude) | Loops pausados fora da tela (299→59 quadros/s), fonte sem bloqueio, rodapé acessível. Pendente: contraste do laranja da marca (decisão de design) e hreflang absoluto (falta o domínio) |
