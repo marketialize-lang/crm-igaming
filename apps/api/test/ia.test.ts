@@ -6,6 +6,7 @@
 process.env.AI_ALLOW_PRIVATE_HOSTS = "1";
 import { after, before, describe, test } from "node:test";
 import assert from "node:assert/strict";
+import sharp from "sharp";
 import { createServer, type Server } from "node:http";
 import { setup, login, api, sendEvents, ago, uid, ownerQuery, type TestCtx } from "./helpers.js";
 import { rgViolations, redactPii } from "../src/ai/rg-guard.js";
@@ -41,7 +42,8 @@ before(async () => {
       if (typeof next === "object") { res.writeHead(next.status, { "content-type": "application/json" }); return res.end(JSON.stringify({ error: { message: "chave invalida" } })); }
       const text = next ?? "{}";
       res.writeHead(200, { "content-type": "application/json" });
-      if (req.url?.includes("/v1/messages")) res.end(JSON.stringify({ content: [{ type: "text", text }], usage: { input_tokens: 1000, output_tokens: 200 } }));
+      if (req.url?.endsWith("/images/generations")) res.end(text);
+      else if (req.url?.includes("/v1/messages")) res.end(JSON.stringify({ content: [{ type: "text", text }], usage: { input_tokens: 1000, output_tokens: 200 } }));
       else res.end(JSON.stringify({ choices: [{ message: { content: text } }], usage: { prompt_tokens: 500, completion_tokens: 100 } }));
     });
   });
@@ -556,5 +558,79 @@ describe("analistas e documentação da configuração", () => {
     assert.equal(result.body.source.href, "/docs/event-contract.pt-BR.md");
     assert.equal(typeof result.body.facts.eventsReceived, "number");
     assert.match(seen.at(-1)!.raw, /event_id/);
+  });
+});
+
+describe("campanhas, imagens e tarefas operacionais", () => {
+  async function workflow(kind: string, tool: string, channels: string[] = ["panel"]) {
+    const newAgent = await post("/ai/agents", {
+      name: kind, kind, model: kind === "image" ? "image-test" : null, instructions: "", tools: [tool], channels,
+      languages: ["pt-BR"], autonomy: "aprovar", dailyTokens: 150_000, monthlyTokens: 500_000, enabled: true, brandIds: [brand.id],
+    });
+    assert.equal(newAgent.status, 201, JSON.stringify(newAgent.body));
+    return newAgent.body.id;
+  }
+  const scope = () => ({ brandId: brand.id, language: "pt-BR" });
+
+  test("rascunho exige aprovação e correspondência de variante e canal", async () => {
+    const id = await workflow("campaign", "campaigns", ["email"]);
+    const path = `/ai/agents/${id}/campaign-draft`;
+    const invalid = await post(path, { ...scope(), channel: "email", goal: "Recupere suas perdas", languages: ["pt-BR"] });
+    assert.equal(invalid.status, 422);
+    script = [reply({ variants: { "pt-BR": { subject: "Atualização", text: "Veja as novidades na sua conta." } } })];
+    const draft = await post(path, { ...scope(), channel: "email", goal: "Explique as novidades da conta", languages: ["pt-BR"] });
+    assert.equal(draft.status, 201, JSON.stringify(draft.body));
+    const createPath = `/brands/${brand.id}/campaigns`;
+    const details = { name: "Atualização", message: { body: { "pt-BR": "Veja as novidades na sua conta." }, subject: { "pt-BR": "Atualização" }, channels: ["email"], aiDraftId: draft.body.id } };
+    assert.equal((await post(createPath, details)).body.error.code, "ai_draft_approval_required");
+    const decide = `/ai/campaign-drafts/${draft.body.id}/decision`;
+    assert.equal((await post(decide, { approve: true }, agent)).status, 403);
+    assert.equal((await post(decide, { approve: true })).status, 200);
+    assert.equal((await post(decide, { approve: true })).status, 409);
+    assert.equal((await post(createPath, { ...details, message: { ...details.message, channels: ["popup"] } })).status, 409);
+    assert.equal((await post(createPath, { ...details, message: { ...details.message, body: { "pt-BR": "Texto alterado." } } })).status, 409);
+    assert.equal((await post(createPath, details)).status, 201);
+  });
+
+  test("imagem passa por revisão, mantém proporção e fica isolada por tenant", async () => {
+    await putSettings({ provider: "openai_compat", model: "vision-test" });
+    const id = await workflow("image", "media");
+    const path = `/ai/agents/${id}/images`;
+    const input = { ...scope(), ratio: "9:16", purpose: "popup", prompt: "Fundo abstrato azul" };
+    const png = await sharp({ create: { width: 120, height: 180, channels: 3, background: "#123456" } }).png().toBuffer();
+    const base = reply({ data: [{ b64_json: png.toString("base64") }], usage: { input_tokens: 32, output_tokens: 512 } });
+    script = [base, reply({ allowed: false })];
+    assert.equal((await post(path, input)).status, 422);
+    assert.deepEqual((await api(ctx.url, owner, `/ai/media?brandId=${brand.id}`)).body, []);
+    script = [base, reply({ allowed: true })];
+    const result = await post(path, input);
+    assert.equal(result.status, 201, JSON.stringify(result.body));
+    assert.equal(result.body.ratio, "9:16");
+    const [stored] = await q(`select png from ai_media_assets where id = $1`, [result.body.id]);
+    const metadata = await sharp(stored.png).metadata();
+    assert.deepEqual([metadata.width, metadata.height], [540, 960]);
+    const [meter] = await q(`select sum(output_tokens)::int as n from ai_usage where fn = 'image_generation' and agent_id = $1`, [id]);
+    assert.equal(meter.n, 1024);
+    const b = ctx.b.users.find((u) => u.role === "owner")!;
+    const other = await login(ctx.url, b.email, b.password);
+    assert.equal((await api(ctx.url, other, `/ai/media/${result.body.id}`)).status, 404);
+    await putSettings();
+  });
+
+  test("operação cria tarefa idempotente a partir de atraso observado", async () => {
+    const id = await workflow("operation", "operations");
+    const [player] = await q(`select id from players where brand_id = $1 limit 1`, [brand.id]);
+    const [{ id: userId }] = await q(`select id from users where role = 'owner' limit 1`);
+    const day = new Date().toISOString().slice(0, 10);
+    await q(`insert into queue_items (tenant_id, brand_id, player_id, user_id, day, section, reason_code, value_base, created_at)
+      values ($1, $2, $3, $4, $5, 2, 'atrasado', 0, now()) on conflict do nothing`, [ctx.a.tenantId, brand.id, player.id, userId, day]);
+    script = [reply({ summary: "Revise a fila." }), reply({ summary: "Revise a fila novamente." })];
+    const path = `/ai/agents/${id}/operations-review`;
+    const first = await post(path, scope());
+    assert.equal(first.status, 200, JSON.stringify(first.body));
+    const second = await post(path, scope());
+    assert.equal(second.status, 200);
+    assert.equal(first.body.tasks.find((item: any) => item.kind === "queue")?.id, second.body.tasks.find((item: any) => item.kind === "queue")?.id);
+    assert.ok(first.body.tasks.some((item: any) => item.kind === "queue" && item.status === "pending"));
   });
 });

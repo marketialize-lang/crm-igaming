@@ -51,6 +51,8 @@ const messageSchema = z.object({
   bonusId: z.string().uuid().nullable().optional(),
   linkUrl: z.string().url().max(2000).nullable().optional(),
   templateId: z.string().uuid().nullable().optional(),
+  aiDraftId: z.string().uuid().nullable().optional(),
+  aiMediaId: z.string().uuid().nullable().optional(),
   ...multiChannelFields,
   channelBody: channelBodySchema,
 }).superRefine(refineChannels);
@@ -140,6 +142,30 @@ export class CampaignsService {
     if (m.emailTemplateId) await this.channels.assertTemplate(tx, brandId, m.emailTemplateId);
   }
 
+  private async assertAiContent(tx: Tx, brandId: string, message: Record<string, any>, hasBm: boolean) {
+    if (message.aiDraftId) {
+      const draft = await one(tx, sql`
+        select channel, variants from ai_campaign_drafts
+        where id = ${message.aiDraftId} and brand_id = ${brandId} and status = 'approved'`);
+      if (!draft || hasBm || message.templateId || message.emailTemplateId || message.channelBody
+        || message.channels?.length !== 1 || message.channels[0] !== draft.channel) {
+        throw new ApiException(409, "ai_draft_approval_required", "selecione o rascunho de IA aprovado e o canal correspondente");
+      }
+      const variants = Object.entries(draft.variants as Record<string, { text: string; subject?: string }>);
+      const expected = Object.fromEntries(variants.map(([locale, data]) => [locale, data.text]));
+      const subjects = Object.fromEntries(variants.filter(([, data]) => data.subject).map(([locale, data]) => [locale, data.subject]));
+      const same = (a: Record<string, unknown>, b: Record<string, unknown>) =>
+        Object.keys(a).length === Object.keys(b).length && Object.entries(a).every(([key, value]) => b[key] === value);
+      if (!same(expected, message.body ?? {}) || !same(subjects, message.subject ?? {})) {
+        throw new ApiException(409, "ai_draft_approval_required", "as variantes precisam corresponder ao conteúdo aprovado");
+      }
+    }
+    if (message.aiMediaId && (!message.channels?.some((channel: string) => channel === "email" || channel === "popup")
+      || !await one(tx, sql`select id from ai_media_assets where id = ${message.aiMediaId} and brand_id = ${brandId}`))) {
+      throw badRequest("selecione uma imagem aprovada desta casa e o canal e-mail ou pop-up");
+    }
+  }
+
   private async assertRefs(tx: Tx, brandId: string, m: z.infer<typeof messageSchema>) {
     if (m.bonusId && !(await one(tx, sql`select 1 from bonus_catalog where id = ${m.bonusId} and brand_id = ${brandId} and active`))) throw badRequest("bonus invalido ou inativo");
     if (m.templateId && !(await one(tx, sql`select 1 from message_templates where id = ${m.templateId} and brand_id = ${brandId} and active`))) throw badRequest("modelo invalido");
@@ -164,6 +190,7 @@ export class CampaignsService {
       const message = refs ? { ...b.message, body: refs.body, templateId: null } : (b.message as z.infer<typeof messageSchema>);
       if (!refs) await this.assertRefs(tx, brandId, message as z.infer<typeof messageSchema>);
       await this.assertChannels(tx, brandId, message, !!refs);
+      await this.assertAiContent(tx, brandId, message, !!refs);
       const r = await one(tx, sql`
         insert into campaigns (tenant_id, brand_id, name, status, filters, message, control_pct, scheduled_for, created_by, bm_id, bm_account_ids, bm_template_id, max_per_second, smart)
         values (${user.tenantId}, ${brandId}, ${b.name}, 'rascunho', ${JSON.stringify(b.filters)}::jsonb, ${JSON.stringify(message)}::jsonb,
@@ -185,6 +212,8 @@ export class CampaignsService {
       if (!refs && b.message) await this.assertRefs(tx, c.brand_id, b.message as z.infer<typeof messageSchema>);
       const message = refs ? { ...(c.message ?? {}), ...(b.message ?? {}), body: refs.body, templateId: null } : (b.message ?? c.message);
       await this.assertChannels(tx, c.brand_id, message, !!refs);
+      if (c.message?.aiDraftId && !message.aiDraftId) throw badRequest("a campanha vinculada deve manter seu rascunho de IA aprovado");
+      await this.assertAiContent(tx, c.brand_id, message, !!refs);
       // Mudou publico, modelo, numeros ou ritmo: a estimativa de custo antiga deixa de valer.
       const r = await one(tx, sql`
         update campaigns set name = ${b.name ?? c.name}, filters = ${JSON.stringify(b.filters ?? c.filters)}::jsonb,
@@ -222,6 +251,7 @@ export class CampaignsService {
     const c = await this.db.withTenant(user.tenantId, async (tx) => {
       const c = await this.load(tx, user, id);
       if (c.status !== "rascunho" && c.status !== "agendada") throw badRequest("campanha ja enviada ou cancelada");
+      await this.assertAiContent(tx, c.brand_id, c.message, !!c.bm_id);
       if (this.smsPaid(c.message)) {
         const sm = c.estimate?.sms;
         if (!sm || !c.estimated_at) throw new ApiException(409, "estimate_required", "calcule a estimativa de custo (inclui SMS) antes de disparar (POST campaigns/:id/estimate)");
@@ -298,7 +328,7 @@ export class CampaignsService {
             ? await this.channels.queueMulti(tx, {
                 tenantId: user.tenantId, brandId: c!.brand_id, settings, playerId: p.id, channels: msg.channels, freeOnly: msg.freeOnly,
                 body: (bm ? msg.channelBody : msg.channelBody ?? msg.body) ?? {}, subject: msg.subject, emailTemplateId: msg.emailTemplateId ?? null,
-                bonusId, linkUrl: msg.linkUrl ?? null, sourceType: "campaign", sourceId: id, campaignId: id,
+                bonusId, linkUrl: msg.linkUrl ?? null, sourceType: "campaign", sourceId: id, campaignId: id, aiMediaId: msg.aiMediaId ?? null,
                 category: bm ? bm.category : "marketing", deferrable: true, now, wa,
               })
             : await this.outbound.queueMessage(tx, {

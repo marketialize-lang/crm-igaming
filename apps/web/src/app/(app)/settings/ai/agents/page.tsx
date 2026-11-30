@@ -8,7 +8,7 @@ import { AI_LOCALES, useAiError } from "@/components/ai";
 import { useApp } from "@/components/providers";
 import { Field, QueryError } from "@/components/p2";
 import { PageTitle, Skeleton } from "@/components/ui";
-import { AGENT_TOOLS, aiAgentsApi, aiApi, type CustomAgent, type CustomAgentInput, type KnowledgeEntry, type KnowledgeInput } from "@/lib/data";
+import { AGENT_TOOLS, aiAgentsApi, aiApi, type CampaignAiChannel, type CustomAgent, type CustomAgentInput, type KnowledgeEntry, type KnowledgeInput } from "@/lib/data";
 
 export default function AgentsPage() {
   const t = useTranslations("ai.agents");
@@ -74,7 +74,7 @@ function AgentEditor({ agent, onSaved }: { agent: CustomAgent | null; onSaved: (
         <Field label={t("kind")}>
           <select className="input" value={form.kind} onChange={(e) => {
             const kind = e.target.value as CustomAgentInput["kind"];
-            edit({ kind, tools: AGENT_TOOLS[kind], channels: [kind === "copilot" || kind === "support" ? "whatsapp" : "panel"] });
+            edit({ kind, tools: AGENT_TOOLS[kind], channels: [kind === "copilot" || kind === "support" || kind === "campaign" ? "whatsapp" : "panel"] });
           }}>
             {(Object.keys(AGENT_TOOLS) as CustomAgentInput["kind"][]).map((kind) => <option key={kind} value={kind}>{t(kind)}</option>)}
           </select>
@@ -93,7 +93,19 @@ function AgentEditor({ agent, onSaved }: { agent: CustomAgent | null; onSaved: (
       </div>
       <Field label={t("instructions")}><textarea className="input min-h-20" value={form.instructions} maxLength={2000} onChange={(e) => edit({ instructions: e.target.value })} /></Field>
       <p className="text-sm text-muted">{t("tools")} · {form.tools.map((tool) => t(tool)).join(" · ")}</p>
-      <p className="text-sm text-muted">{t("channels")} · {form.channels[0] === "panel" ? t("panel") : "WhatsApp"}</p>
+      {form.kind === "campaign" ? (
+        <fieldset className="flex flex-wrap gap-3">
+          <legend className="label">{t("channels")}</legend>
+          {(["whatsapp", "email", "webpush", "popup"] as CampaignAiChannel[]).map((channel) => (
+            <label key={channel} className="flex gap-1 text-sm">
+              <input type="checkbox" checked={form.channels.includes(channel)} onChange={(e) => edit({
+                channels: e.target.checked ? [...form.channels, channel] : form.channels.filter((item) => item !== channel),
+              })} />
+              {channel === "whatsapp" ? "WhatsApp" : channel === "webpush" ? "Web Push" : channel === "popup" ? "Pop-up" : "E-mail"}
+            </label>
+          ))}
+        </fieldset>
+      ) : <p className="text-sm text-muted">{t("channels")} · {form.channels[0] === "panel" ? t("panel") : "WhatsApp"}</p>}
       <fieldset className="flex flex-wrap gap-3">
         <legend className="label">{t("languages")}</legend>
         {AI_LOCALES.map((language) => (
@@ -113,7 +125,7 @@ function AgentEditor({ agent, onSaved }: { agent: CustomAgent | null; onSaved: (
         ))}
       </fieldset>
       <label className="flex gap-2 text-sm"><input type="checkbox" checked={form.enabled} onChange={(e) => edit({ enabled: e.target.checked })} />{t("enabled")}</label>
-      <button type="submit" className="btn-primary" disabled={readOnly || save.isPending || !form.brandIds.length || !form.languages.length}>{t("save")}</button>
+      <button type="submit" className="btn-primary" disabled={readOnly || save.isPending || !form.brandIds.length || !form.languages.length || !form.channels.length}>{t("save")}</button>
       {save.error && <p role="alert" className="text-sm text-red-300">{error(save.error)}</p>}
       {history.data && (
         <details data-tour="ai-agent-history">

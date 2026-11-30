@@ -51,3 +51,11 @@ O provedor recebe trechos recentes com remoção de identificadores reconhecidos
 ## Análises com fontes
 
 O analista do dono compara depósitos confirmados em dois períodos completos de mesma duração, no fuso da casa. O analista de influenciadores usa os indicadores e o extrato do mês na ficha do parceiro, incluindo estado da comissão, integridade do extrato e ajustes quando registrados. O assistente de configuração vincula a resposta ao guia, ao contrato de eventos ou à documentação de canais da versão instalada. Esses fluxos retornam sugestões para revisão e registram o consumo por agente e casa.
+
+## Campanhas, imagens e operação
+
+O editor de campanha gera variantes por canal e idioma usando o agente habilitado para a casa. Revise e aprove o rascunho que deseja vincular. O CRM exige as variantes e o canal aprovados ao criar, editar ou disparar a campanha. A fila normal de mensagens continua aplicando as regras de consentimento, disponibilidade de canal, jogo responsável e grupo de controle.
+
+Em **Biblioteca de imagens**, o dono configura cores e pode carregar um logotipo PNG. A geração usa o modelo do agente em um provedor compatível com a API de imagens da OpenAI. A revisão usa o modelo de chat configurado na mesma chave, com suporte multimodal. A saída passa por revisão antes de entrar na biblioteca. O consumo de geração e revisão entra no saldo. Se o provedor omitir o uso da imagem, o CRM estima a parte visual a partir das dimensões, usando um token estimado por 1.024 pixels. A biblioteca permite baixar PNG para bônus, campanhas, pop-ups e posts. No editor de campanha, o vínculo direto funciona para e-mail e pop-up. A casa precisa atualizar o SDK do site para exibir a imagem no pop-up.
+
+Na **Fila do dia**, o agente de operação revisa, sob demanda, os itens abertos, os depósitos e saques em espera há mais de uma hora e os eventos pendentes ou com falha há mais de quinze minutos. Em aprovação humana, a revisão cria uma tarefa por condição observada, casa e dia UTC. A tarefa registra a contagem e aguarda conferência. Nenhum fluxo do agente executa pagamentos.

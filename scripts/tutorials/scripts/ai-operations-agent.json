@@ -1,0 +1,108 @@
+{
+ "id": "ai-operations-agent",
+ "scenes": [
+  {
+   "kind": "title"
+  },
+  {
+   "kind": "why",
+   "text": {
+    "pt-BR": "Verifique filas, transações pendentes e atrasos de integração.",
+    "en": "Check queues, pending transactions and integration delays.",
+    "zh-CN": "检查队列、待处理交易与集成延迟。",
+    "es": "Revise colas, transacciones pendientes y retrasos de integración."
+   },
+   "where": {
+    "pt-BR": "Verifique filas, transações pendentes e atrasos de integração.",
+    "en": "Check queues, pending transactions and integration delays.",
+    "zh-CN": "检查队列、待处理交易与集成延迟。",
+    "es": "Revise colas, transacciones pendientes y retrasos de integración."
+   },
+   "narration": {
+    "pt-BR": "Verifique filas, transações pendentes e atrasos de integração.",
+    "en": "Check queues, pending transactions and integration delays.",
+    "zh-CN": "检查队列、待处理交易与集成延迟。",
+    "es": "Revise colas, transacciones pendientes y retrasos de integración."
+   }
+  },
+  {
+   "kind": "screen",
+   "route": "/settings/ai/agents",
+   "actions": [
+    {
+     "wait": 800
+    }
+   ],
+   "highlight": "[data-tour=ai-agent-editor]",
+   "narration": {
+    "pt-BR": "Ative um agente de operação para a casa de teste. Selecione Aprovação humana para registrar tarefas de revisão interna.",
+    "en": "Enable an operations agent for the demo operation. Select Human approval to log internal review tasks.",
+    "zh-CN": "为测试站点启用运营智能体。选择人工批准以记录内部审核任务。",
+    "es": "Active un agente de operaciones para la casa de prueba. Seleccione Aprobación humana para registrar tareas de revisión interna."
+   }
+  },
+  {
+   "kind": "screen",
+   "route": "/queue",
+   "actions": [
+    {
+     "wait": 800
+    }
+   ],
+   "highlight": "[data-tour=ai-operations]",
+   "narration": {
+    "pt-BR": "Na Fila do dia, selecione a casa e revise a operação. Mostre uma pendência fictícia e a tarefa registrada. O agente apenas encaminha a revisão e não movimenta dinheiro.",
+    "en": "In the daily queue, select the operation and run the review. Show a fictional pending issue and the resulting task. The agent routes issues for review and does not move money.",
+    "zh-CN": "在每日队列选择站点并运行检查。展示虚构待办事项与相应任务。智能体只安排审核，不会划转资金。",
+    "es": "En la cola diaria, seleccione la casa y revise la operación. Muestre una incidencia ficticia y la tarea registrada. El agente deriva la revisión y no mueve dinero."
+   }
+  },
+  {
+   "kind": "screen",
+   "route": "/settings/ai",
+   "actions": [
+    {
+     "wait": 800
+    }
+   ],
+   "highlight": "[data-tour=ai-token-account]",
+   "narration": {
+    "pt-BR": "Veja o consumo em Configurações > IA depois da demonstração. Se o saldo acabar, use Recarregar tokens para falar com o suporte.",
+    "en": "Check usage in Settings > AI after the demo. If you run out, use Top up tokens to contact support.",
+    "zh-CN": "演示后在设置 > AI 中查看用量。余额耗尽时，点击充值令牌联系支持。",
+    "es": "Revise el consumo en Configuración > IA después de la demostración. Si se agota el saldo, use Recargar tokens para contactar con soporte."
+   }
+  },
+  {
+   "kind": "steps",
+   "bullets": {
+    "pt-BR": [
+     "Ative um agente de operação para a casa de teste. Selecione Aprovação humana para registrar tarefas de revisão interna.",
+     "Na Fila do dia, selecione a casa e revise a operação. Mostre uma pendência fictícia e a tarefa registrada. O agente apenas encaminha a revisão e não movimenta dinheiro.",
+     "Veja o consumo em Configurações > IA depois da demonstração. Se o saldo acabar, use Recarregar tokens para falar com o suporte."
+    ],
+    "en": [
+     "Enable an operations agent for the demo operation. Select Human approval to log internal review tasks.",
+     "In the daily queue, select the operation and run the review. Show a fictional pending issue and the resulting task. The agent routes issues for review and does not move money.",
+     "Check usage in Settings > AI after the demo. If you run out, use Top up tokens to contact support."
+    ],
+    "zh-CN": [
+     "为测试站点启用运营智能体。选择人工批准以记录内部审核任务。",
+     "在每日队列选择站点并运行检查。展示虚构待办事项与相应任务。智能体只安排审核，不会划转资金。",
+     "演示后在设置 > AI 中查看用量。余额耗尽时，点击充值令牌联系支持。"
+    ],
+    "es": [
+     "Active un agente de operaciones para la casa de prueba. Seleccione Aprobación humana para registrar tareas de revisión interna.",
+     "En la cola diaria, seleccione la casa y revise la operación. Muestre una incidencia ficticia y la tarea registrada. El agente deriva la revisión y no mueve dinero.",
+     "Revise el consumo en Configuración > IA después de la demostración. Si se agota el saldo, use Recargar tokens para contactar con soporte."
+    ]
+   },
+   "narration": {
+    "pt-BR": "Veja o consumo em Configurações > IA depois da demonstração. Se o saldo acabar, use Recarregar tokens para falar com o suporte.",
+    "en": "Check usage in Settings > AI after the demo. If you run out, use Top up tokens to contact support.",
+    "zh-CN": "演示后在设置 > AI 中查看用量。余额耗尽时，点击充值令牌联系支持。",
+    "es": "Revise el consumo en Configuración > IA después de la demostración. Si se agota el saldo, use Recargar tokens para contactar con soporte."
+   }
+  }
+ ]
+}

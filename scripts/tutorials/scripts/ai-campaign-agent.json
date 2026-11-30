@@ -1,0 +1,108 @@
+{
+ "id": "ai-campaign-agent",
+ "scenes": [
+  {
+   "kind": "title"
+  },
+  {
+   "kind": "why",
+   "text": {
+    "pt-BR": "Gere e aprove textos por canal e idioma.",
+    "en": "Generate and approve copy by channel and language.",
+    "zh-CN": "按渠道和语言生成并批准文案。",
+    "es": "Genere y apruebe textos por canal e idioma."
+   },
+   "where": {
+    "pt-BR": "Gere e aprove textos por canal e idioma.",
+    "en": "Generate and approve copy by channel and language.",
+    "zh-CN": "按渠道和语言生成并批准文案。",
+    "es": "Genere y apruebe textos por canal e idioma."
+   },
+   "narration": {
+    "pt-BR": "Gere e aprove textos por canal e idioma.",
+    "en": "Generate and approve copy by channel and language.",
+    "zh-CN": "按渠道和语言生成并批准文案。",
+    "es": "Genere y apruebe textos por canal e idioma."
+   }
+  },
+  {
+   "kind": "screen",
+   "route": "/settings/ai/agents",
+   "actions": [
+    {
+     "wait": 800
+    }
+   ],
+   "highlight": "[data-tour=ai-agent-editor]",
+   "narration": {
+    "pt-BR": "Com permissão de configurações, ative o agente para a casa de teste e selecione os canais e idiomas.",
+    "en": "With settings permission, enable the agent for the demo operation and select channels and languages.",
+    "zh-CN": "使用有设置权限的账户为测试站点启用智能体，选择渠道和语言。",
+    "es": "Con permiso de configuración, active el agente para la casa de prueba y seleccione canales e idiomas."
+   }
+  },
+  {
+   "kind": "screen",
+   "route": "/campaigns",
+   "actions": [
+    {
+     "wait": 800
+    }
+   ],
+   "highlight": "[data-tour=ai-campaign-composer]",
+   "narration": {
+    "pt-BR": "Abra uma campanha fictícia, selecione e-mail e descreva a mensagem. Mostre as variantes e aprove a versão. O envio continua sujeito às regras do canal e consentimento.",
+    "en": "Open a fictional campaign, select email and describe the message. Show the variants and approve that version. Sending follows channel and consent rules.",
+    "zh-CN": "打开虚构营销活动，选择邮件并描述消息。展示各语言文案并批准版本。发送仍须遵守渠道和同意规则。",
+    "es": "Abra una campaña ficticia, seleccione correo y describa el mensaje. Muestre las variantes y apruebe la versión. El envío sigue las reglas de canal y consentimiento."
+   }
+  },
+  {
+   "kind": "screen",
+   "route": "/settings/ai",
+   "actions": [
+    {
+     "wait": 800
+    }
+   ],
+   "highlight": "[data-tour=ai-token-account]",
+   "narration": {
+    "pt-BR": "Veja o consumo em Configurações > IA depois da demonstração. Se o saldo acabar, use Recarregar tokens para falar com o suporte.",
+    "en": "Check usage in Settings > AI after the demo. If you run out, use Top up tokens to contact support.",
+    "zh-CN": "演示后在设置 > AI 中查看用量。余额耗尽时，点击充值令牌联系支持。",
+    "es": "Revise el consumo en Configuración > IA después de la demostración. Si se agota el saldo, use Recargar tokens para contactar con soporte."
+   }
+  },
+  {
+   "kind": "steps",
+   "bullets": {
+    "pt-BR": [
+     "Com permissão de configurações, ative o agente para a casa de teste e selecione os canais e idiomas.",
+     "Abra uma campanha fictícia, selecione e-mail e descreva a mensagem. Mostre as variantes e aprove a versão. O envio continua sujeito às regras do canal e consentimento.",
+     "Veja o consumo em Configurações > IA depois da demonstração. Se o saldo acabar, use Recarregar tokens para falar com o suporte."
+    ],
+    "en": [
+     "With settings permission, enable the agent for the demo operation and select channels and languages.",
+     "Open a fictional campaign, select email and describe the message. Show the variants and approve that version. Sending follows channel and consent rules.",
+     "Check usage in Settings > AI after the demo. If you run out, use Top up tokens to contact support."
+    ],
+    "zh-CN": [
+     "使用有设置权限的账户为测试站点启用智能体，选择渠道和语言。",
+     "打开虚构营销活动，选择邮件并描述消息。展示各语言文案并批准版本。发送仍须遵守渠道和同意规则。",
+     "演示后在设置 > AI 中查看用量。余额耗尽时，点击充值令牌联系支持。"
+    ],
+    "es": [
+     "Con permiso de configuración, active el agente para la casa de prueba y seleccione canales e idiomas.",
+     "Abra una campaña ficticia, seleccione correo y describa el mensaje. Muestre las variantes y apruebe la versión. El envío sigue las reglas de canal y consentimiento.",
+     "Revise el consumo en Configuración > IA después de la demostración. Si se agota el saldo, use Recargar tokens para contactar con soporte."
+    ]
+   },
+   "narration": {
+    "pt-BR": "Veja o consumo em Configurações > IA depois da demonstração. Se o saldo acabar, use Recarregar tokens para falar com o suporte.",
+    "en": "Check usage in Settings > AI after the demo. If you run out, use Top up tokens to contact support.",
+    "zh-CN": "演示后在设置 > AI 中查看用量。余额耗尽时，点击充值令牌联系支持。",
+    "es": "Revise el consumo en Configuración > IA después de la demostración. Si se agota el saldo, use Recargar tokens para contactar con soporte."
+   }
+  }
+ ]
+}

@@ -6,6 +6,8 @@ Formato: `- [ ] (gravidade) o que é · onde · por que importa · origem`
 
 ## Aberto
 
+- [ ] (baixa) Integrar imagens da biblioteca ao cabeçalho de mídia dos modelos WhatsApp/BM · `apps/api/src/automation/bm-campaigns.service.ts` · o canal exige mídia aprovada pelo provedor e a seleção direta já funciona para e-mail e pop-up · T17
+
 - [ ] (baixa) Traduzir o guia de canais gratuitos para espanhol · `docs/CANAIS-GRATIS.md` · o assistente responde em espanhol e cita o guia em português até existir tradução versionada · T16
 
 - [ ] (média) Ampliar a detecção de dados pessoais em texto livre antes da análise de conversas · `apps/api/src/ai/rg-guard.ts` · endereços e nomes de terceiros digitados na conversa podem escapar dos filtros atuais · T15

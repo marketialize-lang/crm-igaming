@@ -1560,6 +1560,156 @@ export const GUIDES: Record<string, Record<GuideLocale, Guide>> = {
       ]
     }
   },
+  "ai-campaign-agent": {
+    "pt-BR": {
+      "why": "Gere e aprove textos por canal e idioma.",
+      "how": "Gere e aprove textos por canal e idioma.",
+      "steps": [
+        "Com permissão de configurações, ative o agente para a casa de teste e selecione os canais e idiomas.",
+        "Abra uma campanha fictícia, selecione e-mail e descreva a mensagem. Mostre as variantes e aprove a versão. O envio continua sujeito às regras do canal e consentimento.",
+        "Veja o consumo em Configurações > IA depois da demonstração. Se o saldo acabar, use Recarregar tokens para falar com o suporte."
+      ],
+      "tips": [
+        "Veja o consumo em Configurações > IA depois da demonstração. Se o saldo acabar, use Recarregar tokens para falar com o suporte."
+      ]
+    },
+    "en": {
+      "why": "Generate and approve copy by channel and language.",
+      "how": "Generate and approve copy by channel and language.",
+      "steps": [
+        "With settings permission, enable the agent for the demo operation and select channels and languages.",
+        "Open a fictional campaign, select email and describe the message. Show the variants and approve that version. Sending follows channel and consent rules.",
+        "Check usage in Settings > AI after the demo. If you run out, use Top up tokens to contact support."
+      ],
+      "tips": [
+        "Check usage in Settings > AI after the demo. If you run out, use Top up tokens to contact support."
+      ]
+    },
+    "zh-CN": {
+      "why": "按渠道和语言生成并批准文案。",
+      "how": "按渠道和语言生成并批准文案。",
+      "steps": [
+        "使用有设置权限的账户为测试站点启用智能体，选择渠道和语言。",
+        "打开虚构营销活动，选择邮件并描述消息。展示各语言文案并批准版本。发送仍须遵守渠道和同意规则。",
+        "演示后在设置 > AI 中查看用量。余额耗尽时，点击充值令牌联系支持。"
+      ],
+      "tips": [
+        "演示后在设置 > AI 中查看用量。余额耗尽时，点击充值令牌联系支持。"
+      ]
+    },
+    "es": {
+      "why": "Genere y apruebe textos por canal e idioma.",
+      "how": "Genere y apruebe textos por canal e idioma.",
+      "steps": [
+        "Con permiso de configuración, active el agente para la casa de prueba y seleccione canales e idiomas.",
+        "Abra una campaña ficticia, seleccione correo y describa el mensaje. Muestre las variantes y apruebe la versión. El envío sigue las reglas de canal y consentimiento.",
+        "Revise el consumo en Configuración > IA después de la demostración. Si se agota el saldo, use Recargar tokens para contactar con soporte."
+      ],
+      "tips": [
+        "Revise el consumo en Configuración > IA después de la demostración. Si se agota el saldo, use Recargar tokens para contactar con soporte."
+      ]
+    }
+  },
+  "ai-image-agent": {
+    "pt-BR": {
+      "why": "Gere e revise imagens da identidade da casa.",
+      "how": "Gere e revise imagens da identidade da casa.",
+      "steps": [
+        "Como dono, informe as cores e carregue um logotipo PNG de demonstração. Configure um agente de imagens com provedor compatível e modelo de revisão visual.",
+        "Escolha pop-up e a proporção nove por dezesseis. Peça uma arte abstrata e confira a imagem liberada. Abra o editor de campanha e selecione a arte da biblioteca para e-mail ou pop-up.",
+        "Veja o consumo em Configurações > IA depois da demonstração. Se o saldo acabar, use Recarregar tokens para falar com o suporte."
+      ],
+      "tips": [
+        "Veja o consumo em Configurações > IA depois da demonstração. Se o saldo acabar, use Recarregar tokens para falar com o suporte."
+      ]
+    },
+    "en": {
+      "why": "Generate and review images using the operation's branding.",
+      "how": "Generate and review images using the operation's branding.",
+      "steps": [
+        "As owner, enter colors and upload a demo PNG logo. Configure an image agent with a compatible provider and a model that can review images.",
+        "Choose Pop-up and the nine-by-sixteen ratio. Request abstract artwork and inspect the cleared image. Open the campaign editor and select the asset for email or pop-up.",
+        "Check usage in Settings > AI after the demo. If you run out, use Top up tokens to contact support."
+      ],
+      "tips": [
+        "Check usage in Settings > AI after the demo. If you run out, use Top up tokens to contact support."
+      ]
+    },
+    "zh-CN": {
+      "why": "生成并审核符合站点标识的图像。",
+      "how": "生成并审核符合站点标识的图像。",
+      "steps": [
+        "以所有者身份输入颜色并上传演示 PNG 标志。使用兼容服务商和支持视觉审核的模型配置图像智能体。",
+        "选择弹窗和九比十六比例。请求抽象图案并查看审核通过的图像。在活动编辑器中选择媒体库图片，用于邮件或弹窗。",
+        "演示后在设置 > AI 中查看用量。余额耗尽时，点击充值令牌联系支持。"
+      ],
+      "tips": [
+        "演示后在设置 > AI 中查看用量。余额耗尽时，点击充值令牌联系支持。"
+      ]
+    },
+    "es": {
+      "why": "Genere y revise imágenes con la identidad de la casa.",
+      "how": "Genere y revise imágenes con la identidad de la casa.",
+      "steps": [
+        "Como propietario, indique los colores y cargue un logotipo PNG de demostración. Configure el agente con proveedor compatible y modelo de revisión visual.",
+        "Elija ventana emergente y proporción nueve por dieciséis. Solicite una imagen abstracta y revise la imagen aprobada. Abra el editor y seleccione la imagen para correo o ventana emergente.",
+        "Revise el consumo en Configuración > IA después de la demostración. Si se agota el saldo, use Recargar tokens para contactar con soporte."
+      ],
+      "tips": [
+        "Revise el consumo en Configuración > IA después de la demostración. Si se agota el saldo, use Recargar tokens para contactar con soporte."
+      ]
+    }
+  },
+  "ai-operations-agent": {
+    "pt-BR": {
+      "why": "Verifique filas, transações pendentes e atrasos de integração.",
+      "how": "Verifique filas, transações pendentes e atrasos de integração.",
+      "steps": [
+        "Ative um agente de operação para a casa de teste. Selecione Aprovação humana para registrar tarefas de revisão interna.",
+        "Na Fila do dia, selecione a casa e revise a operação. Mostre uma pendência fictícia e a tarefa registrada. O agente apenas encaminha a revisão e não movimenta dinheiro.",
+        "Veja o consumo em Configurações > IA depois da demonstração. Se o saldo acabar, use Recarregar tokens para falar com o suporte."
+      ],
+      "tips": [
+        "Veja o consumo em Configurações > IA depois da demonstração. Se o saldo acabar, use Recarregar tokens para falar com o suporte."
+      ]
+    },
+    "en": {
+      "why": "Check queues, pending transactions and integration delays.",
+      "how": "Check queues, pending transactions and integration delays.",
+      "steps": [
+        "Enable an operations agent for the demo operation. Select Human approval to log internal review tasks.",
+        "In the daily queue, select the operation and run the review. Show a fictional pending issue and the resulting task. The agent routes issues for review and does not move money.",
+        "Check usage in Settings > AI after the demo. If you run out, use Top up tokens to contact support."
+      ],
+      "tips": [
+        "Check usage in Settings > AI after the demo. If you run out, use Top up tokens to contact support."
+      ]
+    },
+    "zh-CN": {
+      "why": "检查队列、待处理交易与集成延迟。",
+      "how": "检查队列、待处理交易与集成延迟。",
+      "steps": [
+        "为测试站点启用运营智能体。选择人工批准以记录内部审核任务。",
+        "在每日队列选择站点并运行检查。展示虚构待办事项与相应任务。智能体只安排审核，不会划转资金。",
+        "演示后在设置 > AI 中查看用量。余额耗尽时，点击充值令牌联系支持。"
+      ],
+      "tips": [
+        "演示后在设置 > AI 中查看用量。余额耗尽时，点击充值令牌联系支持。"
+      ]
+    },
+    "es": {
+      "why": "Revise colas, transacciones pendientes y retrasos de integración.",
+      "how": "Revise colas, transacciones pendientes y retrasos de integración.",
+      "steps": [
+        "Active un agente de operaciones para la casa de prueba. Seleccione Aprobación humana para registrar tareas de revisión interna.",
+        "En la cola diaria, seleccione la casa y revise la operación. Muestre una incidencia ficticia y la tarea registrada. El agente deriva la revisión y no mueve dinero.",
+        "Revise el consumo en Configuración > IA después de la demostración. Si se agota el saldo, use Recargar tokens para contactar con soporte."
+      ],
+      "tips": [
+        "Revise el consumo en Configuración > IA después de la demostración. Si se agota el saldo, use Recargar tokens para contactar con soporte."
+      ]
+    }
+  },
   "ai-agent": {
     "pt-BR": {
       why: "A IA resume o dia, responde perguntas sobre os seus números e escreve mensagens em vários idiomas. Você usa a sua própria chave, então paga direto ao provedor e controla o gasto.",
