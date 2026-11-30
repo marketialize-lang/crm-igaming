@@ -116,6 +116,7 @@ export function AiMediaStudio({ brandId }: { brandId: string }) {
   const [ratio, setRatio] = useState<ImageRatio>("1:1");
   const [purpose, setPurpose] = useState<ImagePurpose>("campaign");
   const [prompt, setPrompt] = useState("");
+  const [promptPreset, setPromptPreset] = useState("");
   const [colors, setColors] = useState<string | null>(null);
   const [logo, setLogo] = useState<string | null | undefined>(undefined);
   const [invalidLogo, setInvalidLogo] = useState(false);
@@ -172,7 +173,17 @@ export function AiMediaStudio({ brandId }: { brandId: string }) {
             <Field label={t("ratio")}><select className="input" value={ratio} onChange={(event) => setRatio(event.target.value as ImageRatio)}>{ratios.map((item) => <option key={item}>{item}</option>)}</select></Field>
             <Field label={t("purpose")}><select className="input" value={purpose} onChange={(event) => setPurpose(event.target.value as ImagePurpose)}>{purposes.map((item) => <option key={item} value={item}>{t(item)}</option>)}</select></Field>
           </div>
-          <Field label={t("brief")} hint={t("imageHint")}><textarea className="input" maxLength={600} value={prompt} onChange={(event) => setPrompt(event.target.value)} /></Field>
+        <Field label={t("promptPreset")}>
+          <select className="input" value={promptPreset} onChange={(event) => {
+            const value = event.target.value;
+            setPromptPreset(value);
+            if (value) setPrompt(t(`imagePrompts.${value}`));
+          }}>
+            <option value="">{t("customPrompt")}</option>
+            {(["welcome", "reload", "freeSpins", "reactivation"] as const).map((key) => <option key={key} value={key}>{t(`imagePromptNames.${key}`)}</option>)}
+          </select>
+        </Field>
+        <Field label={t("brief")} hint={t("imageHint")}><textarea className="input" maxLength={600} value={prompt} onChange={(event) => { setPromptPreset(""); setPrompt(event.target.value); }} /></Field>
           <button type="button" className="btn-primary" disabled={readOnly || prompt.trim().length < 4 || generate.isPending} onClick={() => generate.mutate()}>{t("generate")}</button>
           {generate.error && <p role="alert" className="text-sm text-red-300">{error(generate.error)}</p>}
         </> : <p className="text-sm text-muted">{t("noImageAgent")}</p>}
