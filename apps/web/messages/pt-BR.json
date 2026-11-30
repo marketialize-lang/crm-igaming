@@ -3880,5 +3880,33 @@
       "reopenReason": "Motivo da reabertura (mín. 5 caracteres)",
       "history": "Histórico"
     }
+  },
+  "chargebacks": {
+    "title": "Chargebacks",
+    "back": "Voltar para Dinheiro",
+    "definition": "A taxa divide os chargebacks pelos depósitos confirmados no mesmo período.",
+    "total": "Total estornado na moeda base",
+    "count": "Chargebacks",
+    "deposits": "Depósitos",
+    "rate": "Taxa",
+    "method": "Método",
+    "gateway": "Gateway",
+    "source": "Origem",
+    "recent": "Chargebacks recentes",
+    "empty": "Nenhum chargeback no período.",
+    "date": "Data",
+    "brand": "Casa",
+    "player": "Jogador",
+    "amount": "Valor",
+    "reason": "Motivo",
+    "repeated": "Recorrente",
+    "forbidden": "Você não tem acesso a este painel.",
+    "origins": {
+      "ad": "Anúncio",
+      "influencer": "Influenciador",
+      "affiliate": "Afiliado",
+      "organic": "Orgânico",
+      "unknown": "Desconhecida"
+    }
   }
 }

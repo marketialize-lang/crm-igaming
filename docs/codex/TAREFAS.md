@@ -254,14 +254,14 @@ Ao terminar cada uma, atualize a seção "Estado" no fim deste arquivo com: tare
 | T7 | codex/t7-diagnostico → main | [#5](https://github.com/marketialize-lang/crm-igaming/pull/5) | Diagnóstico interativo com quatro cenários, estimativas mensais e anuais e mensagem no WhatsApp |
 | T8 | codex/t8-teste-2-dias → main | [#4](https://github.com/marketialize-lang/crm-igaming/pull/4) | Teste grátis padrão de 2 dias e lembretes a 24 h e 3 h da expiração |
 | T10 | codex/t10-config → main | [#7](https://github.com/marketialize-lang/crm-igaming/pull/7) | Configuração alinhada e verificada automaticamente no CI |
-| T11 | | | |
+| T11 | codex/t11-chargeback → main | [#10](https://github.com/marketialize-lang/crm-igaming/pull/10) | Painel com totais por casa, taxas por pagamento e origem e histórico de chargebacks |
 | T12 | | | |
-| T13 | | | |
+| T13 | codex/t13-desenho-agentes → main | [#9](https://github.com/marketialize-lang/crm-igaming/pull/9) | Auditoria das onze capacidades e desenho de permissões, dados, telas e testes para T14–T18 |
 | T14 | | | |
 | T15 | | | |
 | T16 | | | |
 | T17 | | | |
 | T18 | | | |
-| T19 | | | |
+| T19 | codex/t19-concorrentes → main | [#15](https://github.com/marketialize-lang/crm-igaming/pull/15) | Pesquisa de dez fornecedores e dez propostas priorizadas por valor e esforço |
 | T20 | | | |
 | T21 | codex/t21-diagnostico-ao-vivo → main | [#8](https://github.com/marketialize-lang/crm-igaming/pull/8) | Contador ao vivo, revelação dos vazamentos, PNG e estimativas no WhatsApp |

@@ -1,5 +1,7 @@
 "use client";
 import { useTranslations } from "next-intl";
+import Link from "next/link";
+import { useApp } from "@/components/providers";
 import { useState } from "react";
 import { PageTitle } from "@/components/ui";
 import { useBrandFilter } from "@/components/p2";
@@ -11,6 +13,8 @@ type Tab = (typeof TABS)[number];
 
 export default function MoneyPage() {
   const t = useTranslations("money");
+  const cb = useTranslations("chargebacks");
+  const { user } = useApp();
   const brandId = useBrandFilter();
   const [tab, setTab] = useState<Tab>("conc");
   return (
@@ -22,6 +26,9 @@ export default function MoneyPage() {
             {t(`tabs.${k}`)}
           </button>
         ))}
+        {user.permissions.includes("dashboard.read") && (
+          <Link href="/money/chargebacks" className="whitespace-nowrap px-4 py-2.5 text-sm font-medium text-muted hover:text-white">{cb("title")}</Link>
+        )}
       </div>
       {tab === "conc" && <ConcentrationTab brandId={brandId} />}
       {tab === "bonus" && <BonusTab brandId={brandId} />}
