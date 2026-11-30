@@ -256,7 +256,7 @@ Ao terminar cada uma, atualize a seção "Estado" no fim deste arquivo com: tare
 | T10 | codex/t10-config → main | [#7](https://github.com/marketialize-lang/crm-igaming/pull/7) | Configuração alinhada e verificada automaticamente no CI |
 | T11 | | | |
 | T12 | | | |
-| T13 | | | |
+| T13 | codex/t13-desenho-agentes → main | [PR](https://github.com/marketialize-lang/crm-igaming/compare/main...codex/t13-desenho-agentes) | Auditoria das onze capacidades e desenho de permissões, dados, telas e testes para T14–T18 |
 | T14 | | | |
 | T15 | | | |
 | T16 | | | |
