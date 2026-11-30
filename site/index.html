@@ -1914,29 +1914,29 @@ document.addEventListener('visibilitychange', function () { if (document.hidden)
 })();
 </script>
 <style>
-#diagnostico .diag-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:0 0 28px}
-#diagnostico .diag-field{display:grid;grid-template-rows:1fr auto;min-width:0}
-#diagnostico .diag-field:first-child{grid-column:1/-1}
-#diagnostico .diag-field .sim-row{margin:0 0 8px}
-#diagnostico .diag-field small{margin-top:6px;line-height:1.4}
-#diagnostico .diag-field :is(input,select){box-sizing:border-box;width:100%;min-width:0;min-height:52px;padding:0 14px;border:1px solid var(--line);border-radius:14px;background:#fff;color:var(--ink);font:650 20px/1.2 "Inter Tight",system-ui,sans-serif;font-variant-numeric:tabular-nums}
-#diagnostico .diag-field :is(input,select):focus-visible{border-color:var(--ink);outline:2px solid var(--a);outline-offset:2px}
-#diagnostico .diag-estimates{margin:0 0 20px}
-#diagnostico .diag-month{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:12px;margin:0 0 8px}
-#diagnostico .diag-month .sim-total{order:-1;margin:0;white-space:normal;overflow-wrap:anywhere}
-#diagnostico .diag-badge{padding:5px 9px;border-radius:99px;background:rgba(255,210,122,.14);color:var(--g);font:600 11px/1.3 var(--mono);text-transform:uppercase}
-#diagnostico .diag-year{font-size:12px;line-height:1.4}
-#diagnostico .diag-year b{margin-left:6px;font:700 18px/1.2 "Inter Tight",system-ui,sans-serif}
-#diagnostico #diag-contact{max-width:100%;justify-content:space-between;white-space:normal;color:var(--ink);line-height:1.2}
-#diagnostico #diag-contact i{flex:none}
-#diagnostico #diag-contact:focus-visible{outline:2px solid var(--a);outline-offset:4px}
-#diagnostico .diag-live{margin:0 0 20px;padding:14px;border:1px solid var(--g);border-radius:14px}
-#diagnostico .diag-live strong,#diagnostico [data-largest] > strong{color:var(--g)}
-#diagnostico .diag-live small{display:block;margin-top:6px}
-#diagnostico [data-bar]{display:block;height:4px;margin-top:8px;border-radius:4px;background:var(--g);transform:scaleX(var(--share,0));transform-origin:left}
-#diagnostico #diag-download{display:inline-block;min-height:44px;margin:8px 0;color:var(--g);background:none;border:0;text-decoration:underline;cursor:pointer;font:inherit}
-#diagnostico #diag-download:focus-visible{outline:2px solid var(--g);outline-offset:2px}
-#diagnostico #diag-download:disabled{opacity:.5;cursor:default}
+:is(#diagnostico,#agentes) .diag-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:0 0 28px}
+:is(#diagnostico,#agentes) .diag-field{display:grid;grid-template-rows:1fr auto;min-width:0}
+:is(#diagnostico,#agentes) .diag-field:first-child{grid-column:1/-1}
+:is(#diagnostico,#agentes) .diag-field .sim-row{margin:0 0 8px}
+:is(#diagnostico,#agentes) .diag-field small{margin-top:6px;line-height:1.4}
+:is(#diagnostico,#agentes) .diag-field :is(input,select){box-sizing:border-box;width:100%;min-width:0;min-height:52px;padding:0 14px;border:1px solid var(--line);border-radius:14px;background:#fff;color:var(--ink);font:650 20px/1.2 "Inter Tight",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+:is(#diagnostico,#agentes) .diag-field :is(input,select):focus-visible{border-color:var(--ink);outline:2px solid var(--a);outline-offset:2px}
+:is(#diagnostico,#agentes) .diag-estimates{margin:0 0 20px}
+:is(#diagnostico,#agentes) .diag-month{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:12px;margin:0 0 8px}
+:is(#diagnostico,#agentes) .diag-month .sim-total{order:-1;margin:0;white-space:normal;overflow-wrap:anywhere}
+:is(#diagnostico,#agentes) .diag-badge{padding:5px 9px;border-radius:99px;background:rgba(255,210,122,.14);color:var(--g);font:600 11px/1.3 var(--mono);text-transform:uppercase}
+:is(#diagnostico,#agentes) .diag-year{font-size:12px;line-height:1.4}
+:is(#diagnostico,#agentes) .diag-year b{margin-left:6px;font:700 18px/1.2 "Inter Tight",system-ui,sans-serif}
+:is(#diagnostico,#agentes) :is(#diag-contact,#ag-contact){max-width:100%;justify-content:space-between;white-space:normal;color:var(--ink);line-height:1.2}
+:is(#diagnostico,#agentes) :is(#diag-contact,#ag-contact) i{flex:none}
+:is(#diagnostico,#agentes) :is(#diag-contact,#ag-contact):focus-visible{outline:2px solid var(--a);outline-offset:4px}
+:is(#diagnostico,#agentes) .diag-live{margin:0 0 20px;padding:14px;border:1px solid var(--g);border-radius:14px}
+:is(#diagnostico,#agentes) .diag-live strong,:is(#diagnostico,#agentes) [data-largest] > strong{color:var(--g)}
+:is(#diagnostico,#agentes) .diag-live small{display:block;margin-top:6px}
+:is(#diagnostico,#agentes) [data-bar]{display:block;height:4px;margin-top:8px;border-radius:4px;background:var(--g);transform:scaleX(var(--share,0));transform-origin:left}
+:is(#diagnostico,#agentes) #diag-download{display:inline-block;min-height:44px;margin:8px 0;color:var(--g);background:none;border:0;text-decoration:underline;cursor:pointer;font:inherit}
+:is(#diagnostico,#agentes) #diag-download:focus-visible{outline:2px solid var(--g);outline-offset:2px}
+:is(#diagnostico,#agentes) #diag-download:disabled{opacity:.5;cursor:default}
 @media (max-width:520px){#diagnostico .diag-month .sim-total{font-size:clamp(24px,calc(15vw - 24px),40px)}#diagnostico .diag-badge{max-width:15ch;text-align:center}}
 @media (max-width:360px){#diagnostico .diag-fields{grid-template-columns:minmax(0,1fr)}}
 </style>
@@ -2238,10 +2238,85 @@ document.addEventListener('visibilitychange', function () { if (document.hidden)
 .tf-note{margin:12px 0 0;color:rgba(255,255,255,.45);font-size:11px}
 @media (max-width:980px){.tf-grid{grid-template-columns:1fr}}
 </style>
+<section class="sim" id="agentes" aria-labelledby="ag-title">
+  <div class="sim-in">
+    <div>
+      <p class="sim-idx">10 / Agentes de IA</p>
+      <h2 id="ag-title">8 agentes de IA trabalhando pela sua casa</h2>
+      <p class="sim-lead">Cada agente faz um trabalho que hoje toma horas da sua equipe. Você cria quantos quiser, cada um com limite de gasto, e nada chega ao jogador sem a sua aprovação.</p>
+      <p class="ag-bonus"><strong>100 milhões de tokens de bônus na compra</strong><span>Os tokens são o combustível dos agentes. O painel mostra o consumo de cada um e avisa antes de acabar.</span></p>
+      <ol class="ag-grid">
+        <li class="sim-stat ag-card"><small>01</small><b>Suporte</b><span>Responde as dúvidas dos jogadores com o conteúdo aprovado pela casa e passa para um humano o que foge da regra.</span></li>
+        <li class="sim-stat ag-card"><small>02</small><b>Copiloto do atendente</b><span>Resume a conversa, identifica o assunto e sugere a resposta. O atendente aprova com um clique.</span></li>
+        <li class="sim-stat ag-card"><small>03</small><b>Analista do dono</b><span>Explica por que um número subiu ou caiu, com período e fonte, e sugere o próximo passo.</span></li>
+        <li class="sim-stat ag-card"><small>04</small><b>Campanhas</b><span>Escreve, traduz e adapta mensagens para WhatsApp, e-mail, push e pop-up, sempre com aprovação.</span></li>
+        <li class="sim-stat ag-card"><small>05</small><b>Imagens</b><span>Cria a arte dos bônus e das campanhas com as cores e o logo da sua casa, em todos os formatos.</span></li>
+        <li class="sim-stat ag-card"><small>06</small><b>Operação</b><span>Vigia filas, depósitos, saques e eventos atrasados e abre alerta ou tarefa antes de virar problema.</span></li>
+        <li class="sim-stat ag-card"><small>07</small><b>Influenciadores</b><span>Resume desempenho e comissões de cada parceiro e aponta divergências antes do pagamento.</span></li>
+        <li class="sim-stat ag-card"><small>08</small><b>Configuração</b><span>Guia a instalação, a conexão da casa e os canais, e explica erros com base na documentação.</span></li>
+        <li class="sim-stat ag-card"><small>09</small><b>Supervisor</b><span>Coordena todos os agentes: limites, fila única de aprovação, histórico e custo de cada um.</span><em class="ag-soon">Chega na próxima atualização, incluída na licença</em></li>
+      </ol>
+    </div>
+    <div class="sim-card">
+      <p class="sim-top"><span>Quanto a sua casa economiza</span><span class="diag-badge">Estimativa</span></p>
+      <div class="diag-fields">
+        <label class="diag-field"><span class="sim-row">Pessoas no atendimento e suporte</span><input id="ag-people" type="number" min="0" step="1" placeholder="6"></label>
+        <label class="diag-field"><span class="sim-row">Custo mensal por pessoa</span><input id="ag-cost" type="number" min="0" step="any" placeholder="2500"></label>
+        <label class="diag-field"><span class="sim-row">Horas por semana do gerente em campanhas e relatórios</span><input id="ag-hours" type="number" min="0" step="any" placeholder="15"></label>
+        <label class="diag-field"><span class="sim-row">Valor da hora do gerente</span><input id="ag-hour" type="number" min="0" step="any" placeholder="40"></label>
+      </div>
+      <div class="sim-ctl"><div class="sim-row"><label for="ag-share">Parte do trabalho repetitivo que os agentes assumem</label><output id="ag-share-v" for="ag-share">30%</output></div><input class="sim-range" id="ag-share" type="range" min="0" max="100" step="1" value="30"></div>
+      <p class="sim-lead ag-note">Premissa ajustável. Os agentes tiram o trabalho repetitivo; as pessoas continuam decidindo e aprovando.</p>
+      <div class="diag-estimates">
+        <p class="diag-month"><span class="sim-total" id="ag-month">0</span><span class="diag-badge">Estimativa por mês</span></p>
+        <p class="diag-year">Estimativa por ano <b id="ag-year">0</b></p>
+      </div>
+      <ul class="ag-calc">
+        <li><small>Equipe</small> <span id="ag-f1"></span></li>
+        <li><small>Gerente</small> <span id="ag-f2"></span></li>
+      </ul>
+      <a class="sim-cta" id="ag-contact" data-contato="whatsapp" href="#contato">Quero os agentes na minha casa<i aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg></i></a>
+    </div>
+  </div>
+</section>
+<script>
+(function(){
+  var r=document.getElementById('agentes');if(!r)return;
+  var L=document.documentElement.lang||'pt-BR',cur='USD';
+  function cc(){var d=document.getElementById('diag-currency');cur=d&&d.value?d.value:(/^pt/.test(L)?'BRL':'USD');}
+  function v(id){var x=parseFloat(document.getElementById(id).value);if(!(isFinite(x)&&x>0)){x=parseFloat(document.getElementById(id).placeholder)||0;}return x;}
+  function m(x){try{return new Intl.NumberFormat(L,{style:'currency',currency:cur,maximumFractionDigits:0}).format(x)}catch(e){return String(Math.round(x))}}
+  function n(x){return new Intl.NumberFormat(L,{maximumFractionDigits:1}).format(x)}
+  function go(){cc();var p=v('ag-people'),c=v('ag-cost'),h=v('ag-hours'),hv=v('ag-hour'),s=+document.getElementById('ag-share').value/100,pc=Math.round(s*100)+'%';
+    document.getElementById('ag-share-v').textContent=pc;document.getElementById('ag-share').style.setProperty('--p',pc);
+    var a=p*c*s,b=h*4.33*hv*s;
+    document.getElementById('ag-f1').textContent=n(p)+' × '+m(c)+' × '+pc+' = '+m(a);
+    document.getElementById('ag-f2').textContent=n(h)+' h × 4,33 × '+m(hv)+' × '+pc+' = '+m(b);
+    document.getElementById('ag-month').textContent=m(a+b);document.getElementById('ag-year').textContent=m((a+b)*12);}
+  r.addEventListener('input',go);var d=document.getElementById('diag-currency');if(d)d.addEventListener('change',go);go();
+})();
+</script>
+<style>
+#agentes .ag-bonus{margin:22px 0 0;padding:18px 20px;border-radius:20px;background:#0b0b0b;color:#f5f3ec;box-shadow:0 30px 60px -40px rgba(255,106,0,.7)}
+#agentes .ag-bonus strong{display:block;font:800 clamp(22px,3.2vw,34px)/1.05 'Inter Tight',sans-serif;letter-spacing:-.03em;color:var(--g)}
+#agentes .ag-bonus span{display:block;margin-top:8px;font-size:14px;color:rgba(245,243,236,.7)}
+#agentes .ag-grid{list-style:none;margin:22px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
+#agentes .ag-card{background:#fff;color:#111;box-shadow:inset 0 0 0 1px rgba(0,0,0,.08)}
+#agentes .ag-card small{color:#c24f00}#agentes .ag-card b{display:block;font:800 18px/1.15 'Inter Tight',sans-serif}
+#agentes .ag-card span{display:block;margin-top:6px;font-size:14px;line-height:1.4;color:#444}
+#agentes .ag-soon{display:inline-block;margin-top:8px;padding:4px 8px;border-radius:999px;background:#fff1e6;color:#8a3800;font:600 11px/1.3 'Inter Tight',sans-serif;font-style:normal}
+#agentes .ag-calc{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:6px;font-size:13px;color:rgba(245,243,236,.75)}
+#agentes .ag-calc small{display:inline-block;min-width:70px;color:rgba(245,243,236,.5);font:500 10px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase}
+#agentes .ag-note{font-size:13px;color:rgba(245,243,236,.6)}
+#agentes #ag-contact{margin-top:18px}
+#agentes .sim-range::-webkit-slider-runnable-track{background:linear-gradient(90deg,#ff6a00 var(--p),rgba(245,243,236,.22) var(--p))}
+#agentes .sim-range::-moz-range-track{background:linear-gradient(90deg,#ff6a00 var(--p),rgba(245,243,236,.22) var(--p))}
+#agentes .sim-ctl label{color:rgba(245,243,236,.7)}
+</style>
 <section class="tf" id="trafego" aria-labelledby="tf-t">
  <div class="tf-in">
   <header class="tf-head">
-    <p class="tf-idx">10 / Tráfego e afiliados</p>
+    <p class="tf-idx">11 / Tráfego e afiliados</p>
     <h2 id="tf-t" data-anot-box>O depositante <span data-anot="marca-texto">mais barato</span> pode ser o que <em>dá prejuízo</em>.</h2>
     <p class="tf-lead">O CAIYUAN liga cada jogador à fonte que trouxe ele, seja anúncio, blogueiro, afiliado ou orgânico, e mostra o lucro real de cada fonte depois de royalty, taxa, imposto, bônus e comissão. Aí você corta de uma vez quem só traz depositante e dobra quem traz jogador que fica.</p>
   </header>
@@ -2373,7 +2448,7 @@ document.addEventListener('visibilitychange', function () { if (document.hidden)
 <section class="eq" id="equipe" aria-labelledby="eq-t">
  <div class="eq-in">
   <header class="eq-head">
-    <p class="eq-idx">11 / Equipe e financeiro</p>
+    <p class="eq-idx">12 / Equipe e financeiro</p>
     <h2 id="eq-t" data-anot-box>Ponto, folha e <em>提成</em> fecham <span data-anot="marca-texto">sozinhos</span>.</h2>
     <p class="eq-lead">Cada funcionário bate entrada, lanche e saída no painel, no fuso dele. O CAIYUAN cruza com a escala que você definiu, separa atraso, falta e hora extra, soma a comissão 提成 de quem bateu meta e entrega a folha pronta. As regras são suas: tolerância, multiplicador de hora extra, banco de horas e descontos.</p>
   </header>
@@ -2495,7 +2570,7 @@ document.addEventListener('visibilitychange', function () { if (document.hidden)
 <section class="cb" id="chefe" aria-labelledby="cb-t">
  <div class="cb-in">
   <div>
-    <p class="cb-idx">12 / IA e chefe no bolso</p>
+    <p class="cb-idx">13 / IA e chefe no bolso</p>
     <h2 id="cb-t" data-anot-box>A casa inteira <span data-anot="marca-texto">no seu celular</span>. <em>Em chinês, se quiser.</em></h2>
     <p class="cb-lead">Todo dia, no horário que você escolher, o 日报 chega no seu Telegram ou no WhatsApp da sua BM: depósitos, lucro real, alertas e as 3 melhores ações da fila de dinheiro. Você aprova respondendo um código. Se preferir ouvir, ele manda em áudio, em português, inglês ou chinês.</p>
     <div class="cb-pts">
@@ -2555,7 +2630,7 @@ document.addEventListener('visibilitychange', function () { if (document.hidden)
 <section class="cc" id="comeco" aria-labelledby="cc-t">
  <div class="cc-stick">
   <header class="cc-head">
-    <p class="cc-idx">13 / Como você começa</p>
+    <p class="cc-idx">14 / Como você começa</p>
     <h2 id="cc-t" data-anot-box>Do teste ao <span data-anot="marca-texto">primeiro lucro</span> provado.</h2>
     <div class="cc-prog" aria-hidden="true"><i></i></div>
   </header>
@@ -2619,7 +2694,7 @@ document.addEventListener('visibilitychange', function () { if (document.hidden)
 <section class="ls" id="licenca" aria-labelledby="ls-t">
  <div class="ls-in">
   <header class="ls-head">
-    <p class="ls-idx">14 / Licença e segurança</p>
+    <p class="ls-idx">15 / Licença e segurança</p>
     <h2 id="ls-t" data-anot-box>O sistema é seu. <span data-anot="marca-texto">Os dados</span> também.</h2>
     <p class="ls-lead">Você recebe o código-fonte e instala no seu servidor. Não existe mensalidade, e os dados dos seus jogadores não passam pelo servidor de ninguém. Nem pelo meu.</p>
   </header>
@@ -2684,7 +2759,7 @@ document.addEventListener('visibilitychange', function () { if (document.hidden)
 </style>
 <section class="fq" id="faq" aria-labelledby="fq-t">
  <div class="fq-in">
-  <div class="fq-side"><p class="fq-idx">15 / Perguntas</p><h2 id="fq-t">Antes de você <em>perguntar</em>.</h2><p>Não achou a sua? Me chama no WhatsApp ou no Telegram que eu respondo pessoalmente.</p></div>
+  <div class="fq-side"><p class="fq-idx">16 / Perguntas</p><h2 id="fq-t">Antes de você <em>perguntar</em>.</h2><p>Não achou a sua? Me chama no WhatsApp ou no Telegram que eu respondo pessoalmente.</p></div>
   <div class="fq-list">
    <div class="fq-it"><button class="fq-q" type="button" aria-expanded="false">Preciso de programador para usar?<i aria-hidden="true"></i></button><div class="fq-a"><div><p>Para usar no dia a dia, não: tudo se faz pelo painel, e cada função tem vídeo nos 4 idiomas. Para instalar, o passo a passo leva cerca de 30 minutos e qualquer pessoa que acesse um servidor consegue seguir. Para conectar a casa, o técnico da sua plataforma envia os eventos usando o contrato e os exemplos que vêm prontos. Se travar em algum ponto, eu ajudo.</p></div></div></div>
    <div class="fq-it"><button class="fq-q" type="button" aria-expanded="false">Funciona com a minha plataforma?<i aria-hidden="true"></i></button><div class="fq-a"><div><p>Funciona com qualquer plataforma que consiga avisar o CAIYUAN quando acontece um cadastro, um depósito, um saque ou uma aposta. Isso vale para plataforma própria, white label e 包网. Antes de comprar, você pode testar a conexão no período de 2 dias.</p></div></div></div>

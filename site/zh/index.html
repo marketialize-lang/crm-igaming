@@ -1915,29 +1915,29 @@ document.addEventListener('visibilitychange', function () { if (document.hidden)
 })();
 </script>
 <style>
-#diagnostico .diag-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:0 0 28px}
-#diagnostico .diag-field{display:grid;grid-template-rows:1fr auto;min-width:0}
-#diagnostico .diag-field:first-child{grid-column:1/-1}
-#diagnostico .diag-field .sim-row{margin:0 0 8px}
-#diagnostico .diag-field small{margin-top:6px;line-height:1.4}
-#diagnostico .diag-field :is(input,select){box-sizing:border-box;width:100%;min-width:0;min-height:52px;padding:0 14px;border:1px solid var(--line);border-radius:14px;background:#fff;color:var(--ink);font:650 20px/1.2 "Inter Tight",system-ui,sans-serif;font-variant-numeric:tabular-nums}
-#diagnostico .diag-field :is(input,select):focus-visible{border-color:var(--ink);outline:2px solid var(--a);outline-offset:2px}
-#diagnostico .diag-estimates{margin:0 0 20px}
-#diagnostico .diag-month{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:12px;margin:0 0 8px}
-#diagnostico .diag-month .sim-total{order:-1;margin:0;white-space:normal;overflow-wrap:anywhere}
-#diagnostico .diag-badge{padding:5px 9px;border-radius:99px;background:rgba(255,210,122,.14);color:var(--g);font:600 11px/1.3 var(--mono);text-transform:uppercase}
-#diagnostico .diag-year{font-size:12px;line-height:1.4}
-#diagnostico .diag-year b{margin-left:6px;font:700 18px/1.2 "Inter Tight",system-ui,sans-serif}
-#diagnostico #diag-contact{max-width:100%;justify-content:space-between;white-space:normal;color:var(--ink);line-height:1.2}
-#diagnostico #diag-contact i{flex:none}
-#diagnostico #diag-contact:focus-visible{outline:2px solid var(--a);outline-offset:4px}
-#diagnostico .diag-live{margin:0 0 20px;padding:14px;border:1px solid var(--g);border-radius:14px}
-#diagnostico .diag-live strong,#diagnostico [data-largest] > strong{color:var(--g)}
-#diagnostico .diag-live small{display:block;margin-top:6px}
-#diagnostico [data-bar]{display:block;height:4px;margin-top:8px;border-radius:4px;background:var(--g);transform:scaleX(var(--share,0));transform-origin:left}
-#diagnostico #diag-download{display:inline-block;min-height:44px;margin:8px 0;color:var(--g);background:none;border:0;text-decoration:underline;cursor:pointer;font:inherit}
-#diagnostico #diag-download:focus-visible{outline:2px solid var(--g);outline-offset:2px}
-#diagnostico #diag-download:disabled{opacity:.5;cursor:default}
+:is(#diagnostico,#agentes) .diag-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:0 0 28px}
+:is(#diagnostico,#agentes) .diag-field{display:grid;grid-template-rows:1fr auto;min-width:0}
+:is(#diagnostico,#agentes) .diag-field:first-child{grid-column:1/-1}
+:is(#diagnostico,#agentes) .diag-field .sim-row{margin:0 0 8px}
+:is(#diagnostico,#agentes) .diag-field small{margin-top:6px;line-height:1.4}
+:is(#diagnostico,#agentes) .diag-field :is(input,select){box-sizing:border-box;width:100%;min-width:0;min-height:52px;padding:0 14px;border:1px solid var(--line);border-radius:14px;background:#fff;color:var(--ink);font:650 20px/1.2 "Inter Tight",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+:is(#diagnostico,#agentes) .diag-field :is(input,select):focus-visible{border-color:var(--ink);outline:2px solid var(--a);outline-offset:2px}
+:is(#diagnostico,#agentes) .diag-estimates{margin:0 0 20px}
+:is(#diagnostico,#agentes) .diag-month{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:12px;margin:0 0 8px}
+:is(#diagnostico,#agentes) .diag-month .sim-total{order:-1;margin:0;white-space:normal;overflow-wrap:anywhere}
+:is(#diagnostico,#agentes) .diag-badge{padding:5px 9px;border-radius:99px;background:rgba(255,210,122,.14);color:var(--g);font:600 11px/1.3 var(--mono);text-transform:uppercase}
+:is(#diagnostico,#agentes) .diag-year{font-size:12px;line-height:1.4}
+:is(#diagnostico,#agentes) .diag-year b{margin-left:6px;font:700 18px/1.2 "Inter Tight",system-ui,sans-serif}
+:is(#diagnostico,#agentes) :is(#diag-contact,#ag-contact){max-width:100%;justify-content:space-between;white-space:normal;color:var(--ink);line-height:1.2}
+:is(#diagnostico,#agentes) :is(#diag-contact,#ag-contact) i{flex:none}
+:is(#diagnostico,#agentes) :is(#diag-contact,#ag-contact):focus-visible{outline:2px solid var(--a);outline-offset:4px}
+:is(#diagnostico,#agentes) .diag-live{margin:0 0 20px;padding:14px;border:1px solid var(--g);border-radius:14px}
+:is(#diagnostico,#agentes) .diag-live strong,:is(#diagnostico,#agentes) [data-largest] > strong{color:var(--g)}
+:is(#diagnostico,#agentes) .diag-live small{display:block;margin-top:6px}
+:is(#diagnostico,#agentes) [data-bar]{display:block;height:4px;margin-top:8px;border-radius:4px;background:var(--g);transform:scaleX(var(--share,0));transform-origin:left}
+:is(#diagnostico,#agentes) #diag-download{display:inline-block;min-height:44px;margin:8px 0;color:var(--g);background:none;border:0;text-decoration:underline;cursor:pointer;font:inherit}
+:is(#diagnostico,#agentes) #diag-download:focus-visible{outline:2px solid var(--g);outline-offset:2px}
+:is(#diagnostico,#agentes) #diag-download:disabled{opacity:.5;cursor:default}
 @media (max-width:520px){#diagnostico .diag-month .sim-total{font-size:clamp(24px,calc(15vw - 24px),40px)}#diagnostico .diag-badge{max-width:15ch;text-align:center}}
 @media (max-width:360px){#diagnostico .diag-fields{grid-template-columns:minmax(0,1fr)}}
 </style>
@@ -2004,8 +2004,8 @@ document.addEventListener('visibilitychange', function () { if (document.hidden)
     </div>
     <div class="sim-card">
       <div class="diag-estimates" role="status">
-        <p class="diag-month"><span class="diag-badge">月度估算</span> <b class="sim-total" id="diag-month">R$ 0,00</b></p>
-        <p class="sim-top diag-year"><span>年度估算 <b id="diag-year">R$ 0,00</b></span></p>
+        <p class="diag-month"><span class="diag-badge">每月估算</span> <b class="sim-total" id="diag-month">R$ 0,00</b></p>
+        <p class="sim-top diag-year"><span>每年估算 <b id="diag-year">R$ 0,00</b></span></p>
       </div>
       <div class="diag-live" id="diag-live" hidden>
         <div><span>自您打开此页面以来，您的站点错失的金额估算为</span> <strong id="diag-elapsed"></strong></div>
@@ -2239,10 +2239,85 @@ document.addEventListener('visibilitychange', function () { if (document.hidden)
 .tf-note{margin:12px 0 0;color:rgba(255,255,255,.45);font-size:11px}
 @media (max-width:980px){.tf-grid{grid-template-columns:1fr}}
 </style>
+<section class="sim" id="agentes" aria-labelledby="ag-title">
+  <div class="sim-in">
+    <div>
+      <p class="sim-idx">10 / AI 助手</p>
+      <h2 id="ag-title">8 个 AI 助手为你的平台工作</h2>
+      <p class="sim-lead">每个助手都在做今天要花你团队好几个小时的工作。想建多少就建多少，每个都有花费上限，没有你的批准，任何内容都不会发给会员。</p>
+      <p class="ag-bonus"><strong>购买即赠 1 亿个 Token</strong><span>Token 是助手运行的燃料。后台会显示每个助手的消耗，并在用完之前提醒你。</span></p>
+      <ol class="ag-grid">
+        <li class="sim-stat ag-card"><small>01</small><b>客服</b><span>用平台审核过的内容回答会员问题，超出规则的转给人工处理。</span></li>
+        <li class="sim-stat ag-card"><small>02</small><b>客服副驾</b><span>总结对话、识别主题并建议回复，客服一键批准。</span></li>
+        <li class="sim-stat ag-card"><small>03</small><b>老板的数据分析</b><span>解释某个数字为什么涨或跌，注明时间段和来源，并建议下一步。</span></li>
+        <li class="sim-stat ag-card"><small>04</small><b>营销文案</b><span>为 WhatsApp、邮件、推送和弹窗撰写、翻译和改写消息，始终需要批准。</span></li>
+        <li class="sim-stat ag-card"><small>05</small><b>活动图片</b><span>用你平台的颜色和标志制作彩金和活动图片，各种尺寸都有。</span></li>
+        <li class="sim-stat ag-card"><small>06</small><b>运营监控</b><span>盯着队列、充值、提现和延迟事件，在出问题之前发出提醒或创建任务。</span></li>
+        <li class="sim-stat ag-card"><small>07</small><b>主播代理</b><span>汇总每个合作方的表现和佣金，在结算前指出差异。</span></li>
+        <li class="sim-stat ag-card"><small>08</small><b>配置向导</b><span>引导安装、对接平台和渠道，并根据文档解释错误。</span></li>
+        <li class="sim-stat ag-card"><small>09</small><b>总管</b><span>统筹所有助手：上限、统一审批队列、历史记录和每个助手的成本。</span><em class="ag-soon">下次更新上线，授权已包含</em></li>
+      </ol>
+    </div>
+    <div class="sim-card">
+      <p class="sim-top"><span>你的平台能省多少</span><span class="diag-badge">估算</span></p>
+      <div class="diag-fields">
+        <label class="diag-field"><span class="sim-row">客服和支持人员数</span><input id="ag-people" type="number" min="0" step="1" placeholder="6"></label>
+        <label class="diag-field"><span class="sim-row">每人每月成本</span><input id="ag-cost" type="number" min="0" step="any" placeholder="2500"></label>
+        <label class="diag-field"><span class="sim-row">经理每周花在活动和报表上的小时数</span><input id="ag-hours" type="number" min="0" step="any" placeholder="15"></label>
+        <label class="diag-field"><span class="sim-row">经理每小时成本</span><input id="ag-hour" type="number" min="0" step="any" placeholder="40"></label>
+      </div>
+      <div class="sim-ctl"><div class="sim-row"><label for="ag-share">助手接手的重复性工作比例</label><output id="ag-share-v" for="ag-share">30%</output></div><input class="sim-range" id="ag-share" type="range" min="0" max="100" step="1" value="30"></div>
+      <p class="sim-lead ag-note">可调整的假设。助手接手重复性工作，决定和批准仍由人来做。</p>
+      <div class="diag-estimates">
+        <p class="diag-month"><span class="sim-total" id="ag-month">0</span><span class="diag-badge">每月估算</span></p>
+        <p class="diag-year">每年估算 <b id="ag-year">0</b></p>
+      </div>
+      <ul class="ag-calc">
+        <li><small>团队</small> <span id="ag-f1"></span></li>
+        <li><small>经理</small> <span id="ag-f2"></span></li>
+      </ul>
+      <a class="sim-cta" id="ag-contact" data-contato="whatsapp" href="#contato">我想在平台上用这些助手<i aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg></i></a>
+    </div>
+  </div>
+</section>
+<script>
+(function(){
+  var r=document.getElementById('agentes');if(!r)return;
+  var L=document.documentElement.lang||'zh-CN',cur='USD';
+  function cc(){var d=document.getElementById('diag-currency');cur=d&&d.value?d.value:(/^pt/.test(L)?'BRL':'USD');}
+  function v(id){var x=parseFloat(document.getElementById(id).value);if(!(isFinite(x)&&x>0)){x=parseFloat(document.getElementById(id).placeholder)||0;}return x;}
+  function m(x){try{return new Intl.NumberFormat(L,{style:'currency',currency:cur,maximumFractionDigits:0}).format(x)}catch(e){return String(Math.round(x))}}
+  function n(x){return new Intl.NumberFormat(L,{maximumFractionDigits:1}).format(x)}
+  function go(){cc();var p=v('ag-people'),c=v('ag-cost'),h=v('ag-hours'),hv=v('ag-hour'),s=+document.getElementById('ag-share').value/100,pc=Math.round(s*100)+'%';
+    document.getElementById('ag-share-v').textContent=pc;document.getElementById('ag-share').style.setProperty('--p',pc);
+    var a=p*c*s,b=h*4.33*hv*s;
+    document.getElementById('ag-f1').textContent=n(p)+' × '+m(c)+' × '+pc+' = '+m(a);
+    document.getElementById('ag-f2').textContent=n(h)+' h × 4,33 × '+m(hv)+' × '+pc+' = '+m(b);
+    document.getElementById('ag-month').textContent=m(a+b);document.getElementById('ag-year').textContent=m((a+b)*12);}
+  r.addEventListener('input',go);var d=document.getElementById('diag-currency');if(d)d.addEventListener('change',go);go();
+})();
+</script>
+<style>
+#agentes .ag-bonus{margin:22px 0 0;padding:18px 20px;border-radius:20px;background:#0b0b0b;color:#f5f3ec;box-shadow:0 30px 60px -40px rgba(255,106,0,.7)}
+#agentes .ag-bonus strong{display:block;font:800 clamp(22px,3.2vw,34px)/1.05 'Inter Tight',sans-serif;letter-spacing:-.03em;color:var(--g)}
+#agentes .ag-bonus span{display:block;margin-top:8px;font-size:14px;color:rgba(245,243,236,.7)}
+#agentes .ag-grid{list-style:none;margin:22px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
+#agentes .ag-card{background:#fff;color:#111;box-shadow:inset 0 0 0 1px rgba(0,0,0,.08)}
+#agentes .ag-card small{color:#c24f00}#agentes .ag-card b{display:block;font:800 18px/1.15 'Inter Tight',sans-serif}
+#agentes .ag-card span{display:block;margin-top:6px;font-size:14px;line-height:1.4;color:#444}
+#agentes .ag-soon{display:inline-block;margin-top:8px;padding:4px 8px;border-radius:999px;background:#fff1e6;color:#8a3800;font:600 11px/1.3 'Inter Tight',sans-serif;font-style:normal}
+#agentes .ag-calc{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:6px;font-size:13px;color:rgba(245,243,236,.75)}
+#agentes .ag-calc small{display:inline-block;min-width:70px;color:rgba(245,243,236,.5);font:500 10px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase}
+#agentes .ag-note{font-size:13px;color:rgba(245,243,236,.6)}
+#agentes #ag-contact{margin-top:18px}
+#agentes .sim-range::-webkit-slider-runnable-track{background:linear-gradient(90deg,#ff6a00 var(--p),rgba(245,243,236,.22) var(--p))}
+#agentes .sim-range::-moz-range-track{background:linear-gradient(90deg,#ff6a00 var(--p),rgba(245,243,236,.22) var(--p))}
+#agentes .sim-ctl label{color:rgba(245,243,236,.7)}
+</style>
 <section class="tf" id="trafego" aria-labelledby="tf-t">
  <div class="tf-in">
   <header class="tf-head">
-    <p class="tf-idx">10 / 流量与代理</p>
+    <p class="tf-idx">11 / 流量和代理</p>
     <h2 id="tf-t" data-anot-box>最便宜的 <span data-anot="marca-texto">首充</span> 可能正是 <em>让你亏钱的那个</em>.</h2>
     <p class="tf-lead">CAIYUAN 把每个会员和带来他的来源对应起来,不管是广告、主播、代理还是自然流量,并算出每个来源扣除分成、通道费、税、彩金和佣金后的真实利润。只带首充的来源直接砍掉,带来留存会员的来源加倍投入。</p>
   </header>
@@ -2374,7 +2449,7 @@ document.addEventListener('visibilitychange', function () { if (document.hidden)
 <section class="eq" id="equipe" aria-labelledby="eq-t">
  <div class="eq-in">
   <header class="eq-head">
-    <p class="eq-idx">11 / 团队与财务</p>
+    <p class="eq-idx">12 / 团队和财务</p>
     <h2 id="eq-t" data-anot-box>考勤、工资和 <em>提成</em> 自动 <span data-anot="marca-texto">结算</span>.</h2>
     <p class="eq-lead">每个员工在面板上打卡上班、休息和下班,用他自己的时区。CAIYUAN 对照你设定的排班,分出迟到、缺勤和加班,加上达标员工的提成,直接给出做好的工资表。规则由你定:容差、加班倍数、调休和扣款。</p>
   </header>
@@ -2496,7 +2571,7 @@ document.addEventListener('visibilitychange', function () { if (document.hidden)
 <section class="cb" id="chefe" aria-labelledby="cb-t">
  <div class="cb-in">
   <div>
-    <p class="cb-idx">12 / AI 与口袋老板</p>
+    <p class="cb-idx">13 / AI 和口袋老板</p>
     <h2 id="cb-t" data-anot-box>整个平台 <span data-anot="marca-texto">装进你的手机</span>. <em>中文、英文都可以。</em></h2>
     <p class="cb-lead">每天在你选的时间,日报发到你的 Telegram 或你 BM 的 WhatsApp:充值、真实利润、提醒,以及资金队列里最好的 3 个动作。回复一个代码就能批准。想听的话,它会用中文、英文或葡萄牙语发语音。</p>
     <div class="cb-pts">
@@ -2556,7 +2631,7 @@ document.addEventListener('visibilitychange', function () { if (document.hidden)
 <section class="cc" id="comeco" aria-labelledby="cc-t">
  <div class="cc-stick">
   <header class="cc-head">
-    <p class="cc-idx">13 / 怎么开始</p>
+    <p class="cc-idx">14 / 如何开始</p>
     <h2 id="cc-t" data-anot-box>从试用到 <span data-anot="marca-texto">第一笔被验证的</span> 利润。</h2>
     <div class="cc-prog" aria-hidden="true"><i></i></div>
   </header>
@@ -2619,7 +2694,7 @@ document.addEventListener('visibilitychange', function () { if (document.hidden)
 <section class="ls" id="licenca" aria-labelledby="ls-t">
  <div class="ls-in">
   <header class="ls-head">
-    <p class="ls-idx">14 / 授权与安全</p>
+    <p class="ls-idx">15 / 授权和安全</p>
     <h2 id="ls-t" data-anot-box>系统是你的, <span data-anot="marca-texto">数据</span> 也是你的。</h2>
     <p class="ls-lead">你拿到源代码,装在自己的服务器上。没有月费,会员数据不经过任何人的服务器,包括我的。</p>
   </header>
@@ -2684,7 +2759,7 @@ document.addEventListener('visibilitychange', function () { if (document.hidden)
 </style>
 <section class="fq" id="faq" aria-labelledby="fq-t">
  <div class="fq-in">
-  <div class="fq-side"><p class="fq-idx">15 / 常见问题</p><h2 id="fq-t">在你开口 <em>之前</em>.</h2><p>没找到你的问题?在 WhatsApp 或 Telegram 找我,我亲自回答。</p></div>
+  <div class="fq-side"><p class="fq-idx">16 / 常见问题</p><h2 id="fq-t">在你开口 <em>之前</em>.</h2><p>没找到你的问题?在 WhatsApp 或 Telegram 找我,我亲自回答。</p></div>
   <div class="fq-list">
    <div class="fq-it"><button class="fq-q" type="button" aria-expanded="false">需要程序员吗?<i aria-hidden="true"></i></button><div class="fq-a"><div><p>日常使用不需要:一切都在面板上完成,每个功能都有 4 种语言的视频。安装按步骤大约 30 分钟,会登录服务器的人都能完成。接入平台时,平台技术按现成的协议和示例发送事件即可。卡在哪里,我来帮你。</p></div></div></div>
    <div class="fq-it"><button class="fq-q" type="button" aria-expanded="false">支持我的平台吗?<i aria-hidden="true"></i></button><div class="fq-a"><div><p>任何能在注册、充值、提现或下注时通知 CAIYUAN 的平台都支持,自研平台、白标和包网都可以。购买前可以在 2 天试用期内测试对接。</p></div></div></div>
