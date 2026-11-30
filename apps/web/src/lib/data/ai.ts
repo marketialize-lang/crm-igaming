@@ -191,3 +191,14 @@ export const aiWorkflowsApi = {
   saveVisuals: (brandId: string, body: { colors: string[]; logo?: string | null }) =>
     req<{ colors: string[]; hasLogo: boolean }>("PUT", `/ai/visuals/${brandId}`, body),
 };
+
+export interface SupervisorAgent {
+  id: string; name: string; kind: string; enabled: boolean; version: number; autonomy: string; brandIds: string[];
+  dailyTokens: number; monthlyTokens: number; dayTokens: number; monthTokens: number; monthCostUsd: number;
+  calls: number; failures7d: number; lastActivityAt: string | null;
+}
+export interface SupervisorOverview { paused: boolean; pausedAt: string | null; pendingApprovals: number; agents: SupervisorAgent[] }
+export const aiSupervisorApi = {
+  overview: () => req<SupervisorOverview>("GET", "/ai/supervisor"),
+  pause: (paused: boolean) => req<{ paused: boolean }>("PUT", "/ai/supervisor/pause", { paused }),
+};

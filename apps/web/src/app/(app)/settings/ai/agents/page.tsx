@@ -18,7 +18,7 @@ export default function AgentsPage() {
   const [selected, select] = useState<CustomAgent | null>(null);
   return (
     <div className="space-y-5">
-      <PageTitle title={t("title")} subtitle={t("subtitle")} actions={<Link className="btn-ghost" href="/settings/ai">{t("back")}</Link>} />
+      <PageTitle title={t("title")} subtitle={t("subtitle")} actions={<div className="flex gap-2"><Link className="btn-ghost" href="/settings/ai/supervisor">{t("supervisorLink")}</Link><Link className="btn-ghost" href="/settings/ai">{t("back")}</Link></div>} />
       {!mayManage ? <p className="text-muted">{t("permission")}</p> : (
         <div className="grid gap-5 xl:grid-cols-2">
           <div className="space-y-4">

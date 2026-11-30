@@ -177,6 +177,8 @@ export class AiService {
       const row = await one(tx, sql`select * from ai_settings where tenant_id = ${user.tenantId} for update`);
       if (!row?.api_key_enc || !row.model || !row.enabled) throw new ApiException(409, "ai_not_configured", "IA nao configurada: informe sua chave em Configuracoes > IA");
       if (row.provider_exhausted_at) throw new ApiException(402, "ai_tokens_exhausted", "provedor sem saldo de tokens");
+      // T18: pausa geral dos agentes (supervisor). Não afeta as funções de IA usadas direto pelo dono.
+      if (c.agentId && row.agents_paused_at) throw new ApiException(423, "ai_agents_paused", "todos os agentes estão pausados pelo supervisor");
       await tx.execute(sql`delete from ai_token_reservations where created_at < now() - interval '2 minutes'`);
       const pending = await one(tx, sql`
         select coalesce(sum(tokens), 0) as tokens, coalesce(sum(cost_usd), 0) as cost,

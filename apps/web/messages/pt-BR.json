@@ -2878,7 +2878,8 @@
       "factoryText": "Cria os 8 agentes já configurados para a casa (Suporte, Copiloto, Analista do dono, Analista de influenciadores, Configuração, Campanhas, Imagens e Operação), todos em “aprovar” e com teto de tokens, e as respostas-modelo do Suporte nos 4 idiomas para você revisar. Pode rodar de novo: nada é duplicado.",
       "factoryBrand": "Casa",
       "factoryButton": "Criar agentes prontos",
-      "factoryDone": "{agents} agentes criados · {articles} respostas-modelo para revisar"
+      "factoryDone": "{agents} agentes criados · {articles} respostas-modelo para revisar",
+      "supervisorLink": "Supervisor"
     },
     "tokens": {
       "title": "Saldo de tokens",
@@ -3082,6 +3083,33 @@
         "tradutor": "Tradutor",
         "teste": "Teste"
       }
+    },
+    "supervisor": {
+      "title": "Supervisor de agentes",
+      "subtitle": "Todos os agentes num lugar só: consumo, falhas, última atividade e pausa geral.",
+      "back": "Agentes",
+      "permission": "Só quem gerencia as configurações vê o supervisor.",
+      "runningTitle": "Agentes ativos",
+      "runningText": "Os agentes trabalham dentro dos limites de cada um. Nada chega ao jogador sem aprovação.",
+      "pausedTitle": "Todos os agentes pausados",
+      "pausedText": "Pausados em {at}. O histórico e as configurações continuam guardados.",
+      "pending": "{n} aprovações esperando",
+      "openQueue": "abrir fila",
+      "pauseAll": "Parar todos os agentes",
+      "resume": "Retomar agentes",
+      "empty": "Nenhum agente ainda.",
+      "createLink": "Criar agentes prontos",
+      "agent": "Agente",
+      "status": "Situação",
+      "today": "Tokens hoje",
+      "month": "Tokens no mês",
+      "cost": "Custo no mês",
+      "failures": "Falhas (7 dias)",
+      "last": "Última atividade",
+      "stPaused": "pausado (geral)",
+      "stOn": "ativo",
+      "stOff": "desligado",
+      "never": "nunca"
     }
   },
   "uplift": {

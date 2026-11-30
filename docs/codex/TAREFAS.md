@@ -319,7 +319,7 @@ Ao terminar cada uma, atualize a seção "Estado" no fim deste arquivo com: tare
 
 | T17 | | | |
 
-| T18 | | | |
+| T18 | wip/fase-1 → main | (parcial, Claude) | Feito: `GET /ai/supervisor` (consumo hoje/mês, custo, falhas 7 d, última atividade por agente, com escopo de casas; aprovações pendentes), `PUT /ai/supervisor/pause` (pausa geral auditada; `complete()` recusa chamadas de agentes com 423), migração 0033, tela Configurações › IA › Supervisor, testes `ai-supervisor.test.ts`, selo removido da página. **Falta para o Codex:** linha dos agentes no relatório do Chefe no bolso e o roteiro do tutorial `ai-supervisor` |
 | T19 | codex/t19-concorrentes → main | [#15](https://github.com/marketialize-lang/crm-igaming/pull/15) | Pesquisa de dez fornecedores e dez propostas priorizadas por valor e esforço |
 | T20 | wip/fase-1 → main | (feito por Claude) | Seção 10 · Agentes de IA: 9 cards (supervisor com selo de próxima atualização), bônus de 100 milhões de tokens, calculadora de economia com a conta à vista, 4 idiomas |
 | T21 | codex/t21-diagnostico-ao-vivo → main | [#8](https://github.com/marketialize-lang/crm-igaming/pull/8) | Contador ao vivo, revelação dos vazamentos, PNG e estimativas no WhatsApp |

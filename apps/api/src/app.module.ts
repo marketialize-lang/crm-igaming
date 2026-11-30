@@ -102,6 +102,7 @@ import { AiMediaService } from "./ai/ai-media.js";
 import { AiAnalysesController } from "./ai/ai-analyses.controller.js";
 import { AiAnalysesService } from "./ai/ai-analyses.js";
 import { AiAgentsController } from "./ai/ai-agents.controller.js";
+import { AiSupervisorController, AiSupervisorService } from "./ai/ai-supervisor.js";
 import { AiAgentsService } from "./ai/ai-agents.js";
 import { AiController } from "./ai/ai.controller.js";
 import { SupportController, SupportService } from "./support/support.service.js";
@@ -116,6 +117,7 @@ import { PocketService } from "./pocket/pocket.service.js";
     SmsController,
     AiController,
     AiAgentsController,
+    AiSupervisorController,
     AiAnalysesController,
     AiWorkflowsController,
     PocketController,
@@ -159,6 +161,7 @@ import { PocketService } from "./pocket/pocket.service.js";
     GamesController,
   ],
   providers: [
+    AiSupervisorService,
     DbService,
     CryptoService,
     AuditService,

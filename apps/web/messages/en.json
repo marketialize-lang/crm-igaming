@@ -2878,7 +2878,8 @@
       "factoryText": "Creates the 8 agents already set up for the house (Support, Copilot, Owner’s analyst, Influencer analyst, Setup, Campaigns, Images and Operations), all on “approve” with token limits, plus Support template answers in 4 languages for you to review. Safe to run again: nothing is duplicated.",
       "factoryBrand": "House",
       "factoryButton": "Create ready-made agents",
-      "factoryDone": "{agents} agents created · {articles} template answers to review"
+      "factoryDone": "{agents} agents created · {articles} template answers to review",
+      "supervisorLink": "Supervisor"
     },
     "tokens": {
       "title": "Token balance",
@@ -3082,6 +3083,33 @@
         "tradutor": "Translator",
         "teste": "Test"
       }
+    },
+    "supervisor": {
+      "title": "Agent supervisor",
+      "subtitle": "All agents in one place: usage, failures, last activity and a global pause.",
+      "back": "Agents",
+      "permission": "Only users who manage settings can see the supervisor.",
+      "runningTitle": "Agents running",
+      "runningText": "Agents work within their own limits. Nothing reaches a player without approval.",
+      "pausedTitle": "All agents paused",
+      "pausedText": "Paused at {at}. History and settings are kept.",
+      "pending": "{n} approvals waiting",
+      "openQueue": "open queue",
+      "pauseAll": "Stop all agents",
+      "resume": "Resume agents",
+      "empty": "No agents yet.",
+      "createLink": "Create ready-made agents",
+      "agent": "Agent",
+      "status": "Status",
+      "today": "Tokens today",
+      "month": "Tokens this month",
+      "cost": "Cost this month",
+      "failures": "Failures (7 days)",
+      "last": "Last activity",
+      "stPaused": "paused (global)",
+      "stOn": "on",
+      "stOff": "off",
+      "never": "never"
     }
   },
   "uplift": {

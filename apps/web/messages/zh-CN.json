@@ -2878,7 +2878,8 @@
       "factoryText": "为该平台创建 8 个已配置好的助手（客服、客服副驾、老板数据分析、主播代理分析、配置向导、营销文案、活动图片和运营监控），全部设为“需批准”并带 Token 上限，同时生成四种语言的客服模板回答供你审核。可重复执行，不会重复创建。",
       "factoryBrand": "平台",
       "factoryButton": "创建预设助手",
-      "factoryDone": "已创建 {agents} 个助手 · {articles} 条模板回答待审核"
+      "factoryDone": "已创建 {agents} 个助手 · {articles} 条模板回答待审核",
+      "supervisorLink": "总管"
     },
     "tokens": {
       "title": "令牌余额",
@@ -3082,6 +3083,33 @@
         "tradutor": "翻译",
         "teste": "测试"
       }
+    },
+    "supervisor": {
+      "title": "助手总管",
+      "subtitle": "所有助手一目了然：消耗、失败、最近活动和一键暂停。",
+      "back": "助手",
+      "permission": "只有管理设置的用户可以查看总管。",
+      "runningTitle": "助手运行中",
+      "runningText": "每个助手都在自己的上限内工作，没有批准不会发给会员。",
+      "pausedTitle": "所有助手已暂停",
+      "pausedText": "暂停于 {at}。历史和配置都会保留。",
+      "pending": "{n} 项待批准",
+      "openQueue": "打开队列",
+      "pauseAll": "停止所有助手",
+      "resume": "恢复助手",
+      "empty": "还没有助手。",
+      "createLink": "创建预设助手",
+      "agent": "助手",
+      "status": "状态",
+      "today": "今日 Token",
+      "month": "本月 Token",
+      "cost": "本月花费",
+      "failures": "失败（7 天）",
+      "last": "最近活动",
+      "stPaused": "已暂停（全局）",
+      "stOn": "运行中",
+      "stOff": "已关闭",
+      "never": "从未"
     }
   },
   "uplift": {
