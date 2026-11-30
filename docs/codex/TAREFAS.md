@@ -85,6 +85,76 @@
 
 ---
 
+---
+
+# Rodada 2 — 30/11/2026 (tarde)
+
+> Regras gerais: as mesmas do topo deste arquivo e do `AGENTS.md` na raiz. Uma tarefa = um PR. Ao terminar, atualize a tabela "Estado".
+
+## T6 — Player da VSL: robustez e sem "capítulos" na tela (prioridade alta)
+
+**Liberado nesta tarefa:** `vsl-src/player.html` e o bloco da VSL em `site/index.html` (entre `<!-- VSL:INICIO -->` e `<!-- VSL:FIM -->`). Continua proibido: `vsl-src/caps/**`, `vsl-src/strings/**`, `vsl-src/timing/**`, `site/vsl/**` (Claude está regravando o conteúdo).
+
+**Fazer:**
+1. **Nada de "Capítulo 1/2/3/4" nem "Vídeo · 4 capítulos curtos" na tela.** O espectador deve ver um vídeo único: uma barra de progresso contínua (o tempo total), sem divisões numeradas e sem rótulo de capítulo. A troca entre os 4 arquivos continua existindo por baixo, invisível. Ajuste o texto de cima do player (`vsl-eye`) para algo neutro (ex.: "Assista antes de decidir"), nos 4 idiomas via `site/i18n/extra.py`.
+2. Corrigir os achados da `docs/codex/REVISAO-2026-11-30.md` na seção VSL: troca rápida que dessincroniza áudio e imagem (alta), esperas sem prazo, `play()` rejeitado no iOS sem aviso (mostrar botão "toque para continuar"), tela cheia sem suporte no iPhone (modo expandido por CSS). O ticker do `engine.js` fica para Claude (pasta `assets` pode ser lida, não editada).
+3. A barra continua clicável para pular para qualquer ponto do vídeo (converter o ponto clicado em arquivo + tempo).
+4. Rodar `python3 site/i18n/build.py` e conferir que en/zh/es saíram iguais ao pt nessa parte.
+
+**Pronto quando:** PR com teste simulado (como o que você fez na T3) cobrindo troca rápida e clique na barra, sem erro de console nas 4 páginas.
+
+---
+
+## T7 — Página de vendas: "Diagnóstico da sua casa" (prioridade alta)
+
+**Objetivo:** o dono da casa digita os números dele e a página mostra, na hora, **onde está o dinheiro que ele está deixando na mesa**, quanto isso dá por mês e por ano, e chama para o diagnóstico real no WhatsApp.
+
+**Onde:** nova seção logo depois de `#simulador` (antes de `#trafego`), `id="diagnostico"`. Use o mesmo sistema visual da página (fontes, cores, espaçamentos, cartões, botões das seções vizinhas). **Não crie estilo novo.** Renumere os índices "NN / ..." das seções seguintes.
+
+**Campos (todos com exemplo no placeholder, aceitando vazio):**
+| Campo | Unidade |
+|---|---|
+| Cadastros por mês | número |
+| Quantos fazem o 1º depósito | % dos cadastros |
+| Depósito médio | moeda (seletor BRL, USD, PHP, INR, MXN, com o símbolo certo) |
+| Quantos voltam para o 2º depósito | % de quem fez o 1º |
+| Gasto com bônus por mês | moeda |
+| Jogadores que pararam de depositar há mais de 30 dias | número |
+
+**Cálculo (mostre a conta, sem esconder nada):**
+- **Cadastros que nunca depositaram** = cadastros × (1 − %1º). Cenário: "se você recuperar R% deles" → valor = cadastros parados × R% × depósito médio.
+- **Quem não voltou para o 2º depósito** = cadastros × %1º × (1 − %2º). Cenário: "se S% a mais voltarem" → valor = esses jogadores × S% × depósito médio.
+- **Bônus que vai para quem depositaria de qualquer jeito** = gasto com bônus × B%. É dinheiro que dá para economizar medindo com grupo de controle.
+- **Jogadores parados** = parados × P% × depósito médio.
+- R, S, B e P são **controles deslizantes à vista**, com valor inicial conservador (R=5%, S=5%, B=20%, P=3%) e a frase: "Premissas ajustáveis. Mexa para ver outros cenários. O número real a gente mede com os dados da sua casa."
+- Mostrar os 4 vazamentos **ordenados do maior para o menor**, cada um com uma frase curta de diagnóstico ("Seu maior vazamento está em…") e qual função do CAIYUAN resolve (recuperação de PIX, régua do 2º depósito, detector de bônus desperdiçado, reativação por temperatura).
+- Total por mês e por ano, com o rótulo **"estimativa"** sempre visível.
+- **Proibido:** comparar com "média do mercado", dizer "você está abaixo do normal" ou qualquer número que não venha da conta acima.
+
+**Fim da seção:** botão "Quero o diagnóstico com os dados reais da minha casa" → mesmo link de WhatsApp que a página já usa, com os números digitados no texto da mensagem (`?text=`), para o Rafael receber o lead já qualificado.
+
+**Idiomas:** textos novos em `site/i18n/extra.py` (en, zh-CN, es), seguindo `docs/GLOSSARIO.md`. Rodar `python3 site/i18n/build.py`.
+
+**Pronto quando:** PR com captura da seção no celular (390 px) e no desktop, nos 4 idiomas, com um exemplo preenchido; sem erro de console; Lighthouse de acessibilidade sem regressão.
+
+---
+
+## T8 — Teste grátis passa de 7 para 2 dias (prioridade média)
+
+**Fazer:**
+- `apps/api/src/config.ts`: `TRIAL_DAYS` padrão 2 (continua configurável por variável de ambiente).
+- `apps/api/src/scripts/trial-janitor.ts`: os lembretes hoje são D5/D6 (pensados para 7 dias). Torne-os **relativos ao fim**: um aviso quando faltar 1 dia e outro quando faltarem 3 horas, funcionando para qualquer `TRIAL_DAYS`. Ajuste os testes.
+- Textos que falam do teste de 7 dias: painel (`apps/web/messages/*.json`), página (`site/index.html` + `site/i18n/*.py`), docs (`docs/OPERACAO-TRIAL.md`, `docs/INSTALACAO.md` e equivalentes en/zh/es). **Atenção:** "7 dias" aparece também em outras coisas (janelas de 7 dias, previsão de 7 dias, retenção de logs). Troque **só** o que for do teste grátis. Liste no PR cada ocorrência trocada e cada uma mantida.
+- Não mexer em `vsl-src/**` (Claude atualiza a VSL).
+
+**Pronto quando:** CI verde e a lista de ocorrências no PR.
+
+---
+
+## T9 — Manter o BACKLOG vivo (contínuo)
+
+Sempre que encontrar algo fora da tarefa atual, registre em `docs/codex/BACKLOG.md` (no mesmo PR da tarefa). Não implemente sem uma tarefa.
+
 ## Depois das tarefas
 
 Ao terminar cada uma, atualize a seção "Estado" no fim deste arquivo com: tarefa · branch · link do PR · resumo de uma linha. Claude revisa e faz o merge.
@@ -98,3 +168,6 @@ Ao terminar cada uma, atualize a seção "Estado" no fim deste arquivo com: tare
 | T3 | codex/t3-revisao → main | [#1](https://github.com/marketialize-lang/crm-igaming/pull/1) | Revisão independente do cache, da fila, da VSL e da renderização dos tutoriais |
 | T4 | — | (feito por Claude) | Varredura sem pendências: semelhanças pt/es são palavras iguais; divergências de variáveis são plurais ICU válidos |
 | T5 | wip/fase-1 → main | 71f8545 (feito por Claude) | Loops pausados fora da tela (299→59 quadros/s), fonte sem bloqueio, rodapé acessível. Pendente: contraste do laranja da marca (decisão de design) e hreflang absoluto (falta o domínio) |
+| T6 | | | |
+| T7 | | | |
+| T8 | | | |
