@@ -257,6 +257,11 @@ Ao terminar cada uma, atualize a seção "Estado" no fim deste arquivo com: tare
 | T11 | codex/t11-chargeback → main | [#10](https://github.com/marketialize-lang/crm-igaming/pull/10) | Painel com totais por casa, taxas por pagamento e origem e histórico de chargebacks |
 | T12 | | | |
 | T13 | codex/t13-desenho-agentes → main | [#9](https://github.com/marketialize-lang/crm-igaming/pull/9) | Auditoria das onze capacidades e desenho de permissões, dados, telas e testes para T14–T18 |
+
+| T11 | | | |
+| T12 | codex/t12-extrato-link → main | [#12](https://github.com/marketialize-lang/crm-igaming/pull/12) | Extrato público por link expirável e revogável, com comissão e códigos de jogadores |
+| T13 | | | |
+
 | T14 | | | |
 | T15 | | | |
 | T16 | | | |

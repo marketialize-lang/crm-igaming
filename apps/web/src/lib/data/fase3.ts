@@ -162,7 +162,21 @@ function download(path: string) {
   a.remove();
 }
 
+export interface SharedInfluencerStatement {
+  brandName: string;
+  period: string;
+  latestPeriod: string;
+  players: number;
+  depositors: number;
+  commission: { amount: string; currency: string; status: "pending" | "approved" | "paid" } | null;
+  playerCodes: string[];
+  pageSize: number;
+}
+
 export const f3 = {
+  statementLink: (id: string) => req<{ expiresAt: string | null }>("GET", `/influencers/${id}/statement-link`),
+  createStatementLink: (id: string, days: number) => req<{ token: string; expiresAt: string }>("POST", `/influencers/${id}/statement-link`, { days }),
+  revokeStatementLink: (id: string) => req<void>("DELETE", `/influencers/${id}/statement-link`),
   // ---------- influenciadores
   listInfluencers: (p: { brandId?: string; status?: string; q?: string; parentId?: string }) => req<InfluencerListItem[]>("GET", `/influencers${qs(p)}`),
   getInfluencer: (id: string) => req<InfluencerDetail>("GET", `/influencers/${id}`),

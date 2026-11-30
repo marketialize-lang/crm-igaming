@@ -2,6 +2,7 @@ import "reflect-metadata";
 import { NestFactory } from "@nestjs/core";
 import { RequestMethod } from "@nestjs/common";
 import type { NestExpressApplication } from "@nestjs/platform-express";
+import type { Request, Response, NextFunction } from "express";
 import cookieParser from "cookie-parser";
 import { AppModule } from "./app.module.js";
 import { assertDeploymentConfig, config } from "./config.js";
@@ -19,15 +20,20 @@ export async function createApp(opts: { logger?: boolean } = {}): Promise<NestEx
   app.set("trust proxy", config.trustProxy);
   app.disable("x-powered-by");
   app.use(siteCors());
+  app.use((req: Request, res: Response, next: NextFunction) => {
+    res.setHeader("X-Content-Type-Options", "nosniff");
+    res.setHeader("Referrer-Policy", "no-referrer");
+    if (req.path.replace(/\/$/, "") === "/api/v1/shared/influencer-statement") {
+      res.setHeader("Cache-Control", "private, no-store");
+      res.setHeader("X-Robots-Tag", "noindex, nofollow");
+    } else {
+      res.setHeader("Cache-Control", "no-store");
+    }
+    next();
+  });
   app.use(jsonBodies());
   app.use(cookieParser());
   app.use(csrfGuard());
-  app.use((_req: unknown, res: { setHeader: (k: string, v: string) => void }, next: () => void) => {
-    res.setHeader("X-Content-Type-Options", "nosniff");
-    res.setHeader("Referrer-Policy", "no-referrer");
-    res.setHeader("Cache-Control", "no-store");
-    next();
-  });
   app.setGlobalPrefix("api/v1", {
     exclude: [
       { path: "r/:code", method: RequestMethod.GET },

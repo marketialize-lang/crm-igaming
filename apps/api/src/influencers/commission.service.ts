@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto";
 import { HttpStatus, Injectable, Logger } from "@nestjs/common";
 import type { Response } from "express";
 import { sql } from "drizzle-orm";
@@ -331,6 +332,52 @@ export class CommissionService {
       const s = await this.loadStatement(tx, user, id);
       return this.statementView(s, await this.enrich(tx, s.snapshot as Statement));
     });
+  }
+
+  /** Projeção pública. O chamador já validou o link e abriu a transação do tenant. */
+  async sharedStatement(tx: Tx, q: { tenantId: string; brandId: string; influencerId: string; period?: string; offset: number }) {
+    const brand = await this.brandOf(tx, null, q.brandId, q.tenantId);
+    const now = clockNow();
+    const current = periodOfDay(localDay(now.toISOString(), brand.tz));
+    const period = q.period ?? current;
+    if (!PERIOD_RE.test(period) || period > current) throw badRequest("periodo invalido");
+    const start = this.bounds(period, brand.tz);
+    const end = this.bounds(nextPeriod(period), brand.tz);
+    const pageSize = 50;
+    const cohort = sql`p.brand_id = ${q.brandId} and p.influencer_id = ${q.influencerId}
+      and p.registered_at >= ${start} and p.registered_at < ${end}`;
+    const totals = await one(tx, sql`
+      select count(*)::int as players, count(*) filter (where exists (
+        select 1 from transactions t where t.player_id = p.id and t.brand_id = p.brand_id
+          and t.kind = 'deposit' and t.status = 'confirmado' and t.occurred_at >= ${start} and t.occurred_at < ${end}
+      ))::int as depositors from players p where ${cohort}`);
+    const codes = await rows(tx, sql`
+      select p.id from players p where ${cohort}
+      order by p.registered_at, p.id limit ${pageSize} offset ${q.offset}`);
+    const stored = await one(tx, sql`
+      select total::text, currency, status from commission_statements
+      where influencer_id = ${q.influencerId} and brand_id = ${q.brandId} and period = ${period}`);
+    let commission: { amount: string; currency: string; status: "pending" | "approved" | "paid" } | null = null;
+    if (stored) {
+      commission = {
+        amount: stored.total, currency: stored.currency,
+        status: stored.status === "pago" ? "paid" : stored.status === "aprovado" ? "approved" : "pending",
+      };
+    } else {
+      const closings = await this.closings(tx, q.brandId);
+      const hasDeal = await one(tx, sql`
+        select 1 from influencer_deals where influencer_id = ${q.influencerId} and brand_id = ${q.brandId}
+          and starts_on < ${nextPeriod(period) + "-01"}::date limit 1`);
+      if (hasDeal && !closings.some((c) => c.periodo === period)) {
+        const preview = (await this.computePeriod(tx, brand, period, now, closings)).results.get(q.influencerId)?.statement;
+        if (preview) commission = { amount: preview.resumo.total, currency: preview.moeda, status: "pending" };
+      }
+    }
+    return {
+      brandName: brand.name, period, latestPeriod: current,
+      players: Number(totals?.players ?? 0), depositors: Number(totals?.depositors ?? 0), commission,
+      playerCodes: codes.map((r) => createHash("sha256").update(`${q.influencerId}:${r.id}`).digest("hex").slice(0, 20)), pageSize,
+    };
   }
 
   /** Previa (periodo aberto) do extrato de 1 influenciador. */
