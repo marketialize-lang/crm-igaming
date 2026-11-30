@@ -92,6 +92,26 @@ export const money2 = (x: number | string | null | undefined) => Number(x ?? 0).
  * Baleias da casa: top 50 por NGR de 90 dias, limitado aos 10% maiores (com NGR > 0) — em casa pequena o top 50 seria todo mundo.
  * Devolve id, brand_id, ngr, rk (posicao na casa).
  */
+/**
+ * Ranking de baleias de UMA casa, com cache curto quando o calculo e caro.
+ * O alerta de baleia esfriando roda a cada evento; recalcular o NGR de 90 dias de toda a casa a cada evento
+ * derrubava o banco em casas grandes (consulta de segundos, varias em paralelo). Casa pequena (calculo rapido)
+ * nao entra no cache, entao o resultado continua imediato. TTL: WHALES_CACHE_MS (padrao 10 min).
+ */
+const WHALE_CACHE = new Map<string, { at: number; ranks: Map<string, { rk: number; ngr: number }> }>();
+const WHALE_TTL_MS = Number(process.env.WHALES_CACHE_MS ?? 10 * 60_000);
+const WHALE_SLOW_MS = 300;
+export async function whaleRanks(tx: Tx, brandId: string, now: Date): Promise<Map<string, { rk: number; ngr: number }>> {
+  const hit = WHALE_CACHE.get(brandId);
+  if (hit && Date.now() - hit.at < WHALE_TTL_MS) return hit.ranks;
+  const t0 = Date.now();
+  const rs = await rows(tx, whalesSql([brandId], now));
+  const ranks = new Map(rs.map((r) => [r.id as string, { rk: Number(r.rk), ngr: Number(r.ngr) }]));
+  if (WHALE_TTL_MS > 0 && Date.now() - t0 > WHALE_SLOW_MS) WHALE_CACHE.set(brandId, { at: Date.now(), ranks });
+  else WHALE_CACHE.delete(brandId);
+  return ranks;
+}
+
 export function whalesSql(brandIds: string[], now: Date) {
   const N = sql`${now.toISOString()}::timestamptz`;
   return sql`

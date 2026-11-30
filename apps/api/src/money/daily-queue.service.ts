@@ -8,7 +8,7 @@ import { RealtimeService } from "../realtime/realtime.service.js";
 import { ApiException, badRequest, forbidden, iso, notFound } from "../common/http.js";
 import { allowedBrand, can } from "../auth/permissions.js";
 import { now as clockNow } from "../common/clock.js";
-import { DAY_MS, DEFAULT_MONEY, localDay, localHour, money2, moneyOf, userTimezone, UUID, whalesSql } from "./common.js";
+import { DAY_MS, DEFAULT_MONEY, localDay, localHour, money2, moneyOf, userTimezone, UUID, whaleRanks } from "./common.js";
 import { ROLE_PERMISSIONS } from "../auth/permissions.js";
 import type { Role } from "@crm/shared";
 
@@ -74,8 +74,7 @@ export class DailyQueueService {
     const brands = (await rows(tx, sql`select id from brands where ${brandIds ? sql`id = any(${arr(brandIds)}::uuid[])` : sql`true`}`)).map((b) => b.id as string);
     const top = new Set<string>();
     if (brands.length) {
-      const pv = await rows(tx, whalesSql(brands, now));
-      for (const r of pv) top.add(r.id);
+      for (const b of brands) for (const id of (await whaleRanks(tx, b, now)).keys()) top.add(id);
     }
     const ps = await rows(tx, sql`
       select p.id, p.brand_id, p.temperature, p.risk_score, p.revenue_at_risk_base::float8 as risk_base, p.value_tier, p.deposit_count,
