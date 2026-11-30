@@ -750,7 +750,7 @@ document.addEventListener('visibilitychange', function () { if (document.hidden)
   const player = document.getElementById('vsl-frame');
   const language = {"pt-BR":'pt',en:'en','zh-CN':'zh',es:'es'}[document.documentElement.lang] || 'pt';
   const base = (language === 'pt' ? '' : '../') + 'vsl/' + language + '/';
-  const DURS = {"pt": [73.739, 69.507, 99.868, 61.376], "en": [80.41, 71.85, 109.74, 66.47], "zh": [69.58, 63.8, 98.29, 59.62], "es": [78.295, 77.788, 113.541, 67.64]};
+  const DURS = {"pt": [73.28, 68.709, 123.876, 67.133], "en": [79.56, 70.83, 134.2, 72.82], "zh": [69.12, 63.17, 118.77, 64.15], "es": [77.561, 76.91, 136.913, 74.411]};
   const durations = DURS[language];
   const offsets = [0];
   durations.forEach((duration) => offsets.push(offsets[offsets.length - 1] + duration));

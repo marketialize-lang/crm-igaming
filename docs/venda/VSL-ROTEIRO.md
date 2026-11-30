@@ -1,12 +1,12 @@
 # VSL do CAIYUAN 财源 — roteiro v2 (pt-BR)
 
-Formato: vídeo único de cerca de 5 minutos para o espectador (barra de progresso contínua, sem rótulo de capítulo). Por baixo, 4 arquivos tocados em sequência pelo player da página. Narração e legenda em pt-BR, en, zh-CN e es. Fonte única do texto: `roteiro-v2.json` (fora do repositório) → `vsl-src/timing/<idioma>/capN.json`.
+Formato: vídeo único de cerca de 6 minutos para o espectador (barra de progresso contínua, sem rótulo de capítulo). Por baixo, 4 arquivos tocados em sequência pelo player da página. Narração e legenda em pt-BR, en, zh-CN e es. Fonte única do texto: `roteiro-v2.json` (fora do repositório) → `vsl-src/timing/<idioma>/capN.json`.
 
 Linha persuasiva da v2: dor oculta (o GGR esconde para onde o dinheiro vai), urgência oculta (o concorrente que mede lucro por jogador paga mais pelo mesmo tráfego), por que outros CRMs não bastam (contam depósito e disparam mensagem, mas não mostram o lucro real de cada ação), todas as funções (incluindo equipe e financeiro) e o fechamento "cada mês sem enxergar isso é dinheiro que não volta".
 
 Números marcados como exemplo são ilustrativos e aparecem com o selo "valores de exemplo".
 
-## Parte 1 · Para onde vai o seu dinheiro (~74 s)
+## Parte 1 · Para onde vai o seu dinheiro (~73 s)
 
 1. Todo dono de casa de apostas abre o painel e olha primeiro o GGR. E é justamente esse número que esconde para onde o seu dinheiro está indo.
 2. Pega uma casa que fez um milhão de GGR no mês. Primeiro sai o royalty de cada provedor de jogo. Depois sai o imposto do país. Depois sai a taxa de cada método de pagamento, no depósito e no saque.
@@ -15,7 +15,7 @@ Números marcados como exemplo são ilustrativos e aparecem com o selo "valores 
 5. Sem enxergar isso, a casa corta o que dá lucro, continua pagando o que dá prejuízo, e repete o mesmo erro todo mês.
 6. E esse erro fica mais caro a cada mês, porque a casa concorrente que já mede o lucro de cada jogador consegue pagar mais pelo mesmo tráfego e leva os seus melhores jogadores. Existem outros CRMs de apostas por aí. Eles contam depósito e disparam mensagem, mas não mostram quanto cada ação deixou de lucro de verdade no seu bolso.
 
-## Parte 2 · O que o CAIYUAN faz (~70 s)
+## Parte 2 · O que o CAIYUAN faz (~69 s)
 
 7. O CAIYUAN foi feito para resolver isso: é um CRM de jogadores que mostra o lucro real. De cada jogador, de cada país e de cada jogo, já descontando royalty, imposto, taxa, bônus e comissão.
 8. Cada depósito aparece na hora. Cada jogador fica numa coluna, de novo cadastro até congelado, e muda de coluna sozinho quando deposita ou some.
@@ -23,7 +23,7 @@ Números marcados como exemplo são ilustrativos e aparecem com o selo "valores 
 10. A régua confere tudo antes de cada envio. Se o jogador já depositou, ela para. Você não paga mensagem para quem já voltou.
 11. No tráfego, cada jogador fica ligado à fonte que trouxe ele: anúncio, blogueiro, afiliado ou orgânico. E aparece o que ninguém te mostrava: às vezes o depositante mais barato é o que dá prejuízo. Sinais de fraude, como o mesmo aparelho em várias contas, seguram o pagamento do CPA até você decidir.
 
-## Parte 3 · Como ele prova o lucro e acha dinheiro (~100 s)
+## Parte 3 · Como ele prova o lucro e acha dinheiro (~124 s)
 
 12. Agora vem a parte que esses outros sistemas não fazem. Cada régua separa, por sorteio, uma parte dos jogadores que não recebe nada. O CAIYUAN compara os dois grupos e mostra quanto lucro real a régua trouxe a mais.
 13. Deu lucro, você vê o valor. Deu prejuízo, com segurança estatística, a régua pausa sozinha. E entre duas ofertas, a que rende mais passa a receber mais jogadores.
@@ -34,16 +34,17 @@ Números marcados como exemplo são ilustrativos e aparecem com o selo "valores 
 18. Tudo isso vira uma fila de dinheiro, com as ações em ordem de valor e quanto cada uma deve render. Você aprova com um clique.
 19. Ou pelo celular. Todo dia o relatório chega no seu Telegram ou WhatsApp, em português, inglês ou chinês. Você responde um código e está aprovado.
 20. E a operação inteira fica no mesmo lugar. Cada funcionário bate o ponto no painel, e as horas, o salário e a comissão de cada um saem calculados. O financeiro fecha o mês com contas a pagar, fluxo de caixa e o resultado de cada casa.
+21. E você ainda ganha oito agentes de inteligência artificial trabalhando para a sua casa. Um responde o suporte, outro ajuda o atendente, outro escreve e traduz as campanhas, outro cria as imagens dos bônus, e outro vigia depósitos, saques e filas. Você cria quantos agentes quiser, cada um com limite de gasto, e nada chega ao jogador sem a sua aprovação.
 
-## Parte 4 · Como você começa (~61 s)
+## Parte 4 · Como você começa (~67 s)
 
-21. E o CAIYUAN é seu. Você recebe o código-fonte com licença vitalícia, sem mensalidade, e instala no seu servidor. Os dados dos seus jogadores ficam com você e não passam pelo servidor de ninguém.
-22. A instalação leva cerca de trinta minutos num servidor simples. A plataforma da casa envia os eventos usando o contrato e os exemplos que já vêm prontos. Várias casas cabem num painel só, cada uma isolada, com moeda, fuso e idioma próprios.
-23. O painel funciona em português, inglês, chinês e espanhol. Cada função tem vídeo tutorial nos quatro idiomas. E o suporte é comigo, direto, no WhatsApp e no Telegram.
-24. Para começar, você testa por dois dias. Com trinta dias de dados da sua casa, eu te entrego um diagnóstico de onde o dinheiro está escapando.
-25. Cada mês sem enxergar isso é dinheiro que não volta. Clica no botão abaixo do vídeo, fala comigo, e vamos descobrir quanto a sua casa está deixando na mesa.
+22. E o CAIYUAN é seu. Você recebe o código-fonte com licença vitalícia, sem mensalidade, e instala no seu servidor. Os dados dos seus jogadores ficam com você e não passam pelo servidor de ninguém.
+23. A instalação leva cerca de trinta minutos num servidor simples. A plataforma da casa envia os eventos usando o contrato e os exemplos que já vêm prontos. Várias casas cabem num painel só, cada uma isolada, com moeda, fuso e idioma próprios.
+24. O painel funciona em português, inglês, chinês e espanhol. Cada função tem vídeo tutorial nos quatro idiomas. E o suporte é comigo, direto, no WhatsApp e no Telegram.
+25. Para começar, você testa por dois dias. Com trinta dias de dados da sua casa, eu te entrego um diagnóstico de onde o dinheiro está escapando. E na compra você ganha cem milhões de tokens de bônus, para os agentes trabalharem desde o primeiro dia.
+26. Cada mês sem enxergar isso é dinheiro que não volta. Clica no botão abaixo do vídeo, fala comigo, e vamos descobrir quanto a sua casa está deixando na mesa.
 
-Cenas novas da v2: parte 1, parágrafo 6 (sua casa × concorrente que mede lucro; "Um CRM comum": conta depósitos ✓, dispara mensagens ✓, lucro real de cada ação ?) e parte 3, parágrafo 9 (ponto de hoje com horas, salários e comissões; fechamento do mês com contas a pagar, fluxo de caixa e resultado da casa).
+Cenas novas da v2.1: parte 3, último parágrafo (8 agentes de IA, "crie quantos quiser", limite de gasto, só age com aprovação) e parte 4 (100 milhões de tokens de bônus na compra). Transições com luz atravessando a tela e whoosh sutil; voz com tratamento mais firme e próximo. Cenas da v2: parte 1, parágrafo 6 (sua casa × concorrente que mede lucro; "Um CRM comum": conta depósitos ✓, dispara mensagens ✓, lucro real de cada ação ?) e parte 3, parágrafo 9 (ponto de hoje com horas, salários e comissões; fechamento do mês com contas a pagar, fluxo de caixa e resultado da casa).
 
 ## O que aparece em cada parágrafo (resumo)
 

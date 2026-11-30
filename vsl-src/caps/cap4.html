@@ -1,4 +1,5 @@
 <!--STYLE-->
+.tokn{white-space:nowrap;font-size:190px;font-weight:800;letter-spacing:-.05em;line-height:1;margin-top:10px;color:#fff}.tokl{white-space:nowrap;font-size:52px;font-weight:700;letter-spacing:-.02em;margin-top:14px;color:var(--gold)}
 .lic{width:820px;height:480px}
 .lic ul{list-style:none;margin:26px 0 0;padding:0}
 .lic li{display:flex;align-items:center;gap:20px;margin:0 0 22px;font-size:44px;font-weight:700;opacity:0}
@@ -62,8 +63,9 @@
     <div class="sup" id="w2" style="left:5300px;top:760px"><i style="background:#2aabee"></i>Telegram</div>
     <div class="cap abs o0" id="supcap" style="left:5850px;top:800px">{{SUP}}</div>
     <!-- Z3 · teste e diagnóstico -->
-    <div class="seven" id="sev" style="left:7020px;top:250px">7</div>
+    <div class="seven" id="sev" style="left:7020px;top:250px">2</div>
     <div class="abs o0" id="sevl" style="left:7040px;top:640px;font-size:64px;font-weight:800;letter-spacing:-.03em;white-space:nowrap">{{SEVL}}</div>
+    <div class="abs" id="tok" style="left:7080px;top:230px;opacity:0"><div class="cap sig" style="font-size:34px">{{TOKC}}</div><div class="tokn">{{TOKN}}</div><div class="tokl">{{TOKL}}</div></div>
     <div class="tile doc" id="doc" style="left:7900px;top:200px"><div class="cap">{{DOCCAP}}</div><div class="t" style="font-size:48px;margin-top:10px">{{DOCT}}</div>
       <div class="row" id="dr1">{{DR1}}<span>🔎</span></div><div class="row" id="dr2">{{DR2}}<span>🔎</span></div><div class="row" id="dr3">{{DR3}}<span>🔎</span></div></div>
     <!-- Z4 · chamada final -->
@@ -101,6 +103,9 @@ tl.fromTo('#sev',{opacity:0,scale:2.2},{opacity:1,scale:1,duration:.7,ease:'powe
 fly('#doc',S(3,1),{x:120,y:0,rotate:2,scale:.96},.6);
 ['#dr1','#dr2','#dr3'].forEach((r,i)=>tl.fromTo(r,{opacity:0,x:40},{opacity:1,x:0,duration:.4,immediateRender:false},spread(3,1,3,i,.75)+.5));
 /* Z4 */
+out(['#sev','#sevl','#doc'],S(3,2)-.3,.3);
+tl.fromTo('#tok',{opacity:0,scale:.6,rotate:-4},{opacity:1,scale:1,rotate:0,duration:.7,ease:'back.out(1.8)',immediateRender:false},S(3,2)+.05);
+tl.fromTo('#tok .tokn',{textShadow:'0 0 0 rgba(255,106,0,0)'},{textShadow:'0 0 60px rgba(255,106,0,.9)',duration:.5,yoyo:true,repeat:3,immediateRender:false},S(3,2)+.6);
 travel(P[4].start,10560,520,1);
 fadeIn('#brandEnd',P[4].start+.2);
 pop('#cta',S(4,0)+.2);tl.to('#cta',{scale:1.05,duration:.6,yoyo:true,repeat:9,ease:'sine.inOut'},S(4,0)+.8);

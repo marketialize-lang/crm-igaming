@@ -418,5 +418,125 @@
   "en": "House result",
   "zh": "平台利润",
   "es": "Resultado de la casa"
+ },
+ "A1N": {
+  "pt": "Suporte",
+  "en": "Support",
+  "zh": "客服",
+  "es": "Soporte"
+ },
+ "A1D": {
+  "pt": "responde as dúvidas",
+  "en": "answers questions",
+  "zh": "解答会员疑问",
+  "es": "responde dudas"
+ },
+ "A2N": {
+  "pt": "Copiloto",
+  "en": "Copilot",
+  "zh": "客服副驾",
+  "es": "Copiloto"
+ },
+ "A2D": {
+  "pt": "ajuda o atendente",
+  "en": "helps your agents",
+  "zh": "协助客服人员",
+  "es": "ayuda al agente"
+ },
+ "A3N": {
+  "pt": "Analista",
+  "en": "Analyst",
+  "zh": "数据分析",
+  "es": "Analista"
+ },
+ "A3D": {
+  "pt": "explica os números",
+  "en": "explains the numbers",
+  "zh": "解读数据",
+  "es": "explica los números"
+ },
+ "A4N": {
+  "pt": "Campanhas",
+  "en": "Campaigns",
+  "zh": "营销文案",
+  "es": "Campañas"
+ },
+ "A4D": {
+  "pt": "escreve e traduz",
+  "en": "writes and translates",
+  "zh": "撰写和翻译",
+  "es": "escribe y traduce"
+ },
+ "A5N": {
+  "pt": "Imagens",
+  "en": "Images",
+  "zh": "活动图片",
+  "es": "Imágenes"
+ },
+ "A5D": {
+  "pt": "cria a arte do bônus",
+  "en": "creates bonus art",
+  "zh": "制作彩金图片",
+  "es": "crea el arte del bono"
+ },
+ "A6N": {
+  "pt": "Operação",
+  "en": "Operations",
+  "zh": "运营监控",
+  "es": "Operación"
+ },
+ "A6D": {
+  "pt": "vigia depósitos e saques",
+  "en": "watches deposits and withdrawals",
+  "zh": "盯充值和提现",
+  "es": "vigila depósitos y retiros"
+ },
+ "A7N": {
+  "pt": "Influenciadores",
+  "en": "Influencers",
+  "zh": "主播代理",
+  "es": "Influencers"
+ },
+ "A7D": {
+  "pt": "confere comissões",
+  "en": "checks commissions",
+  "zh": "核对佣金",
+  "es": "revisa comisiones"
+ },
+ "A8N": {
+  "pt": "Configuração",
+  "en": "Setup",
+  "zh": "配置向导",
+  "es": "Configuración"
+ },
+ "A8D": {
+  "pt": "guia a instalação",
+  "en": "guides the setup",
+  "zh": "引导安装配置",
+  "es": "guía la instalación"
+ },
+ "L9": {
+  "pt": "8 agentes de IA <span class=\"hl\"><i></i>trabalhando por você</span>",
+  "en": "8 AI agents <span class=\"hl\"><i></i>working for you</span>",
+  "zh": "8 个 AI 助手，<span class=\"hl\"><i></i>替你干活</span>",
+  "es": "8 agentes de IA <span class=\"hl\"><i></i>trabajando por ti</span>"
+ },
+ "AGP1": {
+  "pt": "Crie quantos quiser",
+  "en": "Create as many as you want",
+  "zh": "想建多少建多少",
+  "es": "Crea cuantos quieras"
+ },
+ "AGP2": {
+  "pt": "Limite de gasto por agente",
+  "en": "Spending limit per agent",
+  "zh": "每个助手都有花费上限",
+  "es": "Límite de gasto por agente"
+ },
+ "AGP3": {
+  "pt": "Só age com sua aprovação",
+  "en": "Acts only with your approval",
+  "zh": "只在你批准后执行",
+  "es": "Solo actúa con tu aprobación"
  }
 }

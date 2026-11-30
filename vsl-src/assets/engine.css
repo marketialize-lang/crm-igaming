@@ -49,3 +49,10 @@ html,body{margin:0;height:100%;background:#000;overflow:hidden}
 
 /* vídeo único: sem rótulo de capítulo nem chamada de 'a seguir' */
 #chap,#next{display:none!important}
+
+/* luz vazando nas trocas de cena */
+#leak{position:absolute;inset:0;pointer-events:none;overflow:hidden;mix-blend-mode:screen}
+#leak i,#leak b{position:absolute;top:-20%;bottom:-20%;width:60%;opacity:0;filter:blur(40px)}
+#leak i{background:linear-gradient(100deg,transparent,rgba(255,106,0,.55) 40%,rgba(255,210,122,.6) 55%,transparent)}
+#leak b{width:25%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.35),transparent)}
+html.lite #leak{display:none}

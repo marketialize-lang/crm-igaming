@@ -7,6 +7,9 @@
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@500;700;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/engine.css">
 <style>
+.agc{position:absolute;width:430px;height:170px;padding:24px 28px;border-radius:26px;background:linear-gradient(160deg,#1b1b1b,#0e0e0e);box-shadow:0 0 0 1px rgba(255,255,255,.09),0 40px 80px -40px rgba(255,106,0,.45);opacity:0}
+.agc i{font-style:normal;font-size:24px;font-weight:700;color:var(--sig);letter-spacing:.1em}.agc b{display:block;font-size:46px;font-weight:800;letter-spacing:-.03em;margin-top:6px}.agc small{display:block;font-size:26px;color:var(--mut);margin-top:4px}
+.agp{position:absolute;padding:20px 30px;border-radius:999px;background:var(--sig);color:#fff;font-size:36px;font-weight:800;white-space:nowrap;opacity:0}
 #ponto,#fin{opacity:0}
 .erow{display:grid;grid-template-columns:1fr 150px 170px;align-items:center;gap:20px;margin-top:20px;padding:20px 28px;border-radius:20px;background:#141414;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08);font-size:40px;font-weight:600;opacity:0}
 .erow small{display:block;font-size:26px;font-weight:500;color:var(--mut);margin-top:4px}.erow .tm{color:#5be3a6;font-variant-numeric:tabular-nums}.erow .hv{text-align:right;font-weight:800;font-variant-numeric:tabular-nums}
@@ -143,15 +146,28 @@
       <div class="frow" id="f2"><span>现金流</span><b data-m="131500" data-plus></b><i style="--w:78%"></i></div>
       <div class="frow" id="f3"><span>平台利润</span><b data-m="83300" data-plus></b><i style="--w:58%"></i></div>
     </div>
+    <div class="line" id="l9" style="left:21060px;top:80px;width:1880px;font-size:72px">8 个 AI 助手，<span class="hl"><i></i>替你干活</span></div>
+    <div class="agc" id="ag1" style="left:21060px;top:250px"><i>01</i><b>客服</b><small>解答会员疑问</small></div>
+    <div class="agc" id="ag2" style="left:21535px;top:250px"><i>02</i><b>客服副驾</b><small>协助客服人员</small></div>
+    <div class="agc" id="ag3" style="left:22010px;top:250px"><i>03</i><b>数据分析</b><small>解读数据</small></div>
+    <div class="agc" id="ag4" style="left:22485px;top:250px"><i>04</i><b>营销文案</b><small>撰写和翻译</small></div>
+    <div class="agc" id="ag5" style="left:21060px;top:450px"><i>05</i><b>活动图片</b><small>制作彩金图片</small></div>
+    <div class="agc" id="ag6" style="left:21535px;top:450px"><i>06</i><b>运营监控</b><small>盯充值和提现</small></div>
+    <div class="agc" id="ag7" style="left:22010px;top:450px"><i>07</i><b>主播代理</b><small>核对佣金</small></div>
+    <div class="agc" id="ag8" style="left:22485px;top:450px"><i>08</i><b>配置向导</b><small>引导安装配置</small></div>
+    <div class="agp" id="agp1" style="left:21060px;top:680px">想建多少建多少</div>
+    <div class="agp" id="agp2" style="left:21700px;top:680px">每个助手都有花费上限</div>
+    <div class="agp" id="agp3" style="left:22340px;top:680px">只在你批准后执行</div>
   </div>
   <div id="chap"><b>03</b>利润证明</div>
   <div id="exmark">示例数据</div>
+  <div id="leak"><i></i><b></b></div>
   <div class="vig"></div>
   <div id="sub"></div>
 </div>
 <audio id="vo" src="cap3.mp3" preload="auto"></audio>
 <script src="../assets/gsap.min.js"></script>
-<script>const TIMING={"duration": 98.29, "paragraphs": [{"start": 0.3, "sentences": [{"text": "接下来，是那些系统做不到的部分。", "start": 0.3, "end": 3.09}, {"text": "每个营销流程都会随机留出一部分会员，什么都不发。", "start": 3.47, "end": 7.76}, {"text": "财源对比两组会员，告诉你这个流程到底多带来了多少真实利润。", "start": 8.14, "end": 13.33}]}, {"start": 13.99, "sentences": [{"text": "赚了钱，你能看到具体金额。", "start": 13.99, "end": 16.19}, {"text": "亏了钱，而且统计上已经确认，流程会自动暂停。", "start": 16.57, "end": 20.41}, {"text": "两个活动对比时，赚得更多的那个会自动分到更多会员。", "start": 20.79, "end": 25.42}]}, {"start": 26.08, "sentences": [{"text": "在这之上，运行着利润引擎。", "start": 26.08, "end": 28.39}, {"text": "浪费彩金检测器会找出彩金根本没起作用的人群，直接在那里砍掉。", "start": 28.77, "end": 34.56}]}, {"start": 35.22, "sentences": [{"text": "当免费旋转比现金彩金更便宜时，它会把指令发给你的平台去发放。", "start": 35.22, "end": 40.73}]}, {"start": 41.39, "sentences": [{"text": "提现雷达会预测每个支付通道的提现量，在余额用完之前提醒你。", "start": 41.39, "end": 46.56}, {"text": "它只负责提醒，绝不会扣住任何一笔提现。", "start": 46.94, "end": 50.37}]}, {"start": 51.03, "sentences": [{"text": "按游戏看利润，你会发现流水最高的游戏，不一定是留下最多钱的游戏。", "start": 51.03, "end": 56.58}, {"text": "如果使用财源的原创游戏，没有分成，推荐在打平时会优先选它们，而且绝不会降低 RTP。", "start": 56.96, "end": 63.45}]}, {"start": 64.11, "sentences": [{"text": "所有这些都会变成一个赚钱队列，动作按价值排序，每个动作预计能带来多少都写得清清楚楚。", "start": 64.11, "end": 71.54}, {"text": "你点一下就能批准。", "start": 71.92, "end": 73.65}]}, {"start": 74.31, "sentences": [{"text": "也可以用手机。", "start": 74.31, "end": 75.56}, {"text": "每天的报告会发到你的 Telegram 或 WhatsApp，可以是葡萄牙语、英语或中文。", "start": 75.94, "end": 81.1}, {"text": "你回复一个编号，就批准了。", "start": 81.48, "end": 83.68}]}, {"start": 84.34, "sentences": [{"text": "整个团队的运营也在同一个地方。", "start": 84.34, "end": 87.09}, {"text": "每个员工都在后台打卡，工时、工资和提成都会自动算好。", "start": 87.47, "end": 92.19}, {"text": "财务每个月用应付账款、现金流和每个平台的利润结果来结账。", "start": 92.57, "end": 97.63}]}]},SUB=[["接下来，是那些系统做不到的部分。", "每个营销流程都会随机留出一部分会员，什么都不发。", "财源对比两组会员，告诉你这个流程到底多带来了多少真实利润。"], ["赚了钱，你能看到具体金额。", "亏了钱，而且统计上已经确认，流程会自动暂停。", "两个活动对比时，赚得更多的那个会自动分到更多会员。"], ["在这之上，运行着利润引擎。", "浪费彩金检测器会找出彩金根本没起作用的人群，直接在那里砍掉。"], ["当免费旋转比现金彩金更便宜时，它会把指令发给你的平台去发放。"], ["提现雷达会预测每个支付通道的提现量，在余额用完之前提醒你。", "它只负责提醒，绝不会扣住任何一笔提现。"], ["按游戏看利润，你会发现流水最高的游戏，不一定是留下最多钱的游戏。", "如果使用财源的原创游戏，没有分成，推荐在打平时会优先选它们，而且绝不会降低 RTP。"], ["所有这些都会变成一个赚钱队列，动作按价值排序，每个动作预计能带来多少都写得清清楚楚。", "你点一下就能批准。"], ["也可以用手机。", "每天的报告会发到你的 Telegram 或 WhatsApp，可以是葡萄牙语、英语或中文。", "你回复一个编号，就批准了。"], ["整个团队的运营也在同一个地方。", "每个员工都在后台打卡，工时、工资和提成都会自动算好。", "财务每个月用应付账款、现金流和每个平台的利润结果来结账。"]],LOC='zh-CN',CUR='$';</script>
+<script>const TIMING={"duration": 118.77, "paragraphs": [{"start": 0.3, "sentences": [{"text": "接下来，是那些系统做不到的部分。", "start": 0.3, "end": 3.06}, {"text": "每个营销流程都会随机留出一部分会员，什么都不发。", "start": 3.44, "end": 7.68}, {"text": "财源对比两组会员，告诉你这个流程到底多带来了多少真实利润。", "start": 8.06, "end": 13.17}]}, {"start": 13.83, "sentences": [{"text": "赚了钱，你能看到具体金额。", "start": 13.83, "end": 16.03}, {"text": "亏了钱，而且统计上已经确认，流程会自动暂停。", "start": 16.41, "end": 20.25}, {"text": "两个活动对比时，赚得更多的那个会自动分到更多会员。", "start": 20.63, "end": 25.21}]}, {"start": 25.87, "sentences": [{"text": "在这之上，运行着利润引擎。", "start": 25.87, "end": 28.15}, {"text": "浪费彩金检测器会找出彩金根本没起作用的人群，直接在那里砍掉。", "start": 28.53, "end": 34.17}]}, {"start": 34.83, "sentences": [{"text": "当免费旋转比现金彩金更便宜时，它会把指令发给你的平台去发放。", "start": 34.83, "end": 40.29}]}, {"start": 40.95, "sentences": [{"text": "提现雷达会预测每个支付通道的提现量，在余额用完之前提醒你。", "start": 40.95, "end": 46.03}, {"text": "它只负责提醒，绝不会扣住任何一笔提现。", "start": 46.41, "end": 49.79}]}, {"start": 50.45, "sentences": [{"text": "按游戏看利润，你会发现流水最高的游戏，不一定是留下最多钱的游戏。", "start": 50.45, "end": 55.91}, {"text": "如果使用财源的原创游戏，没有分成，推荐在打平时会优先选它们，而且绝不会降低 RTP。", "start": 56.29, "end": 62.73}]}, {"start": 63.39, "sentences": [{"text": "所有这些都会变成一个赚钱队列，动作按价值排序，每个动作预计能带来多少都写得清清楚楚。", "start": 63.39, "end": 70.72}, {"text": "你点一下就能批准。", "start": 71.1, "end": 72.8}]}, {"start": 73.46, "sentences": [{"text": "也可以用手机。", "start": 73.46, "end": 74.66}, {"text": "每天的报告会发到你的 Telegram 或 WhatsApp，可以是葡萄牙语、英语或中文。", "start": 75.04, "end": 80.09}, {"text": "你回复一个编号，就批准了。", "start": 80.47, "end": 82.66}]}, {"start": 83.32, "sentences": [{"text": "整个团队的运营也在同一个地方。", "start": 83.32, "end": 86.0}, {"text": "每个员工都在后台打卡，工时、工资和提成都会自动算好。", "start": 86.38, "end": 91.06}, {"text": "财务每个月用应付账款、现金流和每个平台的利润结果来结账。", "start": 91.44, "end": 96.45}]}, {"start": 97.11, "sentences": [{"text": "你还会得到八个为你的平台工作的人工智能助手。", "start": 97.11, "end": 101.09}, {"text": "一个负责客服答疑，一个协助客服人员，一个撰写和翻译营销内容，一个制作彩金活动图片，还有一个盯着充值、提现和各种队列。", "start": 101.47, "end": 111.03}, {"text": "你想建多少个助手都可以，每个都有花费上限，没有你的批准，任何内容都不会发给会员。", "start": 111.41, "end": 118.11}]}]},SUB=[["接下来，是那些系统做不到的部分。", "每个营销流程都会随机留出一部分会员，什么都不发。", "财源对比两组会员，告诉你这个流程到底多带来了多少真实利润。"], ["赚了钱，你能看到具体金额。", "亏了钱，而且统计上已经确认，流程会自动暂停。", "两个活动对比时，赚得更多的那个会自动分到更多会员。"], ["在这之上，运行着利润引擎。", "浪费彩金检测器会找出彩金根本没起作用的人群，直接在那里砍掉。"], ["当免费旋转比现金彩金更便宜时，它会把指令发给你的平台去发放。"], ["提现雷达会预测每个支付通道的提现量，在余额用完之前提醒你。", "它只负责提醒，绝不会扣住任何一笔提现。"], ["按游戏看利润，你会发现流水最高的游戏，不一定是留下最多钱的游戏。", "如果使用财源的原创游戏，没有分成，推荐在打平时会优先选它们，而且绝不会降低 RTP。"], ["所有这些都会变成一个赚钱队列，动作按价值排序，每个动作预计能带来多少都写得清清楚楚。", "你点一下就能批准。"], ["也可以用手机。", "每天的报告会发到你的 Telegram 或 WhatsApp，可以是葡萄牙语、英语或中文。", "你回复一个编号，就批准了。"], ["整个团队的运营也在同一个地方。", "每个员工都在后台打卡，工时、工资和提成都会自动算好。", "财务每个月用应付账款、现金流和每个平台的利润结果来结账。"], ["你还会得到八个为你的平台工作的人工智能助手。", "一个负责客服答疑，一个协助客服人员，一个撰写和翻译营销内容，一个制作彩金活动图片，还有一个盯着充值、提现和各种队列。", "你想建多少个助手都可以，每个都有花费上限，没有你的批准，任何内容都不会发给会员。"]],LOC='zh-CN',CUR='$';</script>
 <script src="../assets/engine.js"></script>
 <script>
 /* Z0 · grupo de controle */
@@ -223,7 +239,13 @@ tl.fromTo('#ponto .hv',{opacity:0},{opacity:1,duration:.4,stagger:.15,immediateR
 fly('#esum',S(8,1)+(E(8,1)-S(8,1))*.7,{x:0,y:30,rotate:0,scale:1},.5);
 fly('#fin',S(8,2)-.15,{x:80,y:60,rotate:1,scale:.96},.7);
 ['#f1','#f2','#f3'].forEach((f,i)=>{const at=S(8,2)+.4+i*(E(8,2)-S(8,2))*.25;fly(f,at,{x:50,y:0,rotate:0,scale:1},.45);tl.fromTo(f+' i',{scaleX:0},{scaleX:1,duration:.7,ease:'power3.out',immediateRender:false},at+.2);});
-breath(S(8,2),DUR,1.04);
+breath(S(8,2),P[9].start-.9,1.04);
+/* Z9 · agentes de IA */
+out(['#ponto','#fin'],P[9].start-.4,.3);unsay('#l8',P[9].start-.4);travel(P[9].start,22000,500,1);
+say('#l9',S(9,0)+.1);
+for(let i=0;i<8;i++)fly('#ag'+(i+1),spread(9,1,8,i,.85),{x:0,y:50,rotate:i%2?2:-2,scale:.9},.5);
+['#agp1','#agp2','#agp3'].forEach((p,i)=>pop(p,S(9,2)+.2+i*(E(9,2)-S(9,2))*.28));
+breath(S(9,2),DUR,1.04);
 
 finish();
 </script>

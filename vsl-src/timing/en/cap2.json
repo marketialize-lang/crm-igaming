@@ -1,5 +1,5 @@
 {
- "duration": 71.85,
+ "duration": 70.83,
  "paragraphs": [
   {
    "start": 0.3,
@@ -7,87 +7,87 @@
     {
      "text": "CAIYUAN was built to solve this: it's a player CRM that shows real profit.",
      "start": 0.3,
-     "end": 5.55
+     "end": 5.5
     },
     {
      "text": "For each player, each country and each game, already net of royalty, tax, fees, bonus and commission.",
-     "start": 5.93,
-     "end": 12.87
+     "start": 5.88,
+     "end": 12.75
     }
    ]
   },
   {
-   "start": 13.53,
+   "start": 13.41,
    "sentences": [
     {
      "text": "Every deposit shows up instantly.",
-     "start": 13.53,
-     "end": 15.71
+     "start": 13.41,
+     "end": 15.54
     },
     {
      "text": "Every player sits in a column, from new sign-up to frozen, and moves on their own when they deposit or disappear.",
-     "start": 16.09,
-     "end": 23.66
+     "start": 15.92,
+     "end": 23.31
     }
    ]
   },
   {
-   "start": 24.32,
+   "start": 23.97,
    "sentences": [
     {
      "text": "When a player cools down, the journey calls them back.",
-     "start": 24.32,
-     "end": 27.45
+     "start": 23.97,
+     "end": 27.11
     },
     {
      "text": "Through your own BM's WhatsApp, SMS, email, push or a pop-up on your site.",
-     "start": 27.83,
-     "end": 33.53
+     "start": 27.49,
+     "end": 32.97
     },
     {
      "text": "Each one gets it in their own language, with their name and their bonus.",
-     "start": 33.91,
-     "end": 38.22
+     "start": 33.35,
+     "end": 37.61
     }
    ]
   },
   {
-   "start": 38.88,
+   "start": 38.27,
    "sentences": [
     {
      "text": "The journey checks everything before each send.",
-     "start": 38.88,
-     "end": 41.45
+     "start": 38.27,
+     "end": 40.81
     },
     {
      "text": "If the player has already deposited, it stops.",
-     "start": 41.83,
-     "end": 44.78
+     "start": 41.19,
+     "end": 44.07
     },
     {
      "text": "You don't pay for messages to players who already came back.",
-     "start": 45.16,
-     "end": 48.84
+     "start": 44.45,
+     "end": 48.09
     }
    ]
   },
   {
-   "start": 49.5,
+   "start": 48.75,
    "sentences": [
     {
      "text": "In traffic, each player is linked to the source that brought them: ads, influencer, affiliate or organic.",
-     "start": 49.5,
-     "end": 56.68
+     "start": 48.75,
+     "end": 55.8
     },
     {
      "text": "And you see what nobody showed you before: sometimes the cheapest depositor is the one losing you money.",
-     "start": 57.06,
-     "end": 63.63
+     "start": 56.18,
+     "end": 62.67
     },
     {
      "text": "Fraud signals, like the same device on several accounts, hold the CPA payout until you decide.",
-     "start": 64.01,
-     "end": 71.19
+     "start": 63.05,
+     "end": 70.17
     }
    ]
   }

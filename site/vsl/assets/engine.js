@@ -46,6 +46,12 @@ tl.to('#o1',{x:500,y:200,duration:DUR,ease:'sine.inOut'},0);tl.to('#o2',{x:-600,
 const sub=$('#sub');let cur=-1;const SS=[];P.forEach((p,pi)=>p.sentences.forEach((s,si)=>SS.push([s.start,s.end+.25,SUB[pi][si]])));
 function subs(t){let k=-1;for(let i=0;i<SS.length;i++)if(t>=SS[i][0]&&t<SS[i][1])k=i;if(k!==cur){cur=k;sub.textContent=k<0?'':SS[k][2];sub.style.opacity=k<0?0:1;}}
 function finish(){
+  /* luz vazando a cada troca de cena (efeito de transição) */
+  if(!LITE)P.forEach((p,i)=>{if(!i)return;const at=Math.max(0,p.start-.55);
+    tl.fromTo('#leak i',{xPercent:-120,opacity:0},{xPercent:230,opacity:1,duration:1.15,ease:'power2.inOut',immediateRender:false},at);
+    tl.to('#leak i',{opacity:0,duration:.35},at+.8);
+    tl.fromTo('#leak b',{xPercent:-150,opacity:0},{xPercent:450,opacity:1,duration:.9,ease:'power3.inOut',immediateRender:false},at+.12);
+    tl.to('#leak b',{opacity:0,duration:.25},at+.75);});
   tl.to({},{duration:.01},DUR);
   const vo=$('#vo');let audioOn=false;
   function start(){tl.play(0);if(vo&&vo.getAttribute('src')){vo.currentTime=0;vo.play().then(()=>audioOn=true).catch(()=>{});}}

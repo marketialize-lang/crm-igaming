@@ -1,5 +1,5 @@
 {
- "duration": 66.47,
+ "duration": 72.82,
  "paragraphs": [
   {
    "start": 0.3,
@@ -7,87 +7,92 @@
     {
      "text": "And CAIYUAN is yours.",
      "start": 0.3,
-     "end": 1.88
+     "end": 1.82
     },
     {
      "text": "You get the source code with a lifetime license, no monthly fee, and install it on your own server.",
-     "start": 2.26,
-     "end": 9.01
+     "start": 2.2,
+     "end": 8.93
     },
     {
      "text": "Your players' data stays with you and never goes through anyone else's server.",
-     "start": 9.39,
-     "end": 14.07
+     "start": 9.31,
+     "end": 13.92
     }
    ]
   },
   {
-   "start": 14.73,
+   "start": 14.58,
    "sentences": [
     {
      "text": "Installation takes about thirty minutes on a simple server.",
-     "start": 14.73,
-     "end": 18.34
+     "start": 14.58,
+     "end": 18.17
     },
     {
      "text": "Your platform sends the events using the contract and the examples that come ready.",
-     "start": 18.72,
-     "end": 23.84
+     "start": 18.55,
+     "end": 23.68
     },
     {
      "text": "Several houses fit in one dashboard, each one isolated, with its own currency, time zone and language.",
-     "start": 24.22,
-     "end": 31.64
+     "start": 24.06,
+     "end": 31.39
     }
    ]
   },
   {
-   "start": 32.3,
+   "start": 32.05,
    "sentences": [
     {
      "text": "The dashboard works in Portuguese, English, Chinese and Spanish.",
-     "start": 32.3,
-     "end": 36.63
+     "start": 32.05,
+     "end": 36.35
     },
     {
      "text": "Every feature has a video tutorial in all four languages.",
-     "start": 37.01,
-     "end": 41.31
+     "start": 36.73,
+     "end": 40.98
     },
     {
      "text": "And support is with me, directly, on WhatsApp and Telegram.",
-     "start": 41.69,
-     "end": 45.61
+     "start": 41.36,
+     "end": 45.18
     }
    ]
   },
   {
-   "start": 46.27,
+   "start": 45.84,
    "sentences": [
     {
      "text": "To start, you test it for two days.",
-     "start": 46.27,
-     "end": 48.42
+     "start": 45.84,
+     "end": 47.92
     },
     {
      "text": "With thirty days of your house's data, I deliver a diagnosis of where the money is leaking.",
-     "start": 48.8,
-     "end": 54.63
+     "start": 48.3,
+     "end": 54.06
+    },
+    {
+     "text": "And with your purchase you get one hundred million bonus tokens, so the agents can work from day one.",
+     "start": 54.44,
+     "end": 61.01
     }
    ]
   },
   {
-   "start": 55.29,
+   "start": 61.67,
    "sentences": [
     {
      "text": "Every month without seeing this is money that doesn't come back.",
-     "start": 55.29,
-     "end": 59.16
+     "start": 61.67,
+     "end": 65.51
     },
     {
      "text": "Click the button below the video, talk to me, and let's find out how much your house is leaving on the table.",
-     "start": 59.54,
-     "end": 65.81
+     "start": 65.89,
+     "end": 72.16
     }
    ]
   }
