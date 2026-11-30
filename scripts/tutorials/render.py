@@ -79,15 +79,16 @@ def master_chain(locale):
 def sentences(text, locale):
     text = text.strip()
     if locale == "zh-CN":
-        parts = re.findall(r"[^。!?!?]+[。!?!?]?", text)
+        parts = re.findall(r"[^。！？!?]+[。！？!?]*", text)
     else:
         parts = re.split(r"(?<=[.!?])\s+", text)
     return [p.strip() for p in parts if p.strip()]
 
 
 def fmt(t):
-    h, rem = divmod(t, 3600); m, s = divmod(rem, 60)
-    return f"{int(h):02d}:{int(m):02d}:{s:06.3f}"
+    ms = int(round(t * 1000))
+    h, ms = divmod(ms, 3_600_000); m, ms = divmod(ms, 60_000); s, ms = divmod(ms, 1000)
+    return f"{h:02d}:{m:02d}:{s:02d}.{ms:03d}"
 
 
 def card_html(kind, locale, title, summary=None, bullets=None, step=None, code=None):
@@ -239,7 +240,7 @@ def main():
         t0 += dur
 
     wav = os.path.join(work, "voz.wav")
-    sf.write(wav, np.concatenate(audio), SR)
+    sf.write(wav, np.concatenate(audio), SR, subtype="FLOAT")
     lst = os.path.join(work, "list.txt")
     open(lst, "w").write("".join(f"file '{f}'\n" for f in files))
     silent = os.path.join(work, "video.mp4")

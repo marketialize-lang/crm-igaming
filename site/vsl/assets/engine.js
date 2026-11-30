@@ -49,7 +49,7 @@ function finish(){
   tl.to({},{duration:.01},DUR);
   const vo=$('#vo');let audioOn=false;
   function start(){tl.play(0);if(vo&&vo.getAttribute('src')){vo.currentTime=0;vo.play().then(()=>audioOn=true).catch(()=>{});}}
-  gsap.ticker.add(()=>subs(tl.time()));
+  if(!EMBED)gsap.ticker.add(()=>subs(tl.time()));
   window.OPENER={W,H,DURATION:DUR,tl,ready:false,
     seek(t){tl.pause(Math.max(0,Math.min(t,DUR)),false);applyCam();subs(tl.time());},
     play:start,setSub(on){document.documentElement.classList.toggle('nosub',!on);}};
