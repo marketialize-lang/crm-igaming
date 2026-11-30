@@ -64,7 +64,7 @@ function AiAgentsStep({ brandId, onDone }: { brandId: string; onDone: () => void
   const agents = useQuery({ queryKey: ["ai-agents"], queryFn: aiAgentsApi.list, retry: false, enabled: !!brandId });
   const [key, setKey] = useState("");
   const [error, setError] = useState("");
-  const [testResult, setTestResult] = useState<{ text: { ok: boolean }; image: { ok: boolean } } | null>(null);
+  const [testResult, setTestResult] = useState<{ text: { ok: boolean }; image?: { ok: boolean } } | null>(null);
   const [busy, setBusy] = useState(false);
   const [activated, setActivated] = useState(false);
 
@@ -96,7 +96,7 @@ function AiAgentsStep({ brandId, onDone }: { brandId: string; onDone: () => void
       };
       const textOk = result.text?.ok ?? result.ok ?? false;
       const imageOk = result.image?.ok ?? false;
-      setTestResult({ text: { ok: textOk }, image: { ok: imageOk } });
+      setTestResult({ text: { ok: textOk }, ...(result.image ? { image: { ok: imageOk } } : {}) });
       if (!textOk) throw new Error(t("textTestFailed"));
       await aiAgentsApi.factory(brandId);
       await qc.invalidateQueries({ queryKey: ["ai-agents"] });
@@ -126,7 +126,7 @@ function AiAgentsStep({ brandId, onDone }: { brandId: string; onDone: () => void
       <button className="btn-primary" disabled={busy || !brandId || !cfg.hasKey && !key.trim()} onClick={() => void activate()}>
         {busy ? t("working") : t("activate")}
       </button>
-      {testResult && <p role="status" className="text-sm">{t("textTest")}: {testResult.text.ok ? t("passed") : t("failed")} · {t("imageTest")}: {testResult.image.ok ? t("passed") : t("failed")}{!testResult.image.ok && <span className="text-muted"> · {t("imageOptional")}</span>}</p>}
+      {testResult && <p role="status" className="text-sm">{t("textTest")}: {testResult.text.ok ? t("passed") : t("failed")}{testResult.image && <> · {t("imageTest")}: {testResult.image.ok ? t("passed") : t("failed")}{!testResult.image.ok && <span className="text-muted"> · {t("imageOptional")}</span>}</>}</p>}
       {error && <p role="alert" className="text-sm text-red-300">{error}</p>}
       {activated && <p className="text-sm text-up">{t("created")}</p>}
       {houseAgents.length > 0 && <section className="rounded-xl border border-line p-3">
