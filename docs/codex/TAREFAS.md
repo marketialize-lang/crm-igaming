@@ -219,6 +219,15 @@ Coordena tarefas, limites, fila única de aprovação, histórico, custo por age
 ## T19 — Pesquisa de concorrentes e diferenciais (pode rodar em paralelo, outra conversa)
 Mapeie o que CRMs e plataformas de retenção de iGaming oferecem em 2026 (ex.: Optimove, Fast Track, Smartico, Xtremepush, Gamanza, Fieldstream, Customer.io/Braze usados por cassinos, plataformas chinesas 包网 com CRM embutido), principalmente **agentes de IA**, gamificação, missões/torneios, VIP, pagamentos e prevenção de fraude. Para cada um: o que faz, preço/modelo de cobrança quando público, fonte (link). Feche com **10 diferenciais propostos para o CAIYUAN** em ordem de valor/esforço, sem copiar marca nem texto. Entregue em `docs/pesquisa/CONCORRENTES-2026-11.md` (PR só com o documento). Fatos sem fonte ficam marcados como "não confirmado".
 
+## T20 — Página de vendas: seção "Agentes de IA" + bônus de 100 milhões de tokens (prioridade alta, depois da T14)
+**Onde:** nova seção logo depois de `#diagnostico`, `id="agentes"`, no sistema visual da página (sem estilo novo; renumere os índices).
+**Conteúdo:**
+- Os agentes (copiloto do atendente, suporte, analista do dono, campanhas, imagens, operação, influenciadores, configuração, supervisor): para cada um, **o que faz por você em uma frase concreta** e um ícone simples. Destaque: "crie quantos agentes quiser", "cada um com limite de gasto" e "nada vai para o jogador sem a sua aprovação".
+- **Bônus de compra:** "100 milhões de tokens de bônus na compra" em destaque, com nota curta explicando que os tokens são usados pelos agentes de IA e que o painel avisa antes de acabar.
+- **Quanto economiza (calculadora, como na T7):** campos "pessoas no atendimento/suporte", "custo mensal por pessoa" (moeda), "horas por semana gastas escrevendo campanhas e relatórios"; controle deslizante "parte do trabalho repetitivo que os agentes assumem" (padrão 30 %, visível, rotulado como premissa ajustável). Mostre a conta e o resultado mensal e anual como **estimativa**. Proibido dizer que substitui pessoas por completo ou citar números de mercado.
+- Se algum agente ainda não estiver no `main` quando você fizer esta tarefa, mostre o selo "chega na próxima atualização, incluída na licença" só nele.
+**Idiomas:** `site/i18n/extra.py` + `python3 site/i18n/build.py`. **Pronto quando:** capturas celular e desktop nos 4 idiomas no PR, sem erro de console.
+
 ## Depois das tarefas
 
 Ao terminar cada uma, atualize a seção "Estado" no fim deste arquivo com: tarefa · branch · link do PR · resumo de uma linha. Claude revisa e faz o merge.
@@ -245,3 +254,4 @@ Ao terminar cada uma, atualize a seção "Estado" no fim deste arquivo com: tare
 | T17 | | | |
 | T18 | | | |
 | T19 | | | |
+| T20 | | | |
