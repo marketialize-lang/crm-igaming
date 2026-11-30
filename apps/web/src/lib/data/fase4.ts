@@ -223,7 +223,30 @@ export interface ReportHistoryItem {
   content: DailyReport;
 }
 
+type ChargebackMetrics = { chargebacks: number; deposits: number; rate: number | null };
+export interface Chargebacks {
+  brands: (ChargebackMetrics & {
+    id: string;
+    name: string;
+    totalBase: string;
+    byPayment: (ChargebackMetrics & { method: string | null; gateway: string | null })[];
+    bySource: (ChargebackMetrics & { source: "ad" | "influencer" | "affiliate" | "organic" | "unknown" })[];
+  })[];
+  recent: {
+    id: string;
+    brandId: string;
+    playerId: string;
+    externalId: string;
+    amount: string | null;
+    currency: string | null;
+    reason: string | null;
+    at: string;
+    repeated: boolean;
+  }[];
+}
+
 export const api4 = {
+  chargebacks: (brandId?: string, days?: number) => req<Chargebacks>("GET", "/money/chargebacks" + qs({ brandId, days })),
   queue: (userId?: string, day?: string) => req<DailyQueue>("GET", "/queue" + qs({ userId, day })),
   queueOutcome: (id: string, status: QueueOutcome, note?: string) => req("POST", `/queue/items/${id}/outcome`, { status, note: note || undefined }),
   queueReassign: (id: string, userId: string) => req("POST", `/queue/items/${id}/reassign`, { userId }),

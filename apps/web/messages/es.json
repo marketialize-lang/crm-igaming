@@ -3915,5 +3915,33 @@
       "reopenReason": "Motivo de la reapertura (mín. 5 caracteres)",
       "history": "Historial"
     }
+  },
+  "chargebacks": {
+    "title": "Contracargos",
+    "back": "Volver a Dinero",
+    "definition": "La tasa divide los contracargos entre los depósitos confirmados del mismo período.",
+    "total": "Total revertido en moneda base",
+    "count": "Contracargos",
+    "deposits": "Depósitos",
+    "rate": "Tasa",
+    "method": "Método",
+    "gateway": "Pasarela",
+    "source": "Origen",
+    "recent": "Contracargos recientes",
+    "empty": "Sin contracargos en este período.",
+    "date": "Fecha",
+    "brand": "Casa",
+    "player": "Jugador",
+    "amount": "Importe",
+    "reason": "Motivo",
+    "repeated": "Recurrente",
+    "forbidden": "No tiene acceso a este panel.",
+    "origins": {
+      "ad": "Anuncio",
+      "influencer": "Influencer",
+      "affiliate": "Afiliado",
+      "organic": "Orgánico",
+      "unknown": "Desconocido"
+    }
   }
 }

@@ -337,6 +337,66 @@ export class MoneyService {
 
   // ------------------------------------------------------------------ monitor de pagamentos
 
+  async chargebacks(user: SessionUser, q: { brandId?: string; days?: number }) {
+    const days = Math.min(Math.max(Math.trunc(q.days || 30), 1), 90);
+    const to = clockNow();
+    const from = new Date(to.getTime() - days * DAY_MS);
+    return this.db.withTenant(user.tenantId, async (tx) => {
+      const { ids, brands } = await brandScope(tx, user, q.brandId);
+      const window = sql`t.occurred_at > ${from} and t.occurred_at <= ${to}`;
+      const breakdown = await rows(tx, sql`
+        with activity as (
+          select t.brand_id, t.kind, t.amount_base,
+            coalesce(nullif(t.method, ''), nullif(d.method, '')) as method,
+            coalesce(nullif(t.gateway, ''), nullif(d.gateway, '')) as gateway,
+            case when p.source_type in ('ad', 'influencer', 'affiliate', 'organic')
+                 then p.source_type else 'unknown' end as source
+          from transactions t
+          join players p on p.id = t.player_id and p.brand_id = t.brand_id
+          left join transactions d on t.kind = 'chargeback' and d.kind = 'deposit'
+            and d.status = 'confirmado' and d.brand_id = t.brand_id and d.player_id = t.player_id
+            and d.transaction_id = t.transaction_id
+          where ${inBrands(sql`t.brand_id`, ids)} and ${window}
+            and (t.kind = 'chargeback' or (t.kind = 'deposit' and t.status = 'confirmado'))
+        )
+        select brand_id, method, gateway, source,
+          case when grouping(source) = 0 then 'source'
+               when grouping(method) = 0 then 'payment' else 'total' end as dimension,
+          count(*) filter (where kind = 'chargeback')::int as chargebacks,
+          count(*) filter (where kind = 'deposit')::int as deposits,
+          coalesce(sum(amount_base) filter (where kind = 'chargeback'), 0)::text as total
+        from activity
+        group by grouping sets ((brand_id), (brand_id, method, gateway), (brand_id, source))
+        order by brand_id, dimension, method, gateway, source`);
+      const recent = await rows(tx, sql`
+        select t.id, t.brand_id, t.player_id, p.external_id, t.amount, t.currency, t.reason,
+          t.occurred_at, p.chargebacks > 1 as repeated
+        from transactions t join players p on p.id = t.player_id and p.brand_id = t.brand_id
+        where ${inBrands(sql`t.brand_id`, ids)} and t.kind = 'chargeback' and ${window}
+        order by t.occurred_at desc, t.id desc limit 50`);
+      const metrics = (r?: Row) => ({
+        chargebacks: Number(r?.chargebacks ?? 0),
+        deposits: Number(r?.deposits ?? 0),
+        rate: r?.deposits ? Number(r.chargebacks) / Number(r.deposits) : null,
+      });
+      return {
+        brands: brands.map((b) => {
+          const groups = breakdown.filter((r) => r.brand_id === b.id);
+          const total = groups.find((r) => r.dimension === "total");
+          return {
+            id: b.id, name: b.name, ...metrics(total), totalBase: money2(total?.total),
+            byPayment: groups.filter((r) => r.dimension === "payment").map((r) => ({ method: r.method, gateway: r.gateway, ...metrics(r) })),
+            bySource: groups.filter((r) => r.dimension === "source").map((r) => ({ source: r.source, ...metrics(r) })),
+          };
+        }),
+        recent: recent.map((r) => ({
+          id: r.id, brandId: r.brand_id, playerId: r.player_id, externalId: r.external_id,
+          amount: r.amount, currency: r.currency, reason: r.reason, at: iso(r.occurred_at), repeated: r.repeated,
+        })),
+      };
+    });
+  }
+
   async payments(user: SessionUser, q: { brandId?: string; hours?: number; days?: number }) {
     const days = Math.min(Math.max(Number(q.days ?? 14) || 14, 1), 90);
     // sem "hours" explicito, a serie por hora cobre o periodo pedido (ate 14 dias), nao so as ultimas 24h
