@@ -107,14 +107,17 @@
   au.addEventListener('play',function(){fr.classList.add('playing');fr.classList.remove('paused');pp.textContent='❚❚'});
   au.addEventListener('pause',function(){if(!au.ended){fr.classList.add('paused');fr.classList.remove('playing')}pp.textContent='▶'});
   au.addEventListener('ended',function(){if(cur<3)go(cur+1,0,true);else{fr.classList.remove('playing','paused');started=false;pp.textContent='▶'}});
-  (function loop(){
+  var lr=0;function wake(){if(!lr)lr=requestAnimationFrame(loop)}
+  ['play','seeked','timeupdate','loadedmetadata'].forEach(function(e){au.addEventListener(e,wake)});
+  function loop(){lr=0;
     var o=op(ifr[show]);if(started&&o&&o.ready&&ifr[show].dataset.cap===String(cur))o.seek(au.currentTime);
     var done=0;for(var i=0;i<cur;i++)done+=D[i];
     [].forEach.call(segs.children,function(s,i){s.firstChild.style.width=(i<cur?100:i>cur?0:Math.min(100,(au.currentTime/D[i])*100))+'%'});
     if(started)tm.textContent=fmt(done+au.currentTime)+' / '+fmt(TOT);
     if(started&&cur<3&&au.currentTime>D[cur]*.5){ensure(ifr[1-show],cur+1)}
-    requestAnimationFrame(loop);
-  })();
+    if(!au.paused)wake();
+  }
+  loop();
   mark();
 })();
 </script>

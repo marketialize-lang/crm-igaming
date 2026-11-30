@@ -9,7 +9,7 @@
 <link rel="icon" href="../favicon.png">
 <link rel="alternate" hreflang="pt-BR" href="../"><link rel="alternate" hreflang="en" href="../en/"><link rel="alternate" hreflang="zh-CN" href="../zh/"><link rel="alternate" hreflang="es" href="../es/">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;650;700;800&family=Noto+Sans+SC:wght@700;900&display=swap" rel="stylesheet">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;650;700;800&family=Noto+Sans+SC:wght@700;900&display=swap"><link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;650;700;800&family=Noto+Sans+SC:wght@700;900&display=swap" rel="stylesheet" media="print" onload="this.media='all'"><noscript><link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;650;700;800&family=Noto+Sans+SC:wght@700;900&display=swap" rel="stylesheet"></noscript>
 <style>
 :root{--ink:#0b0b0b;--near-black:#080808;--paper:#f3f2ef;--paper-bright:#f7f6f3;--white:#fff;--signal:#ff6a00;--signal-tint:#ffb36b;--muted:#9a9996;--muted-dark:#666;--line:rgba(11,11,11,.13);--line-light:rgba(255,255,255,.12);
 --font-sans:"Inter Tight",Arial,sans-serif;--font-zh:"Noto Sans SC",sans-serif;--ease:cubic-bezier(.22,1,.36,1);--radius-pill:99px}
@@ -786,14 +786,17 @@ document.addEventListener('visibilitychange', function () { if (document.hidden)
   au.addEventListener('play',function(){fr.classList.add('playing');fr.classList.remove('paused');pp.textContent='❚❚'});
   au.addEventListener('pause',function(){if(!au.ended){fr.classList.add('paused');fr.classList.remove('playing')}pp.textContent='▶'});
   au.addEventListener('ended',function(){if(cur<3)go(cur+1,0,true);else{fr.classList.remove('playing','paused');started=false;pp.textContent='▶'}});
-  (function loop(){
+  var lr=0;function wake(){if(!lr)lr=requestAnimationFrame(loop)}
+  ['play','seeked','timeupdate','loadedmetadata'].forEach(function(e){au.addEventListener(e,wake)});
+  function loop(){lr=0;
     var o=op(ifr[show]);if(started&&o&&o.ready&&ifr[show].dataset.cap===String(cur))o.seek(au.currentTime);
     var done=0;for(var i=0;i<cur;i++)done+=D[i];
     [].forEach.call(segs.children,function(s,i){s.firstChild.style.width=(i<cur?100:i>cur?0:Math.min(100,(au.currentTime/D[i])*100))+'%'});
     if(started)tm.textContent=fmt(done+au.currentTime)+' / '+fmt(TOT);
     if(started&&cur<3&&au.currentTime>D[cur]*.5){ensure(ifr[1-show],cur+1)}
-    requestAnimationFrame(loop);
-  })();
+    if(!au.paused)wake();
+  }
+  loop();
   mark();
 })();
 </script>
@@ -1506,9 +1509,8 @@ document.addEventListener('visibilitychange', function () { if (document.hidden)
   function go(i){T.forEach(function(x){clearTimeout(x);cancelAnimationFrame(x);});T=[];cur=i;t0=performance.now();
     bts.forEach(function(b,k){b.classList.toggle('on',k===i);b.setAttribute('aria-selected',k===i);b.querySelector('i').style.width='0';});
     stage.classList.remove('mt-fade');void stage.offsetWidth;stage.classList.add('mt-fade');M[i].run();}
-  function tick(n){ if(vis&&cur>=0&&!still){var k=(n-t0)/DUR; bts[cur].querySelector('i').style.width=Math.min(100,k*100)+'%'; if(k>=1&&!user) go((cur+1)%M.length);} requestAnimationFrame(tick);}
-  new IntersectionObserver(function(es){vis=es[0].isIntersecting; if(vis&&cur<0) go(0);},{threshold:.3}).observe(stage);
-  requestAnimationFrame(tick);
+  var tk=0; function tick(n){ tk=0; if(!vis||still) return; if(cur>=0){var k=(n-t0)/DUR; bts[cur].querySelector('i').style.width=Math.min(100,k*100)+'%'; if(k>=1&&!user) go((cur+1)%M.length);} tk=requestAnimationFrame(tick);}
+  new IntersectionObserver(function(es){vis=es[0].isIntersecting; if(vis&&cur<0) go(0); if(vis&&!tk) tk=requestAnimationFrame(tick);},{threshold:.3}).observe(stage);
 })();
 </script>
 <!-- Dobra 6: Simulador de dinheiro de volta (base: Upward "Simulador de Economia Solar", adaptado) -->
@@ -1744,12 +1746,10 @@ document.addEventListener('visibilitychange', function () { if (document.hidden)
   links.forEach(function(l,i){var n=Math.max(1,Math.round(l.v/9));for(var j=0;j<n;j++)P.push({l:l,t:Math.random(),sp:.0018+Math.random()*.0022,off:(Math.random()-.5)*l.h*.8,r:1.3+Math.random()*1.4});});
   function size(){var r=sk.getBoundingClientRect(),d=Math.min(2,devicePixelRatio||1);cv.width=r.width*d;cv.height=r.width*(H/W)*d;cv.style.height=(r.width*(H/W))+'px';ctx.setTransform(r.width/W*d,0,0,r.width/W*d,0,0);}
   size(); addEventListener('resize',size);
-  var vis=false; new IntersectionObserver(function(es){vis=es[0].isIntersecting;}).observe(sk);
-  function frame(){ if(vis){ ctx.clearRect(0,0,W,H);
+  var vis=false, fr=0; new IntersectionObserver(function(es){vis=es[0].isIntersecting; if(vis&&!still&&!fr) fr=requestAnimationFrame(frame);}).observe(sk);
+  function frame(){ fr=0; if(vis){ ctx.clearRect(0,0,W,H);
       P.forEach(function(p){ p.t+=p.sp; if(p.t>1)p.t-=1; var q=bez(p.t,p.l.y0+p.off,p.l.y1+p.off), on=sel<0||p.l.s===sel;
-        ctx.globalAlpha=on?Math.min(1,Math.sin(p.t*Math.PI)*1.6):.08; ctx.fillStyle=p.t<.5?SRC[p.l.s].c:DST[p.l.d].c; ctx.beginPath(); ctx.arc(q.x,q.y,p.r,0,6.283); ctx.fill(); }); }
-    requestAnimationFrame(frame); }
-  if(!still) requestAnimationFrame(frame);
+        ctx.globalAlpha=on?Math.min(1,Math.sin(p.t*Math.PI)*1.6):.08; ctx.fillStyle=p.t<.5?SRC[p.l.s].c:DST[p.l.d].c; ctx.beginPath(); ctx.arc(q.x,q.y,p.r,0,6.283); ctx.fill(); }); fr=requestAnimationFrame(frame); } }
   // destaque
   var feed=document.querySelector('.tf-feed span');
   var SAY=['Meta Ads: el depositante más caro y el que más ganancia real devuelve.','Google: menos volumen, pero 2 de cada 3 depositantes dan ganancia.','Afiliada Lia: el RevShare solo paga cuando la casa gana. Ganancia garantizada en el acuerdo.','Orgánico: sin costo de medios y jugador que se queda.','Influencer Fonseca: el CPA más barato y el único con ganancia real negativa.'];
@@ -1897,16 +1897,15 @@ document.addEventListener('visibilitychange', function () { if (document.hidden)
   function render(m){ var x=(m-D0)/(D1-D0); now.style.left='calc(162px + (100% - 162px) * '+x.toFixed(4)+')'; clock.textContent=fmt(m);
     lanes.forEach(function(L){ L.segs.forEach(function(s){ s[2].style.width=m<=s[0]?'0':w(s[0],Math.min(m,s[1])); }); L.pins.forEach(function(p){p[1].classList.toggle('on',m>=p[0]);}); });
     setPay(x); }
-  var still=matchMedia('(prefers-reduced-motion: reduce)').matches, vis=false, t0=0, DUR=11000, done=false;
+  var still=matchMedia('(prefers-reduced-motion: reduce)').matches, vis=false, t0=0, DUR=11000, done=false, lp=0;
   if(matchMedia('(max-width:560px)').matches) now.style.display='none';
   function loop(ts){ if(vis){ if(!t0) t0=ts; var k=Math.min(1,(ts-t0)/DUR); render(D0+(D1-D0)*k);
-      if(k>=1&&!done){done=true;stamp.classList.add('on');setTimeout(function(){stamp.classList.remove('on');done=false;t0=0;},3800);} if(k>=1&&done){} }
-    requestAnimationFrame(loop); }
+      if(k>=1&&!done){done=true;stamp.classList.add('on');setTimeout(function(){stamp.classList.remove('on');done=false;t0=0;},3800);} lp=requestAnimationFrame(loop); } else lp=0; }
   // DRE
   var dreOn=false; function dre(){ if(dreOn) return; dreOn=true; sec.querySelectorAll('.eq-dre b').forEach(function(b){var v=+b.dataset.v,s=performance.now();(function st(n){var k=Math.min(1,(n-s)/1200),e=1-Math.pow(1-k,3);b.textContent=brl(v*e);if(k<1)requestAnimationFrame(st);})(s);}); sec.querySelectorAll('.eq-dre .bar i').forEach(function(i){i.style.width=i.dataset.w+'%';}); }
-  new IntersectionObserver(function(es){vis=es[0].isIntersecting;}).observe(tl);
+  new IntersectionObserver(function(es){vis=es[0].isIntersecting; if(vis&&!still&&!lp) lp=requestAnimationFrame(loop);}).observe(tl);
   new IntersectionObserver(function(es){ if(es[0].isIntersecting) dre(); },{threshold:.4}).observe(sec.querySelector('.eq-dre'));
-  if(still){ render(D1); stamp.classList.add('on'); } else { render(D0); requestAnimationFrame(loop); }
+  if(still){ render(D1); stamp.classList.add('on'); } else { render(D0); }
 })();
 </script>
 <!-- Dobra 11: IA e chefe no bolso (conversa no celular que se escreve sozinha, alterna PT e 中文) -->
@@ -2181,8 +2180,8 @@ document.addEventListener('visibilitychange', function () { if (document.hidden)
 @keyframes fcMq{to{transform:translateX(-100%)}}
 .ft{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:30px;max-width:1480px;margin:0 auto;padding:46px clamp(18px,2.25vw,30px) 40px;color:rgba(255,255,255,.55);font-size:13px;line-height:1.6}
 .ft b{display:block;margin-bottom:10px;color:#fff;font-size:14px}
-.ft a{display:block;color:rgba(255,255,255,.7);text-decoration:none}.ft a:hover{color:var(--signal)}
-.ft .legal{grid-column:1/-1;padding-top:22px;border-top:1px solid rgba(255,255,255,.1);font-size:11.5px;color:rgba(255,255,255,.4)}
+.ft a{display:block;padding:3px 0;color:rgba(255,255,255,.7);text-decoration:none}.ft a:hover{color:var(--signal)}
+.ft .legal{grid-column:1/-1;padding-top:22px;border-top:1px solid rgba(255,255,255,.1);font-size:11.5px;color:rgba(255,255,255,.56)}
 @media (max-width:760px){.ft{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){.fc-mq div{animation:none}}
 </style>
