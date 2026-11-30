@@ -2730,7 +2730,7 @@ document.addEventListener('visibilitychange', function () { if (document.hidden)
 </script>
 <script>/* idioma: na primeira visita, leva para a versão do idioma do navegador; a escolha manual fica salva */
 (function(){try{var k='caiyuan-lang',links=document.querySelectorAll('.langs a');links.forEach(function(a){a.addEventListener('click',function(){localStorage.setItem(k,a.getAttribute('hreflang'));});});
-if(document.documentElement.lang!=='pt-BR'||localStorage.getItem(k))return;var n=(navigator.languages&&navigator.languages[0]||navigator.language||'').toLowerCase();
+var cur=document.querySelector('.langs a[aria-current]');if(!cur||cur!==links[0]||localStorage.getItem(k))return;var n=(navigator.languages&&navigator.languages[0]||navigator.language||'').toLowerCase();
 var to=n.indexOf('zh')===0?'./zh/':n.indexOf('es')===0?'./es/':(n.indexOf('pt')===0?'':(n?'./en/':''));if(to)location.replace(to+location.hash);}catch(e){}})();</script>
 </body>
 </html>
