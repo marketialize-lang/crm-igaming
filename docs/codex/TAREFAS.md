@@ -237,6 +237,43 @@ Pedido do Rafael: o dono bota os números e vê algo que **nunca viu**, e já co
 5. Mantém o botão de WhatsApp com os números na mensagem e acrescenta o total estimado.
 Mesmas regras da T7: tudo rotulado como estimativa, sem prometer resultado, 4 idiomas via `extra.py` + `build.py`, capturas no PR.
 
+---
+
+# Rodada 5 — tudo com tokens, agentes prontos de fábrica, pendências e diferenciais (30/11/2026)
+
+Decisão do Rafael: **tudo funciona com tokens**. O cliente só cola a chave de tokens que comprou do vendedor e os agentes já estão prontos para trabalhar. Nada pago, nada de chave real no repositório.
+
+## T18 — Supervisor de agentes (pendente da rodada 4)
+Como descrito na rodada 4. Ao terminar, remova o selo "Chega na próxima atualização" do card Supervisor em `site/index.html` (seção `#agentes`) e rode `python3 site/i18n/build.py`. Escreva o roteiro do tutorial (`ai-supervisor`).
+
+## T22 — Agentes prontos de fábrica + uma chave só (prioridade alta)
+1. **Uma chave para tudo:** na configuração de IA, o modo "Tokens do vendedor" pede só a chave (a URL base vem de `VENDOR_AI_BASE_URL`). A mesma chave serve para texto **e imagem** (endpoint de imagens compatível com OpenAI na mesma base). O botão "Testar" valida texto e imagem separadamente e diz qual falhou. Sem a variável configurada, continua o modo atual (BYOK).
+2. **Agentes de fábrica:** ao ativar a IA numa casa, o CRM cria os 9 agentes já configurados (nome, instruções de sistema caprichadas nos 4 idiomas, ferramentas permitidas, autonomia `aprovar`, tetos diários/mensais conservadores). O dono pode editar, duplicar, pausar ou restaurar o padrão. Versões e auditoria como no criador.
+3. **Base de conhecimento inicial do Suporte:** respostas-modelo em pt/en/zh/es para depósito, saque, bônus e rollover, verificação de conta (KYC), limites e jogo responsável, autoexclusão e contato humano. Marcadas como "modelo — revise antes de ativar"; o agente de Suporte só usa as que o dono marcar como aprovadas.
+4. **Identidade visual inicial do agente de Imagens:** pega as cores e o logo já cadastrados na casa; formatos 1:1, 4:5, 9:16, 16:9 prontos; prompts-base para bônus de boas-vindas, recarga, rodadas grátis e reativação (sem promessa de ganho, sem dinheiro "garantido", sem pessoas menores de idade).
+5. **Assistente de primeira configuração:** no onboarding, um passo "Ativar agentes" (colar chave → testar → agentes criados → ver custo estimado por agente/dia).
+6. Testes: criação idempotente por casa, isolamento entre tenants, falha de imagem sem quebrar texto, nenhum envio sem aprovação. Roteiro do tutorial `ai-ready-agents`.
+
+## T23 — Pendências técnicas (prioridade alta)
+- Achar a causa do teste intermitente `fase2 › campanha: grupo de controle, link rastreado…` (falhou com `Cannot read properties of null (reading '1')` em `body.match(/\/r\/…/)`). Corrigir a causa, não o teste.
+- Alerta "baleia esfriando" quando só o ranking muda (BACKLOG).
+- Uma consulta só por casa quando o cache do ranking vence (single-flight por processo) (BACKLOG).
+- Página: marco `<main>` e o que o Lighthouse de acessibilidade ainda apontar (sem mexer em cores da marca).
+
+## T24 — Fila de exceções de pagamento (diferencial 1 da T19)
+PIX/depósitos pendentes, saques atrasados (SLA configurável) e chargebacks numa fila só por casa, filtrável por gateway e origem, com responsável, prazo e status. Nunca segura nem atrasa saque: só organiza e avisa. Agente de Operação pode criar itens; humano resolve.
+
+## T25 — Fechamento de parceiro com trilha de divergências (diferencial 2)
+Fechamento mensal por influenciador/afiliado: comissão, atribuição, chargebacks e estornos por período; divergências com motivo; contestação documentada (pelo extrato por link, sem dados de jogador); estados pendente → aprovado → pago.
+
+## T26 — Validação do conector antes de operar (diferencial 4)
+Relatório nos 4 idiomas do que a integração está enviando: eventos faltantes, duplicados, atrasados, moeda e fuso errados, campos obrigatórios. Botão "Validar minha integração" em Integrações, com nota de prontidão e lista do que corrigir.
+
+## T27 — Prévia de alcance e bloqueios da campanha (diferencial 5)
+Antes de aprovar uma campanha/régua: quantos recebem e quantos ficam de fora, com o motivo (sem consentimento, autoexclusão, trava de risco, canal sem contato, limite de frequência). Revalidar no momento do envio.
+
+Cada tarefa: PR próprio, CI verde, 4 idiomas, roteiro de tutorial quando for função nova, Estado e BACKLOG atualizados.
+
 ## Depois das tarefas
 
 Ao terminar cada uma, atualize a seção "Estado" no fim deste arquivo com: tarefa · branch · link do PR · resumo de uma linha. Claude revisa e faz o merge.
@@ -286,3 +323,9 @@ Ao terminar cada uma, atualize a seção "Estado" no fim deste arquivo com: tare
 | T19 | codex/t19-concorrentes → main | [#15](https://github.com/marketialize-lang/crm-igaming/pull/15) | Pesquisa de dez fornecedores e dez propostas priorizadas por valor e esforço |
 | T20 | wip/fase-1 → main | (feito por Claude) | Seção 10 · Agentes de IA: 9 cards (supervisor com selo de próxima atualização), bônus de 100 milhões de tokens, calculadora de economia com a conta à vista, 4 idiomas |
 | T21 | codex/t21-diagnostico-ao-vivo → main | [#8](https://github.com/marketialize-lang/crm-igaming/pull/8) | Contador ao vivo, revelação dos vazamentos, PNG e estimativas no WhatsApp |
+| T22 | | | |
+| T23 | | | |
+| T24 | | | |
+| T25 | | | |
+| T26 | | | |
+| T27 | | | |
