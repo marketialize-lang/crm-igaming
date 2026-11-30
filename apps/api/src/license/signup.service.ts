@@ -75,12 +75,15 @@ export const trialSignupSchema = z
 export const verifySchema = z.object({ email: z.string().trim().toLowerCase().email().max(254), code: z.string().regex(/^\d{6}$/) });
 
 /** Avisos exibidos no cadastro (o painel mostra; a API devolve para ficar registrado no aceite). */
-export const HOSTED_TRIAL_NOTICE = {
-  "pt-BR": "No teste hospedado os dados ficam no servidor do fornecedor. Para dados reais de jogadores, recomendamos o teste no seu proprio servidor (licenca de teste instalada la). O teste dura 7 dias; depois o acesso fica somente leitura por mais 7 dias para exportar seus dados e entao tudo e apagado automaticamente.",
-  en: "In the hosted trial your data is stored on the vendor's server. For real player data we recommend the trial on your own server (trial license installed there). The trial lasts 7 days; afterwards access is read-only for 7 more days so you can export your data, then everything is deleted automatically.",
-  es: "En la prueba alojada los datos quedan en el servidor del proveedor. Para datos reales de jugadores, recomendamos hacer la prueba en su propio servidor (licencia de prueba instalada allí). La prueba dura 7 días; después el acceso queda en solo lectura por otros 7 días para exportar sus datos y luego se borra todo automáticamente.",
-  "zh-CN": "托管试用期间，数据存放在供应商的服务器上。如需使用真实会员数据，建议在您自己的服务器上试用（在本地安装试用许可证）。试用期 7 天；到期后再保留 7 天只读权限供您导出数据，之后全部数据将自动删除。",
-} as const;
+export function hostedTrialNotice() {
+  const { trialDays, trialGraceDays } = config;
+  return {
+    "pt-BR": `No teste hospedado os dados ficam no servidor do fornecedor. Para dados reais de jogadores, recomendamos o teste no seu proprio servidor (licenca de teste instalada la). O teste dura ${trialDays} dias; depois o acesso fica somente leitura por mais ${trialGraceDays} dias para exportar seus dados e entao tudo e apagado automaticamente.`,
+    en: `In the hosted trial your data is stored on the vendor's server. For real player data we recommend the trial on your own server (trial license installed there). The trial lasts ${trialDays} days; afterwards access is read-only for ${trialGraceDays} more days so you can export your data, then everything is deleted automatically.`,
+    es: `En la prueba alojada los datos quedan en el servidor del proveedor. Para datos reales de jugadores, recomendamos hacer la prueba en su propio servidor (licencia de prueba instalada allí). La prueba dura ${trialDays} días; después el acceso queda en solo lectura por otros ${trialGraceDays} días para exportar sus datos y luego se borra todo automáticamente.`,
+    "zh-CN": `托管试用期间，数据存放在供应商的服务器上。如需使用真实会员数据，建议在您自己的服务器上试用（在本地安装试用许可证）。试用期 ${trialDays} 天；到期后再保留 ${trialGraceDays} 天只读权限供您导出数据，之后全部数据将自动删除。`,
+  };
+}
 
 /** Provedores gratuitos: o limite por dominio nao se aplica (so por e-mail e IP). */
 const FREE_MAIL = new Set(["gmail.com", "googlemail.com", "outlook.com", "hotmail.com", "live.com", "yahoo.com", "icloud.com", "proton.me", "protonmail.com", "qq.com", "163.com", "126.com", "foxmail.com", "uol.com.br", "bol.com.br", "yandex.com", "mail.ru"]);
@@ -92,7 +95,7 @@ const MAX_ATTEMPTS = 5;
 const sha = (s: string) => createHash("sha256").update(s).digest("hex");
 
 
-/** Cadastro publico do teste gratis de 7 dias (somente DEPLOYMENT_MODE=hosted_trial). */
+/** Cadastro publico do teste gratis (somente DEPLOYMENT_MODE=hosted_trial). */
 @Injectable()
 export class SignupService {
   private readonly log = new Logger("Signup");
@@ -152,10 +155,10 @@ export class SignupService {
     } else {
       await this.mail.send(trialMail("code", body.email, lang, { code, minutes: CODE_TTL_MIN }));
     }
-    return { status: "code_sent", expiresInMinutes: CODE_TTL_MIN, notice: HOSTED_TRIAL_NOTICE[lang] };
+    return { status: "code_sent", expiresInMinutes: CODE_TTL_MIN, notice: hostedTrialNotice()[lang] };
   }
 
-  /** Passo 2: confere o codigo e cria o tenant de teste (7 dias), o dono e a casa inicial. */
+  /** Passo 2: confere o codigo e cria o tenant de teste, o dono e a casa inicial. */
   async verify(b: z.infer<typeof verifySchema>): Promise<{
     tenantId: string;
     userId: string;

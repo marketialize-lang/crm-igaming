@@ -1,5 +1,5 @@
 /**
- * Teste gratis de 7 dias na instancia hospedada (DEPLOYMENT_MODE=hosted_trial): cadastro com codigo por e-mail,
+ * Teste gratis de 2 dias na instancia hospedada (DEPLOYMENT_MODE=hosted_trial): cadastro com codigo por e-mail,
  * anti-abuso, dados de exemplo ou chave de API, somente leitura apos o fim e exclusao automatica apos a carencia.
  */
 import { after, before, describe, test } from "node:test";
@@ -42,13 +42,31 @@ describe("teste gratis hospedado", () => {
     const n = await fetch(`${ctx.url}/signup/notice`);
     const nb = (await n.json()) as any;
     assert.equal(nb.enabled, true);
-    assert.equal(nb.trialDays, 7);
+    assert.equal(nb.trialDays, 2);
     assert.match(nb.notice["pt-BR"], /servidor do fornecedor/);
+    assert.match(nb.notice.en, /lasts 2 days.*for 7 more days/);
     assert.equal((await post(`/signup`, form("a@empresa1.com", { acknowledgeHostedData: false }))).status, 400);
     assert.equal((await post(`/signup`, form("a@empresa1.com", { acceptTerms: false }))).status, 400);
     const disp = await post(`/signup`, form("x@mailinator.com"));
     assert.equal(disp.status, 400);
     assert.equal(disp.body.error.code, "disposable_email");
+  });
+
+  test("aviso usa o prazo configurado do teste e da carência", async () => {
+    const { config } = await import("../src/config.js");
+    const { trialDays, trialGraceDays } = config;
+    config.trialDays = 9;
+    config.trialGraceDays = 4;
+    try {
+      const r = await fetch(`${ctx.url}/signup/notice`);
+      const notice = (await r.json()) as any;
+      assert.equal(notice.trialDays, 9);
+      assert.equal(notice.graceDays, 4);
+      assert.match(notice.notice.en, /lasts 9 days.*for 4 more days/);
+    } finally {
+      config.trialDays = trialDays;
+      config.trialGraceDays = trialGraceDays;
+    }
   });
 
   test("codigo errado 5x bloqueia; codigo certo cria o teste com dados de exemplo", async () => {
@@ -64,7 +82,7 @@ describe("teste gratis hospedado", () => {
     assert.equal(blocked.status, 429);
   });
 
-  test("cadastro com dados de exemplo: plano de 7 dias, casa com jogadores", async () => {
+  test("cadastro com dados de exemplo: plano de 2 dias, casa com jogadores", async () => {
     const email = "chen@goldenpanda.example";
     assert.equal((await post(`/signup`, form(email))).status, 202);
     const v = await post(`/signup/verify`, { email, code: lastCode(email) });
@@ -74,7 +92,7 @@ describe("teste gratis hospedado", () => {
     const st = await api(ctx.url, c, `/plan/status`);
     assert.equal(st.body.mode, "hosted_trial");
     assert.equal(st.body.plan, "trial");
-    assert.equal(st.body.daysLeft, 7);
+    assert.equal(st.body.daysLeft, 2);
     assert.equal(st.body.readOnly, false);
     assert.equal(st.body.maxBrands, 3);
     assert.equal(st.body.installationId, undefined);

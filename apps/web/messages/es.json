@@ -56,7 +56,7 @@
     "submit": "Entrar",
     "invalid": "Correo o contraseña inválidos.",
     "demoHint": "Modo demo: datos simulados en el navegador. Use cualquier correo y contraseña.",
-    "trialCta": "¿Aún no tiene cuenta? Pruebe gratis por 7 días →",
+    "trialCta": "¿Aún no tiene cuenta? Pruebe gratis por 2 días →",
     "totp": "Código de verificación",
     "totpHint": "Abra la aplicación de autenticación (o use un código de recuperación).",
     "invalidTotp": "Código de verificación inválido.",
@@ -422,7 +422,7 @@
     "demoText": "esta instalación muestra solo datos de demostración. Cargue la licencia para usarla con su casa."
   },
   "signup": {
-    "badge": "7 días gratis · sin tarjeta",
+    "badge": "2 días gratis · sin tarjeta",
     "titleA": "Vea a sus jugadores",
     "titleB": "enfriándose en vivo",
     "subtitle": "Cree su cuenta y, en minutos, siga a cada jugador desde el registro hasta el último depósito — con el Kanban de temperatura, los ingresos en riesgo y los flujos automáticos.",
@@ -432,7 +432,7 @@
       "b3": "Panel en português, English y 中文 para todo el equipo",
       "b4": "Tras la prueba, la licencia es vitalicia: el sistema y los datos son suyos"
     },
-    "formTitle": "Crear cuenta gratis — 7 días",
+    "formTitle": "Crear cuenta gratis — 2 días",
     "company": "Empresa (grupo o casa principal)",
     "name": "Su nombre",
     "email": "Correo de trabajo",
@@ -480,7 +480,7 @@
       "signup_email_limit": "Demasiados códigos para este correo. Intente más tarde.",
       "signup_domain_limit": "Demasiadas pruebas para esta empresa hoy. Hable con ventas."
     },
-    "hostedAck": "Sé que, en la prueba alojada, los datos quedan en el servidor del proveedor. Para datos reales de jugadores, puedo hacer la prueba en mi propio servidor. Después de 7 días el acceso queda en solo lectura por otros 7 días y luego se borra todo.",
+    "hostedAck": "Sé que, en la prueba alojada, los datos quedan en el servidor del proveedor. Para datos reales de jugadores, puedo hacer la prueba en mi propio servidor. Después de 2 días el acceso queda en solo lectura por otros 7 días y luego se borra todo.",
     "keyTitle": "Su clave de API",
     "keyText": "Use estos datos para conectar su plataforma. La guía completa está en Integraciones.",
     "keyPublic": "Clave pública",
@@ -2512,7 +2512,7 @@
       "text": "Cargue el archivo de licencia que recibió. Si aún no lo tiene, siga en modo demostración: puede conocer todo y cargar la licencia después.",
       "current": "Plan actual: {plan}",
       "demo": "Seguir en modo demostración",
-      "demoHint": "La prueba de 7 días también es una licencia de prueba instalada en su servidor."
+      "demoHint": "La prueba de 2 días también es una licencia de prueba instalada en su servidor."
     },
     "apikey": {
       "text": "La plataforma de la casa usa esta clave para enviar eventos firmados a este servidor. Entregue al programador la clave pública, el secreto, la URL del webhook y el contrato de eventos.",

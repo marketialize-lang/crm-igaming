@@ -1,9 +1,9 @@
-/** Modelos de e-mail do teste gratis nos 4 idiomas: codigo, lembrete D5, lembrete D6, fim do teste, ja usou o teste. */
+/** Modelos de e-mail do teste gratis nos 4 idiomas: codigo, lembrete de 24 h, lembrete de 3 h, fim do teste, ja usou o teste. */
 import type { MailMessage } from "../common/mail.service.js";
 import { config } from "../config.js";
 
 type Lang = "pt-BR" | "en" | "zh-CN" | "es";
-export type TrialMail = "code" | "account_exists" | "already_used" | "reminder_d5" | "reminder_d6" | "expired";
+export type TrialMail = "code" | "account_exists" | "already_used" | "reminder_24h" | "reminder_3h" | "expired";
 
 const lang = (l: string | null | undefined): Lang => (l === "en" || l === "zh-CN" || l === "es" ? l : "pt-BR");
 
@@ -26,17 +26,17 @@ const T: Record<TrialMail, Record<Lang, { subject: string; text: string }>> = {
     "zh-CN": { subject: "免费试用", text: "此邮箱已使用过免费试用。如需继续，请联系我们：{contact}" },
     es: { subject: "Prueba gratis", text: "Este correo ya usó la prueba gratis. Para continuar, hable con nosotros: {contact}" },
   },
-  reminder_d5: {
-    "pt-BR": { subject: "Faltam 2 dias do seu teste", text: "Seu teste gratis termina em 2 dias ({endsAt}). Quer continuar? Fale com a gente: {contact}" },
-    en: { subject: "2 days left in your trial", text: "Your free trial ends in 2 days ({endsAt}). Want to keep going? Talk to us: {contact}" },
-    "zh-CN": { subject: "试用还剩 2 天", text: "您的免费试用将在 2 天后结束（{endsAt}）。想继续使用？请联系我们：{contact}" },
-    es: { subject: "Faltan 2 días de su prueba", text: "Su prueba gratis termina en 2 días ({endsAt}). ¿Quiere continuar? Hable con nosotros: {contact}" },
+  reminder_24h: {
+    "pt-BR": { subject: "Seu teste termina em até 24 horas", text: "Seu teste gratis termina em até 24 horas ({endsAt}). Quer continuar? Fale com a gente: {contact}" },
+    en: { subject: "Your trial ends within 24 hours", text: "Your free trial ends within 24 hours ({endsAt}). Want to keep going? Talk to us: {contact}" },
+    "zh-CN": { subject: "试用将在 24 小时内结束", text: "您的免费试用将在 24 小时内结束（{endsAt}）。想继续使用？请联系我们：{contact}" },
+    es: { subject: "Su prueba termina en un máximo de 24 horas", text: "Su prueba gratis termina en un máximo de 24 horas ({endsAt}). ¿Quiere continuar? Hable con nosotros: {contact}" },
   },
-  reminder_d6: {
-    "pt-BR": { subject: "Ultimo dia do seu teste", text: "Seu teste gratis termina amanha ({endsAt}). Fale com a gente para nao perder a configuracao: {contact}" },
-    en: { subject: "Last day of your trial", text: "Your free trial ends tomorrow ({endsAt}). Talk to us so you don't lose your setup: {contact}" },
-    "zh-CN": { subject: "试用最后一天", text: "您的免费试用将于明天结束（{endsAt}）。请联系我们以保留您的配置：{contact}" },
-    es: { subject: "Último día de su prueba", text: "Su prueba gratis termina mañana ({endsAt}). Hable con nosotros para no perder su configuración: {contact}" },
+  reminder_3h: {
+    "pt-BR": { subject: "Seu teste termina em até 3 horas", text: "Seu teste gratis termina em até 3 horas ({endsAt}). Fale com a gente para nao perder a configuracao: {contact}" },
+    en: { subject: "Your trial ends within 3 hours", text: "Your free trial ends within 3 hours ({endsAt}). Talk to us so you don't lose your setup: {contact}" },
+    "zh-CN": { subject: "试用将在 3 小时内结束", text: "您的免费试用将在 3 小时内结束（{endsAt}）。请联系我们以保留您的配置：{contact}" },
+    es: { subject: "Su prueba termina en un máximo de 3 horas", text: "Su prueba gratis termina en un máximo de 3 horas ({endsAt}). Hable con nosotros para no perder su configuración: {contact}" },
   },
   expired: {
     "pt-BR": { subject: "Seu teste terminou", text: "Seu teste gratis terminou. O acesso fica somente leitura ate {purgeAt} para exportar seus dados; depois tudo e apagado. Fale com a gente: {contact}" },

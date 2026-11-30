@@ -2,7 +2,7 @@
 
 > **Como o sistema funciona:** você recebe o **código-fonte** e instala no **seu próprio servidor**. Seus dados ficam com você e o **suporte é direto com o vendedor** (WhatsApp e Telegram, configurados no painel). Para você depender pouco dele, o painel traz um assistente de primeira configuração, tutoriais em vídeo e texto (menu *Tutoriais*) e um script de atualização com volta automática (`infra/update.sh`, ver [`ATUALIZACAO.md`](ATUALIZACAO.md)).
 >
-> **Teste de 7 dias** = uma **licença de teste instalada no seu servidor**, com o mesmo passo a passo abaixo; ao receber a licença definitiva você a carrega em *Configurações > Licença e atualizações*, sem reinstalar. O modo "teste grátis hospedado" (`install.sh --trial`, ver [`OPERACAO-TRIAL.md`](OPERACAO-TRIAL.md)) é **opcional e não é o modelo principal**: serve só ao vendedor que quer oferecer uma demonstração na própria infraestrutura. Quem compra não precisa dele.
+> **Teste de 2 dias** = uma **licença de teste instalada no seu servidor**, com o mesmo passo a passo abaixo; ao receber a licença definitiva você a carrega em *Configurações > Licença e atualizações*, sem reinstalar. O modo "teste grátis hospedado" (`install.sh --trial`, ver [`OPERACAO-TRIAL.md`](OPERACAO-TRIAL.md)) é **opcional e não é o modelo principal**: serve só ao vendedor que quer oferecer uma demonstração na própria infraestrutura. Quem compra não precisa dele.
 
 Tempo estimado: **30 minutos**. Você vai precisar de:
 
@@ -223,7 +223,6 @@ Cada serviço recebe só o que o código dele lê. Depois de mudar o compose, o 
 | `TRIAL_VENDOR_TENANT_ID` | api | UUID do tenant do vendedor: único que vê "Testes grátis". Vazio ou inexistente = painel do vendedor desligado. `install.sh --trial [--vendor-tenant UUID]` grava |
 | `TRIAL_DAYS`, `TRIAL_RETENTION_DAYS`, `TRIAL_MAX_*`, `SIGNUP_PER_*` | api | Duração, retenção e limites anti-abuso do teste grátis |
 | `TRIAL_FEEDER_TOKEN` | api, trial-feeder | Token interno do alimentador de dados de exemplo (gerado pelo instalador) |
-| `TRIAL_JANITOR_HOUR` | trial-janitor | Hora (UTC) da limpeza diária dos testes expirados |
 | `TRIAL_SAMPLE_*`, `TRIAL_LIVE_PLAYERS`, `TRIAL_FEEDER_INTERVAL` | trial-feeder | Tamanho do histórico e do fluxo ao vivo dos dados de exemplo |
 | `SMTP_URL`, `MAIL_FROM` | api | Envio de e-mail (código de verificação do teste). Ex.: `smtp://usuario:senha@host:587?requireTLS=true` |
 | `LICENSE_KEY` | api | Licença da instalação (alternativa ao envio pelo painel) |

@@ -44,7 +44,7 @@ export const PLAN_ERRORS = {
 /**
  * Licenca offline (Ed25519) e plano do tenant.
  *  - self_hosted: a licenca da INSTALACAO vale para todos os tenants dela.
- *  - hosted_trial: cada tenant do cadastro publico tem 7 dias de teste, depois somente leitura e exclusao automatica.
+ *  - hosted_trial: cada tenant do cadastro publico tem um prazo de teste configurável, depois somente leitura e exclusao automatica.
  */
 @Injectable()
 export class LicenseService {

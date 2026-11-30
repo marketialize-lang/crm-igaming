@@ -24,7 +24,7 @@ CRM **self-hosted, white-label e vitalício** para donos de casas de apostas, ve
 ## Como usar (modelo de venda)
 
 - **Instalação no servidor do próprio cliente** (VPS + Docker, ~30 min): `./infra/install.sh`. É o modelo principal.
-- **Teste de 7 dias** = uma **licença de teste instalada no servidor do cliente**; a licença definitiva é carregada depois em *Configurações > Licença e atualizações*, sem reinstalar.
+- **Teste de 2 dias** = uma **licença de teste instalada no servidor do cliente**; a licença definitiva é carregada depois em *Configurações > Licença e atualizações*, sem reinstalar.
 - **Teste grátis hospedado** (`install.sh --trial`, `docs/OPERACAO-TRIAL.md`) é **opcional e não é o modelo principal**: serve só ao vendedor que queira uma demonstração na própria infraestrutura.
 - **Atualizações seguras sozinhas**: `./infra/update.sh pacote.tar.gz` (backup, migração, verificação de saúde e volta automática). Guia: `docs/ATUALIZACAO.md` (en: `docs/en/UPDATING.md`, 中文: `docs/zh/UPDATING.md`).
 

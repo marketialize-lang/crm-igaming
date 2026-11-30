@@ -132,7 +132,7 @@ PLUGIN_ENABLED=0
 DEPLOYMENT_MODE=self_hosted
 TRIAL_MODE=0
 TRIAL_VENDOR_TENANT_ID=
-TRIAL_DAYS=7
+TRIAL_DAYS=2
 TRIAL_RETENTION_DAYS=7
 TRIAL_MAX_SIGNUPS_PER_DAY=50
 # smtp://usuario:senha@host:587?requireTLS=true  ou  smtps://usuario:senha@host:465  (vazio = sem e-mail)

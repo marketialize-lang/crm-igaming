@@ -6,7 +6,7 @@
  * Uso (Node 22+):
  *   node --experimental-strip-types scripts/license-sign.ts keygen --out ~/crm-licencas
  *   node --experimental-strip-types scripts/license-sign.ts sign --key ~/crm-licencas/vendor-private.pem \
- *        --customer "Empresa X" --email dono@x.com --plan trial --days 7 --installation <ID>
+ *        --customer "Empresa X" --email dono@x.com --plan trial --days 2 --installation <ID>
  *   node --experimental-strip-types scripts/license-sign.ts sign --key ... --plan multi5 --lifetime \
  *        --modules influencers_advanced,money_layer --installation <ID>
  *   node --experimental-strip-types scripts/license-sign.ts inspect <arquivo-ou-texto-da-licenca>
@@ -58,7 +58,7 @@ if (cmd === "keygen") {
   if (!PLANS.includes(plan)) die(`plano invalido: ${plan}`);
   const installationId = typeof o.installation === "string" ? o.installation : die("--installation <ID> obrigatorio");
   const customer = typeof o.customer === "string" ? o.customer : die("--customer obrigatorio");
-  const days = typeof o.days === "string" ? Number(o.days) : plan === "trial" ? 7 : null;
+  const days = typeof o.days === "string" ? Number(o.days) : plan === "trial" ? 2 : null;
   if (o.lifetime && plan === "trial") die("licenca de teste nao pode ser vitalicia");
   const modules = typeof o.modules === "string" ? o.modules.split(",").map((m) => m.trim()).filter(Boolean) : plan === "trial" ? [...PREMIUM_MODULES] : [];
   for (const m of modules) if (!(PREMIUM_MODULES as readonly string[]).includes(m)) die(`modulo desconhecido: ${m} (validos: ${PREMIUM_MODULES.join(", ")})`);

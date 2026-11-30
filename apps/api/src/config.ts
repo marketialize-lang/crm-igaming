@@ -61,7 +61,7 @@ export const config = {
   licenseFile: process.env.LICENSE_FILE ?? "",
   /** Chave publica alternativa (so fora de producao: testes e ambiente do vendedor). */
   licensePublicKeyOverride: isProd ? "" : (process.env.LICENSE_PUBLIC_KEY ?? ""),
-  trialDays: Number(process.env.TRIAL_DAYS ?? 7),
+  trialDays: Number(process.env.TRIAL_DAYS ?? 2),
   /** Dias de somente leitura + exportacao depois do fim do teste, antes da exclusao automatica. */
   trialGraceDays: Number(process.env.TRIAL_GRACE_DAYS ?? process.env.TRIAL_RETENTION_DAYS ?? 7),
   /** Segredo entre a API e o trial-feeder (rotas /internal/trial/*). Vazio = rotas desligadas. */
@@ -72,8 +72,6 @@ export const config = {
   trialMaxPlayers: Number(process.env.TRIAL_MAX_PLAYERS ?? 20_000),
   /** Teste gratis: eventos aceitos por tenant e dia (UTC). */
   trialMaxEventsPerDay: Number(process.env.TRIAL_MAX_EVENTS_PER_DAY ?? 200_000),
-  /** Hora UTC da tarefa diaria do janitor (modo --daemon). */
-  trialJanitorHour: Number(process.env.TRIAL_JANITOR_HOUR ?? 4),
   /**
    * F3-1: o UNICO tenant que ve o painel "Testes gratis" (/vendor/trials*). Vazio = painel DESLIGADO (falha fechada).
    * Em producao no modo hosted_trial a API nao sobe sem ele (bootstrap).

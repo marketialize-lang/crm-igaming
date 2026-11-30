@@ -8,7 +8,7 @@ import { CurrentUser, Public, type AuthedRequest } from "../auth/permissions.js"
 import { ApiException, forbidden, parseBody } from "../common/http.js";
 import { DbService, one } from "../db/db.service.js";
 import { LicenseService, type Entitlement } from "./license.service.js";
-import { SignupService, signupSchema, trialSignupSchema, verifySchema, HOSTED_TRIAL_NOTICE } from "./signup.service.js";
+import { SignupService, signupSchema, trialSignupSchema, verifySchema, hostedTrialNotice } from "./signup.service.js";
 import { TrialService } from "./trial.service.js";
 import { AuthService } from "../auth/auth.service.js";
 import { setSessionCookie } from "../auth/auth.controller.js";
@@ -76,7 +76,7 @@ export class SignupController {
   }
 }
 
-/** Teste gratis de 7 dias (docs/OPERACAO-TRIAL.md §8). O codigo chega por e-mail; a verificacao ja inicia a sessao. */
+/** Teste gratis (docs/OPERACAO-TRIAL.md §8). O codigo chega por e-mail; a verificacao ja inicia a sessao. */
 @Controller("trial")
 export class TrialController {
   constructor(private readonly signup: SignupService, private readonly auth: AuthService) {}
@@ -105,7 +105,7 @@ export class TrialController {
 }
 
 function trialNotice() {
-  return { enabled: config.deploymentMode === "hosted_trial", trialDays: config.trialDays, graceDays: config.trialGraceDays, notice: HOSTED_TRIAL_NOTICE };
+  return { enabled: config.deploymentMode === "hosted_trial", trialDays: config.trialDays, graceDays: config.trialGraceDays, notice: hostedTrialNotice() };
 }
 
 async function verifyAndLogin(signup: SignupService, auth: AuthService, body: unknown, req: Request, res: Response) {
