@@ -6,6 +6,8 @@ Formato: `- [ ] (gravidade) o que é · onde · por que importa · origem`
 
 ## Aberto
 
+- [ ] (média) Medir o custo da prévia pública de comissão em casas grandes · `apps/api/src/influencers/commission.service.ts` · períodos em aberto reutilizam o cálculo por casa por causa dos acordos em árvore, a cada consulta do extrato compartilhado · T12
+
 - [ ] (média) Recalcular o alerta "baleia esfriando" quando só o ranking muda, sem evento do jogador · `apps/api/src/money/money.service.ts` · hoje pode ficar sem alerta até outra mudança · REVISAO-2026-11-30
 - [ ] (média) Evitar consultas simultâneas do ranking de uma casa grande logo após o cache vencer · `apps/api/src/money/common.ts` · pico de conexões no banco · REVISAO-2026-11-30
 - [ ] (baixa) Confirmar com produto se a fila aceitar ouro/diamante e o alerta exigir o ranking é intencional · `daily-queue.service.ts` × `money.service.ts` · REVISAO-2026-11-30
