@@ -99,6 +99,7 @@ export const money2 = (x: number | string | null | undefined) => Number(x ?? 0).
  * nao entra no cache, entao o resultado continua imediato. TTL: WHALES_CACHE_MS (padrao 10 min).
  */
 const WHALE_CACHE = new Map<string, { at: number; asOf: number; ranks: Map<string, { rk: number; ngr: number }> }>();
+const WHALE_INFLIGHT = new Map<string, Promise<Map<string, { rk: number; ngr: number }>>>();
 const WHALE_TTL_MS = Number(process.env.WHALES_CACHE_MS ?? 10 * 60_000);
 const WHALE_CACHE_ENABLED = Number.isFinite(WHALE_TTL_MS) && WHALE_TTL_MS > 0;
 const WHALE_CACHE_MAX_BRANDS = 256;
@@ -116,16 +117,27 @@ export async function whaleRanks(tx: Tx, brandId: string, now: Date): Promise<Ma
       return hit.ranks;
     }
   }
-  const rs = await rows(tx, whalesSql([brandId], now));
-  const ranks = new Map(rs.map((r) => [r.id as string, { rk: Number(r.rk), ngr: Number(r.ngr) }]));
-  const at = Date.now();
-  if (WHALE_CACHE_ENABLED && at - t0 > WHALE_SLOW_MS) {
-    WHALE_CACHE.delete(brandId);
-    WHALE_CACHE.set(brandId, { at, asOf, ranks });
-    const oldest = WHALE_CACHE.keys().next();
-    if (WHALE_CACHE.size > WHALE_CACHE_MAX_BRANDS && !oldest.done) WHALE_CACHE.delete(oldest.value);
+  const inFlight = WHALE_INFLIGHT.get(brandId);
+  if (inFlight) return inFlight;
+
+  const pending = (async () => {
+    const rs = await rows(tx, whalesSql([brandId], now));
+    const ranks = new Map(rs.map((r) => [r.id as string, { rk: Number(r.rk), ngr: Number(r.ngr) }]));
+    const at = Date.now();
+    if (WHALE_CACHE_ENABLED && at - t0 > WHALE_SLOW_MS) {
+      WHALE_CACHE.delete(brandId);
+      WHALE_CACHE.set(brandId, { at, asOf, ranks });
+      const oldest = WHALE_CACHE.keys().next();
+      if (WHALE_CACHE.size > WHALE_CACHE_MAX_BRANDS && !oldest.done) WHALE_CACHE.delete(oldest.value);
+    }
+    return ranks;
+  })();
+  WHALE_INFLIGHT.set(brandId, pending);
+  try {
+    return await pending;
+  } finally {
+    if (WHALE_INFLIGHT.get(brandId) === pending) WHALE_INFLIGHT.delete(brandId);
   }
-  return ranks;
 }
 
 export function whalesSql(brandIds: string[], now: Date) {

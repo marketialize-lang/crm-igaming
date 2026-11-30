@@ -51,6 +51,29 @@ test("whaleRanks descarta a casa menos usada quando o cache atinge o limite", as
   assert.equal((await whaleRanks(tx, brands[1]!, now)).get("player")?.ngr, 258);
 });
 
+test("whaleRanks compartilha uma consulta em andamento por casa", async () => {
+  const brand = randomUUID();
+  let reads = 0;
+  let release!: () => void;
+  const gate = new Promise<void>((resolve) => { release = resolve; });
+  const tx = {
+    execute: async () => {
+      reads++;
+      await gate;
+      return { rows: [{ id: "player", rk: 1, ngr: 42 }] };
+    },
+  } as unknown as Tx;
+  const now = new Date("2026-11-30T10:00:00Z");
+  const first = whaleRanks(tx, brand, now);
+  const second = whaleRanks(tx, brand, now);
+  assert.equal(reads, 1);
+  release();
+  const [a, b] = await Promise.all([first, second]);
+  assert.equal(a.get("player")?.ngr, 42);
+  assert.equal(b.get("player")?.ngr, 42);
+  assert.equal(reads, 1);
+});
+
 test("a fila em tempo real calcula apenas o ranking da casa do jogador candidato", async () => {
   const brand = randomUUID();
   const other = randomUUID();
