@@ -426,3 +426,82 @@ describe("saldo estimado de tokens", () => {
     assert.ok(usage.body.days.some((row: { brand_id: string }) => row.brand_id === brand.id));
   });
 });
+
+describe("agentes por casa e assistência na conversa", () => {
+  const create = (url: string, body: unknown, cookie = owner) => post(url, body, cookie);
+  let conversationId: string;
+  let copilotId: string;
+  let supportId: string;
+  let articleId: string;
+  const spec = (over: Record<string, unknown> = {}) => ({
+    name: "Copiloto", kind: "copilot", model: "modelo-da-casa", instructions: "Use um tom cordial.",
+    tools: ["conversation"], channels: ["whatsapp"], languages: ["pt-BR"], autonomy: "aprovar", enabled: true,
+    dailyTokens: 30_000, monthlyTokens: 50_000, brandIds: [brand.id], ...over,
+  });
+  const run = (id: string, cookie = owner) => post(`/ai/agents/${id}/conversation`, { conversationId, language: "pt-BR" }, cookie);
+
+  test("cadastro versionado e restrito, copiloto gera rascunho sem enviar", async () => {
+    await putSettings({ autonomy: "piloto" });
+    const player = await mk();
+    const [conv] = await q(`
+      insert into wa_conversations (tenant_id, brand_id, player_id, phone_hash, status, last_inbound_at)
+      values ($1, $2, $3, $4, 'fechada', now()) returning id`, [ctx.a.tenantId, brand.id, player.id, player.phone_hash]);
+    conversationId = conv.id;
+    await q(`
+      insert into inbound_messages (tenant_id, brand_id, player_id, phone_hash, provider_message_id, conversation_id, text_enc, at)
+      values ($1,$2,$3,$4,$5,$6,$7,now())`,
+    [ctx.a.tenantId, brand.id, player.id, player.phone_hash, uid(), conversationId, crypto.encrypt("Lia Souza. Como mudar a senha? Meu e-mail é teste@mail.test")]);
+    assert.equal((await create("/ai/agents", spec(), agent)).status, 403);
+    assert.equal((await create("/ai/agents", spec({ tools: ["network"] }))).status, 400);
+    const created = await create("/ai/agents", spec());
+    assert.equal(created.status, 201, JSON.stringify(created.body));
+    copilotId = created.body.id;
+    const changed = await api(ctx.url, owner, `/ai/agents/${copilotId}`, { method: "PATCH", body: JSON.stringify(spec({ name: "Copiloto de atendimento" })) });
+    assert.equal(changed.body.version, 2);
+    assert.equal((await api(ctx.url, owner, `/ai/agents/${copilotId}/versions`)).body[1].name, "Copiloto");
+
+    script = [reply({ summary: "Solicita mudança de senha", topic: "Conta", draft: "Abra o menu Conta e selecione Senha." })];
+    const result = await run(copilotId, agent);
+    assert.equal(result.status, 200, JSON.stringify(result.body));
+    assert.equal(result.body.kind, "copilot");
+    assert.match(result.body.draft, /Senha/);
+    assert.equal(seen.at(-1)!.body.model, "modelo-da-casa");
+    assert.doesNotMatch(seen.at(-1)!.raw, /mail\.test|Lia Souza/);
+    const [outbound] = await q(`select count(*)::int as n from outbound_messages where conversation_id = $1`, [conversationId]);
+    assert.equal(outbound.n, 0);
+
+    const b = ctx.b.users.find((u) => u.role === "owner")!;
+    const other = await login(ctx.url, b.email, b.password);
+    assert.equal((await run(copilotId, other)).status, 404);
+    assert.equal((await create("/ai/agents", spec(), other)).status, 404);
+    const tiny = await create("/ai/agents", spec({ dailyTokens: 1, monthlyTokens: 1 }));
+    const before = seen.length;
+    assert.equal((await run(tiny.body.id)).body.error.code, "ai_agent_cap_reached");
+    assert.equal(seen.length, before);
+  });
+
+  test("suporte devolve somente resposta publicada e encaminha exceções uma vez", async () => {
+    const created = await create("/ai/agents", spec({ name: "Suporte", kind: "support", tools: ["knowledge", "conversation"] }));
+    assert.equal(created.status, 201);
+    supportId = created.body.id;
+    const article = { brandId: brand.id, language: "pt-BR", title: "Senha", answer: "Abra Conta e escolha Alterar senha.", approved: true };
+    const saved = await create("/ai/knowledge", article);
+    assert.equal(saved.status, 201);
+    articleId = saved.body.id;
+    script = [reply({ articleId })];
+    const help = await run(supportId);
+    assert.equal(help.body.draft, article.answer);
+    assert.equal(help.body.source.id, articleId);
+
+    await api(ctx.url, owner, `/ai/knowledge/${articleId}`, { method: "PATCH", body: JSON.stringify({ ...article, approved: false }) });
+    const before = seen.length;
+    assert.equal((await run(supportId)).body.kind, "handoff");
+    assert.equal((await run(supportId)).body.kind, "handoff");
+    assert.equal(seen.length, before);
+    const [conv] = await q(`select status, unread_count from wa_conversations where id = $1`, [conversationId]);
+    assert.equal(conv.status, "aberta");
+    assert.equal(conv.unread_count, 1);
+    const [n] = await q(`select count(*)::int as count from ai_support_handoffs where conversation_id = $1`, [conversationId]);
+    assert.equal(n.count, 1);
+  });
+});

@@ -6,6 +6,8 @@ Formato: `- [ ] (gravidade) o que é · onde · por que importa · origem`
 
 ## Aberto
 
+- [ ] (média) Ampliar a detecção de dados pessoais em texto livre antes da análise de conversas · `apps/api/src/ai/rg-guard.ts` · endereços e nomes de terceiros digitados na conversa podem escapar dos filtros atuais · T15
+
 - [ ] (baixa) Conferir a entrega do PDF do extrato de influenciadores · `StatementModal` em `apps/web/src/components/influencers.tsx` · a tarefa T12 cita PDF, e o painel atual oferece CSV · T13
 
 - [ ] (baixa) Reavaliar referências de primeiro e segundo depósito quando houver coortes públicas com amostra e janela explícitas · `docs/pesquisa/REFERENCIAS-DIAGNOSTICO.md` · permite contextualizar as taxas por mercado · T21

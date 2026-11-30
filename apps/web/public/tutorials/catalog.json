@@ -688,6 +688,99 @@
       }
     },
     {
+      "id": "ai-agent-creator",
+      "icon": "Bot",
+      "routes": [
+        "/settings/ai/agents"
+      ],
+      "title": {
+        "pt-BR": "Criar agentes de IA",
+        "en": "Create AI agents",
+        "zh-CN": "创建 AI 智能体",
+        "es": "Crear agentes de IA"
+      },
+      "summary": {
+        "pt-BR": "Crie agentes para cada casa e controle quais ferramentas e limites cada um usa.",
+        "en": "Create agents for each operation and control their tools and limits.",
+        "zh-CN": "为每个站点创建智能体，并管理它们的工具和用量上限。",
+        "es": "Cree agentes para cada casa y controle las herramientas y límites de cada uno."
+      },
+      "video": {
+        "pt-BR": "/tutorials/ai-agent-creator/pt-BR.mp4",
+        "en": "/tutorials/ai-agent-creator/en.mp4",
+        "zh-CN": "/tutorials/ai-agent-creator/zh-CN.mp4",
+        "es": "/tutorials/ai-agent-creator/es.mp4"
+      },
+      "captions": {
+        "pt-BR": "/tutorials/ai-agent-creator/pt-BR.vtt",
+        "en": "/tutorials/ai-agent-creator/en.vtt",
+        "zh-CN": "/tutorials/ai-agent-creator/zh-CN.vtt",
+        "es": "/tutorials/ai-agent-creator/es.vtt"
+      }
+    },
+    {
+      "id": "ai-attendant-copilot",
+      "icon": "Bot",
+      "routes": [
+        "/inbox?agent=copilot"
+      ],
+      "title": {
+        "pt-BR": "Copiloto do atendente",
+        "en": "Agent copilot",
+        "zh-CN": "客服助手",
+        "es": "Copiloto de atención"
+      },
+      "summary": {
+        "pt-BR": "Leia o resumo, identifique o assunto e revise uma resposta sugerida na conversa.",
+        "en": "Read a summary, identify the topic and review a suggested reply in the conversation.",
+        "zh-CN": "在会话中阅读摘要、识别主题并审核建议回复。",
+        "es": "Lea el resumen, identifique el tema y revise una respuesta sugerida en la conversación."
+      },
+      "video": {
+        "pt-BR": "/tutorials/ai-attendant-copilot/pt-BR.mp4",
+        "en": "/tutorials/ai-attendant-copilot/en.mp4",
+        "zh-CN": "/tutorials/ai-attendant-copilot/zh-CN.mp4",
+        "es": "/tutorials/ai-attendant-copilot/es.mp4"
+      },
+      "captions": {
+        "pt-BR": "/tutorials/ai-attendant-copilot/pt-BR.vtt",
+        "en": "/tutorials/ai-attendant-copilot/en.vtt",
+        "zh-CN": "/tutorials/ai-attendant-copilot/zh-CN.vtt",
+        "es": "/tutorials/ai-attendant-copilot/es.vtt"
+      }
+    },
+    {
+      "id": "ai-support-agent",
+      "icon": "Bot",
+      "routes": [
+        "/settings/ai/agents?tab=knowledge"
+      ],
+      "title": {
+        "pt-BR": "Agente de suporte",
+        "en": "Support agent",
+        "zh-CN": "客服智能体",
+        "es": "Agente de soporte"
+      },
+      "summary": {
+        "pt-BR": "Use respostas aprovadas da casa para dúvidas frequentes e encaminhe exceções para a equipe.",
+        "en": "Use approved answers for common questions and route exceptions to your team.",
+        "zh-CN": "使用站点已批准的内容解答常见问题，并将例外转交团队。",
+        "es": "Use respuestas aprobadas para preguntas frecuentes y derive las excepciones al equipo."
+      },
+      "video": {
+        "pt-BR": "/tutorials/ai-support-agent/pt-BR.mp4",
+        "en": "/tutorials/ai-support-agent/en.mp4",
+        "zh-CN": "/tutorials/ai-support-agent/zh-CN.mp4",
+        "es": "/tutorials/ai-support-agent/es.mp4"
+      },
+      "captions": {
+        "pt-BR": "/tutorials/ai-support-agent/pt-BR.vtt",
+        "en": "/tutorials/ai-support-agent/en.vtt",
+        "zh-CN": "/tutorials/ai-support-agent/zh-CN.vtt",
+        "es": "/tutorials/ai-support-agent/es.vtt"
+      }
+    },
+    {
       "id": "ai-agent",
       "icon": "Sparkles",
       "routes": [

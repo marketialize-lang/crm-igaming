@@ -1260,6 +1260,156 @@ export const GUIDES: Record<string, Record<GuideLocale, Guide>> = {
       ]
     }
   },
+  "ai-agent-creator": {
+    "pt-BR": {
+      "why": "Crie agentes para cada casa e controle quais ferramentas e limites cada um usa.",
+      "how": "Configurações > IA > Agentes de IA.",
+      "steps": [
+        "Com permissão de configurações, escolha Criar agente. Configure o provedor e a chave de demonstração em IA antes de executar.",
+        "Escolha a função, o modelo, os idiomas e as casas. Ajuste a autonomia e os tetos diário e mensal. Salve e confira a nova versão.",
+        "Confira o consumo no painel de IA. Se faltar saldo ou o agente atingir o teto, ajuste o limite autorizado ou abra Recarregar tokens para falar com o suporte."
+      ],
+      "tips": [
+        "Confira o consumo no painel de IA. Se faltar saldo ou o agente atingir o teto, ajuste o limite autorizado ou abra Recarregar tokens para falar com o suporte."
+      ]
+    },
+    "en": {
+      "why": "Create agents for each operation and control their tools and limits.",
+      "how": "Settings > AI > AI agents.",
+      "steps": [
+        "With settings permission, choose Create agent. Configure the provider and demo key in AI before running it.",
+        "Choose the function, model, languages and operations. Set autonomy and daily and monthly caps. Save and check the new version.",
+        "Check usage in the AI panel. If the balance or agent cap blocks the request, adjust the authorized cap or open Top up tokens to contact support."
+      ],
+      "tips": [
+        "Check usage in the AI panel. If the balance or agent cap blocks the request, adjust the authorized cap or open Top up tokens to contact support."
+      ]
+    },
+    "zh-CN": {
+      "why": "为每个站点创建智能体，并管理它们的工具和用量上限。",
+      "how": "设置 > AI > AI 智能体。",
+      "steps": [
+        "使用拥有设置权限的账户点击创建智能体。运行前在 AI 设置中配置服务商和演示密钥。",
+        "选择功能、模型、语言和站点。设置自主程度以及每日和每月上限，保存后查看新版本。",
+        "在 AI 面板查看用量。如果余额不足或达到智能体上限，请调整授权上限，或点击充值令牌联系支持。"
+      ],
+      "tips": [
+        "在 AI 面板查看用量。如果余额不足或达到智能体上限，请调整授权上限，或点击充值令牌联系支持。"
+      ]
+    },
+    "es": {
+      "why": "Cree agentes para cada casa y controle las herramientas y límites de cada uno.",
+      "how": "Configuración > IA > Agentes de IA.",
+      "steps": [
+        "Con permiso de configuración, elija Crear agente. Configure el proveedor y la clave de demostración en IA antes de ejecutarlo.",
+        "Elija la función, el modelo, los idiomas y las casas. Ajuste la autonomía y los límites diario y mensual. Guarde y compruebe la nueva versión.",
+        "Consulte el consumo en el panel de IA. Si falta saldo o se alcanza el límite del agente, ajuste el límite autorizado o abra Recargar tokens para contactar con soporte."
+      ],
+      "tips": [
+        "Consulte el consumo en el panel de IA. Si falta saldo o se alcanza el límite del agente, ajuste el límite autorizado o abra Recargar tokens para contactar con soporte."
+      ]
+    }
+  },
+  "ai-attendant-copilot": {
+    "pt-BR": {
+      "why": "Leia o resumo, identifique o assunto e revise uma resposta sugerida na conversa.",
+      "how": "Abra uma conversa de demonstração na caixa de entrada.",
+      "steps": [
+        "Configure um copiloto ativo para a casa e o idioma da conversa. A função usa o provedor configurado e consome tokens.",
+        "Com permissão de responder, escolha o copiloto e gere o resumo. Em Aprovação humana, leve a sugestão à caixa de resposta, revise e mostre o botão Enviar. Use somente a conversa fictícia.",
+        "Confira o consumo no painel de IA. Se faltar saldo ou o agente atingir o teto, ajuste o limite autorizado ou abra Recarregar tokens para falar com o suporte."
+      ],
+      "tips": [
+        "Confira o consumo no painel de IA. Se faltar saldo ou o agente atingir o teto, ajuste o limite autorizado ou abra Recarregar tokens para falar com o suporte."
+      ]
+    },
+    "en": {
+      "why": "Read a summary, identify the topic and review a suggested reply in the conversation.",
+      "how": "Open a demo conversation in the inbox.",
+      "steps": [
+        "Enable a copilot for the operation and conversation language. It uses the configured provider and consumes tokens.",
+        "With reply permission, choose the copilot and generate a summary. In Human approval mode, move the draft into the reply box, review it and show Send. Use only the fictional conversation.",
+        "Check usage in the AI panel. If the balance or agent cap blocks the request, adjust the authorized cap or open Top up tokens to contact support."
+      ],
+      "tips": [
+        "Check usage in the AI panel. If the balance or agent cap blocks the request, adjust the authorized cap or open Top up tokens to contact support."
+      ]
+    },
+    "zh-CN": {
+      "why": "在会话中阅读摘要、识别主题并审核建议回复。",
+      "how": "在收件箱中打开演示会话。",
+      "steps": [
+        "为会话所属站点和语言启用客服助手。该功能使用已配置的服务商并消耗令牌。",
+        "使用有回复权限的账户选择客服助手并生成摘要。人工批准模式下，将建议放入回复框，审核后展示发送按钮。请仅使用虚构会话。",
+        "在 AI 面板查看用量。如果余额不足或达到智能体上限，请调整授权上限，或点击充值令牌联系支持。"
+      ],
+      "tips": [
+        "在 AI 面板查看用量。如果余额不足或达到智能体上限，请调整授权上限，或点击充值令牌联系支持。"
+      ]
+    },
+    "es": {
+      "why": "Lea el resumen, identifique el tema y revise una respuesta sugerida en la conversación.",
+      "how": "Abra una conversación de demostración en la bandeja de entrada.",
+      "steps": [
+        "Active un copiloto para la casa y el idioma de la conversación. Usa el proveedor configurado y consume tokens.",
+        "Con permiso para responder, elija el copiloto y genere el resumen. En Aprobación humana, pase la sugerencia al cuadro de respuesta, revísela y muestre Enviar. Use solo la conversación ficticia.",
+        "Consulte el consumo en el panel de IA. Si falta saldo o se alcanza el límite del agente, ajuste el límite autorizado o abra Recargar tokens para contactar con soporte."
+      ],
+      "tips": [
+        "Consulte el consumo en el panel de IA. Si falta saldo o se alcanza el límite del agente, ajuste el límite autorizado o abra Recargar tokens para contactar con soporte."
+      ]
+    }
+  },
+  "ai-support-agent": {
+    "pt-BR": {
+      "why": "Use respostas aprovadas da casa para dúvidas frequentes e encaminhe exceções para a equipe.",
+      "how": "Configurações > IA > Agentes de IA.",
+      "steps": [
+        "Com permissão de configurações, crie um artigo para a casa e o idioma desejados. Revise o conteúdo e marque Aprovado para o atendimento.",
+        "Selecione o agente de suporte ativo. Mostre uma pergunta coberta pelo artigo e revise a sugestão. Mostre também uma pergunta sem artigo, que volta para a fila humana.",
+        "Confira o consumo no painel de IA. Se faltar saldo ou o agente atingir o teto, ajuste o limite autorizado ou abra Recarregar tokens para falar com o suporte."
+      ],
+      "tips": [
+        "Confira o consumo no painel de IA. Se faltar saldo ou o agente atingir o teto, ajuste o limite autorizado ou abra Recarregar tokens para falar com o suporte."
+      ]
+    },
+    "en": {
+      "why": "Use approved answers for common questions and route exceptions to your team.",
+      "how": "Settings > AI > AI agents.",
+      "steps": [
+        "With settings permission, create an article for the intended operation and language. Review the content and select Approved for support.",
+        "Select the enabled support agent. Show a question covered by the article and review the suggestion. Then show an uncovered question routed to the human queue.",
+        "Check usage in the AI panel. If the balance or agent cap blocks the request, adjust the authorized cap or open Top up tokens to contact support."
+      ],
+      "tips": [
+        "Check usage in the AI panel. If the balance or agent cap blocks the request, adjust the authorized cap or open Top up tokens to contact support."
+      ]
+    },
+    "zh-CN": {
+      "why": "使用站点已批准的内容解答常见问题，并将例外转交团队。",
+      "how": "设置 > AI > AI 智能体。",
+      "steps": [
+        "使用有设置权限的账户为指定站点和语言创建文章。审核内容后，勾选已批准用于客服。",
+        "选择已启用的客服智能体。展示文章能解答的问题并审核建议，再展示转交人工队列的未覆盖问题。",
+        "在 AI 面板查看用量。如果余额不足或达到智能体上限，请调整授权上限，或点击充值令牌联系支持。"
+      ],
+      "tips": [
+        "在 AI 面板查看用量。如果余额不足或达到智能体上限，请调整授权上限，或点击充值令牌联系支持。"
+      ]
+    },
+    "es": {
+      "why": "Use respuestas aprobadas para preguntas frecuentes y derive las excepciones al equipo.",
+      "how": "Configuración > IA > Agentes de IA.",
+      "steps": [
+        "Con permiso de configuración, cree un artículo para la casa y el idioma deseados. Revise el contenido y marque Aprobado para atención.",
+        "Seleccione el agente de soporte activo. Muestre una pregunta cubierta por el artículo y revise la sugerencia. Luego muestre una pregunta sin artículo que vuelve a la cola humana.",
+        "Consulte el consumo en el panel de IA. Si falta saldo o se alcanza el límite del agente, ajuste el límite autorizado o abra Recargar tokens para contactar con soporte."
+      ],
+      "tips": [
+        "Consulte el consumo en el panel de IA. Si falta saldo o se alcanza el límite del agente, ajuste el límite autorizado o abra Recargar tokens para contactar con soporte."
+      ]
+    }
+  },
   "ai-agent": {
     "pt-BR": {
       why: "A IA resume o dia, responde perguntas sobre os seus números e escreve mensagens em vários idiomas. Você usa a sua própria chave, então paga direto ao provedor e controla o gasto.",

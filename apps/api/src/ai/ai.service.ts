@@ -65,7 +65,7 @@ const pseudo = (crypto: CryptoService, playerId: string) => `J-${crypto.lookupHa
 
 const SYSTEM_BASE = "You are an assistant inside a CRM for online gambling operators. Reply ONLY with one valid JSON object, no markdown, no commentary. Never invent numbers: use only the data given.";
 
-interface Ctx { user: SessionUser; fn: string; ip?: string; brandId?: string; agentId?: string }
+interface Ctx { user: SessionUser; fn: string; ip?: string; brandId?: string; agentId?: string; agentVersion?: number }
 
 @Injectable()
 export class AiService {
@@ -198,11 +198,33 @@ export class AiService {
           throw new ApiException(402, "ai_tokens_exhausted", "saldo de tokens insuficiente");
         }
       }
+      let agentModel: string | null = null;
+      if (c.agentId) {
+        const agent = await one(tx, sql`
+          select v.model, v.daily_tokens, v.monthly_tokens
+          from ai_agents a join ai_agent_versions v on v.agent_id = a.id and v.version = a.current_version
+          join ai_agent_brands b on b.agent_id = a.id and b.brand_id = ${c.brandId}
+          where a.id = ${c.agentId} and a.current_version = ${c.agentVersion} and a.enabled for share of a`);
+        if (!agent) throw new ApiException(409, "ai_agent_stale", "o agente foi alterado ou está indisponível");
+        const now = clockNow();
+        const day = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate()));
+        const consumption = await one(tx, sql`
+          select coalesce(sum(input_tokens::bigint + output_tokens) filter (where created_at >= ${day}), 0) as daily,
+            coalesce(sum(input_tokens::bigint + output_tokens), 0) as monthly
+          from ai_usage where agent_id = ${c.agentId} and ok and created_at >= ${this.monthStart()}`);
+        const reserved = await one(tx, sql`select coalesce(sum(tokens), 0) as tokens from ai_token_reservations where agent_id = ${c.agentId}`);
+        const requested = Number(reserved?.tokens ?? 0) + inputEstimate + maxTokens;
+        if (Number(consumption?.daily ?? 0) + requested > Number(agent.daily_tokens)
+          || Number(consumption?.monthly ?? 0) + requested > Number(agent.monthly_tokens)) {
+          throw new ApiException(402, "ai_agent_cap_reached", "limite de tokens do agente atingido");
+        }
+        agentModel = agent.model;
+      }
       const reservation = await one(tx, sql`
-        insert into ai_token_reservations (tenant_id, tokens, cost_usd, user_id)
-        values (${user.tenantId}, ${inputEstimate + maxTokens}, ${estimatedCost}, ${user.id})
+        insert into ai_token_reservations (tenant_id, tokens, cost_usd, user_id, agent_id)
+        values (${user.tenantId}, ${inputEstimate + maxTokens}, ${estimatedCost}, ${user.id}, ${c.agentId ?? null})
         returning id`);
-      return { row, provider, reservationId: String(reservation!.id) };
+      return { row, provider, model: agentModel || row.model, reservationId: String(reservation!.id) };
     });
     const { provider } = s;
     const baseUrl = s.row.base_url || DEFAULT_BASE_URL[provider];
@@ -212,7 +234,7 @@ export class AiService {
     let exhausted = false;
     let estimated = false;
     try {
-      out = await aiTransport.call({ provider, baseUrl, apiKey: this.crypto.decrypt(s.row.api_key_enc, aiKeyAad(user.tenantId)), model: s.row.model, system, user: userMsg, maxTokens });
+      out = await aiTransport.call({ provider, baseUrl, apiKey: this.crypto.decrypt(s.row.api_key_enc, aiKeyAad(user.tenantId)), model: s.model, system, user: userMsg, maxTokens });
       estimated = !out.inputTokens || !out.outputTokens;
       if (!out.inputTokens) out.inputTokens = Math.ceil((system.length + userMsg.length) / 4);
       if (!out.outputTokens) out.outputTokens = Math.ceil(out.text.length / 4);
@@ -228,8 +250,8 @@ export class AiService {
       await tx.execute(sql`select tenant_id from ai_settings where tenant_id = ${user.tenantId} for update`);
       await tx.execute(sql`delete from ai_token_reservations where id = ${s.reservationId}`);
       await tx.execute(sql`
-        insert into ai_usage (tenant_id, user_id, fn, provider, model, input_tokens, output_tokens, cost_usd, ok, error, brand_id, agent_id, tokens_estimated)
-        values (${user.tenantId}, ${user.id}, ${c.fn}, ${provider}, ${s.row.model}, ${out?.inputTokens ?? 0}, ${out?.outputTokens ?? 0}, ${cost}, ${!!out}, ${error}, ${c.brandId ?? null}, ${c.agentId ?? null}, ${out ? estimated : null})`);
+        insert into ai_usage (tenant_id, user_id, fn, provider, model, input_tokens, output_tokens, cost_usd, ok, error, brand_id, agent_id, tokens_estimated, agent_version)
+        values (${user.tenantId}, ${user.id}, ${c.fn}, ${provider}, ${s.model}, ${out?.inputTokens ?? 0}, ${out?.outputTokens ?? 0}, ${cost}, ${!!out}, ${error}, ${c.brandId ?? null}, ${c.agentId ?? null}, ${out ? estimated : null}, ${c.agentVersion ?? null})`);
       if (exhausted) {
         await tx.execute(sql`
           update ai_settings set provider_exhausted_at = coalesce(provider_exhausted_at, now())
@@ -239,7 +261,7 @@ export class AiService {
       if (account) await recordTokenAlert(tx, account, await tokenBalance(tx, account));
       await this.audit.log(tx, user.tenantId, user, `ai.${c.fn}`, { type: "ai" }, {
         ok: !!out, inputTokens: out?.inputTokens ?? 0, outputTokens: out?.outputTokens ?? 0, costUsd: cost,
-        error, brandId: c.brandId ?? null, agentId: c.agentId ?? null, estimated,
+        error, brandId: c.brandId ?? null, agentId: c.agentId ?? null, agentVersion: c.agentVersion ?? null, estimated,
       }, c.ip);
     });
     if (exhausted) throw new ApiException(402, "ai_tokens_exhausted", "provedor sem saldo de tokens");
@@ -314,15 +336,17 @@ export class AiService {
     return this.db.withTenant(user.tenantId, async (tx) => {
       const scope = user.brandIds === "all" ? sql`true` : sql`brand_id = any(${arr(user.brandIds)}::uuid[])`;
       const days = await rows(tx, sql`
-        select (u.created_at at time zone 'UTC')::date::text as day, u.brand_id, b.name as brand_name, u.agent_id, u.fn, u.model,
+        select (u.created_at at time zone 'UTC')::date::text as day, u.brand_id, b.name as brand_name, u.agent_id, u.fn, u.model, max(v.name) as agent_name,
           sum(u.input_tokens::bigint + u.output_tokens)::float8 as tokens, sum(u.cost_usd)::float8 as cost_usd
         from ai_usage u left join brands b on b.id = u.brand_id
+        left join ai_agent_versions v on v.agent_id = u.agent_id and v.version = u.agent_version
         where u.created_at >= ${this.monthStart()} and ${user.brandIds === "all" ? sql`true` : sql`u.brand_id = any(${arr(user.brandIds)}::uuid[])`}
-        group by 1, 2, 3, 4, 5, 6 order by 1 desc, 7 desc limit 300`);
+        group by 1, 2, 3, 4, 5, 6 order by 1 desc, 8 desc limit 300`);
       const top = await one(tx, sql`
-        select fn, agent_id, model, sum(input_tokens::bigint + output_tokens)::float8 as tokens
-        from ai_usage where created_at >= ${this.monthStart()} and ${scope}
-        group by 1, 2, 3 order by 4 desc, 1, 3 limit 1`);
+        select u.fn, u.agent_id, u.model, max(v.name) as agent_name, sum(input_tokens::bigint + output_tokens)::float8 as tokens
+        from ai_usage u left join ai_agent_versions v on v.agent_id = u.agent_id and v.version = u.agent_version
+        where u.created_at >= ${this.monthStart()} and ${scope}
+        group by 1, 2, 3 order by 5 desc, 1, 3 limit 1`);
       return {
         month: await rows(tx, sql`
           select fn, count(*)::int as calls, coalesce(sum(input_tokens), 0)::float8 as input_tokens, coalesce(sum(output_tokens), 0)::float8 as output_tokens, coalesce(sum(cost_usd), 0)::float8 as cost_usd

@@ -39,3 +39,11 @@ Dono e administrador podem informar em Configurações > IA o crédito disponív
 O CRM reserva tokens ao iniciar uma chamada e concilia a reserva ao registrar o resultado. O teto mensal em moeda continua independente do saldo. Uma recusa de saldo pelo provedor suspende novas chamadas. Use **Recarregar tokens** para abrir o contato de suporte. Após recarregar com o vendedor, informe o novo total disponível no painel.
 
 O instalador pode disponibilizar **Tokens do vendedor** configurando `VENDOR_AI_BASE_URL` no ambiente. É uma predefinição de URL compatível com OpenAI. O modelo e a chave são informados pelo administrador. A configuração padrão não inclui URL nem integração de saldo real. O relatório mensal detalha as funções, os modelos e os registros por casa e dia em UTC.
+
+## Agentes por casa e atendimento
+
+Em Configurações > IA > Agentes de IA, quem tem permissão de configurações pode criar vários agentes, escolher as casas, os idiomas, a função, o modelo e os tetos de tokens. Cada alteração gera uma versão consultável e um registro de auditoria.
+
+Na caixa de entrada do WhatsApp, o copiloto apresenta resumo, assunto e resposta sugerida. O suporte seleciona um artigo aprovado da base de conhecimento da casa e exibe a resposta e a fonte. Quando a pergunta requer investigação ou não há conteúdo aprovado, a conversa volta à fila humana. Em **Aprovação humana**, o atendente transfere o rascunho para o campo de resposta, revisa e envia pelo fluxo normal do canal. **Somente sugerir** exibe o rascunho sem preencher a caixa de resposta.
+
+O provedor recebe trechos recentes com remoção de identificadores reconhecidos e do nome cadastrado do jogador. CPF, telefone e e-mail são filtrados quando reconhecidos. Evite incluir dados pessoais livres, documentos e segredos nas instruções e nos artigos do agente.
