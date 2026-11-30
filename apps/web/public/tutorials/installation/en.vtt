@@ -137,82 +137,82 @@ If you close it by accident, it's here in the tutorials menu.
 On the license screen you upload the file you received.
 
 35
-00:03:11.071 --> 00:03:15.679
-During the seven-day trial it's a trial license with everything unlocked.
+00:03:11.071 --> 00:03:15.530
+During the two-day trial it's a trial license with everything unlocked.
 
 36
-00:03:15.959 --> 00:03:22.274
+00:03:15.810 --> 00:03:22.125
 When the full license arrives, just upload it here again, with no reinstall and no data lost.
 
 37
-00:03:23.717 --> 00:03:26.789
+00:03:23.550 --> 00:03:26.622
 The last step is connecting the house's platform.
 
 38
-00:03:27.069 --> 00:03:35.005
+00:03:26.902 --> 00:03:34.838
 Generate the API key and hand the platform developer the key, the secret, the webhook address and the event contract.
 
 39
-00:03:35.285 --> 00:03:38.826
+00:03:35.118 --> 00:03:38.659
 There's a whole video just for that: Event integration.
 
 40
-00:03:40.250 --> 00:03:42.981
+00:03:40.083 --> 00:03:42.814
 I recommend turning on automatic backup.
 
 41
-00:03:43.261 --> 00:03:47.463
+00:03:43.094 --> 00:03:47.297
 Create a bucket in Cloudflare R2 and a read and write token.
 
 42
-00:03:47.743 --> 00:03:57.258
+00:03:47.577 --> 00:03:57.091
 Generate the backup key pair with the first command and store the three lines in a password vault, off the server: without them there is no restore.
 
 43
-00:03:57.538 --> 00:04:03.106
+00:03:57.371 --> 00:04:02.939
 Put the R2 details and the public key in the dot env and run the installer again.
 
 44
-00:04:03.386 --> 00:04:09.018
+00:04:03.219 --> 00:04:08.851
 From then on, every day at three in the morning, the database goes encrypted to R2.
 
 45
-00:04:09.298 --> 00:04:11.218
+00:04:09.131 --> 00:04:11.051
 Test a restore once a month.
 
 46
-00:04:12.650 --> 00:04:14.847
+00:04:12.483 --> 00:04:14.681
 Four commands cover the day to day.
 
 47
-00:04:15.127 --> 00:04:17.474
+00:04:14.961 --> 00:04:17.307
 The first shows whether everything is up.
 
 48
-00:04:17.754 --> 00:04:22.106
+00:04:17.587 --> 00:04:21.939
 The second shows the API logs, for when something isn't arriving.
 
 49
-00:04:22.386 --> 00:04:29.213
+00:04:22.219 --> 00:04:29.046
 The third updates to a new version: it backs up, migrates and rolls itself back if anything fails.
 
 50
-00:04:29.493 --> 00:04:32.885
+00:04:29.326 --> 00:04:32.718
 The fourth stops everything, and your data stays saved.
 
 51
-00:04:34.317 --> 00:04:35.831
+00:04:34.150 --> 00:04:35.665
 Three tips to finish.
 
 52
-00:04:36.111 --> 00:04:39.439
+00:04:35.945 --> 00:04:39.273
 Keep the dot env and the backup keys off the server.
 
 53
-00:04:39.719 --> 00:04:43.965
+00:04:39.553 --> 00:04:43.798
 Keep the server clock in sync, because the integration depends on it.
 
 54
-00:04:44.245 --> 00:04:52.437
+00:04:44.078 --> 00:04:52.270
 And if you have a question on any screen, use the question mark button at the top or talk to me directly on WhatsApp or Telegram.
 
