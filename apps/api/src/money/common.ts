@@ -98,17 +98,33 @@ export const money2 = (x: number | string | null | undefined) => Number(x ?? 0).
  * derrubava o banco em casas grandes (consulta de segundos, varias em paralelo). Casa pequena (calculo rapido)
  * nao entra no cache, entao o resultado continua imediato. TTL: WHALES_CACHE_MS (padrao 10 min).
  */
-const WHALE_CACHE = new Map<string, { at: number; ranks: Map<string, { rk: number; ngr: number }> }>();
+const WHALE_CACHE = new Map<string, { at: number; asOf: number; ranks: Map<string, { rk: number; ngr: number }> }>();
 const WHALE_TTL_MS = Number(process.env.WHALES_CACHE_MS ?? 10 * 60_000);
+const WHALE_CACHE_ENABLED = Number.isFinite(WHALE_TTL_MS) && WHALE_TTL_MS > 0;
+const WHALE_CACHE_MAX_BRANDS = 256;
 const WHALE_SLOW_MS = 300;
 export async function whaleRanks(tx: Tx, brandId: string, now: Date): Promise<Map<string, { rk: number; ngr: number }>> {
-  const hit = WHALE_CACHE.get(brandId);
-  if (hit && Date.now() - hit.at < WHALE_TTL_MS) return hit.ranks;
   const t0 = Date.now();
+  const asOf = now.getTime();
+  const hit = WHALE_CACHE.get(brandId);
+  if (hit) {
+    WHALE_CACHE.delete(brandId);
+    const wallAge = t0 - hit.at;
+    const rankAge = asOf - hit.asOf;
+    if (wallAge >= 0 && wallAge < WHALE_TTL_MS && rankAge >= 0 && rankAge < WHALE_TTL_MS) {
+      WHALE_CACHE.set(brandId, hit);
+      return hit.ranks;
+    }
+  }
   const rs = await rows(tx, whalesSql([brandId], now));
   const ranks = new Map(rs.map((r) => [r.id as string, { rk: Number(r.rk), ngr: Number(r.ngr) }]));
-  if (WHALE_TTL_MS > 0 && Date.now() - t0 > WHALE_SLOW_MS) WHALE_CACHE.set(brandId, { at: Date.now(), ranks });
-  else WHALE_CACHE.delete(brandId);
+  const at = Date.now();
+  if (WHALE_CACHE_ENABLED && at - t0 > WHALE_SLOW_MS) {
+    WHALE_CACHE.delete(brandId);
+    WHALE_CACHE.set(brandId, { at, asOf, ranks });
+    const oldest = WHALE_CACHE.keys().next();
+    if (WHALE_CACHE.size > WHALE_CACHE_MAX_BRANDS && !oldest.done) WHALE_CACHE.delete(oldest.value);
+  }
   return ranks;
 }
 
