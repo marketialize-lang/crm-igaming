@@ -180,7 +180,7 @@ describe("configuracao e cifra da chave", () => {
     const result = await post("/ai/test");
     assert.equal(result.status, 200);
     assert.equal(result.body.text.ok, true);
-    const last = seen.findLast((request) => request.path.endsWith("/v1/chat/completions"))!;
+    const last = [...seen].reverse().find((request) => request.path.endsWith("/v1/chat/completions"))!;
     assert.equal(last.headers.authorization, `Bearer ${KEY}`);
     assert.equal(last.body.model, "meu-modelo");
     await putSettings();
