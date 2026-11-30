@@ -1,66 +1,86 @@
 WEBVTT
 
 1
-00:00:00.450 --> 00:00:02.242
+00:00:00.450 --> 00:00:02.583
 Free rounds on creator games.
 
 2
-00:00:02.522 --> 00:00:08.154
+00:00:02.863 --> 00:00:09.135
 Expected cost and savings of using a creator game; signed delivery to the brand platform.
 
 3
-00:00:09.583 --> 00:00:16.261
+00:00:10.550 --> 00:00:17.889
 Free rounds on creator games pay no provider fee, so they cost less than the same rounds on a third-party game.
 
 4
-00:00:16.541 --> 00:00:18.311
+00:00:18.169 --> 00:00:20.195
 Start by creating a new bonus.
 
 5
-00:00:19.750 --> 00:00:21.265
+00:00:21.617 --> 00:00:23.409
 Choose the Free rounds type.
 
 6
-00:00:21.545 --> 00:00:24.851
+00:00:23.689 --> 00:00:27.358
 The game, number of rounds and value per round fields appear.
 
 7
-00:00:26.283 --> 00:00:27.286
+00:00:28.783 --> 00:00:29.850
 Pick the game.
 
 8
-00:00:27.566 --> 00:00:32.025
+00:00:30.130 --> 00:00:34.973
 The screen shows the expected cost and the saving against a third-party game.
 
 9
-00:00:32.305 --> 00:00:34.033
+00:00:35.253 --> 00:00:37.407
 Creator games show with a star.
 
 10
-00:00:35.450 --> 00:00:40.058
+00:00:38.850 --> 00:00:43.991
 Save the bonus and it shows in the list, ready to use in campaigns and flows.
 
 11
-00:00:40.338 --> 00:00:43.474
+00:00:44.271 --> 00:00:47.834
 Always compare the expected cost before turning it on.
 
 12
-00:00:44.917 --> 00:00:53.429
+00:00:49.250 --> 00:00:58.658
 For the calculation to be right, register each game with its RTP and the provider's free-round fee, which is zero on creator games.
 
 13
-00:00:54.850 --> 00:00:59.671
-Register your brand platform's URL to receive the signed delivery of the rounds.
+00:01:00.083 --> 00:01:02.985
+To lock it in, here is the full step by step.
 
 14
-00:00:59.951 --> 00:01:03.450
-Each grant has a unique key, so resends do not duplicate.
+00:01:03.265 --> 00:01:14.998
+Under Settings, Costs, register the game with its RTP (50% to 99.9%) and the provider's free-round fee (0 for creator games).
 
 15
-00:01:03.730 --> 00:01:07.399
-Creator-game priority is transparent and you turn it on or off.
+00:01:15.278 --> 00:01:21.742
+Under Bonuses, pick the Free rounds type and the game; creator games show ★ when priority is on.
 
 16
-00:01:07.679 --> 00:01:09.941
+00:01:22.022 --> 00:01:30.278
+Check: expected cost = rounds × value × RTP + rounds × value × provider fee.
+
+17
+00:01:30.558 --> 00:01:39.753
+Register the brand platform URL to receive the signed conceder_rodadas_gratis action (see the outbound actions contract).
+
+18
+00:01:41.183 --> 00:01:46.794
+Register your brand platform's URL to receive the signed delivery of the rounds.
+
+19
+00:01:47.074 --> 00:01:51.106
+Each grant has a unique key, so resends do not duplicate.
+
+20
+00:01:51.386 --> 00:01:55.546
+Creator-game priority is transparent and you turn it on or off.
+
+21
+00:01:55.826 --> 00:01:58.301
 Present the offer without promising winnings.
 

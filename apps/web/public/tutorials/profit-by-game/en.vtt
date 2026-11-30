@@ -1,58 +1,90 @@
 WEBVTT
 
 1
-00:00:00.450 --> 00:00:01.602
+00:00:00.450 --> 00:00:01.794
 Profit by game.
 
 2
-00:00:01.882 --> 00:00:08.794
+00:00:02.074 --> 00:00:09.775
 Real profit per game and provider, with RTP, and game recommendations where margin only breaks ties.
 
 3
-00:00:10.217 --> 00:00:14.931
+00:00:11.217 --> 00:00:16.550
 Not every game earns the same profit, because royalty changes by provider.
 
 4
-00:00:15.211 --> 00:00:20.246
+00:00:16.830 --> 00:00:22.633
 Here you see, per game, the stake, GGR, royalty, real profit and RTP.
 
 5
-00:00:21.683 --> 00:00:27.614
+00:00:24.050 --> 00:00:30.855
 For each brand you turn prioritizing royalty-free games on or off and set the RTP tolerance.
 
 6
-00:00:27.894 --> 00:00:31.307
+00:00:31.135 --> 00:00:35.018
 The panel only highlights: nothing is changed by itself.
 
 7
-00:00:32.750 --> 00:00:35.779
+00:00:36.450 --> 00:00:39.821
 The recommendation for a player uses their affinity.
 
 8
-00:00:36.059 --> 00:00:42.139
+00:00:40.101 --> 00:00:46.949
 Margin only breaks ties between games with equivalent RTP, and never beats a better RTP.
 
 9
-00:00:43.583 --> 00:00:51.157
+00:00:48.383 --> 00:00:56.703
 For the numbers to add up, register games, RTP and category under Costs, and ask your brand to send the per-game summary.
 
 10
-00:00:52.583 --> 00:00:59.197
+00:00:58.117 --> 00:01:05.413
 Follow the link to Real profit and simulate how much changes by moving some players to royalty-free games.
 
 11
-00:00:59.477 --> 00:01:01.525
+00:01:05.693 --> 00:01:08.082
 It is an estimate, not a guarantee.
 
 12
-00:01:02.950 --> 00:01:08.155
-Use the recommended-game variable in messages and the text goes out with the RTP.
+00:01:09.517 --> 00:01:12.418
+To lock it in, here is the full step by step.
 
 13
-00:01:08.435 --> 00:01:13.982
-Remember: self-excluded players, minors and those with a risk lock get no recommendation.
+00:01:12.698 --> 00:01:19.631
+Register games, RTP and category under Settings, Costs, and send by_game in the daily summary.
 
 14
-00:01:14.262 --> 00:01:16.566
+00:01:19.911 --> 00:01:27.570
+In Profit by game, read the provider and game tables (stake, GGR, royalty, real profit, RTP).
+
+15
+00:01:27.850 --> 00:01:35.551
+Turn on "Prioritize royalty-free games" for the brands you want; when off, only the player's affinity decides.
+
+16
+00:01:35.831 --> 00:01:43.746
+Use {jogo_recomendado} in messages, flows and campaigns: the text comes out with the RTP, e.g.
+
+17
+00:01:44.026 --> 00:01:47.909
+"Fortune Tiger (RTP 96.8%)".
+
+18
+00:01:48.189 --> 00:01:56.658
+On the site, the site-sdk gets the ranking from public/site/games/recommended for the showcase or pop-up.
+
+19
+00:01:56.938 --> 00:02:03.829
+Follow the link to Real profit and simulate the gain from moving X% to royalty-free games.
+
+20
+00:02:05.250 --> 00:02:11.031
+Use the recommended-game variable in messages and the text goes out with the RTP.
+
+21
+00:02:11.311 --> 00:02:17.285
+Remember: self-excluded players, minors and those with a risk lock get no recommendation.
+
+22
+00:02:17.565 --> 00:02:20.253
 Responsible gaming always comes first.
 

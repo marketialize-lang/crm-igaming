@@ -1,62 +1,86 @@
 WEBVTT
 
 1
-00:00:00.450 --> 00:00:03.693
+00:00:00.450 --> 00:00:04.305
 Equipo y 提成 (comisión del equipo).
 
 2
-00:00:03.973 --> 00:00:07.557
+00:00:04.585 --> 00:00:09.008
 Equipos, colas y la vista previa mensual de comisión por agente.
 
 3
-00:00:08.983 --> 00:00:11.437
+00:00:10.450 --> 00:00:13.294
 Los equipos organizan quién atiende a quién.
 
 4
-00:00:11.717 --> 00:00:17.221
+00:00:13.574 --> 00:00:20.448
 La comisión del equipo muestra, en el mes, cuánto gana cada agente según la regla de su propio equipo.
 
 5
-00:00:17.501 --> 00:00:20.807
+00:00:20.728 --> 00:00:24.977
 Eso motiva al equipo y evita discusiones al cierre del mes.
 
 6
-00:00:22.250 --> 00:00:27.391
+00:00:26.417 --> 00:00:33.348
 Cree el equipo de Conversión, para quien aún no depositó, y el de Retención, para quien ya deposita.
 
 7
-00:00:28.817 --> 00:00:33.361
+00:00:34.783 --> 00:00:40.832
 Agregue los agentes y, si quiere, active la división automática de los jugadores.
 
 8
-00:00:34.783 --> 00:00:39.669
+00:00:42.250 --> 00:00:48.566
 Defina la regla de cada equipo: por primer depósito, por valor depositado o escalonada.
 
 9
-00:00:41.083 --> 00:00:43.323
+00:00:49.983 --> 00:00:52.503
 Vea la vista previa mensual por agente.
 
 10
-00:00:43.603 --> 00:00:46.249
+00:00:52.783 --> 00:00:56.370
 Al cierre, apruebe los valores y libere el pago.
 
 11
-00:00:47.683 --> 00:00:49.923
+00:00:57.817 --> 00:01:00.522
 El agente ve solo su propia comisión.
 
 12
-00:00:50.203 --> 00:00:53.659
+00:01:00.802 --> 00:01:04.529
 Quien tiene permiso de aprobación ve a todos y libera el pago.
 
 13
-00:00:55.083 --> 00:00:58.262
-Revise las reglas antes de que empiece el mes, no a la mitad.
+00:01:05.950 --> 00:01:09.143
+Para fijarlo, el paso a paso completo.
 
 14
-00:00:58.542 --> 00:01:00.270
-Así nadie discute al cierre.
+00:01:09.423 --> 00:01:15.843
+En Equipos, cree el equipo de Conversión (quienes aún no depositaron) y el de Retención (quienes ya depositan).
 
 15
-00:01:00.550 --> 00:01:04.006
+00:01:16.123 --> 00:01:22.276
+Agregue los agentes y, si quiere, active la división automática de los jugadores.
+
+16
+00:01:22.556 --> 00:01:30.173
+Defina la regla de comisión de cada equipo (por primer depósito, por valor depositado, escalonada, etc.).
+
+17
+00:01:30.453 --> 00:01:34.528
+En Comisión del equipo, vea la vista previa mensual por agente.
+
+18
+00:01:34.808 --> 00:01:38.082
+Al cierre, apruebe los valores y libere el pago.
+
+19
+00:01:39.517 --> 00:01:44.404
+Revise las reglas antes de que empiece el mes, no a la mitad.
+
+20
+00:01:44.684 --> 00:01:47.065
+Así nadie discute al cierre.
+
+21
+00:01:47.345 --> 00:01:52.290
 Una regla clara y una vista previa visible motivan al equipo.
 

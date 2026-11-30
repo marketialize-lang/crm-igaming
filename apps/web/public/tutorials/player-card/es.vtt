@@ -1,58 +1,66 @@
 WEBVTT
 
 1
-00:00:00.450 --> 00:00:01.623
+00:00:00.450 --> 00:00:01.948
 Ficha del jugador.
 
 2
-00:00:01.903 --> 00:00:06.725
+00:00:02.228 --> 00:00:07.708
 Trayectoria completa: registro, depósitos, tiempo sin depositar y conversación.
 
 3
-00:00:08.150 --> 00:00:11.777
-La ficha junta toda la trayectoria del jugador en un solo lugar.
+00:00:09.150 --> 00:00:19.820
+La ficha muestra toda la trayectoria del jugador en un solo lugar: cuándo se registró, si depositó, cuánto tardó, cuántas veces depositó y hace cuánto está detenido.
 
 4
-00:00:12.057 --> 00:00:17.902
-Arriba están el total depositado, cuántos depósitos, el tiempo hasta el primero y los días sin depositar.
+00:00:20.100 --> 00:00:23.316
+Es lo que el agente necesita antes de hablar con él.
 
 5
-00:00:19.317 --> 00:00:23.733
-El ritmo personal compara el intervalo habitual del jugador con el atraso actual.
+00:00:24.750 --> 00:00:29.301
+La ficha junta toda la trayectoria del jugador en un solo lugar.
 
 6
-00:00:24.013 --> 00:00:25.997
-Si está atrasado, es hora de actuar.
+00:00:29.581 --> 00:00:36.977
+Arriba están el total depositado, cuántos depósitos, el tiempo hasta el primero y los días sin depositar.
 
 7
-00:00:27.417 --> 00:00:32.217
-En la línea de tiempo ve lo que pasó y qué mensajes ya se enviaron, para no repetir el enfoque.
+00:00:38.417 --> 00:00:43.583
+El ritmo personal compara el intervalo habitual del jugador con el atraso actual.
 
 8
-00:00:33.650 --> 00:00:38.194
-En la pestaña de conversación responde por WhatsApp, cuando hay una cuenta conectada.
+00:00:43.863 --> 00:00:46.441
+Si está atrasado, es hora de actuar.
 
 9
-00:00:39.617 --> 00:00:41.473
-Todo esto en una sola pantalla.
+00:00:47.883 --> 00:00:53.503
+En la línea de tiempo ve lo que pasó y qué mensajes ya se enviaron, para no repetir el enfoque.
 
 10
-00:00:41.753 --> 00:00:48.195
-El agente llega a la conversación sabiendo quién es el jugador, y no necesita preguntar lo que ya está registrado.
+00:00:54.917 --> 00:01:00.397
+En la pestaña de conversación responde por WhatsApp, cuando hay una cuenta conectada.
 
 11
-00:00:49.617 --> 00:00:53.734
-El teléfono y el correo aparecen enmascarados para proteger al jugador.
+00:01:01.817 --> 00:01:03.988
+Todo esto en una sola pantalla.
 
 12
-00:00:54.014 --> 00:00:56.894
-Antes de ofrecer un bono, mire las señales de abuso.
+00:01:04.268 --> 00:01:11.222
+El agente llega a la conversación sabiendo quién es el jugador, y no necesita preguntar lo que ya está registrado.
 
 13
-00:00:57.174 --> 00:00:59.521
-Quien se autoexcluyó no recibe mensajes.
+00:01:12.650 --> 00:01:17.596
+El teléfono y el correo aparecen enmascarados para proteger al jugador.
 
 14
-00:00:59.801 --> 00:01:04.750
+00:01:17.876 --> 00:01:21.301
+Antes de ofrecer un bono, mire las señales de abuso.
+
+15
+00:01:21.581 --> 00:01:24.402
+Quien se autoexcluyó no recibe mensajes.
+
+16
+00:01:24.682 --> 00:01:30.708
 Abra la ficha antes de cualquier contacto: cinco segundos evitan un enfoque equivocado.
 

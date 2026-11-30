@@ -1,66 +1,66 @@
 WEBVTT
 
 1
-00:00:00.450 --> 00:00:02.306
+00:00:00.450 --> 00:00:02.541
 Profit simulator before sending.
 
 2
-00:00:02.586 --> 00:00:07.685
+00:00:02.821 --> 00:00:08.773
 See the incremental real-profit range before sending and compare with what was delivered.
 
 3
-00:00:09.117 --> 00:00:10.930
+00:00:10.217 --> 00:00:12.243
 Sending blind is expensive.
 
 4
-00:00:11.210 --> 00:00:16.309
+00:00:12.523 --> 00:00:18.390
 Before you send a campaign, the simulator shows the range of real profit it may generate.
 
 5
-00:00:16.589 --> 00:00:17.869
+00:00:18.670 --> 00:00:20.078
 Start a new campaign.
 
 6
-00:00:19.283 --> 00:00:21.779
+00:00:21.517 --> 00:00:24.162
 Pick the audience and click simulate profit.
 
 7
-00:00:22.059 --> 00:00:27.158
+00:00:24.442 --> 00:00:30.394
 Self-excluded players and those at risk of harm are removed from the calculation first.
 
 8
-00:00:28.583 --> 00:00:33.597
+00:00:31.817 --> 00:00:37.534
 The result is a range, p10 to p90, covering 80% of scenarios.
 
 9
-00:00:33.877 --> 00:00:37.077
+00:00:37.814 --> 00:00:41.505
 Look at bonus and message costs too, not just revenue.
 
 10
-00:00:38.517 --> 00:00:43.999
+00:00:42.950 --> 00:00:48.795
 Without enough history it shows weak estimate and uses a conservative value you can adjust.
 
 11
-00:00:44.279 --> 00:00:46.839
+00:00:49.075 --> 00:00:51.998
 A larger control group improves the forecast.
 
 12
-00:00:48.283 --> 00:00:49.563
+00:00:53.417 --> 00:00:54.953
 Save it as promised.
 
 13
-00:00:49.843 --> 00:00:55.326
+00:00:55.233 --> 00:01:01.398
 After sending, Profit proof compares promised with delivered, and you learn with every campaign.
 
 14
-00:00:56.750 --> 00:01:00.718
+00:01:02.817 --> 00:01:07.318
 Simulate before every large send and compare with what was delivered.
 
 15
-00:01:00.998 --> 00:01:03.942
+00:01:07.598 --> 00:01:11.033
 The range is an estimate, not guaranteed profit.
 
 16
-00:01:04.222 --> 00:01:07.294
+00:01:11.313 --> 00:01:14.811
 Always respect Meta rules and responsible gaming.
 

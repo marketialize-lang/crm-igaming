@@ -1,62 +1,82 @@
 WEBVTT
 
 1
-00:00:00.450 --> 00:00:01.687
+00:00:00.450 --> 00:00:01.762
 Bono desperdiciado.
 
 2
-00:00:01.967 --> 00:00:06.277
+00:00:02.042 --> 00:00:06.779
 Vea en dinero cuánto bono fue a quien compraría igual y deténgalo por segmento.
 
 3
-00:00:07.717 --> 00:00:10.042
+00:00:08.217 --> 00:00:11.096
 Parte del bono va a quien compraría igual.
 
 4
-00:00:10.322 --> 00:00:13.458
+00:00:11.376 --> 00:00:14.975
 Esta tarjeta muestra en dinero cuánto se desperdició.
 
 5
-00:00:13.738 --> 00:00:15.530
+00:00:15.255 --> 00:00:17.891
 Recortarlo es ahorro directo.
 
 6
-00:00:16.950 --> 00:00:20.875
+00:00:19.317 --> 00:00:24.065
 La tabla se divide por segmento: temperatura, rango de valor y país.
 
 7
-00:00:21.155 --> 00:00:25.635
+00:00:24.345 --> 00:00:30.150
 Cada uno es persuadible, compraría igual, no responde, reacciona mal o sin datos.
 
 8
-00:00:27.050 --> 00:00:32.767
+00:00:31.583 --> 00:00:37.597
 Haga clic en detener bono para estos segmentos, o en un solo segmento, para crear reglas de supresión.
 
 9
-00:00:33.047 --> 00:00:35.309
+00:00:37.877 --> 00:00:40.757
 Edite o apague las reglas cuando quiera.
 
 10
-00:00:36.750 --> 00:00:46.030
+00:00:42.183 --> 00:00:52.702
 Para confirmar que recortar bono no perjudica, crúcelo con la Prueba de ganancia: muestra el resultado real de las automatizaciones medido contra el grupo de control.
 
 11
-00:00:47.450 --> 00:00:51.311
+00:00:54.117 --> 00:00:59.109
 Todo lo que hace el piloto queda en el registro, y todo se puede deshacer.
 
 12
-00:00:51.591 --> 00:00:53.725
+00:00:59.389 --> 00:01:01.955
 Nada desaparece sin que usted lo vea.
 
 13
-00:00:55.150 --> 00:00:59.651
-Los segmentos con muestra pequeña quedan sin datos, y nada se detiene sin prueba.
+00:01:03.383 --> 00:01:06.437
+Para fijarlo, el paso a paso completo.
 
 14
-00:00:59.931 --> 00:01:02.470
-El filtro de juego responsable siempre vale.
+00:01:06.717 --> 00:01:10.537
+Vea la tarjeta con el dinero que fue a quien compraría igual.
 
 15
-00:01:02.750 --> 00:01:06.505
+00:01:10.817 --> 00:01:17.039
+Revise la tabla: costo de bono, ganancia incremental con intervalo y clase de cada segmento.
+
+16
+00:01:17.319 --> 00:01:22.892
+Haga clic en Detener bonos para estos segmentos (o en un segmento) para crear reglas de supresión.
+
+17
+00:01:23.172 --> 00:01:29.453
+Edite o desactive reglas en la lista; todo se puede deshacer en el registro del piloto.
+
+18
+00:01:30.883 --> 00:01:36.073
+Los segmentos con muestra pequeña quedan sin datos, y nada se detiene sin prueba.
+
+19
+00:01:36.353 --> 00:01:39.441
+El filtro de juego responsable siempre vale.
+
+20
+00:01:39.721 --> 00:01:44.238
 Revise una vez por semana y ahorre bono donde no cambia el resultado.
 

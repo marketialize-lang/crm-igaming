@@ -1,62 +1,98 @@
 WEBVTT
 
 1
-00:00:00.450 --> 00:00:02.221
+00:00:00.450 --> 00:00:03.202
 Licença e atualizações.
 
 2
-00:00:02.501 --> 00:00:07.322
+00:00:03.482 --> 00:00:09.914
 Instale a licença, veja a versão e atualize sozinho, com backup e volta automática.
 
 3
-00:00:08.750 --> 00:00:13.934
+00:00:11.350 --> 00:00:17.410
 A licença libera o uso no seu servidor, e as atualizações trazem melhorias e correções.
 
 4
-00:00:14.214 --> 00:00:18.267
+00:00:17.690 --> 00:00:22.334
 Aqui você vê a versão instalada e até quando tem direito a atualizar.
 
 5
-00:00:19.683 --> 00:00:24.377
+00:00:23.750 --> 00:00:28.951
 Copie o ID da instalação e envie ao vendedor para receber o arquivo de licença.
 
 6
-00:00:25.817 --> 00:00:28.505
+00:00:30.383 --> 00:00:33.669
 Carregue o arquivo de licença ou cole o conteúdo.
 
 7
-00:00:28.785 --> 00:00:32.411
+00:00:33.949 --> 00:00:38.674
 Sem licença, o sistema roda em modo demonstração ou teste.
 
 8
-00:00:33.850 --> 00:00:38.970
+00:00:40.117 --> 00:00:46.015
 Para atualizar, baixe o pacote e rode no servidor o script update, apontando para o arquivo.
 
 9
-00:00:40.383 --> 00:00:43.626
+00:00:47.450 --> 00:00:52.071
 O script faz backup, aplica, migra, reinicia e confere.
 
 10
-00:00:43.906 --> 00:00:45.698
+00:00:52.351 --> 00:00:54.766
 Se falhar, ele volta sozinho.
 
 11
-00:00:45.978 --> 00:00:48.687
+00:00:55.046 --> 00:00:58.018
 Dá para desfazer depois com a opção de rollback.
 
 12
-00:00:50.117 --> 00:00:55.002
-Como não há suporte do vendedor, planeje a atualização num horário calmo, com o backup à mão.
+00:00:59.450 --> 00:01:05.476
+Mesmo com o suporte por perto, planeje a atualização num horário calmo, com o backup à mão.
 
 13
-00:00:56.417 --> 00:00:59.382
-Rode antes com dry-run para só conferir o pacote.
+00:01:06.917 --> 00:01:09.993
+Para fixar, o passo a passo completo.
 
 14
-00:00:59.662 --> 00:01:02.265
-E copie os backups também para fora do servidor.
+00:01:10.273 --> 00:01:19.120
+Em Configurações, Licença e atualizações, copie o ID da instalação e envie ao vendedor para receber o arquivo de licença.
 
 15
-00:01:02.545 --> 00:01:05.659
+00:01:19.400 --> 00:01:22.651
+Carregue o arquivo de licença (ou cole o conteúdo).
+
+16
+00:01:22.931 --> 00:01:27.680
+Sem licença, o sistema roda em modo demonstração ou de teste.
+
+17
+00:01:27.960 --> 00:01:32.847
+Veja ali a versão instalada e até quando você tem direito a atualizações.
+
+18
+00:01:33.127 --> 00:01:41.812
+Para atualizar, baixe o pacote .tar.gz e rode no servidor: ./infra/update.sh pacote.tar.gz.
+
+19
+00:01:42.092 --> 00:01:46.620
+O script faz backup, aplica, migra, reinicia e verifica.
+
+20
+00:01:46.900 --> 00:01:49.407
+Se falhar, restaura sozinho.
+
+21
+00:01:49.687 --> 00:01:53.832
+Para desfazer depois: ./infra/update.sh --rollback.
+
+22
+00:01:55.250 --> 00:01:58.512
+Rode antes com dry-run para só conferir o pacote.
+
+23
+00:01:58.792 --> 00:02:02.032
+E copie os backups também para fora do servidor.
+
+24
+00:02:02.312 --> 00:02:05.771
 Anote a versão instalada antes de cada atualização.
 

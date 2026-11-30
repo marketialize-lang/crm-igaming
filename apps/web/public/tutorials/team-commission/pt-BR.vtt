@@ -1,62 +1,86 @@
 WEBVTT
 
 1
-00:00:00.450 --> 00:00:03.437
+00:00:00.450 --> 00:00:04.096
 Equipe e 提成 (comissão da equipe).
 
 2
-00:00:03.717 --> 00:00:07.087
+00:00:04.376 --> 00:00:08.927
 Equipes, filas e a prévia mensal de comissão por atendente.
 
 3
-00:00:08.517 --> 00:00:10.735
+00:00:10.350 --> 00:00:13.252
 Equipes organizam quem atende quem.
 
 4
-00:00:11.015 --> 00:00:16.007
+00:00:13.532 --> 00:00:19.187
 A comissão da equipe mostra, no mês, quanto cada atendente ganha pela regra da própria equipe.
 
 5
-00:00:16.287 --> 00:00:19.807
+00:00:19.467 --> 00:00:23.426
 Isso motiva a equipe e evita discussão no fechamento do mês.
 
 6
-00:00:21.250 --> 00:00:26.647
+00:00:24.850 --> 00:00:31.758
 Crie a equipe de Conversão, para quem ainda não depositou, e a de Manutenção, para quem já deposita.
 
 7
-00:00:28.083 --> 00:00:32.713
+00:00:33.183 --> 00:00:38.675
 Adicione os atendentes e, se quiser, ligue a divisão automática dos jogadores.
 
 8
-00:00:34.150 --> 00:00:39.270
+00:00:40.117 --> 00:00:46.142
 Defina a regra de cada equipe: por primeiro depósito, por valor depositado ou escalonada.
 
 9
-00:00:40.683 --> 00:00:42.902
+00:00:47.583 --> 00:00:50.358
 Veja a prévia mensal por atendente.
 
 10
-00:00:43.182 --> 00:00:46.403
+00:00:50.638 --> 00:00:54.667
 No fechamento, aprove os valores e libere o pagamento.
 
 11
-00:00:47.817 --> 00:00:50.035
+00:00:56.083 --> 00:00:58.754
 O atendente vê só a própria comissão.
 
 12
-00:00:50.315 --> 00:00:54.027
+00:00:59.034 --> 00:01:03.167
 Quem tem permissão de aprovação vê todos e libera o pagamento.
 
 13
-00:00:55.450 --> 00:00:58.629
-Revise as regras antes de o mês começar, não no meio dele.
+00:01:04.583 --> 00:01:07.753
+Para fixar, o passo a passo completo.
 
 14
-00:00:58.909 --> 00:01:01.127
-Assim ninguém discute no fechamento.
+00:01:08.033 --> 00:01:14.012
+Em Equipes, crie a equipe de Conversão (quem ainda não depositou) e a de Manutenção (quem já deposita).
 
 15
-00:01:01.407 --> 00:01:04.181
+00:01:14.292 --> 00:01:19.923
+Adicione os atendentes e, se quiser, ligue a divisão automática dos jogadores.
+
+16
+00:01:20.203 --> 00:01:27.030
+Defina a regra de comissão de cada equipe (por primeiro depósito, por valor depositado, escalonada etc.).
+
+17
+00:01:27.310 --> 00:01:31.187
+Em Comissão da equipe, veja a prévia mensal por atendente.
+
+18
+00:01:31.467 --> 00:01:35.392
+No fechamento, aprove os valores e libere o pagamento.
+
+19
+00:01:36.817 --> 00:01:41.008
+Revise as regras antes de o mês começar, não no meio dele.
+
+20
+00:01:41.288 --> 00:01:43.947
+Assim ninguém discute no fechamento.
+
+21
+00:01:44.227 --> 00:01:47.628
 Regra clara e prévia visível motivam a equipe.
 

@@ -1,66 +1,90 @@
 WEBVTT
 
 1
-00:00:00.450 --> 00:00:02.519
+00:00:00.450 --> 00:00:02.853
 Usuarios y seguridad (2FA).
 
 2
-00:00:02.799 --> 00:00:06.917
+00:00:03.133 --> 00:00:08.625
 Invite personas, defina permisos y exija verificación en 2 pasos.
 
 3
-00:00:08.350 --> 00:00:12.873
+00:00:10.050 --> 00:00:15.158
 Cada persona del equipo debe tener su propio acceso y ver solo lo que necesita.
 
 4
-00:00:13.153 --> 00:00:15.094
+00:00:15.438 --> 00:00:17.551
 Aquí gestiona quién entra al panel.
 
 5
-00:00:15.374 --> 00:00:19.427
+00:00:17.831 --> 00:00:22.615
 Quien maneja dinero y datos de jugadores necesita acceso controlado.
 
 6
-00:00:20.850 --> 00:00:26.354
+00:00:24.050 --> 00:00:30.668
 Haga clic en Nuevo usuario, indique nombre y correo, elija el rol y las casas que la persona puede ver.
 
 7
-00:00:27.783 --> 00:00:29.767
+00:00:32.083 --> 00:00:34.173
 Entregue la contraseña temporal.
 
 8
-00:00:30.047 --> 00:00:32.693
+00:00:34.453 --> 00:00:37.971
 La persona deberá cambiarla en el primer acceso.
 
 9
-00:00:34.117 --> 00:00:41.114
+00:00:39.417 --> 00:00:47.567
 En Seguridad, active la verificación en dos pasos en su cuenta leyendo el código QR con una aplicación de autenticación.
 
 10
-00:00:42.550 --> 00:00:45.494
+00:00:48.983 --> 00:00:52.141
 Guarde los códigos de recuperación en un lugar seguro.
 
 11
-00:00:45.774 --> 00:00:49.294
+00:00:52.421 --> 00:00:57.019
 Después, exija la verificación a todos los administradores.
 
 12
-00:00:50.717 --> 00:00:52.871
+00:00:58.450 --> 00:01:01.538
 A quien sale de la empresa, desactívelo.
 
 13
-00:00:53.151 --> 00:00:56.394
+00:01:01.818 --> 00:01:05.812
 El historial se conserva y el acceso se corta al instante.
 
 14
-00:00:57.817 --> 00:01:01.251
-Dé a cada persona el rol más pequeño que resuelva su trabajo.
+00:01:07.250 --> 00:01:10.501
+Para fijarlo, el paso a paso completo.
 
 15
-00:01:01.531 --> 00:01:04.710
-A quien salió de la empresa, desactívelo en lugar de borrarlo.
+00:01:10.781 --> 00:01:21.497
+En Usuarios, haga clic en Nuevo usuario, indique nombre y correo, elija el rol (admin, gerente, agente, etc.) y las casas que la persona puede ver.
 
 16
-00:01:04.990 --> 00:01:08.339
+00:01:21.777 --> 00:01:27.129
+Entregue la contraseña temporal; la persona deberá cambiarla en el primer acceso.
+
+17
+00:01:27.409 --> 00:01:35.664
+En Configuración, Seguridad, active el 2FA en su cuenta leyendo el código QR con una aplicación de autenticación.
+
+18
+00:01:35.944 --> 00:01:39.276
+Guarde los códigos de recuperación en un lugar seguro.
+
+19
+00:01:39.556 --> 00:01:44.757
+Después de activar el suyo, puede exigir 2FA a todos los administradores.
+
+20
+00:01:46.183 --> 00:01:50.293
+Dé a cada persona el rol más pequeño que resuelva su trabajo.
+
+21
+00:01:50.573 --> 00:01:54.869
+A quien salió de la empresa, desactívelo en lugar de borrarlo.
+
+22
+00:01:55.149 --> 00:01:58.864
 Dos minutos de seguridad hoy evitan un gran problema después.
 

@@ -1,66 +1,90 @@
 WEBVTT
 
 1
-00:00:00.450 --> 00:00:02.626
+00:00:00.450 --> 00:00:03.190
 Usuários e segurança (2FA).
 
 2
-00:00:02.906 --> 00:00:07.258
+00:00:03.470 --> 00:00:08.753
 Convide pessoas, defina permissões e exija verificação em 2 etapas.
 
 3
-00:00:08.683 --> 00:00:12.310
+00:00:10.183 --> 00:00:14.607
 Cada pessoa da equipe deve ter o seu acesso e ver só o que precisa.
 
 4
-00:00:12.590 --> 00:00:15.107
+00:00:14.887 --> 00:00:17.952
 Aqui você gerencia quem entra no painel.
 
 5
-00:00:15.387 --> 00:00:19.846
+00:00:18.232 --> 00:00:22.644
 Quem mexe com dinheiro e dados de jogadores precisa de acesso controlado.
 
 6
-00:00:21.283 --> 00:00:26.510
+00:00:24.083 --> 00:00:30.643
 Clique em Novo usuário, informe nome e e-mail, escolha o papel e as casas que a pessoa pode ver.
 
 7
-00:00:27.950 --> 00:00:29.699
+00:00:32.083 --> 00:00:34.405
 Entregue a senha temporária.
 
 8
-00:00:29.979 --> 00:00:32.945
+00:00:34.685 --> 00:00:38.075
 A pessoa será obrigada a trocá-la no primeiro acesso.
 
 9
-00:00:34.383 --> 00:00:41.295
+00:00:39.517 --> 00:00:46.517
 Em Segurança, ative a verificação em duas etapas na sua conta lendo o QR Code com um aplicativo autenticador.
 
 10
-00:00:42.717 --> 00:00:45.639
+00:00:47.950 --> 00:00:51.398
 Guarde os códigos de recuperação em lugar seguro.
 
 11
-00:00:45.919 --> 00:00:49.333
+00:00:51.678 --> 00:00:55.869
 Depois, exija a verificação de todos os administradores.
 
 12
-00:00:50.750 --> 00:00:52.819
+00:00:57.283 --> 00:01:00.406
 Quem sai da empresa, desative.
 
 13
-00:00:53.099 --> 00:00:56.513
+00:01:00.686 --> 00:01:04.402
 O histórico fica preservado e o acesso é cortado na hora.
 
 14
-00:00:57.950 --> 00:01:00.894
-Dê a cada pessoa o menor papel que resolve o trabalho.
+00:01:05.817 --> 00:01:08.789
+Para fixar, o passo a passo completo.
 
 15
-00:01:01.174 --> 00:01:04.225
-Quem saiu da empresa, desative em vez de apagar.
+00:01:09.069 --> 00:01:20.110
+Em Usuários, clique em Novo usuário, informe nome e e-mail, escolha o papel (admin, gerente, atendente etc.) e as casas que a pessoa pode ver.
 
 16
-00:01:04.505 --> 00:01:08.345
+00:01:20.390 --> 00:01:25.347
+Entregue a senha temporária; a pessoa será obrigada a trocá-la no primeiro acesso.
+
+17
+00:01:25.627 --> 00:01:32.512
+Em Configurações, Segurança, ative o 2FA na sua conta lendo o QR Code com um aplicativo autenticador.
+
+18
+00:01:32.792 --> 00:01:36.252
+Guarde os códigos de recuperação em local seguro.
+
+19
+00:01:36.532 --> 00:01:41.629
+Depois de ativar o seu, você pode exigir 2FA de todos os administradores.
+
+20
+00:01:43.050 --> 00:01:46.220
+Dê a cada pessoa o menor papel que resolve o trabalho.
+
+21
+00:01:46.500 --> 00:01:50.737
+Quem saiu da empresa, desative em vez de apagar.
+
+22
+00:01:51.017 --> 00:01:55.011
 Dois minutos de segurança hoje evitam um grande problema depois.
 

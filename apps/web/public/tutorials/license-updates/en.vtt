@@ -1,62 +1,98 @@
 WEBVTT
 
 1
-00:00:00.450 --> 00:00:01.837
+00:00:00.450 --> 00:00:02.029
 License and updates.
 
 2
-00:00:02.117 --> 00:00:07.493
+00:00:02.309 --> 00:00:08.538
 Install the license, see the version and update on your own, with backup and automatic rollback.
 
 3
-00:00:08.917 --> 00:00:13.567
+00:00:09.983 --> 00:00:15.231
 The license unlocks use on your server, and updates bring improvements and fixes.
 
 4
-00:00:13.847 --> 00:00:17.197
+00:00:15.511 --> 00:00:19.437
 Here you see the installed version and how long you can update.
 
 5
-00:00:18.617 --> 00:00:23.438
+00:00:20.850 --> 00:00:26.247
 Copy the installation ID and send it to the seller to receive your license file.
 
 6
-00:00:24.883 --> 00:00:27.614
+00:00:27.683 --> 00:00:30.862
 Upload the license file or paste its content.
 
 7
-00:00:27.894 --> 00:00:31.414
+00:00:31.142 --> 00:00:35.195
 Without a license, the system runs in demo or trial mode.
 
 8
-00:00:32.850 --> 00:00:38.013
+00:00:36.617 --> 00:00:42.270
 To update, download the package and run the update script on the server, pointing to the file.
 
 9
-00:00:39.450 --> 00:00:42.906
+00:00:43.683 --> 00:00:47.587
 The script backs up, applies, migrates, restarts and checks.
 
 10
-00:00:43.186 --> 00:00:45.383
+00:00:47.867 --> 00:00:50.321
 If it fails, it rolls back by itself.
 
 11
-00:00:45.663 --> 00:00:47.861
+00:00:50.601 --> 00:00:53.246
 You can undo later with the rollback option.
 
 12
-00:00:49.283 --> 00:00:54.361
-Since there is no seller support, plan the update for a quiet hour, with the backup at hand.
+00:00:54.683 --> 00:01:00.123
+Even with support close by, plan the update for a quiet hour, with the backup ready.
 
 13
-00:00:55.783 --> 00:00:58.706
-Run with dry-run first to only check the package.
+00:01:01.550 --> 00:01:04.451
+To lock it in, here is the full step by step.
 
 14
-00:00:58.986 --> 00:01:01.034
-And copy the backups off the server too.
+00:01:04.731 --> 00:01:12.539
+In Settings, License and updates, copy the installation ID and send it to the vendor to receive the license file.
 
 15
-00:01:01.314 --> 00:01:03.874
+00:01:12.819 --> 00:01:15.827
+Load the license file (or paste its content).
+
+16
+00:01:16.107 --> 00:01:20.054
+Without a license the system runs in demo or trial mode.
+
+17
+00:01:20.334 --> 00:01:25.070
+Check there the installed version and until when you are entitled to updates.
+
+18
+00:01:25.350 --> 00:01:34.054
+To update, download the .tar.gz package and run on the server: ./infra/update.sh package.tar.gz.
+
+19
+00:01:34.334 --> 00:01:38.238
+The script backs up, applies, migrates, restarts and checks.
+
+20
+00:01:38.518 --> 00:01:40.950
+If it fails it restores by itself.
+
+21
+00:01:41.230 --> 00:01:45.539
+To undo later: ./infra/update.sh --rollback.
+
+22
+00:01:46.983 --> 00:01:50.119
+Run with dry-run first to only check the package.
+
+23
+00:01:50.399 --> 00:01:52.789
+And copy the backups off the server too.
+
+24
+00:01:53.069 --> 00:01:55.949
 Note the installed version before each update.
 

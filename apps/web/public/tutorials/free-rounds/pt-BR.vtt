@@ -1,66 +1,86 @@
 WEBVTT
 
 1
-00:00:00.450 --> 00:00:02.839
+00:00:00.450 --> 00:00:03.364
 Rodadas grátis em jogos do criador.
 
 2
-00:00:03.119 --> 00:00:08.346
+00:00:03.644 --> 00:00:09.948
 Custo esperado e economia de usar jogo do criador; entrega assinada à plataforma da casa.
 
 3
-00:00:09.783 --> 00:00:17.165
+00:00:11.383 --> 00:00:19.661
 Rodadas grátis em jogos do criador não pagam taxa de provedor, então custam menos que as mesmas rodadas em jogo de terceiro.
 
 4
-00:00:17.445 --> 00:00:19.279
+00:00:19.941 --> 00:00:22.333
 Comece criando um novo bônus.
 
 5
-00:00:20.717 --> 00:00:22.722
+00:00:23.750 --> 00:00:26.258
 Escolha o tipo Rodadas grátis.
 
 6
-00:00:23.002 --> 00:00:26.842
+00:00:26.538 --> 00:00:31.414
 Aparecem os campos de jogo, número de rodadas e valor por rodada.
 
 7
-00:00:28.283 --> 00:00:29.350
+00:00:32.850 --> 00:00:34.592
 Escolha o jogo.
 
 8
-00:00:29.630 --> 00:00:33.555
+00:00:34.872 --> 00:00:39.632
 A tela mostra o custo esperado e a economia contra um jogo de terceiro.
 
 9
-00:00:33.835 --> 00:00:36.310
+00:00:39.912 --> 00:00:42.594
 Jogos do criador aparecem com uma estrela.
 
 10
-00:00:37.750 --> 00:00:41.974
+00:00:44.017 --> 00:00:49.973
 Salve o bônus e ele aparece na lista, pronto para usar em campanhas e réguas.
 
 11
-00:00:42.254 --> 00:00:45.241
+00:00:50.253 --> 00:00:53.805
 Compare sempre o custo esperado antes de ativar.
 
 12
-00:00:46.683 --> 00:00:54.171
+00:00:55.250 --> 00:01:03.598
 Para o cálculo ser correto, cadastre cada jogo com o RTP e a taxa de rodada grátis do provedor, que é zero nos jogos do criador.
 
 13
-00:00:55.617 --> 00:01:00.630
-Cadastre a URL da plataforma da casa para receber a entrega assinada das rodadas.
+00:01:05.017 --> 00:01:08.140
+Para fixar, o passo a passo completo.
 
 14
-00:01:00.910 --> 00:01:04.451
-Cada concessão tem chave única, então reenvio não duplica.
+00:01:08.420 --> 00:01:19.565
+Em Configurações, Custos, cadastre o jogo com o RTP (50% a 99,9%) e a taxa de rodada grátis do provedor (0 para jogos do criador).
 
 15
-00:01:04.731 --> 00:01:09.019
-A prioridade dos jogos do criador é transparente e você liga ou desliga.
+00:01:19.845 --> 00:01:29.575
+Em Bônus, escolha o tipo Rodadas grátis e o jogo; jogos do criador aparecem com ★ se a prioridade estiver ligada.
 
 16
-00:01:09.299 --> 00:01:11.475
+00:01:29.855 --> 00:01:37.715
+Confira: custo esperado = rodadas × valor × RTP + rodadas × valor × taxa do provedor.
+
+17
+00:01:37.995 --> 00:01:45.924
+Cadastre a URL da plataforma da casa para receber a ação assinada conceder_rodadas_gratis (veja o contrato de ações de saída).
+
+18
+00:01:47.350 --> 00:01:52.563
+Cadastre a URL da plataforma da casa para receber a entrega assinada das rodadas.
+
+19
+00:01:52.843 --> 00:01:57.011
+Cada concessão tem chave única, então reenvio não duplica.
+
+20
+00:01:57.291 --> 00:02:02.156
+A prioridade dos jogos do criador é transparente e você liga ou desliga.
+
+21
+00:02:02.436 --> 00:02:04.943
 Comunique a oferta sem prometer ganho.
 

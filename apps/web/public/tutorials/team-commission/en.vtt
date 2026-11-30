@@ -1,62 +1,86 @@
 WEBVTT
 
 1
-00:00:00.450 --> 00:00:03.522
+00:00:00.450 --> 00:00:04.077
 Team and 提成 (team commission).
 
 2
-00:00:03.802 --> 00:00:07.258
+00:00:04.357 --> 00:00:08.239
 Teams, queues and the monthly commission preview per agent.
 
 3
-00:00:08.683 --> 00:00:10.497
+00:00:09.683 --> 00:00:11.838
 Teams organize who serves whom.
 
 4
-00:00:10.777 --> 00:00:15.619
+00:00:12.118 --> 00:00:17.579
 Team commission shows, for the month, what each agent earns under their own team's rule.
 
 5
-00:00:15.899 --> 00:00:19.313
+00:00:17.859 --> 00:00:21.806
 This motivates the team and avoids arguments at month end.
 
 6
-00:00:20.750 --> 00:00:27.385
+00:00:23.250 --> 00:00:30.610
 Create the Conversion team, for players who have not deposited, and the Maintenance team, for those who already do.
 
 7
-00:00:28.817 --> 00:00:32.593
+00:00:32.050 --> 00:00:36.423
 Add the agents and, if you want, turn on automatic player split.
 
 8
-00:00:34.017 --> 00:00:38.475
+00:00:37.850 --> 00:00:42.714
 Set each team's rule: per first deposit, per amount deposited or tiered.
 
 9
-00:00:39.917 --> 00:00:41.837
+00:00:44.150 --> 00:00:46.305
 See the monthly preview per agent.
 
 10
-00:00:42.117 --> 00:00:44.783
+00:00:46.585 --> 00:00:49.443
 At close, approve the amounts and release payment.
 
 11
-00:00:46.217 --> 00:00:48.201
+00:00:50.883 --> 00:00:53.358
 Agents see only their own commission.
 
 12
-00:00:48.481 --> 00:00:52.363
+00:00:53.638 --> 00:00:57.905
 Whoever has approval permission sees everyone and releases payment.
 
 13
-00:00:53.783 --> 00:00:56.706
-Review the rules before the month starts, not in the middle.
+00:00:59.350 --> 00:01:02.251
+To lock it in, here is the full step by step.
 
 14
-00:00:56.986 --> 00:00:58.778
-That way nobody argues at close.
+00:01:02.531 --> 00:01:11.001
+Under Teams, create the Conversion team (players who have not deposited) and the Retention team (players who already deposit).
 
 15
-00:00:59.058 --> 00:01:02.322
+00:01:11.281 --> 00:01:16.166
+Add the agents and, if you want, turn on automatic player assignment.
+
+16
+00:01:16.446 --> 00:01:22.398
+Set each team's commission rule (per first deposit, per amount deposited, tiered, etc.).
+
+17
+00:01:22.678 --> 00:01:26.283
+Under Team commission, see the monthly preview per agent.
+
+18
+00:01:26.563 --> 00:01:29.678
+At closing, approve the amounts and release payment.
+
+19
+00:01:31.117 --> 00:01:34.701
+Review the rules before the month starts, not in the middle.
+
+20
+00:01:34.981 --> 00:01:37.242
+That way nobody argues at close.
+
+21
+00:01:37.522 --> 00:01:41.362
 A clear rule and a visible preview motivate the team.
 

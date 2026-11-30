@@ -1,58 +1,86 @@
 WEBVTT
 
 1
-00:00:00.450 --> 00:00:01.623
+00:00:00.450 --> 00:00:02.238
 Lucro por jogo.
 
 2
-00:00:01.903 --> 00:00:07.791
+00:00:02.518 --> 00:00:09.101
 Lucro real por jogo e provedor, com RTP, e recomendação de jogos em que a margem só desempata.
 
 3
-00:00:09.217 --> 00:00:13.206
+00:00:10.517 --> 00:00:15.393
 Nem todo jogo deixa o mesmo lucro, porque o royalty muda por provedor.
 
 4
-00:00:13.486 --> 00:00:18.073
+00:00:15.673 --> 00:00:23.010
 Aqui você vê, por jogo, a aposta, o GGR, o royalty, o lucro real e o RTP.
 
 5
-00:00:19.517 --> 00:00:25.533
+00:00:24.450 --> 00:00:30.928
 Em cada casa você liga ou desliga priorizar jogos sem royalty e ajusta a tolerância de RTP.
 
 6
-00:00:25.813 --> 00:00:28.458
+00:00:31.208 --> 00:00:34.749
 O painel só destaca: nada é trocado sozinho.
 
 7
-00:00:29.883 --> 00:00:32.955
+00:00:36.183 --> 00:00:39.341
 A recomendação para o jogador usa a afinidade dele.
 
 8
-00:00:33.235 --> 00:00:39.294
+00:00:39.621 --> 00:00:46.193
 A margem só desempata entre jogos de RTP equivalente, nunca passa na frente de um RTP melhor.
 
 9
-00:00:40.717 --> 00:00:47.863
+00:00:47.617 --> 00:00:56.556
 Para os números fecharem, cadastre os jogos, o RTP e a categoria em Custos, e peça à casa para enviar o resumo por jogo.
 
 10
-00:00:49.283 --> 00:00:55.022
+00:00:57.983 --> 00:01:04.439
 Siga o link para o Lucro real e simule quanto muda ao migrar parte dos jogadores para jogos sem royalty.
 
 11
-00:00:55.302 --> 00:00:57.350
+00:01:04.719 --> 00:01:07.900
 É uma estimativa, não uma garantia.
 
 12
-00:00:58.783 --> 00:01:03.349
-Use a variável de jogo recomendado nas mensagens e o texto sai com o RTP.
+00:01:09.317 --> 00:01:12.602
+Para fixar, o passo a passo completo.
 
 13
-00:01:03.629 --> 00:01:08.663
-Lembre: quem está autoexcluído, é menor ou tem trava de risco não recebe recomendação.
+00:01:12.882 --> 00:01:21.230
+Cadastre os jogos, o RTP e a categoria em Configurações, Custos, e envie o by_game no resumo diário.
 
 14
-00:01:08.943 --> 00:01:11.226
+00:01:21.510 --> 00:01:30.601
+Em Lucro por jogo, leia as tabelas de provedores e jogos (stake, GGR, royalty, lucro real, RTP).
+
+15
+00:01:30.881 --> 00:01:37.556
+Ligue "Priorizar jogos sem royalty" na casa que quiser; desligado, só a afinidade do jogador decide.
+
+16
+00:01:37.836 --> 00:01:47.519
+Use {jogo_recomendado} em mensagens, réguas e campanhas: o texto sai com o RTP, por exemplo "Fortune Tiger (RTP 96.8%)".
+
+17
+00:01:47.799 --> 00:01:54.881
+No site, o site-sdk traz o ranking pelo endpoint public/site/games/recommended para a vitrine ou o pop-up.
+
+18
+00:01:55.161 --> 00:02:01.140
+Siga o link para o Lucro real e simule quanto ganha migrando X% para jogos sem royalty.
+
+19
+00:02:02.583 --> 00:02:08.156
+Use a variável de jogo recomendado nas mensagens e o texto sai com o RTP.
+
+20
+00:02:08.436 --> 00:02:15.158
+Lembre: quem está autoexcluído, é menor ou tem trava de risco não recebe recomendação.
+
+21
+00:02:15.438 --> 00:02:18.341
 Jogo responsável sempre vem primeiro.
 
