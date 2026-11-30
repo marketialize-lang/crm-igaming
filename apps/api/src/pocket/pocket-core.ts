@@ -202,26 +202,34 @@ export interface ReportContent {
   kpis: Record<"deposits" | "ftd" | "secondDeposits" | "withdrawals" | "ngr" | "registrations", Kpi>;
   revenueAtRiskBase: string; alerts: Record<string, number>; movements: { kind: string }[];
 }
+export interface AgentReport {
+  paused: boolean;
+  pendingApprovals: number;
+  agents: { enabled: boolean; dayTokens: number }[];
+}
 const LABELS: Record<Locale, Record<string, string>> = {
-  "pt-BR": { title: "Relatorio diario", deposits: "Depositos", ftd: "1o deposito", second: "2o deposito", withdrawals: "Saques pagos", ngr: "NGR", registrations: "Cadastros", risk: "Receita em risco", alerts: "Alertas", none: "nenhum", vs: "vs ontem" },
-  en: { title: "Daily report", deposits: "Deposits", ftd: "First deposit", second: "2nd deposit", withdrawals: "Withdrawals paid", ngr: "NGR", registrations: "Sign-ups", risk: "Revenue at risk", alerts: "Alerts", none: "none", vs: "vs yesterday" },
-  "zh-CN": { title: "日报", deposits: "充值", ftd: "首充", second: "二充", withdrawals: "已付提款", ngr: "净游戏收入", registrations: "注册", risk: "风险收入", alerts: "警报", none: "无", vs: "较昨日" },
-  es: { title: "Informe diario", deposits: "Depósitos", ftd: "1.er depósito", second: "2.º depósito", withdrawals: "Retiros pagados", ngr: "NGR", registrations: "Registros", risk: "Ingresos en riesgo", alerts: "Alertas", none: "ninguno", vs: "vs ayer" },
+  "pt-BR": { title: "Relatorio diario", deposits: "Depositos", ftd: "1o deposito", second: "2o deposito", withdrawals: "Saques pagos", ngr: "NGR", registrations: "Cadastros", risk: "Receita em risco", alerts: "Alertas", none: "nenhum", vs: "vs ontem", agents: "Agentes IA", paused: "pausados", running: "ativos", idle: "sem agente ativo", pending: "aprovacoes pendentes", tokens: "tokens hoje" },
+  en: { title: "Daily report", deposits: "Deposits", ftd: "First deposit", second: "2nd deposit", withdrawals: "Withdrawals paid", ngr: "NGR", registrations: "Sign-ups", risk: "Revenue at risk", alerts: "Alerts", none: "none", vs: "vs yesterday", agents: "AI agents", paused: "paused", running: "active", idle: "none active", pending: "pending approvals", tokens: "tokens today" },
+  "zh-CN": { title: "日报", deposits: "充值", ftd: "首充", second: "二充", withdrawals: "已付提款", ngr: "净游戏收入", registrations: "注册", risk: "风险收入", alerts: "警报", none: "无", vs: "较昨日", agents: "AI 智能体", paused: "已暂停", running: "运行中", idle: "无活动智能体", pending: "待批准", tokens: "今日 Tokens" },
+  es: { title: "Informe diario", deposits: "Depósitos", ftd: "1.er depósito", second: "2.º depósito", withdrawals: "Retiros pagados", ngr: "NGR", registrations: "Registros", risk: "Ingresos en riesgo", alerts: "Alertas", none: "ninguno", vs: "vs ayer", agents: "Agentes de IA", paused: "pausados", running: "activos", idle: "sin agentes activos", pending: "aprobaciones pendientes", tokens: "tokens hoy" },
 };
 const pctTxt = (v: number | null) => (v === null ? "—" : `${v > 0 ? "+" : ""}${v}%`);
 
 /** Texto curto do 日报para o celular: so numeros agregados e contagens (nunca ID, nome, telefone ou e-mail de jogador). */
-export function pocketReportText(c: ReportContent, locale: Locale, topActions: string[] = []): string {
+export function pocketReportText(c: ReportContent, locale: Locale, topActions: string[] = [], agentReport?: AgentReport): string {
   const L = LABELS[locale] ?? LABELS["pt-BR"]!;
   const k = (label: string, x: Kpi, money: boolean) => `${label}: ${x.value === null ? "—" : money ? `${nf(x.value)} ${c.currency}` : x.value} (${L.vs} ${pctTxt(x.vsYesterdayPct)})`;
   const whales = c.movements.filter((m) => m.kind === "baleia_esfriando" || m.kind === "baleia_precoce").length;
   const alerts = Object.entries(c.alerts).map(([a, n]) => `${a} x${n}`).join(", ") || L.none;
+  const activeAgents = agentReport?.agents.filter((a) => a.enabled).length ?? 0;
+  const agents = agentReport ? `${L.agents}: ${agentReport.paused ? L.paused : activeAgents ? L.running : L.idle} · ${activeAgents}/${agentReport.agents.length} · ${agentReport.agents.reduce((sum, a) => sum + a.dayTokens, 0).toLocaleString(locale)} ${L.tokens} · ${agentReport.pendingApprovals} ${L.pending}` : null;
   return [
     `${L.title} — ${c.date}${c.scopeLabel ? ` — ${c.scopeLabel}` : ""}`,
     k(L.deposits!, c.kpis.deposits, true), k(L.ftd!, c.kpis.ftd, false), k(L.second!, c.kpis.secondDeposits, false),
     k(L.withdrawals!, c.kpis.withdrawals, true), k(L.ngr!, c.kpis.ngr, true), k(L.registrations!, c.kpis.registrations, false),
     `${L.risk}: ${nf(c.revenueAtRiskBase)} ${c.currency}`,
     ...(whales ? [`${tr(locale, "whales")}: ${whales}`] : []),
+    ...(agents ? [agents] : []),
     `${L.alerts}: ${alerts}`,
     ...(topActions.length ? ["", `${tr(locale, "queueTitle")}:`, ...topActions] : []),
   ].join("\n");
