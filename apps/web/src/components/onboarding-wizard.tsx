@@ -11,6 +11,7 @@ import { aiAgentsApi, aiApi, ds, onboardingApi, ONBOARDING_FLOW, USE_MOCKS, type
 import { LOCALE_OPTIONS } from "@/i18n/config";
 import { useApp } from "./providers";
 import { CopyButton, Modal } from "./ui";
+import { Field } from "./p2";
 import { dateTime } from "@/lib/format";
 import { cn } from "@/lib/cn";
 
@@ -88,9 +89,15 @@ function AiAgentsStep({ brandId, onDone }: { brandId: string; onDone: () => void
         setKey("");
         await qc.invalidateQueries({ queryKey: ["ai-settings"] });
       }
-      const result = await aiApi.test();
-      setTestResult(result);
-      if (!result.text.ok) throw new Error(t("textTestFailed"));
+      const result = await aiApi.test() as unknown as {
+        ok?: boolean;
+        text?: { ok: boolean };
+        image?: { ok: boolean };
+      };
+      const textOk = result.text?.ok ?? result.ok ?? false;
+      const imageOk = result.image?.ok ?? false;
+      setTestResult({ text: { ok: textOk }, image: { ok: imageOk } });
+      if (!textOk) throw new Error(t("textTestFailed"));
       await aiAgentsApi.factory(brandId);
       await qc.invalidateQueries({ queryKey: ["ai-agents"] });
       await agents.refetch();
