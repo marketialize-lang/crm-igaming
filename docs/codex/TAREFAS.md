@@ -228,6 +228,15 @@ Mapeie o que CRMs e plataformas de retenção de iGaming oferecem em 2026 (ex.: 
 - Se algum agente ainda não estiver no `main` quando você fizer esta tarefa, mostre o selo "chega na próxima atualização, incluída na licença" só nele.
 **Idiomas:** `site/i18n/extra.py` + `python3 site/i18n/build.py`. **Pronto quando:** capturas celular e desktop nos 4 idiomas no PR, sem erro de console.
 
+## T21 — Diagnóstico com "efeito uau" (prioridade alta, antes da T13)
+Pedido do Rafael: o dono bota os números e vê algo que **nunca viu**, e já converte ali. Em cima da seção `#diagnostico` (T7):
+1. **Contador ao vivo:** "Enquanto você está nesta página, sua casa deixou **R$ X** na mesa", subindo em tempo real a partir da estimativa mensal **dele** (mensal ÷ 30 ÷ 24 ÷ 3600 por segundo, desde que abriu a página). Mostrar a conta em letra pequena.
+2. **Revelação animada:** ao preencher, os vazamentos entram um a um, com o valor contando de 0 até o resultado e uma barra proporcional ao tamanho de cada vazamento; o maior ganha destaque.
+3. **Parâmetros de mercado só com fonte:** pesquise referências públicas (taxa de 1º depósito sobre cadastro, taxa de 2º depósito, custo de bônus sobre GGR) em fontes verificáveis (relatórios de setor, artigos de fornecedores conhecidos). Se achar, mostre ao lado do campo "referência: X a Y% (fonte, ano)" com link; se não achar fonte boa para um campo, **não mostre nada** nesse campo. Registre as fontes em `docs/pesquisa/REFERENCIAS-DIAGNOSTICO.md`.
+4. **"Baixar meu diagnóstico":** gera no navegador uma imagem (PNG, 1080×1350) com o resultado, os vazamentos e a marca CAIYUAN, para o dono salvar ou mandar para o sócio. Nada sai do navegador.
+5. Mantém o botão de WhatsApp com os números na mensagem e acrescenta o total estimado.
+Mesmas regras da T7: tudo rotulado como estimativa, sem prometer resultado, 4 idiomas via `extra.py` + `build.py`, capturas no PR.
+
 ## Depois das tarefas
 
 Ao terminar cada uma, atualize a seção "Estado" no fim deste arquivo com: tarefa · branch · link do PR · resumo de uma linha. Claude revisa e faz o merge.
@@ -255,3 +264,4 @@ Ao terminar cada uma, atualize a seção "Estado" no fim deste arquivo com: tare
 | T18 | | | |
 | T19 | | | |
 | T20 | | | |
+| T21 | | | |
