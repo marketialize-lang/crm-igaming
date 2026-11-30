@@ -1,0 +1,108 @@
+{
+ "id": "ai-owner-analyst",
+ "scenes": [
+  {
+   "kind": "title"
+  },
+  {
+   "kind": "why",
+   "text": {
+    "pt-BR": "Compare depósitos confirmados com o período anterior.",
+    "en": "Compare confirmed deposits with the prior period.",
+    "zh-CN": "将已确认充值与上一期间比较。",
+    "es": "Compare los depósitos confirmados con el período anterior."
+   },
+   "where": {
+    "pt-BR": "Compare depósitos confirmados com o período anterior.",
+    "en": "Compare confirmed deposits with the prior period.",
+    "zh-CN": "将已确认充值与上一期间比较。",
+    "es": "Compare los depósitos confirmados con el período anterior."
+   },
+   "narration": {
+    "pt-BR": "Compare depósitos confirmados com o período anterior.",
+    "en": "Compare confirmed deposits with the prior period.",
+    "zh-CN": "将已确认充值与上一期间比较。",
+    "es": "Compare los depósitos confirmados con el período anterior."
+   }
+  },
+  {
+   "kind": "screen",
+   "route": "/settings/ai/agents",
+   "actions": [
+    {
+     "wait": 800
+    }
+   ],
+   "highlight": "[data-tour=ai-agent-editor]",
+   "narration": {
+    "pt-BR": "Com permissão de configurações, crie o agente Analista do dono para a casa de demonstração. Selecione o idioma e defina os tetos de tokens.",
+    "en": "With settings permission, create the Owner analyst agent for the demo operation. Select the language and set token caps.",
+    "zh-CN": "使用有设置权限的账户为演示站点创建所有者分析助手。选择语言并设定令牌上限。",
+    "es": "Con permiso de configuración, cree el agente Analista del propietario para la casa de demostración. Seleccione el idioma y fije los límites de tokens."
+   }
+  },
+  {
+   "kind": "screen",
+   "route": "/",
+   "actions": [
+    {
+     "wait": 800
+    }
+   ],
+   "highlight": "[data-tour=ai-owner_analysis]",
+   "narration": {
+    "pt-BR": "Selecione uma casa e gere a análise de sete dias completos. Confira as datas, a moeda e a fonte. As sugestões ficam no painel para o gestor avaliar.",
+    "en": "Select an operation and analyze seven full days. Check the dates, currency and source. Suggestions stay on the dashboard for the manager to review.",
+    "zh-CN": "选择站点并分析七个完整日。核对日期、币种和来源。建议保留在面板中供管理人员审核。",
+    "es": "Seleccione una casa y analice siete días completos. Compruebe fechas, moneda y fuente. Las sugerencias quedan en el panel para que las revise el gestor."
+   }
+  },
+  {
+   "kind": "screen",
+   "route": "/settings/ai",
+   "actions": [
+    {
+     "wait": 800
+    }
+   ],
+   "highlight": "[data-tour=ai-token-account]",
+   "narration": {
+    "pt-BR": "A análise usa tokens. Confira o saldo e o consumo em Configurações > IA. Recarregar tokens abre o contato de suporte.",
+    "en": "The analysis uses tokens. Check balance and usage in Settings > AI. Top up tokens opens the support contact.",
+    "zh-CN": "分析会消耗令牌。在设置 > AI 中查看余额与用量。点击充值令牌可联系支持。",
+    "es": "El análisis usa tokens. Consulte saldo y consumo en Configuración > IA. Recargar tokens abre el contacto de soporte."
+   }
+  },
+  {
+   "kind": "steps",
+   "bullets": {
+    "pt-BR": [
+     "Com permissão de configurações, crie o agente Analista do dono para a casa de demonstração. Selecione o idioma e defina os tetos de tokens.",
+     "Selecione uma casa e gere a análise de sete dias completos. Confira as datas, a moeda e a fonte. As sugestões ficam no painel para o gestor avaliar.",
+     "A análise usa tokens. Confira o saldo e o consumo em Configurações > IA. Recarregar tokens abre o contato de suporte."
+    ],
+    "en": [
+     "With settings permission, create the Owner analyst agent for the demo operation. Select the language and set token caps.",
+     "Select an operation and analyze seven full days. Check the dates, currency and source. Suggestions stay on the dashboard for the manager to review.",
+     "The analysis uses tokens. Check balance and usage in Settings > AI. Top up tokens opens the support contact."
+    ],
+    "zh-CN": [
+     "使用有设置权限的账户为演示站点创建所有者分析助手。选择语言并设定令牌上限。",
+     "选择站点并分析七个完整日。核对日期、币种和来源。建议保留在面板中供管理人员审核。",
+     "分析会消耗令牌。在设置 > AI 中查看余额与用量。点击充值令牌可联系支持。"
+    ],
+    "es": [
+     "Con permiso de configuración, cree el agente Analista del propietario para la casa de demostración. Seleccione el idioma y fije los límites de tokens.",
+     "Seleccione una casa y analice siete días completos. Compruebe fechas, moneda y fuente. Las sugerencias quedan en el panel para que las revise el gestor.",
+     "El análisis usa tokens. Consulte saldo y consumo en Configuración > IA. Recargar tokens abre el contacto de soporte."
+    ]
+   },
+   "narration": {
+    "pt-BR": "A análise usa tokens. Confira o saldo e o consumo em Configurações > IA. Recarregar tokens abre o contato de suporte.",
+    "en": "The analysis uses tokens. Check balance and usage in Settings > AI. Top up tokens opens the support contact.",
+    "zh-CN": "分析会消耗令牌。在设置 > AI 中查看余额与用量。点击充值令牌可联系支持。",
+    "es": "El análisis usa tokens. Consulte saldo y consumo en Configuración > IA. Recargar tokens abre el contacto de soporte."
+   }
+  }
+ ]
+}

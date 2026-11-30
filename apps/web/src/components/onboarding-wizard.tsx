@@ -1,4 +1,5 @@
 "use client";
+import { AiAnalysisCard } from "@/components/ai-analyses";
 import Link from "next/link";
 import { useTranslations } from "next-intl";
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
@@ -202,6 +203,8 @@ function Wizard({ onClose }: { onClose: () => void }) {
           )}
         </div>
       </div>
+      {brands[0] && <AiAnalysisCard key={step} kind="setup_assistance" brandId={brandId || brands[0].id}
+        initialTopic={step === "connection" || step === "apikey" ? "connection" : step === "whatsapp" || step === "channels" ? "channels" : "install"} />}
     </Modal>
   );
 }

@@ -47,3 +47,7 @@ Em Configurações > IA > Agentes de IA, quem tem permissão de configurações 
 Na caixa de entrada do WhatsApp, o copiloto apresenta resumo, assunto e resposta sugerida. O suporte seleciona um artigo aprovado da base de conhecimento da casa e exibe a resposta e a fonte. Quando a pergunta requer investigação ou não há conteúdo aprovado, a conversa volta à fila humana. Em **Aprovação humana**, o atendente transfere o rascunho para o campo de resposta, revisa e envia pelo fluxo normal do canal. **Somente sugerir** exibe o rascunho sem preencher a caixa de resposta.
 
 O provedor recebe trechos recentes com remoção de identificadores reconhecidos e do nome cadastrado do jogador. CPF, telefone e e-mail são filtrados quando reconhecidos. Evite incluir dados pessoais livres, documentos e segredos nas instruções e nos artigos do agente.
+
+## Análises com fontes
+
+O analista do dono compara depósitos confirmados em dois períodos completos de mesma duração, no fuso da casa. O analista de influenciadores usa os indicadores e o extrato do mês na ficha do parceiro, incluindo estado da comissão, integridade do extrato e ajustes quando registrados. O assistente de configuração vincula a resposta ao guia, ao contrato de eventos ou à documentação de canais da versão instalada. Esses fluxos retornam sugestões para revisão e registram o consumo por agente e casa.

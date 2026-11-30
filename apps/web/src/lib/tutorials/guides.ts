@@ -1410,6 +1410,156 @@ export const GUIDES: Record<string, Record<GuideLocale, Guide>> = {
       ]
     }
   },
+  "ai-owner-analyst": {
+    "pt-BR": {
+      "why": "Compare depósitos confirmados com o período anterior.",
+      "how": "Compare depósitos confirmados com o período anterior.",
+      "steps": [
+        "Com permissão de configurações, crie o agente Analista do dono para a casa de demonstração. Selecione o idioma e defina os tetos de tokens.",
+        "Selecione uma casa e gere a análise de sete dias completos. Confira as datas, a moeda e a fonte. As sugestões ficam no painel para o gestor avaliar.",
+        "A análise usa tokens. Confira o saldo e o consumo em Configurações > IA. Recarregar tokens abre o contato de suporte."
+      ],
+      "tips": [
+        "A análise usa tokens. Confira o saldo e o consumo em Configurações > IA. Recarregar tokens abre o contato de suporte."
+      ]
+    },
+    "en": {
+      "why": "Compare confirmed deposits with the prior period.",
+      "how": "Compare confirmed deposits with the prior period.",
+      "steps": [
+        "With settings permission, create the Owner analyst agent for the demo operation. Select the language and set token caps.",
+        "Select an operation and analyze seven full days. Check the dates, currency and source. Suggestions stay on the dashboard for the manager to review.",
+        "The analysis uses tokens. Check balance and usage in Settings > AI. Top up tokens opens the support contact."
+      ],
+      "tips": [
+        "The analysis uses tokens. Check balance and usage in Settings > AI. Top up tokens opens the support contact."
+      ]
+    },
+    "zh-CN": {
+      "why": "将已确认充值与上一期间比较。",
+      "how": "将已确认充值与上一期间比较。",
+      "steps": [
+        "使用有设置权限的账户为演示站点创建所有者分析助手。选择语言并设定令牌上限。",
+        "选择站点并分析七个完整日。核对日期、币种和来源。建议保留在面板中供管理人员审核。",
+        "分析会消耗令牌。在设置 > AI 中查看余额与用量。点击充值令牌可联系支持。"
+      ],
+      "tips": [
+        "分析会消耗令牌。在设置 > AI 中查看余额与用量。点击充值令牌可联系支持。"
+      ]
+    },
+    "es": {
+      "why": "Compare los depósitos confirmados con el período anterior.",
+      "how": "Compare los depósitos confirmados con el período anterior.",
+      "steps": [
+        "Con permiso de configuración, cree el agente Analista del propietario para la casa de demostración. Seleccione el idioma y fije los límites de tokens.",
+        "Seleccione una casa y analice siete días completos. Compruebe fechas, moneda y fuente. Las sugerencias quedan en el panel para que las revise el gestor.",
+        "El análisis usa tokens. Consulte saldo y consumo en Configuración > IA. Recargar tokens abre el contacto de soporte."
+      ],
+      "tips": [
+        "El análisis usa tokens. Consulte saldo y consumo en Configuración > IA. Recargar tokens abre el contacto de soporte."
+      ]
+    }
+  },
+  "ai-influencer-analyst": {
+    "pt-BR": {
+      "why": "Revise o desempenho e a comissão por parceiro.",
+      "how": "Revise o desempenho e a comissão por parceiro.",
+      "steps": [
+        "Com permissão de configurações, crie o agente Analista de influenciadores para a casa de demonstração. Selecione o idioma e defina os tetos de tokens.",
+        "Abra a ficha de um parceiro fictício, escolha o mês e gere a análise. Mostre os cadastros, os depositantes, a comissão e o extrato disponível. Nenhum pagamento é executado.",
+        "A análise usa tokens. Confira o saldo e o consumo em Configurações > IA. Recarregar tokens abre o contato de suporte."
+      ],
+      "tips": [
+        "A análise usa tokens. Confira o saldo e o consumo em Configurações > IA. Recarregar tokens abre o contato de suporte."
+      ]
+    },
+    "en": {
+      "why": "Review performance and commission by partner.",
+      "how": "Review performance and commission by partner.",
+      "steps": [
+        "With settings permission, create the Influencer analyst agent for the demo operation. Select the language and set token caps.",
+        "Open a fictional partner profile, choose the month and generate the analysis. Show registrations, depositors, commission and the available statement. The analysis performs no payments.",
+        "The analysis uses tokens. Check balance and usage in Settings > AI. Top up tokens opens the support contact."
+      ],
+      "tips": [
+        "The analysis uses tokens. Check balance and usage in Settings > AI. Top up tokens opens the support contact."
+      ]
+    },
+    "zh-CN": {
+      "why": "按推广伙伴查看成效和佣金。",
+      "how": "按推广伙伴查看成效和佣金。",
+      "steps": [
+        "使用有设置权限的账户为演示站点创建推广伙伴分析助手。选择语言并设定令牌上限。",
+        "打开虚构推广伙伴资料，选择月份并生成分析。展示注册、充值会员、佣金和可用对账单。分析不会执行付款。",
+        "分析会消耗令牌。在设置 > AI 中查看余额与用量。点击充值令牌可联系支持。"
+      ],
+      "tips": [
+        "分析会消耗令牌。在设置 > AI 中查看余额与用量。点击充值令牌可联系支持。"
+      ]
+    },
+    "es": {
+      "why": "Revise el rendimiento y la comisión por socio.",
+      "how": "Revise el rendimiento y la comisión por socio.",
+      "steps": [
+        "Con permiso de configuración, cree el agente Analista de influenciadores para la casa de demostración. Seleccione el idioma y fije los límites de tokens.",
+        "Abra la ficha de un socio ficticio, elija el mes y genere el análisis. Muestre registros, depositantes, comisión y el extracto disponible. El análisis no ejecuta pagos.",
+        "El análisis usa tokens. Consulte saldo y consumo en Configuración > IA. Recargar tokens abre el contacto de soporte."
+      ],
+      "tips": [
+        "El análisis usa tokens. Consulte saldo y consumo en Configuración > IA. Recargar tokens abre el contacto de soporte."
+      ]
+    }
+  },
+  "ai-setup-assistant": {
+    "pt-BR": {
+      "why": "Consulte o guia da versão instalada enquanto conecta a casa.",
+      "how": "Consulte o guia da versão instalada enquanto conecta a casa.",
+      "steps": [
+        "Com permissão de configurações, crie o agente Assistente de configuração para a casa de demonstração. Selecione o idioma e defina os tetos de tokens.",
+        "Abra o assistente como dono ou admin, vá a Conexão e pergunte como confirmar o primeiro evento. Confira o contador e abra o contrato citado.",
+        "A análise usa tokens. Confira o saldo e o consumo em Configurações > IA. Recarregar tokens abre o contato de suporte."
+      ],
+      "tips": [
+        "A análise usa tokens. Confira o saldo e o consumo em Configurações > IA. Recarregar tokens abre o contato de suporte."
+      ]
+    },
+    "en": {
+      "why": "Consult the installed version's guide while connecting the operation.",
+      "how": "Consult the installed version's guide while connecting the operation.",
+      "steps": [
+        "With settings permission, create the Setup assistant agent for the demo operation. Select the language and set token caps.",
+        "Open the wizard as owner or admin, go to Connection and ask how to confirm the first event. Check the counter and open the cited contract.",
+        "The analysis uses tokens. Check balance and usage in Settings > AI. Top up tokens opens the support contact."
+      ],
+      "tips": [
+        "The analysis uses tokens. Check balance and usage in Settings > AI. Top up tokens opens the support contact."
+      ]
+    },
+    "zh-CN": {
+      "why": "连接站点时查阅当前安装版本的指南。",
+      "how": "连接站点时查阅当前安装版本的指南。",
+      "steps": [
+        "使用有设置权限的账户为演示站点创建配置助手。选择语言并设定令牌上限。",
+        "以所有者或管理员身份打开向导，进入连接步骤并询问如何确认第一条事件。查看计数并打开引用的协议。",
+        "分析会消耗令牌。在设置 > AI 中查看余额与用量。点击充值令牌可联系支持。"
+      ],
+      "tips": [
+        "分析会消耗令牌。在设置 > AI 中查看余额与用量。点击充值令牌可联系支持。"
+      ]
+    },
+    "es": {
+      "why": "Consulte la guía de la versión instalada mientras conecta la casa.",
+      "how": "Consulte la guía de la versión instalada mientras conecta la casa.",
+      "steps": [
+        "Con permiso de configuración, cree el agente Asistente de configuración para la casa de demostración. Seleccione el idioma y fije los límites de tokens.",
+        "Abra el asistente como propietario o administrador, vaya a Conexión y pregunte cómo confirmar el primer evento. Compruebe el contador y abra el contrato citado.",
+        "El análisis usa tokens. Consulte saldo y consumo en Configuración > IA. Recargar tokens abre el contacto de soporte."
+      ],
+      "tips": [
+        "El análisis usa tokens. Consulte saldo y consumo en Configuración > IA. Recargar tokens abre el contacto de soporte."
+      ]
+    }
+  },
   "ai-agent": {
     "pt-BR": {
       why: "A IA resume o dia, responde perguntas sobre os seus números e escreve mensagens em vários idiomas. Você usa a sua própria chave, então paga direto ao provedor e controla o gasto.",

@@ -267,12 +267,14 @@ Ao terminar cada uma, atualize a seção "Estado" no fim deste arquivo com: tare
 | T13 | | | |
 | T14 | codex/t14-saldo-tokens → main | [#11](https://github.com/marketialize-lang/crm-igaming/pull/11) | Saldo estimado, avisos, reservas, recarga via suporte e painel de consumo |
 | T15 | codex/t15-criador-copiloto-suporte → main | [#13](https://github.com/marketialize-lang/crm-igaming/pull/13) | Agentes versionados por casa, copiloto, FAQ aprovada e encaminhamento humano |
+| T16 | codex/t16-analistas-configuracao → main | [PR](https://github.com/marketialize-lang/crm-igaming/compare/main...codex/t16-analistas-configuracao) | Análises por período para dono e parceiro e assistência baseada nos documentos da instalação |
 
 | T15 | codex/t15-criador-copiloto-suporte → main | [PR](https://github.com/marketialize-lang/crm-igaming/compare/main...codex/t15-criador-copiloto-suporte) | Agentes versionados por casa, copiloto, FAQ aprovada e encaminhamento humano |
 
 | T15 | | | |
 
 | T16 | | | |
+
 | T17 | | | |
 | T18 | | | |
 | T19 | codex/t19-concorrentes → main | [#15](https://github.com/marketialize-lang/crm-igaming/pull/15) | Pesquisa de dez fornecedores e dez propostas priorizadas por valor e esforço |

@@ -10,14 +10,21 @@ import { WaService } from "../whatsapp/wa.service.js";
 import { AI_LANGS, AiService } from "./ai.service.js";
 import { redactPii, RG_PROMPT, rgViolations } from "./rg-guard.js";
 
-const agentKinds = ["copilot", "support"] as const;
+export const agentTools = {
+  copilot: ["conversation"],
+  support: ["conversation", "knowledge"],
+  owner_analysis: ["dashboard"],
+  partner_analysis: ["influencers"],
+  setup_assistance: ["documentation"],
+} as const;
+const agentKinds = ["copilot", "support", "owner_analysis", "partner_analysis", "setup_assistance"] as const;
 export const agentSchema = z.object({
   name: z.string().trim().min(1).max(100),
   kind: z.enum(agentKinds),
   model: z.string().trim().max(100).nullable(),
   instructions: z.string().trim().max(2000),
-  tools: z.array(z.enum(["conversation", "knowledge"])).max(2),
-  channels: z.array(z.enum(["whatsapp"])).min(1).max(1),
+  tools: z.array(z.enum(["conversation", "knowledge", "dashboard", "influencers", "documentation"])).max(2),
+  channels: z.array(z.enum(["whatsapp", "panel"])).min(1).max(1),
   languages: z.array(z.enum(AI_LANGS)).min(1).max(4),
   autonomy: z.enum(["sugerir", "aprovar"]),
   dailyTokens: z.number().int().min(1).max(1_000_000_000),
@@ -26,8 +33,12 @@ export const agentSchema = z.object({
   brandIds: z.array(z.string().uuid()).min(1).max(100),
 }).superRefine((agent, ctx) => {
   if (agent.dailyTokens > agent.monthlyTokens) ctx.addIssue({ code: "custom", path: ["monthlyTokens"], message: "o teto mensal deve incluir o diário" });
-  if (!agent.tools.includes("conversation") || (agent.kind === "support" && !agent.tools.includes("knowledge"))) {
+  const required: readonly string[] = agentTools[agent.kind];
+  if (agent.tools.length !== required.length || required.some((tool) => !agent.tools.some((value) => value === tool))) {
     ctx.addIssue({ code: "custom", path: ["tools"], message: "selecione as ferramentas necessárias ao agente" });
+  }
+  if (agent.channels[0] !== (["copilot", "support"].includes(agent.kind) ? "whatsapp" : "panel")) {
+    ctx.addIssue({ code: "custom", path: ["channels"], message: "canal incompatível com a função" });
   }
 });
 
@@ -126,6 +137,30 @@ export class AiAgentsService {
         join ai_agent_versions v on v.agent_id = a.id and v.version = a.current_version
         join ai_agent_brands b on a.id = b.agent_id and b.brand_id = ${brandId}
       where a.enabled and v.kind in ('copilot', 'support') and 'whatsapp' = any(v.channels) order by v.kind, v.name, a.id
+    `)).map((r) => ({ id: r.id, name: r.name, kind: r.kind, languages: r.languages })));
+  }
+
+  async configuration(user: SessionUser, agentId: string, brandId: string, kind: typeof agentKinds[number], language: typeof AI_LANGS[number]) {
+    if (!allowedBrand(user, brandId)) throw notFound("casa");
+    return this.db.withTenant(user.tenantId, async (tx) => {
+      const agent = await one(tx, sql`
+        select v.*, br.settings->>'timezone' as timezone
+        from ai_agents a join ai_agent_versions v on v.agent_id = a.id and v.version = a.current_version
+        join ai_agent_brands b on b.agent_id = a.id and b.brand_id = ${brandId}
+        join brands br on br.id = b.brand_id
+        where a.enabled and a.id = ${agentId} and v.kind = ${kind} and ${language} = any(v.languages)`);
+      if (!agent) throw notFound("agente");
+      return { version: Number(agent.version), instructions: redactPii(String(agent.instructions)), timezone: String(agent.timezone ?? "UTC") };
+    });
+  }
+
+  async panelChoices(user: SessionUser, brandId: string, kind: typeof agentKinds[number]) {
+    if (!allowedBrand(user, brandId)) throw notFound("casa");
+    return this.db.withTenant(user.tenantId, async (tx) => (await rows(tx, sql`
+      select a.id, v.name, v.kind, v.languages from ai_agents a
+      join ai_agent_versions v on v.agent_id = a.id and v.version = a.current_version
+      join ai_agent_brands b on a.id = b.agent_id and b.brand_id = ${brandId}
+      where a.enabled and v.kind = ${kind} and 'panel' = any(v.channels) order by v.name, a.id
     `)).map((r) => ({ id: r.id, name: r.name, kind: r.kind, languages: r.languages })));
   }
 
