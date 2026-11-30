@@ -155,6 +155,29 @@
 
 Sempre que encontrar algo fora da tarefa atual, registre em `docs/codex/BACKLOG.md` (no mesmo PR da tarefa). Não implemente sem uma tarefa.
 
+---
+
+# Rodada 3 — terminar o CRM (30/11/2026)
+
+## T10 — Configuração sem divergências (prioridade alta)
+
+`node scripts/check-env.mjs` aponta divergências entre o código, `infra/docker-compose.yml` e `.env.example` (ex.: `WHALES_CACHE_MS` lida e não repassada; `SUPPORT_*` repassadas e não lidas; `WALLET_VENDOR_TENANT_ID` sem exemplo).
+**Fazer:** zerar a lista. Para cada item decida: repassar no compose, documentar em `.env.example` (com comentário em português), remover do compose ou marcar como opcional no verificador. Não mude o valor padrão de nada. Depois **adicione `node scripts/check-env.mjs` como passo do CI**.
+**Pronto quando:** verificador sem nenhum item, CI verde com o passo novo, e o PR lista a decisão tomada para cada variável.
+
+## T11 — Painel de chargeback (prioridade média)
+
+Os eventos `chargeback` já entram (contrato v1) e já entram nas contas de dinheiro. Falta uma tela.
+**Fazer:** página `chargebacks` no painel (menu Dinheiro), nos 4 idiomas, com: total e quantidade no período por casa; taxa de chargeback sobre depósitos (por método/gateway e por origem: anúncio, influenciador, afiliado, orgânico); lista dos últimos com jogador, valor, motivo e link para a ficha; destaque para jogador com mais de um chargeback. Respeite RLS, escopo de casas do usuário e o papel (Atendente não vê valores se hoje já não vê).
+**Pronto quando:** testes de API (isolamento entre tenants e entre casas incluídos), i18n ok, CI verde, captura da tela no PR.
+
+## T12 — Extrato do influenciador por link (prioridade média)
+
+Hoje o extrato sai em PDF. Muitos influenciadores querem acompanhar sozinhos.
+**Fazer:** link somente leitura por influenciador, gerado e revogado pelo Admin na tela do influenciador. Token aleatório longo, guardado só com hash, com validade configurável (padrão 90 dias) e registro na auditoria a cada criação/revogação. A página pública mostra: período, jogadores trazidos (sem nome, sem telefone, sem e-mail; só código), depositantes, valor de comissão com status pendente → aprovado → pago, no idioma escolhido entre os 4. Sem dados de outros influenciadores, sem nada da casa além do nome.
+**Segurança:** rate limit na rota pública, `noindex`, cabeçalhos de cache privados, testes de token inválido/expirado/revogado e de vazamento entre tenants.
+**Pronto quando:** testes, i18n, CI verde, captura no PR.
+
 ## Depois das tarefas
 
 Ao terminar cada uma, atualize a seção "Estado" no fim deste arquivo com: tarefa · branch · link do PR · resumo de uma linha. Claude revisa e faz o merge.
@@ -171,3 +194,6 @@ Ao terminar cada uma, atualize a seção "Estado" no fim deste arquivo com: tare
 | T6 | codex/t6-player-vsl → main | [#6](https://github.com/marketialize-lang/crm-igaming/pull/6) | Barra contínua, busca sincronizada e retomada ou expansão por toque |
 | T7 | | | |
 | T8 | codex/t8-teste-2-dias → main | [#4](https://github.com/marketialize-lang/crm-igaming/pull/4) | Teste grátis padrão de 2 dias e lembretes a 24 h e 3 h da expiração |
+| T10 | | | |
+| T11 | | | |
+| T12 | | | |
