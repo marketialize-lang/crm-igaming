@@ -13,6 +13,10 @@ Formato: `- [ ] (gravidade) o que é · onde · por que importa · origem`
 - [ ] (decisão) `hreflang` com URL absoluta · `site/` · falta o domínio definitivo da página
 
 
+- [ ] (média) Corrigir o redirecionamento automático nas páginas de venda localizadas · `site/index.html` e `site/i18n/build.py` · a geração traduz a comparação com `pt-BR`, o que pode redirecionar uma página já localizada para um subdiretório inexistente quando o idioma do navegador difere · T7
+
+- [ ] (baixa) Adicionar um marco semântico de conteúdo principal à página de vendas · `site/index.html` e versões geradas · o Lighthouse sinaliza a ausência de um landmark `main` na base e na T7 · T7
+
 ## Feito
 
 - [x] Alinhadas as 33 divergências de configuração levantadas na T8. O CI agora roda `node scripts/check-env.mjs` · T10
