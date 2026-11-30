@@ -1,4 +1,10 @@
 <!--STYLE-->
+#ponto,#fin{opacity:0}
+.erow{display:grid;grid-template-columns:1fr 150px 170px;align-items:center;gap:20px;margin-top:20px;padding:20px 28px;border-radius:20px;background:#141414;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08);font-size:40px;font-weight:600;opacity:0}
+.erow small{display:block;font-size:26px;font-weight:500;color:var(--mut);margin-top:4px}.erow .tm{color:#5be3a6;font-variant-numeric:tabular-nums}.erow .hv{text-align:right;font-weight:800;font-variant-numeric:tabular-nums}
+.esum{display:flex;justify-content:space-between;margin-top:26px;font-size:34px;color:var(--mut);opacity:0}.esum b{display:block;color:#fff;font-size:52px;font-weight:800;margin-top:6px}
+.frow{position:relative;margin-top:24px;padding:24px 30px 34px;border-radius:20px;background:#141414;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08);display:flex;justify-content:space-between;font-size:40px;font-weight:600;opacity:0}
+.frow b{font-weight:800;font-variant-numeric:tabular-nums}.frow i{position:absolute;left:30px;bottom:14px;height:8px;width:var(--w);border-radius:8px;background:var(--sig);transform-origin:left}
 .dots{position:absolute;display:grid;grid-template-columns:repeat(16,44px);gap:16px}
 .dots i{width:44px;height:44px;border-radius:50%;background:var(--sig);opacity:0}
 .legend{position:absolute;display:flex;gap:34px;font-size:30px;font-weight:600;white-space:nowrap;opacity:0}
@@ -109,6 +115,20 @@
     </div>
     <div class="abs" id="langs" style="left:17500px;top:300px;opacity:0;white-space:nowrap"><div class="cap">{{LANGCAP}}</div><div style="margin-top:14px;font-size:64px;font-weight:800;letter-spacing:-.02em">PT · EN · 中文</div></div>
     <div class="abs" id="next" style="left:17500px;top:860px;opacity:0;white-space:nowrap"><div class="cap sig">{{PROX}}</div></div>
+    <div class="line" id="l8" style="left:18920px;top:70px;width:1800px;font-size:72px">{{L8}}</div>
+    <div class="card" id="ponto" style="left:18920px;top:210px;width:860px">
+      <div class="cap">{{PTCAP}}</div>
+      <div class="erow" id="e1"><span class="nm">{{E1N}}<small>{{E1R}}</small></span><span class="tm">09:02</span><span class="hv">8h 04</span></div>
+      <div class="erow" id="e2"><span class="nm">{{E2N}}<small>{{E2R}}</small></span><span class="tm">10:00</span><span class="hv">7h 58</span></div>
+      <div class="erow" id="e3"><span class="nm">{{E3N}}<small>{{E3R}}</small></span><span class="tm">13:57</span><span class="hv">8h 01</span></div>
+      <div class="esum" id="esum"><span>{{SAL}} <b data-m="9600"></b></span><span>{{COM}} <b data-m="1840"></b></span></div>
+    </div>
+    <div class="card" id="fin" style="left:19950px;top:210px;width:720px">
+      <div class="cap">{{FINCAP}}</div>
+      <div class="frow" id="f1"><span>{{F1}}</span><b data-m="-48200"></b><i style="--w:42%"></i></div>
+      <div class="frow" id="f2"><span>{{F2}}</span><b data-m="131500" data-plus></b><i style="--w:78%"></i></div>
+      <div class="frow" id="f3"><span>{{F3}}</span><b data-m="83300" data-plus></b><i style="--w:58%"></i></div>
+    </div>
 <!--SCRIPT-->
 /* Z0 · grupo de controle */
 camAt(960,520,1.05);
@@ -169,4 +189,14 @@ fadeIn('#langs',S(7,1)+(E(7,1)-S(7,1))*.5);
 tl.fromTo('#m2',{opacity:0,scale:.6},{opacity:1,scale:1,duration:.35,ease:'back.out(2)',immediateRender:false},S(7,2)+.2);
 tl.fromTo('#m3',{opacity:0,y:20},{opacity:1,y:0,duration:.4,immediateRender:false},S(7,2)+(E(7,2)-S(7,2))*.6);
 tl.fromTo('#next',{opacity:0,y:20},{opacity:1,y:0,duration:.5,immediateRender:false},TIMING.duration-1.6);
-breath(S(7,2),DUR,1.04);
+breath(S(7,2),P[8].start-.9,1.04);
+/* Z8 · equipe e financeiro */
+out(['#ph','#langs'],P[8].start-.4,.3);travel(P[8].start,19820,520,1);
+say('#l8',S(8,0)+.1);
+fly('#ponto',S(8,1)-.25,{x:-80,y:60,rotate:-1,scale:.96},.7);
+['#e1','#e2','#e3'].forEach((e,i)=>fly(e,S(8,1)+.25+i*.3,{x:-50,y:0,rotate:0,scale:1},.45));
+tl.fromTo('#ponto .hv',{opacity:0},{opacity:1,duration:.4,stagger:.15,immediateRender:false},S(8,1)+(E(8,1)-S(8,1))*.45);
+fly('#esum',S(8,1)+(E(8,1)-S(8,1))*.7,{x:0,y:30,rotate:0,scale:1},.5);
+fly('#fin',S(8,2)-.15,{x:80,y:60,rotate:1,scale:.96},.7);
+['#f1','#f2','#f3'].forEach((f,i)=>{const at=S(8,2)+.4+i*(E(8,2)-S(8,2))*.25;fly(f,at,{x:50,y:0,rotate:0,scale:1},.45);tl.fromTo(f+' i',{scaleX:0},{scaleX:1,duration:.7,ease:'power3.out',immediateRender:false},at+.2);});
+breath(S(8,2),DUR,1.04);

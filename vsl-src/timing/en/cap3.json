@@ -1,133 +1,153 @@
 {
- "duration": 89.31,
+ "duration": 109.74,
  "paragraphs": [
   {
    "start": 0.3,
    "sentences": [
     {
-     "text": "Now the part no GGR panel does.",
+     "text": "Now comes the part those other systems don't do.",
      "start": 0.3,
-     "end": 2.86
+     "end": 3.39
     },
     {
-     "text": "Every flow leaves part of the players out, drawn at random.",
-     "start": 3.16,
-     "end": 6.82
+     "text": "Each journey randomly sets aside a group of players who get nothing.",
+     "start": 3.77,
+     "end": 7.89
     },
     {
-     "text": "CAIYUAN compares who received it with who didn't and shows how much real profit the flow brought in.",
-     "start": 7.12,
-     "end": 13.41
+     "text": "CAIYUAN compares the two groups and shows how much extra real profit the journey brought.",
+     "start": 8.27,
+     "end": 14.04
     }
    ]
   },
   {
-   "start": 13.99,
+   "start": 14.7,
    "sentences": [
     {
-     "text": "It made money, you see the amount.",
-     "start": 13.99,
-     "end": 15.97
+     "text": "If it made money, you see the amount.",
+     "start": 14.7,
+     "end": 16.95
     },
     {
-     "text": "It lost money with statistical confidence, the flow pauses on its own.",
-     "start": 16.27,
-     "end": 20.94
+     "text": "If it lost money, with statistical confidence, the journey pauses on its own.",
+     "start": 17.33,
+     "end": 22.57
     },
     {
      "text": "And between two offers, the one that earns more starts getting more players.",
-     "start": 21.24,
-     "end": 25.71
+     "start": 22.95,
+     "end": 27.64
     }
    ]
   },
   {
-   "start": 26.29,
+   "start": 28.3,
    "sentences": [
     {
-     "text": "On top of that, the profit engines run.",
-     "start": 26.29,
-     "end": 28.78
+     "text": "On top of that run the profit engines.",
+     "start": 28.3,
+     "end": 30.87
     },
     {
-     "text": "The wasted bonus detector finds the groups where the bonus changes nothing and cuts it there.",
-     "start": 29.08,
-     "end": 34.86
+     "text": "The wasted bonus detector finds the groups where the bonus changes nothing, and cuts it there.",
+     "start": 31.25,
+     "end": 37.19
     }
    ]
   },
   {
-   "start": 35.44,
+   "start": 37.85,
    "sentences": [
     {
      "text": "When free spins cost less than a cash bonus, it sends the order for your platform to grant them.",
-     "start": 35.44,
-     "end": 41.44
+     "start": 37.85,
+     "end": 43.99
     }
    ]
   },
   {
-   "start": 42.02,
+   "start": 44.65,
    "sentences": [
     {
      "text": "The withdrawal radar forecasts withdrawals for each payment channel and warns you before the balance runs out.",
-     "start": 42.02,
-     "end": 48.67
+     "start": 44.65,
+     "end": 51.61
     },
     {
-     "text": "It only warns: no withdrawal is ever held.",
-     "start": 48.97,
-     "end": 52.16
+     "text": "It only warns, no withdrawal is ever held.",
+     "start": 51.99,
+     "end": 55.18
     }
    ]
   },
   {
-   "start": 52.74,
+   "start": 55.84,
    "sentences": [
     {
-     "text": "Profit per game shows that the game that bills the most isn't always the one that leaves the most money.",
-     "start": 52.74,
-     "end": 58.96
+     "text": "Profit by game shows that the game with the highest revenue isn't always the one that leaves the most money.",
+     "start": 55.84,
+     "end": 62.43
     },
     {
-     "text": "And if you use CAIYUAN's original games, with no royalty, recommendations prefer them in a tie, never with a lower RTP.",
-     "start": 59.26,
-     "end": 67.89
+     "text": "And with CAIYUAN's original games, with no royalty, the recommendation prefers them in a tie, never with a lower RTP.",
+     "start": 62.81,
+     "end": 71.34
     }
    ]
   },
   {
-   "start": 68.47,
+   "start": 72.0,
    "sentences": [
     {
-     "text": "All of this becomes a money queue: actions sorted by value, each one saying how much it should earn.",
-     "start": 68.47,
-     "end": 74.76
+     "text": "All of this becomes a money queue, with actions ranked by value and how much each one should bring.",
+     "start": 72.0,
+     "end": 78.28
     },
     {
      "text": "You approve with one click.",
-     "start": 75.06,
-     "end": 76.58
+     "start": 78.66,
+     "end": 80.27
     }
    ]
   },
   {
-   "start": 77.16,
+   "start": 80.93,
    "sentences": [
     {
      "text": "Or from your phone.",
-     "start": 77.16,
-     "end": 78.24
+     "start": 80.93,
+     "end": 82.06
     },
     {
-     "text": "Every day the report reaches your Telegram or WhatsApp, in Portuguese, English or Chinese, with the best actions.",
-     "start": 78.54,
-     "end": 86.11
+     "text": "Every day the report arrives on your Telegram or WhatsApp, in Portuguese, English or Chinese.",
+     "start": 82.44,
+     "end": 88.86
     },
     {
      "text": "You reply with a code and it's approved.",
-     "start": 86.41,
-     "end": 88.73
+     "start": 89.24,
+     "end": 91.64
+    }
+   ]
+  },
+  {
+   "start": 92.3,
+   "sentences": [
+    {
+     "text": "And your whole operation lives in the same place.",
+     "start": 92.3,
+     "end": 95.52
+    },
+    {
+     "text": "Each employee clocks in on the dashboard, and their hours, salary and commission are calculated for you.",
+     "start": 95.9,
+     "end": 102.79
+    },
+    {
+     "text": "Finance closes the month with bills to pay, cash flow and the result of each house.",
+     "start": 103.17,
+     "end": 109.08
     }
    ]
   }

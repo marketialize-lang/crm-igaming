@@ -1,133 +1,153 @@
 {
- "duration": 81.842,
+ "duration": 99.868,
  "paragraphs": [
   {
    "start": 0.3,
    "sentences": [
     {
-     "text": "Agora a parte que nenhum painel de GGR faz.",
+     "text": "Agora vem a parte que esses outros sistemas não fazem.",
      "start": 0.3,
-     "end": 2.894
+     "end": 3.283
     },
     {
-     "text": "Cada régua deixa uma parte dos jogadores de fora, sorteada.",
-     "start": 3.194,
-     "end": 6.377
+     "text": "Cada régua separa, por sorteio, uma parte dos jogadores que não recebe nada.",
+     "start": 3.663,
+     "end": 8.333
     },
     {
-     "text": "O CAIYUAN compara quem recebeu com quem não recebeu e mostra quanto lucro real a régua trouxe a mais.",
-     "start": 6.677,
-     "end": 11.666
+     "text": "O CAIYUAN compara os dois grupos e mostra quanto lucro real a régua trouxe a mais.",
+     "start": 8.713,
+     "end": 13.202
     }
    ]
   },
   {
-   "start": 12.246,
+   "start": 13.862,
    "sentences": [
     {
      "text": "Deu lucro, você vê o valor.",
-     "start": 12.246,
-     "end": 14.331
+     "start": 13.862,
+     "end": 15.938
     },
     {
-     "text": "Deu prejuízo com segurança estatística, a régua pausa sozinha.",
-     "start": 14.631,
-     "end": 18.412
+     "text": "Deu prejuízo, com segurança estatística, a régua pausa sozinha.",
+     "start": 16.318,
+     "end": 20.508
     },
     {
      "text": "E entre duas ofertas, a que rende mais passa a receber mais jogadores.",
-     "start": 18.712,
-     "end": 23.242
+     "start": 20.888,
+     "end": 25.478
     }
    ]
   },
   {
-   "start": 23.822,
+   "start": 26.138,
    "sentences": [
     {
      "text": "Em cima disso rodam os motores de lucro.",
-     "start": 23.822,
-     "end": 26.077
+     "start": 26.138,
+     "end": 28.472
     },
     {
-     "text": "O detector de bônus desperdiçado acha os grupos em que o bônus não muda nada e corta ali.",
-     "start": 26.377,
-     "end": 31.784
+     "text": "O detector de bônus desperdiçado acha os grupos em que o bônus não muda nada, e corta ali.",
+     "start": 28.852,
+     "end": 34.44
     }
    ]
   },
   {
-   "start": 32.364,
+   "start": 35.1,
    "sentences": [
     {
      "text": "Quando rodadas grátis saem mais baratas que bônus em dinheiro, ele manda a ordem para a sua plataforma conceder.",
-     "start": 32.364,
-     "end": 38.86
+     "start": 35.1,
+     "end": 41.545
     }
    ]
   },
   {
-   "start": 39.44,
+   "start": 42.205,
    "sentences": [
     {
      "text": "O radar de saque prevê os saques de cada canal de pagamento e avisa antes de o saldo acabar.",
-     "start": 39.44,
-     "end": 44.698
+     "start": 42.205,
+     "end": 47.533
     },
     {
-     "text": "Ele só avisa: nenhum saque é segurado.",
-     "start": 44.998,
-     "end": 47.742
+     "text": "Ele só avisa, nenhum saque é segurado.",
+     "start": 47.913,
+     "end": 50.597
     }
    ]
   },
   {
-   "start": 48.322,
+   "start": 51.257,
    "sentences": [
     {
      "text": "O lucro por jogo mostra que o jogo que mais fatura nem sempre é o que mais deixa dinheiro.",
-     "start": 48.322,
-     "end": 53.031
+     "start": 51.257,
+     "end": 55.946
     },
     {
-     "text": "E se você usar os jogos originais do CAIYUAN, sem royalty, a recomendação dá preferência a eles no empate, nunca com RTP menor.",
-     "start": 53.331,
-     "end": 62.63
+     "text": "E com os jogos originais do CAIYUAN, sem royalty, a recomendação dá preferência a eles no empate, nunca com RTP menor.",
+     "start": 56.326,
+     "end": 64.957
     }
    ]
   },
   {
-   "start": 63.21,
+   "start": 65.617,
    "sentences": [
     {
-     "text": "Tudo isso vira uma fila de dinheiro: as ações em ordem de valor, cada uma dizendo quanto deve render.",
-     "start": 63.21,
-     "end": 68.807
+     "text": "Tudo isso vira uma fila de dinheiro, com as ações em ordem de valor e quanto cada uma deve render.",
+     "start": 65.617,
+     "end": 71.593
     },
     {
      "text": "Você aprova com um clique.",
-     "start": 69.107,
-     "end": 70.484
+     "start": 71.973,
+     "end": 73.4
     }
    ]
   },
   {
-   "start": 71.064,
+   "start": 74.06,
    "sentences": [
     {
      "text": "Ou pelo celular.",
-     "start": 71.064,
-     "end": 72.181
+     "start": 74.06,
+     "end": 75.187
     },
     {
-     "text": "Todo dia chega o relatório no seu Telegram ou WhatsApp, em português, inglês ou chinês, com as melhores ações.",
-     "start": 72.481,
-     "end": 78.887
+     "text": "Todo dia o relatório chega no seu Telegram ou WhatsApp, em português, inglês ou chinês.",
+     "start": 75.567,
+     "end": 80.666
     },
     {
      "text": "Você responde um código e está aprovado.",
-     "start": 79.187,
-     "end": 81.262
+     "start": 81.046,
+     "end": 83.081
+    }
+   ]
+  },
+  {
+   "start": 83.741,
+   "sentences": [
+    {
+     "text": "E a operação inteira fica no mesmo lugar.",
+     "start": 83.741,
+     "end": 86.175
+    },
+    {
+     "text": "Cada funcionário bate o ponto no painel, e as horas, o salário e a comissão de cada um saem calculados.",
+     "start": 86.555,
+     "end": 93.17
+    },
+    {
+     "text": "O financeiro fecha o mês com contas a pagar, fluxo de caixa e o resultado de cada casa.",
+     "start": 93.55,
+     "end": 99.208
     }
    ]
   }

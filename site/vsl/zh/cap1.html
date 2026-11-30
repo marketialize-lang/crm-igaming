@@ -7,6 +7,12 @@
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@500;700;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/engine.css">
 <style>
+#hc,#hx,#crm{opacity:0}
+.hb{padding:38px 44px;text-align:left}.hb .sm{font-size:24px;margin-top:6px}
+.hbn{font-size:120px;font-weight:800;letter-spacing:-.05em;font-variant-numeric:tabular-nums;line-height:1.05;margin-top:12px}
+#mig{opacity:0;overflow:hidden;border-radius:16px}#mig i{position:absolute;top:0;bottom:0;width:60px;border-radius:16px;background:var(--sig)}
+.crow{display:flex;justify-content:space-between;align-items:center;gap:40px;margin-top:26px;padding:26px 34px;border-radius:22px;background:#141414;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08);font-size:50px;font-weight:600;letter-spacing:-.02em;opacity:0}
+.crow b{font-size:60px;font-weight:800}.crow .ok{color:#5be3a6}.crow .qm{color:var(--sig);display:inline-block}
 .bar{position:absolute;width:150px;border-radius:22px;background:linear-gradient(180deg,#2a2a2a,#151515);box-shadow:inset 0 0 0 1px rgba(255,255,255,.1);overflow:hidden}
 .bar b{position:absolute;left:0;right:0;bottom:0;height:100%;background:linear-gradient(180deg,#fff,#cfcfcf);border-radius:22px}
 .lane{position:absolute;left:0;width:1500px;height:150px;border-radius:30px;background:#121212;box-shadow:inset 0 0 0 1px rgba(255,255,255,.1)}
@@ -46,6 +52,16 @@
     </div>
     <div class="line" id="l5" style="left:4560px;top:820px;width:1700px;font-size:64px">砍掉赚钱的,<span class="hl"><i></i>继续为亏钱的买单。</span></div>
     <div class="abs" id="next" style="left:4560px;top:160px;opacity:0"><div class="cap sig">下一章 · CAIYUAN 能做什么</div></div>
+    <div class="line" id="l6" style="left:6720px;top:150px;width:1780px;font-size:70px">算清利润的对手，<span class="hl"><i></i>能出更高的流量价</span></div>
+    <div class="card hb" id="hc" style="left:6720px;top:420px;width:620px"><div class="cap">你的平台</div><div class="hbn" id="hcn">100</div><div class="cap sm">优质会员</div></div>
+    <div class="abs" id="mig" style="left:7360px;top:560px;width:520px;height:16px"></div>
+    <div class="card hb" id="hx" style="left:7880px;top:420px;width:620px"><div class="cap sig">算清利润的对手</div><div class="hbn" id="hxn">100</div><div class="cap sm">优质会员</div></div>
+    <div class="card" id="crm" style="left:6900px;top:250px;width:1420px">
+      <div class="cap">普通 CRM</div>
+      <div class="crow" id="k1"><span>统计充值</span><b class="ok">✓</b></div>
+      <div class="crow" id="k2"><span>群发消息</span><b class="ok">✓</b></div>
+      <div class="crow" id="k3"><span>每个动作的真实利润</span><b class="qm" id="kq">?</b></div>
+    </div>
   </div>
   <div id="chap"><b>01</b>你的钱去哪儿了</div>
   <div id="exmark">示例数据</div>
@@ -54,7 +70,7 @@
 </div>
 <audio id="vo" src="cap1.mp3" preload="auto"></audio>
 <script src="../assets/gsap.min.js"></script>
-<script>const TIMING={"duration": 43.94, "paragraphs": [{"start": 0.3, "sentences": [{"text": "每个博彩平台的老板,第一眼看的都是同一个数字:GGR。", "start": 0.3, "end": 4.34}, {"text": "可这个数字在骗你。", "start": 4.64, "end": 6.23}]}, {"start": 6.81, "sentences": [{"text": "假设一个平台,这个月 GGR 一百万。", "start": 6.81, "end": 9.09}, {"text": "钱到你口袋之前,先要付每家游戏厂商的分成。", "start": 9.39, "end": 13.24}, {"text": "再扣当地的税。", "start": 13.54, "end": 14.91}, {"text": "再扣每种支付方式的通道费,充值要扣,提现也要扣。", "start": 15.21, "end": 19.45}]}, {"start": 20.03, "sentences": [{"text": "再扣彩金,而且其中一部分,发给了本来就会充值的会员。", "start": 20.03, "end": 24.49}, {"text": "再扣代理和主播的佣金,连那些一去不回的首充也要付。", "start": 24.79, "end": 29.12}]}, {"start": 29.7, "sentences": [{"text": "在这个例子里,一百万最后只剩四十四万五千。", "start": 29.7, "end": 33.29}, {"text": "而 GGR 面板不会告诉你,剩下的钱丢在了哪个会员、哪个国家、哪款游戏上。", "start": 33.59, "end": 38.64}]}, {"start": 39.22, "sentences": [{"text": "所以很多平台砍掉了赚钱的,却还在为亏钱的买单。", "start": 39.22, "end": 43.36}]}]},SUB=[["每个博彩平台的老板,第一眼看的都是同一个数字:GGR。", "可这个数字在骗你。"], ["假设一个平台,这个月 GGR 一百万。", "钱到你口袋之前,先要付每家游戏厂商的分成。", "再扣当地的税。", "再扣每种支付方式的通道费,充值要扣,提现也要扣。"], ["再扣彩金,而且其中一部分,发给了本来就会充值的会员。", "再扣代理和主播的佣金,连那些一去不回的首充也要付。"], ["在这个例子里,一百万最后只剩四十四万五千。", "而 GGR 面板不会告诉你,剩下的钱丢在了哪个会员、哪个国家、哪款游戏上。"], ["所以很多平台砍掉了赚钱的,却还在为亏钱的买单。"]],LOC='zh-CN',CUR='$';</script>
+<script>const TIMING={"duration": 69.58, "paragraphs": [{"start": 0.3, "sentences": [{"text": "每个平台老板打开后台，第一眼看的都是 GGR。", "start": 0.3, "end": 3.75}, {"text": "而恰恰是这个数字，把你的钱流向哪里藏了起来。", "start": 4.13, "end": 7.92}]}, {"start": 8.58, "sentences": [{"text": "假设一个平台这个月做了一百万 GGR。", "start": 8.58, "end": 11.22}, {"text": "首先，要付给每个游戏厂商分成。", "start": 11.6, "end": 14.47}, {"text": "然后，要交所在国家的税。", "start": 14.85, "end": 17.05}, {"text": "接着，每种支付方式都要收手续费，充值收，提现也收。", "start": 17.43, "end": 21.77}]}, {"start": 22.43, "sentences": [{"text": "再扣掉彩金，而且很大一部分给了本来就会充值的人。", "start": 22.43, "end": 26.78}, {"text": "再扣掉代理和主播的佣金，连那些再也没回来的首充也要付。", "start": 27.16, "end": 32.04}]}, {"start": 32.7, "sentences": [{"text": "在这个例子里，一百万最后只剩四十四万五千。", "start": 32.7, "end": 36.36}, {"text": "而你的后台不会告诉你，剩下的钱丢在了哪个会员、哪个国家、哪款游戏上。", "start": 36.74, "end": 42.14}]}, {"start": 42.8, "sentences": [{"text": "看不到这些，平台就会砍掉赚钱的，继续为亏钱的买单，而且每个月重复同样的错误。", "start": 42.8, "end": 49.28}]}, {"start": 49.94, "sentences": [{"text": "这个错误每个月都在变贵，因为已经能算清每个会员利润的竞争对手，可以为同样的流量出更高的价，把你最好的会员抢走。", "start": 49.94, "end": 59.26}, {"text": "市面上已经有别的博彩 CRM。", "start": 59.64, "end": 61.75}, {"text": "它们会统计充值、会群发消息，但不会告诉你，每个动作到底给你留下了多少真实利润。", "start": 62.13, "end": 68.92}]}]},SUB=[["每个平台老板打开后台，第一眼看的都是 GGR。", "而恰恰是这个数字，把你的钱流向哪里藏了起来。"], ["假设一个平台这个月做了一百万 GGR。", "首先，要付给每个游戏厂商分成。", "然后，要交所在国家的税。", "接着，每种支付方式都要收手续费，充值收，提现也收。"], ["再扣掉彩金，而且很大一部分给了本来就会充值的人。", "再扣掉代理和主播的佣金，连那些再也没回来的首充也要付。"], ["在这个例子里，一百万最后只剩四十四万五千。", "而你的后台不会告诉你，剩下的钱丢在了哪个会员、哪个国家、哪款游戏上。"], ["看不到这些，平台就会砍掉赚钱的，继续为亏钱的买单，而且每个月重复同样的错误。"], ["这个错误每个月都在变贵，因为已经能算清每个会员利润的竞争对手，可以为同样的流量出更高的价，把你最好的会员抢走。", "市面上已经有别的博彩 CRM。", "它们会统计充值、会群发消息，但不会告诉你，每个动作到底给你留下了多少真实利润。"]],LOC='zh-CN',CUR='$';</script>
 <script src="../assets/engine.js"></script>
 <script>
 /* A · o GGR */
@@ -97,7 +113,19 @@ tl.to('#flowOk',{opacity:.12,duration:.3},S(4,0)+1.85);tl.to('#laneOk',{x:-30,ro
 tl.to('#laneBad',{boxShadow:'inset 0 0 0 3px #ff4d3d, 0 0 80px -20px #ff4d3d',duration:.5},S(4,0)+3.2);
 say('#l5',S(4,0)+.3);
 tl.fromTo('#next',{opacity:0,y:20},{opacity:1,y:0,duration:.5,immediateRender:false},TIMING.duration-1.4);
-breath(P[4].start+1.2,DUR,1.04);
+breath(P[4].start+1.2,P[5].start-.9,1.04);
+/* E · o erro fica mais caro + outros CRMs */
+unsay('#l5',P[5].start-.4);into(P[5].start,6620,540,1.3);settle(P[5].start,7660,540,1);
+say('#l6',S(5,0)+.15);fly('#hc',S(5,0)+.5,{x:-120,y:0,rotate:0,scale:.95},.7);fly('#hx',S(5,0)+.8,{x:120,y:0,rotate:0,scale:.95},.7);
+(()=>{const f=$('#mig');for(let i=0;i<6;i++){const d=document.createElement('i');d.style.left=(i*17)+'%';f.appendChild(d);}})();
+fadeIn('#mig',S(5,0)+1.4,.3);tl.fromTo('#mig i',{xPercent:0},{xPercent:520,duration:1.1,ease:'none',repeat:6,immediateRender:false},S(5,0)+1.4);
+count('#hcn',100,62,S(5,0)+1.6,Math.max(1.5,E(5,0)-S(5,0)-2),v=>Math.round(v));count('#hxn',100,138,S(5,0)+1.6,Math.max(1.5,E(5,0)-S(5,0)-2),v=>Math.round(v));
+unsay('#l6',S(5,1)-.35);out(['#hc','#hx','#mig'],S(5,1)-.35,.3);
+fly('#crm',S(5,1)+.05,{x:0,y:80,rotate:-1,scale:.96},.7);
+['#k1','#k2'].forEach((k,i)=>fly(k,S(5,1)+.6+i*.35,{x:-60,y:0,rotate:0,scale:1},.45));
+fly('#k3',S(5,2)+(E(5,2)-S(5,2))*.45,{x:-60,y:0,rotate:0,scale:1},.45);
+tl.fromTo('#kq',{scale:1},{scale:1.35,duration:.3,yoyo:true,repeat:3,ease:'power2.inOut',immediateRender:false},S(5,2)+(E(5,2)-S(5,2))*.45+.5);
+breath(S(5,1)+.8,DUR,1.04);
 
 finish();
 </script>

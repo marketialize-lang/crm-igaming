@@ -1,93 +1,93 @@
 {
- "duration": 63.247,
+ "duration": 67.64,
  "paragraphs": [
   {
    "start": 0.3,
    "sentences": [
     {
-     "text": "CAIYUAN es tuyo.",
+     "text": "Y CAIYUAN es tuyo.",
      "start": 0.3,
-     "end": 1.667
+     "end": 2.146
     },
     {
-     "text": "Recibes el código fuente con licencia vitalicia, sin mensualidad, y lo instalas en tu propio servidor.",
-     "start": 1.967,
-     "end": 8.941
+     "text": "Recibes el código fuente con licencia vitalicia, sin mensualidad, y lo instalas en tu servidor.",
+     "start": 2.526,
+     "end": 9.35
     },
     {
      "text": "Los datos de tus jugadores se quedan contigo y no pasan por el servidor de nadie.",
-     "start": 9.241,
-     "end": 14.18
+     "start": 9.73,
+     "end": 14.809
     }
    ]
   },
   {
-   "start": 14.76,
+   "start": 15.469,
    "sentences": [
     {
-     "text": "La instalación lleva unos treinta minutos en un servidor simple.",
-     "start": 14.76,
-     "end": 18.812
+     "text": "La instalación toma unos treinta minutos en un servidor sencillo.",
+     "start": 15.469,
+     "end": 19.764
     },
     {
      "text": "La plataforma de la casa envía los eventos usando el contrato y los ejemplos que ya vienen listos.",
-     "start": 19.112,
-     "end": 24.94
+     "start": 20.144,
+     "end": 26.066
     },
     {
-     "text": "Varias casas caben en un solo panel, cada una aislada, con su moneda, huso horario e idioma.",
-     "start": 25.24,
-     "end": 31.645
+     "text": "Varias casas caben en un solo panel, cada una aislada, con su moneda, zona horaria e idioma.",
+     "start": 26.446,
+     "end": 32.661
     }
    ]
   },
   {
-   "start": 32.225,
+   "start": 33.321,
    "sentences": [
     {
      "text": "El panel funciona en portugués, inglés, chino y español.",
-     "start": 32.225,
-     "end": 36.286
+     "start": 33.321,
+     "end": 37.183
     },
     {
      "text": "Cada función tiene video tutorial en los cuatro idiomas.",
-     "start": 36.586,
-     "end": 40.358
+     "start": 37.563,
+     "end": 41.524
     },
     {
      "text": "Y el soporte es conmigo, directo, por WhatsApp y Telegram.",
-     "start": 40.658,
-     "end": 44.14
+     "start": 41.904,
+     "end": 45.545
     }
    ]
   },
   {
-   "start": 44.72,
+   "start": 46.205,
    "sentences": [
     {
-     "text": "Para empezar, lo pruebas durante siete días.",
-     "start": 44.72,
-     "end": 47.902
+     "text": "Para empezar, lo pruebas durante dos días.",
+     "start": 46.205,
+     "end": 49.189
     },
     {
      "text": "Con treinta días de datos de tu casa, te entrego un diagnóstico de dónde se está escapando el dinero.",
-     "start": 48.202,
-     "end": 54.414
+     "start": 49.569,
+     "end": 55.733
     }
    ]
   },
   {
-   "start": 54.994,
+   "start": 56.393,
    "sentences": [
     {
-     "text": "Haz clic en el botón debajo del video y habla conmigo.",
-     "start": 54.994,
-     "end": 58.845
+     "text": "Cada mes sin ver esto es dinero que no vuelve.",
+     "start": 56.393,
+     "end": 59.187
     },
     {
-     "text": "Vamos a descubrir cuánto deja tu casa sobre la mesa.",
-     "start": 59.145,
-     "end": 62.667
+     "text": "Haz clic en el botón debajo del video, habla conmigo, y vamos a descubrir cuánto deja tu casa sobre la mesa.",
+     "start": 59.567,
+     "end": 66.98
     }
    ]
   }

@@ -1,83 +1,103 @@
 {
- "duration": 51.63,
+ "duration": 80.41,
  "paragraphs": [
   {
    "start": 0.3,
    "sentences": [
     {
-     "text": "Every betting house owner looks at the same number first: GGR.",
+     "text": "Every betting house owner opens the dashboard and looks at GGR first.",
      "start": 0.3,
-     "end": 4.54
+     "end": 5.44
     },
     {
-     "text": "And that number lies to you.",
-     "start": 4.84,
-     "end": 6.41
+     "text": "And that is exactly the number that hides where your money is going.",
+     "start": 5.82,
+     "end": 9.63
     }
    ]
   },
   {
-   "start": 6.99,
+   "start": 10.29,
    "sentences": [
     {
-     "text": "Take a house with one million in GGR for the month.",
-     "start": 6.99,
-     "end": 10.35
+     "text": "Take a house that made one million in GGR this month.",
+     "start": 10.29,
+     "end": 14.06
     },
     {
-     "text": "Before it reaches your pocket, out goes the royalty for every game provider.",
-     "start": 10.65,
-     "end": 15.25
+     "text": "First, the royalty for each game provider comes out.",
+     "start": 14.44,
+     "end": 17.58
     },
     {
-     "text": "Out goes the country's tax.",
-     "start": 15.55,
-     "end": 17.21
+     "text": "Then the country's tax comes out.",
+     "start": 17.96,
+     "end": 19.76
     },
     {
-     "text": "Out goes the fee for every payment method, on deposits and withdrawals.",
-     "start": 17.51,
-     "end": 22.16
+     "text": "Then the fee for each payment method, on deposits and on withdrawals.",
+     "start": 20.14,
+     "end": 24.51
     }
    ]
   },
   {
-   "start": 22.74,
+   "start": 25.17,
    "sentences": [
     {
-     "text": "Out goes the bonus, and part of it went to players who would have deposited anyway.",
-     "start": 22.74,
-     "end": 27.75
+     "text": "The bonus comes out, and a big part of it goes to players who would have deposited anyway.",
+     "start": 25.17,
+     "end": 30.45
     },
     {
-     "text": "Out goes the affiliate and influencer commission, even for depositors who never came back.",
-     "start": 28.05,
-     "end": 33.69
+     "text": "The affiliate and influencer commission comes out, even for depositors who never came back.",
+     "start": 30.83,
+     "end": 36.66
     }
    ]
   },
   {
-   "start": 34.27,
+   "start": 37.32,
    "sentences": [
     {
      "text": "In this example, out of one million, four hundred forty-five thousand are left.",
-     "start": 34.27,
-     "end": 39.35
+     "start": 37.32,
+     "end": 42.65
     },
     {
-     "text": "And the GGR panel doesn't show which player, which country and which game the rest went to.",
-     "start": 39.65,
-     "end": 45.44
+     "text": "And your dashboard doesn't show which player, which country and which game the rest went to.",
+     "start": 43.03,
+     "end": 48.11
     }
    ]
   },
   {
-   "start": 46.02,
+   "start": 48.77,
    "sentences": [
     {
-     "text": "That's why so many houses cut what makes money and keep paying for what loses it.",
-     "start": 46.02,
-     "end": 51.05
+     "text": "Without seeing this, a house cuts what makes money, keeps paying for what loses money, and repeats the same mistake every month.",
+     "start": 48.77,
+     "end": 57.36
+    }
+   ]
+  },
+  {
+   "start": 58.02,
+   "sentences": [
+    {
+     "text": "And that mistake gets more expensive every month, because the competitor that already measures the profit of each player can pay more for the same traffic and takes your best players.",
+     "start": 58.02,
+     "end": 69.5
+    },
+    {
+     "text": "There are other betting CRMs out there.",
+     "start": 69.88,
+     "end": 72.24
+    },
+    {
+     "text": "They count deposits and send messages, but they don't show how much real profit each action left in your pocket.",
+     "start": 72.62,
+     "end": 79.75
     }
    ]
   }

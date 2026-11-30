@@ -7,6 +7,12 @@
 
 <link rel="stylesheet" href="../assets/engine.css">
 <style>
+#hc,#hx,#crm{opacity:0}
+.hb{padding:38px 44px;text-align:left}.hb .sm{font-size:24px;margin-top:6px}
+.hbn{font-size:120px;font-weight:800;letter-spacing:-.05em;font-variant-numeric:tabular-nums;line-height:1.05;margin-top:12px}
+#mig{opacity:0;overflow:hidden;border-radius:16px}#mig i{position:absolute;top:0;bottom:0;width:60px;border-radius:16px;background:var(--sig)}
+.crow{display:flex;justify-content:space-between;align-items:center;gap:40px;margin-top:26px;padding:26px 34px;border-radius:22px;background:#141414;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08);font-size:50px;font-weight:600;letter-spacing:-.02em;opacity:0}
+.crow b{font-size:60px;font-weight:800}.crow .ok{color:#5be3a6}.crow .qm{color:var(--sig);display:inline-block}
 .bar{position:absolute;width:150px;border-radius:22px;background:linear-gradient(180deg,#2a2a2a,#151515);box-shadow:inset 0 0 0 1px rgba(255,255,255,.1);overflow:hidden}
 .bar b{position:absolute;left:0;right:0;bottom:0;height:100%;background:linear-gradient(180deg,#fff,#cfcfcf);border-radius:22px}
 .lane{position:absolute;left:0;width:1500px;height:150px;border-radius:30px;background:#121212;box-shadow:inset 0 0 0 1px rgba(255,255,255,.1)}
@@ -46,6 +52,16 @@
     </div>
     <div class="line" id="l5" style="left:4560px;top:820px;width:1700px;font-size:64px">Corta o lucro. <span class="hl"><i></i>Paga o prejuízo.</span></div>
     <div class="abs" id="next" style="left:4560px;top:160px;opacity:0"><div class="cap sig">A seguir · O que o CAIYUAN faz</div></div>
+    <div class="line" id="l6" style="left:6720px;top:150px;width:1780px;font-size:70px">Quem mede lucro <span class="hl"><i></i>paga mais pelo seu tráfego</span></div>
+    <div class="card hb" id="hc" style="left:6720px;top:420px;width:620px"><div class="cap">Sua casa</div><div class="hbn" id="hcn">100</div><div class="cap sm">melhores jogadores</div></div>
+    <div class="abs" id="mig" style="left:7360px;top:560px;width:520px;height:16px"></div>
+    <div class="card hb" id="hx" style="left:7880px;top:420px;width:620px"><div class="cap sig">Concorrente que mede lucro</div><div class="hbn" id="hxn">100</div><div class="cap sm">melhores jogadores</div></div>
+    <div class="card" id="crm" style="left:6900px;top:250px;width:1420px">
+      <div class="cap">Um CRM comum</div>
+      <div class="crow" id="k1"><span>Conta depósitos</span><b class="ok">✓</b></div>
+      <div class="crow" id="k2"><span>Dispara mensagens</span><b class="ok">✓</b></div>
+      <div class="crow" id="k3"><span>Lucro real de cada ação</span><b class="qm" id="kq">?</b></div>
+    </div>
   </div>
   <div id="chap"><b>01</b>Para onde vai o seu dinheiro</div>
   <div id="exmark">Valores de exemplo</div>
@@ -54,7 +70,7 @@
 </div>
 <audio id="vo" src="cap1.mp3" preload="auto"></audio>
 <script src="../assets/gsap.min.js"></script>
-<script>const TIMING={"duration": 45.099, "paragraphs": [{"start": 0.3, "sentences": [{"text": "Todo dono de casa de apostas olha o mesmo número primeiro: o GGR.", "start": 0.3, "end": 4.57}, {"text": "E esse número mente para você.", "start": 4.87, "end": 6.556}]}, {"start": 7.136, "sentences": [{"text": "Pega uma casa com um milhão de GGR no mês.", "start": 7.136, "end": 9.262}, {"text": "Antes de chegar no seu bolso, sai o royalty de cada provedor de jogo.", "start": 9.562, "end": 13.712}, {"text": "Sai o imposto do país.", "start": 14.012, "end": 15.499}, {"text": "Sai a taxa de cada método de pagamento, no depósito e no saque.", "start": 15.799, "end": 19.66}]}, {"start": 20.24, "sentences": [{"text": "Sai o bônus, e uma parte dele foi para quem ia depositar de qualquer jeito.", "start": 20.24, "end": 24.311}, {"text": "Sai a comissão de afiliado e de blogueiro, inclusive de depositante que nunca voltou.", "start": 24.611, "end": 29.49}]}, {"start": 30.07, "sentences": [{"text": "Nesse exemplo, de um milhão sobram quatrocentos e quarenta e cinco mil.", "start": 30.07, "end": 34.27}, {"text": "E o painel de GGR não mostra em qual jogador, em qual país e em qual jogo o resto ficou.", "start": 34.57, "end": 40.197}]}, {"start": 40.777, "sentences": [{"text": "Por isso tanta casa corta o que dá lucro e continua pagando o que dá prejuízo.", "start": 40.777, "end": 44.519}]}]},SUB=[["Todo dono de casa de apostas olha o mesmo número primeiro: o GGR.", "E esse número mente para você."], ["Pega uma casa com um milhão de GGR no mês.", "Antes de chegar no seu bolso, sai o royalty de cada provedor de jogo.", "Sai o imposto do país.", "Sai a taxa de cada método de pagamento, no depósito e no saque."], ["Sai o bônus, e uma parte dele foi para quem ia depositar de qualquer jeito.", "Sai a comissão de afiliado e de blogueiro, inclusive de depositante que nunca voltou."], ["Nesse exemplo, de um milhão sobram quatrocentos e quarenta e cinco mil.", "E o painel de GGR não mostra em qual jogador, em qual país e em qual jogo o resto ficou."], ["Por isso tanta casa corta o que dá lucro e continua pagando o que dá prejuízo."]],LOC='pt-BR',CUR='R$ ';</script>
+<script>const TIMING={"duration": 73.739, "paragraphs": [{"start": 0.3, "sentences": [{"text": "Todo dono de casa de apostas abre o painel e olha primeiro o GGR.", "start": 0.3, "end": 4.5}, {"text": "E é justamente esse número que esconde para onde o seu dinheiro está indo.", "start": 4.88, "end": 8.572}]}, {"start": 9.232, "sentences": [{"text": "Pega uma casa que fez um milhão de GGR no mês.", "start": 9.232, "end": 11.816}, {"text": "Primeiro sai o royalty de cada provedor de jogo.", "start": 12.196, "end": 14.84}, {"text": "Depois sai o imposto do país.", "start": 15.22, "end": 17.096}, {"text": "Depois sai a taxa de cada método de pagamento, no depósito e no saque.", "start": 17.476, "end": 21.886}]}, {"start": 22.546, "sentences": [{"text": "Sai o bônus, e boa parte dele vai para quem ia depositar de qualquer jeito.", "start": 22.546, "end": 26.956}, {"text": "Sai a comissão de afiliado e de blogueiro, inclusive por depositante que nunca mais voltou.", "start": 27.336, "end": 32.564}]}, {"start": 33.224, "sentences": [{"text": "Nesse exemplo, de um milhão sobram quatrocentos e quarenta e cinco mil.", "start": 33.224, "end": 37.674}, {"text": "E o seu painel não mostra em qual jogador, em qual país e em qual jogo o resto ficou.", "start": 38.054, "end": 42.923}]}, {"start": 43.583, "sentences": [{"text": "Sem enxergar isso, a casa corta o que dá lucro, continua pagando o que dá prejuízo, e repete o mesmo erro todo mês.", "start": 43.583, "end": 51.295}]}, {"start": 51.955, "sentences": [{"text": "E esse erro fica mais caro a cada mês, porque a casa concorrente que já mede o lucro de cada jogador consegue pagar mais pelo mesmo tráfego e leva os seus melhores jogadores.", "start": 51.955, "end": 62.821}, {"text": "Existem outros CRMs de apostas por aí.", "start": 63.201, "end": 66.024}, {"text": "Eles contam depósito e disparam mensagem, mas não mostram quanto cada ação deixou de lucro de verdade no seu bolso.", "start": 66.404, "end": 73.079}]}]},SUB=[["Todo dono de casa de apostas abre o painel e olha primeiro o GGR.", "E é justamente esse número que esconde para onde o seu dinheiro está indo."], ["Pega uma casa que fez um milhão de GGR no mês.", "Primeiro sai o royalty de cada provedor de jogo.", "Depois sai o imposto do país.", "Depois sai a taxa de cada método de pagamento, no depósito e no saque."], ["Sai o bônus, e boa parte dele vai para quem ia depositar de qualquer jeito.", "Sai a comissão de afiliado e de blogueiro, inclusive por depositante que nunca mais voltou."], ["Nesse exemplo, de um milhão sobram quatrocentos e quarenta e cinco mil.", "E o seu painel não mostra em qual jogador, em qual país e em qual jogo o resto ficou."], ["Sem enxergar isso, a casa corta o que dá lucro, continua pagando o que dá prejuízo, e repete o mesmo erro todo mês."], ["E esse erro fica mais caro a cada mês, porque a casa concorrente que já mede o lucro de cada jogador consegue pagar mais pelo mesmo tráfego e leva os seus melhores jogadores.", "Existem outros CRMs de apostas por aí.", "Eles contam depósito e disparam mensagem, mas não mostram quanto cada ação deixou de lucro de verdade no seu bolso."]],LOC='pt-BR',CUR='R$ ';</script>
 <script src="../assets/engine.js"></script>
 <script>
 /* A · o GGR */
@@ -97,7 +113,19 @@ tl.to('#flowOk',{opacity:.12,duration:.3},S(4,0)+1.85);tl.to('#laneOk',{x:-30,ro
 tl.to('#laneBad',{boxShadow:'inset 0 0 0 3px #ff4d3d, 0 0 80px -20px #ff4d3d',duration:.5},S(4,0)+3.2);
 say('#l5',S(4,0)+.3);
 tl.fromTo('#next',{opacity:0,y:20},{opacity:1,y:0,duration:.5,immediateRender:false},TIMING.duration-1.4);
-breath(P[4].start+1.2,DUR,1.04);
+breath(P[4].start+1.2,P[5].start-.9,1.04);
+/* E · o erro fica mais caro + outros CRMs */
+unsay('#l5',P[5].start-.4);into(P[5].start,6620,540,1.3);settle(P[5].start,7660,540,1);
+say('#l6',S(5,0)+.15);fly('#hc',S(5,0)+.5,{x:-120,y:0,rotate:0,scale:.95},.7);fly('#hx',S(5,0)+.8,{x:120,y:0,rotate:0,scale:.95},.7);
+(()=>{const f=$('#mig');for(let i=0;i<6;i++){const d=document.createElement('i');d.style.left=(i*17)+'%';f.appendChild(d);}})();
+fadeIn('#mig',S(5,0)+1.4,.3);tl.fromTo('#mig i',{xPercent:0},{xPercent:520,duration:1.1,ease:'none',repeat:6,immediateRender:false},S(5,0)+1.4);
+count('#hcn',100,62,S(5,0)+1.6,Math.max(1.5,E(5,0)-S(5,0)-2),v=>Math.round(v));count('#hxn',100,138,S(5,0)+1.6,Math.max(1.5,E(5,0)-S(5,0)-2),v=>Math.round(v));
+unsay('#l6',S(5,1)-.35);out(['#hc','#hx','#mig'],S(5,1)-.35,.3);
+fly('#crm',S(5,1)+.05,{x:0,y:80,rotate:-1,scale:.96},.7);
+['#k1','#k2'].forEach((k,i)=>fly(k,S(5,1)+.6+i*.35,{x:-60,y:0,rotate:0,scale:1},.45));
+fly('#k3',S(5,2)+(E(5,2)-S(5,2))*.45,{x:-60,y:0,rotate:0,scale:1},.45);
+tl.fromTo('#kq',{scale:1},{scale:1.35,duration:.3,yoyo:true,repeat:3,ease:'power2.inOut',immediateRender:false},S(5,2)+(E(5,2)-S(5,2))*.45+.5);
+breath(S(5,1)+.8,DUR,1.04);
 
 finish();
 </script>

@@ -1,83 +1,103 @@
 {
- "duration": 45.099,
+ "duration": 73.739,
  "paragraphs": [
   {
    "start": 0.3,
    "sentences": [
     {
-     "text": "Todo dono de casa de apostas olha o mesmo número primeiro: o GGR.",
+     "text": "Todo dono de casa de apostas abre o painel e olha primeiro o GGR.",
      "start": 0.3,
-     "end": 4.57
+     "end": 4.5
     },
     {
-     "text": "E esse número mente para você.",
-     "start": 4.87,
-     "end": 6.556
+     "text": "E é justamente esse número que esconde para onde o seu dinheiro está indo.",
+     "start": 4.88,
+     "end": 8.572
     }
    ]
   },
   {
-   "start": 7.136,
+   "start": 9.232,
    "sentences": [
     {
-     "text": "Pega uma casa com um milhão de GGR no mês.",
-     "start": 7.136,
-     "end": 9.262
+     "text": "Pega uma casa que fez um milhão de GGR no mês.",
+     "start": 9.232,
+     "end": 11.816
     },
     {
-     "text": "Antes de chegar no seu bolso, sai o royalty de cada provedor de jogo.",
-     "start": 9.562,
-     "end": 13.712
+     "text": "Primeiro sai o royalty de cada provedor de jogo.",
+     "start": 12.196,
+     "end": 14.84
     },
     {
-     "text": "Sai o imposto do país.",
-     "start": 14.012,
-     "end": 15.499
+     "text": "Depois sai o imposto do país.",
+     "start": 15.22,
+     "end": 17.096
     },
     {
-     "text": "Sai a taxa de cada método de pagamento, no depósito e no saque.",
-     "start": 15.799,
-     "end": 19.66
+     "text": "Depois sai a taxa de cada método de pagamento, no depósito e no saque.",
+     "start": 17.476,
+     "end": 21.886
     }
    ]
   },
   {
-   "start": 20.24,
+   "start": 22.546,
    "sentences": [
     {
-     "text": "Sai o bônus, e uma parte dele foi para quem ia depositar de qualquer jeito.",
-     "start": 20.24,
-     "end": 24.311
+     "text": "Sai o bônus, e boa parte dele vai para quem ia depositar de qualquer jeito.",
+     "start": 22.546,
+     "end": 26.956
     },
     {
-     "text": "Sai a comissão de afiliado e de blogueiro, inclusive de depositante que nunca voltou.",
-     "start": 24.611,
-     "end": 29.49
+     "text": "Sai a comissão de afiliado e de blogueiro, inclusive por depositante que nunca mais voltou.",
+     "start": 27.336,
+     "end": 32.564
     }
    ]
   },
   {
-   "start": 30.07,
+   "start": 33.224,
    "sentences": [
     {
      "text": "Nesse exemplo, de um milhão sobram quatrocentos e quarenta e cinco mil.",
-     "start": 30.07,
-     "end": 34.27
+     "start": 33.224,
+     "end": 37.674
     },
     {
-     "text": "E o painel de GGR não mostra em qual jogador, em qual país e em qual jogo o resto ficou.",
-     "start": 34.57,
-     "end": 40.197
+     "text": "E o seu painel não mostra em qual jogador, em qual país e em qual jogo o resto ficou.",
+     "start": 38.054,
+     "end": 42.923
     }
    ]
   },
   {
-   "start": 40.777,
+   "start": 43.583,
    "sentences": [
     {
-     "text": "Por isso tanta casa corta o que dá lucro e continua pagando o que dá prejuízo.",
-     "start": 40.777,
-     "end": 44.519
+     "text": "Sem enxergar isso, a casa corta o que dá lucro, continua pagando o que dá prejuízo, e repete o mesmo erro todo mês.",
+     "start": 43.583,
+     "end": 51.295
+    }
+   ]
+  },
+  {
+   "start": 51.955,
+   "sentences": [
+    {
+     "text": "E esse erro fica mais caro a cada mês, porque a casa concorrente que já mede o lucro de cada jogador consegue pagar mais pelo mesmo tráfego e leva os seus melhores jogadores.",
+     "start": 51.955,
+     "end": 62.821
+    },
+    {
+     "text": "Existem outros CRMs de apostas por aí.",
+     "start": 63.201,
+     "end": 66.024
+    },
+    {
+     "text": "Eles contam depósito e disparam mensagem, mas não mostram quanto cada ação deixou de lucro de verdade no seu bolso.",
+     "start": 66.404,
+     "end": 73.079
     }
    ]
   }

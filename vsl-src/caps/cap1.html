@@ -1,4 +1,10 @@
 <!--STYLE-->
+#hc,#hx,#crm{opacity:0}
+.hb{padding:38px 44px;text-align:left}.hb .sm{font-size:24px;margin-top:6px}
+.hbn{font-size:120px;font-weight:800;letter-spacing:-.05em;font-variant-numeric:tabular-nums;line-height:1.05;margin-top:12px}
+#mig{opacity:0;overflow:hidden;border-radius:16px}#mig i{position:absolute;top:0;bottom:0;width:60px;border-radius:16px;background:var(--sig)}
+.crow{display:flex;justify-content:space-between;align-items:center;gap:40px;margin-top:26px;padding:26px 34px;border-radius:22px;background:#141414;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08);font-size:50px;font-weight:600;letter-spacing:-.02em;opacity:0}
+.crow b{font-size:60px;font-weight:800}.crow .ok{color:#5be3a6}.crow .qm{color:var(--sig);display:inline-block}
 .bar{position:absolute;width:150px;border-radius:22px;background:linear-gradient(180deg,#2a2a2a,#151515);box-shadow:inset 0 0 0 1px rgba(255,255,255,.1);overflow:hidden}
 .bar b{position:absolute;left:0;right:0;bottom:0;height:100%;background:linear-gradient(180deg,#fff,#cfcfcf);border-radius:22px}
 .lane{position:absolute;left:0;width:1500px;height:150px;border-radius:30px;background:#121212;box-shadow:inset 0 0 0 1px rgba(255,255,255,.1)}
@@ -32,6 +38,16 @@
     </div>
     <div class="line" id="l5" style="left:4560px;top:820px;width:1700px;font-size:64px">{{L5}}</div>
     <div class="abs" id="next" style="left:4560px;top:160px;opacity:0"><div class="cap sig">{{PROX}}</div></div>
+    <div class="line" id="l6" style="left:6720px;top:150px;width:1780px;font-size:70px">{{L6}}</div>
+    <div class="card hb" id="hc" style="left:6720px;top:420px;width:620px"><div class="cap">{{HC}}</div><div class="hbn" id="hcn">100</div><div class="cap sm">{{JOG}}</div></div>
+    <div class="abs" id="mig" style="left:7360px;top:560px;width:520px;height:16px"></div>
+    <div class="card hb" id="hx" style="left:7880px;top:420px;width:620px"><div class="cap sig">{{HX}}</div><div class="hbn" id="hxn">100</div><div class="cap sm">{{JOG}}</div></div>
+    <div class="card" id="crm" style="left:6900px;top:250px;width:1420px">
+      <div class="cap">{{CRMC}}</div>
+      <div class="crow" id="k1"><span>{{K1}}</span><b class="ok">✓</b></div>
+      <div class="crow" id="k2"><span>{{K2}}</span><b class="ok">✓</b></div>
+      <div class="crow" id="k3"><span>{{K3}}</span><b class="qm" id="kq">?</b></div>
+    </div>
 <!--SCRIPT-->
 /* A · o GGR */
 camAt(960,470,1.55);
@@ -73,4 +89,16 @@ tl.to('#flowOk',{opacity:.12,duration:.3},S(4,0)+1.85);tl.to('#laneOk',{x:-30,ro
 tl.to('#laneBad',{boxShadow:'inset 0 0 0 3px #ff4d3d, 0 0 80px -20px #ff4d3d',duration:.5},S(4,0)+3.2);
 say('#l5',S(4,0)+.3);
 tl.fromTo('#next',{opacity:0,y:20},{opacity:1,y:0,duration:.5,immediateRender:false},TIMING.duration-1.4);
-breath(P[4].start+1.2,DUR,1.04);
+breath(P[4].start+1.2,P[5].start-.9,1.04);
+/* E · o erro fica mais caro + outros CRMs */
+unsay('#l5',P[5].start-.4);into(P[5].start,6620,540,1.3);settle(P[5].start,7660,540,1);
+say('#l6',S(5,0)+.15);fly('#hc',S(5,0)+.5,{x:-120,y:0,rotate:0,scale:.95},.7);fly('#hx',S(5,0)+.8,{x:120,y:0,rotate:0,scale:.95},.7);
+(()=>{const f=$('#mig');for(let i=0;i<6;i++){const d=document.createElement('i');d.style.left=(i*17)+'%';f.appendChild(d);}})();
+fadeIn('#mig',S(5,0)+1.4,.3);tl.fromTo('#mig i',{xPercent:0},{xPercent:520,duration:1.1,ease:'none',repeat:6,immediateRender:false},S(5,0)+1.4);
+count('#hcn',100,62,S(5,0)+1.6,Math.max(1.5,E(5,0)-S(5,0)-2),v=>Math.round(v));count('#hxn',100,138,S(5,0)+1.6,Math.max(1.5,E(5,0)-S(5,0)-2),v=>Math.round(v));
+unsay('#l6',S(5,1)-.35);out(['#hc','#hx','#mig'],S(5,1)-.35,.3);
+fly('#crm',S(5,1)+.05,{x:0,y:80,rotate:-1,scale:.96},.7);
+['#k1','#k2'].forEach((k,i)=>fly(k,S(5,1)+.6+i*.35,{x:-60,y:0,rotate:0,scale:1},.45));
+fly('#k3',S(5,2)+(E(5,2)-S(5,2))*.45,{x:-60,y:0,rotate:0,scale:1},.45);
+tl.fromTo('#kq',{scale:1},{scale:1.35,duration:.3,yoyo:true,repeat:3,ease:'power2.inOut',immediateRender:false},S(5,2)+(E(5,2)-S(5,2))*.45+.5);
+breath(S(5,1)+.8,DUR,1.04);

@@ -1,26 +1,194 @@
 {
- "CHAPNAME": {"pt": "Para onde vai o seu dinheiro", "en": "Where your money goes", "zh": "你的钱去哪儿了", "es": "A dónde va tu dinero"},
- "GGR_MES": {"pt": "GGR do mês", "en": "GGR this month", "zh": "本月 GGR", "es": "GGR del mes"},
- "AO_VIVO": {"pt": "ao vivo", "en": "live", "zh": "实时", "es": "en vivo"},
- "EXEMPLO": {"pt": "exemplo", "en": "example", "zh": "示例", "es": "ejemplo"},
- "L1": {"pt": "E esse número <span class=\"hl\"><i></i>mente</span> para você.", "en": "And that number <span class=\"hl\"><i></i>lies</span> to you.", "zh": "可这个数字在<span class=\"hl\"><i></i>骗你</span>。", "es": "Y ese número te <span class=\"hl\"><i></i>miente</span>."},
- "L2": {"pt": "Uma casa com 1 milhão de GGR", "en": "A house with 1 million in GGR", "zh": "一个月 GGR 一百万的平台", "es": "Una casa con 1 millón de GGR"},
- "C1N": {"pt": "Royalty dos provedores", "en": "Provider royalties", "zh": "游戏厂商分成", "es": "Royalty de proveedores"},
- "C1D": {"pt": "cada estúdio leva uma fatia", "en": "every studio takes a cut", "zh": "每家厂商都要分一块", "es": "cada estudio se lleva una parte"},
- "C2N": {"pt": "Imposto do país", "en": "Country tax", "zh": "当地税费", "es": "Impuesto del país"},
- "C2D": {"pt": "cada licença com a sua taxa", "en": "each license, its own rate", "zh": "每个牌照税率不同", "es": "cada licencia con su tasa"},
- "C3N": {"pt": "Taxas de pagamento", "en": "Payment fees", "zh": "支付通道费", "es": "Comisiones de pago"},
- "C3D": {"pt": "PIX, carteiras e cartões", "en": "on deposits and withdrawals", "zh": "充值和提现都要扣", "es": "en depósitos y retiros"},
- "C4N": {"pt": "Bônus", "en": "Bonuses", "zh": "彩金", "es": "Bonos"},
- "C4D": {"pt": "parte foi para quem já ia depositar", "en": "some went to players who'd deposit anyway", "zh": "部分发给了本来就会充值的人", "es": "parte fue a quien igual iba a depositar"},
- "C5N": {"pt": "Afiliados e blogueiros", "en": "Affiliates and influencers", "zh": "代理和主播佣金", "es": "Afiliados e influencers"},
- "C5D": {"pt": "até de quem nunca voltou", "en": "even for players who never returned", "zh": "连一去不回的首充也要付", "es": "incluso de quien nunca volvió"},
- "Q1": {"pt": "Qual jogador?", "en": "Which player?", "zh": "哪个会员?", "es": "¿Qué jugador?"},
- "Q2": {"pt": "Qual país?", "en": "Which country?", "zh": "哪个国家?", "es": "¿Qué país?"},
- "Q3": {"pt": "Qual jogo?", "en": "Which game?", "zh": "哪款游戏?", "es": "¿Qué juego?"},
- "LUCRO_REAL": {"pt": "Lucro real", "en": "Real profit", "zh": "真实利润", "es": "Ganancia real"},
- "DA_LUCRO": {"pt": "Dá lucro", "en": "Makes money", "zh": "赚钱的", "es": "Da ganancia"},
- "DA_PREJUIZO": {"pt": "Dá prejuízo", "en": "Loses money", "zh": "亏钱的", "es": "Da pérdida"},
- "L5": {"pt": "Corta o lucro. <span class=\"hl\"><i></i>Paga o prejuízo.</span>", "en": "Cut the profit. <span class=\"hl\"><i></i>Keep paying the loss.</span>", "zh": "砍掉赚钱的,<span class=\"hl\"><i></i>继续为亏钱的买单。</span>", "es": "Cortas la ganancia. <span class=\"hl\"><i></i>Pagas la pérdida.</span>"},
- "PROX": {"pt": "A seguir · O que o CAIYUAN faz", "en": "Next · What CAIYUAN does", "zh": "下一章 · CAIYUAN 能做什么", "es": "A continuación · Qué hace CAIYUAN"}
+ "CHAPNAME": {
+  "pt": "Para onde vai o seu dinheiro",
+  "en": "Where your money goes",
+  "zh": "你的钱去哪儿了",
+  "es": "A dónde va tu dinero"
+ },
+ "GGR_MES": {
+  "pt": "GGR do mês",
+  "en": "GGR this month",
+  "zh": "本月 GGR",
+  "es": "GGR del mes"
+ },
+ "AO_VIVO": {
+  "pt": "ao vivo",
+  "en": "live",
+  "zh": "实时",
+  "es": "en vivo"
+ },
+ "EXEMPLO": {
+  "pt": "exemplo",
+  "en": "example",
+  "zh": "示例",
+  "es": "ejemplo"
+ },
+ "L1": {
+  "pt": "E esse número <span class=\"hl\"><i></i>mente</span> para você.",
+  "en": "And that number <span class=\"hl\"><i></i>lies</span> to you.",
+  "zh": "可这个数字在<span class=\"hl\"><i></i>骗你</span>。",
+  "es": "Y ese número te <span class=\"hl\"><i></i>miente</span>."
+ },
+ "L2": {
+  "pt": "Uma casa com 1 milhão de GGR",
+  "en": "A house with 1 million in GGR",
+  "zh": "一个月 GGR 一百万的平台",
+  "es": "Una casa con 1 millón de GGR"
+ },
+ "C1N": {
+  "pt": "Royalty dos provedores",
+  "en": "Provider royalties",
+  "zh": "游戏厂商分成",
+  "es": "Royalty de proveedores"
+ },
+ "C1D": {
+  "pt": "cada estúdio leva uma fatia",
+  "en": "every studio takes a cut",
+  "zh": "每家厂商都要分一块",
+  "es": "cada estudio se lleva una parte"
+ },
+ "C2N": {
+  "pt": "Imposto do país",
+  "en": "Country tax",
+  "zh": "当地税费",
+  "es": "Impuesto del país"
+ },
+ "C2D": {
+  "pt": "cada licença com a sua taxa",
+  "en": "each license, its own rate",
+  "zh": "每个牌照税率不同",
+  "es": "cada licencia con su tasa"
+ },
+ "C3N": {
+  "pt": "Taxas de pagamento",
+  "en": "Payment fees",
+  "zh": "支付通道费",
+  "es": "Comisiones de pago"
+ },
+ "C3D": {
+  "pt": "PIX, carteiras e cartões",
+  "en": "on deposits and withdrawals",
+  "zh": "充值和提现都要扣",
+  "es": "en depósitos y retiros"
+ },
+ "C4N": {
+  "pt": "Bônus",
+  "en": "Bonuses",
+  "zh": "彩金",
+  "es": "Bonos"
+ },
+ "C4D": {
+  "pt": "parte foi para quem já ia depositar",
+  "en": "some went to players who'd deposit anyway",
+  "zh": "部分发给了本来就会充值的人",
+  "es": "parte fue a quien igual iba a depositar"
+ },
+ "C5N": {
+  "pt": "Afiliados e blogueiros",
+  "en": "Affiliates and influencers",
+  "zh": "代理和主播佣金",
+  "es": "Afiliados e influencers"
+ },
+ "C5D": {
+  "pt": "até de quem nunca voltou",
+  "en": "even for players who never returned",
+  "zh": "连一去不回的首充也要付",
+  "es": "incluso de quien nunca volvió"
+ },
+ "Q1": {
+  "pt": "Qual jogador?",
+  "en": "Which player?",
+  "zh": "哪个会员?",
+  "es": "¿Qué jugador?"
+ },
+ "Q2": {
+  "pt": "Qual país?",
+  "en": "Which country?",
+  "zh": "哪个国家?",
+  "es": "¿Qué país?"
+ },
+ "Q3": {
+  "pt": "Qual jogo?",
+  "en": "Which game?",
+  "zh": "哪款游戏?",
+  "es": "¿Qué juego?"
+ },
+ "LUCRO_REAL": {
+  "pt": "Lucro real",
+  "en": "Real profit",
+  "zh": "真实利润",
+  "es": "Ganancia real"
+ },
+ "DA_LUCRO": {
+  "pt": "Dá lucro",
+  "en": "Makes money",
+  "zh": "赚钱的",
+  "es": "Da ganancia"
+ },
+ "DA_PREJUIZO": {
+  "pt": "Dá prejuízo",
+  "en": "Loses money",
+  "zh": "亏钱的",
+  "es": "Da pérdida"
+ },
+ "L5": {
+  "pt": "Corta o lucro. <span class=\"hl\"><i></i>Paga o prejuízo.</span>",
+  "en": "Cut the profit. <span class=\"hl\"><i></i>Keep paying the loss.</span>",
+  "zh": "砍掉赚钱的,<span class=\"hl\"><i></i>继续为亏钱的买单。</span>",
+  "es": "Cortas la ganancia. <span class=\"hl\"><i></i>Pagas la pérdida.</span>"
+ },
+ "PROX": {
+  "pt": "A seguir · O que o CAIYUAN faz",
+  "en": "Next · What CAIYUAN does",
+  "zh": "下一章 · CAIYUAN 能做什么",
+  "es": "A continuación · Qué hace CAIYUAN"
+ },
+ "L6": {
+  "pt": "Quem mede lucro <span class=\"hl\"><i></i>paga mais pelo seu tráfego</span>",
+  "en": "Whoever measures profit <span class=\"hl\"><i></i>outbids you for traffic</span>",
+  "zh": "算清利润的对手，<span class=\"hl\"><i></i>能出更高的流量价</span>",
+  "es": "Quien mide la ganancia <span class=\"hl\"><i></i>paga más por tu tráfico</span>"
+ },
+ "HC": {
+  "pt": "Sua casa",
+  "en": "Your house",
+  "zh": "你的平台",
+  "es": "Tu casa"
+ },
+ "HX": {
+  "pt": "Concorrente que mede lucro",
+  "en": "Competitor that measures profit",
+  "zh": "算清利润的对手",
+  "es": "Competidor que mide ganancia"
+ },
+ "JOG": {
+  "pt": "melhores jogadores",
+  "en": "best players",
+  "zh": "优质会员",
+  "es": "mejores jugadores"
+ },
+ "CRMC": {
+  "pt": "Um CRM comum",
+  "en": "A typical CRM",
+  "zh": "普通 CRM",
+  "es": "Un CRM común"
+ },
+ "K1": {
+  "pt": "Conta depósitos",
+  "en": "Counts deposits",
+  "zh": "统计充值",
+  "es": "Cuenta depósitos"
+ },
+ "K2": {
+  "pt": "Dispara mensagens",
+  "en": "Sends messages",
+  "zh": "群发消息",
+  "es": "Envía mensajes"
+ },
+ "K3": {
+  "pt": "Lucro real de cada ação",
+  "en": "Real profit of each action",
+  "zh": "每个动作的真实利润",
+  "es": "Ganancia real de cada acción"
+ }
 }

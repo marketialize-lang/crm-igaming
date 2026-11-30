@@ -46,3 +46,6 @@ html,body{margin:0;height:100%;background:#000;overflow:hidden}
 #exmark{position:absolute;right:70px;top:56px;font-size:24px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,210,122,.75)}
 .vig{position:absolute;inset:0;pointer-events:none;background:radial-gradient(120% 90% at 50% 45%,transparent 55%,rgba(0,0,0,.6))}
 .abs.cap{white-space:nowrap}
+
+/* vídeo único: sem rótulo de capítulo nem chamada de 'a seguir' */
+#chap,#next{display:none!important}

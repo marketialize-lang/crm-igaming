@@ -1,133 +1,153 @@
 {
- "duration": 93.526,
+ "duration": 113.541,
  "paragraphs": [
   {
    "start": 0.3,
    "sentences": [
     {
-     "text": "Ahora la parte que ningún panel de GGR hace.",
+     "text": "Ahora viene la parte que esos otros sistemas no hacen.",
      "start": 0.3,
-     "end": 3.453
+     "end": 3.363
     },
     {
-     "text": "Cada flujo deja afuera una parte de los jugadores, por sorteo.",
-     "start": 3.753,
-     "end": 7.973
+     "text": "Cada flujo separa, por sorteo, una parte de los jugadores que no recibe nada.",
+     "start": 3.743,
+     "end": 9.001
     },
     {
-     "text": "CAIYUAN compara a quien lo recibió con quien no y muestra cuánta ganancia real trajo el flujo.",
-     "start": 8.273,
-     "end": 13.625
+     "text": "CAIYUAN compara los dos grupos y muestra cuánta ganancia real de más trajo el flujo.",
+     "start": 9.381,
+     "end": 14.536
     }
    ]
   },
   {
-   "start": 14.205,
+   "start": 15.196,
    "sentences": [
     {
      "text": "Si dio ganancia, ves el valor.",
-     "start": 14.205,
-     "end": 16.61
+     "start": 15.196,
+     "end": 17.61
     },
     {
-     "text": "Si dio pérdida con seguridad estadística, el flujo se pausa solo.",
-     "start": 16.91,
-     "end": 21.49
+     "text": "Si dio pérdida, con seguridad estadística, el flujo se pausa solo.",
+     "start": 17.99,
+     "end": 23.199
     },
     {
-     "text": "Y entre dos ofertas, la que rinde más empieza a recibir más jugadores.",
-     "start": 21.79,
-     "end": 26.515
+     "text": "Y entre dos ofertas, la que rinde más pasa a recibir más jugadores.",
+     "start": 23.579,
+     "end": 28.199
     }
    ]
   },
   {
-   "start": 27.095,
+   "start": 28.859,
    "sentences": [
     {
      "text": "Encima de eso funcionan los motores de ganancia.",
-     "start": 27.095,
-     "end": 29.998
+     "start": 28.859,
+     "end": 31.773
     },
     {
-     "text": "El detector de bono desperdiciado encuentra los grupos donde el bono no cambia nada y lo corta ahí.",
-     "start": 30.298,
-     "end": 36.546
+     "text": "El detector de bono desperdiciado encuentra los grupos en los que el bono no cambia nada, y lo corta ahí.",
+     "start": 32.153,
+     "end": 38.875
     }
    ]
   },
   {
-   "start": 37.126,
+   "start": 39.535,
    "sentences": [
     {
-     "text": "Cuando los giros gratis salen más baratos que un bono en dinero, envía la orden para que tu plataforma los otorgue.",
-     "start": 37.126,
-     "end": 44.208
+     "text": "Cuando los giros gratis salen más baratos que el bono en dinero, envía la orden para que tu plataforma los otorgue.",
+     "start": 39.535,
+     "end": 46.756
     }
    ]
   },
   {
-   "start": 44.788,
+   "start": 47.416,
    "sentences": [
     {
      "text": "El radar de retiros prevé los retiros de cada canal de pago y avisa antes de que se acabe el saldo.",
-     "start": 44.788,
-     "end": 51.719
+     "start": 47.416,
+     "end": 54.51
     },
     {
-     "text": "Solo avisa: ningún retiro se retiene.",
-     "start": 52.019,
-     "end": 55.052
+     "text": "Solo avisa, ningún retiro queda retenido.",
+     "start": 54.89,
+     "end": 58.482
     }
    ]
   },
   {
-   "start": 55.632,
+   "start": 59.142,
    "sentences": [
     {
      "text": "La ganancia por juego muestra que el juego que más factura no siempre es el que más dinero deja.",
-     "start": 55.632,
-     "end": 60.706
+     "start": 59.142,
+     "end": 64.25
     },
     {
-     "text": "Y si usas los juegos originales de CAIYUAN, sin royalty, la recomendación los prefiere en el empate, nunca con un RTP menor.",
-     "start": 61.006,
-     "end": 69.68
+     "text": "Y con los juegos originales de CAIYUAN, sin regalía, la recomendación los prefiere en caso de empate, nunca con un RTP menor.",
+     "start": 64.63,
+     "end": 73.34
     }
    ]
   },
   {
-   "start": 70.26,
+   "start": 74.0,
    "sentences": [
     {
-     "text": "Todo esto se convierte en una fila de dinero: las acciones ordenadas por valor, cada una diciendo cuánto debe rendir.",
-     "start": 70.26,
-     "end": 78.027
+     "text": "Todo esto se convierte en una fila de dinero, con las acciones en orden de valor y cuánto debe rendir cada una.",
+     "start": 74.0,
+     "end": 81.733
     },
     {
      "text": "Apruebas con un clic.",
-     "start": 78.327,
-     "end": 79.864
+     "start": 82.113,
+     "end": 83.739
     }
    ]
   },
   {
-   "start": 80.444,
+   "start": 84.399,
    "sentences": [
     {
      "text": "O desde el celular.",
-     "start": 80.444,
-     "end": 81.95
+     "start": 84.399,
+     "end": 85.996
     },
     {
-     "text": "Cada día llega el informe a tu Telegram o WhatsApp, en portugués, inglés o chino, con las mejores acciones.",
-     "start": 82.25,
-     "end": 89.883
+     "text": "Cada día el informe llega a tu Telegram o WhatsApp, en portugués, inglés o chino.",
+     "start": 86.376,
+     "end": 92.512
     },
     {
      "text": "Respondes un código y queda aprobado.",
-     "start": 90.183,
-     "end": 92.946
+     "start": 92.892,
+     "end": 95.527
+    }
+   ]
+  },
+  {
+   "start": 96.187,
+   "sentences": [
+    {
+     "text": "Y toda la operación queda en el mismo lugar.",
+     "start": 96.187,
+     "end": 98.891
+    },
+    {
+     "text": "Cada empleado marca su entrada en el panel, y sus horas, su salario y su comisión salen calculados.",
+     "start": 99.271,
+     "end": 106.086
+    },
+    {
+     "text": "Finanzas cierra el mes con cuentas por pagar, flujo de caja y el resultado de cada casa.",
+     "start": 106.466,
+     "end": 112.881
     }
    ]
   }

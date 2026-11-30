@@ -334,5 +334,89 @@
   "en": "Next · How you start",
   "zh": "下一章 · 如何开始",
   "es": "A continuación · Cómo empiezas"
+ },
+ "L8": {
+  "pt": "A operação inteira no <span class=\"hl\"><i></i>mesmo painel</span>",
+  "en": "Your whole operation in <span class=\"hl\"><i></i>one dashboard</span>",
+  "zh": "整个团队运营，<span class=\"hl\"><i></i>同一个后台</span>",
+  "es": "Toda la operación en el <span class=\"hl\"><i></i>mismo panel</span>"
+ },
+ "PTCAP": {
+  "pt": "Ponto de hoje",
+  "en": "Today's time clock",
+  "zh": "今日打卡",
+  "es": "Marcación de hoy"
+ },
+ "E1N": {
+  "pt": "Ana",
+  "en": "Ana",
+  "zh": "小王",
+  "es": "Ana"
+ },
+ "E1R": {
+  "pt": "Suporte",
+  "en": "Support",
+  "zh": "客服",
+  "es": "Soporte"
+ },
+ "E2N": {
+  "pt": "Bruno",
+  "en": "Bruno",
+  "zh": "小李",
+  "es": "Bruno"
+ },
+ "E2R": {
+  "pt": "Tráfego",
+  "en": "Traffic",
+  "zh": "投放",
+  "es": "Tráfico"
+ },
+ "E3N": {
+  "pt": "Carla",
+  "en": "Carla",
+  "zh": "小陈",
+  "es": "Carla"
+ },
+ "E3R": {
+  "pt": "Gerente VIP",
+  "en": "VIP manager",
+  "zh": "VIP 经理",
+  "es": "Gerente VIP"
+ },
+ "SAL": {
+  "pt": "Salários do mês",
+  "en": "Salaries this month",
+  "zh": "本月工资",
+  "es": "Salarios del mes"
+ },
+ "COM": {
+  "pt": "Comissões",
+  "en": "Commissions",
+  "zh": "提成",
+  "es": "Comisiones"
+ },
+ "FINCAP": {
+  "pt": "Fechamento do mês",
+  "en": "Month-end close",
+  "zh": "月度结账",
+  "es": "Cierre del mes"
+ },
+ "F1": {
+  "pt": "Contas a pagar",
+  "en": "Bills to pay",
+  "zh": "应付账款",
+  "es": "Cuentas por pagar"
+ },
+ "F2": {
+  "pt": "Fluxo de caixa",
+  "en": "Cash flow",
+  "zh": "现金流",
+  "es": "Flujo de caja"
+ },
+ "F3": {
+  "pt": "Resultado da casa",
+  "en": "House result",
+  "zh": "平台利润",
+  "es": "Resultado de la casa"
  }
 }

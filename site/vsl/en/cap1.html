@@ -7,6 +7,12 @@
 
 <link rel="stylesheet" href="../assets/engine.css">
 <style>
+#hc,#hx,#crm{opacity:0}
+.hb{padding:38px 44px;text-align:left}.hb .sm{font-size:24px;margin-top:6px}
+.hbn{font-size:120px;font-weight:800;letter-spacing:-.05em;font-variant-numeric:tabular-nums;line-height:1.05;margin-top:12px}
+#mig{opacity:0;overflow:hidden;border-radius:16px}#mig i{position:absolute;top:0;bottom:0;width:60px;border-radius:16px;background:var(--sig)}
+.crow{display:flex;justify-content:space-between;align-items:center;gap:40px;margin-top:26px;padding:26px 34px;border-radius:22px;background:#141414;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08);font-size:50px;font-weight:600;letter-spacing:-.02em;opacity:0}
+.crow b{font-size:60px;font-weight:800}.crow .ok{color:#5be3a6}.crow .qm{color:var(--sig);display:inline-block}
 .bar{position:absolute;width:150px;border-radius:22px;background:linear-gradient(180deg,#2a2a2a,#151515);box-shadow:inset 0 0 0 1px rgba(255,255,255,.1);overflow:hidden}
 .bar b{position:absolute;left:0;right:0;bottom:0;height:100%;background:linear-gradient(180deg,#fff,#cfcfcf);border-radius:22px}
 .lane{position:absolute;left:0;width:1500px;height:150px;border-radius:30px;background:#121212;box-shadow:inset 0 0 0 1px rgba(255,255,255,.1)}
@@ -46,6 +52,16 @@
     </div>
     <div class="line" id="l5" style="left:4560px;top:820px;width:1700px;font-size:64px">Cut the profit. <span class="hl"><i></i>Keep paying the loss.</span></div>
     <div class="abs" id="next" style="left:4560px;top:160px;opacity:0"><div class="cap sig">Next · What CAIYUAN does</div></div>
+    <div class="line" id="l6" style="left:6720px;top:150px;width:1780px;font-size:70px">Whoever measures profit <span class="hl"><i></i>outbids you for traffic</span></div>
+    <div class="card hb" id="hc" style="left:6720px;top:420px;width:620px"><div class="cap">Your house</div><div class="hbn" id="hcn">100</div><div class="cap sm">best players</div></div>
+    <div class="abs" id="mig" style="left:7360px;top:560px;width:520px;height:16px"></div>
+    <div class="card hb" id="hx" style="left:7880px;top:420px;width:620px"><div class="cap sig">Competitor that measures profit</div><div class="hbn" id="hxn">100</div><div class="cap sm">best players</div></div>
+    <div class="card" id="crm" style="left:6900px;top:250px;width:1420px">
+      <div class="cap">A typical CRM</div>
+      <div class="crow" id="k1"><span>Counts deposits</span><b class="ok">✓</b></div>
+      <div class="crow" id="k2"><span>Sends messages</span><b class="ok">✓</b></div>
+      <div class="crow" id="k3"><span>Real profit of each action</span><b class="qm" id="kq">?</b></div>
+    </div>
   </div>
   <div id="chap"><b>01</b>Where your money goes</div>
   <div id="exmark">Example figures</div>
@@ -54,7 +70,7 @@
 </div>
 <audio id="vo" src="cap1.mp3" preload="auto"></audio>
 <script src="../assets/gsap.min.js"></script>
-<script>const TIMING={"duration": 51.63, "paragraphs": [{"start": 0.3, "sentences": [{"text": "Every betting house owner looks at the same number first: GGR.", "start": 0.3, "end": 4.54}, {"text": "And that number lies to you.", "start": 4.84, "end": 6.41}]}, {"start": 6.99, "sentences": [{"text": "Take a house with one million in GGR for the month.", "start": 6.99, "end": 10.35}, {"text": "Before it reaches your pocket, out goes the royalty for every game provider.", "start": 10.65, "end": 15.25}, {"text": "Out goes the country's tax.", "start": 15.55, "end": 17.21}, {"text": "Out goes the fee for every payment method, on deposits and withdrawals.", "start": 17.51, "end": 22.16}]}, {"start": 22.74, "sentences": [{"text": "Out goes the bonus, and part of it went to players who would have deposited anyway.", "start": 22.74, "end": 27.75}, {"text": "Out goes the affiliate and influencer commission, even for depositors who never came back.", "start": 28.05, "end": 33.69}]}, {"start": 34.27, "sentences": [{"text": "In this example, out of one million, four hundred forty-five thousand are left.", "start": 34.27, "end": 39.35}, {"text": "And the GGR panel doesn't show which player, which country and which game the rest went to.", "start": 39.65, "end": 45.44}]}, {"start": 46.02, "sentences": [{"text": "That's why so many houses cut what makes money and keep paying for what loses it.", "start": 46.02, "end": 51.05}]}]},SUB=[["Every betting house owner looks at the same number first: GGR.", "And that number lies to you."], ["Take a house with one million in GGR for the month.", "Before it reaches your pocket, out goes the royalty for every game provider.", "Out goes the country's tax.", "Out goes the fee for every payment method, on deposits and withdrawals."], ["Out goes the bonus, and part of it went to players who would have deposited anyway.", "Out goes the affiliate and influencer commission, even for depositors who never came back."], ["In this example, out of one million, four hundred forty-five thousand are left.", "And the GGR panel doesn't show which player, which country and which game the rest went to."], ["That's why so many houses cut what makes money and keep paying for what loses it."]],LOC='en-US',CUR='$';</script>
+<script>const TIMING={"duration": 80.41, "paragraphs": [{"start": 0.3, "sentences": [{"text": "Every betting house owner opens the dashboard and looks at GGR first.", "start": 0.3, "end": 5.44}, {"text": "And that is exactly the number that hides where your money is going.", "start": 5.82, "end": 9.63}]}, {"start": 10.29, "sentences": [{"text": "Take a house that made one million in GGR this month.", "start": 10.29, "end": 14.06}, {"text": "First, the royalty for each game provider comes out.", "start": 14.44, "end": 17.58}, {"text": "Then the country's tax comes out.", "start": 17.96, "end": 19.76}, {"text": "Then the fee for each payment method, on deposits and on withdrawals.", "start": 20.14, "end": 24.51}]}, {"start": 25.17, "sentences": [{"text": "The bonus comes out, and a big part of it goes to players who would have deposited anyway.", "start": 25.17, "end": 30.45}, {"text": "The affiliate and influencer commission comes out, even for depositors who never came back.", "start": 30.83, "end": 36.66}]}, {"start": 37.32, "sentences": [{"text": "In this example, out of one million, four hundred forty-five thousand are left.", "start": 37.32, "end": 42.65}, {"text": "And your dashboard doesn't show which player, which country and which game the rest went to.", "start": 43.03, "end": 48.11}]}, {"start": 48.77, "sentences": [{"text": "Without seeing this, a house cuts what makes money, keeps paying for what loses money, and repeats the same mistake every month.", "start": 48.77, "end": 57.36}]}, {"start": 58.02, "sentences": [{"text": "And that mistake gets more expensive every month, because the competitor that already measures the profit of each player can pay more for the same traffic and takes your best players.", "start": 58.02, "end": 69.5}, {"text": "There are other betting CRMs out there.", "start": 69.88, "end": 72.24}, {"text": "They count deposits and send messages, but they don't show how much real profit each action left in your pocket.", "start": 72.62, "end": 79.75}]}]},SUB=[["Every betting house owner opens the dashboard and looks at GGR first.", "And that is exactly the number that hides where your money is going."], ["Take a house that made one million in GGR this month.", "First, the royalty for each game provider comes out.", "Then the country's tax comes out.", "Then the fee for each payment method, on deposits and on withdrawals."], ["The bonus comes out, and a big part of it goes to players who would have deposited anyway.", "The affiliate and influencer commission comes out, even for depositors who never came back."], ["In this example, out of one million, four hundred forty-five thousand are left.", "And your dashboard doesn't show which player, which country and which game the rest went to."], ["Without seeing this, a house cuts what makes money, keeps paying for what loses money, and repeats the same mistake every month."], ["And that mistake gets more expensive every month, because the competitor that already measures the profit of each player can pay more for the same traffic and takes your best players.", "There are other betting CRMs out there.", "They count deposits and send messages, but they don't show how much real profit each action left in your pocket."]],LOC='en-US',CUR='$';</script>
 <script src="../assets/engine.js"></script>
 <script>
 /* A · o GGR */
@@ -97,7 +113,19 @@ tl.to('#flowOk',{opacity:.12,duration:.3},S(4,0)+1.85);tl.to('#laneOk',{x:-30,ro
 tl.to('#laneBad',{boxShadow:'inset 0 0 0 3px #ff4d3d, 0 0 80px -20px #ff4d3d',duration:.5},S(4,0)+3.2);
 say('#l5',S(4,0)+.3);
 tl.fromTo('#next',{opacity:0,y:20},{opacity:1,y:0,duration:.5,immediateRender:false},TIMING.duration-1.4);
-breath(P[4].start+1.2,DUR,1.04);
+breath(P[4].start+1.2,P[5].start-.9,1.04);
+/* E · o erro fica mais caro + outros CRMs */
+unsay('#l5',P[5].start-.4);into(P[5].start,6620,540,1.3);settle(P[5].start,7660,540,1);
+say('#l6',S(5,0)+.15);fly('#hc',S(5,0)+.5,{x:-120,y:0,rotate:0,scale:.95},.7);fly('#hx',S(5,0)+.8,{x:120,y:0,rotate:0,scale:.95},.7);
+(()=>{const f=$('#mig');for(let i=0;i<6;i++){const d=document.createElement('i');d.style.left=(i*17)+'%';f.appendChild(d);}})();
+fadeIn('#mig',S(5,0)+1.4,.3);tl.fromTo('#mig i',{xPercent:0},{xPercent:520,duration:1.1,ease:'none',repeat:6,immediateRender:false},S(5,0)+1.4);
+count('#hcn',100,62,S(5,0)+1.6,Math.max(1.5,E(5,0)-S(5,0)-2),v=>Math.round(v));count('#hxn',100,138,S(5,0)+1.6,Math.max(1.5,E(5,0)-S(5,0)-2),v=>Math.round(v));
+unsay('#l6',S(5,1)-.35);out(['#hc','#hx','#mig'],S(5,1)-.35,.3);
+fly('#crm',S(5,1)+.05,{x:0,y:80,rotate:-1,scale:.96},.7);
+['#k1','#k2'].forEach((k,i)=>fly(k,S(5,1)+.6+i*.35,{x:-60,y:0,rotate:0,scale:1},.45));
+fly('#k3',S(5,2)+(E(5,2)-S(5,2))*.45,{x:-60,y:0,rotate:0,scale:1},.45);
+tl.fromTo('#kq',{scale:1},{scale:1.35,duration:.3,yoyo:true,repeat:3,ease:'power2.inOut',immediateRender:false},S(5,2)+(E(5,2)-S(5,2))*.45+.5);
+breath(S(5,1)+.8,DUR,1.04);
 
 finish();
 </script>
