@@ -1866,7 +1866,7 @@ document.addEventListener('visibilitychange', function () { if (document.hidden)
       <svg class="sim-chart" viewBox="0 0 520 168" aria-hidden="true"></svg>
       <p class="sim-leg"><span><i style="background:#ff6a00"></i>Royalty-free games</span><span><i style="background:#ffd27a"></i>Wasted bonus detector</span></p>
       <div class="sim-foot">
-        <a class="sim-cta" href="#contato">I want my house's diagnosis<i aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg></i></a>
+        <a class="sim-cta" href="#diagnostico">I want my house's diagnosis<i aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg></i></a>
         <p class="sim-note">Math with the numbers you entered. Your house's comes out in the free diagnosis.</p>
       </div>
       <p class="sim-sr sim-say"></p>
@@ -1913,6 +1913,200 @@ document.addEventListener('visibilitychange', function () { if (document.hidden)
   update(true);
 })();
 </script>
+<style>
+#diagnostico .diag-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:0 0 28px}
+#diagnostico .diag-field{display:grid;grid-template-rows:1fr auto;min-width:0}
+#diagnostico .diag-field:first-child{grid-column:1/-1}
+#diagnostico .diag-field .sim-row{margin:0 0 8px}
+#diagnostico .diag-field :is(input,select){box-sizing:border-box;width:100%;min-width:0;min-height:52px;padding:0 14px;border:1px solid var(--line);border-radius:14px;background:#fff;color:var(--ink);font:650 20px/1.2 "Inter Tight",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+#diagnostico .diag-field :is(input,select):focus-visible{border-color:var(--ink);outline:2px solid var(--a);outline-offset:2px}
+#diagnostico .diag-estimates{margin:0 0 20px}
+#diagnostico .diag-month{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:12px;margin:0 0 8px}
+#diagnostico .diag-month .sim-total{order:-1;margin:0;white-space:normal;overflow-wrap:anywhere}
+#diagnostico .diag-badge{padding:5px 9px;border-radius:99px;background:rgba(255,210,122,.14);color:var(--g);font:600 11px/1.3 var(--mono);text-transform:uppercase}
+#diagnostico .diag-year{font-size:12px;line-height:1.4}
+#diagnostico .diag-year b{margin-left:6px;font:700 18px/1.2 "Inter Tight",system-ui,sans-serif}
+#diagnostico #diag-contact{max-width:100%;justify-content:space-between;white-space:normal;color:var(--ink);line-height:1.2}
+#diagnostico #diag-contact i{flex:none}
+#diagnostico #diag-contact:focus-visible{outline:2px solid var(--a);outline-offset:4px}
+@media (max-width:520px){#diagnostico .diag-month .sim-total{font-size:clamp(24px,calc(15vw - 24px),40px)}#diagnostico .diag-badge{max-width:15ch;text-align:center}}
+@media (max-width:360px){#diagnostico .diag-fields{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="sim" id="diagnostico" aria-labelledby="diag-title">
+  <div class="sim-in">
+    <div>
+      <p class="sim-idx">09 / Diagnose your operation</p>
+      <h2 id="diag-title">Diagnose your operation</h2>
+      <p class="sim-lead">See where your operation leaves money on the table using your own numbers.</p>
+      <div class="diag-fields">
+        <div class="diag-field">
+          <div class="sim-row"><label for="diag-currency">Currency</label></div>
+          <select id="diag-currency">
+            <option value="BRL">BRL (R$)</option>
+            <option value="USD">USD ($)</option>
+            <option value="PHP">PHP (₱)</option>
+            <option value="INR">INR (₹)</option>
+            <option value="MXN">MXN (MX$)</option>
+          </select>
+        </div>
+        <div class="diag-field">
+          <div class="sim-row"><label for="diag-signup">Monthly sign-ups</label></div>
+          <input id="diag-signup" type="number" min="0" step="1" placeholder="10000">
+        </div>
+        <div class="diag-field">
+          <div class="sim-row"><label for="diag-first">First deposits (% of sign-ups)</label></div>
+          <input id="diag-first" type="number" min="0" max="100" step="any" placeholder="25">
+        </div>
+        <div class="diag-field">
+          <div class="sim-row"><label for="diag-deposit">Average deposit</label></div>
+          <input id="diag-deposit" type="number" min="0" step="any" placeholder="120" aria-describedby="diag-currency">
+        </div>
+        <div class="diag-field">
+          <div class="sim-row"><label for="diag-second">Second deposits (% of first-time depositors)</label></div>
+          <input id="diag-second" type="number" min="0" max="100" step="any" placeholder="40">
+        </div>
+        <div class="diag-field">
+          <div class="sim-row"><label for="diag-bonus">Monthly bonus spending</label></div>
+          <input id="diag-bonus" type="number" min="0" step="any" placeholder="8000" aria-describedby="diag-currency">
+        </div>
+        <div class="diag-field">
+          <div class="sim-row"><label for="diag-inactive">Players who last deposited over 30 days ago</label></div>
+          <input id="diag-inactive" type="number" min="0" step="1" placeholder="3000">
+        </div>
+      </div>
+      <p class="sim-lead">Adjustable assumptions. Change them to see other scenarios. We measure the actual figures using your operation’s data.</p>
+      <div class="sim-ctl">
+        <div class="sim-row"><label for="diag-r">Recover sign-ups without deposits</label><output id="diag-r-value" for="diag-r">5%</output></div>
+        <input class="sim-range" id="diag-r" type="range" min="0" max="100" step="1" value="5">
+      </div>
+      <div class="sim-ctl">
+        <div class="sim-row"><label for="diag-s">Bring players back for a second deposit</label><output id="diag-s-value" for="diag-s">5%</output></div>
+        <input class="sim-range" id="diag-s" type="range" min="0" max="100" step="1" value="5">
+      </div>
+      <div class="sim-ctl">
+        <div class="sim-row"><label for="diag-b">Save wasted bonuses</label><output id="diag-b-value" for="diag-b">20%</output></div>
+        <input class="sim-range" id="diag-b" type="range" min="0" max="100" step="1" value="20">
+      </div>
+      <div class="sim-ctl">
+        <div class="sim-row"><label for="diag-p">Reactivate inactive players</label><output id="diag-p-value" for="diag-p">3%</output></div>
+        <input class="sim-range" id="diag-p" type="range" min="0" max="100" step="1" value="3">
+      </div>
+    </div>
+    <div class="sim-card">
+      <div class="diag-estimates" role="status">
+        <p class="diag-month"><span class="diag-badge">Monthly estimate</span> <b class="sim-total" id="diag-month">R$ 0,00</b></p>
+        <p class="sim-top diag-year"><span>Annual estimate <b id="diag-year">R$ 0,00</b></span></p>
+      </div>
+      <p id="diag-largest" hidden><span>Your largest leak is in</span> <strong></strong></p>
+      <ol id="diag-results" class="sim-ctl">
+        <li class="sim-stat" data-scenario="r">
+          <strong>Sign-ups who never deposited</strong>
+          <p><span data-pool></span><br><span data-formula></span> = <b data-amount></b></p>
+          <span>PIX recovery</span>
+        </li>
+        <li class="sim-stat" data-scenario="s">
+          <strong>Players who never made a second deposit</strong>
+          <p><span data-pool></span><br><span data-formula></span> = <b data-amount></b></p>
+          <span>Second deposit flow</span>
+        </li>
+        <li class="sim-stat" data-scenario="b">
+          <strong>Bonuses for players who would deposit anyway</strong>
+          <p><span data-pool></span><br><span data-formula></span> = <b data-amount></b></p>
+          <span>Wasted bonus detector with a control group</span>
+        </li>
+        <li class="sim-stat" data-scenario="p">
+          <strong>Players inactive for over 30 days</strong>
+          <p><span data-pool></span><br><span data-formula></span> = <b data-amount></b></p>
+          <span>Reactivation by player temperature</span>
+        </li>
+      </ol>
+      <a class="sim-cta" id="diag-contact" data-contato="whatsappDiagnostico" href="#contato">I want a diagnosis using my operation’s real data<i aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg></i></a>
+    </div>
+  </div>
+</section>
+<script>
+(function () {
+  const root = document.getElementById('diagnostico');
+  const field = (key) => root.querySelector('#diag-' + key);
+  const currency = field('currency');
+  const locale = document.documentElement.lang;
+  const number = new Intl.NumberFormat(locale, {maximumSignificantDigits: 12});
+  const percent = new Intl.NumberFormat(locale, {style: 'percent', maximumFractionDigits: 6});
+  const fields = ['signup', 'first', 'deposit', 'second', 'bonus', 'inactive'];
+  const scenarios = [...root.querySelectorAll('[data-scenario]')];
+  const symbols = {BRL: 'R$', USD: '$', PHP: '₱', INR: '₹', MXN: 'MX$'};
+  let contact = '#contato';
+
+  function value(key) {
+    const input = field(key);
+    const amount = input.valueAsNumber;
+    return Number.isFinite(amount) ? Math.max(0, Math.min(amount, input.max ? Number(input.max) : Number.MAX_SAFE_INTEGER)) : 0;
+  }
+
+  function render() {
+    const money = new Intl.NumberFormat(locale, {style: 'currency', currency: currency.value, currencyDisplay: 'narrowSymbol'});
+    const format = (amount) => money.formatToParts(amount).map((part) => part.type === 'currency' ? symbols[currency.value] : part.value).join('');
+    const [signups, firstPercent, deposit, secondPercent, bonus, inactive] = fields.map(value);
+    const first = firstPercent / 100;
+    const second = secondPercent / 100;
+    const pools = [
+      {value: signups * (1 - first), formula: number.format(signups) + ' × (1 − ' + percent.format(first) + ')', deposit},
+      {value: signups * first * (1 - second), formula: number.format(signups) + ' × ' + percent.format(first) + ' × (1 − ' + percent.format(second) + ')', deposit},
+      {value: bonus, formula: '', deposit: null},
+      {value: inactive, formula: '', deposit},
+    ];
+    let total = 0;
+    const ranked = scenarios.map((card, index) => {
+      const key = card.dataset.scenario;
+      const rate = value(key) / 100;
+      const pool = pools[index];
+      const amount = pool.value * rate * (pool.deposit ?? 1);
+      total += amount;
+      const base = pool.deposit === null ? format(pool.value) : number.format(pool.value);
+      field(key + '-value').textContent = percent.format(rate);
+      field(key).style.setProperty('--p', value(key) + '%');
+      card.querySelector('[data-pool]').textContent = pool.formula ? pool.formula + ' = ' + base : '';
+      card.querySelector('[data-formula]').textContent = base + ' × ' + percent.format(rate)
+        + (pool.deposit === null ? '' : ' × ' + format(pool.deposit));
+      card.querySelector('[data-amount]').textContent = format(amount);
+      return {card, amount};
+    }).sort((a, b) => b.amount - a.amount);
+    ranked.forEach(({card}, index) => {
+      const results = field('results');
+      if (results.children[index] !== card) results.insertBefore(card, results.children[index]);
+    });
+    const largest = field('largest');
+    largest.hidden = total === 0;
+    largest.querySelector('strong').textContent = ranked[0].card.querySelector('strong').textContent;
+    field('month').textContent = format(total);
+    field('year').textContent = format(total * 12);
+    field('year').title = format(total) + ' × 12';
+
+    if (contact !== '#contato') {
+      const url = new URL(contact);
+      const message = ['I want a diagnosis of my operation.', currency.value];
+      fields.forEach((key) => {
+        if (field(key).value === '') return;
+        const amount = value(key);
+        const label = root.querySelector('label[for="diag-' + key + '"]').textContent;
+        const formatted = key === 'deposit' || key === 'bonus' ? format(amount)
+          : key === 'first' || key === 'second' ? percent.format(amount / 100) : number.format(amount);
+        message.push(label + ' — ' + formatted);
+      });
+      url.searchParams.set('text', message.join(String.fromCharCode(10)));
+      field('contact').href = url.href;
+    }
+  }
+
+  root.addEventListener('input', render);
+  document.addEventListener('DOMContentLoaded', () => {
+    contact = field('contact').getAttribute('href');
+    render();
+  });
+  render();
+})();
+</script>
+
 <!-- Dobra 7: Tráfego e afiliados (Sankey com partículas: de onde vem o lucro) -->
 <style>
 .tf{background:var(--ink);color:#fff;padding:clamp(72px,10vw,140px) clamp(18px,2.25vw,30px)}
@@ -1953,7 +2147,7 @@ document.addEventListener('visibilitychange', function () { if (document.hidden)
 <section class="tf" id="trafego" aria-labelledby="tf-t">
  <div class="tf-in">
   <header class="tf-head">
-    <p class="tf-idx">09 / Traffic and affiliates</p>
+    <p class="tf-idx">10 / Traffic and affiliates</p>
     <h2 id="tf-t" data-anot-box>The <span data-anot="marca-texto">cheapest</span> depositor can be the one that <em>loses you money</em>.</h2>
     <p class="tf-lead">CAIYUAN links every player to the source that brought them, whether an ad, an influencer, an affiliate or organic, and shows the real profit of each source after royalties, fees, taxes, bonuses and commissions. Then you cut whoever only brings depositors and double down on whoever brings players who stay.</p>
   </header>
@@ -2085,7 +2279,7 @@ document.addEventListener('visibilitychange', function () { if (document.hidden)
 <section class="eq" id="equipe" aria-labelledby="eq-t">
  <div class="eq-in">
   <header class="eq-head">
-    <p class="eq-idx">10 / Staff and finance</p>
+    <p class="eq-idx">11 / Staff and finance</p>
     <h2 id="eq-t" data-anot-box>Time clock, payroll and <em>提成</em> close <span data-anot="marca-texto">on their own</span>.</h2>
     <p class="eq-lead">Each employee clocks in, takes a break and clocks out on the panel, in their own time zone. CAIYUAN matches it with the schedule you set, separates late arrivals, absences and overtime, adds the 提成 commission of whoever hit target and delivers the payroll ready. The rules are yours: tolerance, overtime multiplier, hour bank and deductions.</p>
   </header>
@@ -2207,7 +2401,7 @@ document.addEventListener('visibilitychange', function () { if (document.hidden)
 <section class="cb" id="chefe" aria-labelledby="cb-t">
  <div class="cb-in">
   <div>
-    <p class="cb-idx">11 / AI and boss in your pocket</p>
+    <p class="cb-idx">12 / AI and boss in your pocket</p>
     <h2 id="cb-t" data-anot-box>The whole house <span data-anot="marca-texto">in your phone</span>. <em>In Chinese, if you like.</em></h2>
     <p class="cb-lead">Every day, at the time you choose, the 日报 daily report reaches your Telegram or the WhatsApp of your BM: deposits, real profit, alerts and the 3 best actions from the money queue. You approve by replying with a code. If you prefer listening, it sends audio in Portuguese, English or Chinese.</p>
     <div class="cb-pts">
@@ -2267,7 +2461,7 @@ document.addEventListener('visibilitychange', function () { if (document.hidden)
 <section class="cc" id="comeco" aria-labelledby="cc-t">
  <div class="cc-stick">
   <header class="cc-head">
-    <p class="cc-idx">12 / How you start</p>
+    <p class="cc-idx">13 / How you start</p>
     <h2 id="cc-t" data-anot-box>From trial to <span data-anot="marca-texto">first proven</span> profit.</h2>
     <div class="cc-prog" aria-hidden="true"><i></i></div>
   </header>
@@ -2330,7 +2524,7 @@ document.addEventListener('visibilitychange', function () { if (document.hidden)
 <section class="ls" id="licenca" aria-labelledby="ls-t">
  <div class="ls-in">
   <header class="ls-head">
-    <p class="ls-idx">13 / License and security</p>
+    <p class="ls-idx">14 / License and security</p>
     <h2 id="ls-t" data-anot-box>The system is yours. <span data-anot="marca-texto">The data</span> too.</h2>
     <p class="ls-lead">You get the source code and install it on your server. There is no monthly fee, and your players' data doesn't go through anyone's server. Not even mine.</p>
   </header>
@@ -2395,7 +2589,7 @@ document.addEventListener('visibilitychange', function () { if (document.hidden)
 </style>
 <section class="fq" id="faq" aria-labelledby="fq-t">
  <div class="fq-in">
-  <div class="fq-side"><p class="fq-idx">14 / Questions</p><h2 id="fq-t">Before you <em>ask</em>.</h2><p>Didn't find yours? Message me on WhatsApp or Telegram and I'll answer personally.</p></div>
+  <div class="fq-side"><p class="fq-idx">15 / Questions</p><h2 id="fq-t">Before you <em>ask</em>.</h2><p>Didn't find yours? Message me on WhatsApp or Telegram and I'll answer personally.</p></div>
   <div class="fq-list">
    <div class="fq-it"><button class="fq-q" type="button" aria-expanded="false">Do I need a developer?<i aria-hidden="true"></i></button><div class="fq-a"><div><p>For daily use, no: everything is done on the panel, and every feature has a video in 4 languages. To install, the step-by-step takes about 30 minutes and anyone who can access a server can follow it. To connect the house, your platform's developer sends the events using the contract and examples that come ready. If you get stuck anywhere, I help.</p></div></div></div>
    <div class="fq-it"><button class="fq-q" type="button" aria-expanded="false">Does it work with my platform?<i aria-hidden="true"></i></button><div class="fq-a"><div><p>It works with any platform that can notify CAIYUAN when a sign-up, deposit, withdrawal or bet happens. That includes in-house platforms, white label and 包网 turnkey. Before buying, you can test the connection during the 2 days.</p></div></div></div>
@@ -2465,8 +2659,9 @@ document.addEventListener('visibilitychange', function () { if (document.hidden)
   </footer>
 </section>
 <script>
+/* O diagnóstico usa o número do mesmo contato porque wa.me/message descarta o texto preenchido. */
 /* Contato: preencha aqui o link do WhatsApp (https://wa.me/55DDDNUMERO) e do Telegram (https://t.me/usuario). Vazio = o botão leva para esta seção. */
-(function(){ var C={whatsapp:'https://wa.me/message/JZNAO4JTXDA4L1',telegram:'https://t.me/fonseca_tetelestai'};
+(function(){ var C={whatsapp:'https://wa.me/message/JZNAO4JTXDA4L1',whatsappDiagnostico:'https://wa.me/5521982027149',telegram:'https://t.me/fonseca_tetelestai'};
   document.querySelectorAll('[data-contato]').forEach(function(a){var u=C[a.dataset.contato]; if(u){a.href=u;a.target='_blank';a.rel='noopener';}}); })();
 /* Entrada suave dos blocos ao rolar a página */
 (function(){ if(matchMedia('(prefers-reduced-motion: reduce)').matches||!('IntersectionObserver' in window)) return;
