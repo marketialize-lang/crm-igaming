@@ -53,6 +53,7 @@ const CHANNEL_LEVEL = new Set<SuppressionReason>(["sem_email", "sem_push", "sem_
 
 export interface MailJob {
   from: string; to: string; subject: string; text: string; html: string; headers: Record<string, string>; replyTo?: string;
+  image?: Buffer;
   /** SMTP proprio da casa; null = SMTP global da instancia. */
   smtp: { host: string; port: number; secure: boolean; user?: string; pass?: string } | null;
 }
@@ -85,7 +86,7 @@ export async function defaultSendMail(job: MailJob): Promise<{ accepted: boolean
     if (transporters.size > 50) transporters.clear();
     transporters.set(key, t);
   }
-  const info = await t.sendMail({ from: job.from, to: job.to, subject: job.subject, text: job.text, html: job.html, headers: job.headers, replyTo: job.replyTo });
+  const info = await t.sendMail({ from: job.from, to: job.to, subject: job.subject, text: job.text, html: job.html, headers: job.headers, replyTo: job.replyTo, attachments: job.image ? [{ filename: "caiyuan.png", content: job.image, cid: "caiyuan-media" }] : undefined });
   return { accepted: (info.accepted ?? []).length > 0, id: info.messageId };
 }
 
@@ -175,6 +176,7 @@ export interface MultiInput {
   /** Assunto (e-mail) / titulo (Web Push e pop-up) por idioma. */
   subject?: Record<string, string>;
   emailTemplateId?: string | null;
+  aiMediaId?: string | null;
   bonusId?: string | null;
   linkUrl?: string | null;
   sourceType: SourceType;
@@ -586,11 +588,11 @@ export class ChannelsService {
     const plan = ch === "webpush" && rest.length ? { rest, freeOnly: !!input.freeOnly, input: planOf(input) } : null;
     await tx.execute(sql`
       insert into channel_messages (id, tenant_id, brand_id, player_id, channel, locale, status, source_type, source_id, run_id, campaign_id, bonus_id, category, is_offer,
-                                    email_template_id, title_enc, body_enc, variables_enc, plan, scheduled_for, expires_at, created_at, segments, encoding, currency, cost)
+                                    email_template_id, title_enc, body_enc, variables_enc, plan, scheduled_for, expires_at, created_at, segments, encoding, currency, cost, ai_media_id)
       values (${msgId}, ${input.tenantId}, ${input.brandId}, ${p.id}, ${ch}, ${locale}, 'na_fila', ${input.sourceType}, ${input.sourceId ?? input.campaignId ?? null}, ${input.runId ?? null},
               ${input.campaignId ?? null}, ${input.bonusId ?? null}, ${category}, ${!input.informational && category === "marketing"}, ${input.emailTemplateId ?? null},
               ${this.crypto.encrypt(title)}, ${this.crypto.encrypt(body)}, ${this.crypto.encrypt(JSON.stringify(vars))}, ${plan ? JSON.stringify(plan) : null}::jsonb,
-              ${scheduledFor}, ${expiresAt}, ${now}, ${smsInfo?.segments ?? null}, ${smsInfo?.encoding ?? null}, ${smsInfo?.currency ?? null}, ${smsInfo?.cost ?? 0})`);
+              ${scheduledFor}, ${expiresAt}, ${now}, ${smsInfo?.segments ?? null}, ${smsInfo?.encoding ?? null}, ${smsInfo?.currency ?? null}, ${smsInfo?.cost ?? 0}, ${ch === "email" || ch === "popup" ? input.aiMediaId ?? null : null})`);
     if (input.bonusId && input.sourceType !== "system") {
       await tx.execute(sql`
         insert into bonus_offers (tenant_id, brand_id, bonus_id, player_id, source_type, source_id, message_id, offered_at)
@@ -683,8 +685,12 @@ export class ChannelsService {
     const base = config.publicBaseUrl.replace(/\/$/, "");
     const unsub = `${base}/e/u/${signEventToken("unsub", tenantId, m.id)}`;
     try {
+      const image = m.ai_media_id ? await this.db.withTenant(tenantId, async (tx) => (
+        await one(tx, sql`select png from ai_media_assets where id = ${m.ai_media_id} and brand_id = ${m.brand_id}`)
+      )?.png as Buffer | undefined) : undefined;
+      const html = image ? body.html.replace(/<body(?:\s[^>]*)?>/i, '$&<img src="cid:caiyuan-media" alt="" style="max-width:100%;height:auto">') : body.html;
       const r = await channelTransports.sendMail({
-        from: this.fromHeader(cfg.email, brandName), to: this.crypto.decrypt(p.email_enc), subject: this.crypto.decrypt(m.title_enc), text: body.text, html: body.html,
+        from: this.fromHeader(cfg.email, brandName), to: this.crypto.decrypt(p.email_enc), subject: this.crypto.decrypt(m.title_enc), text: body.text, html, image,
         headers: { "List-Unsubscribe": `<${unsub}>`, "List-Unsubscribe-Post": "List-Unsubscribe=One-Click", "X-CRM-Message": m.id }, replyTo: cfg.email.replyTo, smtp: this.smtpOf(cfg.email),
       });
       await this.db.withTenant(tenantId, (tx) => tx.execute(sql`
@@ -906,8 +912,11 @@ export class ChannelsService {
         }
         await tx.execute(sql`update channel_messages set status = 'enviada', dispatched_at = ${now}, sent_at = ${now} where id = ${m.id}`);
         const vars = JSON.parse(this.crypto.decrypt(m.variables_enc)) as Record<string, string>;
+        const image = m.ai_media_id ? await one(tx, sql`
+          select png from ai_media_assets where id = ${m.ai_media_id} and brand_id = ${a.brandId}`) : undefined;
         return {
           message: {
+            ...(image ? { image: "data:image/png;base64," + (image.png as Buffer).toString("base64") } : {}),
             id: m.id as string, title: this.crypto.decrypt(m.title_enc), body: this.crypto.decrypt(m.body_enc), url: vars.link || null, lang: (m.locale ?? null) as string | null,
             expiresAt: iso(m.expires_at), token: signEventToken("evt", a.tenantId, m.id),
           },

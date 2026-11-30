@@ -16,15 +16,18 @@ export const agentTools = {
   owner_analysis: ["dashboard"],
   partner_analysis: ["influencers"],
   setup_assistance: ["documentation"],
+  campaign: ["campaigns"],
+  image: ["media"],
+  operation: ["operations"],
 } as const;
-const agentKinds = ["copilot", "support", "owner_analysis", "partner_analysis", "setup_assistance"] as const;
+const agentKinds = ["copilot", "support", "owner_analysis", "partner_analysis", "setup_assistance", "campaign", "image", "operation"] as const;
 export const agentSchema = z.object({
   name: z.string().trim().min(1).max(100),
   kind: z.enum(agentKinds),
   model: z.string().trim().max(100).nullable(),
   instructions: z.string().trim().max(2000),
-  tools: z.array(z.enum(["conversation", "knowledge", "dashboard", "influencers", "documentation"])).max(2),
-  channels: z.array(z.enum(["whatsapp", "panel"])).min(1).max(1),
+  tools: z.array(z.enum(["conversation", "knowledge", "dashboard", "influencers", "documentation", "campaigns", "media", "operations"])).max(2),
+  channels: z.array(z.enum(["whatsapp", "panel", "email", "webpush", "popup"])).min(1).max(4),
   languages: z.array(z.enum(AI_LANGS)).min(1).max(4),
   autonomy: z.enum(["sugerir", "aprovar"]),
   dailyTokens: z.number().int().min(1).max(1_000_000_000),
@@ -37,7 +40,10 @@ export const agentSchema = z.object({
   if (agent.tools.length !== required.length || required.some((tool) => !agent.tools.some((value) => value === tool))) {
     ctx.addIssue({ code: "custom", path: ["tools"], message: "selecione as ferramentas necessárias ao agente" });
   }
-  if (agent.channels[0] !== (["copilot", "support"].includes(agent.kind) ? "whatsapp" : "panel")) {
+  const canonical = ["copilot", "support"].includes(agent.kind) ? "whatsapp" : "panel";
+  if (agent.kind === "campaign"
+    ? agent.channels.includes("panel") || new Set(agent.channels).size !== agent.channels.length
+    : agent.channels.length !== 1 || agent.channels[0] !== canonical) {
     ctx.addIssue({ code: "custom", path: ["channels"], message: "canal incompatível com a função" });
   }
 });
@@ -150,18 +156,18 @@ export class AiAgentsService {
         join brands br on br.id = b.brand_id
         where a.enabled and a.id = ${agentId} and v.kind = ${kind} and ${language} = any(v.languages)`);
       if (!agent) throw notFound("agente");
-      return { version: Number(agent.version), instructions: redactPii(String(agent.instructions)), timezone: String(agent.timezone ?? "UTC") };
+      return { version: Number(agent.version), instructions: redactPii(String(agent.instructions)), timezone: String(agent.timezone ?? "UTC"), autonomy: String(agent.autonomy), channels: agent.channels as string[] };
     });
   }
 
   async panelChoices(user: SessionUser, brandId: string, kind: typeof agentKinds[number]) {
     if (!allowedBrand(user, brandId)) throw notFound("casa");
     return this.db.withTenant(user.tenantId, async (tx) => (await rows(tx, sql`
-      select a.id, v.name, v.kind, v.languages from ai_agents a
+      select a.id, v.name, v.kind, v.languages, v.channels from ai_agents a
       join ai_agent_versions v on v.agent_id = a.id and v.version = a.current_version
       join ai_agent_brands b on a.id = b.agent_id and b.brand_id = ${brandId}
-      where a.enabled and v.kind = ${kind} and 'panel' = any(v.channels) order by v.name, a.id
-    `)).map((r) => ({ id: r.id, name: r.name, kind: r.kind, languages: r.languages })));
+      where a.enabled and v.kind = ${kind} order by v.name, a.id
+    `)).map((r) => ({ id: r.id, name: r.name, kind: r.kind, languages: r.languages, channels: r.channels })));
   }
 
   async knowledge(user: SessionUser, brandId: string) {

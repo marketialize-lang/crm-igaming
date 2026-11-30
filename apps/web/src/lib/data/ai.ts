@@ -99,10 +99,13 @@ export const supportApi = {
 };
 
 export type AnalysisKind = "owner_analysis" | "partner_analysis" | "setup_assistance";
-export type CustomAgentKind = "copilot" | "support" | AnalysisKind;
+export type WorkflowKind = "campaign" | "image" | "operation";
+export type CampaignAiChannel = "email" | "webpush" | "popup" | "whatsapp";
+export type CustomAgentKind = "copilot" | "support" | AnalysisKind | WorkflowKind;
 export const AGENT_TOOLS = {
   copilot: ["conversation"], support: ["conversation", "knowledge"],
   owner_analysis: ["dashboard"], partner_analysis: ["influencers"], setup_assistance: ["documentation"],
+  campaign: ["campaigns"], image: ["media"], operation: ["operations"],
 } satisfies Record<CustomAgentKind, string[]>;
 export interface CustomAgentInput {
   name: string;
@@ -110,7 +113,7 @@ export interface CustomAgentInput {
   model: string | null;
   instructions: string;
   tools: (typeof AGENT_TOOLS)[CustomAgentKind];
-  channels: ["whatsapp" | "panel"];
+  channels: ("panel" | CampaignAiChannel)[];
   languages: AiLocale[];
   autonomy: Exclude<AiAutonomy, "piloto">;
   dailyTokens: number;
@@ -119,7 +122,7 @@ export interface CustomAgentInput {
   brandIds: string[];
 }
 export type CustomAgent = CustomAgentInput & { id: string; version: number; createdAt: string };
-export type AgentChoice = Pick<CustomAgent, "id" | "name" | "kind" | "languages">;
+export type AgentChoice = Pick<CustomAgent, "id" | "name" | "kind" | "languages"> & { channels?: CustomAgent["channels"] };
 export interface KnowledgeInput {
   brandId: string;
   language: AiLocale;
@@ -159,4 +162,31 @@ export const aiAnalysesApi = {
   partner: (id: string, body: AnalysisScope & { partnerId: string; period: string }) => req<AnalysisResult>("POST", `/ai/analyses/${id}/partner`, body),
   setup: (id: string, body: AnalysisScope & { topic: "install" | "connection" | "channels"; question: string }) =>
     req<AnalysisResult>("POST", `/ai/analyses/${id}/setup`, body),
+};
+
+export type AiCampaignDraft = {
+  id: string; status: "pending" | "approved" | "rejected"; channel: CampaignAiChannel;
+  variants: Record<string, { subject?: string; text: string }>; autonomy?: "aprovar" | "sugerir";
+};
+export type ImageRatio = "1:1" | "4:5" | "9:16" | "16:9";
+export type ImagePurpose = "bonus" | "campaign" | "popup" | "post";
+export type AiMediaAsset = { id: string; ratio: ImageRatio; purpose: ImagePurpose; createdAt: string };
+export type OperationKind = "queue" | "deposits" | "withdrawals" | "events";
+export type AiOperationTask = { id: string; kind: OperationKind; evidence: number; status: string; day: string };
+export type OperationReview = { summary: string; checkedAt: string; facts: Record<OperationKind, number>; tasks: { id: string; kind: OperationKind; evidence: number; status: string }[] };
+export const aiWorkflowsApi = {
+  choices: (brandId: string, kind: WorkflowKind) => req<AgentChoice[]>("GET", `/ai/workflows/choices?brandId=${encodeURIComponent(brandId)}&kind=${kind}`),
+  draft: (id: string, body: AnalysisScope & { channel: CampaignAiChannel; goal: string; languages: AiLocale[] }) =>
+    req<AiCampaignDraft>("POST", `/ai/agents/${id}/campaign-draft`, body),
+  approvedDrafts: (brandId: string) => req<AiCampaignDraft[]>("GET", `/ai/campaign-drafts/approved?brandId=${encodeURIComponent(brandId)}`),
+  tasks: (brandId: string) => req<AiOperationTask[]>("GET", `/ai/operations/tasks?brandId=${encodeURIComponent(brandId)}`),
+  approveDraft: (id: string, approve: boolean) => req<AiCampaignDraft>("POST", `/ai/campaign-drafts/${id}/decision`, { approve }),
+  operation: (id: string, body: AnalysisScope) => req<OperationReview>("POST", `/ai/agents/${id}/operations-review`, body),
+  library: (brandId: string) => req<AiMediaAsset[]>("GET", `/ai/media?brandId=${encodeURIComponent(brandId)}`),
+  imageUrl: (id: string) => `/api/v1/ai/media/${encodeURIComponent(id)}`,
+  generate: (id: string, body: AnalysisScope & { ratio: ImageRatio; purpose: ImagePurpose; prompt: string }) =>
+    req<AiMediaAsset>("POST", `/ai/agents/${id}/images`, body),
+  visuals: (brandId: string) => req<{ colors: string[]; hasLogo: boolean }>("GET", `/ai/visuals/${brandId}`),
+  saveVisuals: (brandId: string, body: { colors: string[]; logo?: string | null }) =>
+    req<{ colors: string[]; hasLogo: boolean }>("PUT", `/ai/visuals/${brandId}`, body),
 };

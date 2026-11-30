@@ -868,6 +868,93 @@
       }
     },
     {
+      "id": "ai-campaign-agent",
+      "icon": "Bot",
+      "routes": [],
+      "title": {
+        "pt-BR": "Agente de campanhas",
+        "en": "Campaign agent",
+        "zh-CN": "营销活动智能体",
+        "es": "Agente de campañas"
+      },
+      "summary": {
+        "pt-BR": "Gere e aprove textos por canal e idioma.",
+        "en": "Generate and approve copy by channel and language.",
+        "zh-CN": "按渠道和语言生成并批准文案。",
+        "es": "Genere y apruebe textos por canal e idioma."
+      },
+      "video": {
+        "pt-BR": "/tutorials/ai-campaign-agent/pt-BR.mp4",
+        "en": "/tutorials/ai-campaign-agent/en.mp4",
+        "zh-CN": "/tutorials/ai-campaign-agent/zh-CN.mp4",
+        "es": "/tutorials/ai-campaign-agent/es.mp4"
+      },
+      "captions": {
+        "pt-BR": "/tutorials/ai-campaign-agent/pt-BR.vtt",
+        "en": "/tutorials/ai-campaign-agent/en.vtt",
+        "zh-CN": "/tutorials/ai-campaign-agent/zh-CN.vtt",
+        "es": "/tutorials/ai-campaign-agent/es.vtt"
+      }
+    },
+    {
+      "id": "ai-image-agent",
+      "icon": "Bot",
+      "routes": [],
+      "title": {
+        "pt-BR": "Agente de imagens",
+        "en": "Image agent",
+        "zh-CN": "图像智能体",
+        "es": "Agente de imágenes"
+      },
+      "summary": {
+        "pt-BR": "Gere e revise imagens da identidade da casa.",
+        "en": "Generate and review images using the operation's branding.",
+        "zh-CN": "生成并审核符合站点标识的图像。",
+        "es": "Genere y revise imágenes con la identidad de la casa."
+      },
+      "video": {
+        "pt-BR": "/tutorials/ai-image-agent/pt-BR.mp4",
+        "en": "/tutorials/ai-image-agent/en.mp4",
+        "zh-CN": "/tutorials/ai-image-agent/zh-CN.mp4",
+        "es": "/tutorials/ai-image-agent/es.mp4"
+      },
+      "captions": {
+        "pt-BR": "/tutorials/ai-image-agent/pt-BR.vtt",
+        "en": "/tutorials/ai-image-agent/en.vtt",
+        "zh-CN": "/tutorials/ai-image-agent/zh-CN.vtt",
+        "es": "/tutorials/ai-image-agent/es.vtt"
+      }
+    },
+    {
+      "id": "ai-operations-agent",
+      "icon": "Bot",
+      "routes": [],
+      "title": {
+        "pt-BR": "Agente de operação",
+        "en": "Operations agent",
+        "zh-CN": "运营智能体",
+        "es": "Agente de operaciones"
+      },
+      "summary": {
+        "pt-BR": "Verifique filas, transações pendentes e atrasos de integração.",
+        "en": "Check queues, pending transactions and integration delays.",
+        "zh-CN": "检查队列、待处理交易与集成延迟。",
+        "es": "Revise colas, transacciones pendientes y retrasos de integración."
+      },
+      "video": {
+        "pt-BR": "/tutorials/ai-operations-agent/pt-BR.mp4",
+        "en": "/tutorials/ai-operations-agent/en.mp4",
+        "zh-CN": "/tutorials/ai-operations-agent/zh-CN.mp4",
+        "es": "/tutorials/ai-operations-agent/es.mp4"
+      },
+      "captions": {
+        "pt-BR": "/tutorials/ai-operations-agent/pt-BR.vtt",
+        "en": "/tutorials/ai-operations-agent/en.vtt",
+        "zh-CN": "/tutorials/ai-operations-agent/zh-CN.vtt",
+        "es": "/tutorials/ai-operations-agent/es.vtt"
+      }
+    },
+    {
       "id": "ai-agent",
       "icon": "Sparkles",
       "routes": [

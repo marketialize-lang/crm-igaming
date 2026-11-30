@@ -1,4 +1,5 @@
 "use client";
+import { AiOperationsPanel } from "@/components/ai-workflows";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useTranslations } from "next-intl";
 import Link from "next/link";
@@ -16,7 +17,7 @@ const OUTCOMES: QueueOutcome[] = ["contatado", "sem_resposta", "nao_quis", "depo
 export default function QueuePage() {
   const t = useTranslations("queue");
   const has = useHas();
-  const { user } = useApp();
+  const { user, brandId } = useApp();
   const fmt = useFmt();
   const manager = has("teams.manage");
   const [agentId, setAgentId] = useState("");
@@ -45,6 +46,7 @@ export default function QueuePage() {
         }
       />
       <ReadOnlyNote />
+      {brandId && <div className="mb-5"><AiOperationsPanel key={brandId} brandId={brandId} /></div>}
       {q.isLoading && <Skeleton className="h-60" />}
       {q.error && <QueryError error={q.error} />}
       {d && (

@@ -1,0 +1,108 @@
+{
+ "id": "ai-image-agent",
+ "scenes": [
+  {
+   "kind": "title"
+  },
+  {
+   "kind": "why",
+   "text": {
+    "pt-BR": "Gere e revise imagens da identidade da casa.",
+    "en": "Generate and review images using the operation's branding.",
+    "zh-CN": "生成并审核符合站点标识的图像。",
+    "es": "Genere y revise imágenes con la identidad de la casa."
+   },
+   "where": {
+    "pt-BR": "Gere e revise imagens da identidade da casa.",
+    "en": "Generate and review images using the operation's branding.",
+    "zh-CN": "生成并审核符合站点标识的图像。",
+    "es": "Genere y revise imágenes con la identidad de la casa."
+   },
+   "narration": {
+    "pt-BR": "Gere e revise imagens da identidade da casa.",
+    "en": "Generate and review images using the operation's branding.",
+    "zh-CN": "生成并审核符合站点标识的图像。",
+    "es": "Genere y revise imágenes con la identidad de la casa."
+   }
+  },
+  {
+   "kind": "screen",
+   "route": "/settings/ai/media",
+   "actions": [
+    {
+     "wait": 800
+    }
+   ],
+   "highlight": "[data-tour=ai-brand-visuals]",
+   "narration": {
+    "pt-BR": "Como dono, informe as cores e carregue um logotipo PNG de demonstração. Configure um agente de imagens com provedor compatível e modelo de revisão visual.",
+    "en": "As owner, enter colors and upload a demo PNG logo. Configure an image agent with a compatible provider and a model that can review images.",
+    "zh-CN": "以所有者身份输入颜色并上传演示 PNG 标志。使用兼容服务商和支持视觉审核的模型配置图像智能体。",
+    "es": "Como propietario, indique los colores y cargue un logotipo PNG de demostración. Configure el agente con proveedor compatible y modelo de revisión visual."
+   }
+  },
+  {
+   "kind": "screen",
+   "route": "/settings/ai/media",
+   "actions": [
+    {
+     "wait": 800
+    }
+   ],
+   "highlight": "[data-tour=ai-media-studio]",
+   "narration": {
+    "pt-BR": "Escolha pop-up e a proporção nove por dezesseis. Peça uma arte abstrata e confira a imagem liberada. Abra o editor de campanha e selecione a arte da biblioteca para e-mail ou pop-up.",
+    "en": "Choose Pop-up and the nine-by-sixteen ratio. Request abstract artwork and inspect the cleared image. Open the campaign editor and select the asset for email or pop-up.",
+    "zh-CN": "选择弹窗和九比十六比例。请求抽象图案并查看审核通过的图像。在活动编辑器中选择媒体库图片，用于邮件或弹窗。",
+    "es": "Elija ventana emergente y proporción nueve por dieciséis. Solicite una imagen abstracta y revise la imagen aprobada. Abra el editor y seleccione la imagen para correo o ventana emergente."
+   }
+  },
+  {
+   "kind": "screen",
+   "route": "/settings/ai",
+   "actions": [
+    {
+     "wait": 800
+    }
+   ],
+   "highlight": "[data-tour=ai-token-account]",
+   "narration": {
+    "pt-BR": "Veja o consumo em Configurações > IA depois da demonstração. Se o saldo acabar, use Recarregar tokens para falar com o suporte.",
+    "en": "Check usage in Settings > AI after the demo. If you run out, use Top up tokens to contact support.",
+    "zh-CN": "演示后在设置 > AI 中查看用量。余额耗尽时，点击充值令牌联系支持。",
+    "es": "Revise el consumo en Configuración > IA después de la demostración. Si se agota el saldo, use Recargar tokens para contactar con soporte."
+   }
+  },
+  {
+   "kind": "steps",
+   "bullets": {
+    "pt-BR": [
+     "Como dono, informe as cores e carregue um logotipo PNG de demonstração. Configure um agente de imagens com provedor compatível e modelo de revisão visual.",
+     "Escolha pop-up e a proporção nove por dezesseis. Peça uma arte abstrata e confira a imagem liberada. Abra o editor de campanha e selecione a arte da biblioteca para e-mail ou pop-up.",
+     "Veja o consumo em Configurações > IA depois da demonstração. Se o saldo acabar, use Recarregar tokens para falar com o suporte."
+    ],
+    "en": [
+     "As owner, enter colors and upload a demo PNG logo. Configure an image agent with a compatible provider and a model that can review images.",
+     "Choose Pop-up and the nine-by-sixteen ratio. Request abstract artwork and inspect the cleared image. Open the campaign editor and select the asset for email or pop-up.",
+     "Check usage in Settings > AI after the demo. If you run out, use Top up tokens to contact support."
+    ],
+    "zh-CN": [
+     "以所有者身份输入颜色并上传演示 PNG 标志。使用兼容服务商和支持视觉审核的模型配置图像智能体。",
+     "选择弹窗和九比十六比例。请求抽象图案并查看审核通过的图像。在活动编辑器中选择媒体库图片，用于邮件或弹窗。",
+     "演示后在设置 > AI 中查看用量。余额耗尽时，点击充值令牌联系支持。"
+    ],
+    "es": [
+     "Como propietario, indique los colores y cargue un logotipo PNG de demostración. Configure el agente con proveedor compatible y modelo de revisión visual.",
+     "Elija ventana emergente y proporción nueve por dieciséis. Solicite una imagen abstracta y revise la imagen aprobada. Abra el editor y seleccione la imagen para correo o ventana emergente.",
+     "Revise el consumo en Configuración > IA después de la demostración. Si se agota el saldo, use Recargar tokens para contactar con soporte."
+    ]
+   },
+   "narration": {
+    "pt-BR": "Veja o consumo em Configurações > IA depois da demonstração. Se o saldo acabar, use Recarregar tokens para falar com o suporte.",
+    "en": "Check usage in Settings > AI after the demo. If you run out, use Top up tokens to contact support.",
+    "zh-CN": "演示后在设置 > AI 中查看用量。余额耗尽时，点击充值令牌联系支持。",
+    "es": "Revise el consumo en Configuración > IA después de la demostración. Si se agota el saldo, use Recargar tokens para contactar con soporte."
+   }
+  }
+ ]
+}

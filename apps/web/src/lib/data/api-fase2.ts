@@ -287,18 +287,24 @@ export const fase2Api: F2 = {
     return { size: b.columns.filter((c) => !temperatures.length || temperatures.includes(c.temperature)).reduce((s, c) => s + c.count, 0) };
   },
   async createCampaign(input) {
-    const tpl = (await fase2Api.listTemplates(input.brandId)).find((x) => x.id === input.templateId);
-    if (!tpl) throw new ApiRequestError(400, "template_not_found", "modelo nao encontrado");
+    const tpl = input.aiDraft ? undefined : (await fase2Api.listTemplates(input.brandId)).find((x) => x.id === input.templateId);
+    if (!tpl && !input.aiDraft) throw new ApiRequestError(400, "template_not_found", "modelo nao encontrado");
+    const variants = input.aiDraft ? Object.entries(input.aiDraft.variants) : [];
+    const channel = input.aiDraft ? {
+      body: Object.fromEntries(variants.map(([locale, value]) => [locale, value.text])),
+      subject: Object.fromEntries(variants.filter(([, value]) => value.subject).map(([locale, value]) => [locale, value.subject])),
+      channels: [input.aiDraft.channel], aiDraftId: input.aiDraft.id,
+    } : { body: tpl!.bodies, templateId: tpl!.id, ...(input.multi ?? {}) };
     const c = await req<ApiCampaign>("POST", `/brands/${input.brandId}/campaigns`, {
       name: input.name,
       filters: { temperature: input.temperatures, ...(input.source ? { source: input.source } : {}) },
-      message: { body: tpl.bodies, templateId: tpl.id, bonusId: input.bonusId, linkUrl: input.linkUrl ?? null, ...(input.multi ?? {}) },
+      message: { ...channel, bonusId: input.bonusId, linkUrl: input.linkUrl ?? null, ...(input.aiMediaId ? { aiMediaId: input.aiMediaId } : {}) },
       controlPct: input.controlPct,
       scheduledFor: input.scheduledAt,
       ...(input.smart ? { smart: input.smart } : {}),
     });
     // SMS pago: estimativa de custo antes de enviar (a pagina mostra e pede confirmacao; o servidor tambem exige).
-    if (input.multi?.channels?.includes("sms") && !input.multi.freeOnly) {
+    if (!input.aiDraft && input.multi?.channels?.includes("sms") && !input.multi.freeOnly) {
       const est = await req<{ sms: SmsEstimate }>("POST", `/campaigns/${c.id}/estimate`);
       throw new SmsEstimatePending(c.id, est.sms);
     }

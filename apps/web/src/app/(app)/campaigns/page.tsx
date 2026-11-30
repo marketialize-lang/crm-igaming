@@ -1,4 +1,6 @@
 "use client";
+import { AiCampaignComposer, AiMediaPicker } from "@/components/ai-workflows";
+import { aiWorkflowsApi, type AiCampaignDraft } from "@/lib/data";
 import { ForecastPanel, DeliveredView } from "@/components/forecast";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useTranslations } from "next-intl";
@@ -241,6 +243,10 @@ function CampaignWizard({ initialTemps, defaultBrand, onClose }: { initialTemps:
   const [temps, setTemps] = useState<Temperature[]>(initialTemps.length ? initialTemps : ["frio"]);
   const [source, setSource] = useState<string>("");
   const [templateId, setTemplateId] = useState("");
+  const [aiDraft, setAiDraft] = useState<AiCampaignDraft | null>(null);
+  const [aiMediaId, setAiMediaId] = useState("");
+  const draft = aiDraft?.status === "approved" ? aiDraft : null;
+
   const [bonusId, setBonusId] = useState("");
   const [linkUrl, setLinkUrl] = useState("");
   const [controlPct, setControlPct] = useState(10);
@@ -248,6 +254,7 @@ function CampaignWizard({ initialTemps, defaultBrand, onClose }: { initialTemps:
   const [at, setAt] = useState("");
   const [smart, setSmart] = useState(DEFAULT_SMART);
   const [multi, setMulti] = useState<ChannelsFormValue>(EMPTY_CHANNELS);
+  const supportsImage = draft ? draft.channel === "email" || draft.channel === "popup" : multi.channels.includes("email") || multi.channels.includes("popup");
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const [smsPending, setSmsPending] = useState<{ id: string; est: SmsEstimate } | null>(null);
@@ -255,7 +262,7 @@ function CampaignWizard({ initialTemps, defaultBrand, onClose }: { initialTemps:
   const est = useQuery({ queryKey: ["audience", brandId, temps, source], queryFn: () => ds.estimateAudience({ brandId, temperatures: temps, source: source || null }), enabled: !!brandId });
   const tplQ = useQuery({ queryKey: ["templates", brandId], queryFn: () => ds.listTemplates(brandId) });
   const bonusQ = useQuery({ queryKey: ["bonuses", brandId], queryFn: () => ds.listBonuses(brandId) });
-  const tpl = tplQ.data?.find((x) => x.id === templateId);
+  const tpl = draft ? undefined : tplQ.data?.find((x) => x.id === templateId);
   const bonus = bonusQ.data?.find((x) => x.id === bonusId);
   const size = est.data?.size ?? 0;
   const control = Math.round((size * controlPct) / 100);
@@ -275,13 +282,13 @@ function CampaignWizard({ initialTemps, defaultBrand, onClose }: { initialTemps:
     setError(null);
     if (!name.trim()) return setError(t("errors.name"));
     if (!temps.length) return setError(t("errors.audience"));
-    if (!templateId) return setError(t("errors.template"));
+    if (!templateId && !draft) return setError(t("errors.template"));
     if (when === "later" && (!at || Date.parse(at) < Date.now())) return setError(t("errors.when"));
     if (missingVars.length) return setError(t("missingVars", { vars: missingVars.map((v) => `{${v}}`).join(", ") }));
-    if (channelsError(multi)) return setError(t("errors.freeOnly"));
+    if (!draft && channelsError(multi)) return setError(t("errors.freeOnly"));
     setBusy(true);
     try {
-      await ds.createCampaign({ brandId, name: name.trim(), temperatures: temps, source: source || null, templateId, bonusId: bonusId || null, linkUrl: linkUrl.trim() || null, controlPct, scheduledAt: when === "later" ? new Date(at).toISOString() : null, smart: smartPayload(smart), multi: channelsPayload(multi, { body: true }) });
+      await ds.createCampaign({ brandId, name: name.trim(), temperatures: temps, source: source || null, templateId, bonusId: bonusId || null, linkUrl: linkUrl.trim() || null, controlPct, scheduledAt: when === "later" ? new Date(at).toISOString() : null, smart: smartPayload(smart), multi: channelsPayload(multi, { body: true }), ...(draft ? { aiDraft: draft } : {}), ...(supportsImage && aiMediaId ? { aiMediaId } : {}) });
       qc.invalidateQueries({ queryKey: ["campaigns"] });
       onClose();
     } catch (e) {
@@ -354,7 +361,7 @@ function CampaignWizard({ initialTemps, defaultBrand, onClose }: { initialTemps:
               <input className="input" value={name} onChange={(e) => setName(e.target.value)} maxLength={120} placeholder={t("namePh")} />
             </Field>
             <Field label={t("brand")}>
-              <select className="input" value={brandId} onChange={(e) => setBrandId(e.target.value)}>
+              <select className="input" value={brandId} onChange={(e) => { setBrandId(e.target.value); setAiDraft(null); setAiMediaId(""); }}>
                 {brands.map((b) => (
                   <option key={b.id} value={b.id}>
                     {b.name}
@@ -439,7 +446,9 @@ function CampaignWizard({ initialTemps, defaultBrand, onClose }: { initialTemps:
               {when === "later" && <input className="input w-auto" type="datetime-local" value={at} onChange={(e) => setAt(e.target.value)} />}
             </div>
           </div>
-          <ChannelPicker brandId={brandId} value={multi} onChange={setMulti} bodyMode="optional" />
+          {brandId && <AiCampaignComposer key={brandId} brandId={brandId} applied={draft} onApply={(value) => { setAiDraft(value); setAiMediaId(""); }} />}
+          {!draft && <ChannelPicker brandId={brandId} value={multi} onChange={setMulti} bodyMode="optional" />}
+          {supportsImage && <AiMediaPicker brandId={brandId} value={aiMediaId} onChange={setAiMediaId} />}
           <SmartOptionsField value={smart} onChange={setSmart} />
           {missingVars.length > 0 && <p className="rounded-xl border border-yellow-500/40 bg-yellow-500/10 p-3 text-[11px] text-yellow-100">{t("missingVars", { vars: missingVars.map((v) => `{${v}}`).join(", ") })}</p>}
           <p className="flex items-start gap-2 rounded-xl border border-line p-3 text-[11px] text-muted">
@@ -451,11 +460,15 @@ function CampaignWizard({ initialTemps, defaultBrand, onClose }: { initialTemps:
           <span className="label">{t("preview")}</span>
           <div className="rounded-[28px] border border-line bg-[#0b141a] p-3">
             <div className="ml-auto max-w-[95%] overflow-hidden rounded-xl rounded-tr-sm bg-[#005c4b] text-[13px] text-white">
-              {tpl?.media?.type === "image" && (
+              {supportsImage && aiMediaId && (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img src={aiWorkflowsApi.imageUrl(aiMediaId)} alt="" className="max-h-64 w-full object-contain" />
+              )}
+              {!aiMediaId && tpl?.media?.type === "image" && (
                 // eslint-disable-next-line @next/next/no-img-element
                 <img src={tpl.media.url} alt="" className="h-24 w-full object-cover" />
               )}
-              <p className="whitespace-pre-line px-3 py-2">{tpl ? previewText(tpl.bodies[locale as keyof typeof tpl.bodies] ?? tpl.bodies["pt-BR"] ?? Object.values(tpl.bodies)[0] ?? "", sample) : "…"}</p>
+              <p className="whitespace-pre-line px-3 py-2">{draft ? (draft.variants[locale]?.text ?? Object.values(draft.variants)[0]?.text) : tpl ? previewText(tpl.bodies[locale as keyof typeof tpl.bodies] ?? tpl.bodies["pt-BR"] ?? Object.values(tpl.bodies)[0] ?? "", sample) : "…"}</p>
 
             </div>
           </div>

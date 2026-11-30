@@ -10,7 +10,7 @@ import { DashboardService } from "../dashboard/dashboard.service.js";
 import { allowedBrand, can } from "../auth/permissions.js";
 import { now as clockNow } from "../common/clock.js";
 import { ApiException, badRequest, forbidden, iso, notFound } from "../common/http.js";
-import { AI_PROVIDERS, DEFAULT_BASE_URL, DEFAULT_PRICE, MODEL_SUGGESTIONS, AiHttpError, aiTransport, assertBaseUrl, extractJson, type AiProvider } from "./ai-http.js";
+import { AI_PROVIDERS, DEFAULT_BASE_URL, DEFAULT_PRICE, MODEL_SUGGESTIONS, AiHttpError, aiTransport, assertBaseUrl, extractJson, type AiProvider, type AiCallInput, type AiCallOutput } from "./ai-http.js";
 import { AiToolsService, parseToolCall, toolCatalogText } from "./ai-tools.js";
 import { recordTokenAlert, tokenAccountSchema, tokenBalance } from "./ai-tokens.js";
 import { RG_PROMPT, redactPii, rgViolations, untrustedLabel } from "./rg-guard.js";
@@ -65,7 +65,7 @@ const pseudo = (crypto: CryptoService, playerId: string) => `J-${crypto.lookupHa
 
 const SYSTEM_BASE = "You are an assistant inside a CRM for online gambling operators. Reply ONLY with one valid JSON object, no markdown, no commentary. Never invent numbers: use only the data given.";
 
-interface Ctx { user: SessionUser; fn: string; ip?: string; brandId?: string; agentId?: string; agentVersion?: number }
+interface Ctx { user: SessionUser; fn: string; ip?: string; brandId?: string; agentId?: string; agentVersion?: number; useDefaultModel?: boolean; extraInputTokens?: number }
 
 @Injectable()
 export class AiService {
@@ -167,10 +167,11 @@ export class AiService {
   // ---------------------------------------------------------------- chamada ao provedor (uso, teto, auditoria)
 
   /** Uma chamada ao modelo: confere configuracao e teto mensal, registra tokens/custo estimado (nunca o texto) e audita. */
-  async complete(c: Ctx, system: string, userMsg: string, maxTokens = 1200): Promise<string> {
+  async complete(c: Ctx, system: string, userMsg: string, maxTokens = 1200,
+    operation: (input: AiCallInput) => Promise<AiCallOutput> = aiTransport.call, fallbackOutputTokens?: number): Promise<string> {
     const { user } = c;
     if (c.brandId && !allowedBrand(user, c.brandId)) throw forbidden("sem acesso a esta casa");
-    const inputEstimate = Math.ceil(Buffer.byteLength(system) + Buffer.byteLength(userMsg)) + 64;
+    const inputEstimate = Buffer.byteLength(system) + Buffer.byteLength(userMsg) + 64 + (c.extraInputTokens ?? 0);
     const hourStart = new Date(clockNow().getTime() - 3_600_000);
     const s = await this.db.withTenant(user.tenantId, async (tx) => {
       const row = await one(tx, sql`select * from ai_settings where tenant_id = ${user.tenantId} for update`);
@@ -224,7 +225,7 @@ export class AiService {
         insert into ai_token_reservations (tenant_id, tokens, cost_usd, user_id, agent_id)
         values (${user.tenantId}, ${inputEstimate + maxTokens}, ${estimatedCost}, ${user.id}, ${c.agentId ?? null})
         returning id`);
-      return { row, provider, model: agentModel || row.model, reservationId: String(reservation!.id) };
+      return { row, provider, model: c.useDefaultModel ? row.model : agentModel || row.model, reservationId: String(reservation!.id) };
     });
     const { provider } = s;
     const baseUrl = s.row.base_url || DEFAULT_BASE_URL[provider];
@@ -234,10 +235,10 @@ export class AiService {
     let exhausted = false;
     let estimated = false;
     try {
-      out = await aiTransport.call({ provider, baseUrl, apiKey: this.crypto.decrypt(s.row.api_key_enc, aiKeyAad(user.tenantId)), model: s.model, system, user: userMsg, maxTokens });
+      out = await operation({ provider, baseUrl, apiKey: this.crypto.decrypt(s.row.api_key_enc, aiKeyAad(user.tenantId)), model: s.model, system, user: userMsg, maxTokens });
       estimated = !out.inputTokens || !out.outputTokens;
-      if (!out.inputTokens) out.inputTokens = Math.ceil((system.length + userMsg.length) / 4);
-      if (!out.outputTokens) out.outputTokens = Math.ceil(out.text.length / 4);
+      if (!out.inputTokens) out.inputTokens = Math.ceil((system.length + userMsg.length) / 4) + (c.extraInputTokens ?? 0);
+      if (!out.outputTokens) out.outputTokens = fallbackOutputTokens ?? Math.ceil(out.text.length / 4);
     } catch (e) {
       error = e instanceof AiHttpError ? e.message.slice(0, 200) : "falha no provedor de IA";
       if (e instanceof AiHttpError) {
@@ -270,10 +271,10 @@ export class AiService {
   }
 
   /** Saida estruturada: JSON validado por zod; uma segunda tentativa se vier invalido. */
-  async structured<S extends z.ZodTypeAny>(c: Ctx, system: string, userMsg: string, schema: S, maxTokens = 1200): Promise<z.output<S>> {
+  async structured<S extends z.ZodTypeAny>(c: Ctx, system: string, userMsg: string, schema: S, maxTokens = 1200, operation?: (input: AiCallInput) => Promise<AiCallOutput>): Promise<z.output<S>> {
     let note = "";
     for (let attempt = 0; attempt < 2; attempt++) {
-      const text = await this.complete(c, system, userMsg + note, maxTokens);
+      const text = await this.complete(c, system, userMsg + note, maxTokens, operation);
       try {
         const r = schema.safeParse(extractJson(text));
         if (r.success) return r.data;
@@ -517,18 +518,18 @@ export class AiService {
 
   // ---------------------------------------------------------------- 3. Redator
 
-  async write(user: SessionUser, b: { goal: string; tone: string; channel: "whatsapp" | "email" | "sms" | "push" | "popup"; langs: AiLang[]; offer?: string; subjectNeeded?: boolean }, ip?: string) {
+  async write(user: SessionUser, b: { goal: string; tone: string; channel: "whatsapp" | "email" | "sms" | "push" | "popup"; langs: AiLang[]; offer?: string; subjectNeeded?: boolean }, ip?: string, agent?: Omit<Ctx, "user" | "fn" | "ip">, instructions?: string) {
     const maxLen = b.channel === "sms" ? 300 : b.channel === "push" ? 160 : b.channel === "popup" ? 240 : 600;
     const schema = z.object({ variants: z.record(z.string(), z.object({ subject: z.string().max(200).optional(), text: z.string().trim().min(1).max(2000) })) });
     const system = `${SYSTEM_BASE}\nYou write one marketing/CRM message for a licensed betting operator, channel=${b.channel}, tone=${b.tone}. Max ${maxLen} characters per text.\n${RG_PROMPT}\n` +
       `Reply as {"variants": {${b.langs.map((l) => `"${l}": {"subject"?: string, "text": string}`).join(", ")}}}. Languages: ${b.langs.map((l) => `${l}=${LANG_NAME[l]}`).join("; ")}. Natural wording, not literal translation.`;
-    const userMsg = JSON.stringify({ goal: redactPii(b.goal), offer: b.offer ? redactPii(b.offer) : null });
-    let out = await this.structured({ user, fn: "redator", ip }, system, userMsg, schema, 1400);
+    const userMsg = JSON.stringify({ goal: redactPii(b.goal), offer: b.offer ? redactPii(b.offer) : null, ...(instructions ? { preferences: redactPii(instructions) } : {}) });
+    let out = await this.structured({ user, fn: "redator", ip, ...agent }, system, userMsg, schema, 1400);
     const check = (o: typeof out) => Object.fromEntries(b.langs.map((l) => [l, rgViolations(`${o.variants[l]?.subject ?? ""}\n${o.variants[l]?.text ?? ""}`)]));
     let viol = check(out);
     if (Object.values(viol).some((v) => v.length)) {
       // Uma nova tentativa com o motivo; o que continuar fora das regras e retido (nao volta texto).
-      out = await this.structured({ user, fn: "redator", ip }, system, `${userMsg}\n\nYour previous draft broke these responsible-gaming rules: ${JSON.stringify(viol)}. Rewrite WITHOUT false urgency, win promises, loss targeting or pressure.`, schema, 1400);
+      out = await this.structured({ user, fn: "redator", ip, ...agent }, system, `${userMsg}\n\nYour previous draft broke these responsible-gaming rules: ${JSON.stringify(viol)}. Rewrite WITHOUT false urgency, win promises, loss targeting or pressure.`, schema, 1400);
       viol = check(out);
     }
     const variants: Record<string, { subject?: string; text?: string; blocked: string[] }> = {};

@@ -213,6 +213,7 @@
     style.textContent =
       ".o{position:fixed;inset:0;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;z-index:2147483647;font-family:system-ui,sans-serif}" +
       ".b{background:#fff;color:#111;max-width:360px;width:calc(100% - 32px);border-radius:12px;padding:24px;box-shadow:0 10px 40px rgba(0,0,0,.4)}" +
+      "img{display:block;max-width:100%;max-height:40vh;margin:0 auto 12px}" +
       "h2{margin:0 0 8px;font-size:20px}p{margin:0 0 16px;line-height:1.4;white-space:pre-line}" +
       "a.c{display:block;text-align:center;background:#16a34a;color:#fff;text-decoration:none;padding:12px;border-radius:8px;font-weight:600}" +
       "button{display:block;margin:12px auto 0;background:none;border:0;color:#555;cursor:pointer;font-size:14px}";
@@ -225,6 +226,12 @@
     h.textContent = m.title || "";
     var p = doc.createElement("p");
     p.textContent = m.body || "";
+    if (typeof m.image === "string" && m.image.length <= 740000 && /^data:image\/png;base64,[A-Za-z0-9+/]+={0,2}$/.test(m.image)) {
+      var img = doc.createElement("img");
+      img.src = m.image;
+      img.alt = "";
+      b.appendChild(img);
+    }
     b.appendChild(h);
     b.appendChild(p);
     function close() { if (host.parentNode) host.parentNode.removeChild(host); }

@@ -365,6 +365,8 @@ export interface CampaignInput {
   temperatures: Temperature[];
   source?: string | null;
   templateId: string;
+  aiDraft?: { id: string; channel: "email" | "webpush" | "popup" | "whatsapp"; variants: Record<string, { subject?: string; text: string }> };
+  aiMediaId?: string;
   bonusId: string | null;
   linkUrl?: string | null;
   controlPct: number;

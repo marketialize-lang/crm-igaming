@@ -34,6 +34,7 @@ export interface AiCallInput {
   user: string;
   maxTokens: number;
   timeoutMs?: number;
+  imagePng?: string;
 }
 export interface AiCallOutput { text: string; inputTokens: number; outputTokens: number }
 
@@ -56,13 +57,13 @@ export function assertBaseUrl(raw: string): URL {
 
 const trimSlash = (s: string) => s.replace(/\/+$/, "");
 
-async function post(url: string, headers: Record<string, string>, body: unknown, timeoutMs: number): Promise<{ status: number; json: any; text: string }> {
+async function post(url: string, headers: Record<string, string>, body: unknown, timeoutMs: number, maxBytes = 2_000_000): Promise<{ status: number; json: any; text: string }> {
   const u = assertBaseUrl(url);
   try {
     // V15-1: resolve uma vez, valida e conecta no IP validado (sem redirect).
     const r = await safeRequest(u, {
       method: "POST", headers: { "content-type": "application/json", ...headers }, body: JSON.stringify(body), timeoutMs,
-      maxBytes: 2_000_000, allowPrivate: process.env.AI_ALLOW_PRIVATE_HOSTS === "1", redirect: "error",
+      maxBytes, allowPrivate: process.env.AI_ALLOW_PRIVATE_HOSTS === "1", redirect: "error",
     });
     let json: any = null;
     try { json = JSON.parse(r.text); } catch { /* corpo nao JSON */ }
@@ -79,7 +80,22 @@ function providerError(status: number, json: any): AiHttpError {
   return new AiHttpError(exhausted ? 402 : status === 401 || status === 403 ? 401 : 502, `provedor de IA recusou (${status})`, exhausted);
 }
 
+function compatiblePath(baseUrl: string, route: string): string {
+  const base = trimSlash(baseUrl);
+  return `${base}${/\/v\d+$/.test(base) ? "" : "/v1"}/${route}`;
+}
+
 export const aiTransport = {
+  async image(input: AiCallInput, size: "1024x1024" | "1024x1536" | "1536x1024"): Promise<AiCallOutput> {
+    if (input.provider === "anthropic") throw new AiHttpError(409, "configure um provedor OpenAI compatível para imagens");
+    const result = await post(compatiblePath(input.baseUrl, "images/generations"), { authorization: `Bearer ${input.apiKey}` }, {
+      model: input.model, prompt: input.user, n: 1, size,
+    }, input.timeoutMs ?? 90_000, 8_000_000);
+    if (result.status < 200 || result.status >= 300) throw providerError(result.status, result.json);
+    const encoded = result.json?.data?.[0]?.b64_json;
+    if (typeof encoded !== "string" || !/^[A-Za-z0-9+/]+={0,2}$/.test(encoded)) throw new AiHttpError(502, "provedor retornou uma imagem inválida");
+    return { text: encoded, inputTokens: Number(result.json?.usage?.input_tokens ?? 0), outputTokens: Number(result.json?.usage?.output_tokens ?? 0) };
+  },
   async call(i: AiCallInput): Promise<AiCallOutput> {
     const timeout = i.timeoutMs ?? 45_000;
     if (i.provider === "anthropic") {
@@ -90,10 +106,13 @@ export const aiTransport = {
       const text = (r.json?.content ?? []).filter((c: any) => c?.type === "text").map((c: any) => String(c.text ?? "")).join("");
       return { text, inputTokens: Number(r.json?.usage?.input_tokens ?? 0), outputTokens: Number(r.json?.usage?.output_tokens ?? 0) };
     }
-    const base = trimSlash(i.baseUrl);
-    const url = /\/v\d+$/.test(base) ? `${base}/chat/completions` : `${base}/v1/chat/completions`;
+    const url = compatiblePath(i.baseUrl, "chat/completions");
+    const content = i.imagePng ? [
+      { type: "text", text: i.user },
+      { type: "image_url", image_url: { url: `data:image/png;base64,${i.imagePng}` } },
+    ] : i.user;
     const r = await post(url, { authorization: `Bearer ${i.apiKey}` }, {
-      model: i.model, max_tokens: i.maxTokens, messages: [{ role: "system", content: i.system }, { role: "user", content: i.user }],
+      model: i.model, max_tokens: i.maxTokens, messages: [{ role: "system", content: i.system }, { role: "user", content }],
     }, timeout);
     if (r.status < 200 || r.status >= 300) throw providerError(r.status, r.json);
     const text = String(r.json?.choices?.[0]?.message?.content ?? "");

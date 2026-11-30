@@ -23,7 +23,10 @@ export default function AiSettingsPage() {
   return (
     <div className="space-y-5">
       <PageTitle title={t("titleA")} accent={t("titleB")} subtitle={t("subtitle")} actions={<>
-        {can("settings.manage") && <Link href="/settings/ai/agents" className="btn-ghost">{ta("title")}</Link>}
+        {can("settings.manage") && <>
+          <Link href="/settings/ai/agents" className="btn-ghost">{ta("title")}</Link>
+          <Link href="/settings/ai/media" className="btn-ghost">{ta("image")}</Link>
+        </>}
         <Link href="/settings" className="btn-ghost"><ArrowLeft size={14} /> {t("back")}</Link>
       </>} />
       <ReadOnlyNote />
