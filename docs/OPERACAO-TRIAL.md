@@ -1,6 +1,6 @@
-# Operação do TESTE GRÁTIS de 7 dias (instância hospedada pelo vendedor)
+# Operação do TESTE GRÁTIS de 2 dias (instância hospedada pelo vendedor)
 
-> Para o **vendedor** (você). O cliente que compra recebe o código e instala no servidor dele (docs/INSTALACAO.md). Esta instância é só para o interessado **experimentar por 7 dias** antes de comprar.
+> Para o **vendedor** (você). O cliente que compra recebe o código e instala no servidor dele (docs/INSTALACAO.md). Esta instância é só para o interessado **experimentar por 2 dias** antes de comprar.
 
 ## 1. Como funciona
 
@@ -12,9 +12,9 @@
 | Dados de exemplo | O serviço `trial-feeder` coloca ~30 dias de histórico (cadastros, depósitos, saques, influenciadores) na moeda e no fuso do país escolhido e mantém um **fluxo ao vivo**: o Kanban mexe sozinho durante o teste. |
 | WhatsApp | **Só simulado.** Com `TRIAL_MODE=1` o gateway não carrega a Cloud API nem plugins: a sua instância nunca dispara mensagem de verdade. |
 | Conectar a casa real (opcional) | Permitido, com aceite do termo de teste (dados apagados no fim; o vendedor vira operador de dados durante o teste). Ver seção 7. |
-| Dia 5 e dia 6 | E-mail de lembrete ("faltam 2 dias / 1 dia") com o link para falar com você. |
-| Dia 7 | **Expira**: o login mostra só a tela "seu teste terminou — fale conosco"; chaves de API e alimentador param; nenhum dado novo entra. |
-| Dia 7 + `TRIAL_RETENTION_DAYS` (padrão 7) | **Exclusão definitiva** do tenant (jogadores, eventos, usuários, chaves, conversas). Fica só um registro mínimo do cadastro (e-mail, empresa, datas) para o seu funil de vendas. |
+| Até 24 h e até 3 h antes da expiração | Um e-mail por janela, com o link para falar com você. O janitor verifica o prazo de hora em hora. |
+| Fim de `TRIAL_DAYS` | **Expira**: o login mostra só a tela "seu teste terminou — fale conosco"; chaves de API e alimentador param; nenhum dado novo entra. |
+| Fim de `TRIAL_DAYS` + `TRIAL_RETENTION_DAYS` (padrão 7) | **Exclusão definitiva** do tenant (jogadores, eventos, usuários, chaves, conversas). Fica só um registro mínimo do cadastro (e-mail, empresa, datas) para o seu funil de vendas. |
 | Virou cliente | Botão "Exportar configuração" (regras de temperatura, modelos, réguas, mapeamento de campos, bônus) para importar na instalação dele. Os dados de jogadores **não** migram. |
 
 ## 2. Arquitetura
@@ -24,7 +24,7 @@ A mesma stack do produto (`infra/docker-compose.yml`) + o perfil `saas-trial`:
 | Serviço | Papel |
 |---|---|
 | `api`, `web`, `whatsapp-gateway`, `proxy`, `postgres`, `redis` | iguais ao produto; a API liga as rotas de cadastro com `TRIAL_MODE=1` |
-| `trial-janitor` | roda ao subir e todo dia às `TRIAL_JANITOR_HOUR` (UTC): lembretes, expiração e exclusão |
+| `trial-janitor` | roda ao subir e a cada virada de hora UTC para enviar lembretes, expirar testes e apagar os dados após a carência |
 | `trial-feeder` | dados de exemplo e fluxo ao vivo para cada casa de teste |
 | `cloudflared` | Cloudflare Tunnel: HTTPS, proteção DDoS e nenhuma porta aberta no servidor |
 | `backup` (opcional) | backup diário criptografado no Cloudflare R2 |
@@ -52,10 +52,9 @@ As rotas `/api/v1/internal/*` (usadas pelo alimentador) **nunca** saem pela inte
 | Variável | Padrão | Uso |
 |---|---|---|
 | `TRIAL_MODE` | 0 | `1` liga cadastro público, limites de teste e WhatsApp só simulado |
-| `TRIAL_DAYS` | 7 | duração do teste |
+| `TRIAL_DAYS` | 2 | duração dos novos testes. Se o `.env` de uma instalação existente definir `TRIAL_DAYS=7`, altere para `2` para adotar o novo prazo. Os testes em andamento conservam a data de expiração gravada. |
 | `TRIAL_RETENTION_DAYS` | 7 | dias depois de expirar até apagar tudo |
 | `TRIAL_MAX_SIGNUPS_PER_DAY` | 50 | teto de cadastros novos por dia (anti-abuso) |
-| `TRIAL_JANITOR_HOUR` | 4 | hora UTC da tarefa diária |
 | `TRIAL_FEEDER_TOKEN` | gerado | segredo entre API e alimentador (rede interna) |
 | `TRIAL_SAMPLE_PLAYERS` / `TRIAL_SAMPLE_DAYS` | 150 / 30 | tamanho do histórico de exemplo |
 | `TRIAL_LIVE_PLAYERS` / `TRIAL_FEEDER_INTERVAL` | 60 / 60 s | ritmo do fluxo ao vivo |
@@ -109,7 +108,7 @@ Cada teste com dados de exemplo ocupa algo como 50–150 MB no Postgres durante 
 | Marca de teste no tenant | `trial_expires_at`, `trial_status` (`active`/`expired`/`deleted`), limites da seção 4. Tenant expirado: login só mostra a tela de fim de teste; ingestão responde 403. |
 | `GET /api/v1/internal/trial/brands` | `Authorization: Bearer TRIAL_FEEDER_TOKEN` (comparação em tempo constante). Lista **só** casas de teste ativas com `sample_data=true`: `{ brands: [{ brandId, tenantId, country, currency, timezone, seeded, expiresAt, ingest: { publicKey, secret } }] }`. Contrato exato em `apps/simulator/src/trial-feeder.ts`. |
 | `POST /api/v1/internal/trial/brands/:id/seeded` | marca `seeded=true`. |
-| `dist/src/scripts/trial-janitor.js` | idempotente: lembretes D5/D6 (uma vez cada), expira no fim de `TRIAL_DAYS` (revoga chaves, para régua), apaga em definitivo depois de `TRIAL_RETENTION_DAYS` (com registro mínimo do lead), escreve resumo no log. Sai com código ≠ 0 se falhar. |
+| `dist/src/scripts/trial-janitor.js` | idempotente: lembretes nas janelas de 24 h e 3 h antes da expiração (uma vez cada), expira no fim de `TRIAL_DAYS` (revoga chaves, para régua), apaga em definitivo depois de `TRIAL_RETENTION_DAYS` (com registro mínimo do lead), escreve resumo no log. Sai com código ≠ 0 se falhar. |
 | Painel do vendedor | lista de testes (status, dias restantes, casa real conectada?), "+7 dias", "Apagar agora", exportar leads (CSV). |
-| E-mail | módulo SMTP (`SMTP_*`) com modelos nos 3 idiomas: código, lembrete D5, lembrete D6, fim do teste. |
+| E-mail | módulo SMTP (`SMTP_*`) com modelos nos 4 idiomas: código, lembretes de 24 h e 3 h, fim do teste. |
 | WhatsApp no teste | só contas `simulated` para tenants de teste. |

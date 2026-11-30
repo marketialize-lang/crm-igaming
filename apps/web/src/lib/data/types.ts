@@ -149,7 +149,7 @@ export interface DataSource {
 }
 
 // ---------------------------------------------------------------------------
-// Teste gratis de 7 dias e licenca (endpoints do B1: POST /signup, POST /signup/verify, GET /signup/notice,
+// Teste gratis e licenca (endpoints do B1: POST /signup, POST /signup/verify, GET /signup/notice,
 // GET /plan/status, POST /license { key }). O adaptador em api.ts converte para os formatos abaixo.
 // ---------------------------------------------------------------------------
 export interface SignupInput {

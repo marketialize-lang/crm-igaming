@@ -1,9 +1,9 @@
 /**
- * Tarefa diaria do teste gratis (servico `trial-janitor`, docs/OPERACAO-TRIAL.md §8). Idempotente:
- *  - lembretes D5/D6 (uma vez cada), expiracao no fim de TRIAL_DAYS (revoga chaves, pausa a regua, cancela a fila),
+ * Tarefa de hora em hora do teste gratis (servico `trial-janitor`, docs/OPERACAO-TRIAL.md §8). Idempotente:
+ *  - lembretes a 24 h e 3 h do fim (uma vez cada), expiracao no fim de TRIAL_DAYS (revoga chaves, pausa a regua, cancela a fila),
  *  - exclusao definitiva depois de TRIAL_RETENTION_DAYS (fica so o registro minimo do lead).
  * Uso: node dist/src/scripts/trial-janitor.js            (roda uma vez; codigo de saida != 0 se falhar)
- *      node dist/src/scripts/trial-janitor.js --daemon   (roda agora e todo dia na hora TRIAL_JANITOR_HOUR UTC)
+ *      node dist/src/scripts/trial-janitor.js --daemon   (roda agora e a cada virada de hora UTC)
  */
 import "reflect-metadata";
 import { Module } from "@nestjs/common";
@@ -28,10 +28,9 @@ export async function runJanitorOnce(): Promise<JanitorSummary> {
   }
 }
 
-function msUntilNextRun(hour: number, now = new Date()): number {
-  const next = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate(), hour, 0, 0));
-  if (next.getTime() <= now.getTime()) next.setUTCDate(next.getUTCDate() + 1);
-  return next.getTime() - now.getTime();
+function msUntilNextRun(now = Date.now()): number {
+  const hour = 60 * 60 * 1000;
+  return hour - (now % hour);
 }
 
 async function main() {
@@ -47,7 +46,7 @@ async function main() {
   if (!process.argv.includes("--daemon")) return once();
   await once().catch((e) => console.error(`trial-janitor: ${(e as Error).message}`));
   for (;;) {
-    await new Promise((r) => setTimeout(r, msUntilNextRun(config.trialJanitorHour)));
+    await new Promise((r) => setTimeout(r, msUntilNextRun()));
     await once().catch((e) => console.error(`trial-janitor: ${(e as Error).message}`));
   }
 }

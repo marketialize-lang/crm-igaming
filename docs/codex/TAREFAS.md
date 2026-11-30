@@ -170,4 +170,4 @@ Ao terminar cada uma, atualize a seção "Estado" no fim deste arquivo com: tare
 | T5 | wip/fase-1 → main | 71f8545 (feito por Claude) | Loops pausados fora da tela (299→59 quadros/s), fonte sem bloqueio, rodapé acessível. Pendente: contraste do laranja da marca (decisão de design) e hreflang absoluto (falta o domínio) |
 | T6 | | | |
 | T7 | | | |
-| T8 | | | |
+| T8 | codex/t8-teste-2-dias → main | [#4](https://github.com/marketialize-lang/crm-igaming/pull/4) | Teste grátis padrão de 2 dias e lembretes a 24 h e 3 h da expiração |

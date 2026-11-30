@@ -49,7 +49,7 @@ export interface JanitorSummary { reminders5: number; reminders6: number; expire
 /**
  * Operacao do teste gratis na instancia hospedada (docs/OPERACAO-TRIAL.md §8):
  *  - lista para o trial-feeder (/internal/trial/*), com a chave de ingestao da casa de exemplo;
- *  - janitor diario idempotente (lembretes D5/D6, expiracao, exclusao);
+ *  - janitor de hora em hora (lembretes a 24 h e 3 h do fim, expiracao, exclusao);
  *  - painel do vendedor (lista, +N dias, apagar agora, leads CSV).
  */
 @Injectable()
@@ -107,21 +107,22 @@ export class TrialService {
         const end = t.trial_ends_at.getTime();
         const left = end - now.getTime();
         const vars = { endsAt: t.trial_ends_at.toISOString().slice(0, 10), purgeAt: t.purge_after.toISOString().slice(0, 10) };
+        // Os campos reminder_d5_at e reminder_d6_at guardam os envios anteriores à mudança de prazos.
         if (left <= 0) {
           if (!lead?.expired_at) {
             await this.expire(t.id);
             if (lead) await this.mail.send(trialMail("expired", lead.email, lead.locale, vars));
             s.expired++;
           }
-        } else if (left <= DAY) {
+        } else if (left <= DAY / 8) {
           if (lead && !lead.reminder_d6_at) {
-            await this.mail.send(trialMail("reminder_d6", lead.email, lead.locale, vars));
+            await this.mail.send(trialMail("reminder_3h", lead.email, lead.locale, vars));
             await this.db.db.execute(sql`update signups set reminder_d6_at = now(), reminder_d5_at = coalesce(reminder_d5_at, now()) where id = ${lead.id}`);
             s.reminders6++;
           }
-        } else if (left <= 2 * DAY) {
+        } else if (left <= DAY) {
           if (lead && !lead.reminder_d5_at) {
-            await this.mail.send(trialMail("reminder_d5", lead.email, lead.locale, vars));
+            await this.mail.send(trialMail("reminder_24h", lead.email, lead.locale, vars));
             await this.db.db.execute(sql`update signups set reminder_d5_at = now() where id = ${lead.id}`);
             s.reminders5++;
           }
@@ -133,7 +134,7 @@ export class TrialService {
     }
     const purged = await this.db.rawRows(sql`select * from purge_expired_trials()`);
     s.purged = purged.length;
-    this.log.log(`janitor: lembretes D5=${s.reminders5} D6=${s.reminders6}, expirados=${s.expired}, apagados=${s.purged}, erros=${s.errors}`);
+    this.log.log(`janitor: lembretes 24 h=${s.reminders5} 3 h=${s.reminders6}, expirados=${s.expired}, apagados=${s.purged}, erros=${s.errors}`);
     return s;
   }
 

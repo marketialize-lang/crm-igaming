@@ -56,7 +56,7 @@
     "submit": "Entrar",
     "invalid": "E-mail ou senha inválidos.",
     "demoHint": "Modo demo: dados simulados no navegador. Use qualquer e-mail e senha.",
-    "trialCta": "Ainda não tem conta? Teste grátis por 7 dias →",
+    "trialCta": "Ainda não tem conta? Teste grátis por 2 dias →",
     "totp": "Código de verificação",
     "totpHint": "Abra o aplicativo autenticador (ou use um código de recuperação).",
     "invalidTotp": "Código de verificação inválido.",
@@ -422,7 +422,7 @@
     "demoText": "esta instalação mostra só dados de demonstração. Carregue a licença para usar com a sua casa."
   },
   "signup": {
-    "badge": "7 dias grátis · sem cartão",
+    "badge": "2 dias grátis · sem cartão",
     "titleA": "Veja seus jogadores",
     "titleB": "esfriando ao vivo",
     "subtitle": "Crie sua conta e, em minutos, acompanhe cada jogador do cadastro ao último depósito — com o Kanban de temperatura, a receita em risco e as réguas automáticas.",
@@ -432,7 +432,7 @@
       "b3": "Painel em português, English e 中文 para toda a equipe",
       "b4": "Depois do teste, a licença é vitalícia: o sistema e os dados são seus"
     },
-    "formTitle": "Criar conta grátis — 7 dias",
+    "formTitle": "Criar conta grátis — 2 dias",
     "company": "Empresa (grupo ou casa principal)",
     "name": "Seu nome",
     "email": "E-mail de trabalho",
@@ -480,7 +480,7 @@
       "signup_email_limit": "Muitos códigos para este e-mail. Tente mais tarde.",
       "signup_domain_limit": "Muitos testes para esta empresa hoje. Fale com vendas."
     },
-    "hostedAck": "Estou ciente de que, no teste hospedado, os dados ficam no servidor do fornecedor. Para dados reais de jogadores, posso fazer o teste no meu próprio servidor. Depois de 7 dias o acesso fica somente leitura por mais 7 dias e então tudo é apagado.",
+    "hostedAck": "Estou ciente de que, no teste hospedado, os dados ficam no servidor do fornecedor. Para dados reais de jogadores, posso fazer o teste no meu próprio servidor. Depois de 2 dias o acesso fica somente leitura por mais 7 dias e então tudo é apagado.",
     "keyTitle": "Sua chave de API",
     "keyText": "Use estes dados para ligar a sua plataforma. O guia completo está em Integrações.",
     "keyPublic": "Chave pública",
@@ -2512,7 +2512,7 @@
       "text": "Carregue o arquivo de licença que você recebeu. Se ainda não tem, siga em modo demonstração: dá para conhecer tudo e carregar a licença depois.",
       "current": "Plano atual: {plan}",
       "demo": "Seguir em modo demonstração",
-      "demoHint": "O teste de 7 dias também é uma licença de teste instalada no seu servidor."
+      "demoHint": "O teste de 2 dias também é uma licença de teste instalada no seu servidor."
     },
     "apikey": {
       "text": "A plataforma da casa usa esta chave para enviar eventos assinados a este servidor. Entregue ao programador a chave pública, o segredo, a URL do webhook e o contrato de eventos.",

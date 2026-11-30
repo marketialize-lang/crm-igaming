@@ -49,5 +49,5 @@ for _c, _l in (('en', 'EN'), ('zh', 'EN'), ('es', 'ES')):
 EXTRA.update({
  'Vídeo · 4 capítulos curtos': ('Video · 4 short chapters', '视频 · 4 个短章节', 'Video · 4 capítulos cortos'),
  'Em poucos minutos você vê onde a sua casa perde dinheiro e como o CAIYUAN recupera.': ('In a few minutes you\'ll see where your house loses money and how CAIYUAN gets it back.', '几分钟看懂:你的平台在哪里漏钱,CAIYUAN 怎么把钱找回来。', 'En pocos minutos ves dónde tu casa pierde dinero y cómo CAIYUAN lo recupera.'),
- 'Atendimento direto comigo · teste de 7 dias': ('Direct support from me · 7-day trial', '我本人直接对接 · 7 天试用', 'Atención directa conmigo · prueba de 7 días'),
+ 'Atendimento direto comigo · teste de 2 dias': ('Direct support from me · 2-day trial', '我本人直接对接 · 2 天试用', 'Atención directa conmigo · prueba de 2 días'),
 })

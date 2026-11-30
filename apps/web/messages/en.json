@@ -56,7 +56,7 @@
     "submit": "Sign in",
     "invalid": "Invalid email or password.",
     "demoHint": "Demo mode: simulated data in your browser. Any email and password work.",
-    "trialCta": "No account yet? Try it free for 7 days →",
+    "trialCta": "No account yet? Try it free for 2 days →",
     "totp": "Verification code",
     "totpHint": "Open your authenticator app (or use a recovery code).",
     "invalidTotp": "Invalid verification code.",
@@ -422,7 +422,7 @@
     "demoText": "this installation only shows demo data. Upload your license to use it with your brand."
   },
   "signup": {
-    "badge": "7 days free · no card",
+    "badge": "2 days free · no card",
     "titleA": "Watch your players",
     "titleB": "cool down live",
     "subtitle": "Create your account and, in minutes, follow every player from sign-up to last deposit — with the temperature board, revenue at risk and automated journeys.",
@@ -432,7 +432,7 @@
       "b3": "Dashboard in Português, English and 中文 for the whole team",
       "b4": "After the trial, the license is lifetime: the system and the data are yours"
     },
-    "formTitle": "Create a free account — 7 days",
+    "formTitle": "Create a free account — 2 days",
     "company": "Company (group or main brand)",
     "name": "Your name",
     "email": "Work email",
@@ -480,7 +480,7 @@
       "signup_email_limit": "Too many codes for this e-mail. Try again later.",
       "signup_domain_limit": "Too many trials for this company today. Please contact sales."
     },
-    "hostedAck": "I understand that in the hosted trial the data is stored on the vendor's server. For real player data I can run the trial on my own server. After 7 days access becomes read-only for 7 more days, then everything is deleted.",
+    "hostedAck": "I understand that in the hosted trial the data is stored on the vendor's server. For real player data I can run the trial on my own server. After 2 days access becomes read-only for 7 more days, then everything is deleted.",
     "keyTitle": "Your API key",
     "keyText": "Use these details to connect your platform. The full guide is under Integrations.",
     "keyPublic": "Public key",
@@ -2512,7 +2512,7 @@
       "text": "Load the license file you received. If you do not have it yet, continue in demo mode: you can explore everything and load the license later.",
       "current": "Current plan: {plan}",
       "demo": "Continue in demo mode",
-      "demoHint": "The 7-day trial is also a trial license installed on your own server."
+      "demoHint": "The 2-day trial is also a trial license installed on your own server."
     },
     "apikey": {
       "text": "The brand's platform uses this key to send signed events to this server. Give your developer the public key, the secret, the webhook URL and the event contract.",

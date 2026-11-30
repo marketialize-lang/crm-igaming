@@ -71,7 +71,7 @@ describe("operacao do teste gratis", () => {
     const st = (await api(ctx.url, v.cookie!, `/plan/status`)).body;
     assert.equal(st.plan, "trial");
     assert.equal(st.trialStatus, "active");
-    assert.equal(st.daysLeft, 7);
+    assert.equal(st.daysLeft, 2);
     // Com o alimentador configurado, o historico fica com ele (sem dados gerados aqui).
     const [b] = await ownerQuery(v.body.tenantId, `select sample_data, sample_seeded from brands where id = $1`, [v.body.brandId]);
     assert.deepEqual(b, { sample_data: true, sample_seeded: false });
@@ -140,7 +140,7 @@ describe("operacao do teste gratis", () => {
     await ownerQuery(trialA.tenantId, `update signups set verified_at = verified_at - interval '2 days'`);
   });
 
-  test("janitor: lembretes D5/D6 uma vez cada, expira (chaves e regua param), +7 dias reativa", async () => {
+  test("janitor: lembretes a 24 h e 3 h do fim uma vez cada, expira (chaves e regua param), +7 dias reativa", async () => {
     const { TrialService } = await import("../src/license/trial.service.js");
     const trial = ctx.app.get(TrialService);
     const key = (await (await fetch(`${ctx.url}/internal/trial/brands`, { headers: FEED })).json() as any).brands.find((x: any) => x.brandId === trialA.brandId).ingest;
@@ -148,11 +148,16 @@ describe("operacao do teste gratis", () => {
     const email = "maria@luckystar.example";
 
     await setEnd("36 hours");
+    assert.equal((await trial.runJanitor()).reminders5, 0, "fora da janela de 24 h");
+    await setEnd("24 hours");
     assert.equal((await trial.runJanitor()).reminders5, 1);
-    assert.match(lastMail(email)!.subject, /2 days/);
+    assert.match(lastMail(email)!.subject, /24 hours/);
     assert.equal((await trial.runJanitor()).reminders5, 0, "idempotente");
-    await setEnd("12 hours");
+    await setEnd("4 hours");
+    assert.equal((await trial.runJanitor()).reminders6, 0, "fora da janela de 3 h");
+    await setEnd("3 hours");
     assert.equal((await trial.runJanitor()).reminders6, 1);
+    assert.match(lastMail(email)!.subject, /3 hours/);
     assert.equal((await trial.runJanitor()).reminders6, 0);
 
     await setEnd("-1 hour");
