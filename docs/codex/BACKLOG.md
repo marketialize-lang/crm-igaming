@@ -18,6 +18,8 @@ Formato: `- [ ] (gravidade) o que é · onde · por que importa · origem`
 
 - [ ] (média) Revisar as 33 divergências de variáveis de ambiente já presentes na `main` · `scripts/check-env.mjs`, `infra/docker-compose.yml` e `.env.example` · valores podem faltar no contêiner e o verificador não passa · T8
 
+- [ ] (média) Corrigir o redirecionamento automático nas páginas de venda localizadas · `site/index.html` e `site/i18n/build.py` · a geração traduz a comparação com `pt-BR`, o que pode redirecionar uma página já localizada para um subdiretório inexistente quando o idioma do navegador difere · T7
+
 ## Feito
 
 - [x] Cache de baleias limitado e fila consultando só as casas dos candidatos · PR #2
