@@ -262,7 +262,10 @@ describe("fase 2", () => {
     assert.ok(testers.length > 0 && controls.length > 0);
     assert.ok(controls.every((r) => r.body === null), "controle nao recebe");
     // Clique no link rastreado (fora do /api/v1)
-    const code = testers[0].body.match(/\/r\/([A-Za-z0-9]+)/)[1];
+    // Quem cai no holdout global (sorteio estavel por jogador) recebe a oferta suprimida, sem link: usa quem recebeu de fato.
+    const withLink = testers.filter((r) => /\/r\/[A-Za-z0-9]+/.test(r.body ?? ""));
+    assert.ok(withLink.length > 0, "pelo menos um do teste recebe o link");
+    const code = withLink[0].body.match(/\/r\/([A-Za-z0-9]+)/)[1];
     const click = await fetch(ctx.url.replace("/api/v1", "") + `/r/${code}`, { redirect: "manual" });
     assert.equal(click.status, 302);
     assert.equal(click.headers.get("location"), "https://casa.example/promo");

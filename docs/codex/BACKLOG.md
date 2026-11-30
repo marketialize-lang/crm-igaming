@@ -27,11 +27,11 @@ Formato: `- [ ] (gravidade) o que é · onde · por que importa · origem`
 - [ ] (média) Validar os fluxos de exceções de pagamento e fechamento de parceiros com operadores · `docs/pesquisa/CONCORRENTES-2026-11.md` · medir tempo de triagem e divergências rastreáveis para confirmar a prioridade de produto · T19
 - [ ] (decisão) `hreflang` com URL absoluta · `site/` · falta o domínio definitivo da página
 
-- [ ] (baixa) Adicionar um marco semântico de conteúdo principal à página de vendas · `site/index.html` e versões geradas · o Lighthouse sinaliza a ausência de um landmark `main` na base e na T7 · T7
-
 - [ ] (média) Definir como a integração identifica afiliados sem misturá-los com influenciadores · `apps/api/src/influencers/linking.ts` e contrato v1 · o painel separa as origens armazenadas, mas o vínculo atual por `ref_id` classifica a indicação como influenciador · T11
 
 ## Feito
+
+- [x] Teste intermitente de fase2 (holdout global) e marco <main> na página · Claude
 
 - [x] Redirecionamento de idioma: só a página em português redireciona; testado em 16 combinações · Claude
 
