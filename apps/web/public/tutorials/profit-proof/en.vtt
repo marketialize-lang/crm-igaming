@@ -1,66 +1,122 @@
 WEBVTT
 
 1
-00:00:00.450 --> 00:00:01.453
+00:00:00.450 --> 00:00:01.623
 Profit proof.
 
 2
-00:00:01.733 --> 00:00:07.962
+00:00:01.903 --> 00:00:08.709
 Prove with a control group how much profit each bonus automation creates; auto-pauses the losing ones.
 
 3
-00:00:09.383 --> 00:00:12.199
+00:00:10.150 --> 00:00:13.243
 A bonus that only looks profitable is expensive.
 
 4
-00:00:12.479 --> 00:00:20.287
+00:00:13.523 --> 00:00:21.865
 Profit proof compares players who got the automation with a randomly drawn control group and shows the real incremental profit.
 
 5
-00:00:21.717 --> 00:00:26.303
+00:00:23.283 --> 00:00:28.574
 Set the global control, the per-automation control and the monthly bonus budget.
 
 6
-00:00:26.583 --> 00:00:30.338
+00:00:28.854 --> 00:00:32.843
 The control group gets no bonus so the comparison is honest.
 
 7
-00:00:31.783 --> 00:00:37.010
+00:00:34.283 --> 00:00:39.851
 Each automation shows a state: learning, profit proven, no proof or loss proven.
 
 8
-00:00:37.290 --> 00:00:40.938
+00:00:40.131 --> 00:00:44.185
 With offer variants, the pilot reallocates traffic every day.
 
 9
-00:00:42.383 --> 00:00:47.866
+00:00:45.617 --> 00:00:51.697
 If an automation shows proven loss with enough sample, the pilot pauses it and notifies you.
 
 10
-00:00:48.146 --> 00:00:50.471
+00:00:51.977 --> 00:00:54.537
 In the log, use Undo to reactivate it.
 
 11
-00:00:51.917 --> 00:00:55.010
+00:00:55.950 --> 00:00:59.513
 Once an automation is proven, bring it to other brands.
 
 12
-00:00:55.290 --> 00:01:00.538
+00:00:59.793 --> 00:01:05.382
 Check the preview and create drafts: each copy measures again with its own control group.
 
 13
-00:01:01.983 --> 00:01:03.562
-Trust the proof, not the gut.
+00:01:06.817 --> 00:01:08.438
+An example in numbers.
 
 14
-00:01:03.842 --> 00:01:07.639
-Check this screen every week and let the pilot pause what loses money.
+00:01:08.718 --> 00:01:13.966
+In the reactivation flow, players who got it left forty-two in real profit each.
 
 15
-00:01:07.919 --> 00:01:12.677
-Before any model, responsible gaming blocks self-excluded and harm-risk players.
+00:01:14.246 --> 00:01:16.721
+Those randomly left out left thirty-one.
 
 16
-00:01:12.957 --> 00:01:15.538
+00:01:17.001 --> 00:01:20.371
+The flow’s effect is the difference: eleven per player.
+
+17
+00:01:20.651 --> 00:01:26.070
+If the result is a loss and that is statistically confirmed, the flow pauses itself.
+
+18
+00:01:26.350 --> 00:01:31.043
+And when you test two offers, the better one automatically gets more players.
+
+19
+00:01:32.483 --> 00:01:35.385
+To lock it in, here is the full step by step.
+
+20
+00:01:35.665 --> 00:01:46.715
+In the page's Settings, set the global holdout (default 5%, 0 to 20%) and the control per automation (default 10%, minimum 2%).
+
+21
+00:01:46.995 --> 00:01:52.926
+Set the monthly bonus budget, the minimum return and the minimum days and players per arm.
+
+22
+00:01:53.206 --> 00:01:58.902
+Read the table: incremental profit per player with interval, bonus cost and return.
+
+23
+00:01:59.182 --> 00:02:04.942
+If the autopilot pauses an automation, check the log and use Undo to reactivate it.
+
+24
+00:02:05.222 --> 00:02:14.673
+In campaigns with offer variants, the autopilot reallocates traffic daily (Thompson sampling) keeping at least 5% exploration.
+
+25
+00:02:14.953 --> 00:02:26.430
+When an automation is "profit proven", use "Take to other brands": pick the brands, check the preview (language, bonus currency, brand cap, channels) and create the drafts.
+
+26
+00:02:26.710 --> 00:02:29.803
+Each copy is measured again with its own holdout.
+
+27
+00:02:31.217 --> 00:02:32.945
+Trust the proof, not the gut.
+
+28
+00:02:33.225 --> 00:02:37.662
+Check this screen every week and let the pilot pause what loses money.
+
+29
+00:02:37.942 --> 00:02:43.190
+Before any model, responsible gaming blocks self-excluded and harm-risk players.
+
+30
+00:02:43.470 --> 00:02:46.563
 Past results do not guarantee future profit.
 

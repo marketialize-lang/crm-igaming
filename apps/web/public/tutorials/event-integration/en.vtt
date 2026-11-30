@@ -1,0 +1,182 @@
+WEBVTT
+
+1
+00:00:00.450 --> 00:00:01.965
+Event integration.
+
+2
+00:00:02.245 --> 00:00:04.997
+This video is for the house platform's developer.
+
+3
+00:00:05.277 --> 00:00:13.725
+In a few minutes they'll understand how to send sign-ups, deposits and the other events to CAIYUAN, securely and with no duplicates.
+
+4
+00:00:15.150 --> 00:00:27.587
+There's one rule: every time something happens to a player on the platform, like a sign-up, a deposit or a withdrawal, the platform makes a signed POST to the CRM's events address.
+
+5
+00:00:27.867 --> 00:00:34.779
+The CRM stores it, works out the temperature, moves the card on the Kanban and fires the automations.
+
+6
+00:00:35.059 --> 00:00:40.649
+There are three headers: the house's public key, the current time in seconds and the signature.
+
+7
+00:00:42.083 --> 00:00:45.987
+The credentials come from the panel, under Integrations, New key.
+
+8
+00:00:46.267 --> 00:00:49.766
+You get the public key, the secret and the webhook address.
+
+9
+00:00:50.046 --> 00:00:57.321
+The secret is shown only once: keep it in the platform server's secret vault, never in the browser or the app.
+
+10
+00:00:57.601 --> 00:01:02.337
+Make one key per system, so you can revoke one without stopping the others.
+
+11
+00:01:03.750 --> 00:01:10.214
+The signature is an HMAC SHA two fifty-six, in hex, using the secret as the key.
+
+12
+00:01:10.494 --> 00:01:15.038
+The signed text is the timestamp, a dot and the body exactly as sent.
+
+13
+00:01:15.318 --> 00:01:22.849
+This is the most common mistake: signing the JSON and then serializing it again, changing spaces or order.
+
+14
+00:01:23.129 --> 00:01:25.070
+Sign the same bytes you send.
+
+15
+00:01:25.350 --> 00:01:33.926
+And if the request time is more than five minutes off the CRM clock, it's refused, as protection against malicious replay.
+
+16
+00:01:35.350 --> 00:01:45.035
+Every event has four required fields: the event id, unique on the platform, the type, when it happened with time zone, and the player id.
+
+17
+00:01:45.315 --> 00:01:49.753
+For a sign-up, also send contacts, country, language and currency.
+
+18
+00:01:50.033 --> 00:01:54.854
+The ref id ties the player to the influencer or affiliate who brought them.
+
+19
+00:01:55.134 --> 00:01:58.547
+The UTM and Meta fields tie them to the ad.
+
+20
+00:01:58.827 --> 00:02:04.950
+And consent says which channels they accept messages on: the CRM always respects it.
+
+21
+00:02:06.383 --> 00:02:10.799
+The deposit carries the transaction id, the amount and the currency.
+
+22
+00:02:11.079 --> 00:02:17.223
+Watch one detail: the amount goes as a decimal string, in quotes, so no cents are lost.
+
+23
+00:02:17.503 --> 00:02:24.607
+Method and gateway are optional, but they unlock real profit by payment fee and the withdrawal radar.
+
+24
+00:02:24.887 --> 00:02:30.626
+Sign-up and deposit are the two required events: with them, the Kanban already works.
+
+25
+00:02:32.050 --> 00:02:34.055
+Then come the recommended ones.
+
+26
+00:02:34.335 --> 00:02:38.943
+Deposit started recovers players who generated the payment and didn't pay.
+
+27
+00:02:39.223 --> 00:02:42.018
+The withdrawal events feed the withdrawal radar.
+
+28
+00:02:42.298 --> 00:02:47.055
+The bet summary, one per player per day, unlocks real profit by game.
+
+29
+00:02:47.335 --> 00:02:50.493
+The bonus events show the real cost of each bonus.
+
+30
+00:02:50.773 --> 00:02:56.341
+And self-exclusion is sacred: anyone who asked to step away never gets a message.
+
+31
+00:02:56.621 --> 00:02:59.799
+Login, KYC, chargeback and bet are optional.
+
+32
+00:03:01.217 --> 00:03:03.883
+The response gives the result for each event.
+
+33
+00:03:04.163 --> 00:03:05.913
+Accepted means it's queued.
+
+34
+00:03:06.193 --> 00:03:12.955
+Duplicate means that event id had already arrived, so resending is safe and never counts twice.
+
+35
+00:03:13.235 --> 00:03:18.611
+Rejected comes with the reason, and resending the same thing won't help: fix the event.
+
+36
+00:03:18.891 --> 00:03:25.377
+Retry only on five-hundred errors, four twenty-nine or network failure, with growing waits.
+
+37
+00:03:25.657 --> 00:03:29.667
+For high volume, send batches of up to five hundred events.
+
+38
+00:03:31.083 --> 00:03:32.833
+Before going live, test.
+
+39
+00:03:33.113 --> 00:03:37.955
+From here in the panel you can send a test event and see the response right away.
+
+40
+00:03:38.235 --> 00:03:44.529
+The full contract comes with ready examples, in several languages, for the developer to copy.
+
+41
+00:03:45.950 --> 00:03:49.171
+And here you follow everything that arrives, live.
+
+42
+00:03:49.451 --> 00:04:01.099
+If you see a signature error, check three things: that the secret belongs to the right key, that you signed the exact body you sent, and that the platform server's clock is in sync.
+
+43
+00:04:02.517 --> 00:04:11.562
+To sum up: sign the exact bytes, use a unique event id, send amounts as decimal strings and always send self-exclusion.
+
+44
+00:04:11.842 --> 00:04:15.981
+With sign-ups and deposits arriving, CAIYUAN is already working.
+
+45
+00:04:16.261 --> 00:04:19.077
+You can add the other events little by little.
+

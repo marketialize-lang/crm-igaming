@@ -1,62 +1,118 @@
 WEBVTT
 
 1
-00:00:00.450 --> 00:00:02.306
+00:00:00.450 --> 00:00:02.923
 Influenciadores e comissões.
 
 2
-00:00:02.586 --> 00:00:06.255
+00:00:03.203 --> 00:00:07.928
 Links rastreados, acordos, extratos e pagamento de comissão.
 
 3
-00:00:07.683 --> 00:00:09.881
+00:00:09.350 --> 00:00:12.125
 Influenciadores trazem jogadores.
 
 4
-00:00:10.161 --> 00:00:15.366
+00:00:12.405 --> 00:00:18.755
 Com links rastreados, o sistema sabe quem trouxe quem deposita de verdade, sem planilha.
 
 5
-00:00:16.783 --> 00:00:23.311
+00:00:20.183 --> 00:00:29.309
 Cadastre o influenciador e escolha o acordo: CPA, por depositante, RevShare, participação na receita, ou os dois.
 
 6
-00:00:24.750 --> 00:00:27.033
+00:00:30.750 --> 00:00:33.536
 Gere um link rastreado e envie a ele.
 
 7
-00:00:27.313 --> 00:00:31.729
+00:00:33.816 --> 00:00:39.076
 No ranking você acompanha cadastros, primeiros depósitos e receita de cada um.
 
 8
-00:00:33.150 --> 00:00:36.819
+00:00:40.517 --> 00:00:46.635
 No fim do período, abra os Extratos: pendente, aprovado e pago.
 
 9
-00:00:37.099 --> 00:00:38.721
+00:00:46.915 --> 00:00:49.133
 Confira antes de pagar.
 
 10
-00:00:40.150 --> 00:00:42.667
+00:00:50.550 --> 00:00:54.079
 Aprove, marque como pago e feche o período.
 
 11
-00:00:42.947 --> 00:00:46.766
+00:00:54.359 --> 00:00:59.212
 Período fechado não muda; fato atrasado vira ajuste no próximo.
 
 12
-00:00:48.183 --> 00:00:55.501
+00:01:00.650 --> 00:01:08.614
 A aba de origens desconhecidas mostra links sem cadastro, e a de fraude ajuda a revisar suspeitas antes de pagar comissão.
 
 13
-00:00:56.917 --> 00:01:00.543
-Use um subid por canal para saber de onde vem o melhor jogador.
+00:01:10.050 --> 00:01:12.407
+Um exemplo dos dois acordos.
 
 14
-00:01:00.823 --> 00:01:03.938
-E exporte o extrato antes de pagar, para guardar a prova.
+00:01:12.687 --> 00:01:19.351
+No CPA, você paga um valor fixo por primeiro depositante válido, por exemplo cinquenta reais.
 
 15
-00:01:04.218 --> 00:01:07.055
+00:01:19.631 --> 00:01:25.796
+No RevShare, paga uma parte do lucro dos jogadores que ele trouxe, por exemplo trinta por cento.
+
+16
+00:01:26.076 --> 00:01:34.110
+Se num mês esses jogadores deram prejuízo de dois mil, o influenciador não recebe e o prejuízo fica para abater.
+
+17
+00:01:34.390 --> 00:01:41.449
+No mês seguinte, com dez mil de lucro, abate os dois mil e paga trinta por cento de oito mil.
+
+18
+00:01:41.729 --> 00:01:47.070
+E se houver suspeita de fraude, o CPA fica retido até você revisar.
+
+19
+00:01:48.483 --> 00:01:51.723
+Para fixar, o passo a passo completo.
+
+20
+00:01:52.003 --> 00:02:00.130
+Cadastre o influenciador e escolha o acordo: CPA (por depositante), RevShare (participação na receita) ou os dois.
+
+21
+00:02:00.410 --> 00:02:03.776
+Gere um link rastreado e envie ao influenciador.
+
+22
+00:02:04.056 --> 00:02:07.435
+Só domínios permitidos da casa são aceitos.
+
+23
+00:02:07.715 --> 00:02:12.986
+Acompanhe o ranking: cadastros, primeiros depósitos e receita de cada um.
+
+24
+00:02:13.266 --> 00:02:19.129
+No fim do período, abra Extratos: pendente, aprovado e pago.
+
+25
+00:02:19.409 --> 00:02:21.383
+Aprove e marque como pago.
+
+26
+00:02:21.663 --> 00:02:27.189
+Período fechado não muda; um fato atrasado vira ajuste no período seguinte.
+
+27
+00:02:28.617 --> 00:02:32.518
+Use um subid por canal para saber de onde vem o melhor jogador.
+
+28
+00:02:32.798 --> 00:02:36.850
+E exporte o extrato antes de pagar, para guardar a prova.
+
+29
+00:02:37.130 --> 00:02:40.392
 Pagar só por jogador real protege o seu caixa.
 

@@ -1,70 +1,134 @@
 WEBVTT
 
 1
-00:00:00.450 --> 00:00:02.327
+00:00:00.450 --> 00:00:02.923
 Campanhas e grupo de controle.
 
 2
-00:00:02.607 --> 00:00:06.725
+00:00:03.203 --> 00:00:07.499
 Dispare para uma coluna e meça o dinheiro que a campanha realmente trouxe.
 
 3
-00:00:08.150 --> 00:00:11.243
+00:00:08.917 --> 00:00:12.284
 Uma campanha dispara uma oferta para uma coluna do Kanban.
 
 4
-00:00:11.523 --> 00:00:14.531
-Aqui você vê as campanhas e os resultados de cada uma.
+00:00:12.564 --> 00:00:22.896
+O grupo de controle separa uma parte dos jogadores que NÃO recebe nada, para você medir o dinheiro que a campanha realmente trouxe, e não o que já ia entrar de qualquer jeito.
 
 5
-00:00:15.950 --> 00:00:17.529
-Clique em Nova campanha.
+00:00:24.317 --> 00:00:27.614
+Uma campanha dispara uma oferta para uma coluna do Kanban.
 
 6
-00:00:17.809 --> 00:00:20.923
-Escolha a coluna de destino, por exemplo Frio, e o canal.
+00:00:27.894 --> 00:00:31.609
+Aqui você vê as campanhas e os resultados de cada uma.
 
 7
-00:00:22.350 --> 00:00:25.678
-Escreva a mensagem, o bônus se houver, e revise a prévia.
+00:00:33.050 --> 00:00:35.186
+Clique em Nova campanha.
 
 8
-00:00:25.958 --> 00:00:28.305
-Ofereça só o que a sua operação aguenta.
+00:00:35.466 --> 00:00:39.657
+Escolha a coluna de destino, por exemplo Frio, e o canal.
 
 9
-00:00:29.750 --> 00:00:33.249
-Mantenha o grupo de controle ligado, por exemplo dez por cento.
+00:00:41.083 --> 00:00:45.901
+Escreva a mensagem, o bônus se houver, e revise a prévia.
 
 10
-00:00:33.529 --> 00:00:37.091
-Esses jogadores não recebem nada, e servem de comparação.
+00:00:46.181 --> 00:00:49.038
+Ofereça só o que a sua operação aguenta.
 
 11
-00:00:38.517 --> 00:00:43.359
-Depois de alguns dias, compare os depósitos de quem recebeu com os do grupo de controle.
+00:00:50.483 --> 00:00:54.686
+Mantenha o grupo de controle ligado, por exemplo dez por cento.
 
 12
-00:00:43.639 --> 00:00:46.967
-A diferença é o dinheiro que a campanha realmente trouxe.
+00:00:54.966 --> 00:00:59.250
+Esses jogadores não recebem nada, e servem de comparação.
 
 13
-00:00:48.383 --> 00:00:53.077
-Dá para enviar agora ou agendar para um horário em que o jogador costuma estar ativo.
+00:01:00.683 --> 00:01:06.152
+Depois de alguns dias, compare os depósitos de quem recebeu com os do grupo de controle.
 
 14
-00:00:53.357 --> 00:00:55.447
-Revise tudo antes de confirmar.
+00:01:06.432 --> 00:01:09.683
+A diferença é o dinheiro que a campanha realmente trouxe.
 
 15
-00:00:56.883 --> 00:01:00.254
-Sem grupo de controle você mede venda, não o efeito real.
+00:01:11.117 --> 00:01:16.051
+Dá para enviar agora ou agendar para um horário em que o jogador costuma estar ativo.
 
 16
-00:01:00.534 --> 00:01:03.350
-Espere de três a sete dias antes de concluir.
+00:01:16.331 --> 00:01:18.769
+Revise tudo antes de confirmar.
 
 17
-00:01:03.630 --> 00:01:07.427
+00:01:20.183 --> 00:01:22.320
+Um exemplo de leitura.
+
+18
+00:01:22.600 --> 00:01:27.766
+A campanha vai para mil jogadores da coluna Frio, com dez por cento de controle.
+
+19
+00:01:28.046 --> 00:01:33.224
+Dos novecentos que receberam, noventa depositaram, dez por cento.
+
+20
+00:01:33.504 --> 00:01:38.369
+Dos cem do controle, seis depositaram sozinhos, seis por cento.
+
+21
+00:01:38.649 --> 00:01:45.324
+O efeito real é a diferença: quatro pontos, cerca de trinta e seis depositantes a mais.
+
+22
+00:01:45.604 --> 00:01:49.401
+Os outros cinquenta e quatro iam depositar de qualquer jeito.
+
+23
+00:01:49.681 --> 00:01:53.280
+Sem o controle, você daria o crédito errado à campanha.
+
+24
+00:01:54.717 --> 00:01:57.898
+Para fixar, o passo a passo completo.
+
+25
+00:01:58.178 --> 00:02:01.777
+Escolha a coluna de destino (por exemplo Frio) e o canal.
+
+26
+00:02:02.057 --> 00:02:05.865
+Escreva a mensagem e, se houver, o bônus.
+
+27
+00:02:06.145 --> 00:02:07.921
+Revise a prévia.
+
+28
+00:02:08.201 --> 00:02:13.345
+Mantenha o grupo de controle ligado e defina a porcentagem (por exemplo 10%).
+
+29
+00:02:13.625 --> 00:02:17.026
+Envie agora ou agende para um horário de bom resultado.
+
+30
+00:02:17.306 --> 00:02:24.830
+Depois de alguns dias, abra os resultados e compare os depósitos de quem recebeu com os do grupo de controle.
+
+31
+00:02:26.250 --> 00:02:30.267
+Sem grupo de controle você mede venda, não o efeito real.
+
+32
+00:02:30.547 --> 00:02:33.844
+Espere de três a sete dias antes de concluir.
+
+33
+00:02:34.124 --> 00:02:37.909
 Teste a oferta numa coluna pequena antes de escalar para todas.
 

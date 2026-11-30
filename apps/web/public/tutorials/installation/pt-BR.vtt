@@ -1,0 +1,218 @@
+WEBVTT
+
+1
+00:00:00.450 --> 00:00:02.157
+Instalação.
+
+2
+00:00:02.437 --> 00:00:09.240
+Neste vídeo você instala o CAIYUAN no seu próprio servidor, do zero, em cerca de trinta minutos.
+
+3
+00:00:09.520 --> 00:00:15.290
+Não precisa ser programador: é copiar e colar alguns comandos, na ordem.
+
+4
+00:00:16.717 --> 00:00:20.118
+Antes de começar, separe três coisas.
+
+5
+00:00:20.398 --> 00:00:29.977
+Primeiro, um servidor Linux, de qualquer provedor, com Ubuntu, dois processadores, quatro gigas de memória e quarenta de disco.
+
+6
+00:00:30.257 --> 00:00:36.247
+Se você tem muitas casas e muito volume, vá de quatro processadores e oito gigas.
+
+7
+00:00:36.527 --> 00:00:40.788
+Segundo, uma conta gratuita na Cloudflare com o seu domínio.
+
+8
+00:00:41.068 --> 00:00:47.431
+Terceiro, acesso ao servidor pelo terminal, o SSH, que o próprio provedor te entrega.
+
+9
+00:00:48.850 --> 00:00:55.166
+Passo um: instalar o Docker, que é o programa que roda o sistema inteiro em caixinhas separadas.
+
+10
+00:00:55.446 --> 00:00:58.511
+Entre no servidor e cole a primeira linha.
+
+11
+00:00:58.791 --> 00:01:02.727
+Depois a segunda, que libera o seu usuário para usar o Docker.
+
+12
+00:01:03.007 --> 00:01:06.223
+Saia do terminal e entre de novo para valer.
+
+13
+00:01:07.650 --> 00:01:11.156
+Passo dois: copiar o sistema para o servidor.
+
+14
+00:01:11.436 --> 00:01:15.035
+Você recebe o código-fonte num repositório privado.
+
+15
+00:01:15.315 --> 00:01:19.530
+Rode o comando com o endereço dele e entre na pasta crm.
+
+16
+00:01:19.810 --> 00:01:23.165
+Tudo daqui para frente acontece dentro dessa pasta.
+
+17
+00:01:24.583 --> 00:01:28.403
+Passo três: escolher como o painel vai ser acessado.
+
+18
+00:01:28.683 --> 00:01:36.798
+O jeito recomendado é o túnel da Cloudflare, porque você ganha HTTPS, proteção contra ataque e não abre nenhuma porta no servidor.
+
+19
+00:01:37.078 --> 00:01:43.882
+No painel da Cloudflare, vá em Zero Trust, Networks, Tunnels e crie um túnel do tipo Cloudflared.
+
+20
+00:01:44.162 --> 00:01:48.876
+Na tela de instalação, copie só o token, aquele texto longo.
+
+21
+00:01:49.156 --> 00:01:56.911
+Em Public Hostname, aponte o seu endereço, por exemplo crm ponto sua casa ponto com, para o serviço proxy na porta oitenta.
+
+22
+00:01:57.191 --> 00:02:01.069
+Depois, rode o instalador com o token e o endereço.
+
+23
+00:02:02.483 --> 00:02:18.772
+Se preferir não usar a Cloudflare, existe a opção de HTTPS direto: aponte o domínio para o IP do servidor, libere as portas oitenta e quatrocentos e quarenta e três, e rode o instalador com o domínio e o seu e-mail.
+
+24
+00:02:19.052 --> 00:02:21.572
+O certificado é emitido sozinho.
+
+25
+00:02:21.852 --> 00:02:30.304
+E se você só quer testar no seu computador, use a opção local e abra o endereço localhost, porta oito mil e oitenta.
+
+26
+00:02:31.750 --> 00:02:34.351
+O instalador faz o resto sozinho.
+
+27
+00:02:34.631 --> 00:02:46.879
+Ele cria o arquivo ponto env com senhas e chaves aleatórias, fecha as portas para fora, sobe o banco de dados, as filas, a API, o painel e o túnel, e prepara o banco.
+
+28
+00:02:47.159 --> 00:02:52.059
+No final, mostra o endereço do painel e o usuário administrador.
+
+29
+00:02:52.339 --> 00:02:57.041
+Guarde uma cópia do arquivo ponto env num lugar seguro, fora do servidor.
+
+30
+00:02:58.483 --> 00:03:01.363
+Passo cinco: o primeiro acesso.
+
+31
+00:03:01.643 --> 00:03:05.787
+Abra o endereço, entre com o administrador e troque a senha.
+
+32
+00:03:06.067 --> 00:03:19.129
+O assistente de primeira configuração abre sozinho e te leva pela mão: idioma, empresa e moeda base, a primeira casa com país, moeda e fuso, a licença e a chave de API.
+
+33
+00:03:19.409 --> 00:03:23.646
+Se fechar sem querer, ele está aqui no menu de tutoriais.
+
+34
+00:03:25.083 --> 00:03:28.810
+Na tela de licença você carrega o arquivo que recebeu.
+
+35
+00:03:29.090 --> 00:03:33.606
+No teste de sete dias é uma licença de teste, com tudo liberado.
+
+36
+00:03:33.886 --> 00:03:41.050
+Quando chegar a licença definitiva, é só carregar aqui de novo, sem reinstalar nada e sem perder dados.
+
+37
+00:03:42.483 --> 00:03:45.804
+O último passo é ligar a plataforma da casa.
+
+38
+00:03:46.084 --> 00:03:54.606
+Gere a chave de API e entregue ao programador da plataforma a chave, o segredo, o endereço do webhook e o contrato de eventos.
+
+39
+00:03:54.886 --> 00:03:59.228
+Isso tem um vídeo só para ele: Integração de eventos.
+
+40
+00:04:00.650 --> 00:04:03.297
+Recomendo ligar o backup automático.
+
+41
+00:04:03.577 --> 00:04:09.045
+Crie um bucket no R2 da Cloudflare e um token só de leitura e escrita.
+
+42
+00:04:09.325 --> 00:04:18.555
+Gere o par de chaves do backup com o primeiro comando e guarde as três linhas num cofre de senhas, fora do servidor: sem elas não há restauração.
+
+43
+00:04:18.835 --> 00:04:24.931
+Coloque os dados do R2 e a chave pública no ponto env e rode o instalador de novo.
+
+44
+00:04:25.211 --> 00:04:31.132
+A partir daí, todo dia às três da manhã, o banco sai criptografado para o R2.
+
+45
+00:04:31.412 --> 00:04:34.128
+Teste a restauração uma vez por mês.
+
+46
+00:04:35.550 --> 00:04:38.336
+Quatro comandos resolvem o dia a dia.
+
+47
+00:04:38.616 --> 00:04:41.333
+O primeiro mostra se está tudo de pé.
+
+48
+00:04:41.613 --> 00:04:45.897
+O segundo mostra os registros da API, para quando algo não chega.
+
+49
+00:04:46.177 --> 00:04:53.631
+O terceiro atualiza para uma versão nova: ele faz backup, migra e volta sozinho para a versão anterior se algo falhar.
+
+50
+00:04:53.911 --> 00:04:57.765
+O quarto para tudo, e os dados continuam guardados.
+
+51
+00:04:59.183 --> 00:05:01.064
+Três dicas para fechar.
+
+52
+00:05:01.344 --> 00:05:05.419
+Guarde o ponto env e as chaves do backup fora do servidor.
+
+53
+00:05:05.699 --> 00:05:10.645
+Mantenha o relógio do servidor sincronizado, porque a integração depende dele.
+
+54
+00:05:10.925 --> 00:05:18.077
+E se tiver dúvida em qualquer tela, use o botão de interrogação no topo ou fale comigo direto no WhatsApp ou no Telegram.
+

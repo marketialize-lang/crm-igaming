@@ -1,70 +1,122 @@
 WEBVTT
 
 1
-00:00:00.450 --> 00:00:01.474
+00:00:00.450 --> 00:00:01.623
 Meta Pixel.
 
 2
-00:00:01.754 --> 00:00:07.215
+00:00:01.903 --> 00:00:07.770
 Send registrations and deposits to the Conversions API and optimize your ads.
 
 3
-00:00:08.650 --> 00:00:14.559
-The Meta Pixel sends registrations and deposits from your server to the Conversions API.
+00:00:09.183 --> 00:00:20.981
+The Meta Pixel sends registrations and deposits from the server to the Conversions API, so ads optimize for players who really deposit, even with tracking blockers.
 
 4
-00:00:14.839 --> 00:00:18.082
-That way ads optimize for people who really deposit.
+00:00:22.417 --> 00:00:28.582
+The Meta Pixel sends registrations and deposits from your server to the Conversions API.
 
 5
-00:00:18.362 --> 00:00:22.330
-It all runs from the server, so tracking blockers do not get in the way.
+00:00:28.862 --> 00:00:32.275
+That way ads optimize for people who really deposit.
 
 6
-00:00:23.750 --> 00:00:28.849
-In Meta Events Manager, copy the dataset ID and generate the access token.
+00:00:32.555 --> 00:00:37.163
+It all runs from the server, so tracking blockers do not get in the way.
 
 7
-00:00:29.129 --> 00:00:30.686
-Paste both here and save.
+00:00:38.583 --> 00:00:44.194
+In Meta Events Manager, copy the dataset ID and generate the access token.
 
 8
-00:00:32.117 --> 00:00:36.789
-Choose which events to send: registration, first deposit and deposit.
+00:00:44.474 --> 00:00:46.117
+Paste both here and save.
 
 9
-00:00:38.217 --> 00:00:43.998
-Turn on test mode, enter Meta's test code and use the test registration and deposit buttons.
+00:00:47.550 --> 00:00:52.350
+Choose which events to send: registration, first deposit and deposit.
 
 10
-00:00:44.278 --> 00:00:45.921
-Confirm the events show up there.
+00:00:53.783 --> 00:01:00.269
+Turn on test mode, enter Meta's test code and use the test registration and deposit buttons.
 
 11
-00:00:47.350 --> 00:00:50.102
-Then turn test mode off and watch the match quality.
+00:01:00.549 --> 00:01:02.533
+Confirm the events show up there.
 
 12
-00:00:50.382 --> 00:00:52.985
-If the token expires, the panel tells you.
+00:01:03.950 --> 00:01:07.321
+Then turn test mode off and watch the match quality.
 
 13
-00:00:54.417 --> 00:00:58.171
-With deposits reaching Meta, the algorithm learns who is worth it.
+00:01:07.601 --> 00:01:10.438
+If the token expires, the panel tells you.
 
 14
-00:00:58.451 --> 00:01:01.907
-Combine that with campaigns and watch the cost per depositor.
+00:01:11.883 --> 00:01:16.043
+With deposits reaching Meta, the algorithm learns who is worth it.
 
 15
-00:01:03.350 --> 00:01:06.017
-Player data goes hashed, never in clear text.
+00:01:16.323 --> 00:01:20.206
+Combine that with campaigns and watch the cost per depositor.
 
 16
-00:01:06.297 --> 00:01:09.241
-Minors and self-excluded players are never sent.
+00:01:21.650 --> 00:01:23.122
+Follow a deposit.
 
 17
-00:01:09.521 --> 00:01:12.187
+00:01:23.402 --> 00:01:25.834
+The platform sends the event to your server.
+
+18
+00:01:26.114 --> 00:01:32.813
+CAIYUAN passes it to Meta’s Conversions API, server to server, with the amount and currency.
+
+19
+00:01:33.093 --> 00:01:39.045
+Email and phone go hashed, never in plain text, along with the ad-click identifiers.
+
+20
+00:01:39.325 --> 00:01:43.207
+The same event identifier stops Meta from counting it twice.
+
+21
+00:01:43.487 --> 00:01:47.349
+Minors, self-excluded players and old events are never sent.
+
+22
+00:01:48.783 --> 00:01:51.685
+To lock it in, here is the full step by step.
+
+23
+00:01:51.965 --> 00:02:00.050
+In Meta Events Manager, copy the dataset (pixel) ID and generate the Conversions API access token.
+
+24
+00:02:00.330 --> 00:02:03.338
+In Settings, Meta Pixel, paste both and save.
+
+25
+00:02:03.618 --> 00:02:08.162
+Choose which events to send (registration, first deposit, deposit).
+
+26
+00:02:08.442 --> 00:02:16.527
+Turn on Test mode, enter Meta's test_event_code and use "Test sign-up" and "Test deposit"; confirm the events show up there.
+
+27
+00:02:16.807 --> 00:02:19.922
+Turn test mode off and watch the match quality.
+
+28
+00:02:21.350 --> 00:02:24.358
+Player data goes hashed, never in clear text.
+
+29
+00:02:24.638 --> 00:02:27.795
+Minors and self-excluded players are never sent.
+
+30
+00:02:28.075 --> 00:02:31.190
 Ads only for adults and within Meta's rules.
 

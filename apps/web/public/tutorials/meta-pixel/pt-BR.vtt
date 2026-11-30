@@ -1,70 +1,122 @@
 WEBVTT
 
 1
-00:00:00.450 --> 00:00:01.538
+00:00:00.450 --> 00:00:02.133
 Pixel da Meta.
 
 2
-00:00:01.818 --> 00:00:06.170
+00:00:02.413 --> 00:00:07.406
 Envie cadastros e depósitos para a Conversions API e otimize os anúncios.
 
 3
-00:00:07.583 --> 00:00:12.639
-O Pixel da Meta envia cadastros e depósitos do seu servidor para a Conversions API.
+00:00:08.850 --> 00:00:20.715
+O Pixel da Meta envia cadastros e depósitos do servidor para a Conversions API, para que os anúncios otimizem por quem deposita de verdade, mesmo com bloqueadores de rastreamento.
 
 4
-00:00:12.919 --> 00:00:16.354
-Assim os anúncios otimizam por quem deposita de verdade.
+00:00:22.150 --> 00:00:28.001
+O Pixel da Meta envia cadastros e depósitos do seu servidor para a Conversions API.
 
 5
-00:00:16.634 --> 00:00:20.559
-Tudo roda do servidor, então bloqueadores de rastreio não atrapalham.
+00:00:28.281 --> 00:00:31.857
+Assim os anúncios otimizam por quem deposita de verdade.
 
 6
-00:00:21.983 --> 00:00:27.509
-No Gerenciador de Eventos da Meta, copie o ID do conjunto de dados e gere o token de acesso.
+00:00:32.137 --> 00:00:36.654
+Tudo roda do servidor, então bloqueadores de rastreio não atrapalham.
 
 7
-00:00:27.789 --> 00:00:29.581
-Cole os dois aqui e salve.
+00:00:38.083 --> 00:00:44.190
+No Gerenciador de Eventos da Meta, copie o ID do conjunto de dados e gere o token de acesso.
 
 8
-00:00:31.017 --> 00:00:35.091
-Escolha quais eventos enviar: cadastro, primeiro depósito e depósito.
+00:00:44.470 --> 00:00:46.746
+Cole os dois aqui e salve.
 
 9
-00:00:36.517 --> 00:00:42.618
-Ligue o modo teste, informe o código de teste da Meta e use os botões de testar cadastro e depósito.
+00:00:48.183 --> 00:00:53.257
+Escolha quais eventos enviar: cadastro, primeiro depósito e depósito.
 
 10
-00:00:42.898 --> 00:00:45.138
-Confira que os eventos aparecem lá.
+00:00:54.683 --> 00:01:01.556
+Ligue o modo teste, informe o código de teste da Meta e use os botões de testar cadastro e depósito.
 
 11
-00:00:46.583 --> 00:00:50.743
-Depois desligue o modo teste e acompanhe a qualidade da correspondência.
+00:01:01.836 --> 00:01:04.716
+Confira que os eventos aparecem lá.
 
 12
-00:00:51.023 --> 00:00:53.093
-Se o token expirar, o painel avisa.
+00:01:06.150 --> 00:01:10.295
+Depois desligue o modo teste e acompanhe a qualidade da correspondência.
 
 13
-00:00:54.517 --> 00:00:58.399
-Com os depósitos chegando à Meta, o algoritmo aprende quem vale a pena.
+00:01:10.575 --> 00:01:14.023
+Se o token expirar, o painel avisa.
 
 14
-00:00:58.679 --> 00:01:02.199
-Combine isso com campanhas e acompanhe o custo por depositante.
+00:01:15.450 --> 00:01:19.862
+Com os depósitos chegando à Meta, o algoritmo aprende quem vale a pena.
 
 15
-00:01:03.617 --> 00:01:06.710
-Os dados do jogador vão com hash, nunca em texto aberto.
+00:01:20.142 --> 00:01:23.694
+Combine isso com campanhas e acompanhe o custo por depositante.
 
 16
-00:01:06.990 --> 00:01:09.721
-Menores e autoexcluídos nunca são enviados.
+00:01:25.117 --> 00:01:27.508
+Veja o caminho de um depósito.
 
 17
-00:01:10.001 --> 00:01:13.457
+00:01:27.788 --> 00:01:30.807
+A plataforma manda o evento para o seu servidor.
+
+18
+00:01:31.087 --> 00:01:37.821
+O CAIYUAN repassa para a Conversions API da Meta, de servidor para servidor, com o valor e a moeda.
+
+19
+00:01:38.101 --> 00:01:45.369
+E-mail e telefone vão com hash, nunca em texto aberto, junto com os identificadores do clique no anúncio.
+
+20
+00:01:45.649 --> 00:01:49.979
+O mesmo identificador do evento evita que a Meta conte duas vezes.
+
+21
+00:01:50.259 --> 00:01:56.111
+Menores de idade, autoexcluídos e eventos antigos nunca são enviados.
+
+22
+00:01:57.550 --> 00:02:00.778
+Para fixar, o passo a passo completo.
+
+23
+00:02:01.058 --> 00:02:09.080
+No Gerenciador de Eventos da Meta, copie o ID do conjunto de dados (pixel) e gere o token de acesso da Conversions API.
+
+24
+00:02:09.360 --> 00:02:13.575
+Em Configurações, Pixel da Meta, cole os dois e salve.
+
+25
+00:02:13.855 --> 00:02:18.766
+Escolha quais eventos enviar (cadastro, primeiro depósito, depósito).
+
+26
+00:02:19.046 --> 00:02:29.158
+Ligue o Modo teste, informe o test_event_code da Meta e use "Testar cadastro" e "Testar depósito"; confira que os eventos aparecem lá.
+
+27
+00:02:29.438 --> 00:02:33.548
+Desligue o modo de teste e acompanhe a qualidade da correspondência.
+
+28
+00:02:34.983 --> 00:02:39.082
+Os dados do jogador vão com hash, nunca em texto aberto.
+
+29
+00:02:39.362 --> 00:02:42.972
+Menores e autoexcluídos nunca são enviados.
+
+30
+00:02:43.252 --> 00:02:47.269
 Anúncio só para maiores de idade e dentro das regras da Meta.
 

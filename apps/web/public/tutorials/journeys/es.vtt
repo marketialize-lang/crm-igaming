@@ -1,62 +1,126 @@
 WEBVTT
 
 1
-00:00:00.450 --> 00:00:01.773
+00:00:00.450 --> 00:00:02.331
 Flujos automáticos.
 
 2
-00:00:02.053 --> 00:00:05.871
+00:00:02.611 --> 00:00:06.686
 Cree secuencias que actúan solas cuando el jugador cambia de situación.
 
 3
-00:00:07.317 --> 00:00:11.839
+00:00:08.117 --> 00:00:13.794
 Un flujo es una secuencia automática: disparador, espera, condición y acción.
 
 4
-00:00:12.119 --> 00:00:16.941
+00:00:14.074 --> 00:00:19.867
 Atiende al jugador en el momento justo, todos los días, sin que nadie tenga que acordarse.
 
 5
-00:00:18.383 --> 00:00:25.039
-Para empezar rápido, abra la biblioteca y elija una plantilla lista, como recordar a quien se registró y no depositó.
+00:00:21.283 --> 00:00:26.763
+Un flujo es una secuencia automática: disparador, espera, condición y acción.
 
 6
-00:00:26.483 --> 00:00:28.275
-Haga clic en Usar este flujo.
+00:00:27.043 --> 00:00:32.686
+Atiende al jugador en el momento justo, todos los días, sin que nadie tenga que acordarse.
 
 7
-00:00:28.555 --> 00:00:32.822
-Después ajusta el disparador, las esperas y la condición, como ¿ya depositó?
+00:00:34.117 --> 00:00:42.232
+Para empezar rápido, abra la biblioteca y elija una plantilla lista, como recordar a quien se registró y no depositó.
 
 8
-00:00:34.250 --> 00:00:37.749
-En cada paso, elija el canal: WhatsApp o los canales gratis.
+00:00:43.650 --> 00:00:45.798
+Haga clic en Usar este flujo.
 
 9
-00:00:38.029 --> 00:00:41.485
-Escriba el texto en los idiomas con las variables de nombre y bono.
+00:00:46.078 --> 00:00:51.860
+Después ajusta el disparador, las esperas y la condición, como ¿ya depositó?
 
 10
-00:00:42.917 --> 00:00:47.375
-Active el flujo y siga cuántos jugadores entraron, recibieron y depositaron.
+00:00:53.283 --> 00:00:57.939
+En cada paso, elija el canal: WhatsApp o los canales gratis.
 
 11
-00:00:47.655 --> 00:00:49.810
-Se puede pausar en cualquier momento.
+00:00:58.219 --> 00:01:03.536
+Escriba el texto en los idiomas de sus jugadores con las variables de nombre y bono.
 
 12
-00:00:51.250 --> 00:00:58.546
-Pause o active cada flujo cuando quiera, y use el botón de pausar todo si necesita detener los envíos de una casa al instante.
+00:01:04.950 --> 00:01:10.058
+Active el flujo y siga cuántos jugadores entraron, recibieron y depositaron.
 
 13
-00:00:59.983 --> 00:01:04.655
-El sistema respeta el silencio nocturno y un límite diario de mensajes por persona.
+00:01:10.338 --> 00:01:12.626
+Se puede pausar en cualquier momento.
 
 14
-00:01:04.935 --> 00:01:08.007
-Empiece con un solo flujo y mida durante una semana.
+00:01:14.050 --> 00:01:22.990
+Pause o active cada flujo cuando quiera, y use el botón de pausar todo si necesita detener los envíos de una casa al instante.
 
 15
-00:01:08.287 --> 00:01:13.130
+00:01:24.417 --> 00:01:26.239
+Vea un ejemplo completo.
+
+16
+00:01:26.519 --> 00:01:29.178
+El disparador es registro sin depósito.
+
+17
+00:01:29.458 --> 00:01:33.847
+El flujo espera treinta minutos y verifica: ¿ya depositó?
+
+18
+00:01:34.127 --> 00:01:38.016
+Si sí, el jugador sale del flujo y no recibe nada.
+
+19
+00:01:38.296 --> 00:01:41.199
+Si no, sale un WhatsApp con su nombre.
+
+20
+00:01:41.479 --> 00:01:48.468
+Un día más de espera, otra verificación, y si todavía no depositó, sale un correo o push con el bono.
+
+21
+00:01:48.748 --> 00:01:52.660
+Cada verificación evita gastar mensajes en quien ya volvió.
+
+22
+00:01:54.083 --> 00:01:57.334
+Para fijarlo, el paso a paso completo.
+
+23
+00:01:57.614 --> 00:02:02.641
+Elija el disparador: por ejemplo, registro sin depósito o caída de temperatura.
+
+24
+00:02:02.921 --> 00:02:09.794
+Agregue los pasos: esperar, revisar una condición (¿ya depositó?) y enviar un mensaje o bono.
+
+25
+00:02:10.074 --> 00:02:16.843
+Elija el canal de cada paso: WhatsApp o los canales gratis (correo, notificación, pop-up).
+
+26
+00:02:17.123 --> 00:02:22.870
+Defina el texto en los idiomas de sus jugadores, usando las variables (nombre, bono).
+
+27
+00:02:23.150 --> 00:02:24.706
+Active el flujo.
+
+28
+00:02:24.986 --> 00:02:28.887
+Siga cuántos jugadores entraron, recibieron y depositaron.
+
+29
+00:02:30.317 --> 00:02:36.145
+El sistema respeta el silencio nocturno y un límite diario de mensajes por persona.
+
+30
+00:02:36.425 --> 00:02:40.175
+Empiece con un solo flujo y mida durante una semana.
+
+31
+00:02:40.455 --> 00:02:45.784
 Demasiados mensajes cansan al jugador: pocos flujos bien pensados vencen a muchos.
 

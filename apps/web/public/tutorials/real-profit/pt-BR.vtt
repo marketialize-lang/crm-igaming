@@ -1,70 +1,114 @@
 WEBVTT
 
 1
-00:00:00.450 --> 00:00:01.389
+00:00:00.450 --> 00:00:02.087
 Lucro real.
 
 2
-00:00:01.669 --> 00:00:06.618
+00:00:02.367 --> 00:00:09.321
 Quanto sobra de verdade depois de bônus, royalty, pagamentos, imposto e comissões.
 
 3
-00:00:08.050 --> 00:00:09.501
+00:00:10.750 --> 00:00:12.631
 O GGR engana.
 
 4
-00:00:09.781 --> 00:00:16.778
+00:00:12.911 --> 00:00:22.094
 Depois de bônus, royalty, taxas de pagamento, imposto e comissões, muito jogador que parece lucrativo dá prejuízo.
 
 5
-00:00:17.058 --> 00:00:19.362
+00:00:22.374 --> 00:00:25.277
 Aqui você vê o que sobra de verdade.
 
 6
-00:00:20.783 --> 00:00:24.026
+00:00:26.717 --> 00:00:30.583
 A cascata mostra o caminho do GGR até o lucro real.
 
 7
-00:00:24.306 --> 00:00:27.847
+00:00:30.863 --> 00:00:35.379
 Cada degrau é um custo: assim você vê onde o dinheiro escapa.
 
 8
-00:00:29.283 --> 00:00:34.446
+00:00:36.817 --> 00:00:42.204
 Alterne entre com royalty e sem royalty para ver quanto o royalty pesa no seu resultado.
 
 9
-00:00:34.726 --> 00:00:37.329
+00:00:42.484 --> 00:00:45.746
 Use também o período e o país nos filtros.
 
 10
-00:00:38.750 --> 00:00:44.339
+00:00:47.183 --> 00:00:53.406
 O controle deslizante simula mover uma parte dos jogadores para jogos do criador, sem royalty.
 
 11
-00:00:44.619 --> 00:00:47.585
+00:00:53.686 --> 00:00:57.634
 É só uma estimativa por mês, não uma promessa de ganho.
 
 12
-00:00:49.017 --> 00:00:53.731
+00:00:59.050 --> 00:01:05.029
 Na lista de jogadores que dão prejuízo, marque quem quiser e aplique a tag sem bônus.
 
 13
-00:00:54.011 --> 00:00:57.595
+00:01:05.309 --> 00:01:10.104
 As réguas passam a pular essas pessoas e você para de gastar à toa.
 
 14
-00:00:59.017 --> 00:01:01.150
+00:01:11.550 --> 00:01:14.290
 Tudo depende de custos corretos.
 
 15
-00:01:01.430 --> 00:01:07.211
+00:01:14.570 --> 00:01:21.733
 Em Configurações, Custos, confira royalty por provedor, taxas de pagamento e imposto de cada país.
 
 16
-00:01:08.650 --> 00:01:10.655
-Revise esta tela toda semana.
+00:01:23.150 --> 00:01:25.309
+Um exemplo de um mês.
 
 17
-00:01:10.935 --> 00:01:20.023
+00:01:25.589 --> 00:01:28.178
+A casa fez um milhão de GGR.
+
+18
+00:01:28.458 --> 00:01:42.890
+Saem cento e quarenta mil de royalty dos provedores, cento e vinte mil de imposto, quarenta e cinco mil de taxas de pagamento, cem mil de bônus e cento e cinquenta mil de afiliados e blogueiros.
+
+19
+00:01:43.170 --> 00:01:47.326
+Sobram quatrocentos e quarenta e cinco mil de lucro real.
+
+20
+00:01:47.606 --> 00:01:54.944
+É esse número, quebrado por jogador, país e jogo, que o CAIYUAN usa para decidir onde investir e onde cortar.
+
+21
+00:01:56.383 --> 00:01:59.518
+Para fixar, o passo a passo completo.
+
+22
+00:01:59.798 --> 00:02:11.269
+Em Configurações, Custos, confira o royalty de cada provedor, as taxas de pagamento (% + fixo) e o imposto de cada país (com vigência e mínimo mensal).
+
+23
+00:02:11.549 --> 00:02:19.618
+Peça à casa para enviar o by_game no resumo diário (contrato v1.1); sem ele, o royalty usa a taxa padrão.
+
+24
+00:02:19.898 --> 00:02:29.244
+Em Lucro real, leia os cartões e o gráfico de cascata; alterne "Com royalty ou Sem royalty" para ver quanto o royalty pesa.
+
+25
+00:02:29.524 --> 00:02:36.780
+Arraste "Mover X% para jogos sem royalty" para ver o ganho por mês de empurrar o jogo para os jogos do criador do CAIYUAN.
+
+26
+00:02:37.060 --> 00:02:44.815
+Na lista "Jogadores que dão prejuízo", marque quem quiser e aplique a tag sem_bonus para as réguas pularem essas pessoas.
+
+27
+00:02:46.250 --> 00:02:48.688
+Revise esta tela toda semana.
+
+28
+00:02:48.968 --> 00:03:00.590
 Confirme os custos, use a tag sem bônus nos que dão prejuízo e lembre: os números são estimativas, e jogo responsável vem sempre antes de qualquer oferta.
 

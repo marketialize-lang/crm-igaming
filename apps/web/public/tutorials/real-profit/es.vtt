@@ -1,70 +1,114 @@
 WEBVTT
 
 1
-00:00:00.450 --> 00:00:01.495
+00:00:00.450 --> 00:00:01.344
 Ganancia real.
 
 2
-00:00:01.775 --> 00:00:06.277
+00:00:01.624 --> 00:00:07.487
 Cuánto queda de verdad después de bonos, regalías, pagos, impuestos y comisiones.
 
 3
-00:00:07.717 --> 00:00:08.975
+00:00:08.917 --> 00:00:10.832
 El GGR engaña.
 
 4
-00:00:09.255 --> 00:00:16.189
+00:00:11.112 --> 00:00:20.273
 Después de bonos, regalías, comisiones de pago, impuestos y comisiones, muchos jugadores que parecen rentables dan pérdida.
 
 5
-00:00:16.469 --> 00:00:18.325
+00:00:20.553 --> 00:00:22.898
 Aquí ve lo que realmente sobra.
 
 6
-00:00:19.750 --> 00:00:23.377
+00:00:24.317 --> 00:00:29.042
 La cascada muestra el camino del GGR hasta la ganancia real.
 
 7
-00:00:23.657 --> 00:00:27.262
+00:00:29.322 --> 00:00:33.699
 Cada escalón es un costo: así ve por dónde se escapa el dinero.
 
 8
-00:00:28.683 --> 00:00:33.163
+00:00:35.117 --> 00:00:40.237
 Alterne entre con regalías y sin regalías para ver cuánto pesan en su resultado.
 
 9
-00:00:33.443 --> 00:00:35.747
+00:00:40.517 --> 00:00:43.419
 Use también los filtros de período y país.
 
 10
-00:00:37.183 --> 00:00:42.730
+00:00:44.850 --> 00:00:51.108
 El control deslizante simula mover a una parte de los jugadores a juegos del creador, sin regalías.
 
 11
-00:00:43.010 --> 00:00:46.210
+00:00:51.388 --> 00:00:54.999
 Es solo una estimación mensual, no una promesa de ganancia.
 
 12
-00:00:47.650 --> 00:00:52.450
+00:00:56.417 --> 00:01:02.071
 En la lista de jugadores que dan pérdida, marque a quienes quiera y aplique la etiqueta sin bono.
 
 13
-00:00:52.730 --> 00:00:55.461
+00:01:02.351 --> 00:01:05.451
 Los flujos los saltan y deja de gastar en vano.
 
 14
-00:00:56.883 --> 00:00:58.825
+00:01:06.883 --> 00:01:09.089
 Todo depende de costos correctos.
 
 15
-00:00:59.105 --> 00:01:05.206
+00:01:09.369 --> 00:01:17.055
 En Configuración, Costos, revise la regalía por proveedor, las comisiones de pago y el impuesto de cada país.
 
 16
-00:01:06.650 --> 00:01:08.805
-Revise esta pantalla cada semana.
+00:01:18.483 --> 00:01:19.888
+Un ejemplo de un mes.
 
 17
-00:01:09.085 --> 00:01:17.938
+00:01:20.168 --> 00:01:22.804
+La casa hizo un millón de GGR.
+
+18
+00:01:23.084 --> 00:01:35.007
+Salen ciento cuarenta mil de royalty de proveedores, ciento veinte mil de impuesto, cuarenta y cinco mil de comisiones de pago, cien mil de bonos y ciento cincuenta mil de afiliados e influencers.
+
+19
+00:01:35.287 --> 00:01:39.327
+Quedan cuatrocientos cuarenta y cinco mil de ganancia real.
+
+20
+00:01:39.607 --> 00:01:47.444
+Ese número, desglosado por jugador, país y juego, es el que CAIYUAN usa para decidir dónde invertir y dónde cortar.
+
+21
+00:01:48.883 --> 00:01:52.111
+Para fijarlo, el paso a paso completo.
+
+22
+00:01:52.391 --> 00:02:03.525
+En Configuración, Costos, revise las regalías de cada proveedor, las comisiones de pago (% + fijo) y el impuesto de cada país (con vigencia y mínimo mensual).
+
+23
+00:02:03.805 --> 00:02:12.199
+Pida a la casa que envíe by_game en el resumen diario (contrato v1.1); sin él, las regalías usan la tarifa estándar.
+
+24
+00:02:12.479 --> 00:02:21.070
+En Ganancia real, lea las tarjetas y el gráfico de cascada; alterne "Con regalías ou Sin regalías" para ver cuánto pesan las regalías.
+
+25
+00:02:21.350 --> 00:02:29.501
+Arrastre "Mover X% a juegos sin regalías" para ver la ganancia mensual de empujar el juego hacia los juegos del creador de CAIYUAN.
+
+26
+00:02:29.781 --> 00:02:37.710
+En la lista "Jugadores que dan pérdida", marque a quien quiera y aplique la etiqueta sem_bonus para que los flujos omitan a esas personas.
+
+27
+00:02:39.150 --> 00:02:41.658
+Revise esta pantalla cada semana.
+
+28
+00:02:41.938 --> 00:02:52.468
 Confirme los costos, etiquete sin bono a quienes dan pérdida y recuerde: los números son estimaciones, y el juego responsable va siempre antes que cualquier oferta.
 

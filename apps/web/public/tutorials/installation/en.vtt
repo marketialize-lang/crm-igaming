@@ -1,0 +1,218 @@
+WEBVTT
+
+1
+00:00:00.450 --> 00:00:01.709
+Installation.
+
+2
+00:00:01.989 --> 00:00:07.962
+In this video you install CAIYUAN on your own server, from scratch, in about thirty minutes.
+
+3
+00:00:08.242 --> 00:00:12.807
+You don't need to be a programmer: you copy and paste a few commands, in order.
+
+4
+00:00:14.250 --> 00:00:16.639
+Before you start, get three things ready.
+
+5
+00:00:16.919 --> 00:00:25.474
+First, a Linux server from any provider, running Ubuntu, with two processors, four gigabytes of memory and forty of disk.
+
+6
+00:00:25.754 --> 00:00:31.002
+With many houses and high volume, go for four processors and eight gigabytes.
+
+7
+00:00:31.282 --> 00:00:34.119
+Second, a free Cloudflare account with your domain.
+
+8
+00:00:34.399 --> 00:00:39.605
+Third, terminal access to the server, SSH, which your provider gives you.
+
+9
+00:00:41.050 --> 00:00:46.682
+Step one: install Docker, the program that runs the whole system in separate boxes.
+
+10
+00:00:46.962 --> 00:00:49.821
+Log into the server and paste the first line.
+
+11
+00:00:50.101 --> 00:00:53.493
+Then the second one, which lets your user run Docker.
+
+12
+00:00:53.773 --> 00:00:57.485
+Log out of the terminal and back in for it to take effect.
+
+13
+00:00:58.917 --> 00:01:01.455
+Step two: copy the system to the server.
+
+14
+00:01:01.735 --> 00:01:05.405
+You receive the source code in a private repository.
+
+15
+00:01:05.685 --> 00:01:09.845
+Run the command with its address and go into the crm folder.
+
+16
+00:01:10.125 --> 00:01:13.517
+Everything from here on happens inside that folder.
+
+17
+00:01:14.950 --> 00:01:17.553
+Step three: choose how the panel will be reached.
+
+18
+00:01:17.833 --> 00:01:26.729
+The recommended way is the Cloudflare tunnel, because you get HTTPS and attack protection, and you open no ports on the server.
+
+19
+00:01:27.009 --> 00:01:33.281
+In the Cloudflare dashboard, go to Zero Trust, Networks, Tunnels and create a Cloudflared tunnel.
+
+20
+00:01:33.561 --> 00:01:37.699
+On the install screen, copy only the token, that long string.
+
+21
+00:01:37.979 --> 00:01:46.811
+Under Public Hostname, point your address, for example crm dot yourhouse dot com, to the proxy service on port eighty.
+
+22
+00:01:47.091 --> 00:01:50.227
+Then run the installer with the token and the address.
+
+23
+00:01:51.650 --> 00:02:05.197
+If you'd rather not use Cloudflare, there's direct HTTPS: point the domain to the server's IP, open ports eighty and four forty-three, and run the installer with the domain and your email.
+
+24
+00:02:05.477 --> 00:02:08.058
+The certificate is issued automatically.
+
+25
+00:02:08.338 --> 00:02:15.229
+And if you just want to test on your computer, use the local option and open localhost on port eighty-eighty.
+
+26
+00:02:16.650 --> 00:02:19.018
+The installer does the rest on its own.
+
+27
+00:02:19.298 --> 00:02:32.055
+It creates the dot env file with random passwords and keys, closes the ports to the outside, starts the database, queues, API, panel and tunnel, and prepares the database.
+
+28
+00:02:32.335 --> 00:02:35.983
+At the end it shows the panel address and the admin user.
+
+29
+00:02:36.263 --> 00:02:40.274
+Keep a copy of the dot env file somewhere safe, off the server.
+
+30
+00:02:41.717 --> 00:02:43.487
+Step five: first login.
+
+31
+00:02:43.767 --> 00:02:47.842
+Open the address, sign in as admin and change the password.
+
+32
+00:02:48.122 --> 00:03:01.370
+The first-setup assistant opens by itself and walks you through it: language, company and base currency, the first house with country, currency and time zone, the license and the API key.
+
+33
+00:03:01.650 --> 00:03:05.831
+If you close it by accident, it's here in the tutorials menu.
+
+34
+00:03:07.250 --> 00:03:10.791
+On the license screen you upload the file you received.
+
+35
+00:03:11.071 --> 00:03:15.679
+During the seven-day trial it's a trial license with everything unlocked.
+
+36
+00:03:15.959 --> 00:03:22.274
+When the full license arrives, just upload it here again, with no reinstall and no data lost.
+
+37
+00:03:23.717 --> 00:03:26.789
+The last step is connecting the house's platform.
+
+38
+00:03:27.069 --> 00:03:35.005
+Generate the API key and hand the platform developer the key, the secret, the webhook address and the event contract.
+
+39
+00:03:35.285 --> 00:03:38.826
+There's a whole video just for that: Event integration.
+
+40
+00:03:40.250 --> 00:03:42.981
+I recommend turning on automatic backup.
+
+41
+00:03:43.261 --> 00:03:47.463
+Create a bucket in Cloudflare R2 and a read and write token.
+
+42
+00:03:47.743 --> 00:03:57.258
+Generate the backup key pair with the first command and store the three lines in a password vault, off the server: without them there is no restore.
+
+43
+00:03:57.538 --> 00:04:03.106
+Put the R2 details and the public key in the dot env and run the installer again.
+
+44
+00:04:03.386 --> 00:04:09.018
+From then on, every day at three in the morning, the database goes encrypted to R2.
+
+45
+00:04:09.298 --> 00:04:11.218
+Test a restore once a month.
+
+46
+00:04:12.650 --> 00:04:14.847
+Four commands cover the day to day.
+
+47
+00:04:15.127 --> 00:04:17.474
+The first shows whether everything is up.
+
+48
+00:04:17.754 --> 00:04:22.106
+The second shows the API logs, for when something isn't arriving.
+
+49
+00:04:22.386 --> 00:04:29.213
+The third updates to a new version: it backs up, migrates and rolls itself back if anything fails.
+
+50
+00:04:29.493 --> 00:04:32.885
+The fourth stops everything, and your data stays saved.
+
+51
+00:04:34.317 --> 00:04:35.831
+Three tips to finish.
+
+52
+00:04:36.111 --> 00:04:39.439
+Keep the dot env and the backup keys off the server.
+
+53
+00:04:39.719 --> 00:04:43.965
+Keep the server clock in sync, because the integration depends on it.
+
+54
+00:04:44.245 --> 00:04:52.437
+And if you have a question on any screen, use the question mark button at the top or talk to me directly on WhatsApp or Telegram.
+

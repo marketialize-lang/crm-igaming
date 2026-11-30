@@ -1,70 +1,122 @@
 WEBVTT
 
 1
-00:00:00.450 --> 00:00:01.453
+00:00:00.450 --> 00:00:01.704
 Pixel de Meta.
 
 2
-00:00:01.733 --> 00:00:06.234
+00:00:01.984 --> 00:00:06.930
 Envíe registros y depósitos a la Conversions API y optimice los anuncios.
 
 3
-00:00:07.650 --> 00:00:12.365
-El Pixel de Meta envía registros y depósitos de su servidor a la Conversions API.
+00:00:08.350 --> 00:00:19.925
+El Pixel de Meta envía registros y depósitos del servidor a la Conversions API, para que los anuncios optimicen por quienes depositan de verdad, incluso con bloqueadores de rastreo.
 
 4
-00:00:12.645 --> 00:00:16.122
-Así los anuncios optimizan por quienes depositan de verdad.
+00:00:21.350 --> 00:00:26.842
+El Pixel de Meta envía registros y depósitos de su servidor a la Conversions API.
 
 5
-00:00:16.402 --> 00:00:20.498
-Todo corre desde el servidor, así que los bloqueadores de rastreo no estorban.
+00:00:27.122 --> 00:00:31.243
+Así los anuncios optimizan por quienes depositan de verdad.
 
 6
-00:00:21.917 --> 00:00:27.399
-En el Administrador de eventos de Meta, copie el ID del conjunto de datos y genere el token de acceso.
+00:00:31.523 --> 00:00:36.492
+Todo corre desde el servidor, así que los bloqueadores de rastreo no estorban.
 
 7
-00:00:27.679 --> 00:00:29.194
-Pegue ambos aquí y guarde.
+00:00:37.917 --> 00:00:44.952
+En el Administrador de eventos de Meta, copie el ID del conjunto de datos y genere el token de acceso.
 
 8
-00:00:30.617 --> 00:00:34.350
-Elija qué eventos enviar: registro, primer depósito y depósito.
+00:00:45.232 --> 00:00:47.508
+Pegue ambos aquí y guarde.
 
 9
-00:00:35.783 --> 00:00:41.799
-Active el modo de prueba, indique el código de prueba de Meta y use los botones de probar registro y depósito.
+00:00:48.950 --> 00:00:53.768
+Elija qué eventos enviar: registro, primer depósito y depósito.
 
 10
-00:00:42.079 --> 00:00:44.405
-Verifique que los eventos aparezcan allí.
+00:00:55.183 --> 00:01:02.219
+Active el modo de prueba, indique el código de prueba de Meta y use los botones de probar registro y depósito.
 
 11
-00:00:45.850 --> 00:00:49.903
-Después desactive el modo de prueba y siga la calidad de la coincidencia.
+00:01:02.499 --> 00:01:05.065
+Verifique que los eventos aparezcan allí.
 
 12
-00:00:50.183 --> 00:00:52.295
-Si el token vence, el panel avisa.
+00:01:06.483 --> 00:01:11.406
+Después desactive el modo de prueba y siga la calidad de la coincidencia.
 
 13
-00:00:53.717 --> 00:00:57.749
-Con los depósitos llegando a Meta, el algoritmo aprende quién vale la pena.
+00:01:11.686 --> 00:01:14.693
+Si el token vence, el panel avisa.
 
 14
-00:00:58.029 --> 00:01:01.421
-Combine esto con campañas y siga el costo por depositante.
+00:01:16.117 --> 00:01:20.598
+Con los depósitos llegando a Meta, el algoritmo aprende quién vale la pena.
 
 15
-00:01:02.850 --> 00:01:06.050
-Los datos del jugador van con hash, nunca en texto abierto.
+00:01:20.878 --> 00:01:24.617
+Combine esto con campañas y siga el costo por depositante.
 
 16
-00:01:06.330 --> 00:01:08.847
-Los menores y autoexcluidos nunca se envían.
+00:01:26.050 --> 00:01:28.523
+Siga el camino de un depósito.
 
 17
-00:01:09.127 --> 00:01:12.519
+00:01:28.803 --> 00:01:31.810
+La plataforma envía el evento a su servidor.
+
+18
+00:01:32.090 --> 00:01:38.255
+CAIYUAN lo pasa a la Conversions API de Meta, de servidor a servidor, con el monto y la moneda.
+
+19
+00:01:38.535 --> 00:01:46.523
+Correo y teléfono van con hash, nunca en texto abierto, junto con los identificadores del clic en el anuncio.
+
+20
+00:01:46.803 --> 00:01:51.249
+El mismo identificador del evento evita que Meta cuente dos veces.
+
+21
+00:01:51.529 --> 00:01:55.709
+Menores, autoexcluidos y eventos antiguos nunca se envían.
+
+22
+00:01:57.150 --> 00:02:00.250
+Para fijarlo, el paso a paso completo.
+
+23
+00:02:00.530 --> 00:02:09.493
+En el Administrador de eventos de Meta, copie el ID del conjunto de datos (pixel) y genere el token de acceso de la Conversions API.
+
+24
+00:02:09.773 --> 00:02:13.697
+En Configuración, Pixel de Meta, pegue ambos y guarde.
+
+25
+00:02:13.977 --> 00:02:18.435
+Elija qué eventos enviar (registro, primer depósito, depósito).
+
+26
+00:02:18.715 --> 00:02:28.224
+Active el Modo de prueba, indique el test_event_code de Meta y use "Probar registro" y "Probar depósito"; verifique que los eventos aparezcan allí.
+
+27
+00:02:28.504 --> 00:02:32.718
+Desactive el modo de prueba y siga la calidad de la coincidencia.
+
+28
+00:02:34.150 --> 00:02:38.434
+Los datos del jugador van con hash, nunca en texto abierto.
+
+29
+00:02:38.714 --> 00:02:41.849
+Los menores y autoexcluidos nunca se envían.
+
+30
+00:02:42.129 --> 00:02:45.763
 Anuncie solo a mayores de edad y dentro de las reglas de Meta.
 

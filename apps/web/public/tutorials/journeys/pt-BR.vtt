@@ -1,62 +1,126 @@
 WEBVTT
 
 1
-00:00:00.450 --> 00:00:01.922
+00:00:00.450 --> 00:00:02.470
 Réguas automáticas.
 
 2
-00:00:02.202 --> 00:00:05.935
+00:00:02.750 --> 00:00:07.266
 Crie sequências que agem sozinhas quando o jogador muda de situação.
 
 3
-00:00:07.350 --> 00:00:11.595
+00:00:08.683 --> 00:00:14.779
 Uma régua é uma sequência automática: gatilho, espera, condição e ação.
 
 4
-00:00:11.875 --> 00:00:16.462
-Ela cuida do jogador no momento certo, todo dia, sem ninguém precisar lembrar.
+00:00:15.059 --> 00:00:21.026
+Ela cuida do jogador no momento certo, todos os dias, sem ninguém precisar lembrar.
 
 5
-00:00:17.883 --> 00:00:24.155
-Para começar rápido, abra a biblioteca e escolha um modelo pronto, como lembrar quem cadastrou e não depositou.
+00:00:22.450 --> 00:00:28.406
+Uma régua é uma sequência automática: gatilho, espera, condição e ação.
 
 6
-00:00:25.583 --> 00:00:27.333
-Clique em Usar esta régua.
+00:00:28.686 --> 00:00:34.154
+Ela cuida do jogador no momento certo, todo dia, sem ninguém precisar lembrar.
 
 7
-00:00:27.613 --> 00:00:32.007
-Depois você ajusta o gatilho, as esperas e a condição, como já depositou?
+00:00:35.583 --> 00:00:42.886
+Para começar rápido, abra a biblioteca e escolha um modelo pronto, como lembrar quem cadastrou e não depositou.
 
 8
-00:00:33.450 --> 00:00:37.055
-Em cada passo, escolha o canal: WhatsApp ou os canais grátis.
+00:00:44.317 --> 00:00:46.674
+Clique em Usar esta régua.
 
 9
-00:00:37.335 --> 00:00:41.303
-Escreva o texto nos três idiomas com as variáveis de nome e bônus.
+00:00:46.954 --> 00:00:52.399
+Depois você ajusta o gatilho, as esperas e a condição, como já depositou?
 
 10
-00:00:42.717 --> 00:00:47.410
-Ative a régua e acompanhe quantos jogadores entraram, receberam e depositaram.
+00:00:53.817 --> 00:00:59.076
+Em cada passo, escolha o canal: WhatsApp ou os canais grátis.
 
 11
-00:00:47.690 --> 00:00:49.695
-Dá para pausar a qualquer momento.
+00:00:59.356 --> 00:01:04.557
+Escreva o texto nos idiomas dos seus jogadores com as variáveis de nome e bônus.
 
 12
-00:00:51.117 --> 00:00:58.007
-Pause ou ative cada régua quando quiser, e use o botão de pausar tudo se precisar parar os envios de uma casa na hora.
+00:01:05.983 --> 00:01:11.231
+Ative a régua e acompanhe quantos jogadores entraram, receberam e depositaram.
 
 13
-00:00:59.450 --> 00:01:04.101
-O sistema respeita o silêncio noturno e um limite diário de mensagens por pessoa.
+00:01:11.511 --> 00:01:14.054
+Dá para pausar a qualquer momento.
 
 14
-00:01:04.381 --> 00:01:07.047
-Comece com uma régua só e meça por uma semana.
+00:01:15.483 --> 00:01:23.866
+Pause ou ative cada régua quando quiser, e use o botão de pausar tudo se precisar parar os envios de uma casa na hora.
 
 15
-00:01:07.327 --> 00:01:12.021
+00:01:25.283 --> 00:01:27.594
+Veja um exemplo completo.
+
+16
+00:01:27.874 --> 00:01:30.509
+O gatilho é cadastro sem depósito.
+
+17
+00:01:30.789 --> 00:01:35.131
+A régua espera trinta minutos e confere: já depositou?
+
+18
+00:01:35.411 --> 00:01:39.730
+Se sim, o jogador sai da régua e não recebe nada.
+
+19
+00:01:40.010 --> 00:01:43.122
+Se não, vai um WhatsApp com o nome dele.
+
+20
+00:01:43.402 --> 00:01:50.902
+Mais um dia de espera, nova conferência, e se ainda não depositou, sai um e-mail ou push com o bônus.
+
+21
+00:01:51.182 --> 00:01:55.478
+Cada conferência evita gastar mensagem com quem já voltou.
+
+22
+00:01:56.917 --> 00:02:00.098
+Para fixar, o passo a passo completo.
+
+23
+00:02:00.378 --> 00:02:06.125
+Escolha o gatilho: por exemplo, cadastro sem depósito ou queda de temperatura.
+
+24
+00:02:06.405 --> 00:02:14.102
+Adicione os passos: esperar, conferir uma condição (já depositou?) e enviar uma mensagem ou bônus.
+
+25
+00:02:14.382 --> 00:02:21.000
+Escolha o canal de cada passo: WhatsApp ou os canais grátis (e-mail, notificação, pop-up).
+
+26
+00:02:21.280 --> 00:02:27.178
+Defina o texto nos idiomas dos seus jogadores, usando as variáveis (nome, bônus).
+
+27
+00:02:27.458 --> 00:02:29.350
+Ative a régua.
+
+28
+00:02:29.630 --> 00:02:33.891
+Acompanhe quantos jogadores entraram, receberam e depositaram.
+
+29
+00:02:35.317 --> 00:02:40.646
+O sistema respeita o silêncio noturno e um limite diário de mensagens por pessoa.
+
+30
+00:02:40.926 --> 00:02:44.026
+Comece com uma régua só e meça por uma semana.
+
+31
+00:02:44.306 --> 00:02:50.111
 Mensagem demais cansa o jogador: poucas réguas bem pensadas vencem muitas.
 

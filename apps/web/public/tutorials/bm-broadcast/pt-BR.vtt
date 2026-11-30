@@ -1,62 +1,110 @@
 WEBVTT
 
 1
-00:00:00.450 --> 00:00:02.327
+00:00:00.450 --> 00:00:02.621
 BM de disparo (WhatsApp).
 
 2
-00:00:02.607 --> 00:00:06.554
+00:00:02.901 --> 00:00:07.592
 Conecte o seu Business Manager e dispare modelos aprovados pela Meta.
 
 3
-00:00:07.983 --> 00:00:13.530
+00:00:09.017 --> 00:00:14.973
 Para disparar em volume pelo WhatsApp oficial, você usa o Business Manager da sua própria conta.
 
 4
-00:00:13.810 --> 00:00:16.925
+00:00:15.253 --> 00:00:20.187
 O CRM só organiza: a conta e o gasto são seus.
 
 5
-00:00:18.350 --> 00:00:22.553
+00:00:21.617 --> 00:00:26.644
 No Meta Business, tenha um BM com uma conta do WhatsApp Business verificada.
 
 6
-00:00:22.833 --> 00:00:25.905
+00:00:26.924 --> 00:00:31.266
 Aqui, conecte o BM com o token de acesso do sistema.
 
 7
-00:00:27.350 --> 00:00:31.361
+00:00:32.683 --> 00:00:37.513
 Depois de conectar, confira os números do BM e a qualidade de cada um.
 
 8
-00:00:32.783 --> 00:00:36.325
+00:00:38.950 --> 00:00:43.339
 Cadastre os modelos de mensagem e espere a aprovação da Meta.
 
 9
-00:00:36.605 --> 00:00:38.802
+00:00:43.619 --> 00:00:46.405
 Só modelo aprovado pode ser usado.
 
 10
-00:00:40.217 --> 00:00:45.294
+00:00:47.850 --> 00:00:53.725
 Use o modelo aprovado numa campanha ou régua, e acompanhe qualidade e custo na mesma tela.
 
 11
-00:00:46.717 --> 00:00:50.855
+00:00:55.150 --> 00:00:59.875
 Na aba de números você acompanha cada conta conectada e o status dela.
 
 12
-00:00:51.135 --> 00:00:55.658
+00:01:00.155 --> 00:01:06.123
 Lembre: o token e o segredo do app da Meta ficam no arquivo de ambiente do servidor.
 
 13
-00:00:57.083 --> 00:00:58.598
-Esta etapa é opcional.
+00:01:07.550 --> 00:01:10.383
+Entenda como a Meta avalia cada número.
 
 14
-00:00:58.878 --> 00:01:04.489
-Números com qualidade baixa perdem limite de envio, então fale só com quem aceitou receber.
+00:01:10.663 --> 00:01:12.637
+Verde é envio normal.
 
 15
-00:01:04.769 --> 00:01:07.969
+00:01:12.917 --> 00:01:17.456
+Amarelo é alerta: muita gente bloqueando ou denunciando.
+
+16
+00:01:17.736 --> 00:01:20.929
+Vermelho derruba o limite diário de envio.
+
+17
+00:01:21.209 --> 00:01:28.941
+Para manter o verde, use só modelos aprovados, mande só para quem aceitou receber e corte quem não interage.
+
+18
+00:01:29.221 --> 00:01:36.454
+O custo de cada conversa é cobrado pela Meta direto na sua conta, e o CRM mostra esse custo ao lado do resultado.
+
+19
+00:01:37.883 --> 00:01:41.041
+Para fixar, o passo a passo completo.
+
+20
+00:01:41.321 --> 00:01:46.731
+No Meta Business, crie ou use um BM com uma WhatsApp Business Account verificada.
+
+21
+00:01:47.011 --> 00:01:53.873
+Em WhatsApp, BMs, conecte o BM com o token de acesso do sistema e confira os números.
+
+22
+00:01:54.153 --> 00:01:58.553
+Cadastre os modelos de mensagem e aguarde a aprovação da Meta.
+
+23
+00:01:58.833 --> 00:02:01.863
+Use o modelo aprovado em uma campanha ou régua.
+
+24
+00:02:02.143 --> 00:02:06.068
+Acompanhe a qualidade do número e os custos na mesma tela.
+
+25
+00:02:07.483 --> 00:02:09.840
+Esta etapa é opcional.
+
+26
+00:02:10.120 --> 00:02:16.227
+Números com qualidade baixa perdem limite de envio, então fale só com quem aceitou receber.
+
+27
+00:02:16.507 --> 00:02:20.861
 Respeite as regras da Meta: sem opt-in, sem disparo.
 

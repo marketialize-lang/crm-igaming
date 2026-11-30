@@ -1,62 +1,118 @@
 WEBVTT
 
 1
-00:00:00.450 --> 00:00:02.007
+00:00:00.450 --> 00:00:02.477
 Influencers and commissions.
 
 2
-00:00:02.287 --> 00:00:05.423
+00:00:02.757 --> 00:00:06.021
 Tracked links, deals, statements and commission payouts.
 
 3
-00:00:06.850 --> 00:00:08.322
+00:00:07.450 --> 00:00:09.221
 Influencers bring players.
 
 4
-00:00:08.602 --> 00:00:14.042
+00:00:09.501 --> 00:00:15.495
 With tracked links, the system knows who brought players who really deposit, no spreadsheet needed.
 
 5
-00:00:15.483 --> 00:00:22.353
+00:00:16.917 --> 00:00:24.618
 Register the influencer and choose the deal: CPA per depositor, RevShare for a revenue share, or both.
 
 6
-00:00:23.783 --> 00:00:25.938
+00:00:26.050 --> 00:00:28.503
 Create a tracked link and send it over.
 
 7
-00:00:26.218 --> 00:00:31.103
+00:00:28.783 --> 00:00:33.967
 In the ranking you follow registrations, first deposits and revenue per person.
 
 8
-00:00:32.517 --> 00:00:36.698
+00:00:35.383 --> 00:00:39.885
 At the end of the period, open Statements: pending, approved and paid.
 
 9
-00:00:36.978 --> 00:00:38.194
+00:00:40.165 --> 00:00:41.487
 Check before paying.
 
 10
-00:00:39.617 --> 00:00:42.134
+00:00:42.917 --> 00:00:45.626
 Approve, mark as paid and close the period.
 
 11
-00:00:42.414 --> 00:00:47.342
+00:00:45.906 --> 00:00:51.431
 A closed period does not change; a late fact becomes an adjustment in the next one.
 
 12
-00:00:48.783 --> 00:00:57.274
+00:00:52.850 --> 00:01:02.151
 The unknown sources tab shows links with no registered influencer, and the fraud tab helps you review suspicions before paying commission.
 
 13
-00:00:58.717 --> 00:01:02.493
-Use one subid per channel to learn where the best players come from.
+00:01:03.583 --> 00:01:05.482
+An example of both deals.
 
 14
-00:01:02.773 --> 00:01:05.461
-And export the statement before paying, as proof.
+00:01:05.762 --> 00:01:11.074
+With CPA, you pay a fixed amount per valid first depositor, say fifty.
 
 15
-00:01:05.741 --> 00:01:08.322
+00:01:11.354 --> 00:01:17.071
+With RevShare, you pay a share of the profit from the players they brought, say thirty percent.
+
+16
+00:01:17.351 --> 00:01:24.178
+If in one month those players lost you two thousand, the influencer gets nothing and the loss carries over.
+
+17
+00:01:24.458 --> 00:01:32.245
+The next month, with ten thousand in profit, the two thousand is deducted first and they get thirty percent of eight thousand.
+
+18
+00:01:32.525 --> 00:01:37.005
+And if fraud is suspected, the CPA is held until you review it.
+
+19
+00:01:38.450 --> 00:01:41.351
+To lock it in, here is the full step by step.
+
+20
+00:01:41.631 --> 00:01:48.821
+Register the influencer and choose the deal: CPA (per depositor), RevShare (revenue share) or both.
+
+21
+00:01:49.101 --> 00:01:52.215
+Create a tracked link and send it to the influencer.
+
+22
+00:01:52.495 --> 00:01:55.311
+Only the brand's allowed domains are accepted.
+
+23
+00:01:55.591 --> 00:02:00.690
+Follow the ranking: registrations, first deposits and revenue per person.
+
+24
+00:02:00.970 --> 00:02:05.471
+At the end of the period, open Statements: pending, approved and paid.
+
+25
+00:02:05.751 --> 00:02:07.650
+Approve and mark as paid.
+
+26
+00:02:07.930 --> 00:02:13.733
+A closed period does not change; a late fact becomes an adjustment in the next period.
+
+27
+00:02:15.150 --> 00:02:19.267
+Use one subid per channel to learn where the best players come from.
+
+28
+00:02:19.547 --> 00:02:22.619
+And export the statement before paying, as proof.
+
+29
+00:02:22.899 --> 00:02:25.865
 Paying only for real players protects your cash.
 

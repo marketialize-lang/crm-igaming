@@ -1,0 +1,182 @@
+WEBVTT
+
+1
+00:00:00.450 --> 00:00:02.528
+Integración de eventos.
+
+2
+00:00:02.808 --> 00:00:06.872
+Este video es para el programador de la plataforma de la casa.
+
+3
+00:00:07.152 --> 00:00:15.383
+En pocos minutos entiende cómo enviar registro, depósito y los demás eventos a CAIYUAN, con seguridad y sin duplicar nada.
+
+4
+00:00:16.817 --> 00:00:28.926
+La regla es una sola: cada vez que algo le pasa a un jugador en la plataforma, como registro, depósito o retiro, la plataforma hace un POST firmado a la dirección de eventos del CRM.
+
+5
+00:00:29.206 --> 00:00:36.265
+El CRM guarda, calcula la temperatura, mueve la tarjeta en el Kanban y dispara las automatizaciones.
+
+6
+00:00:36.545 --> 00:00:43.209
+Son tres encabezados: la clave pública de la casa, la hora actual en segundos y la firma.
+
+7
+00:00:44.650 --> 00:00:49.178
+Las credenciales salen del panel, en Integraciones, Nueva clave.
+
+8
+00:00:49.458 --> 00:00:54.195
+Recibe la clave pública, el secreto y la dirección del webhook.
+
+9
+00:00:54.475 --> 00:01:03.809
+El secreto aparece una sola vez: guárdelo en el gestor de secretos del servidor de la plataforma, nunca en el navegador ni en la app.
+
+10
+00:01:04.089 --> 00:01:08.803
+Haga una clave por sistema, así puede revocar una sin detener las otras.
+
+11
+00:01:10.217 --> 00:01:17.345
+La firma es un HMAC SHA doscientos cincuenta y seis, en hexadecimal, usando el secreto como clave.
+
+12
+00:01:17.625 --> 00:01:22.966
+El texto firmado es la hora, un punto y el cuerpo exactamente como se envió.
+
+13
+00:01:23.246 --> 00:01:30.386
+Este es el error más común: firmar el JSON y después serializarlo de nuevo, cambiando espacios u orden.
+
+14
+00:01:30.666 --> 00:01:32.907
+Firme los mismos bytes que envía.
+
+15
+00:01:33.187 --> 00:01:43.206
+Y si la hora de la solicitud tiene más de cinco minutos de diferencia con el reloj del CRM, se rechaza, como protección contra reenvíos maliciosos.
+
+16
+00:01:44.650 --> 00:01:55.459
+Todo evento tiene cuatro campos obligatorios: el event id, único en la plataforma, el tipo, la fecha en que ocurrió con huso horario, y el id del jugador.
+
+17
+00:01:55.739 --> 00:02:00.963
+En el registro, envíe también los contactos, país, idioma y moneda.
+
+18
+00:02:01.243 --> 00:02:05.969
+El ref id une al jugador con el influencer o afiliado que lo trajo.
+
+19
+00:02:06.249 --> 00:02:09.023
+Los campos UTM y de Meta lo unen al anuncio.
+
+20
+00:02:09.303 --> 00:02:16.200
+Y el consentimiento dice por qué canales acepta recibir mensajes: el CRM lo respeta siempre.
+
+21
+00:02:17.617 --> 00:02:22.191
+El depósito lleva el id de la transacción, el monto y la moneda.
+
+22
+00:02:22.471 --> 00:02:29.193
+Ojo con un detalle: el monto va como texto decimal, entre comillas, para no perder centavos.
+
+23
+00:02:29.473 --> 00:02:36.753
+El método y el gateway son opcionales, pero habilitan la ganancia real por comisión de pago y el radar de retiros.
+
+24
+00:02:37.033 --> 00:02:42.524
+Registro y depósito son los dos eventos obligatorios: con ellos el Kanban ya funciona.
+
+25
+00:02:43.950 --> 00:02:46.133
+Después vienen los recomendados.
+
+26
+00:02:46.413 --> 00:02:50.070
+Depósito iniciado recupera a quien generó el pago y no pagó.
+
+27
+00:02:50.350 --> 00:02:53.810
+Los eventos de retiro alimentan el radar de retiros.
+
+28
+00:02:54.090 --> 00:02:59.860
+El resumen de apuestas, uno por jugador por día, habilita la ganancia real por juego.
+
+29
+00:03:00.140 --> 00:03:03.089
+Los de bono muestran el costo real de cada bono.
+
+30
+00:03:03.369 --> 00:03:08.791
+Y la autoexclusión es sagrada: quien pidió alejarse nunca recibe mensajes.
+
+31
+00:03:09.071 --> 00:03:12.902
+Login, KYC, chargeback y apuesta son opcionales.
+
+32
+00:03:14.317 --> 00:03:17.521
+La respuesta trae el resultado de cada evento.
+
+33
+00:03:17.801 --> 00:03:19.821
+Aceptado: está en la cola.
+
+34
+00:03:20.101 --> 00:03:26.069
+Duplicado: ese event id ya había llegado, así que reenviar es seguro y nunca cuenta dos veces.
+
+35
+00:03:26.349 --> 00:03:31.387
+Rechazado viene con el motivo, y no sirve reenviar igual: corrija el evento.
+
+36
+00:03:31.667 --> 00:03:37.995
+Reenvíe solo con error cinco xx, cuatrocientos veintinueve o falla de red, con espera creciente.
+
+37
+00:03:38.275 --> 00:03:42.095
+Para volumen alto, envíe lotes de hasta quinientos eventos.
+
+38
+00:03:43.517 --> 00:03:46.175
+Antes de pasar a producción, pruebe.
+
+39
+00:03:46.455 --> 00:03:51.517
+Desde aquí en el panel puede enviar un evento de prueba y ver la respuesta al instante.
+
+40
+00:03:51.797 --> 00:03:58.415
+El contrato completo trae ejemplos listos, en varios lenguajes, para que el programador copie.
+
+41
+00:03:59.850 --> 00:04:02.486
+Y aquí sigue todo lo que llega, en vivo.
+
+42
+00:04:02.766 --> 00:04:15.467
+Si aparece un error de firma, revise tres cosas: que el secreto sea el de la clave correcta, que firmó el cuerpo exacto que envió y que el reloj del servidor de la plataforma esté sincronizado.
+
+43
+00:04:16.883 --> 00:04:25.150
+En resumen: firme los bytes exactos, use un event id único, envíe los montos como texto decimal y siempre envíe la autoexclusión.
+
+44
+00:04:25.430 --> 00:04:29.389
+Con registro y depósito llegando, CAIYUAN ya trabaja.
+
+45
+00:04:29.669 --> 00:04:32.652
+Los demás eventos los conecta de a poco.
+

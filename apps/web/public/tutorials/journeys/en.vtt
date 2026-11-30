@@ -1,62 +1,126 @@
 WEBVTT
 
 1
-00:00:00.450 --> 00:00:01.773
+00:00:00.450 --> 00:00:02.007
 Automation flows.
 
 2
-00:00:02.053 --> 00:00:05.807
+00:00:02.287 --> 00:00:06.426
 Build sequences that act on their own when a player changes status.
 
 3
-00:00:07.250 --> 00:00:11.495
+00:00:07.850 --> 00:00:12.586
 A flow is an automatic sequence: trigger, wait, condition and action.
 
 4
-00:00:11.775 --> 00:00:16.383
-It looks after the player at the right moment every day, with nobody having to remember.
+00:00:12.866 --> 00:00:18.391
+It looks after the player at the right moment, every day, with nobody needing to remember.
 
 5
-00:00:17.817 --> 00:00:25.646
-To start fast, open the library and pick a ready-made template, like a reminder for players who registered and did not deposit.
+00:00:19.817 --> 00:00:24.553
+A flow is an automatic sequence: trigger, wait, condition and action.
 
 6
-00:00:27.083 --> 00:00:28.299
-Click Use this flow.
+00:00:24.833 --> 00:00:30.102
+It looks after the player at the right moment every day, with nobody having to remember.
 
 7
-00:00:28.579 --> 00:00:33.273
-Then adjust the trigger, the waits and the condition, such as did they already deposit?
+00:00:31.517 --> 00:00:40.050
+To start fast, open the library and pick a ready-made template, like a reminder for players who registered and did not deposit.
 
 8
-00:00:34.717 --> 00:00:38.237
-In each step, choose the channel: WhatsApp or the free channels.
+00:00:41.483 --> 00:00:42.891
+Click Use this flow.
 
 9
-00:00:38.517 --> 00:00:42.826
-Write the text in the three languages using the name and bonus variables.
+00:00:43.171 --> 00:00:48.697
+Then adjust the trigger, the waits and the condition, such as did they already deposit?
 
 10
-00:00:44.250 --> 00:00:48.709
-Turn the flow on and follow how many players entered, received and deposited.
+00:00:50.117 --> 00:00:53.871
+In each step, choose the channel: WhatsApp or the free channels.
 
 11
-00:00:48.989 --> 00:00:50.610
-You can pause it at any time.
+00:00:54.151 --> 00:00:59.101
+Write the text in your players' languages using the name and bonus variables.
 
 12
-00:00:52.050 --> 00:00:58.535
-Pause or activate each flow whenever you want, and use pause all if you need to stop a brand's sending right away.
+00:01:00.517 --> 00:01:05.295
+Turn the flow on and follow how many players entered, received and deposited.
 
 13
-00:00:59.950 --> 00:01:04.046
-The system respects quiet hours and a daily message cap per person.
+00:01:05.575 --> 00:01:07.410
+You can pause it at any time.
 
 14
-00:01:04.326 --> 00:01:06.545
-Start with one flow and measure for a week.
+00:01:08.850 --> 00:01:16.295
+Pause or activate each flow whenever you want, and use pause all if you need to stop a brand's sending right away.
 
 15
-00:01:06.825 --> 00:01:10.921
+00:01:17.717 --> 00:01:19.487
+Here is a full example.
+
+16
+00:01:19.767 --> 00:01:22.306
+The trigger is a sign-up with no deposit.
+
+17
+00:01:22.586 --> 00:01:26.042
+The flow waits thirty minutes and checks: deposited yet?
+
+18
+00:01:26.322 --> 00:01:29.245
+If yes, the player leaves the flow and gets nothing.
+
+19
+00:01:29.525 --> 00:01:32.149
+If not, a WhatsApp goes out with their name.
+
+20
+00:01:32.429 --> 00:01:40.365
+One more day of waiting, another check, and if they still have not deposited, an email or push with the bonus goes out.
+
+21
+00:01:40.645 --> 00:01:45.146
+Every check avoids spending a message on someone who already came back.
+
+22
+00:01:46.583 --> 00:01:49.485
+To lock it in, here is the full step by step.
+
+23
+00:01:49.765 --> 00:01:55.141
+Choose the trigger: for example, registered without deposit or a temperature drop.
+
+24
+00:01:55.421 --> 00:02:01.287
+Add the steps: wait, check a condition (did they deposit?) and send a message or bonus.
+
+25
+00:02:01.567 --> 00:02:07.007
+Choose the channel of each step: WhatsApp or the free channels (email, push, pop-up).
+
+26
+00:02:07.287 --> 00:02:12.002
+Write the text in your players' languages, using variables (name, bonus).
+
+27
+00:02:12.282 --> 00:02:13.839
+Activate the flow.
+
+28
+00:02:14.119 --> 00:02:17.618
+Track how many players entered, received and deposited.
+
+29
+00:02:19.050 --> 00:02:23.530
+The system respects quiet hours and a daily message cap per person.
+
+30
+00:02:23.810 --> 00:02:26.327
+Start with one flow and measure for a week.
+
+31
+00:02:26.607 --> 00:02:31.151
 Too many messages tire the player: a few well-planned flows beat many.
 

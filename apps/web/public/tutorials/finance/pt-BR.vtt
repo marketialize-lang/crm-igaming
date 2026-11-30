@@ -1,66 +1,118 @@
 WEBVTT
 
 1
-00:00:00.450 --> 00:00:03.821
+00:00:00.450 --> 00:00:05.663
 Financeiro: contas, fluxo de caixa, DRE e orçamento.
 
 2
-00:00:04.101 --> 00:00:10.586
+00:00:05.943 --> 00:00:14.279
 Plano de contas, contas a pagar e a receber, lançamentos automáticos, DRE por casa e conciliação do extrato.
 
 3
-00:00:12.017 --> 00:00:18.993
+00:00:15.717 --> 00:00:25.690
 O Financeiro mostra quanto a operação realmente ganha: receita, custos, despesas, contas a pagar e a receber e caixa.
 
 4
-00:00:19.273 --> 00:00:22.814
+00:00:25.970 --> 00:00:30.660
 É gestão gerencial, não substitui a contabilidade oficial.
 
 5
-00:00:24.250 --> 00:00:31.866
+00:00:32.083 --> 00:00:42.335
 Em Configurações, escolha quais fontes entram sozinhas, como resultado de jogo, folha e influenciadores, e ajuste o plano de contas.
 
 6
-00:00:33.283 --> 00:00:38.638
+00:00:43.750 --> 00:00:50.170
 Em contas a pagar, lance vencimentos, parcelas ou recorrências e dê baixa total ou parcial.
 
 7
-00:00:38.918 --> 00:00:40.561
+00:00:50.450 --> 00:00:52.656
 Nada de conta esquecida.
 
 8
-00:00:41.983 --> 00:00:48.810
+00:00:54.083 --> 00:01:01.920
 O fluxo de caixa mostra o realizado e o previsto, para você saber se vai ter dinheiro para pagar o que vem pela frente.
 
 9
-00:00:50.250 --> 00:00:53.215
+00:01:03.350 --> 00:01:07.367
 A DRE mostra o resultado por mês, casa ou país.
 
 10
-00:00:53.495 --> 00:00:56.631
+00:01:07.647 --> 00:01:11.293
 Compare com o orçamento e descubra onde gastar menos.
 
 11
-00:00:58.050 --> 00:01:02.743
+00:01:12.717 --> 00:01:18.057
 Importe o extrato em CSV na conciliação e aceite as sugestões de casamento.
 
 12
-00:01:03.023 --> 00:01:05.669
+00:01:18.337 --> 00:01:21.112
 Assim o caixa do sistema bate com o do banco.
 
 13
-00:01:07.083 --> 00:01:09.451
-Feche o mês em Configurações, Períodos.
+00:01:22.550 --> 00:01:25.592
+Veja como o financeiro se monta sozinho.
 
 14
-00:01:09.731 --> 00:01:12.569
-Reabrir exige motivo e fica na auditoria.
+00:01:25.872 --> 00:01:31.270
+Depósitos, saques, comissões e a folha viram lançamentos automáticos.
 
 15
-00:01:12.849 --> 00:01:15.985
-Resultado de jogo conta na DRE, mas não no caixa.
+00:01:31.550 --> 00:01:37.088
+Você soma as contas a pagar e a receber e enxerga o fluxo de caixa.
 
 16
-00:01:16.265 --> 00:01:20.937
+00:01:37.368 --> 00:01:40.132
+Importa o extrato do banco para conciliar.
+
+17
+00:01:40.412 --> 00:01:44.673
+E no fim do mês sai a DRE, com orçamento contra realizado.
+
+18
+00:01:44.953 --> 00:01:50.038
+É uma visão gerencial para decidir rápido: não substitui o seu contador.
+
+19
+00:01:51.483 --> 00:01:54.653
+Para fixar, o passo a passo completo.
+
+20
+00:01:54.933 --> 00:02:06.868
+Em Configurações, escolha quais fontes entram sozinhas (resultado de jogo, folha, influenciadores, 提成, mensagens) e ajuste o plano de contas.
+
+21
+00:02:07.148 --> 00:02:14.869
+Cadastre as contas financeiras (bancos, carteiras, canais de pagamento, cripto) com moeda e saldo inicial.
+
+22
+00:02:15.149 --> 00:02:24.831
+Em A pagar e A receber, crie contas com vencimento, parcelas ou recorrência; use Pagar/Receber para dar baixa total ou parcial.
+
+23
+00:02:25.111 --> 00:02:34.295
+Veja o Fluxo de caixa (realizado e previsto) e a DRE por mês, casa ou país; defina o Orçamento para comparar com o realizado.
+
+24
+00:02:34.575 --> 00:02:39.358
+Importe o extrato CSV em Conciliação e aceite as sugestões de casamento.
+
+25
+00:02:39.638 --> 00:02:46.279
+Feche o mês em Configurações, Períodos; reabrir exige motivo e fica na auditoria.
+
+26
+00:02:47.717 --> 00:02:51.002
+Feche o mês em Configurações, Períodos.
+
+27
+00:02:51.282 --> 00:02:54.417
+Reabrir exige motivo e fica na auditoria.
+
+28
+00:02:54.697 --> 00:02:58.923
+Resultado de jogo conta na DRE, mas não no caixa.
+
+29
+00:02:59.203 --> 00:03:05.101
 Confirme os números com o seu contador: aqui é gestão, não contabilidade oficial.
 
