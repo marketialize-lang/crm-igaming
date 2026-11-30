@@ -3880,5 +3880,33 @@
       "reopenReason": "重新打开的原因(至少5个字符)",
       "history": "历史"
     }
+  },
+  "chargebacks": {
+    "title": "拒付",
+    "back": "返回资金管理",
+    "definition": "拒付率为同一期间内的拒付笔数除以已确认存款笔数。",
+    "total": "拒付总额（基准货币）",
+    "count": "拒付笔数",
+    "deposits": "存款笔数",
+    "rate": "拒付率",
+    "method": "支付方式",
+    "gateway": "支付网关",
+    "source": "来源",
+    "recent": "近期拒付",
+    "empty": "此期间没有拒付记录。",
+    "date": "日期",
+    "brand": "品牌",
+    "player": "玩家",
+    "amount": "金额",
+    "reason": "原因",
+    "repeated": "多次拒付",
+    "forbidden": "您无权访问此面板。",
+    "origins": {
+      "ad": "广告",
+      "influencer": "网红",
+      "affiliate": "联盟推广",
+      "organic": "自然流量",
+      "unknown": "未知"
+    }
   }
 }

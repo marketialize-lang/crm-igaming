@@ -254,7 +254,7 @@ Ao terminar cada uma, atualize a seção "Estado" no fim deste arquivo com: tare
 | T7 | codex/t7-diagnostico → main | [#5](https://github.com/marketialize-lang/crm-igaming/pull/5) | Diagnóstico interativo com quatro cenários, estimativas mensais e anuais e mensagem no WhatsApp |
 | T8 | codex/t8-teste-2-dias → main | [#4](https://github.com/marketialize-lang/crm-igaming/pull/4) | Teste grátis padrão de 2 dias e lembretes a 24 h e 3 h da expiração |
 | T10 | codex/t10-config → main | [#7](https://github.com/marketialize-lang/crm-igaming/pull/7) | Configuração alinhada e verificada automaticamente no CI |
-| T11 | | | |
+| T11 | codex/t11-chargeback → main | [PR](https://github.com/marketialize-lang/crm-igaming/compare/main...codex/t11-chargeback) | Painel com totais por casa, taxas por pagamento e origem e histórico de chargebacks |
 | T12 | | | |
 | T13 | | | |
 | T14 | | | |
