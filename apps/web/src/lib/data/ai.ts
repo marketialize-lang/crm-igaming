@@ -45,8 +45,8 @@ export type TokenAccount =
   | { source: "estimate"; initial: number; remaining: number; warningPercent: number; criticalPercent: number; providerBlocked: boolean; level: TokenAlert["level"] | null; alerts: TokenAlert[] }
   | { source: "unavailable"; providerBlocked: true; level: "exhausted"; alerts: TokenAlert[] };
 export interface AiUsage {
-  days: { day: string; brand_id: string | null; brand_name: string | null; agent_id: string | null; fn: string; model: string; tokens: number; cost_usd: number }[];
-  top: { fn: string; agent_id: string | null; model: string; tokens: number } | null;
+  days: { day: string; brand_id: string | null; brand_name: string | null; agent_id: string | null; agent_name: string | null; fn: string; model: string; tokens: number; cost_usd: number }[];
+  top: { fn: string; agent_id: string | null; agent_name: string | null; model: string; tokens: number } | null;
   month: { fn: string; calls: number; input_tokens: number; output_tokens: number; cost_usd: number }[];
   recent: { fn: string; model: string; input_tokens: number; output_tokens: number; cost_usd: number; ok: boolean; created_at: string }[];
 }
@@ -96,4 +96,44 @@ export interface SupportInfo {
 export const supportApi = {
   get: () => req<SupportInfo>("GET", "/support"),
   put: (b: { whatsapp: string; telegram: string; email: string }) => req<SupportInfo>("PUT", "/support", b),
+};
+
+export type CustomAgentKind = "copilot" | "support";
+export interface CustomAgentInput {
+  name: string;
+  kind: CustomAgentKind;
+  model: string | null;
+  instructions: string;
+  tools: ("conversation" | "knowledge")[];
+  channels: ["whatsapp"];
+  languages: AiLocale[];
+  autonomy: Exclude<AiAutonomy, "piloto">;
+  dailyTokens: number;
+  monthlyTokens: number;
+  enabled: boolean;
+  brandIds: string[];
+}
+export type CustomAgent = CustomAgentInput & { id: string; version: number; createdAt: string };
+export type AgentChoice = Pick<CustomAgent, "id" | "name" | "kind" | "languages">;
+export interface KnowledgeInput {
+  brandId: string;
+  language: AiLocale;
+  title: string;
+  answer: string;
+  approved: boolean;
+}
+export type KnowledgeEntry = KnowledgeInput & { id: string };
+export type ConversationAgentResult =
+  | { kind: "copilot"; summary: string; topic: string; draft: string; autonomy: CustomAgentInput["autonomy"] }
+  | { kind: "support"; draft: string; source: { id: string; title: string }; autonomy: CustomAgentInput["autonomy"] }
+  | { kind: "handoff" };
+export const aiAgentsApi = {
+  list: () => req<CustomAgent[]>("GET", "/ai/agents"),
+  choices: (brandId: string) => req<AgentChoice[]>("GET", `/ai/agents/choices?brandId=${encodeURIComponent(brandId)}`),
+  versions: (id: string) => req<CustomAgent[]>("GET", `/ai/agents/${id}/versions`),
+  save: (body: CustomAgentInput, id?: string) => req<CustomAgent>(id ? "PATCH" : "POST", id ? `/ai/agents/${id}` : "/ai/agents", body),
+  knowledge: (brandId: string) => req<KnowledgeEntry[]>("GET", `/ai/knowledge?brandId=${encodeURIComponent(brandId)}`),
+  saveKnowledge: (body: KnowledgeInput, id?: string) => req<KnowledgeEntry>(id ? "PATCH" : "POST", id ? `/ai/knowledge/${id}` : "/ai/knowledge", body),
+  conversation: (agentId: string, conversationId: string, language: AiLocale) =>
+    req<ConversationAgentResult>("POST", `/ai/agents/${agentId}/conversation`, { conversationId, language }),
 };

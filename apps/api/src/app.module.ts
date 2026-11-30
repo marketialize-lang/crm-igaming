@@ -96,6 +96,8 @@ import { SmsService } from "./channels/sms/sms.service.js";
 import { SmsController } from "./channels/sms/sms.controller.js";
 import { AiService } from "./ai/ai.service.js";
 import { AiToolsService } from "./ai/ai-tools.js";
+import { AiAgentsController } from "./ai/ai-agents.controller.js";
+import { AiAgentsService } from "./ai/ai-agents.js";
 import { AiController } from "./ai/ai.controller.js";
 import { SupportController, SupportService } from "./support/support.service.js";
 import { PocketController } from "./pocket/pocket.controller.js";
@@ -108,6 +110,7 @@ import { PocketService } from "./pocket/pocket.service.js";
     ChannelsController,
     SmsController,
     AiController,
+    AiAgentsController,
     PocketController,
     SupportController,
     SiteController,
@@ -212,6 +215,7 @@ import { PocketService } from "./pocket/pocket.service.js";
     ChannelsService,
     SmsService,
     AiService,
+    AiAgentsService,
     AiToolsService,
     PocketService,
     SupportService,

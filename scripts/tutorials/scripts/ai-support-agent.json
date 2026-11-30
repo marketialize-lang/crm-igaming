@@ -1,0 +1,108 @@
+{
+ "id": "ai-support-agent",
+ "scenes": [
+  {
+   "kind": "title"
+  },
+  {
+   "kind": "why",
+   "text": {
+    "pt-BR": "Use respostas aprovadas da casa para dúvidas frequentes e encaminhe exceções para a equipe.",
+    "en": "Use approved answers for common questions and route exceptions to your team.",
+    "zh-CN": "使用站点已批准的内容解答常见问题，并将例外转交团队。",
+    "es": "Use respuestas aprobadas para preguntas frecuentes y derive las excepciones al equipo."
+   },
+   "where": {
+    "pt-BR": "Configurações > IA > Agentes de IA.",
+    "en": "Settings > AI > AI agents.",
+    "zh-CN": "设置 > AI > AI 智能体。",
+    "es": "Configuración > IA > Agentes de IA."
+   },
+   "narration": {
+    "pt-BR": "Use respostas aprovadas da casa para dúvidas frequentes e encaminhe exceções para a equipe.",
+    "en": "Use approved answers for common questions and route exceptions to your team.",
+    "zh-CN": "使用站点已批准的内容解答常见问题，并将例外转交团队。",
+    "es": "Use respuestas aprobadas para preguntas frecuentes y derive las excepciones al equipo."
+   }
+  },
+  {
+   "kind": "screen",
+   "route": "/settings/ai/agents",
+   "actions": [
+    {
+     "wait": 800
+    }
+   ],
+   "highlight": "[data-tour=ai-knowledge]",
+   "narration": {
+    "pt-BR": "Com permissão de configurações, crie um artigo para a casa e o idioma desejados. Revise o conteúdo e marque Aprovado para o atendimento.",
+    "en": "With settings permission, create an article for the intended operation and language. Review the content and select Approved for support.",
+    "zh-CN": "使用有设置权限的账户为指定站点和语言创建文章。审核内容后，勾选已批准用于客服。",
+    "es": "Con permiso de configuración, cree un artículo para la casa y el idioma deseados. Revise el contenido y marque Aprobado para atención."
+   }
+  },
+  {
+   "kind": "screen",
+   "route": "/inbox",
+   "actions": [
+    {
+     "wait": 800
+    }
+   ],
+   "highlight": "[data-tour=ai-chat-agents]",
+   "narration": {
+    "pt-BR": "Selecione o agente de suporte ativo. Mostre uma pergunta coberta pelo artigo e revise a sugestão. Mostre também uma pergunta sem artigo, que volta para a fila humana.",
+    "en": "Select the enabled support agent. Show a question covered by the article and review the suggestion. Then show an uncovered question routed to the human queue.",
+    "zh-CN": "选择已启用的客服智能体。展示文章能解答的问题并审核建议，再展示转交人工队列的未覆盖问题。",
+    "es": "Seleccione el agente de soporte activo. Muestre una pregunta cubierta por el artículo y revise la sugerencia. Luego muestre una pregunta sin artículo que vuelve a la cola humana."
+   }
+  },
+  {
+   "kind": "screen",
+   "route": "/settings/ai",
+   "actions": [
+    {
+     "wait": 800
+    }
+   ],
+   "highlight": "[data-tour=ai-token-account]",
+   "narration": {
+    "pt-BR": "Confira o consumo no painel de IA. Se faltar saldo ou o agente atingir o teto, ajuste o limite autorizado ou abra Recarregar tokens para falar com o suporte.",
+    "en": "Check usage in the AI panel. If the balance or agent cap blocks the request, adjust the authorized cap or open Top up tokens to contact support.",
+    "zh-CN": "在 AI 面板查看用量。如果余额不足或达到智能体上限，请调整授权上限，或点击充值令牌联系支持。",
+    "es": "Consulte el consumo en el panel de IA. Si falta saldo o se alcanza el límite del agente, ajuste el límite autorizado o abra Recargar tokens para contactar con soporte."
+   }
+  },
+  {
+   "kind": "steps",
+   "bullets": {
+    "pt-BR": [
+     "Com permissão de configurações, crie um artigo para a casa e o idioma desejados. Revise o conteúdo e marque Aprovado para o atendimento.",
+     "Selecione o agente de suporte ativo. Mostre uma pergunta coberta pelo artigo e revise a sugestão. Mostre também uma pergunta sem artigo, que volta para a fila humana.",
+     "Confira o consumo no painel de IA. Se faltar saldo ou o agente atingir o teto, ajuste o limite autorizado ou abra Recarregar tokens para falar com o suporte."
+    ],
+    "en": [
+     "With settings permission, create an article for the intended operation and language. Review the content and select Approved for support.",
+     "Select the enabled support agent. Show a question covered by the article and review the suggestion. Then show an uncovered question routed to the human queue.",
+     "Check usage in the AI panel. If the balance or agent cap blocks the request, adjust the authorized cap or open Top up tokens to contact support."
+    ],
+    "zh-CN": [
+     "使用有设置权限的账户为指定站点和语言创建文章。审核内容后，勾选已批准用于客服。",
+     "选择已启用的客服智能体。展示文章能解答的问题并审核建议，再展示转交人工队列的未覆盖问题。",
+     "在 AI 面板查看用量。如果余额不足或达到智能体上限，请调整授权上限，或点击充值令牌联系支持。"
+    ],
+    "es": [
+     "Con permiso de configuración, cree un artículo para la casa y el idioma deseados. Revise el contenido y marque Aprobado para atención.",
+     "Seleccione el agente de soporte activo. Muestre una pregunta cubierta por el artículo y revise la sugerencia. Luego muestre una pregunta sin artículo que vuelve a la cola humana.",
+     "Consulte el consumo en el panel de IA. Si falta saldo o se alcanza el límite del agente, ajuste el límite autorizado o abra Recargar tokens para contactar con soporte."
+    ]
+   },
+   "narration": {
+    "pt-BR": "Confira o consumo no painel de IA. Se faltar saldo ou o agente atingir o teto, ajuste o limite autorizado ou abra Recarregar tokens para falar com o suporte.",
+    "en": "Check usage in the AI panel. If the balance or agent cap blocks the request, adjust the authorized cap or open Top up tokens to contact support.",
+    "zh-CN": "在 AI 面板查看用量。如果余额不足或达到智能体上限，请调整授权上限，或点击充值令牌联系支持。",
+    "es": "Consulte el consumo en el panel de IA. Si falta saldo o se alcanza el límite del agente, ajuste el límite autorizado o abra Recargar tokens para contactar con soporte."
+   }
+  }
+ ]
+}

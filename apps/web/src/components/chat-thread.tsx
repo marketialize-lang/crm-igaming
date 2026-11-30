@@ -1,12 +1,12 @@
 "use client";
-import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useTranslations } from "next-intl";
 import { useEffect, useRef, useState } from "react";
 import { Bot, Check, CheckCheck, Clock, Lock, LogOut, SendHorizontal } from "lucide-react";
 import { MANDATORY_OPT_OUT_KEYWORDS } from "@crm/shared/browser";
-import { ds, ApiRequestError, type Conversation, type ConversationMessage } from "@/lib/data";
+import { aiAgentsApi, ds, ApiRequestError, type AiLocale, type Conversation, type ConversationMessage } from "@/lib/data";
 import { useApp } from "./providers";
-import { TranslateComposer, TranslateIncoming } from "./ai";
+import { TranslateComposer, TranslateIncoming, useAiError } from "./ai";
 import { dateTime } from "@/lib/format";
 import { cn } from "@/lib/cn";
 
@@ -22,7 +22,7 @@ export function windowOpen(c: Pick<Conversation, "windowOpenUntil">) {
 /** Mensagens + caixa de envio de uma conversa (caixa multiatendente e aba da ficha). */
 export function ChatThread({ conversation, className }: { conversation: Conversation; className?: string }) {
   const t = useTranslations("inbox");
-  const { locale, can } = useApp();
+  const { locale, can, readOnly } = useApp();
   const qc = useQueryClient();
   const q = useQuery({ queryKey: ["messages", conversation.id], queryFn: () => ds.conversationMessages(conversation.id), refetchInterval: 8000 });
   const [text, setText] = useState("");
@@ -30,7 +30,8 @@ export function ChatThread({ conversation, className }: { conversation: Conversa
   const [busy, setBusy] = useState(false);
   const end = useRef<HTMLDivElement>(null);
   const open = windowOpen(conversation);
-  const canSend = can("players.write") && open;
+  const canWrite = can("players.write") && !readOnly;
+  const canSend = canWrite && open;
 
   useEffect(() => {
     end.current?.scrollIntoView({ block: "end" });
@@ -77,6 +78,7 @@ export function ChatThread({ conversation, className }: { conversation: Conversa
             <Lock size={13} className="mt-0.5 shrink-0" /> {t("windowClosed")}
           </p>
         )}
+        {canWrite && <ConversationAgents key={conversation.id} conversation={conversation} canSend={canSend} onDraft={setText} />}
         <form onSubmit={send} className="flex gap-2">
           <input className="input" value={text} onChange={(e) => setText(e.target.value)} placeholder={open ? t("composerPh") : t("composerClosed")} disabled={!canSend || busy} maxLength={4096} />
           <button className="btn-primary px-3" disabled={!canSend || busy || !text.trim()} aria-label={t("send")}>
@@ -92,6 +94,53 @@ export function ChatThread({ conversation, className }: { conversation: Conversa
         {error && <p className="mt-2 text-xs text-red-300">{error}</p>}
       </div>
     </div>
+  );
+}
+
+function ConversationAgents({ conversation, canSend, onDraft }: { conversation: Conversation; canSend: boolean; onDraft: (draft: string) => void }) {
+  const t = useTranslations("ai.agents");
+  const { locale } = useApp();
+  const qc = useQueryClient();
+  const error = useAiError();
+  const [agentId, choose] = useState("");
+  const [language, setLanguage] = useState<AiLocale>(locale);
+  const choices = useQuery({ queryKey: ["ai-agent-choices", conversation.brandId], queryFn: () => aiAgentsApi.choices(conversation.brandId) });
+  const agent = choices.data?.find((value) => value.id === agentId) ?? choices.data?.[0];
+  const target = agent?.languages.includes(language) ? language : agent?.languages[0];
+  const run = useMutation({
+    mutationFn: () => aiAgentsApi.conversation(agent!.id, conversation.id, target!),
+    onSuccess: (value) => { if (value.kind === "handoff") qc.invalidateQueries({ queryKey: ["conversations"] }); },
+  });
+  if (!agent || !target) return null;
+  const result = run.data;
+  return (
+    <details className="mb-3 rounded-lg border border-line p-2" data-tour="ai-chat-agents">
+      <summary className="cursor-pointer text-sm">{t("title")}</summary>
+      <div className="mt-2 flex flex-wrap items-center gap-2">
+        <select className="input w-auto" aria-label={t("title")} value={agent.id} onChange={(e) => { run.reset(); choose(e.target.value); }}>
+          {choices.data?.map((value) => <option key={value.id} value={value.id}>{value.name} · {t(value.kind)}</option>)}
+        </select>
+        <select className="input w-auto" aria-label={t("languages")} value={target} onChange={(e) => { run.reset(); setLanguage(e.target.value as AiLocale); }}>
+          {agent.languages.map((lang) => <option key={lang}>{lang}</option>)}
+        </select>
+        <button className="btn-ghost" disabled={run.isPending} onClick={() => run.mutate()}>{t("run")}</button>
+      </div>
+      {run.error && <p role="alert" className="mt-2 text-sm text-red-300">{error(run.error)}</p>}
+      {result?.kind === "handoff" && <p role="status" className="mt-2 text-sm text-amber-200">{t("handoff")}</p>}
+      {result && result.kind !== "handoff" && (
+        <div className="mt-2 space-y-2 text-sm">
+          {result.kind === "copilot" ? <><p><strong>{t("topic")}</strong> · {result.topic}</p><p>{result.summary}</p></>
+            : <p>{t("articleTitle")} · {result.source.title}</p>}
+          {result.draft && <>
+            <p className="whitespace-pre-wrap rounded bg-panel2 p-2">{result.draft}</p>
+            {result.autonomy === "aprovar" && canSend && !conversation.optOut && (
+              <button type="button" className="btn-ghost" onClick={() => onDraft(result.draft)}>{t("useDraft")}</button>
+            )}
+            <p className="text-xs text-muted">{t(result.autonomy === "aprovar" ? "reviewBeforeSend" : "suggest")}</p>
+          </>}
+        </div>
+      )}
+    </details>
   );
 }
 

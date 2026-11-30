@@ -17,11 +17,15 @@ const usd = (v: number) => `US$ ${v.toLocaleString("en-US", { minimumFractionDig
 
 export default function AiSettingsPage() {
   const t = useTranslations("ai.settings");
+  const ta = useTranslations("ai.agents");
   const { can, user } = useApp();
   const q = useQuery({ queryKey: ["ai-settings"], queryFn: aiApi.settings, retry: false, enabled: can("settings.manage") });
   return (
     <div className="space-y-5">
-      <PageTitle title={t("titleA")} accent={t("titleB")} subtitle={t("subtitle")} actions={<Link href="/settings" className="btn-ghost"><ArrowLeft size={14} /> {t("back")}</Link>} />
+      <PageTitle title={t("titleA")} accent={t("titleB")} subtitle={t("subtitle")} actions={<>
+        {can("settings.manage") && <Link href="/settings/ai/agents" className="btn-ghost">{ta("title")}</Link>}
+        <Link href="/settings" className="btn-ghost"><ArrowLeft size={14} /> {t("back")}</Link>
+      </>} />
       <ReadOnlyNote />
       {!can("settings.manage") ? (
         <p className="rounded-xl border border-line px-4 py-6 text-sm text-muted">{t("noPermission", { role: user.role })}</p>
@@ -298,7 +302,7 @@ function UsageCard({ s }: { s: AiSettings }) {
       {u.error && <QueryError error={u.error} />}
       {u.data?.top && (
         <p className="text-sm">{tt("top", {
-          agent: t.has(`fn.${u.data.top.fn}`) ? t(`fn.${u.data.top.fn}`) : u.data.top.fn,
+          agent: u.data.top.agent_name ?? (t.has(`fn.${u.data.top.fn}`) ? t(`fn.${u.data.top.fn}`) : u.data.top.fn),
           model: u.data.top.model,
           tokens: number.format(u.data.top.tokens),
         })}</p>
@@ -318,7 +322,7 @@ function UsageCard({ s }: { s: AiSettings }) {
                 {u.data.days.map((row) => (
                   <tr key={[row.day, row.brand_id, row.agent_id, row.fn, row.model].join(":")} className="border-t border-line/40">
                     <td>{row.day}</td><td>{row.brand_name ?? "—"}</td>
-                    <td>{t.has(`fn.${row.fn}`) ? t(`fn.${row.fn}`) : row.fn}</td><td>{row.model}</td>
+                    <td>{row.agent_name ?? (t.has(`fn.${row.fn}`) ? t(`fn.${row.fn}`) : row.fn)}</td><td>{row.model}</td>
                     <td className="text-right">{number.format(row.tokens)}</td>
                   </tr>
                 ))}

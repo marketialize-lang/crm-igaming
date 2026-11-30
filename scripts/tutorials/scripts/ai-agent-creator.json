@@ -1,0 +1,108 @@
+{
+ "id": "ai-agent-creator",
+ "scenes": [
+  {
+   "kind": "title"
+  },
+  {
+   "kind": "why",
+   "text": {
+    "pt-BR": "Crie agentes para cada casa e controle quais ferramentas e limites cada um usa.",
+    "en": "Create agents for each operation and control their tools and limits.",
+    "zh-CN": "为每个站点创建智能体，并管理它们的工具和用量上限。",
+    "es": "Cree agentes para cada casa y controle las herramientas y límites de cada uno."
+   },
+   "where": {
+    "pt-BR": "Configurações > IA > Agentes de IA.",
+    "en": "Settings > AI > AI agents.",
+    "zh-CN": "设置 > AI > AI 智能体。",
+    "es": "Configuración > IA > Agentes de IA."
+   },
+   "narration": {
+    "pt-BR": "Crie agentes para cada casa e controle quais ferramentas e limites cada um usa.",
+    "en": "Create agents for each operation and control their tools and limits.",
+    "zh-CN": "为每个站点创建智能体，并管理它们的工具和用量上限。",
+    "es": "Cree agentes para cada casa y controle las herramientas y límites de cada uno."
+   }
+  },
+  {
+   "kind": "screen",
+   "route": "/settings/ai/agents",
+   "actions": [
+    {
+     "wait": 800
+    }
+   ],
+   "highlight": "[data-tour=ai-agent-list]",
+   "narration": {
+    "pt-BR": "Com permissão de configurações, escolha Criar agente. Configure o provedor e a chave de demonstração em IA antes de executar.",
+    "en": "With settings permission, choose Create agent. Configure the provider and demo key in AI before running it.",
+    "zh-CN": "使用拥有设置权限的账户点击创建智能体。运行前在 AI 设置中配置服务商和演示密钥。",
+    "es": "Con permiso de configuración, elija Crear agente. Configure el proveedor y la clave de demostración en IA antes de ejecutarlo."
+   }
+  },
+  {
+   "kind": "screen",
+   "route": "/settings/ai/agents",
+   "actions": [
+    {
+     "wait": 800
+    }
+   ],
+   "highlight": "[data-tour=ai-agent-editor]",
+   "narration": {
+    "pt-BR": "Escolha a função, o modelo, os idiomas e as casas. Ajuste a autonomia e os tetos diário e mensal. Salve e confira a nova versão.",
+    "en": "Choose the function, model, languages and operations. Set autonomy and daily and monthly caps. Save and check the new version.",
+    "zh-CN": "选择功能、模型、语言和站点。设置自主程度以及每日和每月上限，保存后查看新版本。",
+    "es": "Elija la función, el modelo, los idiomas y las casas. Ajuste la autonomía y los límites diario y mensual. Guarde y compruebe la nueva versión."
+   }
+  },
+  {
+   "kind": "screen",
+   "route": "/settings/ai",
+   "actions": [
+    {
+     "wait": 800
+    }
+   ],
+   "highlight": "[data-tour=ai-token-account]",
+   "narration": {
+    "pt-BR": "Confira o consumo no painel de IA. Se faltar saldo ou o agente atingir o teto, ajuste o limite autorizado ou abra Recarregar tokens para falar com o suporte.",
+    "en": "Check usage in the AI panel. If the balance or agent cap blocks the request, adjust the authorized cap or open Top up tokens to contact support.",
+    "zh-CN": "在 AI 面板查看用量。如果余额不足或达到智能体上限，请调整授权上限，或点击充值令牌联系支持。",
+    "es": "Consulte el consumo en el panel de IA. Si falta saldo o se alcanza el límite del agente, ajuste el límite autorizado o abra Recargar tokens para contactar con soporte."
+   }
+  },
+  {
+   "kind": "steps",
+   "bullets": {
+    "pt-BR": [
+     "Com permissão de configurações, escolha Criar agente. Configure o provedor e a chave de demonstração em IA antes de executar.",
+     "Escolha a função, o modelo, os idiomas e as casas. Ajuste a autonomia e os tetos diário e mensal. Salve e confira a nova versão.",
+     "Confira o consumo no painel de IA. Se faltar saldo ou o agente atingir o teto, ajuste o limite autorizado ou abra Recarregar tokens para falar com o suporte."
+    ],
+    "en": [
+     "With settings permission, choose Create agent. Configure the provider and demo key in AI before running it.",
+     "Choose the function, model, languages and operations. Set autonomy and daily and monthly caps. Save and check the new version.",
+     "Check usage in the AI panel. If the balance or agent cap blocks the request, adjust the authorized cap or open Top up tokens to contact support."
+    ],
+    "zh-CN": [
+     "使用拥有设置权限的账户点击创建智能体。运行前在 AI 设置中配置服务商和演示密钥。",
+     "选择功能、模型、语言和站点。设置自主程度以及每日和每月上限，保存后查看新版本。",
+     "在 AI 面板查看用量。如果余额不足或达到智能体上限，请调整授权上限，或点击充值令牌联系支持。"
+    ],
+    "es": [
+     "Con permiso de configuración, elija Crear agente. Configure el proveedor y la clave de demostración en IA antes de ejecutarlo.",
+     "Elija la función, el modelo, los idiomas y las casas. Ajuste la autonomía y los límites diario y mensual. Guarde y compruebe la nueva versión.",
+     "Consulte el consumo en el panel de IA. Si falta saldo o se alcanza el límite del agente, ajuste el límite autorizado o abra Recargar tokens para contactar con soporte."
+    ]
+   },
+   "narration": {
+    "pt-BR": "Confira o consumo no painel de IA. Se faltar saldo ou o agente atingir o teto, ajuste o limite autorizado ou abra Recarregar tokens para falar com o suporte.",
+    "en": "Check usage in the AI panel. If the balance or agent cap blocks the request, adjust the authorized cap or open Top up tokens to contact support.",
+    "zh-CN": "在 AI 面板查看用量。如果余额不足或达到智能体上限，请调整授权上限，或点击充值令牌联系支持。",
+    "es": "Consulte el consumo en el panel de IA. Si falta saldo o se alcanza el límite del agente, ajuste el límite autorizado o abra Recargar tokens para contactar con soporte."
+   }
+  }
+ ]
+}

@@ -1,0 +1,108 @@
+{
+ "id": "ai-attendant-copilot",
+ "scenes": [
+  {
+   "kind": "title"
+  },
+  {
+   "kind": "why",
+   "text": {
+    "pt-BR": "Leia o resumo, identifique o assunto e revise uma resposta sugerida na conversa.",
+    "en": "Read a summary, identify the topic and review a suggested reply in the conversation.",
+    "zh-CN": "在会话中阅读摘要、识别主题并审核建议回复。",
+    "es": "Lea el resumen, identifique el tema y revise una respuesta sugerida en la conversación."
+   },
+   "where": {
+    "pt-BR": "Abra uma conversa de demonstração na caixa de entrada.",
+    "en": "Open a demo conversation in the inbox.",
+    "zh-CN": "在收件箱中打开演示会话。",
+    "es": "Abra una conversación de demostración en la bandeja de entrada."
+   },
+   "narration": {
+    "pt-BR": "Leia o resumo, identifique o assunto e revise uma resposta sugerida na conversa.",
+    "en": "Read a summary, identify the topic and review a suggested reply in the conversation.",
+    "zh-CN": "在会话中阅读摘要、识别主题并审核建议回复。",
+    "es": "Lea el resumen, identifique el tema y revise una respuesta sugerida en la conversación."
+   }
+  },
+  {
+   "kind": "screen",
+   "route": "/settings/ai/agents",
+   "actions": [
+    {
+     "wait": 800
+    }
+   ],
+   "highlight": "[data-tour=ai-agent-editor]",
+   "narration": {
+    "pt-BR": "Configure um copiloto ativo para a casa e o idioma da conversa. A função usa o provedor configurado e consome tokens.",
+    "en": "Enable a copilot for the operation and conversation language. It uses the configured provider and consumes tokens.",
+    "zh-CN": "为会话所属站点和语言启用客服助手。该功能使用已配置的服务商并消耗令牌。",
+    "es": "Active un copiloto para la casa y el idioma de la conversación. Usa el proveedor configurado y consume tokens."
+   }
+  },
+  {
+   "kind": "screen",
+   "route": "/inbox",
+   "actions": [
+    {
+     "wait": 800
+    }
+   ],
+   "highlight": "[data-tour=ai-chat-agents]",
+   "narration": {
+    "pt-BR": "Com permissão de responder, escolha o copiloto e gere o resumo. Em Aprovação humana, leve a sugestão à caixa de resposta, revise e mostre o botão Enviar. Use somente a conversa fictícia.",
+    "en": "With reply permission, choose the copilot and generate a summary. In Human approval mode, move the draft into the reply box, review it and show Send. Use only the fictional conversation.",
+    "zh-CN": "使用有回复权限的账户选择客服助手并生成摘要。人工批准模式下，将建议放入回复框，审核后展示发送按钮。请仅使用虚构会话。",
+    "es": "Con permiso para responder, elija el copiloto y genere el resumen. En Aprobación humana, pase la sugerencia al cuadro de respuesta, revísela y muestre Enviar. Use solo la conversación ficticia."
+   }
+  },
+  {
+   "kind": "screen",
+   "route": "/settings/ai",
+   "actions": [
+    {
+     "wait": 800
+    }
+   ],
+   "highlight": "[data-tour=ai-token-account]",
+   "narration": {
+    "pt-BR": "Confira o consumo no painel de IA. Se faltar saldo ou o agente atingir o teto, ajuste o limite autorizado ou abra Recarregar tokens para falar com o suporte.",
+    "en": "Check usage in the AI panel. If the balance or agent cap blocks the request, adjust the authorized cap or open Top up tokens to contact support.",
+    "zh-CN": "在 AI 面板查看用量。如果余额不足或达到智能体上限，请调整授权上限，或点击充值令牌联系支持。",
+    "es": "Consulte el consumo en el panel de IA. Si falta saldo o se alcanza el límite del agente, ajuste el límite autorizado o abra Recargar tokens para contactar con soporte."
+   }
+  },
+  {
+   "kind": "steps",
+   "bullets": {
+    "pt-BR": [
+     "Configure um copiloto ativo para a casa e o idioma da conversa. A função usa o provedor configurado e consome tokens.",
+     "Com permissão de responder, escolha o copiloto e gere o resumo. Em Aprovação humana, leve a sugestão à caixa de resposta, revise e mostre o botão Enviar. Use somente a conversa fictícia.",
+     "Confira o consumo no painel de IA. Se faltar saldo ou o agente atingir o teto, ajuste o limite autorizado ou abra Recarregar tokens para falar com o suporte."
+    ],
+    "en": [
+     "Enable a copilot for the operation and conversation language. It uses the configured provider and consumes tokens.",
+     "With reply permission, choose the copilot and generate a summary. In Human approval mode, move the draft into the reply box, review it and show Send. Use only the fictional conversation.",
+     "Check usage in the AI panel. If the balance or agent cap blocks the request, adjust the authorized cap or open Top up tokens to contact support."
+    ],
+    "zh-CN": [
+     "为会话所属站点和语言启用客服助手。该功能使用已配置的服务商并消耗令牌。",
+     "使用有回复权限的账户选择客服助手并生成摘要。人工批准模式下，将建议放入回复框，审核后展示发送按钮。请仅使用虚构会话。",
+     "在 AI 面板查看用量。如果余额不足或达到智能体上限，请调整授权上限，或点击充值令牌联系支持。"
+    ],
+    "es": [
+     "Active un copiloto para la casa y el idioma de la conversación. Usa el proveedor configurado y consume tokens.",
+     "Con permiso para responder, elija el copiloto y genere el resumen. En Aprobación humana, pase la sugerencia al cuadro de respuesta, revísela y muestre Enviar. Use solo la conversación ficticia.",
+     "Consulte el consumo en el panel de IA. Si falta saldo o se alcanza el límite del agente, ajuste el límite autorizado o abra Recargar tokens para contactar con soporte."
+    ]
+   },
+   "narration": {
+    "pt-BR": "Confira o consumo no painel de IA. Se faltar saldo ou o agente atingir o teto, ajuste o limite autorizado ou abra Recarregar tokens para falar com o suporte.",
+    "en": "Check usage in the AI panel. If the balance or agent cap blocks the request, adjust the authorized cap or open Top up tokens to contact support.",
+    "zh-CN": "在 AI 面板查看用量。如果余额不足或达到智能体上限，请调整授权上限，或点击充值令牌联系支持。",
+    "es": "Consulte el consumo en el panel de IA. Si falta saldo o se alcanza el límite del agente, ajuste el límite autorizado o abra Recargar tokens para contactar con soporte."
+   }
+  }
+ ]
+}

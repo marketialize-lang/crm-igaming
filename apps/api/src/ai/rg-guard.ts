@@ -12,6 +12,7 @@ const RULES: { code: RgViolation; re: RegExp }[] = [
       [
         "ultim[ao]s? (horas?|chance|vagas?|minutos?)", "so hoje", "somente hoje", "apenas hoje", "corra", "acaba (hoje|em)", "termina (hoje|em)", "nao perca", "expira (hoje|em)", "agora ou nunca", "oferta rel[aâ]mpago", "ultima oportunidade",
         "last chance", "hurry", "today only", "ends (today|tonight|soon|in)", "expires (today|tonight|soon|in)", "don'?t miss out", "now or never", "act now", "limited time", "running out",
+        "ultima oportunidad", "solo hoy", "oferta relampago", "se acaba hoy", "ahora o nunca",
         "限时", "马上抢", "最后机会", "今天截止", "错过不再", "仅限今天", "赶紧",
       ].join("|"),
       "i",
@@ -23,6 +24,7 @@ const RULES: { code: RgViolation; re: RegExp }[] = [
       [
         "ganho garantido", "garantid[oa]s?", "sem risco", "lucro (certo|garantido|facil)", "dinheiro facil", "voce vai ganhar", "vai ganhar", "ganhe dinheiro", "nao tem como perder", "vitoria certa", "multiplique (seu|o) (dinheiro|saldo)",
         "guaranteed", "risk[- ]free", "sure win", "easy money", "you will win", "you'?ll win", "can'?t lose", "make money fast", "double your money",
+        "ganancia garantizada", "sin riesgo", "vas a ganar", "ganaras dinero", "no puedes perder",
         "稳赚", "必赢", "保证赢", "零风险", "轻松赚钱", "包赚",
       ].join("|"),
       "i",
@@ -34,6 +36,7 @@ const RULES: { code: RgViolation; re: RegExp }[] = [
       [
         "recuper(e|ar) (suas|as|seus|o que) (perdas?|prejuizos?|perdeu)", "ganhe de volta", "tire o prejuizo", "volte a ganhar o que perdeu", "se recupere", "compense (suas )?perdas", "perdeu (muito|tudo)", "desforra",
         "win (it |your money )?back", "recover your (losses|money)", "make up for (your )?(losses|what you lost)", "chase (your )?losses", "get your losses back", "you lost",
+        "recuper(a|e|ar) (tus |sus |las )?perdidas", "recuper(a|e) (lo que perd(i[oó]|iste))",
         "追回(损失|输)", "翻本", "挽回损失", "把输的赢回来", "你输了",
       ].join("|"),
       "i",
@@ -45,6 +48,7 @@ const RULES: { code: RgViolation; re: RegExp }[] = [
       [
         "deposite (agora|ja|mais)", "nao pare", "continue jogando", "mais uma (aposta|rodada|chance)", "aposte (tudo|mais)", "ultima aposta",
         "deposit (now|more)", "don'?t stop", "keep (playing|betting)", "one more (bet|spin|round)", "bet (it )?all",
+        "deposita (ahora|mas)", "deposite (ahora|mas)", "sigue (jugando|apostando)", "una (apuesta|ronda) mas",
         "继续下注", "再玩一把", "别停", "立即充值",
       ].join("|"),
       "i",
