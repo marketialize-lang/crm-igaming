@@ -6,6 +6,7 @@ import { useParams } from "next/navigation";
 import { useEffect, useState } from "react";
 import { ArrowLeft, Columns3, FileText, Link2, Plus, Scissors } from "lucide-react";
 import { TEMPERATURES, TEMPERATURE_COLORS } from "@crm/shared/browser";
+import { AiAnalysisCard } from "@/components/ai-analyses";
 import { f3 } from "@/lib/data/fase3";
 import { useApp } from "@/components/providers";
 import { CopyButton, Modal, Skeleton, TempBadge } from "@/components/ui";
@@ -68,6 +69,8 @@ export default function InfluencerPage() {
       )}
       {retro > 0 && <p className="rounded-xl border border-emerald-500/40 bg-emerald-500/10 px-3 py-2 text-sm text-emerald-200">{ti("retroLinked", { n: retro })}</p>}
 
+      {d && <AiAnalysisCard key={id + period} kind="partner_analysis" brandId={d.brandId} partnerId={id} period={period}
+        onStatement={() => setStatement({ id: o?.statements.find((item) => item.period === period)?.id ?? null, period })} />}
       {ov.isLoading && <Skeleton className="h-32" />}
       {o && (
         <>

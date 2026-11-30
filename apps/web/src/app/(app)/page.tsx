@@ -13,6 +13,7 @@ import { money, num, percent, duration, dateShort } from "@/lib/format";
 import { cn } from "@/lib/cn";
 import { LiveFeed } from "@/components/live-feed";
 import { HelpButton } from "@/components/help-button";
+import { AiAnalysisCard } from "@/components/ai-analyses";
 import { AskDataBox, ManagerPanel, TokenBalanceNotice } from "@/components/ai";
 
 export default function DashboardPage() {
@@ -51,6 +52,7 @@ export default function DashboardPage() {
         <ManagerPanel />
         <TokenBalanceNotice />
         <AskDataBox />
+        {brandId && <AiAnalysisCard key={brandId} kind="owner_analysis" brandId={brandId} />}
       </div>
 
       {!d ? (

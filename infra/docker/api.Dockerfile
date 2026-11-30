@@ -13,6 +13,7 @@ WORKDIR /repo
 FROM base AS deps
 COPY pnpm-lock.yaml pnpm-workspace.yaml package.json ./
 COPY packages/shared/package.json packages/shared/
+COPY packages/commission/package.json packages/commission/
 COPY apps/api/package.json apps/api/
 RUN --mount=type=cache,id=pnpm-store,target=/pnpm/store \
     pnpm install --frozen-lockfile --filter "@crm/api..."
@@ -21,13 +22,15 @@ RUN --mount=type=cache,id=pnpm-store,target=/pnpm/store \
 FROM deps AS build
 COPY tsconfig.base.json ./
 COPY packages/shared packages/shared
+COPY packages/commission packages/commission
 COPY apps/api apps/api
-RUN pnpm --filter @crm/shared build && pnpm --filter @crm/api build
+RUN pnpm --filter @crm/shared build && pnpm --filter @crm/commission build && pnpm --filter @crm/api build
 
 # 3) Dependencias de producao (sem dev)
 FROM base AS prod-deps
 COPY pnpm-lock.yaml pnpm-workspace.yaml package.json ./
 COPY packages/shared/package.json packages/shared/
+COPY packages/commission/package.json packages/commission/
 COPY apps/api/package.json apps/api/
 RUN --mount=type=cache,id=pnpm-store,target=/pnpm/store \
     pnpm install --frozen-lockfile --prod --filter "@crm/api..."
@@ -39,6 +42,8 @@ RUN apk add --no-cache tini wget
 WORKDIR /repo
 COPY --from=prod-deps --chown=node:node /repo ./
 COPY --from=build --chown=node:node /repo/packages/shared/dist packages/shared/dist
+COPY --from=build --chown=node:node /repo/packages/commission/dist packages/commission/dist
+COPY --chown=node:node docs docs
 COPY --from=build --chown=node:node /repo/apps/api/dist apps/api/dist
 COPY --from=build --chown=node:node /repo/apps/api/drizzle apps/api/drizzle
 USER node

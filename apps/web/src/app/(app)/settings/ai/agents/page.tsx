@@ -8,7 +8,7 @@ import { AI_LOCALES, useAiError } from "@/components/ai";
 import { useApp } from "@/components/providers";
 import { Field, QueryError } from "@/components/p2";
 import { PageTitle, Skeleton } from "@/components/ui";
-import { aiAgentsApi, aiApi, type CustomAgent, type CustomAgentInput, type KnowledgeEntry, type KnowledgeInput } from "@/lib/data";
+import { AGENT_TOOLS, aiAgentsApi, aiApi, type CustomAgent, type CustomAgentInput, type KnowledgeEntry, type KnowledgeInput } from "@/lib/data";
 
 export default function AgentsPage() {
   const t = useTranslations("ai.agents");
@@ -74,9 +74,9 @@ function AgentEditor({ agent, onSaved }: { agent: CustomAgent | null; onSaved: (
         <Field label={t("kind")}>
           <select className="input" value={form.kind} onChange={(e) => {
             const kind = e.target.value as CustomAgentInput["kind"];
-            edit({ kind, tools: kind === "support" ? ["conversation", "knowledge"] : ["conversation"] });
+            edit({ kind, tools: AGENT_TOOLS[kind], channels: [kind === "copilot" || kind === "support" ? "whatsapp" : "panel"] });
           }}>
-            <option value="copilot">{t("copilot")}</option><option value="support">{t("support")}</option>
+            {(Object.keys(AGENT_TOOLS) as CustomAgentInput["kind"][]).map((kind) => <option key={kind} value={kind}>{t(kind)}</option>)}
           </select>
         </Field>
         <Field label={t("model")} hint={t("modelHint")}>
@@ -92,8 +92,8 @@ function AgentEditor({ agent, onSaved }: { agent: CustomAgent | null; onSaved: (
         <Field label={t("monthly")}><input className="input" type="number" min={form.dailyTokens} max={1_000_000_000} step={1} required value={form.monthlyTokens} onChange={(e) => edit({ monthlyTokens: Number(e.target.value) })} /></Field>
       </div>
       <Field label={t("instructions")}><textarea className="input min-h-20" value={form.instructions} maxLength={2000} onChange={(e) => edit({ instructions: e.target.value })} /></Field>
-      <p className="text-sm text-muted">{t("tools")} · {t("conversation")}{form.tools.includes("knowledge") ? " · " + t("knowledge") : ""}</p>
-      <p className="text-sm text-muted">{t("channels")} · WhatsApp</p>
+      <p className="text-sm text-muted">{t("tools")} · {form.tools.map((tool) => t(tool)).join(" · ")}</p>
+      <p className="text-sm text-muted">{t("channels")} · {form.channels[0] === "panel" ? t("panel") : "WhatsApp"}</p>
       <fieldset className="flex flex-wrap gap-3">
         <legend className="label">{t("languages")}</legend>
         {AI_LOCALES.map((language) => (

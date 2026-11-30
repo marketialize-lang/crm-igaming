@@ -98,14 +98,19 @@ export const supportApi = {
   put: (b: { whatsapp: string; telegram: string; email: string }) => req<SupportInfo>("PUT", "/support", b),
 };
 
-export type CustomAgentKind = "copilot" | "support";
+export type AnalysisKind = "owner_analysis" | "partner_analysis" | "setup_assistance";
+export type CustomAgentKind = "copilot" | "support" | AnalysisKind;
+export const AGENT_TOOLS = {
+  copilot: ["conversation"], support: ["conversation", "knowledge"],
+  owner_analysis: ["dashboard"], partner_analysis: ["influencers"], setup_assistance: ["documentation"],
+} satisfies Record<CustomAgentKind, string[]>;
 export interface CustomAgentInput {
   name: string;
   kind: CustomAgentKind;
   model: string | null;
   instructions: string;
-  tools: ("conversation" | "knowledge")[];
-  channels: ["whatsapp"];
+  tools: (typeof AGENT_TOOLS)[CustomAgentKind];
+  channels: ["whatsapp" | "panel"];
   languages: AiLocale[];
   autonomy: Exclude<AiAutonomy, "piloto">;
   dailyTokens: number;
@@ -136,4 +141,22 @@ export const aiAgentsApi = {
   saveKnowledge: (body: KnowledgeInput, id?: string) => req<KnowledgeEntry>(id ? "PATCH" : "POST", id ? `/ai/knowledge/${id}` : "/ai/knowledge", body),
   conversation: (agentId: string, conversationId: string, language: AiLocale) =>
     req<ConversationAgentResult>("POST", `/ai/agents/${agentId}/conversation`, { conversationId, language }),
+};
+
+export type AnalysisResult = {
+  summary: string;
+  nextSteps: string[];
+  facts: Record<string, string | number | boolean | null>;
+  period: string | null;
+  comparison?: string;
+  source: { id: string; href: string };
+  exportPath?: string | null;
+};
+type AnalysisScope = { brandId: string; language: AiLocale };
+export const aiAnalysesApi = {
+  choices: (brandId: string, kind: AnalysisKind) => req<AgentChoice[]>("GET", `/ai/analyses/choices?brandId=${encodeURIComponent(brandId)}&kind=${kind}`),
+  owner: (id: string, body: AnalysisScope & { days: 7 | 14 | 30 }) => req<AnalysisResult>("POST", `/ai/analyses/${id}/owner`, body),
+  partner: (id: string, body: AnalysisScope & { partnerId: string; period: string }) => req<AnalysisResult>("POST", `/ai/analyses/${id}/partner`, body),
+  setup: (id: string, body: AnalysisScope & { topic: "install" | "connection" | "channels"; question: string }) =>
+    req<AnalysisResult>("POST", `/ai/analyses/${id}/setup`, body),
 };

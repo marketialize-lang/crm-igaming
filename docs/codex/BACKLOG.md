@@ -6,6 +6,8 @@ Formato: `- [ ] (gravidade) o que é · onde · por que importa · origem`
 
 ## Aberto
 
+- [ ] (baixa) Traduzir o guia de canais gratuitos para espanhol · `docs/CANAIS-GRATIS.md` · o assistente responde em espanhol e cita o guia em português até existir tradução versionada · T16
+
 - [ ] (média) Ampliar a detecção de dados pessoais em texto livre antes da análise de conversas · `apps/api/src/ai/rg-guard.ts` · endereços e nomes de terceiros digitados na conversa podem escapar dos filtros atuais · T15
 
 - [ ] (baixa) Conferir a entrega do PDF do extrato de influenciadores · `StatementModal` em `apps/web/src/components/influencers.tsx` · a tarefa T12 cita PDF, e o painel atual oferece CSV · T13

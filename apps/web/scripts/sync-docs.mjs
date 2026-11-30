@@ -6,6 +6,8 @@ import { fileURLToPath } from "node:url";
 const web = join(dirname(fileURLToPath(import.meta.url)), "..");
 const docs = join(web, "..", "..", "docs");
 const map = {
+  installation: { "pt-BR": "INSTALACAO.md", en: "en/INSTALLATION.md", "zh-CN": "zh/INSTALLATION.md", es: "es/INSTALACION.md" },
+  "free-channels": { "pt-BR": "CANAIS-GRATIS.md", en: "en/FREE-CHANNELS.md", "zh-CN": "zh/FREE-CHANNELS.md" },
   "event-contract": { "pt-BR": "CONTRATO-DE-EVENTOS-V1.md", en: "en/EVENT-CONTRACT-V1.md", "zh-CN": "zh/EVENT-CONTRACT-V1.md", es: "es/CONTRATO-DE-EVENTOS-V1.md" },
   update: { "pt-BR": "ATUALIZACAO.md", en: "en/UPDATING.md", "zh-CN": "zh/UPDATING.md", es: "es/ACTUALIZACION.md" },
 };

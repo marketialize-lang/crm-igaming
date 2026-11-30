@@ -505,3 +505,56 @@ describe("agentes por casa e assistência na conversa", () => {
     assert.equal(n.count, 1);
   });
 });
+
+describe("analistas e documentação da configuração", () => {
+  async function configured(kind: string, tool: string) {
+    const create = await post("/ai/agents", {
+      name: kind, kind, model: null, instructions: "", tools: [tool], channels: ["panel"], languages: ["pt-BR"], autonomy: "sugerir",
+      dailyTokens: 150_000, monthlyTokens: 500_000, enabled: true, brandIds: [brand.id],
+    });
+    assert.equal(create.status, 201, JSON.stringify(create.body));
+    return create.body.id;
+  }
+
+  test("analista cita janelas verificáveis e não consulta casa de outro tenant", async () => {
+    const id = await configured("owner_analysis", "dashboard");
+    script = [reply({ summary: "Consulte os depósitos confirmados dos períodos.", nextSteps: ["Revise a série diária."] })];
+    const body = { brandId: brand.id, language: "pt-BR", days: 7 };
+    const result = await post(`/ai/analyses/${id}/owner`, body);
+    assert.equal(result.status, 200, JSON.stringify(result.body));
+    assert.equal(result.body.source.id, "dashboard");
+    assert.match(result.body.period, /^\d{4}-\d{2}-\d{2} – \d{4}-\d{2}-\d{2}$/);
+    assert.notEqual(result.body.period, result.body.comparison);
+    assert.equal(typeof result.body.facts.transactions, "number");
+    const before = seen.length;
+    assert.equal((await post(`/ai/analyses/${id}/owner`, { ...body, brandId: ctx.b.brands[0]!.id })).status, 404);
+    assert.equal(seen.length, before);
+  });
+
+  test("analista de influenciadores usa só dados agregados do parceiro", async () => {
+    const result = await post("/influencers", { brandId: brand.id, name: "Parceiro", contact: "+5511999999999" });
+    assert.equal(result.status, 201, JSON.stringify(result.body));
+    const id = await configured("partner_analysis", "influencers");
+    const body = { brandId: brand.id, language: "pt-BR", partnerId: result.body.id, period: new Date().toISOString().slice(0, 7) };
+    assert.equal((await post(`/ai/analyses/${id}/partner`, body, agent)).status, 403);
+    script = [reply({ summary: "Confira os indicadores agregados do parceiro.", nextSteps: [] })];
+    const response = await post(`/ai/analyses/${id}/partner`, body);
+    assert.equal(response.status, 200, JSON.stringify(response.body));
+    assert.equal(response.body.source.id, "partner");
+    assert.equal(response.body.period, body.period);
+    assert.equal(response.body.facts.commission, null);
+    assert.doesNotMatch(seen.at(-1)!.raw, /5511999999999/);
+  });
+
+  test("configuração usa o contrato da versão instalada e exige dono/admin", async () => {
+    const id = await configured("setup_assistance", "documentation");
+    const body = { brandId: brand.id, language: "pt-BR", topic: "connection", question: "Como conferir o primeiro evento?" };
+    assert.equal((await post(`/ai/analyses/${id}/setup`, body, agent)).status, 403);
+    script = [reply({ summary: "Confira o contrato e o contador de eventos recebidos.", nextSteps: [] })];
+    const result = await post(`/ai/analyses/${id}/setup`, body);
+    assert.equal(result.status, 200, JSON.stringify(result.body));
+    assert.equal(result.body.source.href, "/docs/event-contract.pt-BR.md");
+    assert.equal(typeof result.body.facts.eventsReceived, "number");
+    assert.match(seen.at(-1)!.raw, /event_id/);
+  });
+});

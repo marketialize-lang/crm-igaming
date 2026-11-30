@@ -781,6 +781,93 @@
       }
     },
     {
+      "id": "ai-owner-analyst",
+      "icon": "Bot",
+      "routes": [],
+      "title": {
+        "pt-BR": "Analista do dono",
+        "en": "Owner analyst",
+        "zh-CN": "所有者分析助手",
+        "es": "Analista del propietario"
+      },
+      "summary": {
+        "pt-BR": "Compare depósitos confirmados com o período anterior.",
+        "en": "Compare confirmed deposits with the prior period.",
+        "zh-CN": "将已确认充值与上一期间比较。",
+        "es": "Compare los depósitos confirmados con el período anterior."
+      },
+      "video": {
+        "pt-BR": "/tutorials/ai-owner-analyst/pt-BR.mp4",
+        "en": "/tutorials/ai-owner-analyst/en.mp4",
+        "zh-CN": "/tutorials/ai-owner-analyst/zh-CN.mp4",
+        "es": "/tutorials/ai-owner-analyst/es.mp4"
+      },
+      "captions": {
+        "pt-BR": "/tutorials/ai-owner-analyst/pt-BR.vtt",
+        "en": "/tutorials/ai-owner-analyst/en.vtt",
+        "zh-CN": "/tutorials/ai-owner-analyst/zh-CN.vtt",
+        "es": "/tutorials/ai-owner-analyst/es.vtt"
+      }
+    },
+    {
+      "id": "ai-influencer-analyst",
+      "icon": "Bot",
+      "routes": [],
+      "title": {
+        "pt-BR": "Analista de influenciadores",
+        "en": "Influencer analyst",
+        "zh-CN": "推广伙伴分析助手",
+        "es": "Analista de influenciadores"
+      },
+      "summary": {
+        "pt-BR": "Revise o desempenho e a comissão por parceiro.",
+        "en": "Review performance and commission by partner.",
+        "zh-CN": "按推广伙伴查看成效和佣金。",
+        "es": "Revise el rendimiento y la comisión por socio."
+      },
+      "video": {
+        "pt-BR": "/tutorials/ai-influencer-analyst/pt-BR.mp4",
+        "en": "/tutorials/ai-influencer-analyst/en.mp4",
+        "zh-CN": "/tutorials/ai-influencer-analyst/zh-CN.mp4",
+        "es": "/tutorials/ai-influencer-analyst/es.mp4"
+      },
+      "captions": {
+        "pt-BR": "/tutorials/ai-influencer-analyst/pt-BR.vtt",
+        "en": "/tutorials/ai-influencer-analyst/en.vtt",
+        "zh-CN": "/tutorials/ai-influencer-analyst/zh-CN.vtt",
+        "es": "/tutorials/ai-influencer-analyst/es.vtt"
+      }
+    },
+    {
+      "id": "ai-setup-assistant",
+      "icon": "Bot",
+      "routes": [],
+      "title": {
+        "pt-BR": "Assistente de configuração",
+        "en": "Setup assistant",
+        "zh-CN": "配置助手",
+        "es": "Asistente de configuración"
+      },
+      "summary": {
+        "pt-BR": "Consulte o guia da versão instalada enquanto conecta a casa.",
+        "en": "Consult the installed version's guide while connecting the operation.",
+        "zh-CN": "连接站点时查阅当前安装版本的指南。",
+        "es": "Consulte la guía de la versión instalada mientras conecta la casa."
+      },
+      "video": {
+        "pt-BR": "/tutorials/ai-setup-assistant/pt-BR.mp4",
+        "en": "/tutorials/ai-setup-assistant/en.mp4",
+        "zh-CN": "/tutorials/ai-setup-assistant/zh-CN.mp4",
+        "es": "/tutorials/ai-setup-assistant/es.mp4"
+      },
+      "captions": {
+        "pt-BR": "/tutorials/ai-setup-assistant/pt-BR.vtt",
+        "en": "/tutorials/ai-setup-assistant/en.vtt",
+        "zh-CN": "/tutorials/ai-setup-assistant/zh-CN.vtt",
+        "es": "/tutorials/ai-setup-assistant/es.vtt"
+      }
+    },
+    {
       "id": "ai-agent",
       "icon": "Sparkles",
       "routes": [

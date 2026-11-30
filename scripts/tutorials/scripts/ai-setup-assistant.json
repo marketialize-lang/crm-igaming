@@ -1,0 +1,108 @@
+{
+ "id": "ai-setup-assistant",
+ "scenes": [
+  {
+   "kind": "title"
+  },
+  {
+   "kind": "why",
+   "text": {
+    "pt-BR": "Consulte o guia da versão instalada enquanto conecta a casa.",
+    "en": "Consult the installed version's guide while connecting the operation.",
+    "zh-CN": "连接站点时查阅当前安装版本的指南。",
+    "es": "Consulte la guía de la versión instalada mientras conecta la casa."
+   },
+   "where": {
+    "pt-BR": "Consulte o guia da versão instalada enquanto conecta a casa.",
+    "en": "Consult the installed version's guide while connecting the operation.",
+    "zh-CN": "连接站点时查阅当前安装版本的指南。",
+    "es": "Consulte la guía de la versión instalada mientras conecta la casa."
+   },
+   "narration": {
+    "pt-BR": "Consulte o guia da versão instalada enquanto conecta a casa.",
+    "en": "Consult the installed version's guide while connecting the operation.",
+    "zh-CN": "连接站点时查阅当前安装版本的指南。",
+    "es": "Consulte la guía de la versión instalada mientras conecta la casa."
+   }
+  },
+  {
+   "kind": "screen",
+   "route": "/settings/ai/agents",
+   "actions": [
+    {
+     "wait": 800
+    }
+   ],
+   "highlight": "[data-tour=ai-agent-editor]",
+   "narration": {
+    "pt-BR": "Com permissão de configurações, crie o agente Assistente de configuração para a casa de demonstração. Selecione o idioma e defina os tetos de tokens.",
+    "en": "With settings permission, create the Setup assistant agent for the demo operation. Select the language and set token caps.",
+    "zh-CN": "使用有设置权限的账户为演示站点创建配置助手。选择语言并设定令牌上限。",
+    "es": "Con permiso de configuración, cree el agente Asistente de configuración para la casa de demostración. Seleccione el idioma y fije los límites de tokens."
+   }
+  },
+  {
+   "kind": "screen",
+   "route": "/",
+   "actions": [
+    {
+     "wait": 800
+    }
+   ],
+   "highlight": "[data-tour=ai-setup_assistance]",
+   "narration": {
+    "pt-BR": "Abra o assistente como dono ou admin, vá a Conexão e pergunte como confirmar o primeiro evento. Confira o contador e abra o contrato citado.",
+    "en": "Open the wizard as owner or admin, go to Connection and ask how to confirm the first event. Check the counter and open the cited contract.",
+    "zh-CN": "以所有者或管理员身份打开向导，进入连接步骤并询问如何确认第一条事件。查看计数并打开引用的协议。",
+    "es": "Abra el asistente como propietario o administrador, vaya a Conexión y pregunte cómo confirmar el primer evento. Compruebe el contador y abra el contrato citado."
+   }
+  },
+  {
+   "kind": "screen",
+   "route": "/settings/ai",
+   "actions": [
+    {
+     "wait": 800
+    }
+   ],
+   "highlight": "[data-tour=ai-token-account]",
+   "narration": {
+    "pt-BR": "A análise usa tokens. Confira o saldo e o consumo em Configurações > IA. Recarregar tokens abre o contato de suporte.",
+    "en": "The analysis uses tokens. Check balance and usage in Settings > AI. Top up tokens opens the support contact.",
+    "zh-CN": "分析会消耗令牌。在设置 > AI 中查看余额与用量。点击充值令牌可联系支持。",
+    "es": "El análisis usa tokens. Consulte saldo y consumo en Configuración > IA. Recargar tokens abre el contacto de soporte."
+   }
+  },
+  {
+   "kind": "steps",
+   "bullets": {
+    "pt-BR": [
+     "Com permissão de configurações, crie o agente Assistente de configuração para a casa de demonstração. Selecione o idioma e defina os tetos de tokens.",
+     "Abra o assistente como dono ou admin, vá a Conexão e pergunte como confirmar o primeiro evento. Confira o contador e abra o contrato citado.",
+     "A análise usa tokens. Confira o saldo e o consumo em Configurações > IA. Recarregar tokens abre o contato de suporte."
+    ],
+    "en": [
+     "With settings permission, create the Setup assistant agent for the demo operation. Select the language and set token caps.",
+     "Open the wizard as owner or admin, go to Connection and ask how to confirm the first event. Check the counter and open the cited contract.",
+     "The analysis uses tokens. Check balance and usage in Settings > AI. Top up tokens opens the support contact."
+    ],
+    "zh-CN": [
+     "使用有设置权限的账户为演示站点创建配置助手。选择语言并设定令牌上限。",
+     "以所有者或管理员身份打开向导，进入连接步骤并询问如何确认第一条事件。查看计数并打开引用的协议。",
+     "分析会消耗令牌。在设置 > AI 中查看余额与用量。点击充值令牌可联系支持。"
+    ],
+    "es": [
+     "Con permiso de configuración, cree el agente Asistente de configuración para la casa de demostración. Seleccione el idioma y fije los límites de tokens.",
+     "Abra el asistente como propietario o administrador, vaya a Conexión y pregunte cómo confirmar el primer evento. Compruebe el contador y abra el contrato citado.",
+     "El análisis usa tokens. Consulte saldo y consumo en Configuración > IA. Recargar tokens abre el contacto de soporte."
+    ]
+   },
+   "narration": {
+    "pt-BR": "A análise usa tokens. Confira o saldo e o consumo em Configurações > IA. Recarregar tokens abre o contato de suporte.",
+    "en": "The analysis uses tokens. Check balance and usage in Settings > AI. Top up tokens opens the support contact.",
+    "zh-CN": "分析会消耗令牌。在设置 > AI 中查看余额与用量。点击充值令牌可联系支持。",
+    "es": "El análisis usa tokens. Consulte saldo y consumo en Configuración > IA. Recargar tokens abre el contacto de soporte."
+   }
+  }
+ ]
+}

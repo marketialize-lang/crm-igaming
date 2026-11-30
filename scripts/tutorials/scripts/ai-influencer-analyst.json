@@ -1,0 +1,108 @@
+{
+ "id": "ai-influencer-analyst",
+ "scenes": [
+  {
+   "kind": "title"
+  },
+  {
+   "kind": "why",
+   "text": {
+    "pt-BR": "Revise o desempenho e a comissão por parceiro.",
+    "en": "Review performance and commission by partner.",
+    "zh-CN": "按推广伙伴查看成效和佣金。",
+    "es": "Revise el rendimiento y la comisión por socio."
+   },
+   "where": {
+    "pt-BR": "Revise o desempenho e a comissão por parceiro.",
+    "en": "Review performance and commission by partner.",
+    "zh-CN": "按推广伙伴查看成效和佣金。",
+    "es": "Revise el rendimiento y la comisión por socio."
+   },
+   "narration": {
+    "pt-BR": "Revise o desempenho e a comissão por parceiro.",
+    "en": "Review performance and commission by partner.",
+    "zh-CN": "按推广伙伴查看成效和佣金。",
+    "es": "Revise el rendimiento y la comisión por socio."
+   }
+  },
+  {
+   "kind": "screen",
+   "route": "/settings/ai/agents",
+   "actions": [
+    {
+     "wait": 800
+    }
+   ],
+   "highlight": "[data-tour=ai-agent-editor]",
+   "narration": {
+    "pt-BR": "Com permissão de configurações, crie o agente Analista de influenciadores para a casa de demonstração. Selecione o idioma e defina os tetos de tokens.",
+    "en": "With settings permission, create the Influencer analyst agent for the demo operation. Select the language and set token caps.",
+    "zh-CN": "使用有设置权限的账户为演示站点创建推广伙伴分析助手。选择语言并设定令牌上限。",
+    "es": "Con permiso de configuración, cree el agente Analista de influenciadores para la casa de demostración. Seleccione el idioma y fije los límites de tokens."
+   }
+  },
+  {
+   "kind": "screen",
+   "route": "/influencers",
+   "actions": [
+    {
+     "wait": 800
+    }
+   ],
+   "highlight": "[data-tour=ai-partner_analysis]",
+   "narration": {
+    "pt-BR": "Abra a ficha de um parceiro fictício, escolha o mês e gere a análise. Mostre os cadastros, os depositantes, a comissão e o extrato disponível. Nenhum pagamento é executado.",
+    "en": "Open a fictional partner profile, choose the month and generate the analysis. Show registrations, depositors, commission and the available statement. The analysis performs no payments.",
+    "zh-CN": "打开虚构推广伙伴资料，选择月份并生成分析。展示注册、充值会员、佣金和可用对账单。分析不会执行付款。",
+    "es": "Abra la ficha de un socio ficticio, elija el mes y genere el análisis. Muestre registros, depositantes, comisión y el extracto disponible. El análisis no ejecuta pagos."
+   }
+  },
+  {
+   "kind": "screen",
+   "route": "/settings/ai",
+   "actions": [
+    {
+     "wait": 800
+    }
+   ],
+   "highlight": "[data-tour=ai-token-account]",
+   "narration": {
+    "pt-BR": "A análise usa tokens. Confira o saldo e o consumo em Configurações > IA. Recarregar tokens abre o contato de suporte.",
+    "en": "The analysis uses tokens. Check balance and usage in Settings > AI. Top up tokens opens the support contact.",
+    "zh-CN": "分析会消耗令牌。在设置 > AI 中查看余额与用量。点击充值令牌可联系支持。",
+    "es": "El análisis usa tokens. Consulte saldo y consumo en Configuración > IA. Recargar tokens abre el contacto de soporte."
+   }
+  },
+  {
+   "kind": "steps",
+   "bullets": {
+    "pt-BR": [
+     "Com permissão de configurações, crie o agente Analista de influenciadores para a casa de demonstração. Selecione o idioma e defina os tetos de tokens.",
+     "Abra a ficha de um parceiro fictício, escolha o mês e gere a análise. Mostre os cadastros, os depositantes, a comissão e o extrato disponível. Nenhum pagamento é executado.",
+     "A análise usa tokens. Confira o saldo e o consumo em Configurações > IA. Recarregar tokens abre o contato de suporte."
+    ],
+    "en": [
+     "With settings permission, create the Influencer analyst agent for the demo operation. Select the language and set token caps.",
+     "Open a fictional partner profile, choose the month and generate the analysis. Show registrations, depositors, commission and the available statement. The analysis performs no payments.",
+     "The analysis uses tokens. Check balance and usage in Settings > AI. Top up tokens opens the support contact."
+    ],
+    "zh-CN": [
+     "使用有设置权限的账户为演示站点创建推广伙伴分析助手。选择语言并设定令牌上限。",
+     "打开虚构推广伙伴资料，选择月份并生成分析。展示注册、充值会员、佣金和可用对账单。分析不会执行付款。",
+     "分析会消耗令牌。在设置 > AI 中查看余额与用量。点击充值令牌可联系支持。"
+    ],
+    "es": [
+     "Con permiso de configuración, cree el agente Analista de influenciadores para la casa de demostración. Seleccione el idioma y fije los límites de tokens.",
+     "Abra la ficha de un socio ficticio, elija el mes y genere el análisis. Muestre registros, depositantes, comisión y el extracto disponible. El análisis no ejecuta pagos.",
+     "El análisis usa tokens. Consulte saldo y consumo en Configuración > IA. Recargar tokens abre el contacto de soporte."
+    ]
+   },
+   "narration": {
+    "pt-BR": "A análise usa tokens. Confira o saldo e o consumo em Configurações > IA. Recarregar tokens abre o contato de suporte.",
+    "en": "The analysis uses tokens. Check balance and usage in Settings > AI. Top up tokens opens the support contact.",
+    "zh-CN": "分析会消耗令牌。在设置 > AI 中查看余额与用量。点击充值令牌可联系支持。",
+    "es": "El análisis usa tokens. Consulte saldo y consumo en Configuración > IA. Recargar tokens abre el contacto de soporte."
+   }
+  }
+ ]
+}
