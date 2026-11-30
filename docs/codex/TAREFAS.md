@@ -323,7 +323,7 @@ Ao terminar cada uma, atualize a seção "Estado" no fim deste arquivo com: tare
 | T19 | codex/t19-concorrentes → main | [#15](https://github.com/marketialize-lang/crm-igaming/pull/15) | Pesquisa de dez fornecedores e dez propostas priorizadas por valor e esforço |
 | T20 | wip/fase-1 → main | (feito por Claude) | Seção 10 · Agentes de IA: 9 cards (supervisor com selo de próxima atualização), bônus de 100 milhões de tokens, calculadora de economia com a conta à vista, 4 idiomas |
 | T21 | codex/t21-diagnostico-ao-vivo → main | [#8](https://github.com/marketialize-lang/crm-igaming/pull/8) | Contador ao vivo, revelação dos vazamentos, PNG e estimativas no WhatsApp |
-| T22 | | | |
+| T22 | wip/fase-1 → main | (parcial, Claude) | Feito: itens 2 e 3 — `POST /ai/agents/factory` cria os 8 agentes de fábrica (instruções em `apps/api/src/ai/ai-presets.ts`, “aprovar”, tetos conservadores, nome no idioma de quem configura) e 24 respostas-modelo do Suporte (4 idiomas, não aprovadas); idempotente; teste `ai-factory.test.ts`; botão “Criar agentes prontos” em Configurações › IA › Agentes. **Falta para o Codex:** itens 1 (uma chave para texto e imagem + Testar separado), 4 (prompts-base de imagem e identidade visual), 5 (passo “Ativar agentes” no onboarding, chamando a mesma rota) e o roteiro `ai-ready-agents` |
 | T23 | wip/fase-1 → main | (parcial, Claude) | Teste intermitente resolvido (causa: holdout global sorteia jogadores do teste e a oferta sai sem link — comportamento correto; o teste agora usa quem recebeu) e `<main>` na página (acessibilidade 97). **Falta para o Codex:** alerta de baleia quando só o ranking muda e single-flight do ranking |
 | T24 | | | |
 | T25 | | | |

@@ -2873,7 +2873,12 @@
       "handoff": "A conversa foi encaminhada para atendimento humano.",
       "topic": "Assunto",
       "useDraft": "Revisar na caixa de resposta",
-      "reviewBeforeSend": "Revise a mensagem e envie pelo fluxo normal de atendimento."
+      "reviewBeforeSend": "Revise a mensagem e envie pelo fluxo normal de atendimento.",
+      "factoryTitle": "Agentes prontos de fábrica",
+      "factoryText": "Cria os 8 agentes já configurados para a casa (Suporte, Copiloto, Analista do dono, Analista de influenciadores, Configuração, Campanhas, Imagens e Operação), todos em “aprovar” e com teto de tokens, e as respostas-modelo do Suporte nos 4 idiomas para você revisar. Pode rodar de novo: nada é duplicado.",
+      "factoryBrand": "Casa",
+      "factoryButton": "Criar agentes prontos",
+      "factoryDone": "{agents} agentes criados · {articles} respostas-modelo para revisar"
     },
     "tokens": {
       "title": "Saldo de tokens",

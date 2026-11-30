@@ -2873,7 +2873,12 @@
       "handoff": "会话已转交人工客服。",
       "topic": "主题",
       "useDraft": "在回复框中审核",
-      "reviewBeforeSend": "审核消息后，按常规客服流程发送。"
+      "reviewBeforeSend": "审核消息后，按常规客服流程发送。",
+      "factoryTitle": "出厂预设助手",
+      "factoryText": "为该平台创建 8 个已配置好的助手（客服、客服副驾、老板数据分析、主播代理分析、配置向导、营销文案、活动图片和运营监控），全部设为“需批准”并带 Token 上限，同时生成四种语言的客服模板回答供你审核。可重复执行，不会重复创建。",
+      "factoryBrand": "平台",
+      "factoryButton": "创建预设助手",
+      "factoryDone": "已创建 {agents} 个助手 · {articles} 条模板回答待审核"
     },
     "tokens": {
       "title": "令牌余额",

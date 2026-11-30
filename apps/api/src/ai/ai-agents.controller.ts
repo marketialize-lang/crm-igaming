@@ -3,7 +3,7 @@ import { Throttle } from "@nestjs/throttler";
 import type { SessionUser } from "@crm/shared";
 import { CurrentUser, RequirePermission, type AuthedRequest } from "../auth/permissions.js";
 import { parseBody } from "../common/http.js";
-import { agentSchema, AiAgentsService, conversationRunSchema, knowledgeSchema } from "./ai-agents.js";
+import { agentSchema, AiAgentsService, conversationRunSchema, factorySchema, knowledgeSchema } from "./ai-agents.js";
 
 @Controller("ai")
 export class AiAgentsController {
@@ -37,6 +37,12 @@ export class AiAgentsController {
   @RequirePermission("settings.manage")
   update(@Req() req: AuthedRequest, @Param("id", ParseUUIDPipe) id: string, @Body() body: unknown) {
     return this.agents.save(req.user, parseBody(agentSchema, body), id, req.ip);
+  }
+
+  @Post("agents/factory")
+  @RequirePermission("settings.manage")
+  factory(@Req() req: AuthedRequest, @Body() body: unknown) {
+    return this.agents.installFactory(req.user, parseBody(factorySchema, body).brandId, req.ip);
   }
 
   @Get("knowledge")

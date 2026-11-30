@@ -9,6 +9,7 @@ import { arr, DbService, one, rows, type Row, type Tx } from "../db/db.service.j
 import { WaService } from "../whatsapp/wa.service.js";
 import { AI_LANGS, AiService } from "./ai.service.js";
 import { redactPii, RG_PROMPT, rgViolations } from "./rg-guard.js";
+import { AGENT_PRESETS, SUPPORT_TEMPLATES } from "./ai-presets.js";
 
 export const agentTools = {
   copilot: ["conversation"],
@@ -55,6 +56,8 @@ export const knowledgeSchema = z.object({
   answer: z.string().trim().min(1).max(2000),
   approved: z.boolean(),
 });
+
+export const factorySchema = z.object({ brandId: z.string().uuid() });
 
 export const conversationRunSchema = z.object({ conversationId: z.string().uuid(), language: z.enum(AI_LANGS) });
 const copilotResult = z.object({
@@ -134,6 +137,42 @@ export class AiAgentsService {
       const [saved] = await this.listRows(tx, user, agentId);
       return viewAgent(saved!);
     });
+  }
+
+  /**
+   * Agentes de fábrica: cria, para a casa, os agentes que ainda não existem (um por função) e as respostas-modelo
+   * do Suporte nos 4 idiomas (não aprovadas). Idempotente: rodar de novo não duplica nada.
+   */
+  async installFactory(user: SessionUser, brandId: string, ip?: string) {
+    if (!allowedBrand(user, brandId)) throw notFound("casa");
+    const brand = await this.db.withTenant(user.tenantId, (tx) => one(tx, sql`select b.id, u.locale from brands b left join users u on u.id = ${user.id} where b.id = ${brandId}`));
+    if (!brand) throw notFound("casa");
+    const lang = (["pt-BR", "en", "zh-CN", "es"].includes(String(brand.locale)) ? String(brand.locale) : "en") as keyof (typeof AGENT_PRESETS)[number]["name"];
+    const existing = await this.db.withTenant(user.tenantId, (tx) => rows(tx, sql`
+      select v.kind from ai_agents a join ai_agent_versions v on v.agent_id = a.id and v.version = a.current_version
+      join ai_agent_brands b on b.agent_id = a.id where b.brand_id = ${brandId}`));
+    const have = new Set(existing.map((r) => String(r.kind)));
+    const created: string[] = [];
+    for (const p of AGENT_PRESETS) {
+      if (have.has(p.kind)) continue;
+      await this.save(user, agentSchema.parse({
+        name: p.name[lang], kind: p.kind, model: null, instructions: p.instructions, tools: p.tools, channels: p.channels,
+        languages: ["pt-BR", "en", "zh-CN", "es"], autonomy: "aprovar", dailyTokens: p.dailyTokens, monthlyTokens: p.monthlyTokens,
+        enabled: true, brandIds: [brandId],
+      }), undefined, ip);
+      created.push(p.kind);
+    }
+    const knowledge = await this.db.withTenant(user.tenantId, async (tx) => {
+      const n = await one(tx, sql`select count(*)::int as n from ai_knowledge_entries where brand_id = ${brandId}`);
+      if (Number(n?.n ?? 0) > 0) return 0;
+      for (const t of SUPPORT_TEMPLATES) {
+        await tx.execute(sql`insert into ai_knowledge_entries (tenant_id, brand_id, language, title, answer, approved)
+          values (${user.tenantId}, ${brandId}, ${t.lang}, ${t.title}, ${t.answer}, false)`);
+      }
+      await this.audit.log(tx, user.tenantId, user, "ai.factory", { type: "brand", id: brandId }, { agents: created, knowledge: SUPPORT_TEMPLATES.length }, ip);
+      return SUPPORT_TEMPLATES.length;
+    });
+    return { created, skipped: [...have], knowledgeTemplates: knowledge };
   }
 
   async choices(user: SessionUser, brandId: string) {

@@ -22,6 +22,7 @@ export default function AgentsPage() {
       {!mayManage ? <p className="text-muted">{t("permission")}</p> : (
         <div className="grid gap-5 xl:grid-cols-2">
           <div className="space-y-4">
+            <FactoryAgents />
             <section className="card space-y-3 p-5" data-tour="ai-agent-list">
               <h2 className="font-display text-xl">{t("existing")}</h2>
               {list.isLoading && <Skeleton className="h-16" />}
@@ -192,5 +193,32 @@ function KnowledgeForm({ article, initial, onSaved }: { article: KnowledgeEntry 
       {mutate.error && <p role="alert" className="text-sm text-red-300">{error(mutate.error)}</p>}
       {mutate.isSuccess && <p role="status" className="text-sm text-up">{t("saved")}</p>}
     </form>
+  );
+}
+
+/** Agentes prontos de fábrica: cria os 8 agentes e as respostas-modelo do Suporte para a casa escolhida (não duplica). */
+function FactoryAgents() {
+  const t = useTranslations("ai.agents");
+  const { brand, brands } = useApp();
+  const [brandId, setBrandId] = useState(brand?.id || brands[0]?.id || "");
+  const qc = useQueryClient();
+  const install = useMutation({
+    mutationFn: () => aiAgentsApi.factory(brandId),
+    onSuccess: () => { qc.invalidateQueries({ queryKey: ["ai-agents"] }); qc.invalidateQueries({ queryKey: ["ai-knowledge", brandId] }); },
+  });
+  const error = useAiError();
+  return (
+    <section className="card space-y-3 p-5" data-tour="ai-agent-factory">
+      <h2 className="font-display text-xl">{t("factoryTitle")}</h2>
+      <p className="text-sm text-muted">{t("factoryText")}</p>
+      <div className="flex flex-wrap items-center gap-2">
+        <select className="input max-w-xs" value={brandId} onChange={(e) => setBrandId(e.target.value)} aria-label={t("factoryBrand")}>
+          {brands.map((b) => <option key={b.id} value={b.id}>{b.name}</option>)}
+        </select>
+        <button className="btn-primary" disabled={!brandId || install.isPending} onClick={() => install.mutate()}>{t("factoryButton")}</button>
+      </div>
+      {install.data && <p role="status" className="text-sm text-up">{t("factoryDone", { agents: install.data.created.length, articles: install.data.knowledgeTemplates })}</p>}
+      {install.error && <p role="alert" className="text-sm text-red-300">{error(install.error)}</p>}
+    </section>
   );
 }

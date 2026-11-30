@@ -2873,7 +2873,12 @@
       "handoff": "La conversación se derivó a atención humana.",
       "topic": "Asunto",
       "useDraft": "Revisar en el cuadro de respuesta",
-      "reviewBeforeSend": "Revise el mensaje y envíelo por el flujo habitual de atención."
+      "reviewBeforeSend": "Revise el mensaje y envíelo por el flujo habitual de atención.",
+      "factoryTitle": "Agentes listos de fábrica",
+      "factoryText": "Crea los 8 agentes ya configurados para la casa (Soporte, Copiloto, Analista del dueño, Analista de influencers, Configuración, Campañas, Imágenes y Operación), todos en “aprobar” y con límite de tokens, y las respuestas modelo del Soporte en 4 idiomas para que las revise. Puede repetirse: no duplica nada.",
+      "factoryBrand": "Casa",
+      "factoryButton": "Crear agentes listos",
+      "factoryDone": "{agents} agentes creados · {articles} respuestas modelo para revisar"
     },
     "tokens": {
       "title": "Saldo de tokens",

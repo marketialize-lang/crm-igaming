@@ -137,6 +137,7 @@ export type ConversationAgentResult =
   | { kind: "handoff" };
 export const aiAgentsApi = {
   list: () => req<CustomAgent[]>("GET", "/ai/agents"),
+  factory: (brandId: string) => req<{ created: string[]; skipped: string[]; knowledgeTemplates: number }>("POST", "/ai/agents/factory", { brandId }),
   choices: (brandId: string) => req<AgentChoice[]>("GET", `/ai/agents/choices?brandId=${encodeURIComponent(brandId)}`),
   versions: (id: string) => req<CustomAgent[]>("GET", `/ai/agents/${id}/versions`),
   save: (body: CustomAgentInput, id?: string) => req<CustomAgent>(id ? "PATCH" : "POST", id ? `/ai/agents/${id}` : "/ai/agents", body),

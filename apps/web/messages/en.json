@@ -2873,7 +2873,12 @@
       "handoff": "The conversation was routed to a human agent.",
       "topic": "Topic",
       "useDraft": "Review in the reply box",
-      "reviewBeforeSend": "Review the message and send it through the normal conversation workflow."
+      "reviewBeforeSend": "Review the message and send it through the normal conversation workflow.",
+      "factoryTitle": "Ready-made agents",
+      "factoryText": "Creates the 8 agents already set up for the house (Support, Copilot, Owner’s analyst, Influencer analyst, Setup, Campaigns, Images and Operations), all on “approve” with token limits, plus Support template answers in 4 languages for you to review. Safe to run again: nothing is duplicated.",
+      "factoryBrand": "House",
+      "factoryButton": "Create ready-made agents",
+      "factoryDone": "{agents} agents created · {articles} template answers to review"
     },
     "tokens": {
       "title": "Token balance",
