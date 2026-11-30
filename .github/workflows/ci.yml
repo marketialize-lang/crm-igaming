@@ -1,0 +1,78 @@
+# Verificacao automatica: roda a cada push e a cada Pull Request para o main.
+# Um job so, sequencial, para gastar poucos minutos do plano gratuito do GitHub Actions.
+name: CI
+
+on:
+  push:
+    branches: [main, wip/fase-1]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verificar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: crm_test
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 20
+    env:
+      # Mesmos papeis do infra/postgres/init/01-roles.sh; senhas so de teste.
+      DATABASE_URL: postgres://crm_app:crm_app_dev@localhost:5432/crm_test
+      DATABASE_OWNER_URL: postgres://crm_owner:crm_owner_dev@localhost:5432/crm_test
+      TZ: UTC
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          lfs: false
+
+      - uses: pnpm/action-setup@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - name: Criar papeis do banco (crm_owner e crm_app, sujeito a RLS)
+        env:
+          PGHOST: localhost
+          PGPASSWORD: postgres
+          POSTGRES_USER: postgres
+          POSTGRES_DB: crm_test
+          OWNER_DB_PASSWORD: crm_owner_dev
+          APP_DB_PASSWORD: crm_app_dev
+        run: sh infra/postgres/init/01-roles.sh
+
+      - name: Instalar dependencias
+        run: pnpm install --frozen-lockfile
+
+      - name: Compilar pacotes compartilhados
+        run: pnpm --filter "./packages/*" build
+
+      - name: Checagem de tipos
+        run: pnpm -r typecheck
+
+      - name: Testes (API com Postgres e demais pacotes)
+        run: pnpm -r test
+
+      - name: Traducoes do painel (4 idiomas)
+        run: node apps/web/scripts/check-i18n.mjs
+
+      - name: Build do painel
+        env:
+          NEXT_TELEMETRY_DISABLED: "1"
+        run: pnpm --filter @crm/web build

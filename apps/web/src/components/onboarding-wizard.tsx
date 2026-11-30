@@ -426,7 +426,7 @@ function ApiKeyStep({ brandId, hasKey, onCreated }: { brandId: string; hasKey: b
       )}
       {err && <p className="rounded-lg border border-red-500/30 bg-red-500/10 px-3 py-2 text-sm text-red-300">{err}</p>}
       <div className="flex flex-wrap gap-2 text-sm">
-        <a className="btn-ghost" href={`/docs/event-contract.${locale === "es" ? "en" : locale}.md`} target="_blank" rel="noopener noreferrer">
+        <a className="btn-ghost" href={`/docs/event-contract.${locale}.md`} target="_blank" rel="noopener noreferrer">
           <BookOpen size={15} /> {t("apikey.contract")}
         </a>
       </div>
