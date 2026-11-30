@@ -10,6 +10,7 @@ Formato: `- [ ] (gravidade) o que é · onde · por que importa · origem`
 - [ ] (média) Evitar consultas simultâneas do ranking de uma casa grande logo após o cache vencer · `apps/api/src/money/common.ts` · pico de conexões no banco · REVISAO-2026-11-30
 - [ ] (baixa) Confirmar com produto se a fila aceitar ouro/diamante e o alerta exigir o ranking é intencional · `daily-queue.service.ts` × `money.service.ts` · REVISAO-2026-11-30
 - [ ] (decisão) Contraste do laranja da marca (#ff6a00) com texto branco/fundo claro abaixo do WCAG · `site/index.html` · aguarda decisão do Rafael
+- [ ] (média) Validar os fluxos de exceções de pagamento e fechamento de parceiros com operadores · `docs/pesquisa/CONCORRENTES-2026-11.md` · medir tempo de triagem e divergências rastreáveis para confirmar a prioridade de produto · T19
 - [ ] (decisão) `hreflang` com URL absoluta · `site/` · falta o domínio definitivo da página
 
 - [ ] (baixa) Adicionar um marco semântico de conteúdo principal à página de vendas · `site/index.html` e versões geradas · o Lighthouse sinaliza a ausência de um landmark `main` na base e na T7 · T7
