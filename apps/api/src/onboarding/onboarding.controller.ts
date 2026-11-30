@@ -8,10 +8,10 @@ import { CurrentUser, type AuthedRequest } from "../auth/permissions.js";
 import { forbidden, parseBody } from "../common/http.js";
 
 /** Etapas do assistente de primeira configuracao, na ordem em que aparecem no painel. */
-export const ONBOARDING_STEPS = ["language", "company", "brand", "license", "apikey", "connection", "whatsapp", "channels", "team", "done"] as const;
+export const ONBOARDING_STEPS = ["language", "company", "brand", "license", "apikey", "connection", "aiAgents", "whatsapp", "channels", "team", "done"] as const;
 export type OnboardingStep = (typeof ONBOARDING_STEPS)[number];
 /** Etapas que o dono pode pular. */
-export const OPTIONAL_STEPS: OnboardingStep[] = ["license", "whatsapp", "channels", "team"];
+export const OPTIONAL_STEPS: OnboardingStep[] = ["license", "aiAgents", "whatsapp", "channels", "team"];
 type StepState = "done" | "skipped";
 
 interface Stored {

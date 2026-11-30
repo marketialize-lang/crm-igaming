@@ -7,7 +7,7 @@ import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { AlertTriangle, ArrowLeft, ArrowRight, BookOpen, Check, CircleDot, FileKey2, KeyRound, Loader2, Wand2 } from "lucide-react";
 import type { Locale } from "@crm/shared/browser";
 import type { ApiKeyCreated } from "@crm/shared/browser";
-import { ds, onboardingApi, ONBOARDING_FLOW, USE_MOCKS, type OnboardingState, type OnboardingStepId, type OnboardingUpdate } from "@/lib/data";
+import { aiAgentsApi, aiApi, ds, onboardingApi, ONBOARDING_FLOW, USE_MOCKS, type CustomAgent, type OnboardingState, type OnboardingStepId, type OnboardingUpdate } from "@/lib/data";
 import { LOCALE_OPTIONS } from "@/i18n/config";
 import { useApp } from "./providers";
 import { CopyButton, Modal } from "./ui";
@@ -15,7 +15,7 @@ import { dateTime } from "@/lib/format";
 import { cn } from "@/lib/cn";
 
 const STEPS: OnboardingStepId[] = [...ONBOARDING_FLOW, "done"];
-const OPTIONAL = new Set<OnboardingStepId>(["license", "whatsapp", "channels", "team"]);
+const OPTIONAL = new Set<OnboardingStepId>(["license", "aiAgents", "whatsapp", "channels", "team"]);
 const CURRENCIES = ["USD", "BRL", "INR", "PHP", "MXN", "EUR", "USDT", "IDR", "VND", "THB", "MYR", "NGN", "KES", "ARS", "CLP", "COP", "PEN", "BDT", "PKR", "CNY"];
 const COUNTRIES = ["BR", "PH", "IN", "MX", "ID", "VN", "TH", "MY", "CN", "NG", "KE", "AR", "CO", "PE", "CL", "BD", "PK", "US", "PT"];
 const SEEN_KEY = "crm_onboarding_seen";
@@ -56,6 +56,81 @@ export function OnboardingHost({ children }: { children: ReactNode }) {
   );
 }
 
+function AiAgentsStep({ brandId, onDone }: { brandId: string; onDone: () => void }) {
+  const t = useTranslations("onboarding.aiAgents");
+  const qc = useQueryClient();
+  const settings = useQuery({ queryKey: ["ai-settings"], queryFn: aiApi.settings, retry: false });
+  const agents = useQuery({ queryKey: ["ai-agents"], queryFn: aiAgentsApi.list, retry: false, enabled: !!brandId });
+  const [key, setKey] = useState("");
+  const [error, setError] = useState("");
+  const [testResult, setTestResult] = useState<{ text: { ok: boolean }; image: { ok: boolean } } | null>(null);
+  const [busy, setBusy] = useState(false);
+  const [activated, setActivated] = useState(false);
+
+  async function activate() {
+    const current = settings.data;
+    if (!current || !brandId) return;
+    setBusy(true);
+    setError("");
+    try {
+      if (!current.hasKey && !key.trim()) throw new Error(t("keyRequired"));
+      if (key.trim()) {
+        const provider = current.vendorBaseUrl ? "openai_compat" : current.provider;
+        const model = current.provider === provider && current.baseUrl === (current.vendorBaseUrl || current.baseUrl)
+          ? current.model || current.suggestions[provider][0]!
+          : current.suggestions[provider][0]!;
+        await aiApi.putSettings({
+          enabled: true, provider, model,
+          baseUrl: current.vendorBaseUrl || current.baseUrl || current.defaults.baseUrl || null,
+          apiKey: key.trim(), monthlyCapUsd: current.monthlyCapUsd, autonomy: "aprovar", pilotDailyCap: current.pilotDailyCap,
+          priceInPerMtok: current.priceInPerMtok, priceOutPerMtok: current.priceOutPerMtok,
+        });
+        setKey("");
+        await qc.invalidateQueries({ queryKey: ["ai-settings"] });
+      }
+      const result = await aiApi.test();
+      setTestResult(result);
+      if (!result.text.ok) throw new Error(t("textTestFailed"));
+      await aiAgentsApi.factory(brandId);
+      await qc.invalidateQueries({ queryKey: ["ai-agents"] });
+      await agents.refetch();
+      setActivated(true);
+      onDone();
+    } catch (e) {
+      setError(e instanceof Error ? e.message : String(e));
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  const houseAgents = (agents.data ?? []).filter((agent: CustomAgent) => agent.brandIds.includes(brandId));
+  const cfg = settings.data;
+  const outputPrice = cfg?.priceOutPerMtok ?? cfg?.defaults.price.out ?? 0;
+  if (settings.isLoading) return <p className="text-sm text-muted">{t("loading")}</p>;
+  if (settings.error || !cfg) return <p role="alert" className="text-sm text-red-300">{t("settingsUnavailable")} <Link className="underline" href="/settings/ai">{t("openSettings")}</Link></p>;
+
+  return (
+    <div className="space-y-3">
+      <p className="text-sm text-muted">{t("text", { vendor: cfg.vendorBaseUrl ? t("vendorMode") : t("byokMode") })}</p>
+      {!cfg.hasKey && <Field label={t("key")} hint={cfg.vendorBaseUrl ? t("vendorKeyHint") : t("byokKeyHint")}>
+        <input className="input" type="password" autoComplete="new-password" value={key} onChange={(event) => setKey(event.target.value)} />
+      </Field>}
+      {cfg.hasKey && <p className="text-sm">{t("keySaved")}</p>}
+      <button className="btn-primary" disabled={busy || !brandId || !cfg.hasKey && !key.trim()} onClick={() => void activate()}>
+        {busy ? t("working") : t("activate")}
+      </button>
+      {testResult && <p role="status" className="text-sm">{t("textTest")}: {testResult.text.ok ? t("passed") : t("failed")} · {t("imageTest")}: {testResult.image.ok ? t("passed") : t("failed")}{!testResult.image.ok && <span className="text-muted"> · {t("imageOptional")}</span>}</p>}
+      {error && <p role="alert" className="text-sm text-red-300">{error}</p>}
+      {activated && <p className="text-sm text-up">{t("created")}</p>}
+      {houseAgents.length > 0 && <section className="rounded-xl border border-line p-3">
+        <h5 className="mb-2 text-sm font-semibold">{t("dailyEstimate")}</h5>
+        <ul className="space-y-1 text-xs text-muted">{houseAgents.map((agent) => <li key={agent.id} className="flex justify-between gap-3"><span>{agent.name} · {agent.dailyTokens.toLocaleString()}</span><span>{t("costEstimate", { amount: (agent.dailyTokens * outputPrice / 1_000_000).toFixed(4) })}</span></li>)}</ul>
+        <p className="mt-2 text-[11px] text-muted">{t("estimateNote", { price: outputPrice })}</p>
+      </section>}
+    </div>
+  );
+}
+
 /** Faixa no topo enquanto a primeira configuracao nao termina (retoma de onde parou). */
 export function OnboardingBanner() {
   const t = useTranslations("onboarding");
@@ -92,6 +167,7 @@ function Wizard({ onClose }: { onClose: () => void }) {
   const step = STEPS[idx]!;
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState<string | null>(null);
+  const [aiAgentsActivated, setAiAgentsActivated] = useState(false);
 
   async function save(body: OnboardingUpdate) {
     const next = await onboardingApi.put(body);
@@ -142,6 +218,7 @@ function Wizard({ onClose }: { onClose: () => void }) {
         {step === "license" && <LicenseStep />}
         {step === "apikey" && <ApiKeyStep brandId={brandId || brands[0]?.id || ""} hasKey={state.facts.apiKeys > 0} onCreated={() => qc.invalidateQueries({ queryKey: ["onboarding"] })} />}
         {step === "connection" && <ConnectionStep state={state} />}
+        {step === "aiAgents" && <AiAgentsStep brandId={brandId || brands[0]?.id || ""} onDone={() => setAiAgentsActivated(true)} />}
         {step === "whatsapp" && <OptionalStep text={t("whatsapp.text")} href="/whatsapp" onClose={onClose} />}
         {step === "channels" && <OptionalStep text={t("channels.text")} href="/channels" onClose={onClose} />}
         {step === "team" && <OptionalStep text={t("team.text")} href="/users" onClose={onClose} />}
@@ -179,6 +256,7 @@ function Wizard({ onClose }: { onClose: () => void }) {
               <button className="btn-ghost" onClick={() => go(idx + 1)}>{t("skipWait")}</button>
             )
           )}
+          {step === "aiAgents" && aiAgentsActivated && <button className="btn-primary" disabled={busy} onClick={() => finishStep("done")}>{t("next")} <ArrowRight size={15} /></button>}
           {(step === "whatsapp" || step === "channels" || step === "team") && (
             <button className="btn-primary" disabled={busy} onClick={() => finishStep("done")}>{t("alreadyDone")} <ArrowRight size={15} /></button>
           )}
