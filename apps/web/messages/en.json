@@ -3067,6 +3067,9 @@
       "saved": "Saved ✓",
       "test": "Test connection",
       "testOk": "Connection OK.",
+      "testText": "Text",
+      "testImage": "Image",
+      "testFailed": "Failed",
       "noKeyHelp": "No key of your own? Talk to support to buy AI credits.",
       "usage": "Usage this month",
       "ofCap": "of {cap}",
@@ -3081,7 +3084,9 @@
         "pergunte_aos_dados": "Ask your data",
         "redator": "Writer",
         "tradutor": "Translator",
-        "teste": "Test"
+        "teste": "Test",
+        "teste_texto": "Text test",
+        "teste_imagem": "Image test"
       }
     },
     "supervisor": {

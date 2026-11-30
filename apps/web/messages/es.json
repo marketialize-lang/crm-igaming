@@ -3067,6 +3067,9 @@
       "saved": "Guardado ✓",
       "test": "Probar conexión",
       "testOk": "Conexión OK.",
+      "testText": "Texto",
+      "testImage": "Imagen",
+      "testFailed": "Falló",
       "noKeyHelp": "¿Sin clave propia? Hable con soporte para comprar créditos de IA.",
       "usage": "Uso este mes",
       "ofCap": "de {cap}",
@@ -3081,7 +3084,9 @@
         "pergunte_aos_dados": "Pregunte a los datos",
         "redator": "Redactor",
         "tradutor": "Traductor",
-        "teste": "Prueba"
+        "teste": "Prueba",
+        "teste_texto": "Prueba de texto",
+        "teste_imagem": "Prueba de imagen"
       }
     },
     "supervisor": {
