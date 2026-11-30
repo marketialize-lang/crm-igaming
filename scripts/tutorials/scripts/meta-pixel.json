@@ -5,6 +5,27 @@
    "kind": "title"
   },
   {
+   "kind": "why",
+   "text": {
+    "pt-BR": "O Pixel da Meta envia cadastros e depósitos do servidor para a Conversions API, para que os anúncios otimizem por quem deposita de verdade, mesmo com bloqueadores de rastreamento.",
+    "en": "The Meta Pixel sends registrations and deposits from the server to the Conversions API, so ads optimize for players who really deposit, even with tracking blockers.",
+    "zh-CN": "Meta 像素把注册和充值从服务器发送到转化 API,让广告针对真正充值的会员优化,即使遇到屏蔽追踪的工具也不受影响。",
+    "es": "El Pixel de Meta envía registros y depósitos del servidor a la Conversions API, para que los anuncios optimicen por quienes depositan de verdad, incluso con bloqueadores de rastreo."
+   },
+   "where": {
+    "pt-BR": "Configurações > Pixel da Meta.",
+    "en": "Settings > Meta Pixel.",
+    "zh-CN": "设置 > Meta像素。",
+    "es": "Configuración > Pixel de Meta."
+   },
+   "narration": {
+    "pt-BR": "O Pixel da Meta envia cadastros e depósitos do servidor para a Conversions API, para que os anúncios otimizem por quem deposita de verdade, mesmo com bloqueadores de rastreamento.",
+    "en": "The Meta Pixel sends registrations and deposits from the server to the Conversions API, so ads optimize for players who really deposit, even with tracking blockers.",
+    "zh-CN": "Meta 像素把注册和充值从服务器发送到转化 API,让广告针对真正充值的会员优化,即使遇到屏蔽追踪的工具也不受影响。",
+    "es": "El Pixel de Meta envía registros y depósitos del servidor a la Conversions API, para que los anuncios optimicen por quienes depositan de verdad, incluso con bloqueadores de rastreo."
+   }
+  },
+  {
    "kind": "screen",
    "route": "/settings?tab=pixel",
    "actions": [
@@ -98,6 +119,91 @@
     "en": "With deposits reaching Meta, the algorithm learns who is worth it. Combine that with campaigns and watch the cost per depositor.",
     "zh-CN": "充值数据传到 Meta 后,算法会学会哪些人更有价值。再配合营销活动,观察每位充值会员的获取成本。",
     "es": "Con los depósitos llegando a Meta, el algoritmo aprende quién vale la pena. Combine esto con campañas y siga el costo por depositante."
+   }
+  },
+  {
+   "kind": "code",
+   "_ex": 1,
+   "caption": {
+    "pt-BR": "O caminho de um depósito até a Meta",
+    "en": "How a deposit reaches Meta",
+    "zh-CN": "一笔充值如何到达 Meta",
+    "es": "El camino de un depósito hasta Meta"
+   },
+   "code": {
+    "pt-BR": [
+     "plataforma  →  evento de depósito  →  seu servidor CAIYUAN",
+     "CAIYUAN     →  Conversions API (servidor → Meta)",
+     "dados       e-mail e telefone com hash · fbp · fbc · valor e moeda",
+     "event_id    o mesmo do evento: a Meta não conta duas vezes",
+     "# menores, autoexcluídos e histórico antigo: não são enviados"
+    ],
+    "en": [
+     "platform  →  deposit event  →  your CAIYUAN server",
+     "CAIYUAN   →  Conversions API (server → Meta)",
+     "data      hashed email and phone · fbp · fbc · amount and currency",
+     "event_id  same as the event: Meta never counts twice",
+     "# minors, self-excluded and old history: never sent"
+    ],
+    "zh-CN": [
+     "平台 → 充值事件 → 你的 CAIYUAN 服务器",
+     "CAIYUAN → Conversions API(服务器 → Meta)",
+     "数据   哈希后的邮箱和手机 · fbp · fbc · 金额和货币",
+     "event_id 与事件相同:Meta 不会重复计算",
+     "# 未成年人、自我排除和旧历史:不发送"
+    ],
+    "es": [
+     "plataforma  →  evento de depósito  →  su servidor CAIYUAN",
+     "CAIYUAN     →  Conversions API (servidor → Meta)",
+     "datos       correo y teléfono con hash · fbp · fbc · monto y moneda",
+     "event_id    el mismo del evento: Meta no cuenta dos veces",
+     "# menores, autoexcluidos e historial antiguo: no se envían"
+    ]
+   },
+   "narration": {
+    "pt-BR": "Veja o caminho de um depósito. A plataforma manda o evento para o seu servidor. O CAIYUAN repassa para a Conversions API da Meta, de servidor para servidor, com o valor e a moeda. E-mail e telefone vão com hash, nunca em texto aberto, junto com os identificadores do clique no anúncio. O mesmo identificador do evento evita que a Meta conte duas vezes. Menores de idade, autoexcluídos e eventos antigos nunca são enviados.",
+    "en": "Follow a deposit. The platform sends the event to your server. CAIYUAN passes it to Meta’s Conversions API, server to server, with the amount and currency. Email and phone go hashed, never in plain text, along with the ad-click identifiers. The same event identifier stops Meta from counting it twice. Minors, self-excluded players and old events are never sent.",
+    "zh-CN": "看一笔充值的路径。平台把事件发到你的服务器。CAIYUAN 再通过服务器对服务器的方式,把它转给 Meta 的 Conversions API,带上金额和货币。邮箱和手机号经过哈希处理,绝不明文发送,同时附上广告点击的标识。相同的事件标识能避免 Meta 重复计算。未成年人、自我排除的会员和历史旧事件永远不会被发送。",
+    "es": "Siga el camino de un depósito. La plataforma envía el evento a su servidor. CAIYUAN lo pasa a la Conversions API de Meta, de servidor a servidor, con el monto y la moneda. Correo y teléfono van con hash, nunca en texto abierto, junto con los identificadores del clic en el anuncio. El mismo identificador del evento evita que Meta cuente dos veces. Menores, autoexcluidos y eventos antiguos nunca se envían."
+   }
+  },
+  {
+   "kind": "steps",
+   "bullets": {
+    "pt-BR": [
+     "No Gerenciador de Eventos da Meta, copie o ID do conjunto de dados (pixel) e gere o token de acesso da Conversions API.",
+     "Em Configurações > Pixel da Meta, cole os dois e salve.",
+     "Escolha quais eventos enviar (cadastro, primeiro depósito, depósito).",
+     "Ligue o Modo teste, informe o test_event_code da Meta e use \"Testar cadastro\" e \"Testar depósito\"; confira que os eventos aparecem lá.",
+     "Desligue o modo de teste e acompanhe a qualidade da correspondência."
+    ],
+    "en": [
+     "In Meta Events Manager, copy the dataset (pixel) ID and generate the Conversions API access token.",
+     "In Settings > Meta Pixel, paste both and save.",
+     "Choose which events to send (registration, first deposit, deposit).",
+     "Turn on Test mode, enter Meta's test_event_code and use \"Test sign-up\" and \"Test deposit\"; confirm the events show up there.",
+     "Turn test mode off and watch the match quality."
+    ],
+    "zh-CN": [
+     "在 Meta 事件管理工具中,复制数据集(像素)ID,并生成转化 API 访问令牌。",
+     "在 设置 > Meta像素 中粘贴两项并保存。",
+     "选择要发送的事件(注册、首充、充值)。",
+     "开启测试模式,填写 Meta 的 test_event_code,使用「测试注册」和「测试充值」,并确认事件已显示在 Meta 中。",
+     "关闭测试模式,并关注匹配质量。"
+    ],
+    "es": [
+     "En el Administrador de eventos de Meta, copie el ID del conjunto de datos (pixel) y genere el token de acceso de la Conversions API.",
+     "En Configuración > Pixel de Meta, pegue ambos y guarde.",
+     "Elija qué eventos enviar (registro, primer depósito, depósito).",
+     "Active el Modo de prueba, indique el test_event_code de Meta y use \"Probar registro\" y \"Probar depósito\"; verifique que los eventos aparezcan allí.",
+     "Desactive el modo de prueba y siga la calidad de la coincidencia."
+    ]
+   },
+   "narration": {
+    "pt-BR": "Para fixar, o passo a passo completo. No Gerenciador de Eventos da Meta, copie o ID do conjunto de dados (pixel) e gere o token de acesso da Conversions API. Em Configurações, Pixel da Meta, cole os dois e salve. Escolha quais eventos enviar (cadastro, primeiro depósito, depósito). Ligue o Modo teste, informe o test_event_code da Meta e use \"Testar cadastro\" e \"Testar depósito\"; confira que os eventos aparecem lá. Desligue o modo de teste e acompanhe a qualidade da correspondência.",
+    "en": "To lock it in, here is the full step by step. In Meta Events Manager, copy the dataset (pixel) ID and generate the Conversions API access token. In Settings, Meta Pixel, paste both and save. Choose which events to send (registration, first deposit, deposit). Turn on Test mode, enter Meta's test_event_code and use \"Test sign-up\" and \"Test deposit\"; confirm the events show up there. Turn test mode off and watch the match quality.",
+    "zh-CN": "最后把完整步骤再过一遍。在 Meta 事件管理工具中,复制数据集(像素)ID,并生成转化 API 访问令牌。在 设置, Meta像素 中粘贴两项并保存。选择要发送的事件(注册、首充、充值)。开启测试模式,填写 Meta 的 test_event_code,使用「测试注册」和「测试充值」,并确认事件已显示在 Meta 中。关闭测试模式,并关注匹配质量。",
+    "es": "Para fijarlo, el paso a paso completo. En el Administrador de eventos de Meta, copie el ID del conjunto de datos (pixel) y genere el token de acceso de la Conversions API. En Configuración, Pixel de Meta, pegue ambos y guarde. Elija qué eventos enviar (registro, primer depósito, depósito). Active el Modo de prueba, indique el test_event_code de Meta y use \"Probar registro\" y \"Probar depósito\"; verifique que los eventos aparezcan allí. Desactive el modo de prueba y siga la calidad de la coincidencia."
    }
   },
   {

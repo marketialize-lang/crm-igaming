@@ -1907,4 +1907,56 @@ export const GUIDES: Record<string, Record<GuideLocale, Guide>> = {
       tips: ["El 提成 viene desactivado: quien tiene empleado vinculado ya lo recibe por la nómina.", "El resultado de juego y los mensajes prepagados cuentan en el estado de resultados, pero no en la caja.", "Sin tipo de cambio registrado la moneda se rechaza: regístrela en Cambio."],
     },
   },
+  "installation": {
+    "pt-BR": {
+      why: "O CAIYUAN roda no seu servidor: os dados dos jogadores ficam com você. A instalação leva cerca de 30 minutos e não exige programador.",
+      how: "No terminal do servidor: Docker, copiar o sistema e rodar infra/install.sh. Depois, o assistente de primeira configuração no painel.",
+      steps: ["Separe um servidor Linux (Ubuntu 22.04/24.04, 2 vCPU, 4 GB, 40 GB), uma conta grátis na Cloudflare e acesso SSH.", "Instale o Docker: curl -fsSL https://get.docker.com | sh e sudo usermod -aG docker $USER (saia e entre de novo).", "Copie o sistema: git clone <seu-repositório> crm e cd crm.", "Crie o túnel na Cloudflare (Zero Trust > Networks > Tunnels), copie só o token e aponte o Public Hostname para proxy:80.", "Rode ./infra/install.sh --tunnel <TOKEN> --host crm.suacasa.com e anote o endereço e o administrador.", "Entre no painel, troque a senha e siga o assistente: idioma, empresa, primeira casa, licença e chave de API."],
+      tips: ["Guarde uma cópia do .env e as chaves do backup fora do servidor.", "Ligue o backup automático no Cloudflare R2 e teste a restauração uma vez por mês.", "Para atualizar use ./infra/update.sh: ele faz backup e volta sozinho se algo falhar."],
+    },
+    en: {
+      why: "CAIYUAN runs on your server: player data stays with you. Installing takes about 30 minutes and needs no programmer.",
+      how: "In the server terminal: Docker, copy the system and run infra/install.sh. Then the first-setup assistant in the panel.",
+      steps: ["Get a Linux server (Ubuntu 22.04/24.04, 2 vCPU, 4 GB, 40 GB), a free Cloudflare account and SSH access.", "Install Docker: curl -fsSL https://get.docker.com | sh and sudo usermod -aG docker $USER (log out and back in).", "Copy the system: git clone <your-repository> crm and cd crm.", "Create the tunnel in Cloudflare (Zero Trust > Networks > Tunnels), copy only the token and point the Public Hostname to proxy:80.", "Run ./infra/install.sh --tunnel <TOKEN> --host crm.yourhouse.com and note the address and admin user.", "Sign in, change the password and follow the assistant: language, company, first house, license and API key."],
+      tips: ["Keep a copy of .env and the backup keys off the server.", "Turn on automatic backup to Cloudflare R2 and test a restore once a month.", "To update, use ./infra/update.sh: it backs up and rolls back by itself if anything fails."],
+    },
+    "zh-CN": {
+      why: "CAIYUAN 运行在你自己的服务器上,会员数据由你掌控。安装大约 30 分钟,不需要程序员。",
+      how: "在服务器终端:安装 Docker、复制系统、运行 infra/install.sh。然后在面板里完成首次配置向导。",
+      steps: ["准备一台 Linux 服务器(Ubuntu 22.04/24.04,2 vCPU,4 GB,40 GB)、一个免费 Cloudflare 账号和 SSH 访问。", "安装 Docker:curl -fsSL https://get.docker.com | sh,再运行 sudo usermod -aG docker $USER(退出后重新登录)。", "复制系统:git clone <你的仓库> crm,然后 cd crm。", "在 Cloudflare 创建隧道(Zero Trust > Networks > Tunnels),只复制 token,把 Public Hostname 指向 proxy:80。", "运行 ./infra/install.sh --tunnel <TOKEN> --host crm.你的域名,记下面板地址和管理员账号。", "登录面板,修改密码,按向导完成:语言、公司、第一个站点、授权和 API 密钥。"],
+      tips: ["把 .env 和备份密钥复制一份,保存在服务器以外。", "打开 Cloudflare R2 自动备份,每月测试一次恢复。", "升级用 ./infra/update.sh:会先备份,出错自动回滚。"],
+    },
+    es: {
+      why: "CAIYUAN corre en su servidor: los datos de los jugadores quedan con usted. La instalación toma unos 30 minutos y no requiere programador.",
+      how: "En el terminal del servidor: Docker, copiar el sistema y ejecutar infra/install.sh. Después, el asistente de primera configuración en el panel.",
+      steps: ["Tenga un servidor Linux (Ubuntu 22.04/24.04, 2 vCPU, 4 GB, 40 GB), una cuenta gratis en Cloudflare y acceso SSH.", "Instale Docker: curl -fsSL https://get.docker.com | sh y sudo usermod -aG docker $USER (salga y vuelva a entrar).", "Copie el sistema: git clone <su-repositorio> crm y cd crm.", "Cree el túnel en Cloudflare (Zero Trust > Networks > Tunnels), copie solo el token y apunte el Public Hostname a proxy:80.", "Ejecute ./infra/install.sh --tunnel <TOKEN> --host crm.sucasa.com y anote la dirección y el administrador.", "Entre al panel, cambie la contraseña y siga el asistente: idioma, empresa, primera casa, licencia y clave de API."],
+      tips: ["Guarde una copia del .env y las claves del respaldo fuera del servidor.", "Active el respaldo automático en Cloudflare R2 y pruebe la restauración una vez al mes.", "Para actualizar use ./infra/update.sh: hace respaldo y vuelve solo si algo falla."],
+    },
+  },
+  "event-integration": {
+    "pt-BR": {
+      why: "Os eventos são o combustível do CRM: sem cadastro e depósito chegando, nada se move. Este guia é para o programador da plataforma.",
+      how: "POST assinado para https://<seu-crm>/api/v1/events com X-Brand-Key, X-Timestamp e X-Signature. Contrato completo e exemplos em Go, Java, Node, PHP e Python.",
+      steps: ["Gere a chave em Integrações > Nova chave e guarde o segredo no cofre do servidor da plataforma.", "Assine com HMAC-SHA256: sha256= + hex(HMAC(segredo, timestamp + \".\" + corpo exato)).", "Mande cadastro e depósito com event_id único, type, occurred_at com fuso e player_id.", "Envie valores como texto decimal (\"200.00\") e o consentimento de mensagens no cadastro.", "Teste pelo botão de evento de teste e acompanhe o registro de eventos ao vivo.", "Depois ligue os recomendados: depósito iniciado, saques, resumo de apostas, bônus e autoexclusão."],
+      tips: ["Reenvie só em 5xx, 429 (respeite Retry-After) ou falha de rede; 400/401/403 se corrigem, não se reenviam.", "Relógio fora por mais de 5 minutos recusa a requisição: use NTP.", "Para volume alto, use lotes de até 500 eventos."],
+    },
+    en: {
+      why: "Events are the CRM's fuel: without sign-ups and deposits arriving, nothing moves. This guide is for the platform developer.",
+      how: "Signed POST to https://<your-crm>/api/v1/events with X-Brand-Key, X-Timestamp and X-Signature. Full contract and examples in Go, Java, Node, PHP and Python.",
+      steps: ["Generate the key under Integrations > New key and keep the secret in the platform server's vault.", "Sign with HMAC-SHA256: sha256= + hex(HMAC(secret, timestamp + \".\" + exact body)).", "Send sign-up and deposit with a unique event_id, type, occurred_at with time zone and player_id.", "Send amounts as decimal strings (\"200.00\") and messaging consent on sign-up.", "Test with the test-event button and watch the live event log.", "Then add the recommended ones: deposit started, withdrawals, bet summary, bonuses and self-exclusion."],
+      tips: ["Retry only on 5xx, 429 (respect Retry-After) or network failure; 400/401/403 must be fixed, not retried.", "A clock off by more than 5 minutes gets the request refused: use NTP.", "For high volume, send batches of up to 500 events."],
+    },
+    "zh-CN": {
+      why: "事件是 CRM 的燃料:注册和充值事件没进来,一切都不会动。本指南给平台开发人员。",
+      how: "向 https://<你的CRM>/api/v1/events 发送带签名的 POST,请求头 X-Brand-Key、X-Timestamp、X-Signature。完整协议附 Go、Java、Node、PHP、Python 示例。",
+      steps: ["在 集成 > 新建密钥 生成凭证,把密钥保存在平台服务器的密钥库里。", "用 HMAC-SHA256 签名:sha256= + hex(HMAC(密钥, 时间戳 + \".\" + 原样请求体))。", "发送注册和充值事件,带唯一的 event_id、type、带时区的 occurred_at 和 player_id。", "金额用十进制字符串(\"200.00\"),注册时带上消息授权 consent。", "用测试事件按钮测试,并在事件日志里实时查看。", "之后接入推荐事件:充值发起、提现、投注汇总、彩金和自我排除。"],
+      tips: ["只在 5xx、429(遵守 Retry-After)或网络故障时重发;400/401/403 要修正,不要重发。", "时间偏差超过 5 分钟会被拒绝:请用 NTP 同步。", "流量大时批量发送,每批最多 500 个事件。"],
+    },
+    es: {
+      why: "Los eventos son el combustible del CRM: sin registro y depósito llegando, nada se mueve. Esta guía es para el programador de la plataforma.",
+      how: "POST firmado a https://<su-crm>/api/v1/events con X-Brand-Key, X-Timestamp y X-Signature. Contrato completo y ejemplos en Go, Java, Node, PHP y Python.",
+      steps: ["Genere la clave en Integraciones > Nueva clave y guarde el secreto en el gestor del servidor de la plataforma.", "Firme con HMAC-SHA256: sha256= + hex(HMAC(secreto, timestamp + \".\" + cuerpo exacto)).", "Envíe registro y depósito con event_id único, type, occurred_at con huso horario y player_id.", "Envíe los montos como texto decimal (\"200.00\") y el consentimiento de mensajes en el registro.", "Pruebe con el botón de evento de prueba y siga el registro de eventos en vivo.", "Después conecte los recomendados: depósito iniciado, retiros, resumen de apuestas, bonos y autoexclusión."],
+      tips: ["Reenvíe solo con 5xx, 429 (respete Retry-After) o falla de red; 400/401/403 se corrigen, no se reenvían.", "Un reloj desfasado más de 5 minutos hace rechazar la solicitud: use NTP.", "Para volumen alto, envíe lotes de hasta 500 eventos."],
+    },
+  },
 };

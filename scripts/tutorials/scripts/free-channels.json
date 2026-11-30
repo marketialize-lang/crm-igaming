@@ -5,6 +5,27 @@
    "kind": "title"
   },
   {
+   "kind": "why",
+   "text": {
+    "pt-BR": "E-mail, notificação no navegador e pop-up no site não têm custo por mensagem. Servem para o que não precisa de WhatsApp e como alternativa quando uma janela paga não vale a pena.",
+    "en": "Email, browser notifications and the on-site pop-up have no per-message cost. Use them for what does not need WhatsApp and as an alternative when a paid window is not worth it.",
+    "zh-CN": "邮件、浏览器通知和站内弹窗没有单条消息费用。适合不需要 WhatsApp 的场景,也可在付费窗口不划算时作为替代。",
+    "es": "El correo, la notificación en el navegador y el pop-up en el sitio no tienen costo por mensaje. Sirven para lo que no necesita WhatsApp y como alternativa cuando una ventana pagada no vale la pena."
+   },
+   "where": {
+    "pt-BR": "Menu Canais. Escolha a casa e configure cada canal.",
+    "en": "Channels menu. Pick the brand and set up each channel.",
+    "zh-CN": "菜单「渠道」。选择站点并配置各渠道。",
+    "es": "Menú Canales. Elija la casa y configure cada canal."
+   },
+   "narration": {
+    "pt-BR": "E-mail, notificação no navegador e pop-up no site não têm custo por mensagem. Servem para o que não precisa de WhatsApp e como alternativa quando uma janela paga não vale a pena.",
+    "en": "Email, browser notifications and the on-site pop-up have no per-message cost. Use them for what does not need WhatsApp and as an alternative when a paid window is not worth it.",
+    "zh-CN": "邮件、浏览器通知和站内弹窗没有单条消息费用。适合不需要 WhatsApp 的场景,也可在付费窗口不划算时作为替代。",
+    "es": "El correo, la notificación en el navegador y el pop-up en el sitio no tienen costo por mensaje. Sirven para lo que no necesita WhatsApp y como alternativa cuando una ventana pagada no vale la pena."
+   }
+  },
+  {
    "kind": "screen",
    "route": "/channels",
    "actions": [
@@ -125,6 +146,45 @@
     "en": "In flows and campaigns, choose the channel order. Tick free only to never spend on WhatsApp.",
     "zh-CN": "在自动化流程和营销活动里选择渠道顺序。勾选「仅免费」,就不会在 WhatsApp 上花钱。",
     "es": "En los flujos y campañas, elija el orden de los canales. Marque solo gratis para nunca gastar en WhatsApp."
+   }
+  },
+  {
+   "kind": "steps",
+   "bullets": {
+    "pt-BR": [
+     "E-mail: use o SMTP da instalação ou informe o SMTP próprio da casa, preencha remetente e salve. Envie um teste.",
+     "Notificação: ligue o canal; o sistema gera as chaves VAPID da instalação. O jogador precisa aceitar a notificação no site.",
+     "Pop-up: ligue o canal e defina por quantas horas a mensagem fica disponível.",
+     "SDK do site (pop-up e notificação): siga as instruções do SDK em Canais (e apps/site-sdk/README.md) e peça ao programador para colocá-lo nas páginas da casa.",
+     "Nas réguas e campanhas, escolha a ordem dos canais; marque \"somente grátis\" para nunca gastar com WhatsApp."
+    ],
+    "en": [
+     "Email: use the installation's SMTP or the brand's own SMTP, fill in the sender and save. Send a test.",
+     "Push: turn the channel on; the system generates the installation's VAPID keys. The player must accept notifications on the site.",
+     "Pop-up: turn the channel on and set for how many hours the message stays available.",
+     "Site SDK (pop-up and push): follow the SDK instructions in Channels (and apps/site-sdk/README.md) and ask your developer to add it to the brand's pages.",
+     "In flows and campaigns, choose the channel order; tick \"free only\" to never spend on WhatsApp."
+    ],
+    "zh-CN": [
+     "邮件:使用系统 SMTP 或站点自己的 SMTP,填写发件人并保存,然后发送测试邮件。",
+     "通知:开启渠道,系统会生成本安装的 VAPID 密钥。会员需要在站点上允许通知。",
+     "弹窗:开启渠道,并设置消息保留的小时数。",
+     "站点 SDK(弹窗与通知):按「渠道」页面(及 apps/site-sdk/README.md)中的说明操作,请开发人员加到站点页面中。",
+     "在自动化流程和营销活动中选择渠道顺序;勾选「仅免费」可确保不使用 WhatsApp 产生费用。"
+    ],
+    "es": [
+     "Correo: use el SMTP de la instalación o indique el SMTP propio de la casa, complete el remitente y guarde. Envíe una prueba.",
+     "Notificación: active el canal; el sistema genera las claves VAPID de la instalación. El jugador debe aceptar la notificación en el sitio.",
+     "Pop-up: active el canal y defina por cuántas horas el mensaje queda disponible.",
+     "SDK del sitio (pop-up y notificación): siga las instrucciones del SDK en Canales (y apps/site-sdk/README.md) y pida al programador que lo coloque en las páginas de la casa.",
+     "En los flujos y campañas, elija el orden de los canales; marque \"solo gratis\" para nunca gastar en WhatsApp."
+    ]
+   },
+   "narration": {
+    "pt-BR": "Para fixar, o passo a passo completo. E-mail: use o SMTP da instalação ou informe o SMTP próprio da casa, preencha remetente e salve. Envie um teste. Notificação: ligue o canal; o sistema gera as chaves VAPID da instalação. O jogador precisa aceitar a notificação no site. Pop-up: ligue o canal e defina por quantas horas a mensagem fica disponível. SDK do site (pop-up e notificação): siga as instruções do SDK em Canais (e apps/site-sdk/README.md) e peça ao programador para colocá-lo nas páginas da casa. Nas réguas e campanhas, escolha a ordem dos canais; marque \"somente grátis\" para nunca gastar com WhatsApp.",
+    "en": "To lock it in, here is the full step by step. Email: use the installation's SMTP or the brand's own SMTP, fill in the sender and save. Send a test. Push: turn the channel on; the system generates the installation's VAPID keys. The player must accept notifications on the site. Pop-up: turn the channel on and set for how many hours the message stays available. Site SDK (pop-up and push): follow the SDK instructions in Channels (and apps/site-sdk/README.md) and ask your developer to add it to the brand's pages. In flows and campaigns, choose the channel order; tick \"free only\" to never spend on WhatsApp.",
+    "zh-CN": "最后把完整步骤再过一遍。邮件:使用系统 SMTP 或站点自己的 SMTP,填写发件人并保存,然后发送测试邮件。通知:开启渠道,系统会生成本安装的 VAPID 密钥。会员需要在站点上允许通知。弹窗:开启渠道,并设置消息保留的小时数。站点 SDK(弹窗与通知):按「渠道」页面(及 apps/site-sdk/README.md)中的说明操作,请开发人员加到站点页面中。在自动化流程和营销活动中选择渠道顺序;勾选「仅免费」可确保不使用 WhatsApp 产生费用。",
+    "es": "Para fijarlo, el paso a paso completo. Correo: use el SMTP de la instalación o indique el SMTP propio de la casa, complete el remitente y guarde. Envíe una prueba. Notificación: active el canal; el sistema genera las claves VAPID de la instalación. El jugador debe aceptar la notificación en el sitio. Pop-up: active el canal y defina por cuántas horas el mensaje queda disponible. SDK del sitio (pop-up y notificación): siga las instrucciones del SDK en Canales (y apps/site-sdk/README.md) y pida al programador que lo coloque en las páginas de la casa. En los flujos y campañas, elija el orden de los canales; marque \"solo gratis\" para nunca gastar en WhatsApp."
    }
   },
   {

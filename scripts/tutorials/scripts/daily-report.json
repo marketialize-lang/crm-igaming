@@ -5,6 +5,27 @@
    "kind": "title"
   },
   {
+   "kind": "why",
+   "text": {
+    "pt-BR": "O relatório diário resume ontem em poucos números, com a variação sobre o dia anterior e um texto pronto para colar no grupo da diretoria. Quem não abre o painel todo dia ainda fica por dentro.",
+    "en": "The daily report sums up yesterday in a few numbers, with the change against the day before and a ready text to paste in the management group. Even people who do not open the panel daily stay informed.",
+    "zh-CN": "日报用几个数字概括昨天,附带与前一天的变化,以及可直接粘贴到管理层群组的文字。即使不是每天打开面板的人也能随时掌握情况。",
+    "es": "El informe diario resume ayer en pocos números, con la variación sobre el día anterior y un texto listo para pegar en el grupo de la dirección. Quien no abre el panel todos los días igual se mantiene al tanto."
+   },
+   "where": {
+    "pt-BR": "Menu Relatório diário.",
+    "en": "Daily report menu.",
+    "zh-CN": "菜单「日报」。",
+    "es": "Menú Informe diario."
+   },
+   "narration": {
+    "pt-BR": "O relatório diário resume ontem em poucos números, com a variação sobre o dia anterior e um texto pronto para colar no grupo da diretoria. Quem não abre o painel todo dia ainda fica por dentro.",
+    "en": "The daily report sums up yesterday in a few numbers, with the change against the day before and a ready text to paste in the management group. Even people who do not open the panel daily stay informed.",
+    "zh-CN": "日报用几个数字概括昨天,附带与前一天的变化,以及可直接粘贴到管理层群组的文字。即使不是每天打开面板的人也能随时掌握情况。",
+    "es": "El informe diario resume ayer en pocos números, con la variación sobre el día anterior y un texto listo para pegar en el grupo de la dirección. Quien no abre el panel todos los días igual se mantiene al tanto."
+   }
+  },
+  {
    "kind": "screen",
    "route": "/reports",
    "actions": [

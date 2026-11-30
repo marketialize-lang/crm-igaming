@@ -5,6 +5,27 @@
    "kind": "title"
   },
   {
+   "kind": "why",
+   "text": {
+    "pt-BR": "Você acompanha o negócio e age mesmo longe do computador: o 日报, os alertas e as melhores ações da fila chegam no seu Telegram ou WhatsApp.",
+    "en": "Keep an eye on the business and act even away from the computer: the daily report, alerts and the best queue actions arrive on your Telegram or WhatsApp.",
+    "zh-CN": "即使不在电脑前也能掌握业务并采取行动:日报、警报和队列中最好的操作会发到您的 Telegram 或 WhatsApp。",
+    "es": "Usted sigue el negocio y actúa incluso lejos de la computadora: el 日报, las alertas y las mejores acciones de la cola llegan a su Telegram o WhatsApp."
+   },
+   "where": {
+    "pt-BR": "O dono configura o canal (bot do Telegram ou número da BM), cada gestor vincula o próprio celular com um código de 6 dígitos e escolhe horário, idioma e alertas.",
+    "en": "The owner sets up the channel (Telegram bot or BM number); each manager links their own phone with a 6-digit code and picks time, language and alerts.",
+    "zh-CN": "老板配置渠道(Telegram 机器人或 BM 号码),每位主管用 6 位代码绑定自己的手机,并选择时间、语言和警报。",
+    "es": "El dueño configura el canal (bot de Telegram o número de la BM), cada gestor vincula su propio celular con un código de 6 dígitos y elige horario, idioma y alertas."
+   },
+   "narration": {
+    "pt-BR": "Você acompanha o negócio e age mesmo longe do computador: o 日报, os alertas e as melhores ações da fila chegam no seu Telegram ou WhatsApp.",
+    "en": "Keep an eye on the business and act even away from the computer: the daily report, alerts and the best queue actions arrive on your Telegram or WhatsApp.",
+    "zh-CN": "即使不在电脑前也能掌握业务并采取行动:日报、警报和队列中最好的操作会发到您的 Telegram 或 WhatsApp。",
+    "es": "Usted sigue el negocio y actúa incluso lejos de la computadora: el 日报, las alertas y las mejores acciones de la cola llegan a su Telegram o WhatsApp."
+   }
+  },
+  {
    "kind": "screen",
    "route": "/settings/pocket",
    "actions": [
@@ -82,6 +103,45 @@
     "en": "Optional: turn on a voice service to get audio replies. In the chat, send today, alerts or queue to check in.",
     "zh-CN": "可选:开启语音服务以接收语音回复。在聊天中发送「今天」「警报」或「队列」即可查询。",
     "es": "Opcional: active un servicio de voz para recibir respuestas en audio. En el chat, envíe hoy, alertas o cola para consultar."
+   }
+  },
+  {
+   "kind": "steps",
+   "bullets": {
+    "pt-BR": [
+     "Em Configurações > Chefe no bolso, cole o token do bot do Telegram (ou os dados da BM do WhatsApp) e salve.",
+     "Clique em Vincular, e envie o código de 6 dígitos ao bot/número.",
+     "Escolha o horário do 日报, o idioma e quais alertas quer receber.",
+     "Envie hoje, ontem, alertas, fila ou saque. Em fila, cada ação executável vem com um código: aprovar CODIGO ou recusar CODIGO.",
+     "Opcional: configure um serviço de voz (ex.: Kokoro local) para receber respostas em áudio."
+    ],
+    "en": [
+     "Under Settings > Pocket boss, paste the Telegram bot token (or the WhatsApp BM details) and save.",
+     "Click Link, then send the 6-digit code to the bot/number.",
+     "Pick the report time, language and which alerts you want.",
+     "Send today, yesterday, alerts, queue or withdrawals. With queue, each executable action carries a code: approve CODE or reject CODE.",
+     "Optional: set up a voice service (e.g. local Kokoro) to get audio replies."
+    ],
+    "zh-CN": [
+     "在 设置 > 口袋老板 粘贴 Telegram 机器人令牌(或 WhatsApp BM 信息)并保存。",
+     "点击「绑定」,把 6 位代码发给机器人/号码。",
+     "选择日报时间、语言和要接收的警报。",
+     "发送 今天、昨天、警报、队列 或 提款。发送队列后,每个可执行操作带一个代码:批准 代码 或 拒绝 代码。",
+     "可选:配置语音服务(如本地 Kokoro)以接收语音回复。"
+    ],
+    "es": [
+     "En Configuración > Jefe en el bolsillo, pegue el token del bot de Telegram (o los datos de la BM de WhatsApp) y guarde.",
+     "Haga clic en Vincular y envíe el código de 6 dígitos al bot/número.",
+     "Elija el horario del 日报, el idioma y qué alertas quiere recibir.",
+     "Envíe hoy, ayer, alertas, cola o retiros. En cola, cada acción ejecutable viene con un código: aprobar CODIGO o rechazar CODIGO.",
+     "Opcional: configure un servicio de voz (ej.: Kokoro local) para recibir respuestas en audio."
+    ]
+   },
+   "narration": {
+    "pt-BR": "Para fixar, o passo a passo completo. Em Configurações, Chefe no bolso, cole o token do bot do Telegram (ou os dados da BM do WhatsApp) e salve. Clique em Vincular, e envie o código de 6 dígitos ao bot/número. Escolha o horário do 日报, o idioma e quais alertas quer receber. Envie hoje, ontem, alertas, fila ou saque. Em fila, cada ação executável vem com um código: aprovar CODIGO ou recusar CODIGO. Opcional: configure um serviço de voz (por exemplo Kokoro local) para receber respostas em áudio.",
+    "en": "To lock it in, here is the full step by step. Under Settings, Pocket boss, paste the Telegram bot token (or the WhatsApp BM details) and save. Click Link, then send the 6-digit code to the bot/number. Pick the report time, language and which alerts you want. Send today, yesterday, alerts, queue or withdrawals. With queue, each executable action carries a code: approve CODE or reject CODE. Optional: set up a voice service (for example local Kokoro) to get audio replies.",
+    "zh-CN": "最后把完整步骤再过一遍。在 设置, 口袋老板 粘贴 Telegram 机器人令牌(或 WhatsApp BM 信息)并保存。点击「绑定」,把 6 位代码发给机器人/号码。选择日报时间、语言和要接收的警报。发送 今天、昨天、警报、队列 或 提款。发送队列后,每个可执行操作带一个代码:批准 代码 或 拒绝 代码。可选:配置语音服务(如本地 Kokoro)以接收语音回复。",
+    "es": "Para fijarlo, el paso a paso completo. En Configuración, Jefe en el bolsillo, pegue el token del bot de Telegram (o los datos de la BM de WhatsApp) y guarde. Haga clic en Vincular y envíe el código de 6 dígitos al bot/número. Elija el horario del 日报, el idioma y qué alertas quiere recibir. Envíe hoy, ayer, alertas, cola o retiros. En cola, cada acción ejecutable viene con un código: aprobar CODIGO o rechazar CODIGO. Opcional: configure un servicio de voz (ej.: Kokoro local) para recibir respuestas en audio."
    }
   },
   {

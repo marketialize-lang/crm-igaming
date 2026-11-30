@@ -5,6 +5,27 @@
    "kind": "title"
   },
   {
+   "kind": "why",
+   "text": {
+    "pt-BR": "Influenciadores e afiliados trazem jogadores. Com links rastreados, o sistema sabe quem trouxe quem deposita de verdade e calcula a comissão certa, sem planilha.",
+    "en": "Influencers and affiliates bring players. With tracked links the system knows who brought players who really deposit and calculates the right commission, with no spreadsheet.",
+    "zh-CN": "主播和代理会带来会员。通过追踪链接,系统知道谁带来了真正充值的会员,并准确计算佣金,不再需要表格。",
+    "es": "Los influencers y afiliados traen jugadores. Con enlaces rastreados, el sistema sabe quién trajo a quien deposita de verdad y calcula la comisión correcta, sin hoja de cálculo."
+   },
+   "where": {
+    "pt-BR": "Menus Influenciadores e Extratos.",
+    "en": "Influencers and Statements menus.",
+    "zh-CN": "菜单「主播」与「佣金账单」。",
+    "es": "Menús Influencers y Extractos."
+   },
+   "narration": {
+    "pt-BR": "Influenciadores e afiliados trazem jogadores. Com links rastreados, o sistema sabe quem trouxe quem deposita de verdade e calcula a comissão certa, sem planilha.",
+    "en": "Influencers and affiliates bring players. With tracked links the system knows who brought players who really deposit and calculates the right commission, with no spreadsheet.",
+    "zh-CN": "主播和代理会带来会员。通过追踪链接,系统知道谁带来了真正充值的会员,并准确计算佣金,不再需要表格。",
+    "es": "Los influencers y afiliados traen jugadores. Con enlaces rastreados, el sistema sabe quién trajo a quien deposita de verdad y calcula la comisión correcta, sin hoja de cálculo."
+   }
+  },
+  {
    "kind": "screen",
    "route": "/influencers",
    "actions": [
@@ -110,6 +131,95 @@
     "en": "The unknown sources tab shows links with no registered influencer, and the fraud tab helps you review suspicions before paying commission.",
     "zh-CN": "「未知来源」标签页会显示尚未登记的推广链接,「风控」标签页则帮您在付佣金前复核可疑情况。",
     "es": "La pestaña de orígenes desconocidos muestra enlaces sin registro, y la de fraude ayuda a revisar sospechas antes de pagar comisión."
+   }
+  },
+  {
+   "kind": "code",
+   "_ex": 1,
+   "caption": {
+    "pt-BR": "Exemplo · CPA ou RevShare",
+    "en": "Example · CPA or RevShare",
+    "zh-CN": "示例 · CPA 还是分成",
+    "es": "Ejemplo · CPA o RevShare"
+   },
+   "code": {
+    "pt-BR": [
+     "# exemplo",
+     "CPA       R$ 50 por primeiro depositante válido",
+     "RevShare  30% do lucro dos jogadores que ele trouxe",
+     "mês 1  lucro − R$ 2.000  →  RevShare R$ 0  (prejuízo fica para abater)",
+     "mês 2  lucro + R$ 10.000 →  abate 2.000 → 30% de 8.000 = R$ 2.400",
+     "# fraude suspeita: CPA retido até você revisar"
+    ],
+    "en": [
+     "# example",
+     "CPA       $50 per valid first depositor",
+     "RevShare  30% of the profit from players they brought",
+     "month 1  profit − $2,000  →  RevShare $0  (loss carried over)",
+     "month 2  profit + $10,000 →  minus 2,000 → 30% of 8,000 = $2,400",
+     "# suspected fraud: CPA held until you review"
+    ],
+    "zh-CN": [
+     "# 示例",
+     "CPA    每个有效首充 $50",
+     "分成   他带来会员利润的 30%",
+     "第 1 月  利润 − $2,000  →  分成 $0(亏损留待抵扣)",
+     "第 2 月  利润 + $10,000 →  先扣 2,000 → 8,000 × 30% = $2,400",
+     "# 疑似欺诈:CPA 扣住,等你审核"
+    ],
+    "es": [
+     "# ejemplo",
+     "CPA       US$ 50 por primer depositante válido",
+     "RevShare  30% de la ganancia de los jugadores que trajo",
+     "mes 1  ganancia − US$ 2.000  →  RevShare US$ 0  (la pérdida queda)",
+     "mes 2  ganancia + US$ 10.000 →  descuenta 2.000 → 30% de 8.000 = US$ 2.400",
+     "# sospecha de fraude: CPA retenido hasta que revise"
+    ]
+   },
+   "narration": {
+    "pt-BR": "Um exemplo dos dois acordos. No CPA, você paga um valor fixo por primeiro depositante válido, por exemplo cinquenta reais. No RevShare, paga uma parte do lucro dos jogadores que ele trouxe, por exemplo trinta por cento. Se num mês esses jogadores deram prejuízo de dois mil, o influenciador não recebe e o prejuízo fica para abater. No mês seguinte, com dez mil de lucro, abate os dois mil e paga trinta por cento de oito mil. E se houver suspeita de fraude, o CPA fica retido até você revisar.",
+    "en": "An example of both deals. With CPA, you pay a fixed amount per valid first depositor, say fifty. With RevShare, you pay a share of the profit from the players they brought, say thirty percent. If in one month those players lost you two thousand, the influencer gets nothing and the loss carries over. The next month, with ten thousand in profit, the two thousand is deducted first and they get thirty percent of eight thousand. And if fraud is suspected, the CPA is held until you review it.",
+    "zh-CN": "举例说明两种合作方式。CPA 是每带来一个有效首充,付固定金额,比如五十。分成是按他带来的会员产生的利润付一定比例,比如百分之三十。如果某个月这些会员让你亏了两千,主播这个月拿不到钱,亏损留到下个月抵扣。下个月利润一万,先扣掉两千,再按八千的百分之三十支付。如果有欺诈嫌疑,CPA 会被扣住,等你审核。",
+    "es": "Un ejemplo de los dos acuerdos. Con CPA, paga un valor fijo por primer depositante válido, por ejemplo cincuenta. Con RevShare, paga una parte de la ganancia de los jugadores que trajo, por ejemplo treinta por ciento. Si en un mes esos jugadores dieron una pérdida de dos mil, el influencer no recibe y la pérdida queda para descontar. Al mes siguiente, con diez mil de ganancia, se descuentan los dos mil y se paga treinta por ciento de ocho mil. Y si hay sospecha de fraude, el CPA queda retenido hasta que usted revise."
+   }
+  },
+  {
+   "kind": "steps",
+   "bullets": {
+    "pt-BR": [
+     "Cadastre o influenciador e escolha o acordo: CPA (por depositante), RevShare (participação na receita) ou os dois.",
+     "Gere um link rastreado e envie ao influenciador. Só domínios permitidos da casa são aceitos.",
+     "Acompanhe o ranking: cadastros, primeiros depósitos e receita de cada um.",
+     "No fim do período, abra Extratos: pendente, aprovado e pago.",
+     "Aprove e marque como pago. Período fechado não muda; um fato atrasado vira ajuste no período seguinte."
+    ],
+    "en": [
+     "Register the influencer and choose the deal: CPA (per depositor), RevShare (revenue share) or both.",
+     "Create a tracked link and send it to the influencer. Only the brand's allowed domains are accepted.",
+     "Follow the ranking: registrations, first deposits and revenue per person.",
+     "At the end of the period, open Statements: pending, approved and paid.",
+     "Approve and mark as paid. A closed period does not change; a late fact becomes an adjustment in the next period."
+    ],
+    "zh-CN": [
+     "登记主播并选择协议:CPA(按首充计佣)、负盈利分成,或两者结合。",
+     "生成追踪链接并发给主播。只接受站点允许的域名。",
+     "查看排行榜:每人的注册、首充和收入。",
+     "周期结束时打开「佣金账单」:待审核、已批准、已支付。",
+     "批准并标记为已支付。已关闭的周期不会改变;迟到的数据会作为下一周期的调整项。"
+    ],
+    "es": [
+     "Registre al influencer y elija el acuerdo: CPA (por depositante), RevShare (participación en los ingresos) o ambos.",
+     "Genere un enlace rastreado y envíelo al influencer. Solo se aceptan dominios permitidos de la casa.",
+     "Siga el ranking: registros, primeros depósitos e ingresos de cada uno.",
+     "Al final del período, abra Extractos: pendiente, aprobado y pagado.",
+     "Apruebe y marque como pagado. Un período cerrado no cambia; un hecho tardío se convierte en ajuste del período siguiente."
+    ]
+   },
+   "narration": {
+    "pt-BR": "Para fixar, o passo a passo completo. Cadastre o influenciador e escolha o acordo: CPA (por depositante), RevShare (participação na receita) ou os dois. Gere um link rastreado e envie ao influenciador. Só domínios permitidos da casa são aceitos. Acompanhe o ranking: cadastros, primeiros depósitos e receita de cada um. No fim do período, abra Extratos: pendente, aprovado e pago. Aprove e marque como pago. Período fechado não muda; um fato atrasado vira ajuste no período seguinte.",
+    "en": "To lock it in, here is the full step by step. Register the influencer and choose the deal: CPA (per depositor), RevShare (revenue share) or both. Create a tracked link and send it to the influencer. Only the brand's allowed domains are accepted. Follow the ranking: registrations, first deposits and revenue per person. At the end of the period, open Statements: pending, approved and paid. Approve and mark as paid. A closed period does not change; a late fact becomes an adjustment in the next period.",
+    "zh-CN": "最后把完整步骤再过一遍。登记主播并选择协议:CPA(按首充计佣)、负盈利分成,或两者结合。生成追踪链接并发给主播。只接受站点允许的域名。查看排行榜:每人的注册、首充和收入。周期结束时打开「佣金账单」:待审核、已批准、已支付。批准并标记为已支付。已关闭的周期不会改变;迟到的数据会作为下一周期的调整项。",
+    "es": "Para fijarlo, el paso a paso completo. Registre al influencer y elija el acuerdo: CPA (por depositante), RevShare (participación en los ingresos) o ambos. Genere un enlace rastreado y envíelo al influencer. Solo se aceptan dominios permitidos de la casa. Siga el ranking: registros, primeros depósitos e ingresos de cada uno. Al final del período, abra Extractos: pendiente, aprobado y pagado. Apruebe y marque como pagado. Un período cerrado no cambia; un hecho tardío se convierte en ajuste del período siguiente."
    }
   },
   {

@@ -5,6 +5,27 @@
    "kind": "title"
   },
   {
+   "kind": "why",
+   "text": {
+    "pt-BR": "Rodadas grátis em jogos do criador não pagam taxa de provedor, então custam menos que as mesmas rodadas em jogo de terceiro.",
+    "en": "Free rounds on creator games pay no provider fee, so they cost less than the same rounds on a third-party game.",
+    "zh-CN": "创作者游戏的免费轮次不收供应商费用，因此比第三方游戏的相同轮次成本更低。",
+    "es": "Los giros gratis en juegos del creador no pagan comisión de proveedor, así que cuestan menos que los mismos giros en un juego de terceros."
+   },
+   "where": {
+    "pt-BR": "Em Bônus, crie um bônus do tipo Rodadas grátis, escolha o jogo, o número de rodadas e o valor por rodada. A tela mostra o custo esperado e a economia contra um jogo de terceiro.",
+    "en": "Under Bonuses, create a Free rounds bonus, pick the game, number of rounds and value per round. The screen shows the expected cost and the saving against a third-party game.",
+    "zh-CN": "在「红利」中创建「免费轮次」类型红利，选择游戏、轮数和每轮金额。页面会显示预期成本以及相对第三方游戏的节省。",
+    "es": "En Bonos, cree un bono del tipo Giros gratis, elija el juego, el número de giros y el valor por giro. La pantalla muestra el costo esperado y el ahorro frente a un juego de terceros."
+   },
+   "narration": {
+    "pt-BR": "Rodadas grátis em jogos do criador não pagam taxa de provedor, então custam menos que as mesmas rodadas em jogo de terceiro.",
+    "en": "Free rounds on creator games pay no provider fee, so they cost less than the same rounds on a third-party game.",
+    "zh-CN": "创作者游戏的免费轮次不收供应商费用，因此比第三方游戏的相同轮次成本更低。",
+    "es": "Los giros gratis en juegos del creador no pagan comisión de proveedor, así que cuestan menos que los mismos giros en un juego de terceros."
+   }
+  },
+  {
    "kind": "screen",
    "route": "/bonuses",
    "actions": [
@@ -103,6 +124,41 @@
     "en": "For the calculation to be right, register each game with its RTP and the provider's free-round fee, which is zero on creator games.",
     "zh-CN": "为了让计算准确,请登记每个游戏的 RTP 和服务商免费轮次费用,创作者游戏的费用为零。",
     "es": "Para que el cálculo sea correcto, registre cada juego con su RTP y la comisión de giro gratis del proveedor, que es cero en los juegos del creador."
+   }
+  },
+  {
+   "kind": "steps",
+   "bullets": {
+    "pt-BR": [
+     "Em Configurações > Custos, cadastre o jogo com o RTP (50% a 99,9%) e a taxa de rodada grátis do provedor (0 para jogos do criador).",
+     "Em Bônus, escolha o tipo Rodadas grátis e o jogo; jogos do criador aparecem com ★ se a prioridade estiver ligada.",
+     "Confira: custo esperado = rodadas × valor × RTP + rodadas × valor × taxa do provedor.",
+     "Cadastre a URL da plataforma da casa para receber a ação assinada conceder_rodadas_gratis (veja o contrato de ações de saída)."
+    ],
+    "en": [
+     "Under Settings > Costs, register the game with its RTP (50% to 99.9%) and the provider's free-round fee (0 for creator games).",
+     "Under Bonuses, pick the Free rounds type and the game; creator games show ★ when priority is on.",
+     "Check: expected cost = rounds × value × RTP + rounds × value × provider fee.",
+     "Register the brand platform URL to receive the signed conceder_rodadas_gratis action (see the outbound actions contract)."
+    ],
+    "zh-CN": [
+     "在「设置 > 成本」中登记游戏的 RTP（50% 到 99.9%）和供应商的免费轮次费用（创作者游戏为 0）。",
+     "在「红利」中选择「免费轮次」类型和游戏；开启优先时创作者游戏显示 ★。",
+     "核对：预期成本 = 轮数 × 金额 × RTP + 轮数 × 金额 × 供应商费用。",
+     "登记站点平台 URL 以接收签名的 conceder_rodadas_gratis 动作（见出站动作合同）。"
+    ],
+    "es": [
+     "En Configuración > Costos, registre el juego con el RTP (50% a 99,9%) y la comisión de giro gratis del proveedor (0 para juegos del creador).",
+     "En Bonos, elija el tipo Giros gratis y el juego; los juegos del creador aparecen con ★ si la prioridad está activada.",
+     "Verifique: costo esperado = giros × valor × RTP + giros × valor × comisión del proveedor.",
+     "Registre la URL de la plataforma de la casa para recibir la acción firmada conceder_rodadas_gratis (vea el contrato de acciones de salida)."
+    ]
+   },
+   "narration": {
+    "pt-BR": "Para fixar, o passo a passo completo. Em Configurações, Custos, cadastre o jogo com o RTP (50% a 99,9%) e a taxa de rodada grátis do provedor (0 para jogos do criador). Em Bônus, escolha o tipo Rodadas grátis e o jogo; jogos do criador aparecem com ★ se a prioridade estiver ligada. Confira: custo esperado = rodadas × valor × RTP + rodadas × valor × taxa do provedor. Cadastre a URL da plataforma da casa para receber a ação assinada conceder_rodadas_gratis (veja o contrato de ações de saída).",
+    "en": "To lock it in, here is the full step by step. Under Settings, Costs, register the game with its RTP (50% to 99.9%) and the provider's free-round fee (0 for creator games). Under Bonuses, pick the Free rounds type and the game; creator games show ★ when priority is on. Check: expected cost = rounds × value × RTP + rounds × value × provider fee. Register the brand platform URL to receive the signed conceder_rodadas_gratis action (see the outbound actions contract).",
+    "zh-CN": "最后把完整步骤再过一遍。在「设置, 成本」中登记游戏的 RTP（50% 到 99.9%）和供应商的免费轮次费用（创作者游戏为 0）。在「红利」中选择「免费轮次」类型和游戏；开启优先时创作者游戏显示 ★。核对：预期成本 = 轮数 × 金额 × RTP + 轮数 × 金额 × 供应商费用。登记站点平台 URL 以接收签名的 conceder_rodadas_gratis 动作（见出站动作合同）。",
+    "es": "Para fijarlo, el paso a paso completo. En Configuración, Costos, registre el juego con el RTP (50% a 99,9%) y la comisión de giro gratis del proveedor (0 para juegos del creador). En Bonos, elija el tipo Giros gratis y el juego; los juegos del creador aparecen con ★ si la prioridad está activada. Verifique: costo esperado = giros × valor × RTP + giros × valor × comisión del proveedor. Registre la URL de la plataforma de la casa para recibir la acción firmada conceder_rodadas_gratis (vea el contrato de acciones de salida)."
    }
   },
   {

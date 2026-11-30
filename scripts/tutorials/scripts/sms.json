@@ -5,6 +5,27 @@
    "kind": "title"
   },
   {
+   "kind": "why",
+   "text": {
+    "pt-BR": "O SMS alcança quem não usa WhatsApp ou e-mail. Você usa o seu próprio provedor e vê o custo estimado antes de enviar.",
+    "en": "SMS reaches players who do not use WhatsApp or email. You use your own provider and see the estimated cost before sending.",
+    "zh-CN": "短信可触达不使用 WhatsApp 或邮箱的会员。使用您自己的服务商,发送前即可看到预估费用。",
+    "es": "El SMS llega a quien no usa WhatsApp ni correo. Usted usa su propio proveedor y ve el costo estimado antes de enviar."
+   },
+   "where": {
+    "pt-BR": "Abra Canais, aba SMS, escolha Twilio, Vonage ou HTTP próprio, cole as credenciais e preencha a tabela de custo por país.",
+    "en": "Open Channels, SMS tab, pick Twilio, Vonage or your own HTTP gateway, paste the credentials and fill in the per-country cost table.",
+    "zh-CN": "打开「渠道」的 SMS 标签,选择 Twilio、Vonage 或自有 HTTP 网关,填入凭证并填写各国费用表。",
+    "es": "Abra Canales, pestaña SMS, elija Twilio, Vonage o HTTP propio, pegue las credenciales y complete la tabla de costo por país."
+   },
+   "narration": {
+    "pt-BR": "O SMS alcança quem não usa WhatsApp ou e-mail. Você usa o seu próprio provedor e vê o custo estimado antes de enviar.",
+    "en": "SMS reaches players who do not use WhatsApp or email. You use your own provider and see the estimated cost before sending.",
+    "zh-CN": "短信可触达不使用 WhatsApp 或邮箱的会员。使用您自己的服务商,发送前即可看到预估费用。",
+    "es": "El SMS llega a quien no usa WhatsApp ni correo. Usted usa su propio proveedor y ve el costo estimado antes de enviar."
+   }
+  },
+  {
    "kind": "screen",
    "route": "/channels",
    "actions": [
@@ -112,6 +133,45 @@
     "en": "Use the estimator to test a text. Accents and emojis make the message use more segments and cost more; short messages save money.",
     "zh-CN": "用估算器测试文案。重音符号和表情会占用更多分段、费用更高;短消息更省钱。",
     "es": "Use el estimador para probar un texto. Los acentos y emojis hacen que el mensaje use más segmentos y cueste más; los mensajes cortos ahorran."
+   }
+  },
+  {
+   "kind": "steps",
+   "bullets": {
+    "pt-BR": [
+     "Escolha o provedor e informe as credenciais (guardadas criptografadas).",
+     "No HTTP próprio, informe URL, método, cabeçalhos, corpo com '{to}' e '{text}' e o caminho de sucesso.",
+     "Preencha o custo por segmento de cada país. O sistema conta segmentos (GSM-7 ou UCS-2) e estima o gasto.",
+     "Configure o webhook assinado de recibos de entrega no painel do provedor.",
+     "Em campanhas e réguas, inclua SMS e confirme a estimativa antes de enviar."
+    ],
+    "en": [
+     "Pick the provider and enter the credentials (stored encrypted).",
+     "For a custom HTTP gateway, set the URL, method, headers, a body with '{to}' and '{text}', and the success path.",
+     "Fill in the cost per segment for each country. The system counts segments (GSM-7 or UCS-2) and estimates spend.",
+     "Set the signed delivery-receipt webhook in your provider's dashboard.",
+     "In campaigns and flows, include SMS and confirm the estimate before sending."
+    ],
+    "zh-CN": [
+     "选择服务商并填写凭证(加密保存)。",
+     "自有 HTTP 网关需填写网址、方法、请求头、含 '{to}' 与 '{text}' 的请求体,以及成功判断路径。",
+     "填写各国每条分段的费用。系统会统计分段(GSM-7 或 UCS-2)并预估花费。",
+     "在服务商后台配置带签名的送达回执回调地址。",
+     "在活动和流程中加入短信,并在发送前确认费用预估。"
+    ],
+    "es": [
+     "Elija el proveedor e indique las credenciales (se guardan cifradas).",
+     "En HTTP propio, indique URL, método, encabezados, cuerpo con '{to}' y '{text}' y la ruta de éxito.",
+     "Complete el costo por segmento de cada país. El sistema cuenta segmentos (GSM-7 o UCS-2) y estima el gasto.",
+     "Configure el webhook firmado de recibos de entrega en el panel del proveedor.",
+     "En campañas y flujos, incluya SMS y confirme la estimación antes de enviar."
+    ]
+   },
+   "narration": {
+    "pt-BR": "Para fixar, o passo a passo completo. Escolha o provedor e informe as credenciais (guardadas criptografadas). No HTTP próprio, informe URL, método, cabeçalhos, corpo com '{to}' e '{text}' e o caminho de sucesso. Preencha o custo por segmento de cada país. O sistema conta segmentos (GSM-7 ou UCS-2) e estima o gasto. Configure o webhook assinado de recibos de entrega no painel do provedor. Em campanhas e réguas, inclua SMS e confirme a estimativa antes de enviar.",
+    "en": "To lock it in, here is the full step by step. Pick the provider and enter the credentials (stored encrypted). For a custom HTTP gateway, set the URL, method, headers, a body with '{to}' and '{text}', and the success path. Fill in the cost per segment for each country. The system counts segments (GSM-7 or UCS-2) and estimates spend. Set the signed delivery-receipt webhook in your provider's dashboard. In campaigns and flows, include SMS and confirm the estimate before sending.",
+    "zh-CN": "最后把完整步骤再过一遍。选择服务商并填写凭证(加密保存)。自有 HTTP 网关需填写网址、方法、请求头、含 '{to}' 与 '{text}' 的请求体,以及成功判断路径。填写各国每条分段的费用。系统会统计分段(GSM-7 或 UCS-2)并预估花费。在服务商后台配置带签名的送达回执回调地址。在活动和流程中加入短信,并在发送前确认费用预估。",
+    "es": "Para fijarlo, el paso a paso completo. Elija el proveedor e indique las credenciales (se guardan cifradas). En HTTP propio, indique URL, método, encabezados, cuerpo con '{to}' y '{text}' y la ruta de éxito. Complete el costo por segmento de cada país. El sistema cuenta segmentos (GSM-7 o UCS-2) y estima el gasto. Configure el webhook firmado de recibos de entrega en el panel del proveedor. En campañas y flujos, incluya SMS y confirme la estimación antes de enviar."
    }
   },
   {

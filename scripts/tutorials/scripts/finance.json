@@ -5,6 +5,27 @@
    "kind": "title"
   },
   {
+   "kind": "why",
+   "text": {
+    "pt-BR": "Mostra quanto a operação realmente ganha: receita de jogo, custos, despesas, contas a pagar e a receber e caixa, tudo com as categorias que VOCÊ define. É gestão gerencial; não substitui a contabilidade oficial.",
+    "en": "Shows what the operation really earns: gaming revenue, costs, expenses, payables, receivables and cash, using categories YOU define. Management accounting only; it does not replace official accounting.",
+    "zh-CN": "展示运营的真实盈利:游戏收入、成本、费用、应付应收与现金,科目由您自己定义。仅为管理性财务,不能替代正式会计。",
+    "es": "Muestra cuánto gana realmente la operación: ingresos de juego, costos, gastos, cuentas por pagar y por cobrar y caja, todo con las categorías que USTED define. Es gestión gerencial; no sustituye la contabilidad oficial."
+   },
+   "where": {
+    "pt-BR": "Confira as fontes automáticas em Configurações, cadastre contas financeiras, lance o que é manual e acompanhe o resultado na DRE e no fluxo de caixa.",
+    "en": "Check the automatic sources in Settings, register financial accounts, enter what is manual and follow results in the P&L and cash flow.",
+    "zh-CN": "先在设置中确认自动来源,登记资金账户,录入手工项目,并通过利润表和现金流跟踪结果。",
+    "es": "Revise las fuentes automáticas en Configuración, registre cuentas financieras, cargue lo manual y siga el resultado en el estado de resultados y en el flujo de caja."
+   },
+   "narration": {
+    "pt-BR": "Mostra quanto a operação realmente ganha: receita de jogo, custos, despesas, contas a pagar e a receber e caixa, tudo com as categorias que VOCÊ define. É gestão gerencial; não substitui a contabilidade oficial.",
+    "en": "Shows what the operation really earns: gaming revenue, costs, expenses, payables, receivables and cash, using categories YOU define. Management accounting only; it does not replace official accounting.",
+    "zh-CN": "展示运营的真实盈利:游戏收入、成本、费用、应付应收与现金,科目由您自己定义。仅为管理性财务,不能替代正式会计。",
+    "es": "Muestra cuánto gana realmente la operación: ingresos de juego, costos, gastos, cuentas por pagar y por cobrar y caja, todo con las categorías que USTED define. Es gestión gerencial; no sustituye la contabilidad oficial."
+   }
+  },
+  {
    "kind": "screen",
    "route": "/finance",
    "actions": [
@@ -98,6 +119,95 @@
     "en": "Import the bank statement as CSV in reconciliation and accept the match suggestions. That way the system's cash matches the bank's.",
     "zh-CN": "在对账中导入 CSV 银行流水并接受匹配建议。这样系统中的现金就与银行一致。",
     "es": "Importe el extracto en CSV en la conciliación y acepte las sugerencias de cruce. Así la caja del sistema coincide con la del banco."
+   }
+  },
+  {
+   "kind": "code",
+   "_ex": 1,
+   "caption": {
+    "pt-BR": "Como o dinheiro vira relatório",
+    "en": "How money becomes a report",
+    "zh-CN": "资金如何变成报表",
+    "es": "Cómo el dinero se vuelve informe"
+   },
+   "code": {
+    "pt-BR": [
+     "depósitos · saques · comissões · folha  →  lançamentos automáticos",
+     "contas a pagar e a receber  →  fluxo de caixa",
+     "extrato do banco  →  conciliação",
+     "tudo junto  →  DRE do mês · orçamento × realizado",
+     "# gerencial: não substitui o seu contador"
+    ],
+    "en": [
+     "deposits · withdrawals · commissions · payroll  →  automatic entries",
+     "payables and receivables  →  cash flow",
+     "bank statement  →  reconciliation",
+     "all together  →  monthly P&L · budget vs actual",
+     "# management view: does not replace your accountant"
+    ],
+    "zh-CN": [
+     "充值 · 提现 · 佣金 · 工资 → 自动记账",
+     "应付和应收 → 现金流",
+     "银行流水 → 对账",
+     "汇总 → 月度利润表 · 预算对比实际",
+     "# 管理视图:不能代替会计"
+    ],
+    "es": [
+     "depósitos · retiros · comisiones · nómina  →  asientos automáticos",
+     "cuentas por pagar y cobrar  →  flujo de caja",
+     "extracto bancario  →  conciliación",
+     "todo junto  →  estado de resultados · presupuesto vs real",
+     "# visión de gestión: no reemplaza a su contador"
+    ]
+   },
+   "narration": {
+    "pt-BR": "Veja como o financeiro se monta sozinho. Depósitos, saques, comissões e a folha viram lançamentos automáticos. Você soma as contas a pagar e a receber e enxerga o fluxo de caixa. Importa o extrato do banco para conciliar. E no fim do mês sai a DRE, com orçamento contra realizado. É uma visão gerencial para decidir rápido: não substitui o seu contador.",
+    "en": "See how the finance module builds itself. Deposits, withdrawals, commissions and payroll become automatic entries. Add bills to pay and receive and you see your cash flow. Import the bank statement to reconcile. At month end you get the income statement, with budget against actual. It is a management view for quick decisions: it does not replace your accountant.",
+    "zh-CN": "看看财务模块怎么自动成形。充值、提现、佣金和工资都会自动生成记账。加上应付和应收,就能看到现金流。导入银行流水做对账。月底自动出利润表,还能对比预算和实际。这是用来快速决策的管理视图,不能代替你的会计。",
+    "es": "Vea cómo el financiero se arma solo. Depósitos, retiros, comisiones y la nómina se vuelven asientos automáticos. Suma las cuentas por pagar y por cobrar y ve el flujo de caja. Importa el extracto del banco para conciliar. Y al final del mes sale el estado de resultados, con presupuesto contra real. Es una visión de gestión para decidir rápido: no reemplaza a su contador."
+   }
+  },
+  {
+   "kind": "steps",
+   "bullets": {
+    "pt-BR": [
+     "Em Configurações, escolha quais fontes entram sozinhas (resultado de jogo, folha, influenciadores, 提成, mensagens) e ajuste o plano de contas.",
+     "Cadastre as contas financeiras (bancos, carteiras, canais de pagamento, cripto) com moeda e saldo inicial.",
+     "Em A pagar e A receber, crie contas com vencimento, parcelas ou recorrência; use Pagar/Receber para dar baixa total ou parcial.",
+     "Veja o Fluxo de caixa (realizado e previsto) e a DRE por mês, casa ou país; defina o Orçamento para comparar com o realizado.",
+     "Importe o extrato CSV em Conciliação e aceite as sugestões de casamento.",
+     "Feche o mês em Configurações > Períodos; reabrir exige motivo e fica na auditoria."
+    ],
+    "en": [
+     "In Settings, choose which sources flow in automatically (game result, payroll, influencers, 提成, messaging) and adjust the chart of accounts.",
+     "Register financial accounts (banks, wallets, payment channels, crypto) with currency and opening balance.",
+     "In Payables and Receivables, create items with due date, installments or recurrence; use Pay/Receive for full or partial settlement.",
+     "See Cash flow (realized and forecast) and the P&L by month, brand or country; set the Budget to compare with actuals.",
+     "Import the CSV statement under Reconciliation and accept the suggested matches.",
+     "Close the month under Settings > Periods; reopening requires a reason and is audited."
+    ],
+    "zh-CN": [
+     "在「设置」中选择自动入账的来源(游戏结果、工资、网红、提成、消息),并调整会计科目。",
+     "登记资金账户(银行、钱包、支付渠道、加密货币),填写币种和期初余额。",
+     "在「应付」「应收」中创建带到期日、分期或周期的记录;用付款/收款进行全额或部分结清。",
+     "查看现金流(已实现与预测)以及按月、品牌或国家的利润表;设置预算与实际对比。",
+     "在「对账」导入CSV对账单并接受匹配建议。",
+     "在「设置 > 期间」结账;重新打开须填写原因并留痕。"
+    ],
+    "es": [
+     "En Configuración, elija qué fuentes entran solas (resultado de juego, nómina, influencers, 提成, mensajes) y ajuste el plan de cuentas.",
+     "Registre las cuentas financieras (bancos, billeteras, canales de pago, cripto) con moneda y saldo inicial.",
+     "En Por pagar y Por cobrar, cree cuentas con vencimiento, cuotas o recurrencia; use Pagar/Cobrar para dar de baja total o parcialmente.",
+     "Vea el Flujo de caja (realizado y previsto) y el estado de resultados por mes, casa o país; defina el Presupuesto para comparar con lo realizado.",
+     "Importe el extracto CSV en Conciliación y acepte las sugerencias de coincidencia.",
+     "Cierre el mes en Configuración > Períodos; reabrir exige motivo y queda en la auditoría."
+    ]
+   },
+   "narration": {
+    "pt-BR": "Para fixar, o passo a passo completo. Em Configurações, escolha quais fontes entram sozinhas (resultado de jogo, folha, influenciadores, 提成, mensagens) e ajuste o plano de contas. Cadastre as contas financeiras (bancos, carteiras, canais de pagamento, cripto) com moeda e saldo inicial. Em A pagar e A receber, crie contas com vencimento, parcelas ou recorrência; use Pagar/Receber para dar baixa total ou parcial. Veja o Fluxo de caixa (realizado e previsto) e a DRE por mês, casa ou país; defina o Orçamento para comparar com o realizado. Importe o extrato CSV em Conciliação e aceite as sugestões de casamento. Feche o mês em Configurações, Períodos; reabrir exige motivo e fica na auditoria.",
+    "en": "To lock it in, here is the full step by step. In Settings, choose which sources flow in automatically (game result, payroll, influencers, 提成, messaging) and adjust the chart of accounts. Register financial accounts (banks, wallets, payment channels, crypto) with currency and opening balance. In Payables and Receivables, create items with due date, installments or recurrence; use Pay/Receive for full or partial settlement. See Cash flow (realized and forecast) and the P&L by month, brand or country; set the Budget to compare with actuals. Import the CSV statement under Reconciliation and accept the suggested matches. Close the month under Settings, Periods; reopening requires a reason and is audited.",
+    "zh-CN": "最后把完整步骤再过一遍。在「设置」中选择自动入账的来源(游戏结果、工资、网红、提成、消息),并调整会计科目。登记资金账户(银行、钱包、支付渠道、加密货币),填写币种和期初余额。在「应付」「应收」中创建带到期日、分期或周期的记录;用付款/收款进行全额或部分结清。查看现金流(已实现与预测)以及按月、品牌或国家的利润表;设置预算与实际对比。在「对账」导入CSV对账单并接受匹配建议。在「设置, 期间」结账;重新打开须填写原因并留痕。",
+    "es": "Para fijarlo, el paso a paso completo. En Configuración, elija qué fuentes entran solas (resultado de juego, nómina, influencers, 提成, mensajes) y ajuste el plan de cuentas. Registre las cuentas financieras (bancos, billeteras, canales de pago, cripto) con moneda y saldo inicial. En Por pagar y Por cobrar, cree cuentas con vencimiento, cuotas o recurrencia; use Pagar/Cobrar para dar de baja total o parcialmente. Vea el Flujo de caja (realizado y previsto) y el estado de resultados por mes, casa o país; defina el Presupuesto para comparar con lo realizado. Importe el extracto CSV en Conciliación y acepte las sugerencias de coincidencia. Cierre el mes en Configuración, Períodos; reabrir exige motivo y queda en la auditoría."
    }
   },
   {

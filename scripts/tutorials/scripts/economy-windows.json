@@ -5,6 +5,27 @@
    "kind": "title"
   },
   {
+   "kind": "why",
+   "text": {
+    "pt-BR": "Mensagem paga custa dinheiro; mensagem dentro de uma janela gratuita da Meta não custa. Priorizar as janelas grátis reduz o gasto sem reduzir as conversas.",
+    "en": "A paid message costs money; a message inside a free Meta window does not. Prioritizing free windows cuts spend without cutting conversations.",
+    "zh-CN": "付费消息要花钱,而 Meta 免费窗口内的消息不收费。优先使用免费窗口,可以在不减少沟通的前提下降低成本。",
+    "es": "Un mensaje pagado cuesta dinero; un mensaje dentro de una ventana gratuita de Meta no cuesta. Priorizar las ventanas gratis reduce el gasto sin reducir las conversaciones."
+   },
+   "where": {
+    "pt-BR": "Menu WhatsApp > Economia.",
+    "en": "WhatsApp menu > Savings.",
+    "zh-CN": "菜单「WhatsApp」>「节省成本」。",
+    "es": "Menú WhatsApp > Economía."
+   },
+   "narration": {
+    "pt-BR": "Mensagem paga custa dinheiro; mensagem dentro de uma janela gratuita da Meta não custa. Priorizar as janelas grátis reduz o gasto sem reduzir as conversas.",
+    "en": "A paid message costs money; a message inside a free Meta window does not. Prioritizing free windows cuts spend without cutting conversations.",
+    "zh-CN": "付费消息要花钱,而 Meta 免费窗口内的消息不收费。优先使用免费窗口,可以在不减少沟通的前提下降低成本。",
+    "es": "Un mensaje pagado cuesta dinero; un mensaje dentro de una ventana gratuita de Meta no cuesta. Priorizar las ventanas gratis reduce el gasto sin reducir las conversaciones."
+   }
+  },
+  {
    "kind": "screen",
    "route": "/whatsapp",
    "actions": [
@@ -115,6 +136,45 @@
     "en": "In the registration and first deposit flows, let the message wait for the player's free window, when there is one. Often the wait is worth the savings.",
     "zh-CN": "在注册和首充流程里,如果会员有免费窗口,就让消息等到窗口再发。多数时候,等一等就能省下一笔钱。",
     "es": "En los flujos de registro y primer depósito, deje que el mensaje espere la ventana gratis del jugador, cuando exista. Muchas veces la espera vale el ahorro."
+   }
+  },
+  {
+   "kind": "steps",
+   "bullets": {
+    "pt-BR": [
+     "Abra WhatsApp > Economia e escolha a casa.",
+     "Ligue \"Priorizar janelas grátis\": quem tem janela aberta (atendimento de 24 horas ou anúncio de 72 horas) recebe primeiro.",
+     "Se quiser zerar o gasto, ligue \"Enviar somente em janelas grátis\": o resto fica aguardando a janela abrir e sai sozinho.",
+     "Acompanhe a economia acumulada e o saldo de mensagens pagas.",
+     "Nas réguas de cadastro e primeiro depósito, deixe a mensagem esperar a janela grátis do jogador quando existir."
+    ],
+    "en": [
+     "Open WhatsApp > Savings and choose the brand.",
+     "Turn on \"Prioritize free windows\": players with an open window (24-hour service or 72-hour ad window) receive first.",
+     "To spend nothing, turn on \"Send only inside free windows\": the rest waits for the window to open and goes out by itself.",
+     "Track the accumulated savings and the paid-message balance.",
+     "In the registration and first-deposit flows, let the message wait for the player's free window when there is one."
+    ],
+    "zh-CN": [
+     "打开 WhatsApp > 节省成本,选择站点。",
+     "开启「优先免费窗口」:拥有有效窗口的会员(24小时客服窗口或72小时广告窗口)优先收到消息。",
+     "若要零花费,开启「只在免费窗口内发送」:其余消息会等待窗口开启后自动发出。",
+     "查看累计节省金额和付费消息余额。",
+     "在注册和首充流程中,让消息等待会员的免费窗口(如果有)。"
+    ],
+    "es": [
+     "Abra WhatsApp > Economía y elija la casa.",
+     "Active \"Priorizar ventanas gratis\": quien tiene una ventana abierta (atención de 24 horas o anuncio de 72 horas) recibe primero.",
+     "Si quiere llevar el gasto a cero, active \"Enviar solo en ventanas gratis\": lo demás queda esperando que se abra la ventana y sale solo.",
+     "Siga el ahorro acumulado y el saldo de mensajes pagados.",
+     "En los flujos de registro y primer depósito, deje que el mensaje espere la ventana gratis del jugador cuando exista."
+    ]
+   },
+   "narration": {
+    "pt-BR": "Para fixar, o passo a passo completo. Abra WhatsApp, Economia e escolha a casa. Ligue \"Priorizar janelas grátis\": quem tem janela aberta (atendimento de 24 horas ou anúncio de 72 horas) recebe primeiro. Se quiser zerar o gasto, ligue \"Enviar somente em janelas grátis\": o resto fica aguardando a janela abrir e sai sozinho. Acompanhe a economia acumulada e o saldo de mensagens pagas. Nas réguas de cadastro e primeiro depósito, deixe a mensagem esperar a janela grátis do jogador quando existir.",
+    "en": "To lock it in, here is the full step by step. Open WhatsApp, Savings and choose the brand. Turn on \"Prioritize free windows\": players with an open window (24-hour service or 72-hour ad window) receive first. To spend nothing, turn on \"Send only inside free windows\": the rest waits for the window to open and goes out by itself. Track the accumulated savings and the paid-message balance. In the registration and first-deposit flows, let the message wait for the player's free window when there is one.",
+    "zh-CN": "最后把完整步骤再过一遍。打开 WhatsApp, 节省成本,选择站点。开启「优先免费窗口」:拥有有效窗口的会员(24小时客服窗口或72小时广告窗口)优先收到消息。若要零花费,开启「只在免费窗口内发送」:其余消息会等待窗口开启后自动发出。查看累计节省金额和付费消息余额。在注册和首充流程中,让消息等待会员的免费窗口(如果有)。",
+    "es": "Para fijarlo, el paso a paso completo. Abra WhatsApp, Economía y elija la casa. Active \"Priorizar ventanas gratis\": quien tiene una ventana abierta (atención de 24 horas o anuncio de 72 horas) recibe primero. Si quiere llevar el gasto a cero, active \"Enviar solo en ventanas gratis\": lo demás queda esperando que se abra la ventana y sale solo. Siga el ahorro acumulado y el saldo de mensajes pagados. En los flujos de registro y primer depósito, deje que el mensaje espere la ventana gratis del jugador cuando exista."
    }
   },
   {

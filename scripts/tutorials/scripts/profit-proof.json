@@ -5,6 +5,27 @@
    "kind": "title"
   },
   {
+   "kind": "why",
+   "text": {
+    "pt-BR": "Bônus que só parece lucrativo custa caro. A Prova de lucro compara quem recebeu a automação com um grupo de controle sorteado e mostra o lucro incremental real, com intervalo de confiança válido para olhar todo dia.",
+    "en": "A bonus that merely looks profitable is expensive. Profit proof compares who received the automation against a randomized control group and shows the real incremental profit, with a confidence interval that is valid to check every day.",
+    "zh-CN": "看起来盈利的红利其实很贵。利润验证把收到自动化的玩家与随机对照组比较，显示真实的增量利润，置信区间可每天查看而不失效。",
+    "es": "Un bono que solo parece rentable sale caro. La Prueba de ganancia compara a quienes recibieron la automatización con un grupo de control sorteado y muestra la ganancia incremental real, con un intervalo de confianza válido para mirar todos los días."
+   },
+   "where": {
+    "pt-BR": "Abra Prova de lucro no menu. Cada régua e campanha mostra o estado: aprendendo, provado lucro, sem prova ou prejuízo provado. Com prejuízo provado e amostra mínima, a automação é pausada sozinha e você é avisado.",
+    "en": "Open Profit proof in the menu. Each flow and campaign shows its state: learning, profit proven, no proof or loss proven. With a proven loss and the minimum sample, the automation is paused by itself and you are notified.",
+    "zh-CN": "在菜单中打开「利润验证」。每个流程和活动显示状态：学习中、已证明盈利、无证据、已证明亏损。证明亏损且样本达标时，自动化会被自动暂停并通知您。",
+    "es": "Abra Prueba de ganancia en el menú. Cada flujo y campaña muestra el estado: aprendiendo, ganancia probada, sin prueba o pérdida probada. Con pérdida probada y muestra mínima, la automatización se pausa sola y usted recibe un aviso."
+   },
+   "narration": {
+    "pt-BR": "Bônus que só parece lucrativo custa caro. A Prova de lucro compara quem recebeu a automação com um grupo de controle sorteado e mostra o lucro incremental real, com intervalo de confiança válido para olhar todo dia.",
+    "en": "A bonus that merely looks profitable is expensive. Profit proof compares who received the automation against a randomized control group and shows the real incremental profit, with a confidence interval that is valid to check every day.",
+    "zh-CN": "看起来盈利的红利其实很贵。利润验证把收到自动化的玩家与随机对照组比较，显示真实的增量利润，置信区间可每天查看而不失效。",
+    "es": "Un bono que solo parece rentable sale caro. La Prueba de ganancia compara a quienes recibieron la automatización con un grupo de control sorteado y muestra la ganancia incremental real, con un intervalo de confianza válido para mirar todos los días."
+   }
+  },
+  {
    "kind": "screen",
    "route": "/profit-proof",
    "actions": [
@@ -82,6 +103,99 @@
     "en": "Once an automation is proven, bring it to other brands. Check the preview and create drafts: each copy measures again with its own control group.",
     "zh-CN": "当某个自动化已被证明盈利,可以复制到其他站点。查看预览并创建草稿:每个副本都会用自己的对照组重新验证。",
     "es": "Cuando una automatización esté probada, llévela a otras casas. Vea la vista previa y cree borradores: cada copia mide de nuevo con su propio grupo de control."
+   }
+  },
+  {
+   "kind": "code",
+   "_ex": 1,
+   "caption": {
+    "pt-BR": "Exemplo · a prova em números",
+    "en": "Example · the proof in numbers",
+    "zh-CN": "示例 · 用数字证明",
+    "es": "Ejemplo · la prueba en números"
+   },
+   "code": {
+    "pt-BR": [
+     "# exemplo · régua de reativação",
+     "recebeu a régua        lucro real por jogador  R$ 42",
+     "ficou de fora (sorteio) lucro real por jogador  R$ 31",
+     "efeito = + R$ 11 por jogador",
+     "# deu prejuízo com segurança estatística → pausa sozinha",
+     "# duas ofertas → a melhor recebe mais jogadores"
+    ],
+    "en": [
+     "# example · reactivation flow",
+     "got the flow            real profit per player  $42",
+     "left out (random draw)  real profit per player  $31",
+     "effect = + $11 per player",
+     "# loss statistically confirmed → pauses itself",
+     "# two offers → the better one gets more players"
+    ],
+    "zh-CN": [
+     "# 示例 · 召回流程",
+     "收到流程      每会员真实利润 $42",
+     "随机留空      每会员真实利润 $31",
+     "效果 = 每会员 + $11",
+     "# 亏损且统计确认 → 自动暂停",
+     "# 两个优惠 → 更好的分到更多会员"
+    ],
+    "es": [
+     "# ejemplo · flujo de reactivación",
+     "recibió el flujo         ganancia real por jugador  US$ 42",
+     "quedó fuera (sorteo)     ganancia real por jugador  US$ 31",
+     "efecto = + US$ 11 por jugador",
+     "# pérdida confirmada estadísticamente → se pausa sola",
+     "# dos ofertas → la mejor recibe más jugadores"
+    ]
+   },
+   "narration": {
+    "pt-BR": "Um exemplo em números. Na régua de reativação, quem recebeu deixou quarenta e dois reais de lucro real por jogador. Quem ficou de fora, sorteado, deixou trinta e um. O efeito da régua é a diferença: onze reais por jogador. Se o resultado der prejuízo e isso for confirmado estatisticamente, a régua pausa sozinha. E quando você testa duas ofertas, a que rende mais passa a receber mais jogadores automaticamente.",
+    "en": "An example in numbers. In the reactivation flow, players who got it left forty-two in real profit each. Those randomly left out left thirty-one. The flow’s effect is the difference: eleven per player. If the result is a loss and that is statistically confirmed, the flow pauses itself. And when you test two offers, the better one automatically gets more players.",
+    "zh-CN": "用数字举例。召回流程里,收到流程的会员每人带来四十二的真实利润,随机留空的会员每人三十一。流程的效果就是差值:每个会员十一。如果结果是亏损,并且在统计上得到确认,流程会自动暂停。同时测试两个优惠时,表现更好的那个会自动分到更多会员。",
+    "es": "Un ejemplo en números. En el flujo de reactivación, quien lo recibió dejó cuarenta y dos de ganancia real por jugador. Quien quedó fuera, sorteado, dejó treinta y uno. El efecto del flujo es la diferencia: once por jugador. Si el resultado da pérdida y eso se confirma estadísticamente, el flujo se pausa solo. Y cuando prueba dos ofertas, la que rinde más pasa a recibir más jugadores automáticamente."
+   }
+  },
+  {
+   "kind": "steps",
+   "bullets": {
+    "pt-BR": [
+     "Em Configurações da própria página, defina o controle global (padrão 5%, de 0 a 20%) e o controle por automação (padrão 10%, mínimo 2%).",
+     "Defina o orçamento mensal de bônus, o retorno mínimo e os mínimos de dias e jogadores por braço.",
+     "Acompanhe a tabela: lucro incremental por jogador com intervalo, custo de bônus e retorno.",
+     "Se uma automação for pausada pelo piloto, veja o registro e use Desfazer para reativar.",
+     "Em campanhas com variantes de oferta, o piloto realoca o tráfego todo dia (Thompson sampling) mantendo exploração mínima de 5%.",
+     "Quando uma automação estiver com \"provado lucro\", use \"Levar para outras casas\": escolha as casas, veja a prévia (idioma, moeda do bônus, teto da casa, canais) e crie os rascunhos. Cada cópia mede de novo, com holdout próprio."
+    ],
+    "en": [
+     "In the page's Settings, set the global holdout (default 5%, 0 to 20%) and the control per automation (default 10%, minimum 2%).",
+     "Set the monthly bonus budget, the minimum return and the minimum days and players per arm.",
+     "Read the table: incremental profit per player with interval, bonus cost and return.",
+     "If the autopilot pauses an automation, check the log and use Undo to reactivate it.",
+     "In campaigns with offer variants, the autopilot reallocates traffic daily (Thompson sampling) keeping at least 5% exploration.",
+     "When an automation is \"profit proven\", use \"Take to other brands\": pick the brands, check the preview (language, bonus currency, brand cap, channels) and create the drafts. Each copy is measured again with its own holdout."
+    ],
+    "zh-CN": [
+     "在本页设置中设定全局对照组（默认 5%，0 到 20%）和每个自动化的对照组（默认 10%，最低 2%）。",
+     "设定每月红利预算、最低回报以及每组最少天数和玩家数。",
+     "查看表格：每位玩家的增量利润及区间、红利成本和回报。",
+     "若自动驾驶暂停了某个自动化，查看记录并用「撤销」重新启用。",
+     "对有优惠变体的活动，自动驾驶每天重新分配流量（汤普森采样），并保持至少 5% 探索。",
+     "当某个自动化达到「已证明盈利」时,点击「复制到其他站点」:选择站点,查看预览(语言、红利币种、站点上限、渠道)并创建草稿。每个副本使用自己的对照组重新测量。"
+    ],
+    "es": [
+     "En Configuración de la propia página, defina el control global (estándar 5%, de 0 a 20%) y el control por automatización (estándar 10%, mínimo 2%).",
+     "Defina el presupuesto mensual de bonos, el retorno mínimo y los mínimos de días y jugadores por brazo.",
+     "Siga la tabla: ganancia incremental por jugador con intervalo, costo de bono y retorno.",
+     "Si el piloto pausa una automatización, vea el registro y use Deshacer para reactivarla.",
+     "En campañas con variantes de oferta, el piloto reasigna el tráfico todos los días (Thompson sampling) manteniendo una exploración mínima de 5%.",
+     "Cuando una automatización esté con \"ganancia probada\", use \"Llevar a otras casas\": elija las casas, vea la vista previa (idioma, moneda del bono, tope de la casa, canales) y cree los borradores. Cada copia mide de nuevo, con su propio holdout."
+    ]
+   },
+   "narration": {
+    "pt-BR": "Para fixar, o passo a passo completo. Em Configurações da própria página, defina o controle global (padrão 5%, de 0 a 20%) e o controle por automação (padrão 10%, mínimo 2%). Defina o orçamento mensal de bônus, o retorno mínimo e os mínimos de dias e jogadores por braço. Acompanhe a tabela: lucro incremental por jogador com intervalo, custo de bônus e retorno. Se uma automação for pausada pelo piloto, veja o registro e use Desfazer para reativar. Em campanhas com variantes de oferta, o piloto realoca o tráfego todo dia (Thompson sampling) mantendo exploração mínima de 5%. Quando uma automação estiver com \"provado lucro\", use \"Levar para outras casas\": escolha as casas, veja a prévia (idioma, moeda do bônus, teto da casa, canais) e crie os rascunhos. Cada cópia mede de novo, com holdout próprio.",
+    "en": "To lock it in, here is the full step by step. In the page's Settings, set the global holdout (default 5%, 0 to 20%) and the control per automation (default 10%, minimum 2%). Set the monthly bonus budget, the minimum return and the minimum days and players per arm. Read the table: incremental profit per player with interval, bonus cost and return. If the autopilot pauses an automation, check the log and use Undo to reactivate it. In campaigns with offer variants, the autopilot reallocates traffic daily (Thompson sampling) keeping at least 5% exploration. When an automation is \"profit proven\", use \"Take to other brands\": pick the brands, check the preview (language, bonus currency, brand cap, channels) and create the drafts. Each copy is measured again with its own holdout.",
+    "zh-CN": "最后把完整步骤再过一遍。在本页设置中设定全局对照组（默认 5%，0 到 20%）和每个自动化的对照组（默认 10%，最低 2%）。设定每月红利预算、最低回报以及每组最少天数和玩家数。查看表格：每位玩家的增量利润及区间、红利成本和回报。若自动驾驶暂停了某个自动化，查看记录并用「撤销」重新启用。对有优惠变体的活动，自动驾驶每天重新分配流量（汤普森采样），并保持至少 5% 探索。当某个自动化达到「已证明盈利」时,点击「复制到其他站点」:选择站点,查看预览(语言、红利币种、站点上限、渠道)并创建草稿。每个副本使用自己的对照组重新测量。",
+    "es": "Para fijarlo, el paso a paso completo. En Configuración de la propia página, defina el control global (estándar 5%, de 0 a 20%) y el control por automatización (estándar 10%, mínimo 2%). Defina el presupuesto mensual de bonos, el retorno mínimo y los mínimos de días y jugadores por brazo. Siga la tabla: ganancia incremental por jugador con intervalo, costo de bono y retorno. Si el piloto pausa una automatización, vea el registro y use Deshacer para reactivarla. En campañas con variantes de oferta, el piloto reasigna el tráfico todos los días (Thompson sampling) manteniendo una exploración mínima de 5%. Cuando una automatización esté con \"ganancia probada\", use \"Llevar a otras casas\": elija las casas, vea la vista previa (idioma, moneda del bono, tope de la casa, canales) y cree los borradores. Cada copia mide de nuevo, con su propio holdout."
    }
   },
   {

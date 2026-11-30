@@ -1,0 +1,374 @@
+{
+ "id": "event-integration",
+ "scenes": [
+  {
+   "kind": "title",
+   "narration": {
+    "pt-BR": "Integração de eventos. Este vídeo é para o programador da plataforma da casa. Em poucos minutos ele entende como mandar cadastro, depósito e os outros eventos para o CAIYUAN, com segurança e sem duplicar nada.",
+    "en": "Event integration. This video is for the house platform's developer. In a few minutes they'll understand how to send sign-ups, deposits and the other events to CAIYUAN, securely and with no duplicates.",
+    "zh-CN": "事件对接。这个视频是给平台开发人员看的。几分钟就能弄懂,怎么把注册、充值和其他事件安全地发给 CAIYUAN,而且不会重复。",
+    "es": "Integración de eventos. Este video es para el programador de la plataforma de la casa. En pocos minutos entiende cómo enviar registro, depósito y los demás eventos a CAIYUAN, con seguridad y sin duplicar nada."
+   }
+  },
+  {
+   "kind": "code",
+   "caption": {
+    "pt-BR": "Como funciona",
+    "en": "How it works",
+    "zh-CN": "工作原理",
+    "es": "Cómo funciona"
+   },
+   "code": {
+    "pt-BR": [
+     "# cadastrou, depositou, sacou...  →  POST assinado",
+     "POST https://crm.suacasa.com/api/v1/events",
+     "Content-Type: application/json",
+     "X-Brand-Key: brk_live_8fK2...",
+     "X-Timestamp: 1795025000",
+     "X-Signature: sha256=3b1f...e9"
+    ],
+    "en": [
+     "# signed up, deposited, withdrew...  →  signed POST",
+     "POST https://crm.suacasa.com/api/v1/events",
+     "Content-Type: application/json",
+     "X-Brand-Key: brk_live_8fK2...",
+     "X-Timestamp: 1795025000",
+     "X-Signature: sha256=3b1f...e9"
+    ],
+    "zh-CN": [
+     "# 注册、充值、提现…… → 带签名的 POST",
+     "POST https://crm.suacasa.com/api/v1/events",
+     "Content-Type: application/json",
+     "X-Brand-Key: brk_live_8fK2...",
+     "X-Timestamp: 1795025000",
+     "X-Signature: sha256=3b1f...e9"
+    ],
+    "es": [
+     "# se registró, depositó, retiró...  →  POST firmado",
+     "POST https://crm.suacasa.com/api/v1/events",
+     "Content-Type: application/json",
+     "X-Brand-Key: brk_live_8fK2...",
+     "X-Timestamp: 1795025000",
+     "X-Signature: sha256=3b1f...e9"
+    ]
+   },
+   "narration": {
+    "pt-BR": "A regra é uma só: cada vez que algo acontece com um jogador na plataforma, como cadastro, depósito ou saque, a plataforma faz um POST assinado para o endereço de eventos do CRM. O CRM guarda, calcula a temperatura, move o card no Kanban e dispara as automações. São três cabeçalhos: a chave pública da casa, a hora atual em segundos e a assinatura.",
+    "en": "There's one rule: every time something happens to a player on the platform, like a sign-up, a deposit or a withdrawal, the platform makes a signed POST to the CRM's events address. The CRM stores it, works out the temperature, moves the card on the Kanban and fires the automations. There are three headers: the house's public key, the current time in seconds and the signature.",
+    "zh-CN": "规则只有一条:平台上会员每发生一件事,比如注册、充值或提现,平台就向 CRM 的事件地址发一个带签名的 POST。CRM 收到后保存、计算会员温度、移动看板卡片并触发自动流程。请求头有三个:站点公钥、当前时间(秒)和签名。",
+    "es": "La regla es una sola: cada vez que algo le pasa a un jugador en la plataforma, como registro, depósito o retiro, la plataforma hace un POST firmado a la dirección de eventos del CRM. El CRM guarda, calcula la temperatura, mueve la tarjeta en el Kanban y dispara las automatizaciones. Son tres encabezados: la clave pública de la casa, la hora actual en segundos y la firma."
+   }
+  },
+  {
+   "kind": "screen",
+   "route": "/integrations",
+   "actions": [
+    {
+     "wait": 800
+    },
+    {
+     "click": "[data-tour=api-new-key]"
+    },
+    {
+     "wait": 900
+    }
+   ],
+   "highlight": null,
+   "narration": {
+    "pt-BR": "As credenciais saem do painel, em Integrações, Nova chave. Você recebe a chave pública, o segredo e o endereço do webhook. O segredo aparece uma única vez: guarde no cofre de segredos do servidor da plataforma, nunca no navegador nem no aplicativo. Faça uma chave por sistema, assim dá para revogar uma sem parar as outras.",
+    "en": "The credentials come from the panel, under Integrations, New key. You get the public key, the secret and the webhook address. The secret is shown only once: keep it in the platform server's secret vault, never in the browser or the app. Make one key per system, so you can revoke one without stopping the others.",
+    "zh-CN": "凭证在面板里生成:集成,新建密钥。你会拿到公钥、密钥和 Webhook 地址。密钥只显示一次,请保存在平台服务器的密钥库里,绝不能放在浏览器或 App 里。每个系统用一把密钥,这样吊销其中一把不会影响其他的。",
+    "es": "Las credenciales salen del panel, en Integraciones, Nueva clave. Recibe la clave pública, el secreto y la dirección del webhook. El secreto aparece una sola vez: guárdelo en el gestor de secretos del servidor de la plataforma, nunca en el navegador ni en la app. Haga una clave por sistema, así puede revocar una sin detener las otras."
+   }
+  },
+  {
+   "kind": "code",
+   "caption": {
+    "pt-BR": "A assinatura",
+    "en": "The signature",
+    "zh-CN": "签名",
+    "es": "La firma"
+   },
+   "code": {
+    "pt-BR": [
+     "# texto assinado",
+     "<X-Timestamp> + \".\" + <corpo exatamente como foi enviado>",
+     "",
+     "sig = hmac_sha256(SEGREDO, ts + \".\" + body).hex()",
+     "X-Signature: sha256=<sig>",
+     "",
+     "# |agora − X-Timestamp| > 5 min  →  401"
+    ],
+    "en": [
+     "# signed text",
+     "<X-Timestamp> + \".\" + <body exactly as sent>",
+     "",
+     "sig = hmac_sha256(SECRET, ts + \".\" + body).hex()",
+     "X-Signature: sha256=<sig>",
+     "",
+     "# |now − X-Timestamp| > 5 min  →  401"
+    ],
+    "zh-CN": [
+     "# 被签名的文本",
+     "<X-Timestamp> + \".\" + <原样发送的请求体>",
+     "",
+     "sig = hmac_sha256(SECRET, ts + \".\" + body).hex()",
+     "X-Signature: sha256=<sig>",
+     "",
+     "# |当前时间 − X-Timestamp| > 5 分钟 → 401"
+    ],
+    "es": [
+     "# texto firmado",
+     "<X-Timestamp> + \".\" + <cuerpo exactamente como se envió>",
+     "",
+     "sig = hmac_sha256(SECRETO, ts + \".\" + body).hex()",
+     "X-Signature: sha256=<sig>",
+     "",
+     "# |ahora − X-Timestamp| > 5 min  →  401"
+    ]
+   },
+   "narration": {
+    "pt-BR": "A assinatura é um HMAC SHA duzentos e cinquenta e seis, em hexadecimal, usando o segredo como chave. O texto assinado é a hora, um ponto e o corpo exatamente como foi enviado. Esse é o erro mais comum: assinar o JSON e depois serializar de novo, mudando espaços ou ordem. Assine os mesmos bytes que você manda. E se a hora da requisição tiver mais de cinco minutos de diferença para o relógio do CRM, ela é recusada, como proteção contra reenvio malicioso.",
+    "en": "The signature is an HMAC SHA two fifty-six, in hex, using the secret as the key. The signed text is the timestamp, a dot and the body exactly as sent. This is the most common mistake: signing the JSON and then serializing it again, changing spaces or order. Sign the same bytes you send. And if the request time is more than five minutes off the CRM clock, it's refused, as protection against malicious replay.",
+    "zh-CN": "签名是 HMAC SHA256,十六进制,用密钥作为 key。被签名的文本是:时间戳、一个点,再加上原样发送的请求体。最常见的错误是签完名后又重新序列化 JSON,改变了空格或字段顺序。一定要签你实际发送的那串字节。另外,如果请求时间和 CRM 服务器时间相差超过五分钟,请求会被拒绝,用来防止恶意重放。",
+    "es": "La firma es un HMAC SHA doscientos cincuenta y seis, en hexadecimal, usando el secreto como clave. El texto firmado es la hora, un punto y el cuerpo exactamente como se envió. Este es el error más común: firmar el JSON y después serializarlo de nuevo, cambiando espacios u orden. Firme los mismos bytes que envía. Y si la hora de la solicitud tiene más de cinco minutos de diferencia con el reloj del CRM, se rechaza, como protección contra reenvíos maliciosos."
+   }
+  },
+  {
+   "kind": "code",
+   "caption": {
+    "pt-BR": "Evento de cadastro",
+    "en": "Sign-up event",
+    "zh-CN": "注册事件",
+    "es": "Evento de registro"
+   },
+   "code": {
+    "all": [
+     "{",
+     "  \"event_id\": \"reg-88213\",",
+     "  \"type\": \"cadastro\",",
+     "  \"occurred_at\": \"2026-11-18T14:05:00-03:00\",",
+     "  \"player_id\": \"88213\",",
+     "  \"name\": \"Ana\", \"phone\": \"+5521999990000\",",
+     "  \"country\": \"BR\", \"language\": \"pt\", \"currency\": \"BRL\",",
+     "  \"ref_id\": \"blog-joao\", \"utm_source\": \"meta\", \"fbp\": \"fb.1...\",",
+     "  \"marketing_consent\": { \"whatsapp\": true, \"email\": false, \"sms\": false }",
+     "}"
+    ]
+   },
+   "narration": {
+    "pt-BR": "Todo evento tem quatro campos obrigatórios: o event id, que é único na plataforma, o tipo, a data em que aconteceu com fuso, e o id do jogador. No cadastro, mande também os contatos, país, idioma e moeda. O ref id liga o jogador ao influenciador ou afiliado que trouxe ele. Os campos de UTM e da Meta ligam ao anúncio. E o consentimento diz por quais canais ele aceita receber mensagem: o CRM respeita isso sempre.",
+    "en": "Every event has four required fields: the event id, unique on the platform, the type, when it happened with time zone, and the player id. For a sign-up, also send contacts, country, language and currency. The ref id ties the player to the influencer or affiliate who brought them. The UTM and Meta fields tie them to the ad. And consent says which channels they accept messages on: the CRM always respects it.",
+    "zh-CN": "每个事件都有四个必填字段:event id(在平台内唯一)、类型、带时区的发生时间,以及会员 id。注册事件还要发联系方式、国家、语言和货币。ref id 把会员和带他来的主播或代理关联起来。UTM 和 Meta 的字段把他和广告关联起来。consent 说明他愿意通过哪些渠道接收消息,CRM 会一直遵守。",
+    "es": "Todo evento tiene cuatro campos obligatorios: el event id, único en la plataforma, el tipo, la fecha en que ocurrió con huso horario, y el id del jugador. En el registro, envíe también los contactos, país, idioma y moneda. El ref id une al jugador con el influencer o afiliado que lo trajo. Los campos UTM y de Meta lo unen al anuncio. Y el consentimiento dice por qué canales acepta recibir mensajes: el CRM lo respeta siempre."
+   }
+  },
+  {
+   "kind": "code",
+   "caption": {
+    "pt-BR": "Evento de depósito",
+    "en": "Deposit event",
+    "zh-CN": "充值事件",
+    "es": "Evento de depósito"
+   },
+   "code": {
+    "all": [
+     "{",
+     "  \"event_id\": \"dep-551902\",",
+     "  \"type\": \"deposito\",",
+     "  \"occurred_at\": \"2026-11-18T14:09:30-03:00\",",
+     "  \"player_id\": \"88213\",",
+     "  \"transaction_id\": \"tx-551902\",",
+     "  \"amount\": \"200.00\", \"currency\": \"BRL\",",
+     "  \"method\": \"pix\", \"gateway\": \"gw-1\"",
+     "}"
+    ]
+   },
+   "narration": {
+    "pt-BR": "O depósito leva o id da transação, o valor e a moeda. Atenção num detalhe: o valor vai como texto decimal, entre aspas, para não perder centavos. O método e o gateway são opcionais, mas liberam o lucro real por taxa de pagamento e o radar de saque. Cadastro e depósito são os dois eventos obrigatórios: com eles o Kanban já funciona.",
+    "en": "The deposit carries the transaction id, the amount and the currency. Watch one detail: the amount goes as a decimal string, in quotes, so no cents are lost. Method and gateway are optional, but they unlock real profit by payment fee and the withdrawal radar. Sign-up and deposit are the two required events: with them, the Kanban already works.",
+    "zh-CN": "充值事件带交易 id、金额和货币。注意一个细节:金额用带引号的十进制字符串,这样不会丢失分。支付方式和通道是选填,但填了就能按通道费算真实利润,也能用提现雷达。注册和充值是两个必需事件,有了它们看板就能运转。",
+    "es": "El depósito lleva el id de la transacción, el monto y la moneda. Ojo con un detalle: el monto va como texto decimal, entre comillas, para no perder centavos. El método y el gateway son opcionales, pero habilitan la ganancia real por comisión de pago y el radar de retiros. Registro y depósito son los dos eventos obligatorios: con ellos el Kanban ya funciona."
+   }
+  },
+  {
+   "kind": "code",
+   "caption": {
+    "pt-BR": "Eventos que liberam mais funções",
+    "en": "Events that unlock more",
+    "zh-CN": "解锁更多功能的事件",
+    "es": "Eventos que habilitan más funciones"
+   },
+   "code": {
+    "pt-BR": [
+     "deposito_iniciado    → recuperar PIX/QR gerado e não pago",
+     "saque_solicitado · saque_pago · saque_recusado  → radar de saque",
+     "resumo_apostas       → lucro real por jogo e categoria",
+     "bonus_concedido · bonus_cumprido · bonus_cancelado",
+     "autoexclusao         → nunca recebe mensagem",
+     "login · kyc · chargeback · aposta  (opcionais)"
+    ],
+    "en": [
+     "deposito_iniciado    → recover payments generated but not paid",
+     "saque_solicitado · saque_pago · saque_recusado  → withdrawal radar",
+     "resumo_apostas       → real profit by game and category",
+     "bonus_concedido · bonus_cumprido · bonus_cancelado",
+     "autoexclusao         → never gets a message",
+     "login · kyc · chargeback · aposta  (optional)"
+    ],
+    "zh-CN": [
+     "deposito_iniciado    → 召回生成了付款码却没付的会员",
+     "saque_solicitado · saque_pago · saque_recusado → 提现雷达",
+     "resumo_apostas       → 按游戏和类别算真实利润",
+     "bonus_concedido · bonus_cumprido · bonus_cancelado",
+     "autoexclusao         → 永远不发消息",
+     "login · kyc · chargeback · aposta(选填)"
+    ],
+    "es": [
+     "deposito_iniciado    → recuperar pagos generados y no pagados",
+     "saque_solicitado · saque_pago · saque_recusado  → radar de retiros",
+     "resumo_apostas       → ganancia real por juego y categoría",
+     "bonus_concedido · bonus_cumprido · bonus_cancelado",
+     "autoexclusao         → nunca recibe mensajes",
+     "login · kyc · chargeback · aposta  (opcionales)"
+    ]
+   },
+   "narration": {
+    "pt-BR": "Depois vêm os recomendados. Depósito iniciado recupera quem gerou o PIX e não pagou. Os eventos de saque alimentam o radar de saque. O resumo de apostas, um por jogador por dia, libera o lucro real por jogo. Os de bônus mostram o custo real de cada bônus. E a autoexclusão é sagrada: quem pediu para se afastar nunca recebe mensagem. Login, KYC, chargeback e aposta são opcionais.",
+    "en": "Then come the recommended ones. Deposit started recovers players who generated the payment and didn't pay. The withdrawal events feed the withdrawal radar. The bet summary, one per player per day, unlocks real profit by game. The bonus events show the real cost of each bonus. And self-exclusion is sacred: anyone who asked to step away never gets a message. Login, KYC, chargeback and bet are optional.",
+    "zh-CN": "然后是推荐事件。充值发起事件可以召回生成了付款码却没付的会员。提现相关事件给提现雷达提供数据。投注汇总每个会员每天一条,有了它才能按游戏算真实利润。彩金相关事件显示每笔彩金的真实成本。自我排除是红线:申请暂离的会员永远不会收到消息。登录、KYC、拒付和单笔投注是选填。",
+    "es": "Después vienen los recomendados. Depósito iniciado recupera a quien generó el pago y no pagó. Los eventos de retiro alimentan el radar de retiros. El resumen de apuestas, uno por jugador por día, habilita la ganancia real por juego. Los de bono muestran el costo real de cada bono. Y la autoexclusión es sagrada: quien pidió alejarse nunca recibe mensajes. Login, KYC, chargeback y apuesta son opcionales."
+   }
+  },
+  {
+   "kind": "code",
+   "caption": {
+    "pt-BR": "A resposta e quando reenviar",
+    "en": "The response and when to retry",
+    "zh-CN": "响应与重试",
+    "es": "La respuesta y cuándo reenviar"
+   },
+   "code": {
+    "pt-BR": [
+     "202 { \"results\": [",
+     "  { \"event_id\": \"reg-88213\", \"status\": \"accepted\" },",
+     "  { \"event_id\": \"dep-551902\", \"status\": \"duplicate\" },",
+     "  { \"event_id\": \"x-1\", \"status\": \"rejected\", \"reason\": \"amount...\" } ] }",
+     "",
+     "# reenviar só em 5xx · 429 (Retry-After) · falha de rede",
+     "# 400 · 401 · 403 → corrigir, não reenviar",
+     "# lote: { \"events\": [ ... até 500 ] } · 100 req/s por chave"
+    ],
+    "en": [
+     "202 { \"results\": [",
+     "  { \"event_id\": \"reg-88213\", \"status\": \"accepted\" },",
+     "  { \"event_id\": \"dep-551902\", \"status\": \"duplicate\" },",
+     "  { \"event_id\": \"x-1\", \"status\": \"rejected\", \"reason\": \"amount...\" } ] }",
+     "",
+     "# retry only on 5xx · 429 (Retry-After) · network failure",
+     "# 400 · 401 · 403 → fix, do not retry",
+     "# batch: { \"events\": [ ... up to 500 ] } · 100 req/s per key"
+    ],
+    "zh-CN": [
+     "202 { \"results\": [",
+     "  { \"event_id\": \"reg-88213\", \"status\": \"accepted\" },",
+     "  { \"event_id\": \"dep-551902\", \"status\": \"duplicate\" },",
+     "  { \"event_id\": \"x-1\", \"status\": \"rejected\", \"reason\": \"amount...\" } ] }",
+     "",
+     "# 只在 5xx · 429(Retry-After)· 网络故障时重发",
+     "# 400 · 401 · 403 → 修正,不要重发",
+     "# 批量:{ \"events\": [ …最多 500 ] } · 每把密钥 100 次/秒"
+    ],
+    "es": [
+     "202 { \"results\": [",
+     "  { \"event_id\": \"reg-88213\", \"status\": \"accepted\" },",
+     "  { \"event_id\": \"dep-551902\", \"status\": \"duplicate\" },",
+     "  { \"event_id\": \"x-1\", \"status\": \"rejected\", \"reason\": \"amount...\" } ] }",
+     "",
+     "# reenviar solo con 5xx · 429 (Retry-After) · falla de red",
+     "# 400 · 401 · 403 → corregir, no reenviar",
+     "# lote: { \"events\": [ ... hasta 500 ] } · 100 req/s por clave"
+    ]
+   },
+   "narration": {
+    "pt-BR": "A resposta traz o resultado de cada evento. Aceito, está na fila. Duplicado quer dizer que esse event id já tinha chegado, então reenviar é seguro e nunca conta duas vezes. Recusado vem com o motivo, e não adianta reenviar igual: corrija o evento. Reenvie só em erro cinco xx, quatrocentos e vinte e nove ou falha de rede, com espera crescente. Para volume alto, mande lotes de até quinhentos eventos.",
+    "en": "The response gives the result for each event. Accepted means it's queued. Duplicate means that event id had already arrived, so resending is safe and never counts twice. Rejected comes with the reason, and resending the same thing won't help: fix the event. Retry only on five-hundred errors, four twenty-nine or network failure, with growing waits. For high volume, send batches of up to five hundred events.",
+    "zh-CN": "响应里有每个事件的结果。accepted 表示已进入队列。duplicate 表示这个 event id 之前已经收到过,所以重发是安全的,绝不会重复计算。rejected 会附上原因,原样重发没有用,要先修正事件。只有遇到 5xx、429 或网络故障时才重发,并逐步加长等待时间。流量大时,用批量发送,每批最多五百个事件。",
+    "es": "La respuesta trae el resultado de cada evento. Aceptado: está en la cola. Duplicado: ese event id ya había llegado, así que reenviar es seguro y nunca cuenta dos veces. Rechazado viene con el motivo, y no sirve reenviar igual: corrija el evento. Reenvíe solo con error cinco xx, cuatrocientos veintinueve o falla de red, con espera creciente. Para volumen alto, envíe lotes de hasta quinientos eventos."
+   }
+  },
+  {
+   "kind": "screen",
+   "route": "/integrations",
+   "actions": [
+    {
+     "wait": 800
+    },
+    {
+     "scroll": "[data-tour=api-test]"
+    }
+   ],
+   "highlight": "[data-tour=api-test]",
+   "narration": {
+    "pt-BR": "Antes de ligar a produção, teste. Daqui do painel dá para mandar um evento de teste e ver a resposta na hora. O contrato completo vem com exemplos prontos, em várias linguagens, para o programador copiar.",
+    "en": "Before going live, test. From here in the panel you can send a test event and see the response right away. The full contract comes with ready examples, in several languages, for the developer to copy.",
+    "zh-CN": "正式上线前先测试。在面板这里可以发送测试事件,马上看到响应。完整的事件协议附带多种语言的现成示例,开发人员可以直接复制。",
+    "es": "Antes de pasar a producción, pruebe. Desde aquí en el panel puede enviar un evento de prueba y ver la respuesta al instante. El contrato completo trae ejemplos listos, en varios lenguajes, para que el programador copie."
+   }
+  },
+  {
+   "kind": "screen",
+   "route": "/integrations",
+   "actions": [
+    {
+     "wait": 800
+    },
+    {
+     "scroll": "[data-tour=events-log]"
+    }
+   ],
+   "highlight": "[data-tour=events-log]",
+   "narration": {
+    "pt-BR": "E aqui você acompanha tudo que chega, ao vivo. Se aparecer erro de assinatura, confira três coisas: se o segredo é o da chave certa, se você assinou o corpo exato que enviou e se o relógio do servidor da plataforma está sincronizado.",
+    "en": "And here you follow everything that arrives, live. If you see a signature error, check three things: that the secret belongs to the right key, that you signed the exact body you sent, and that the platform server's clock is in sync.",
+    "zh-CN": "在这里可以实时看到所有进来的事件。如果出现签名错误,检查三件事:密钥是不是对应这把公钥,签名的是不是实际发送的请求体,以及平台服务器的时间是否同步。",
+    "es": "Y aquí sigue todo lo que llega, en vivo. Si aparece un error de firma, revise tres cosas: que el secreto sea el de la clave correcta, que firmó el cuerpo exacto que envió y que el reloj del servidor de la plataforma esté sincronizado."
+   }
+  },
+  {
+   "kind": "tips",
+   "bullets": {
+    "pt-BR": [
+     "Assine os bytes exatos que você envia",
+     "event_id único: reenviar nunca duplica",
+     "Valores como texto decimal: \"200.00\"",
+     "Autoexclusão sempre respeitada"
+    ],
+    "en": [
+     "Sign the exact bytes you send",
+     "Unique event_id: resending never duplicates",
+     "Amounts as decimal strings: \"200.00\"",
+     "Self-exclusion always respected"
+    ],
+    "zh-CN": [
+     "签名必须基于实际发送的字节",
+     "event_id 唯一:重发不会重复",
+     "金额用十进制字符串:\"200.00\"",
+     "自我排除永远被遵守"
+    ],
+    "es": [
+     "Firme los bytes exactos que envía",
+     "event_id único: reenviar nunca duplica",
+     "Montos como texto decimal: \"200.00\"",
+     "La autoexclusión siempre se respeta"
+    ]
+   },
+   "narration": {
+    "pt-BR": "Resumindo: assine os bytes exatos, use um event id único, mande valores como texto decimal e sempre envie a autoexclusão. Com cadastro e depósito chegando, o CAIYUAN já trabalha. Os outros eventos você liga aos poucos.",
+    "en": "To sum up: sign the exact bytes, use a unique event id, send amounts as decimal strings and always send self-exclusion. With sign-ups and deposits arriving, CAIYUAN is already working. You can add the other events little by little.",
+    "zh-CN": "总结一下:签名要基于实际字节,event id 保持唯一,金额用十进制字符串,自我排除事件一定要发。只要注册和充值事件进来,CAIYUAN 就开始工作了。其他事件可以逐步接入。",
+    "es": "En resumen: firme los bytes exactos, use un event id único, envíe los montos como texto decimal y siempre envíe la autoexclusión. Con registro y depósito llegando, CAIYUAN ya trabaja. Los demás eventos los conecta de a poco."
+   }
+  }
+ ]
+}

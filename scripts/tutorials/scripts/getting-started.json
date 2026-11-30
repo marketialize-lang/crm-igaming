@@ -5,6 +5,27 @@
    "kind": "title"
   },
   {
+   "kind": "why",
+   "text": {
+    "pt-BR": "O CRM junta tudo o que a sua casa sabe sobre cada jogador (cadastro, depósitos, tempo sem depositar) e age sozinho para trazer o dinheiro de volta. Como você instalou no seu próprio servidor, o painel foi feito para se explicar sozinho.",
+    "en": "The CRM gathers everything your brand knows about each player (registration, deposits, time since last deposit) and acts on its own to bring money back. Because you installed it on your own server, the panel is built to explain itself.",
+    "zh-CN": "CRM 汇总站点掌握的每位会员的全部信息(注册、充值、未充值天数),并自动行动把资金拉回来。系统部署在您自己的服务器上,面板被设计为可以自我说明。",
+    "es": "El CRM reúne todo lo que su casa sabe sobre cada jugador (registro, depósitos, tiempo sin depositar) y actúa solo para traer el dinero de vuelta. Como lo instaló en su propio servidor, el panel está hecho para explicarse solo."
+   },
+   "where": {
+    "pt-BR": "Siga o assistente de primeira configuração (faixa no topo do painel) e depois use os tutoriais na ordem da lista.",
+    "en": "Follow the first-setup assistant (the banner at the top of the panel), then use the tutorials in list order.",
+    "zh-CN": "先完成首次配置向导(面板顶部的横幅),再按列表顺序观看教程。",
+    "es": "Siga el asistente de primera configuración (franja en la parte superior del panel) y luego use los tutoriales en el orden de la lista."
+   },
+   "narration": {
+    "pt-BR": "O CRM junta tudo o que a sua casa sabe sobre cada jogador (cadastro, depósitos, tempo sem depositar) e age sozinho para trazer o dinheiro de volta. Como você instalou no seu próprio servidor, o painel foi feito para se explicar sozinho.",
+    "en": "The CRM gathers everything your brand knows about each player (registration, deposits, time since last deposit) and acts on its own to bring money back. Because you installed it on your own server, the panel is built to explain itself.",
+    "zh-CN": "CRM 汇总站点掌握的每位会员的全部信息(注册、充值、未充值天数),并自动行动把资金拉回来。系统部署在您自己的服务器上,面板被设计为可以自我说明。",
+    "es": "El CRM reúne todo lo que su casa sabe sobre cada jugador (registro, depósitos, tiempo sin depositar) y actúa solo para traer el dinero de vuelta. Como lo instaló en su propio servidor, el panel está hecho para explicarse solo."
+   }
+  },
+  {
    "kind": "screen",
    "route": "/",
    "actions": [
@@ -104,6 +125,45 @@
     "en": "Here in Tutorials you find a video and a guide for each feature, in the right order. If you get stuck on a screen, come back here before touching what you do not know.",
     "zh-CN": "在「教程」里,每个功能都有视频和图文指南,并按合适的顺序排列。在某个页面卡住时,先回到这里,不要乱动不熟悉的设置。",
     "es": "Aquí en Tutoriales encuentra un video y una guía de cada función, en el orden correcto. Si se traba en alguna pantalla, vuelva aquí antes de tocar lo que no conoce."
+   }
+  },
+  {
+   "kind": "steps",
+   "bullets": {
+    "pt-BR": [
+     "Conclua o assistente de primeira configuração: idioma, empresa, primeira casa, licença e chave de API.",
+     "Peça ao programador da plataforma da casa para enviar eventos (veja o tutorial \"Conectar a casa\"). Sem eventos, o painel fica vazio.",
+     "Quando o primeiro evento chegar, abra o Kanban e veja os jogadores nas colunas de temperatura.",
+     "Ative uma régua automática simples (ex.: lembrete de quem cadastrou e não depositou) em Réguas.",
+     "Todo dia, comece pela Fila do dia e termine no Relatório diário."
+    ],
+    "en": [
+     "Finish the first-setup assistant: language, company, first brand, license and API key.",
+     "Ask your platform developer to send events (see the \"Connect your brand\" tutorial). Without events the panel stays empty.",
+     "When the first event arrives, open the board and watch players appear in the temperature columns.",
+     "Turn on one simple automation flow (e.g. a reminder for players who registered but did not deposit) under Flows.",
+     "Every day, start with the Daily queue and finish with the Daily report."
+    ],
+    "zh-CN": [
+     "完成首次配置向导:语言、公司、第一个站点、授权和 API密钥。",
+     "请平台开发人员发送事件(见教程「接入站点」)。没有事件,面板是空的。",
+     "第一个事件到达后,打开看板,查看会员出现在各个热度列中。",
+     "在「自动化流程」中开启一个简单的流程(例如提醒已注册但未充值的会员)。",
+     "每天先看「今日待办」,最后查看「日报」。"
+    ],
+    "es": [
+     "Concluya el asistente de primera configuración: idioma, empresa, primera casa, licencia y clave de API.",
+     "Pida al programador de la plataforma de la casa que envíe eventos (vea el tutorial \"Conectar la casa\"). Sin eventos, el panel queda vacío.",
+     "Cuando llegue el primer evento, abra el Kanban y vea a los jugadores en las columnas de temperatura.",
+     "Active un flujo automático simple (ej.: recordatorio para quien se registró y no depositó) en Flujos.",
+     "Todos los días, empiece por la Cola del día y termine en el Informe diario."
+    ]
+   },
+   "narration": {
+    "pt-BR": "Para fixar, o passo a passo completo. Conclua o assistente de primeira configuração: idioma, empresa, primeira casa, licença e chave de API. Peça ao programador da plataforma da casa para enviar eventos (veja o tutorial \"Conectar a casa\"). Sem eventos, o painel fica vazio. Quando o primeiro evento chegar, abra o Kanban e veja os jogadores nas colunas de temperatura. Ative uma régua automática simples (por exemplo lembrete de quem cadastrou e não depositou) em Réguas. Todo dia, comece pela Fila do dia e termine no Relatório diário.",
+    "en": "To lock it in, here is the full step by step. Finish the first-setup assistant: language, company, first brand, license and API key. Ask your platform developer to send events (see the \"Connect your brand\" tutorial). Without events the panel stays empty. When the first event arrives, open the board and watch players appear in the temperature columns. Turn on one simple automation flow (for example a reminder for players who registered but did not deposit) under Flows. Every day, start with the Daily queue and finish with the Daily report.",
+    "zh-CN": "最后把完整步骤再过一遍。完成首次配置向导:语言、公司、第一个站点、授权和 API密钥。请平台开发人员发送事件(见教程「接入站点」)。没有事件,面板是空的。第一个事件到达后,打开看板,查看会员出现在各个热度列中。在「自动化流程」中开启一个简单的流程(例如提醒已注册但未充值的会员)。每天先看「今日待办」,最后查看「日报」。",
+    "es": "Para fijarlo, el paso a paso completo. Concluya el asistente de primera configuración: idioma, empresa, primera casa, licencia y clave de API. Pida al programador de la plataforma de la casa que envíe eventos (vea el tutorial \"Conectar la casa\"). Sin eventos, el panel queda vacío. Cuando llegue el primer evento, abra el Kanban y vea a los jugadores en las columnas de temperatura. Active un flujo automático simple (ej.: recordatorio para quien se registró y no depositó) en Flujos. Todos los días, empiece por la Cola del día y termine en el Informe diario."
    }
   },
   {

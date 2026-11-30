@@ -5,6 +5,27 @@
    "kind": "title"
   },
   {
+   "kind": "why",
+   "text": {
+    "pt-BR": "Uma régua é uma sequência automática: gatilho, espera, condição e ação. Ela cuida do jogador no momento certo, todos os dias, sem ninguém precisar lembrar.",
+    "en": "A flow is an automatic sequence: trigger, wait, condition and action. It looks after the player at the right moment, every day, with nobody needing to remember.",
+    "zh-CN": "自动化流程是一连串自动执行的步骤:触发条件、等待、判断条件和动作。它在合适的时机自动跟进会员,无需任何人记得去做。",
+    "es": "Un flujo es una secuencia automática: disparador, espera, condición y acción. Atiende al jugador en el momento justo, todos los días, sin que nadie tenga que acordarse."
+   },
+   "where": {
+    "pt-BR": "Menu Réguas > Nova régua (ou comece de um modelo pronto).",
+    "en": "Flows menu > New flow (or start from a ready-made template).",
+    "zh-CN": "菜单「自动化流程」> 新建流程(或从现成模板开始)。",
+    "es": "Menú Flujos > Nuevo flujo (o empiece desde una plantilla lista)."
+   },
+   "narration": {
+    "pt-BR": "Uma régua é uma sequência automática: gatilho, espera, condição e ação. Ela cuida do jogador no momento certo, todos os dias, sem ninguém precisar lembrar.",
+    "en": "A flow is an automatic sequence: trigger, wait, condition and action. It looks after the player at the right moment, every day, with nobody needing to remember.",
+    "zh-CN": "自动化流程是一连串自动执行的步骤:触发条件、等待、判断条件和动作。它在合适的时机自动跟进会员,无需任何人记得去做。",
+    "es": "Un flujo es una secuencia automática: disparador, espera, condición y acción. Atiende al jugador en el momento justo, todos los días, sin que nadie tenga que acordarse."
+   }
+  },
+  {
    "kind": "screen",
    "route": "/journeys",
    "actions": [
@@ -116,6 +137,99 @@
     "en": "Pause or activate each flow whenever you want, and use pause all if you need to stop a brand's sending right away.",
     "zh-CN": "每个流程都可以随时暂停或启用;如果需要立刻停止某个站点的发送,可以使用「全部暂停」。",
     "es": "Pause o active cada flujo cuando quiera, y use el botón de pausar todo si necesita detener los envíos de una casa al instante."
+   }
+  },
+  {
+   "kind": "code",
+   "_ex": 1,
+   "caption": {
+    "pt-BR": "Exemplo · cadastrou e não depositou",
+    "en": "Example · signed up, no deposit",
+    "zh-CN": "示例 · 注册未充值",
+    "es": "Ejemplo · se registró y no depositó"
+   },
+   "code": {
+    "pt-BR": [
+     "gatilho  cadastro sem depósito",
+     "espera   30 min",
+     "condição já depositou?   sim → sai da régua",
+     "ação     WhatsApp: \"Oi, {nome}! Seu bônus de boas-vindas está te esperando.\"",
+     "espera   1 dia",
+     "condição já depositou?   sim → sai",
+     "ação     e-mail ou push com {bonus}"
+    ],
+    "en": [
+     "trigger    sign-up, no deposit",
+     "wait       30 min",
+     "condition  deposited?   yes → leaves the flow",
+     "action     WhatsApp: \"Hi {name}! Your welcome bonus is waiting.\"",
+     "wait       1 day",
+     "condition  deposited?   yes → leaves",
+     "action     email or push with {bonus}"
+    ],
+    "zh-CN": [
+     "触发   注册未充值",
+     "等待   30 分钟",
+     "条件   已充值?   是 → 退出流程",
+     "动作   WhatsApp:\"{姓名},你好!你的新人彩金在等你。\"",
+     "等待   1 天",
+     "条件   已充值?   是 → 退出",
+     "动作   邮件或推送,附 {彩金}"
+    ],
+    "es": [
+     "disparador  registro sin depósito",
+     "espera      30 min",
+     "condición   ¿ya depositó?   sí → sale del flujo",
+     "acción      WhatsApp: \"¡Hola, {nombre}! Tu bono de bienvenida te espera.\"",
+     "espera      1 día",
+     "condición   ¿ya depositó?   sí → sale",
+     "acción      correo o push con {bono}"
+    ]
+   },
+   "narration": {
+    "pt-BR": "Veja um exemplo completo. O gatilho é cadastro sem depósito. A régua espera trinta minutos e confere: já depositou? Se sim, o jogador sai da régua e não recebe nada. Se não, vai um WhatsApp com o nome dele. Mais um dia de espera, nova conferência, e se ainda não depositou, sai um e-mail ou push com o bônus. Cada conferência evita gastar mensagem com quem já voltou.",
+    "en": "Here is a full example. The trigger is a sign-up with no deposit. The flow waits thirty minutes and checks: deposited yet? If yes, the player leaves the flow and gets nothing. If not, a WhatsApp goes out with their name. One more day of waiting, another check, and if they still have not deposited, an email or push with the bonus goes out. Every check avoids spending a message on someone who already came back.",
+    "zh-CN": "看一个完整的例子。触发条件是注册但未充值。流程先等三十分钟,然后检查:充值了吗?如果充了,会员退出流程,什么都不会收到。如果没充,就发一条带他名字的 WhatsApp。再等一天,再检查一次,如果还没充值,就发一封带彩金的邮件或推送。每一次检查都避免把消息浪费在已经回来的人身上。",
+    "es": "Vea un ejemplo completo. El disparador es registro sin depósito. El flujo espera treinta minutos y verifica: ¿ya depositó? Si sí, el jugador sale del flujo y no recibe nada. Si no, sale un WhatsApp con su nombre. Un día más de espera, otra verificación, y si todavía no depositó, sale un correo o push con el bono. Cada verificación evita gastar mensajes en quien ya volvió."
+   }
+  },
+  {
+   "kind": "steps",
+   "bullets": {
+    "pt-BR": [
+     "Escolha o gatilho: por exemplo, cadastro sem depósito ou queda de temperatura.",
+     "Adicione os passos: esperar, conferir uma condição (já depositou?) e enviar uma mensagem ou bônus.",
+     "Escolha o canal de cada passo: WhatsApp ou os canais grátis (e-mail, notificação, pop-up).",
+     "Defina o texto nos idiomas dos seus jogadores, usando as variáveis (nome, bônus).",
+     "Ative a régua. Acompanhe quantos jogadores entraram, receberam e depositaram."
+    ],
+    "en": [
+     "Choose the trigger: for example, registered without deposit or a temperature drop.",
+     "Add the steps: wait, check a condition (did they deposit?) and send a message or bonus.",
+     "Choose the channel of each step: WhatsApp or the free channels (email, push, pop-up).",
+     "Write the text in your players' languages, using variables (name, bonus).",
+     "Activate the flow. Track how many players entered, received and deposited."
+    ],
+    "zh-CN": [
+     "选择触发条件:例如注册未充值,或热度下降。",
+     "添加步骤:等待、判断条件(是否已充值?)、发送消息或彩金。",
+     "为每个步骤选择渠道:WhatsApp 或免费渠道(邮件、通知、弹窗)。",
+     "用会员的语言填写文案,可使用变量(姓名、彩金)。",
+     "启用流程,并跟踪进入、收到消息和充值的会员数量。"
+    ],
+    "es": [
+     "Elija el disparador: por ejemplo, registro sin depósito o caída de temperatura.",
+     "Agregue los pasos: esperar, revisar una condición (¿ya depositó?) y enviar un mensaje o bono.",
+     "Elija el canal de cada paso: WhatsApp o los canales gratis (correo, notificación, pop-up).",
+     "Defina el texto en los idiomas de sus jugadores, usando las variables (nombre, bono).",
+     "Active el flujo. Siga cuántos jugadores entraron, recibieron y depositaron."
+    ]
+   },
+   "narration": {
+    "pt-BR": "Para fixar, o passo a passo completo. Escolha o gatilho: por exemplo, cadastro sem depósito ou queda de temperatura. Adicione os passos: esperar, conferir uma condição (já depositou?) e enviar uma mensagem ou bônus. Escolha o canal de cada passo: WhatsApp ou os canais grátis (e-mail, notificação, pop-up). Defina o texto nos idiomas dos seus jogadores, usando as variáveis (nome, bônus). Ative a régua. Acompanhe quantos jogadores entraram, receberam e depositaram.",
+    "en": "To lock it in, here is the full step by step. Choose the trigger: for example, registered without deposit or a temperature drop. Add the steps: wait, check a condition (did they deposit?) and send a message or bonus. Choose the channel of each step: WhatsApp or the free channels (email, push, pop-up). Write the text in your players' languages, using variables (name, bonus). Activate the flow. Track how many players entered, received and deposited.",
+    "zh-CN": "最后把完整步骤再过一遍。选择触发条件:例如注册未充值,或热度下降。添加步骤:等待、判断条件(是否已充值?)、发送消息或彩金。为每个步骤选择渠道:WhatsApp 或免费渠道(邮件、通知、弹窗)。用会员的语言填写文案,可使用变量(姓名、彩金)。启用流程,并跟踪进入、收到消息和充值的会员数量。",
+    "es": "Para fijarlo, el paso a paso completo. Elija el disparador: por ejemplo, registro sin depósito o caída de temperatura. Agregue los pasos: esperar, revisar una condición (¿ya depositó?) y enviar un mensaje o bono. Elija el canal de cada paso: WhatsApp o los canales gratis (correo, notificación, pop-up). Defina el texto en los idiomas de sus jugadores, usando las variables (nombre, bono). Active el flujo. Siga cuántos jugadores entraron, recibieron y depositaron."
    }
   },
   {

@@ -5,6 +5,27 @@
    "kind": "title"
   },
   {
+   "kind": "why",
+   "text": {
+    "pt-BR": "O Kanban mostra, de relance, quem está pegando fogo e quem está esfriando. Os cards mudam de coluna sozinhos conforme o jogador deposita ou fica sem depositar, então você sempre sabe em quem agir.",
+    "en": "The board shows at a glance who is on fire and who is cooling down. Cards move between columns by themselves as players deposit or stay away, so you always know whom to act on.",
+    "zh-CN": "看板让您一眼看出谁「火爆」、谁在变冷。会员充值或久未充值时,卡片会自动移动到对应的列,您始终知道该联系谁。",
+    "es": "El Kanban muestra de un vistazo quién está en llamas y quién se está enfriando. Las tarjetas cambian de columna solas según el jugador deposita o pasa tiempo sin depositar, así que siempre sabe sobre quién actuar."
+   },
+   "where": {
+    "pt-BR": "Menu Kanban. Ajuste as regras em Configurações > Casa > Regras de temperatura.",
+    "en": "Board menu. Adjust the rules in Settings > Brand > Temperature rules.",
+    "zh-CN": "菜单「热度看板」。规则在 设置 > 站点 > 热度规则 中调整。",
+    "es": "Menú Kanban. Ajuste las reglas en Configuración > Casa > Reglas de temperatura."
+   },
+   "narration": {
+    "pt-BR": "O Kanban mostra, de relance, quem está pegando fogo e quem está esfriando. Os cards mudam de coluna sozinhos conforme o jogador deposita ou fica sem depositar, então você sempre sabe em quem agir.",
+    "en": "The board shows at a glance who is on fire and who is cooling down. Cards move between columns by themselves as players deposit or stay away, so you always know whom to act on.",
+    "zh-CN": "看板让您一眼看出谁「火爆」、谁在变冷。会员充值或久未充值时,卡片会自动移动到对应的列,您始终知道该联系谁。",
+    "es": "El Kanban muestra de un vistazo quién está en llamas y quién se está enfriando. Las tarjetas cambian de columna solas según el jugador deposita o pasa tiempo sin depositar, así que siempre sabe sobre quién actuar."
+   }
+  },
+  {
    "kind": "screen",
    "route": "/board",
    "actions": [
@@ -116,6 +137,45 @@
     "en": "Prefer a table? Switch to list view, filter it and export the player list whenever you need.",
     "zh-CN": "更习惯表格?切换到列表视图,筛选后还可以随时导出会员名单。",
     "es": "¿Prefiere una tabla? Cambie a la vista de lista, filtre y exporte la lista de jugadores cuando lo necesite."
+   }
+  },
+  {
+   "kind": "steps",
+   "bullets": {
+    "pt-BR": [
+     "Abra o Kanban e escolha a casa. As colunas vão de Novo (cadastrou e não depositou) a Congelado.",
+     "Clique em um card para abrir a ficha do jogador.",
+     "Use os filtros e a busca para achar um jogador, ou exporte a lista.",
+     "Para agir em uma coluna inteira, crie uma campanha para ela (tutorial \"Campanhas e grupo de controle\").",
+     "Ajuste os dias de cada temperatura em Configurações se o seu ciclo de jogo for diferente."
+    ],
+    "en": [
+     "Open the board and choose the brand. Columns run from New (registered, no deposit) to Frozen.",
+     "Click a card to open the player card.",
+     "Use filters and search to find a player, or export the list.",
+     "To act on a whole column, create a campaign for it (see \"Campaigns and control group\").",
+     "Tune the days of each temperature in Settings if your play cycle is different."
+    ],
+    "zh-CN": [
+     "打开看板并选择站点。列从「新会员」(注册未充值)到「沉睡」。",
+     "点击卡片打开会员档案。",
+     "使用筛选和搜索查找会员,或导出名单。",
+     "要对整列采取行动,为该列创建营销活动(见教程「营销活动与对照组」)。",
+     "如果会员的游戏周期不同,请在设置中调整各热度对应的天数。"
+    ],
+    "es": [
+     "Abra el Kanban y elija la casa. Las columnas van de Nuevo (se registró y no depositó) a Congelado.",
+     "Haga clic en una tarjeta para abrir la ficha del jugador.",
+     "Use los filtros y la búsqueda para encontrar a un jugador, o exporte la lista.",
+     "Para actuar sobre una columna completa, cree una campaña para ella (tutorial \"Campañas y grupo de control\").",
+     "Ajuste los días de cada temperatura en Configuración si su ciclo de juego es diferente."
+    ]
+   },
+   "narration": {
+    "pt-BR": "Para fixar, o passo a passo completo. Abra o Kanban e escolha a casa. As colunas vão de Novo (cadastrou e não depositou) a Congelado. Clique em um card para abrir a ficha do jogador. Use os filtros e a busca para achar um jogador, ou exporte a lista. Para agir em uma coluna inteira, crie uma campanha para ela (tutorial \"Campanhas e grupo de controle\"). Ajuste os dias de cada temperatura em Configurações se o seu ciclo de jogo for diferente.",
+    "en": "To lock it in, here is the full step by step. Open the board and choose the brand. Columns run from New (registered, no deposit) to Frozen. Click a card to open the player card. Use filters and search to find a player, or export the list. To act on a whole column, create a campaign for it (see \"Campaigns and control group\"). Tune the days of each temperature in Settings if your play cycle is different.",
+    "zh-CN": "最后把完整步骤再过一遍。打开看板并选择站点。列从「新会员」(注册未充值)到「沉睡」。点击卡片打开会员档案。使用筛选和搜索查找会员,或导出名单。要对整列采取行动,为该列创建营销活动(见教程「营销活动与对照组」)。如果会员的游戏周期不同,请在设置中调整各热度对应的天数。",
+    "es": "Para fijarlo, el paso a paso completo. Abra el Kanban y elija la casa. Las columnas van de Nuevo (se registró y no depositó) a Congelado. Haga clic en una tarjeta para abrir la ficha del jugador. Use los filtros y la búsqueda para encontrar a un jugador, o exporte la lista. Para actuar sobre una columna completa, cree una campaña para ella (tutorial \"Campañas y grupo de control\"). Ajuste los días de cada temperatura en Configuración si su ciclo de juego es diferente."
    }
   },
   {

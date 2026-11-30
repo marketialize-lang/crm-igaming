@@ -5,6 +5,27 @@
    "kind": "title"
   },
   {
+   "kind": "why",
+   "text": {
+    "pt-BR": "O GGR engana: depois de bônus, royalty dos jogos, taxas de pagamento, imposto e comissões, muito jogador \"lucrativo\" dá prejuízo. O Lucro real mostra o que sobra de verdade, por jogador, casa, país e jogo.",
+    "en": "GGR is misleading: after bonuses, game royalties, payment fees, tax and commissions, many \"profitable\" players actually lose you money. Real profit shows what is truly left, per player, brand, country and game.",
+    "zh-CN": "GGR 会误导:扣掉红利、游戏版税、支付手续费、税费和佣金后,很多「赚钱」的会员其实在亏钱。真实利润按会员、站点、国家和游戏显示真正剩下的钱。",
+    "es": "El GGR engaña: después de bonos, regalías de los juegos, comisiones de pago, impuestos y comisiones, muchos jugadores \"rentables\" dan pérdida. La Ganancia real muestra lo que realmente queda, por jugador, casa, país y juego."
+   },
+   "where": {
+    "pt-BR": "Abra Lucro real no menu. Escolha o período e o país, veja a cascata do GGR até o lucro e use o controle deslizante para simular mover jogadores para jogos sem royalty. Os custos ficam em Configurações > Custos.",
+    "en": "Open Real profit in the menu. Pick the period and country, read the waterfall from GGR to profit and use the slider to simulate moving play to royalty-free games. Costs live under Settings > Costs.",
+    "zh-CN": "在菜单中打开「真实利润」。选择周期和国家,查看从 GGR 到利润的瀑布图,并用滑块模拟把投注转到零版税游戏。成本在「设置 > 成本」中维护。",
+    "es": "Abra Ganancia real en el menú. Elija el período y el país, vea la cascada del GGR a la ganancia y use el control deslizante para simular mover jugadores a juegos sin regalías. Los costos están en Configuración > Costos."
+   },
+   "narration": {
+    "pt-BR": "O GGR engana: depois de bônus, royalty dos jogos, taxas de pagamento, imposto e comissões, muito jogador \"lucrativo\" dá prejuízo. O Lucro real mostra o que sobra de verdade, por jogador, casa, país e jogo.",
+    "en": "GGR is misleading: after bonuses, game royalties, payment fees, tax and commissions, many \"profitable\" players actually lose you money. Real profit shows what is truly left, per player, brand, country and game.",
+    "zh-CN": "GGR 会误导:扣掉红利、游戏版税、支付手续费、税费和佣金后,很多「赚钱」的会员其实在亏钱。真实利润按会员、站点、国家和游戏显示真正剩下的钱。",
+    "es": "El GGR engaña: después de bonos, regalías de los juegos, comisiones de pago, impuestos y comisiones, muchos jugadores \"rentables\" dan pérdida. La Ganancia real muestra lo que realmente queda, por jugador, casa, país y juego."
+   }
+  },
+  {
    "kind": "screen",
    "route": "/profit",
    "actions": [
@@ -104,6 +125,103 @@
     "en": "Everything depends on correct costs. Under Settings, Costs, check royalty per provider, payment fees and each country's tax.",
     "zh-CN": "一切都取决于成本是否准确。在设置的「成本」中核对各服务商版税、支付费用和各国税率。",
     "es": "Todo depende de costos correctos. En Configuración, Costos, revise la regalía por proveedor, las comisiones de pago y el impuesto de cada país."
+   }
+  },
+  {
+   "kind": "code",
+   "_ex": 1,
+   "caption": {
+    "pt-BR": "Exemplo · do GGR ao lucro real",
+    "en": "Example · from GGR to real profit",
+    "zh-CN": "示例 · 从 GGR 到真实利润",
+    "es": "Ejemplo · del GGR a la ganancia real"
+   },
+   "code": {
+    "pt-BR": [
+     "# exemplo · uma casa, um mês",
+     "GGR                    1.000.000",
+     "− royalty provedores     140.000",
+     "− imposto do país         120.000",
+     "− taxas de pagamento       45.000",
+     "− bônus                   100.000",
+     "− afiliados e blogueiros  150.000",
+     "= lucro real              445.000"
+    ],
+    "en": [
+     "# example · one house, one month",
+     "GGR                       1,000,000",
+     "− provider royalties        140,000",
+     "− country tax               120,000",
+     "− payment fees               45,000",
+     "− bonuses                   100,000",
+     "− affiliates & influencers  150,000",
+     "= real profit               445,000"
+    ],
+    "zh-CN": [
+     "# 示例 · 一个站点 · 一个月",
+     "GGR          1,000,000",
+     "− 厂商分成      140,000",
+     "− 当地税费      120,000",
+     "− 支付通道费     45,000",
+     "− 彩金          100,000",
+     "− 代理和主播    150,000",
+     "= 真实利润      445,000"
+    ],
+    "es": [
+     "# ejemplo · una casa, un mes",
+     "GGR                         1.000.000",
+     "− royalty de proveedores       140.000",
+     "− impuesto del país            120.000",
+     "− comisiones de pago            45.000",
+     "− bonos                        100.000",
+     "− afiliados e influencers      150.000",
+     "= ganancia real                445.000"
+    ]
+   },
+   "narration": {
+    "pt-BR": "Um exemplo de um mês. A casa fez um milhão de GGR. Saem cento e quarenta mil de royalty dos provedores, cento e vinte mil de imposto, quarenta e cinco mil de taxas de pagamento, cem mil de bônus e cento e cinquenta mil de afiliados e blogueiros. Sobram quatrocentos e quarenta e cinco mil de lucro real. É esse número, quebrado por jogador, país e jogo, que o CAIYUAN usa para decidir onde investir e onde cortar.",
+    "en": "A one-month example. The house made one million in GGR. Out go one hundred forty thousand in provider royalties, one hundred twenty thousand in tax, forty-five thousand in payment fees, one hundred thousand in bonuses and one hundred fifty thousand to affiliates and influencers. Four hundred forty-five thousand of real profit is left. That number, broken down by player, country and game, is what CAIYUAN uses to decide where to invest and where to cut.",
+    "zh-CN": "看一个月的例子。平台 GGR 一百万。扣掉厂商分成十四万、税十二万、支付通道费四万五、彩金十万、代理和主播佣金十五万,剩下的真实利润是四十四万五千。CAIYUAN 就是用这个数字,按会员、国家和游戏拆开,来决定该在哪里加码、在哪里砍掉。",
+    "es": "Un ejemplo de un mes. La casa hizo un millón de GGR. Salen ciento cuarenta mil de royalty de proveedores, ciento veinte mil de impuesto, cuarenta y cinco mil de comisiones de pago, cien mil de bonos y ciento cincuenta mil de afiliados e influencers. Quedan cuatrocientos cuarenta y cinco mil de ganancia real. Ese número, desglosado por jugador, país y juego, es el que CAIYUAN usa para decidir dónde invertir y dónde cortar."
+   }
+  },
+  {
+   "kind": "steps",
+   "bullets": {
+    "pt-BR": [
+     "Em Configurações > Custos, confira o royalty de cada provedor, as taxas de pagamento (% + fixo) e o imposto de cada país (com vigência e mínimo mensal).",
+     "Peça à casa para enviar o by_game no resumo diário (contrato v1.1); sem ele, o royalty usa a taxa padrão.",
+     "Em Lucro real, leia os cartões e o gráfico de cascata; alterne \"Com royalty / Sem royalty\" para ver quanto o royalty pesa.",
+     "Arraste \"Mover X% para jogos sem royalty\" para ver o ganho por mês de empurrar o jogo para os jogos do criador do CAIYUAN.",
+     "Na lista \"Jogadores que dão prejuízo\", marque quem quiser e aplique a tag sem_bonus para as réguas pularem essas pessoas."
+    ],
+    "en": [
+     "Under Settings > Costs, check each provider's royalty, payment fees (% + fixed) and each country's tax (with validity dates and monthly minimum).",
+     "Ask the brand to send by_game in the daily summary (contract v1.1); without it royalty uses the default rate.",
+     "In Real profit, read the cards and the waterfall chart; toggle \"With royalty / Without royalty\" to see how much royalty weighs.",
+     "Drag \"Move X% to royalty-free games\" to see the monthly gain from shifting play to the CAIYUAN creator's games.",
+     "In the \"Players that lose you money\" list, tick who you want and apply the sem_bonus tag so flows skip them."
+    ],
+    "zh-CN": [
+     "在「设置 > 成本」中核对每个服务商的版税、支付手续费(百分比+固定)以及各国税费(含有效期和每月最低额)。",
+     "请站点在每日汇总中发送 by_game(合同 v1.1);否则版税按默认费率计算。",
+     "在「真实利润」中查看卡片和瀑布图;切换「含版税 / 不含版税」,看版税占多大比重。",
+     "拖动「转移 X% 到零版税游戏」,查看转到 CAIYUAN 创始人游戏后每月的增收。",
+     "在「亏损会员」列表中勾选对象并打上 sem_bonus 标签,让自动化流程跳过他们。"
+    ],
+    "es": [
+     "En Configuración > Costos, revise las regalías de cada proveedor, las comisiones de pago (% + fijo) y el impuesto de cada país (con vigencia y mínimo mensual).",
+     "Pida a la casa que envíe by_game en el resumen diario (contrato v1.1); sin él, las regalías usan la tarifa estándar.",
+     "En Ganancia real, lea las tarjetas y el gráfico de cascada; alterne \"Con regalías / Sin regalías\" para ver cuánto pesan las regalías.",
+     "Arrastre \"Mover X% a juegos sin regalías\" para ver la ganancia mensual de empujar el juego hacia los juegos del creador de CAIYUAN.",
+     "En la lista \"Jugadores que dan pérdida\", marque a quien quiera y aplique la etiqueta sem_bonus para que los flujos omitan a esas personas."
+    ]
+   },
+   "narration": {
+    "pt-BR": "Para fixar, o passo a passo completo. Em Configurações, Custos, confira o royalty de cada provedor, as taxas de pagamento (% + fixo) e o imposto de cada país (com vigência e mínimo mensal). Peça à casa para enviar o by_game no resumo diário (contrato v1.1); sem ele, o royalty usa a taxa padrão. Em Lucro real, leia os cartões e o gráfico de cascata; alterne \"Com royalty ou Sem royalty\" para ver quanto o royalty pesa. Arraste \"Mover X% para jogos sem royalty\" para ver o ganho por mês de empurrar o jogo para os jogos do criador do CAIYUAN. Na lista \"Jogadores que dão prejuízo\", marque quem quiser e aplique a tag sem_bonus para as réguas pularem essas pessoas.",
+    "en": "To lock it in, here is the full step by step. Under Settings, Costs, check each provider's royalty, payment fees (% + fixed) and each country's tax (with validity dates and monthly minimum). Ask the brand to send by_game in the daily summary (contract v1.1); without it royalty uses the default rate. In Real profit, read the cards and the waterfall chart; toggle \"With royalty ou Without royalty\" to see how much royalty weighs. Drag \"Move X% to royalty-free games\" to see the monthly gain from shifting play to the CAIYUAN creator's games. In the \"Players that lose you money\" list, tick who you want and apply the sem_bonus tag so flows skip them.",
+    "zh-CN": "最后把完整步骤再过一遍。在「设置, 成本」中核对每个服务商的版税、支付手续费(百分比+固定)以及各国税费(含有效期和每月最低额)。请站点在每日汇总中发送 by_game(合同 v1.1);否则版税按默认费率计算。在「真实利润」中查看卡片和瀑布图;切换「含版税 ou 不含版税」,看版税占多大比重。拖动「转移 X% 到零版税游戏」,查看转到 CAIYUAN 创始人游戏后每月的增收。在「亏损会员」列表中勾选对象并打上 sem_bonus 标签,让自动化流程跳过他们。",
+    "es": "Para fijarlo, el paso a paso completo. En Configuración, Costos, revise las regalías de cada proveedor, las comisiones de pago (% + fijo) y el impuesto de cada país (con vigencia y mínimo mensual). Pida a la casa que envíe by_game en el resumen diario (contrato v1.1); sin él, las regalías usan la tarifa estándar. En Ganancia real, lea las tarjetas y el gráfico de cascada; alterne \"Con regalías ou Sin regalías\" para ver cuánto pesan las regalías. Arrastre \"Mover X% a juegos sin regalías\" para ver la ganancia mensual de empujar el juego hacia los juegos del creador de CAIYUAN. En la lista \"Jugadores que dan pérdida\", marque a quien quiera y aplique la etiqueta sem_bonus para que los flujos omitan a esas personas."
    }
   },
   {

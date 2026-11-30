@@ -5,6 +5,27 @@
    "kind": "title"
   },
   {
+   "kind": "why",
+   "text": {
+    "pt-BR": "Nem todo jogo deixa o mesmo lucro: o royalty muda por provedor. Lucro por jogo mostra, por jogo e provedor, quanto foi apostado, o GGR, o royalty, o lucro real e o RTP configurado, com o selo \"Jogo do criador do CAIYUAN\".",
+    "en": "Not every game leaves the same profit: royalty changes by provider. Profit by game shows, per game and provider, the stake, GGR, royalty, real profit and configured RTP, with the \"CAIYUAN creator game\" badge.",
+    "zh-CN": "并非每个游戏利润相同:版税因服务商而异。「按游戏利润」按游戏和服务商显示投注额、GGR、版税、真实利润和已配置的 RTP,并带有「CAIYUAN 创始人游戏」标识。",
+    "es": "No todos los juegos dejan la misma ganancia: las regalías cambian según el proveedor. Ganancia por juego muestra, por juego y proveedor, cuánto se apostó, el GGR, las regalías, la ganancia real y el RTP configurado, con el sello \"Juego del creador de CAIYUAN\"."
+   },
+   "where": {
+    "pt-BR": "Abra Lucro por jogo no menu. Em cada casa você liga ou desliga \"Priorizar jogos sem royalty\" e ajusta a tolerância de RTP (padrão 0,5 p.p.). A recomendação de jogo para o jogador usa a afinidade (jogos, provedor, categoria, popularidade); a margem só desempata entre jogos de RTP equivalente.",
+    "en": "Open Profit by game in the menu. Per brand you switch \"Prioritize royalty-free games\" on or off and set the RTP tolerance (default 0.5 p.p.). The game recommendation for a player uses affinity (games, provider, category, popularity); margin only breaks ties between games with equivalent RTP.",
+    "zh-CN": "在菜单中打开「按游戏利润」。按站点开关「优先零版税游戏」并设置 RTP 容差(默认 0.5 个百分点)。给会员的游戏推荐按偏好(游戏、服务商、类别、热度)排序;利润率只在 RTP 相当的游戏之间作为平局依据。",
+    "es": "Abra Ganancia por juego en el menú. En cada casa usted activa o desactiva \"Priorizar juegos sin regalías\" y ajusta la tolerancia de RTP (estándar 0,5 p. p.). La recomendación de juego para el jugador usa la afinidad (juegos, proveedor, categoría, popularidad); el margen solo desempata entre juegos de RTP equivalente."
+   },
+   "narration": {
+    "pt-BR": "Nem todo jogo deixa o mesmo lucro: o royalty muda por provedor. Lucro por jogo mostra, por jogo e provedor, quanto foi apostado, o GGR, o royalty, o lucro real e o RTP configurado, com o selo \"Jogo do criador do CAIYUAN\".",
+    "en": "Not every game leaves the same profit: royalty changes by provider. Profit by game shows, per game and provider, the stake, GGR, royalty, real profit and configured RTP, with the \"CAIYUAN creator game\" badge.",
+    "zh-CN": "并非每个游戏利润相同:版税因服务商而异。「按游戏利润」按游戏和服务商显示投注额、GGR、版税、真实利润和已配置的 RTP,并带有「CAIYUAN 创始人游戏」标识。",
+    "es": "No todos los juegos dejan la misma ganancia: las regalías cambian según el proveedor. Ganancia por juego muestra, por juego y proveedor, cuánto se apostó, el GGR, las regalías, la ganancia real y el RTP configurado, con el sello \"Juego del creador de CAIYUAN\"."
+   }
+  },
+  {
    "kind": "screen",
    "route": "/profit",
    "actions": [
@@ -94,6 +115,49 @@
     "en": "Follow the link to Real profit and simulate how much changes by moving some players to royalty-free games. It is an estimate, not a guarantee.",
     "zh-CN": "点击链接进入「真实利润」,模拟把部分会员转到免版税游戏会有多大变化。这只是估算,不是保证。",
     "es": "Siga el enlace a Ganancia real y simule cuánto cambia al migrar parte de los jugadores a juegos sin regalías. Es una estimación, no una garantía."
+   }
+  },
+  {
+   "kind": "steps",
+   "bullets": {
+    "pt-BR": [
+     "Cadastre os jogos, o RTP e a categoria em Configurações > Custos, e envie o by_game no resumo diário.",
+     "Em Lucro por jogo, leia as tabelas de provedores e jogos (stake, GGR, royalty, lucro real, RTP).",
+     "Ligue \"Priorizar jogos sem royalty\" na casa que quiser; desligado, só a afinidade do jogador decide.",
+     "Use {jogo_recomendado} em mensagens, réguas e campanhas: o texto sai com o RTP, por exemplo \"Fortune Tiger (RTP 96.8%)\".",
+     "No site, o site-sdk traz o ranking pelo endpoint public/site/games/recommended para a vitrine ou o pop-up.",
+     "Siga o link para o Lucro real e simule quanto ganha migrando X% para jogos sem royalty."
+    ],
+    "en": [
+     "Register games, RTP and category under Settings > Costs, and send by_game in the daily summary.",
+     "In Profit by game, read the provider and game tables (stake, GGR, royalty, real profit, RTP).",
+     "Turn on \"Prioritize royalty-free games\" for the brands you want; when off, only the player's affinity decides.",
+     "Use {jogo_recomendado} in messages, flows and campaigns: the text comes out with the RTP, e.g. \"Fortune Tiger (RTP 96.8%)\".",
+     "On the site, the site-sdk gets the ranking from public/site/games/recommended for the showcase or pop-up.",
+     "Follow the link to Real profit and simulate the gain from moving X% to royalty-free games."
+    ],
+    "zh-CN": [
+     "在「设置 > 成本」中登记游戏、RTP 和类别,并在每日汇总中发送 by_game。",
+     "在「按游戏利润」中查看服务商和游戏表(投注额、GGR、版税、真实利润、RTP)。",
+     "为所需站点开启「优先零版税游戏」;关闭时只按会员偏好排序。",
+     "在消息、自动化流程和活动中使用 {jogo_recomendado}:文案会带上 RTP,例如「Fortune Tiger (RTP 96.8%)」。",
+     "在站点上,site-sdk 通过 public/site/games/recommended 获取排序,用于橱窗或弹窗。",
+     "点击链接进入「真实利润」,模拟转移 X% 到零版税游戏能多赚多少。"
+    ],
+    "es": [
+     "Registre los juegos, el RTP y la categoría en Configuración > Costos, y envíe by_game en el resumen diario.",
+     "En Ganancia por juego, lea las tablas de proveedores y juegos (stake, GGR, regalías, ganancia real, RTP).",
+     "Active \"Priorizar juegos sin regalías\" en la casa que quiera; desactivado, solo decide la afinidad del jugador.",
+     "Use {jogo_recomendado} en mensajes, flujos y campañas: el texto sale con el RTP, por ejemplo \"Fortune Tiger (RTP 96.8%)\".",
+     "En el sitio, el site-sdk trae el ranking por el endpoint public/site/games/recommended para la vitrina o el pop-up.",
+     "Siga el enlace a Ganancia real y simule cuánto gana migrando X% a juegos sin regalías."
+    ]
+   },
+   "narration": {
+    "pt-BR": "Para fixar, o passo a passo completo. Cadastre os jogos, o RTP e a categoria em Configurações, Custos, e envie o by_game no resumo diário. Em Lucro por jogo, leia as tabelas de provedores e jogos (stake, GGR, royalty, lucro real, RTP). Ligue \"Priorizar jogos sem royalty\" na casa que quiser; desligado, só a afinidade do jogador decide. Use {jogo_recomendado} em mensagens, réguas e campanhas: o texto sai com o RTP, por exemplo \"Fortune Tiger (RTP 96.8%)\". No site, o site-sdk traz o ranking pelo endpoint public/site/games/recommended para a vitrine ou o pop-up. Siga o link para o Lucro real e simule quanto ganha migrando X% para jogos sem royalty.",
+    "en": "To lock it in, here is the full step by step. Register games, RTP and category under Settings, Costs, and send by_game in the daily summary. In Profit by game, read the provider and game tables (stake, GGR, royalty, real profit, RTP). Turn on \"Prioritize royalty-free games\" for the brands you want; when off, only the player's affinity decides. Use {jogo_recomendado} in messages, flows and campaigns: the text comes out with the RTP, e.g. \"Fortune Tiger (RTP 96.8%)\". On the site, the site-sdk gets the ranking from public/site/games/recommended for the showcase or pop-up. Follow the link to Real profit and simulate the gain from moving X% to royalty-free games.",
+    "zh-CN": "最后把完整步骤再过一遍。在「设置, 成本」中登记游戏、RTP 和类别,并在每日汇总中发送 by_game。在「按游戏利润」中查看服务商和游戏表(投注额、GGR、版税、真实利润、RTP)。为所需站点开启「优先零版税游戏」;关闭时只按会员偏好排序。在消息、自动化流程和活动中使用 {jogo_recomendado}:文案会带上 RTP,例如「Fortune Tiger (RTP 96.8%)」。在站点上,site-sdk 通过 public/site/games/recommended 获取排序,用于橱窗或弹窗。点击链接进入「真实利润」,模拟转移 X% 到零版税游戏能多赚多少。",
+    "es": "Para fijarlo, el paso a paso completo. Registre los juegos, el RTP y la categoría en Configuración, Costos, y envíe by_game en el resumen diario. En Ganancia por juego, lea las tablas de proveedores y juegos (stake, GGR, regalías, ganancia real, RTP). Active \"Priorizar juegos sin regalías\" en la casa que quiera; desactivado, solo decide la afinidad del jugador. Use {jogo_recomendado} en mensajes, flujos y campañas: el texto sale con el RTP, por ejemplo \"Fortune Tiger (RTP 96.8%)\". En el sitio, el site-sdk trae el ranking por el endpoint public/site/games/recommended para la vitrina o el pop-up. Siga el enlace a Ganancia real y simule cuánto gana migrando X% a juegos sin regalías."
    }
   },
   {

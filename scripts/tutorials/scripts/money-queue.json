@@ -5,6 +5,27 @@
    "kind": "title"
   },
   {
+   "kind": "why",
+   "text": {
+    "pt-BR": "Você não precisa caçar o que fazer. A fila lista as ações que mais valem dinheiro, com faixa de valor esperado, ordenadas por valor × confiança.",
+    "en": "You do not have to hunt for what to do. The queue lists the actions worth the most money, with an expected-value range, ranked by value × confidence.",
+    "zh-CN": "您无需自己找该做什么。队列按预期价值 × 置信度列出最值钱的行动,并给出价值区间。",
+    "es": "No necesita buscar qué hacer. La cola lista las acciones que más dinero valen, con rango de valor esperado, ordenadas por valor × confianza."
+   },
+   "where": {
+    "pt-BR": "Abra Fila de dinheiro no menu. Cada linha tem o valor esperado e um botão: Executar (aplica na hora) ou Abrir preenchido (leva à tela certa). Sempre há confirmação e log.",
+    "en": "Open Money queue in the menu. Each row has its expected value and a button: Run (applies now) or Open pre-filled (takes you to the right screen). There is always a confirmation and a log.",
+    "zh-CN": "在菜单中打开「资金行动队列」。每行都有预期价值和按钮:执行(立即生效)或打开(跳转到已预填的页面)。始终有确认和日志。",
+    "es": "Abra Cola de dinero en el menú. Cada fila tiene el valor esperado y un botón: Ejecutar (aplica al instante) o Abrir completado (lleva a la pantalla correcta). Siempre hay confirmación y registro."
+   },
+   "narration": {
+    "pt-BR": "Você não precisa caçar o que fazer. A fila lista as ações que mais valem dinheiro, com faixa de valor esperado, ordenadas por valor × confiança.",
+    "en": "You do not have to hunt for what to do. The queue lists the actions worth the most money, with an expected-value range, ranked by value × confidence.",
+    "zh-CN": "您无需自己找该做什么。队列按预期价值 × 置信度列出最值钱的行动,并给出价值区间。",
+    "es": "No necesita buscar qué hacer. La cola lista las acciones que más dinero valen, con rango de valor esperado, ordenadas por valor × confianza."
+   }
+  },
+  {
    "kind": "screen",
    "route": "/money-queue",
    "actions": [
@@ -82,6 +103,37 @@
     "en": "Under licence cost and assumptions, enter what you pay and adjust the heuristic percentages. The values are estimates, not promises.",
     "zh-CN": "在「许可证成本与假设」中填写您的费用并调整经验规则的百分比。这些数值是估算,不是承诺。",
     "es": "En costo de la licencia y supuestos, indique cuánto paga y ajuste los porcentajes de las heurísticas. Los valores son estimaciones, no promesas."
+   }
+  },
+  {
+   "kind": "steps",
+   "bullets": {
+    "pt-BR": [
+     "Informe o custo da licença em Custo da licença e premissas para ver o 'se pagou N vezes'.",
+     "Ajuste as porcentagens das heurísticas (baleias, saque travado, migração para jogos sem royalty).",
+     "Confirme a ação; o log mostra quem fez e quando."
+    ],
+    "en": [
+     "Enter the licence cost under Licence cost and assumptions to see 'paid for itself N times'.",
+     "Adjust the heuristic percentages (whales, stalled withdrawals, moving to royalty-free games).",
+     "Confirm the action; the log shows who did it and when."
+    ],
+    "zh-CN": [
+     "在「许可证成本与假设」中填写许可证成本,即可看到「已回本 N 倍」。",
+     "调整经验规则的百分比(大户、提款卡住、迁移到免版税游戏)。",
+     "确认操作;日志会显示谁在何时操作。"
+    ],
+    "es": [
+     "Indique el costo de la licencia en Costo de la licencia y supuestos para ver el 'si se pagó N veces'.",
+     "Ajuste los porcentajes de las heurísticas (ballenas, retiro trabado, migración a juegos sin regalías).",
+     "Confirme la acción; el registro muestra quién la hizo y cuándo."
+    ]
+   },
+   "narration": {
+    "pt-BR": "Para fixar, o passo a passo completo. Informe o custo da licença em Custo da licença e premissas para ver o 'se pagou N vezes'. Ajuste as porcentagens das heurísticas (baleias, saque travado, migração para jogos sem royalty). Confirme a ação; o log mostra quem fez e quando.",
+    "en": "To lock it in, here is the full step by step. Enter the licence cost under Licence cost and assumptions to see 'paid for itself N times'. Adjust the heuristic percentages (whales, stalled withdrawals, moving to royalty-free games). Confirm the action; the log shows who did it and when.",
+    "zh-CN": "最后把完整步骤再过一遍。在「许可证成本与假设」中填写许可证成本,即可看到「已回本 N 倍」。调整经验规则的百分比(大户、提款卡住、迁移到免版税游戏)。确认操作;日志会显示谁在何时操作。",
+    "es": "Para fijarlo, el paso a paso completo. Indique el costo de la licencia en Costo de la licencia y supuestos para ver el 'si se pagó N veces'. Ajuste los porcentajes de las heurísticas (ballenas, retiro trabado, migración a juegos sin regalías). Confirme la acción; el registro muestra quién la hizo y cuándo."
    }
   },
   {

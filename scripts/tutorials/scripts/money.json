@@ -5,6 +5,27 @@
    "kind": "title"
   },
   {
+   "kind": "why",
+   "text": {
+    "pt-BR": "A camada de dinheiro mostra onde o dinheiro entra, onde vaza e quais jogadores sustentam a casa, para decidir com números em vez de intuição.",
+    "en": "The money layer shows where money comes in, where it leaks and which players carry the brand, so you decide with numbers instead of gut feeling.",
+    "zh-CN": "资金模块展示资金从哪里进来、从哪里流失,以及哪些会员支撑着站点,帮助您用数据而不是直觉做决策。",
+    "es": "La capa de dinero muestra dónde entra el dinero, dónde se fuga y qué jugadores sostienen la casa, para decidir con números en lugar de intuición."
+   },
+   "where": {
+    "pt-BR": "Menu Dinheiro e suas abas.",
+    "en": "Money menu and its tabs.",
+    "zh-CN": "菜单「资金」及其标签页。",
+    "es": "Menú Dinero y sus pestañas."
+   },
+   "narration": {
+    "pt-BR": "A camada de dinheiro mostra onde o dinheiro entra, onde vaza e quais jogadores sustentam a casa, para decidir com números em vez de intuição.",
+    "en": "The money layer shows where money comes in, where it leaks and which players carry the brand, so you decide with numbers instead of gut feeling.",
+    "zh-CN": "资金模块展示资金从哪里进来、从哪里流失,以及哪些会员支撑着站点,帮助您用数据而不是直觉做决策。",
+    "es": "La capa de dinero muestra dónde entra el dinero, dónde se fuga y qué jugadores sostienen la casa, para decidir con números en lugar de intuición."
+   }
+  },
+  {
    "kind": "screen",
    "route": "/money",
    "actions": [

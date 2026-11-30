@@ -5,6 +5,27 @@
    "kind": "title"
   },
   {
+   "kind": "why",
+   "text": {
+    "pt-BR": "Parte do bônus vai para quem compraria de qualquer jeito. Este relatório mede, por segmento, o lucro incremental e mostra em dinheiro quanto foi desperdiçado.",
+    "en": "Part of the bonus goes to people who would buy anyway. This report measures incremental profit per segment and shows in money how much was wasted.",
+    "zh-CN": "一部分红利发给了本来就会消费的人。本报告按细分衡量增量利润，并以金额显示浪费了多少。",
+    "es": "Parte del bono va a quien compraría de todos modos. Este informe mide, por segmento, la ganancia incremental y muestra en dinero cuánto se desperdició."
+   },
+   "where": {
+    "pt-BR": "Abra Bônus desperdiçado. Cada segmento (temperatura × faixa de valor × país) é classificado: persuadível, compraria igual, não responde, reage mal ou sem dados suficientes.",
+    "en": "Open Wasted bonus. Each segment (temperature × value band × country) is classified: persuadable, would buy anyway, no response, reacts badly or not enough data.",
+    "zh-CN": "打开「浪费红利」。每个细分（温度 × 价值段 × 国家）被分类：可说服、本来就会买、无反应、反应负面或数据不足。",
+    "es": "Abra Bono desperdiciado. Cada segmento (temperatura × rango de valor × país) se clasifica: persuadible, compraría igual, no responde, reacciona mal o sin datos suficientes."
+   },
+   "narration": {
+    "pt-BR": "Parte do bônus vai para quem compraria de qualquer jeito. Este relatório mede, por segmento, o lucro incremental e mostra em dinheiro quanto foi desperdiçado.",
+    "en": "Part of the bonus goes to people who would buy anyway. This report measures incremental profit per segment and shows in money how much was wasted.",
+    "zh-CN": "一部分红利发给了本来就会消费的人。本报告按细分衡量增量利润，并以金额显示浪费了多少。",
+    "es": "Parte del bono va a quien compraría de todos modos. Este informe mide, por segmento, la ganancia incremental y muestra en dinero cuánto se desperdició."
+   }
+  },
+  {
    "kind": "screen",
    "route": "/wasted-bonus",
    "actions": [
@@ -82,6 +103,41 @@
     "en": "Everything the pilot does is in the log, and everything can be undone. Nothing disappears without you seeing it.",
     "zh-CN": "系统的所有操作都记录在日志中,并且都可以撤销。没有任何操作会不留痕迹。",
     "es": "Todo lo que hace el piloto queda en el registro, y todo se puede deshacer. Nada desaparece sin que usted lo vea."
+   }
+  },
+  {
+   "kind": "steps",
+   "bullets": {
+    "pt-BR": [
+     "Veja o cartão com o dinheiro que foi para quem compraria igual.",
+     "Confira a tabela: custo de bônus, lucro incremental com intervalo e classe de cada segmento.",
+     "Clique em Parar bônus para estes segmentos (ou em um segmento) para criar regras de supressão.",
+     "Edite ou desligue regras na lista; tudo pode ser desfeito no registro do piloto."
+    ],
+    "en": [
+     "Read the card with the money that went to people who would buy anyway.",
+     "Check the table: bonus cost, incremental profit with interval and each segment's class.",
+     "Click Stop bonus for these segments (or for one segment) to create suppression rules.",
+     "Edit or turn off rules in the list; everything can be undone in the autopilot log."
+    ],
+    "zh-CN": [
+     "查看显示发给本来就会买的人的金额的卡片。",
+     "查看表格：红利成本、带区间的增量利润以及每个细分的类别。",
+     "点击「对这些细分停发红利」（或单个细分）以创建抑制规则。",
+     "在列表中编辑或关闭规则；一切都可在自动驾驶记录中撤销。"
+    ],
+    "es": [
+     "Vea la tarjeta con el dinero que fue a quien compraría igual.",
+     "Revise la tabla: costo de bono, ganancia incremental con intervalo y clase de cada segmento.",
+     "Haga clic en Detener bonos para estos segmentos (o en un segmento) para crear reglas de supresión.",
+     "Edite o desactive reglas en la lista; todo se puede deshacer en el registro del piloto."
+    ]
+   },
+   "narration": {
+    "pt-BR": "Para fixar, o passo a passo completo. Veja o cartão com o dinheiro que foi para quem compraria igual. Confira a tabela: custo de bônus, lucro incremental com intervalo e classe de cada segmento. Clique em Parar bônus para estes segmentos (ou em um segmento) para criar regras de supressão. Edite ou desligue regras na lista; tudo pode ser desfeito no registro do piloto.",
+    "en": "To lock it in, here is the full step by step. Read the card with the money that went to people who would buy anyway. Check the table: bonus cost, incremental profit with interval and each segment's class. Click Stop bonus for these segments (or for one segment) to create suppression rules. Edit or turn off rules in the list; everything can be undone in the autopilot log.",
+    "zh-CN": "最后把完整步骤再过一遍。查看显示发给本来就会买的人的金额的卡片。查看表格：红利成本、带区间的增量利润以及每个细分的类别。点击「对这些细分停发红利」（或单个细分）以创建抑制规则。在列表中编辑或关闭规则；一切都可在自动驾驶记录中撤销。",
+    "es": "Para fijarlo, el paso a paso completo. Vea la tarjeta con el dinero que fue a quien compraría igual. Revise la tabla: costo de bono, ganancia incremental con intervalo y clase de cada segmento. Haga clic en Detener bonos para estos segmentos (o en un segmento) para crear reglas de supresión. Edite o desactive reglas en la lista; todo se puede deshacer en el registro del piloto."
    }
   },
   {

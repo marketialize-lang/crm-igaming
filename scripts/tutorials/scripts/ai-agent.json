@@ -5,6 +5,27 @@
    "kind": "title"
   },
   {
+   "kind": "why",
+   "text": {
+    "pt-BR": "A IA resume o dia, responde perguntas sobre os seus números e escreve mensagens em vários idiomas. Você usa a sua própria chave, então paga direto ao provedor e controla o gasto.",
+    "en": "AI summarizes the day, answers questions about your numbers and writes messages in several languages. You use your own key, so you pay the provider directly and control spending.",
+    "zh-CN": "AI 可总结当天情况、回答关于数据的问题,并用多种语言撰写消息。使用您自己的密钥,直接向服务商付费并自行控制费用。",
+    "es": "La IA resume el día, responde preguntas sobre sus números y escribe mensajes en varios idiomas. Usted usa su propia clave, así que paga directo al proveedor y controla el gasto."
+   },
+   "where": {
+    "pt-BR": "Abra Configurações > IA, escolha o provedor, cole a chave, defina o limite mensal e o nível de autonomia.",
+    "en": "Open Settings > AI, pick the provider, paste the key, set the monthly cap and the autonomy level.",
+    "zh-CN": "打开「设置 > AI」,选择服务商,粘贴密钥,设置月度上限和自主程度。",
+    "es": "Abra Configuración > IA, elija el proveedor, pegue la clave, defina el límite mensual y el nivel de autonomía."
+   },
+   "narration": {
+    "pt-BR": "A IA resume o dia, responde perguntas sobre os seus números e escreve mensagens em vários idiomas. Você usa a sua própria chave, então paga direto ao provedor e controla o gasto.",
+    "en": "AI summarizes the day, answers questions about your numbers and writes messages in several languages. You use your own key, so you pay the provider directly and control spending.",
+    "zh-CN": "AI 可总结当天情况、回答关于数据的问题,并用多种语言撰写消息。使用您自己的密钥,直接向服务商付费并自行控制费用。",
+    "es": "La IA resume el día, responde preguntas sobre sus números y escribe mensajes en varios idiomas. Usted usa su propia clave, así que paga directo al proveedor y controla el gasto."
+   }
+  },
+  {
    "kind": "screen",
    "route": "/settings/ai",
    "actions": [
@@ -82,6 +103,45 @@
     "en": "In Ask your data, type in plain language, for example: how many players cooled off this week. The answer comes from your own data.",
     "zh-CN": "在「数据问答」中用日常语言提问,例如:本周有多少会员变冷。答案来自您自己的数据。",
     "es": "En Pregunte a los datos, escriba en lenguaje simple, por ejemplo: cuántos jugadores se enfriaron esta semana. La respuesta viene de sus datos."
+   }
+  },
+  {
+   "kind": "steps",
+   "bullets": {
+    "pt-BR": [
+     "Escolha Anthropic, OpenAI ou compatível com OpenAI (informe a URL base) e digite o modelo.",
+     "Cole a chave e salve. Ela é guardada criptografada e só os 4 últimos caracteres aparecem.",
+     "Defina o limite mensal estimado e a autonomia: sugerir, aprovar (padrão) ou piloto com limite diário.",
+     "Clique em Testar. Depois use o Gerente do dia no início, Pergunte aos dados e Escrever com IA no editor.",
+     "Sem chave, o botão \"Quero comprar créditos de IA\" abre o contato de suporte."
+    ],
+    "en": [
+     "Choose Anthropic, OpenAI or OpenAI-compatible (enter the base URL) and type the model.",
+     "Paste the key and save. It is stored encrypted and only the last 4 characters are shown.",
+     "Set the estimated monthly cap and autonomy: suggest, approve (default) or pilot with a daily cap.",
+     "Click Test. Then use the Daily manager at the start, Ask your data and Write with AI in the editor.",
+     "With no key, the \"I want to buy AI credits\" button opens the support contact."
+    ],
+    "zh-CN": [
+     "选择 Anthropic、OpenAI 或兼容 OpenAI 的服务(填写基础网址),并输入模型名称。",
+     "粘贴密钥并保存。密钥加密保存,仅显示最后 4 位。",
+     "设置预估月度上限和自主程度:仅建议、需批准(默认)或带每日上限的自动驾驶。",
+     "点击「测试」。然后使用首页的每日经理、数据问答,以及编辑器中的「用 AI 撰写」。",
+     "没有密钥时,「我想购买 AI 额度」按钮会打开客服联系方式。"
+    ],
+    "es": [
+     "Elija Anthropic, OpenAI o compatible con OpenAI (indique la URL base) y escriba el modelo.",
+     "Pegue la clave y guarde. Se guarda cifrada y solo aparecen los últimos 4 caracteres.",
+     "Defina el límite mensual estimado y la autonomía: sugerir, aprobar (estándar) o piloto con límite diario.",
+     "Haga clic en Probar. Luego use el Gerente del día al inicio, Pregunte a los datos y Escribir con IA en el editor.",
+     "Sin clave, el botón \"Quiero comprar créditos de IA\" abre el contacto de soporte."
+    ]
+   },
+   "narration": {
+    "pt-BR": "Para fixar, o passo a passo completo. Escolha Anthropic, OpenAI ou compatível com OpenAI (informe a URL base) e digite o modelo. Cole a chave e salve. Ela é guardada criptografada e só os 4 últimos caracteres aparecem. Defina o limite mensal estimado e a autonomia: sugerir, aprovar (padrão) ou piloto com limite diário. Clique em Testar. Depois use o Gerente do dia no início, Pergunte aos dados e Escrever com IA no editor. Sem chave, o botão \"Quero comprar créditos de IA\" abre o contato de suporte.",
+    "en": "To lock it in, here is the full step by step. Choose Anthropic, OpenAI or OpenAI-compatible (enter the base URL) and type the model. Paste the key and save. It is stored encrypted and only the last 4 characters are shown. Set the estimated monthly cap and autonomy: suggest, approve (default) or pilot with a daily cap. Click Test. Then use the Daily manager at the start, Ask your data and Write with AI in the editor. With no key, the \"I want to buy AI credits\" button opens the support contact.",
+    "zh-CN": "最后把完整步骤再过一遍。选择 Anthropic、OpenAI 或兼容 OpenAI 的服务(填写基础网址),并输入模型名称。粘贴密钥并保存。密钥加密保存,仅显示最后 4 位。设置预估月度上限和自主程度:仅建议、需批准(默认)或带每日上限的自动驾驶。点击「测试」。然后使用首页的每日经理、数据问答,以及编辑器中的「用 AI 撰写」。没有密钥时,「我想购买 AI 额度」按钮会打开客服联系方式。",
+    "es": "Para fijarlo, el paso a paso completo. Elija Anthropic, OpenAI o compatible con OpenAI (indique la URL base) y escriba el modelo. Pegue la clave y guarde. Se guarda cifrada y solo aparecen los últimos 4 caracteres. Defina el límite mensual estimado y la autonomía: sugerir, aprobar (estándar) o piloto con límite diario. Haga clic en Probar. Luego use el Gerente del día al inicio, Pregunte a los datos y Escribir con IA en el editor. Sin clave, el botón \"Quiero comprar créditos de IA\" abre el contacto de soporte."
    }
   },
   {

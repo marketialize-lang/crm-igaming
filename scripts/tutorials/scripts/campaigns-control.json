@@ -5,6 +5,27 @@
    "kind": "title"
   },
   {
+   "kind": "why",
+   "text": {
+    "pt-BR": "Uma campanha dispara uma oferta para uma coluna do Kanban. O grupo de controle separa uma parte dos jogadores que NÃO recebe nada, para você medir o dinheiro que a campanha realmente trouxe, e não o que já ia entrar de qualquer jeito.",
+    "en": "A campaign sends an offer to a board column. The control group keeps a share of the players who receive NOTHING, so you can measure the money the campaign truly brought in, not what would have come anyway.",
+    "zh-CN": "营销活动向看板的某一列发送优惠。对照组会保留一部分「什么都不发」的会员,这样您才能衡量活动真正带来的收入,而不是本来就会发生的充值。",
+    "es": "Una campaña envía una oferta a una columna del Kanban. El grupo de control separa una parte de los jugadores que NO recibe nada, para medir el dinero que la campaña realmente trajo, y no el que iba a entrar de todos modos."
+   },
+   "where": {
+    "pt-BR": "Menu Campanhas > Nova campanha.",
+    "en": "Campaigns menu > New campaign.",
+    "zh-CN": "菜单「营销活动」> 新建活动。",
+    "es": "Menú Campañas > Nueva campaña."
+   },
+   "narration": {
+    "pt-BR": "Uma campanha dispara uma oferta para uma coluna do Kanban. O grupo de controle separa uma parte dos jogadores que NÃO recebe nada, para você medir o dinheiro que a campanha realmente trouxe, e não o que já ia entrar de qualquer jeito.",
+    "en": "A campaign sends an offer to a board column. The control group keeps a share of the players who receive NOTHING, so you can measure the money the campaign truly brought in, not what would have come anyway.",
+    "zh-CN": "营销活动向看板的某一列发送优惠。对照组会保留一部分「什么都不发」的会员,这样您才能衡量活动真正带来的收入,而不是本来就会发生的充值。",
+    "es": "Una campaña envía una oferta a una columna del Kanban. El grupo de control separa una parte de los jugadores que NO recibe nada, para medir el dinero que la campaña realmente trajo, y no el que iba a entrar de todos modos."
+   }
+  },
+  {
    "kind": "screen",
    "route": "/campaigns",
    "actions": [
@@ -122,6 +143,91 @@
     "en": "You can send now or schedule for a time when players tend to be active. Review everything before confirming.",
     "zh-CN": "可以立即发送,也可以安排在会员通常活跃的时间。确认之前,请全部检查一遍。",
     "es": "Puede enviar ahora o programar para un horario en que el jugador suele estar activo. Revise todo antes de confirmar."
+   }
+  },
+  {
+   "kind": "code",
+   "_ex": 1,
+   "caption": {
+    "pt-BR": "Exemplo · leitura do grupo de controle",
+    "en": "Example · reading the control group",
+    "zh-CN": "示例 · 看懂对照组",
+    "es": "Ejemplo · leer el grupo de control"
+   },
+   "code": {
+    "pt-BR": [
+     "# exemplo  ·  coluna Frio, 1.000 jogadores, controle 10%",
+     "recebeu     900  →  90 depositaram   (10%)",
+     "controle    100  →   6 depositaram    (6%)",
+     "efeito real = 10% − 6% = 4 pontos  →  ~36 depositantes a mais",
+     "# os outros 54 iam depositar de qualquer jeito"
+    ],
+    "en": [
+     "# example  ·  Cold column, 1,000 players, 10% control",
+     "received    900  →  90 deposited   (10%)",
+     "control     100  →   6 deposited    (6%)",
+     "real effect = 10% − 6% = 4 points  →  ~36 extra depositors",
+     "# the other 54 would have deposited anyway"
+    ],
+    "zh-CN": [
+     "# 示例 · 冷列 1,000 人,对照组 10%",
+     "收到     900 人 →  90 人充值   (10%)",
+     "对照组   100 人 →   6 人充值    (6%)",
+     "真实效果 = 10% − 6% = 4 个百分点 → 约多 36 人充值",
+     "# 另外 54 人本来就会充值"
+    ],
+    "es": [
+     "# ejemplo  ·  columna Frío, 1.000 jugadores, control 10%",
+     "recibió     900  →  90 depositaron   (10%)",
+     "control     100  →   6 depositaron    (6%)",
+     "efecto real = 10% − 6% = 4 puntos  →  ~36 depositantes más",
+     "# los otros 54 iban a depositar igual"
+    ]
+   },
+   "narration": {
+    "pt-BR": "Um exemplo de leitura. A campanha vai para mil jogadores da coluna Frio, com dez por cento de controle. Dos novecentos que receberam, noventa depositaram, dez por cento. Dos cem do controle, seis depositaram sozinhos, seis por cento. O efeito real é a diferença: quatro pontos, cerca de trinta e seis depositantes a mais. Os outros cinquenta e quatro iam depositar de qualquer jeito. Sem o controle, você daria o crédito errado à campanha.",
+    "en": "An example of how to read it. The campaign goes to a thousand players in the Cold column, with ten percent held out. Of the nine hundred who received it, ninety deposited, ten percent. Of the hundred in the control group, six deposited on their own, six percent. The real effect is the difference: four points, about thirty-six extra depositors. The other fifty-four would have deposited anyway. Without the control group, you would give the campaign the wrong credit.",
+    "zh-CN": "举个例子。活动发给冷列的一千个会员,留百分之十做对照组。收到的九百人里,九十人充值,也就是百分之十。对照组一百人里,六人自己充值,百分之六。真正的效果是两者的差:四个百分点,大约多出三十六个充值会员。另外五十四个人本来就会充值。没有对照组,你就会把功劳错算给活动。",
+    "es": "Un ejemplo de lectura. La campaña va a mil jugadores de la columna Frío, con diez por ciento de control. De los novecientos que recibieron, noventa depositaron, diez por ciento. De los cien del control, seis depositaron solos, seis por ciento. El efecto real es la diferencia: cuatro puntos, unos treinta y seis depositantes más. Los otros cincuenta y cuatro iban a depositar igual. Sin el control, le daría el crédito equivocado a la campaña."
+   }
+  },
+  {
+   "kind": "steps",
+   "bullets": {
+    "pt-BR": [
+     "Escolha a coluna de destino (ex.: Frio) e o canal.",
+     "Escreva a mensagem e, se houver, o bônus. Revise a prévia.",
+     "Mantenha o grupo de controle ligado e defina a porcentagem (ex.: 10%).",
+     "Envie agora ou agende para um horário de bom resultado.",
+     "Depois de alguns dias, abra os resultados e compare os depósitos de quem recebeu com os do grupo de controle."
+    ],
+    "en": [
+     "Choose the target column (e.g. Cold) and the channel.",
+     "Write the message and, if any, the bonus. Check the preview.",
+     "Keep the control group on and set the percentage (e.g. 10%).",
+     "Send now or schedule for a time that works well.",
+     "After a few days, open the results and compare deposits of those who received it against the control group."
+    ],
+    "zh-CN": [
+     "选择目标列(例如「冷」)和发送渠道。",
+     "编写消息,如有彩金一并设置,并检查预览。",
+     "保持对照组开启并设置比例(例如 10%)。",
+     "立即发送,或安排在效果较好的时间。",
+     "几天后打开结果,比较收到消息的会员与对照组的充值情况。"
+    ],
+    "es": [
+     "Elija la columna de destino (ej.: Frío) y el canal.",
+     "Escriba el mensaje y, si lo hay, el bono. Revise la vista previa.",
+     "Mantenga el grupo de control activado y defina el porcentaje (ej.: 10%).",
+     "Envíe ahora o programe para un horario de buen resultado.",
+     "Pasados algunos días, abra los resultados y compare los depósitos de quienes recibieron con los del grupo de control."
+    ]
+   },
+   "narration": {
+    "pt-BR": "Para fixar, o passo a passo completo. Escolha a coluna de destino (por exemplo Frio) e o canal. Escreva a mensagem e, se houver, o bônus. Revise a prévia. Mantenha o grupo de controle ligado e defina a porcentagem (por exemplo 10%). Envie agora ou agende para um horário de bom resultado. Depois de alguns dias, abra os resultados e compare os depósitos de quem recebeu com os do grupo de controle.",
+    "en": "To lock it in, here is the full step by step. Choose the target column (for example Cold) and the channel. Write the message and, if any, the bonus. Check the preview. Keep the control group on and set the percentage (for example 10%). Send now or schedule for a time that works well. After a few days, open the results and compare deposits of those who received it against the control group.",
+    "zh-CN": "最后把完整步骤再过一遍。选择目标列(例如「冷」)和发送渠道。编写消息,如有彩金一并设置,并检查预览。保持对照组开启并设置比例(例如 10%)。立即发送,或安排在效果较好的时间。几天后打开结果,比较收到消息的会员与对照组的充值情况。",
+    "es": "Para fijarlo, el paso a paso completo. Elija la columna de destino (ej.: Frío) y el canal. Escriba el mensaje y, si lo hay, el bono. Revise la vista previa. Mantenga el grupo de control activado y defina el porcentaje (ej.: 10%). Envíe ahora o programe para un horario de buen resultado. Pasados algunos días, abra los resultados y compare los depósitos de quienes recibieron con los del grupo de control."
    }
   },
   {

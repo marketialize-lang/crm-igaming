@@ -5,6 +5,27 @@
    "kind": "title"
   },
   {
+   "kind": "why",
+   "text": {
+    "pt-BR": "Para disparar em volume pelo WhatsApp oficial, você usa o Business Manager (BM) da sua própria conta, com números e modelos aprovados pela Meta. O CRM só orquestra: a conta e o gasto são seus.",
+    "en": "To broadcast in volume on official WhatsApp you use the Business Manager (BM) of your own account, with numbers and templates approved by Meta. The CRM only orchestrates: the account and the spend are yours.",
+    "zh-CN": "要通过官方 WhatsApp 大规模群发,需要使用您自己账号的 Business Manager(BM),搭配 Meta 审核通过的号码和模板。CRM 只负责编排,账号和费用都归您所有。",
+    "es": "Para enviar en volumen por WhatsApp oficial, usted usa el Business Manager (BM) de su propia cuenta, con números y plantillas aprobados por Meta. El CRM solo orquesta: la cuenta y el gasto son suyos."
+   },
+   "where": {
+    "pt-BR": "Menu WhatsApp > Contas, Modelos e BMs.",
+    "en": "WhatsApp menu > Accounts, Templates and BMs.",
+    "zh-CN": "菜单「WhatsApp」> 账号、模板与 BM。",
+    "es": "Menú WhatsApp > Cuentas, Plantillas y BM."
+   },
+   "narration": {
+    "pt-BR": "Para disparar em volume pelo WhatsApp oficial, você usa o Business Manager (BM) da sua própria conta, com números e modelos aprovados pela Meta. O CRM só orquestra: a conta e o gasto são seus.",
+    "en": "To broadcast in volume on official WhatsApp you use the Business Manager (BM) of your own account, with numbers and templates approved by Meta. The CRM only orchestrates: the account and the spend are yours.",
+    "zh-CN": "要通过官方 WhatsApp 大规模群发,需要使用您自己账号的 Business Manager(BM),搭配 Meta 审核通过的号码和模板。CRM 只负责编排,账号和费用都归您所有。",
+    "es": "Para enviar en volumen por WhatsApp oficial, usted usa el Business Manager (BM) de su propia cuenta, con números y plantillas aprobados por Meta. El CRM solo orquesta: la cuenta y el gasto son suyos."
+   }
+  },
+  {
    "kind": "screen",
    "route": "/whatsapp",
    "actions": [
@@ -128,6 +149,91 @@
     "en": "In the numbers tab you follow each connected account and its status. Remember: the Meta token and app secret live in the server's environment file.",
     "zh-CN": "在「号码」标签页可以查看每个已连接的账号及其状态。请记住:Meta 的令牌和应用密钥要填在服务器的环境配置文件里。",
     "es": "En la pestaña de números sigue cada cuenta conectada y su estado. Recuerde: el token y el secreto de la app de Meta quedan en el archivo de entorno del servidor."
+   }
+  },
+  {
+   "kind": "code",
+   "_ex": 1,
+   "caption": {
+    "pt-BR": "Como a Meta avalia seus números",
+    "en": "How Meta rates your numbers",
+    "zh-CN": "Meta 如何评估你的号码",
+    "es": "Cómo Meta evalúa sus números"
+   },
+   "code": {
+    "pt-BR": [
+     "qualidade  verde    → envio normal",
+     "qualidade  amarela  → atenção: muitas denúncias ou bloqueios",
+     "qualidade  vermelha → o limite diário de envio cai",
+     "# só modelo aprovado · só para quem aceitou receber",
+     "# o custo por conversa é cobrado pela Meta na sua conta"
+    ],
+    "en": [
+     "quality  green   → normal sending",
+     "quality  yellow  → warning: many blocks or reports",
+     "quality  red     → daily sending limit drops",
+     "# approved templates only · opted-in players only",
+     "# Meta bills each conversation to your account"
+    ],
+    "zh-CN": [
+     "质量 绿色 → 正常发送",
+     "质量 黄色 → 警告:拉黑或举报较多",
+     "质量 红色 → 每日发送上限下降",
+     "# 只用已审核模板 · 只发给同意接收的人",
+     "# 每次会话由 Meta 从你的账户扣费"
+    ],
+    "es": [
+     "calidad  verde     → envío normal",
+     "calidad  amarilla  → atención: muchos bloqueos o denuncias",
+     "calidad  roja      → baja el límite diario de envío",
+     "# solo plantillas aprobadas · solo a quien aceptó",
+     "# Meta cobra cada conversación en su cuenta"
+    ]
+   },
+   "narration": {
+    "pt-BR": "Entenda como a Meta avalia cada número. Verde é envio normal. Amarelo é alerta: muita gente bloqueando ou denunciando. Vermelho derruba o limite diário de envio. Para manter o verde, use só modelos aprovados, mande só para quem aceitou receber e corte quem não interage. O custo de cada conversa é cobrado pela Meta direto na sua conta, e o CRM mostra esse custo ao lado do resultado.",
+    "en": "Understand how Meta rates each number. Green means normal sending. Yellow is a warning: many people blocking or reporting. Red cuts your daily sending limit. To stay green, use only approved templates, message only people who opted in and drop those who never engage. Each conversation is billed by Meta straight to your account, and the CRM shows that cost next to the result.",
+    "zh-CN": "了解 Meta 怎么评估每个号码。绿色是正常发送。黄色是警告:很多人拉黑或举报。红色会降低每日发送上限。要保持绿色,只用已审核的模板,只发给同意接收的人,并剔除从不互动的人。每次会话的费用由 Meta 直接从你的账户扣,CRM 会把这个成本显示在结果旁边。",
+    "es": "Entienda cómo Meta evalúa cada número. Verde es envío normal. Amarillo es alerta: mucha gente bloqueando o denunciando. Rojo reduce el límite diario de envío. Para mantenerse en verde, use solo plantillas aprobadas, envíe solo a quien aceptó recibir y saque a quien no interactúa. Cada conversación la cobra Meta directo en su cuenta, y el CRM muestra ese costo al lado del resultado."
+   }
+  },
+  {
+   "kind": "steps",
+   "bullets": {
+    "pt-BR": [
+     "No Meta Business, crie ou use um BM com uma WhatsApp Business Account verificada.",
+     "Em WhatsApp > BMs, conecte o BM com o token de acesso do sistema e confira os números.",
+     "Cadastre os modelos de mensagem e aguarde a aprovação da Meta.",
+     "Use o modelo aprovado em uma campanha ou régua.",
+     "Acompanhe a qualidade do número e os custos na mesma tela."
+    ],
+    "en": [
+     "In Meta Business, create or use a BM with a verified WhatsApp Business Account.",
+     "In WhatsApp > BMs, connect the BM with the system access token and check the numbers.",
+     "Register your message templates and wait for Meta's approval.",
+     "Use the approved template in a campaign or flow.",
+     "Track number quality and costs on the same screen."
+    ],
+    "zh-CN": [
+     "在 Meta Business 中创建或使用已有 BM,并拥有已验证的 WhatsApp Business 账号。",
+     "在 WhatsApp > BM 中,用系统访问令牌连接 BM 并核对号码。",
+     "登记消息模板,等待 Meta 审核通过。",
+     "在营销活动或自动化流程中使用已通过的模板。",
+     "在同一页面跟踪号码质量与费用。"
+    ],
+    "es": [
+     "En Meta Business, cree o use un BM con una WhatsApp Business Account verificada.",
+     "En WhatsApp > BM, conecte el BM con el token de acceso del sistema y revise los números.",
+     "Registre las plantillas de mensaje y espere la aprobación de Meta.",
+     "Use la plantilla aprobada en una campaña o flujo.",
+     "Siga la calidad del número y los costos en la misma pantalla."
+    ]
+   },
+   "narration": {
+    "pt-BR": "Para fixar, o passo a passo completo. No Meta Business, crie ou use um BM com uma WhatsApp Business Account verificada. Em WhatsApp, BMs, conecte o BM com o token de acesso do sistema e confira os números. Cadastre os modelos de mensagem e aguarde a aprovação da Meta. Use o modelo aprovado em uma campanha ou régua. Acompanhe a qualidade do número e os custos na mesma tela.",
+    "en": "To lock it in, here is the full step by step. In Meta Business, create or use a BM with a verified WhatsApp Business Account. In WhatsApp, BMs, connect the BM with the system access token and check the numbers. Register your message templates and wait for Meta's approval. Use the approved template in a campaign or flow. Track number quality and costs on the same screen.",
+    "zh-CN": "最后把完整步骤再过一遍。在 Meta Business 中创建或使用已有 BM,并拥有已验证的 WhatsApp Business 账号。在 WhatsApp, BM 中,用系统访问令牌连接 BM 并核对号码。登记消息模板,等待 Meta 审核通过。在营销活动或自动化流程中使用已通过的模板。在同一页面跟踪号码质量与费用。",
+    "es": "Para fijarlo, el paso a paso completo. En Meta Business, cree o use un BM con una WhatsApp Business Account verificada. En WhatsApp, BM, conecte el BM con el token de acceso del sistema y revise los números. Registre las plantillas de mensaje y espere la aprobación de Meta. Use la plantilla aprobada en una campaña o flujo. Siga la calidad del número y los costos en la misma pantalla."
    }
   },
   {

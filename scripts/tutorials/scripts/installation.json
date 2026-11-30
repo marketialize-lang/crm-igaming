@@ -1,0 +1,420 @@
+{
+ "id": "installation",
+ "scenes": [
+  {
+   "kind": "title",
+   "narration": {
+    "pt-BR": "Instalação. Neste vídeo você instala o CAIYUAN no seu próprio servidor, do zero, em cerca de trinta minutos. Não precisa ser programador: é copiar e colar alguns comandos, na ordem.",
+    "en": "Installation. In this video you install CAIYUAN on your own server, from scratch, in about thirty minutes. You don't need to be a programmer: you copy and paste a few commands, in order.",
+    "zh-CN": "安装。这个视频带你从零开始,把 CAIYUAN 装到你自己的服务器上,大约三十分钟。不需要会编程,只要按顺序复制粘贴几条命令。",
+    "es": "Instalación. En este video instala CAIYUAN en su propio servidor, desde cero, en unos treinta minutos. No necesita ser programador: solo copiar y pegar algunos comandos, en orden."
+   }
+  },
+  {
+   "kind": "code",
+   "caption": {
+    "pt-BR": "O que você precisa",
+    "en": "What you need",
+    "zh-CN": "准备工作",
+    "es": "Lo que necesita"
+   },
+   "code": {
+    "pt-BR": [
+     "# servidor Linux (VPS)",
+     "Ubuntu 22.04 ou 24.04 · 2 vCPU · 4 GB RAM · 40 GB",
+     "# muitas casas e muito volume",
+     "4 vCPU · 8 GB RAM",
+     "# acesso",
+     "SSH no servidor · conta grátis na Cloudflare · seu domínio"
+    ],
+    "en": [
+     "# Linux server (VPS)",
+     "Ubuntu 22.04 or 24.04 · 2 vCPU · 4 GB RAM · 40 GB",
+     "# many houses and high volume",
+     "4 vCPU · 8 GB RAM",
+     "# access",
+     "SSH to the server · free Cloudflare account · your domain"
+    ],
+    "zh-CN": [
+     "# Linux 服务器(VPS)",
+     "Ubuntu 22.04 或 24.04 · 2 vCPU · 4 GB 内存 · 40 GB",
+     "# 多站点、大流量",
+     "4 vCPU · 8 GB 内存",
+     "# 访问",
+     "SSH 登录服务器 · 免费 Cloudflare 账号 · 你的域名"
+    ],
+    "es": [
+     "# servidor Linux (VPS)",
+     "Ubuntu 22.04 o 24.04 · 2 vCPU · 4 GB RAM · 40 GB",
+     "# muchas casas y mucho volumen",
+     "4 vCPU · 8 GB RAM",
+     "# acceso",
+     "SSH al servidor · cuenta gratis en Cloudflare · su dominio"
+    ]
+   },
+   "narration": {
+    "pt-BR": "Antes de começar, separe três coisas. Primeiro, um servidor Linux, de qualquer provedor, com Ubuntu, dois processadores, quatro gigas de memória e quarenta de disco. Se você tem muitas casas e muito volume, vá de quatro processadores e oito gigas. Segundo, uma conta gratuita na Cloudflare com o seu domínio. Terceiro, acesso ao servidor pelo terminal, o SSH, que o próprio provedor te entrega.",
+    "en": "Before you start, get three things ready. First, a Linux server from any provider, running Ubuntu, with two processors, four gigabytes of memory and forty of disk. With many houses and high volume, go for four processors and eight gigabytes. Second, a free Cloudflare account with your domain. Third, terminal access to the server, SSH, which your provider gives you.",
+    "zh-CN": "开始之前,准备好三样东西。第一,一台 Linux 服务器,哪家服务商都可以,装 Ubuntu,两核处理器、四 G 内存、四十 G 硬盘。站点多、流量大的话,用四核、八 G。第二,一个免费的 Cloudflare 账号,绑定你的域名。第三,能用终端登录服务器,也就是 SSH,服务商会给你。",
+    "es": "Antes de empezar, tenga listas tres cosas. Primero, un servidor Linux de cualquier proveedor, con Ubuntu, dos procesadores, cuatro gigas de memoria y cuarenta de disco. Si tiene muchas casas y mucho volumen, use cuatro procesadores y ocho gigas. Segundo, una cuenta gratis en Cloudflare con su dominio. Tercero, acceso al servidor por terminal, el SSH, que le da el proveedor."
+   }
+  },
+  {
+   "kind": "code",
+   "caption": {
+    "pt-BR": "Passo 1 · Docker",
+    "en": "Step 1 · Docker",
+    "zh-CN": "第 1 步 · Docker",
+    "es": "Paso 1 · Docker"
+   },
+   "code": {
+    "pt-BR": [
+     "$ curl -fsSL https://get.docker.com | sh",
+     "$ sudo usermod -aG docker $USER",
+     "# saia e entre de novo no SSH"
+    ],
+    "en": [
+     "$ curl -fsSL https://get.docker.com | sh",
+     "$ sudo usermod -aG docker $USER",
+     "# log out and back in over SSH"
+    ],
+    "zh-CN": [
+     "$ curl -fsSL https://get.docker.com | sh",
+     "$ sudo usermod -aG docker $USER",
+     "# 退出 SSH 后重新登录"
+    ],
+    "es": [
+     "$ curl -fsSL https://get.docker.com | sh",
+     "$ sudo usermod -aG docker $USER",
+     "# salga y vuelva a entrar por SSH"
+    ]
+   },
+   "narration": {
+    "pt-BR": "Passo um: instalar o Docker, que é o programa que roda o sistema inteiro em caixinhas separadas. Entre no servidor e cole a primeira linha. Depois a segunda, que libera o seu usuário para usar o Docker. Saia do terminal e entre de novo para valer.",
+    "en": "Step one: install Docker, the program that runs the whole system in separate boxes. Log into the server and paste the first line. Then the second one, which lets your user run Docker. Log out of the terminal and back in for it to take effect.",
+    "zh-CN": "第一步:安装 Docker,它会把整个系统放在一个个独立的容器里运行。登录服务器,粘贴第一行。再粘贴第二行,让你的用户可以使用 Docker。然后退出终端,重新登录,让设置生效。",
+    "es": "Paso uno: instalar Docker, el programa que corre todo el sistema en cajitas separadas. Entre al servidor y pegue la primera línea. Después la segunda, que habilita a su usuario para usar Docker. Salga del terminal y vuelva a entrar para que tenga efecto."
+   }
+  },
+  {
+   "kind": "code",
+   "caption": {
+    "pt-BR": "Passo 2 · Copiar o sistema",
+    "en": "Step 2 · Copy the system",
+    "zh-CN": "第 2 步 · 复制系统",
+    "es": "Paso 2 · Copiar el sistema"
+   },
+   "code": {
+    "pt-BR": [
+     "$ git clone <seu-repositório> crm",
+     "$ cd crm"
+    ],
+    "en": [
+     "$ git clone <your-repository> crm",
+     "$ cd crm"
+    ],
+    "zh-CN": [
+     "$ git clone <你的仓库> crm",
+     "$ cd crm"
+    ],
+    "es": [
+     "$ git clone <su-repositorio> crm",
+     "$ cd crm"
+    ]
+   },
+   "narration": {
+    "pt-BR": "Passo dois: copiar o sistema para o servidor. Você recebe o código-fonte num repositório privado. Rode o comando com o endereço dele e entre na pasta crm. Tudo daqui para frente acontece dentro dessa pasta.",
+    "en": "Step two: copy the system to the server. You receive the source code in a private repository. Run the command with its address and go into the crm folder. Everything from here on happens inside that folder.",
+    "zh-CN": "第二步:把系统复制到服务器。你会在一个私有仓库里拿到源代码。用仓库地址运行这条命令,然后进入 crm 文件夹。接下来所有操作都在这个文件夹里进行。",
+    "es": "Paso dos: copiar el sistema al servidor. Usted recibe el código fuente en un repositorio privado. Ejecute el comando con su dirección y entre a la carpeta crm. Todo lo que sigue pasa dentro de esa carpeta."
+   }
+  },
+  {
+   "kind": "code",
+   "caption": {
+    "pt-BR": "Passo 3 · Cloudflare Tunnel (recomendado)",
+    "en": "Step 3 · Cloudflare Tunnel (recommended)",
+    "zh-CN": "第 3 步 · Cloudflare Tunnel(推荐)",
+    "es": "Paso 3 · Cloudflare Tunnel (recomendado)"
+   },
+   "code": {
+    "pt-BR": [
+     "# Zero Trust → Networks → Tunnels → Create a tunnel → Cloudflared",
+     "# copie só o token",
+     "# Public Hostname: crm.suacasa.com → HTTP proxy:80",
+     "$ ./infra/install.sh --tunnel <TOKEN> --host crm.suacasa.com"
+    ],
+    "en": [
+     "# Zero Trust → Networks → Tunnels → Create a tunnel → Cloudflared",
+     "# copy only the token",
+     "# Public Hostname: crm.yourhouse.com → HTTP proxy:80",
+     "$ ./infra/install.sh --tunnel <TOKEN> --host crm.yourhouse.com"
+    ],
+    "zh-CN": [
+     "# Zero Trust → Networks → Tunnels → Create a tunnel → Cloudflared",
+     "# 只复制 token",
+     "# Public Hostname:crm.你的域名 → HTTP proxy:80",
+     "$ ./infra/install.sh --tunnel <TOKEN> --host crm.yourdomain.com"
+    ],
+    "es": [
+     "# Zero Trust → Networks → Tunnels → Create a tunnel → Cloudflared",
+     "# copie solo el token",
+     "# Public Hostname: crm.sucasa.com → HTTP proxy:80",
+     "$ ./infra/install.sh --tunnel <TOKEN> --host crm.sucasa.com"
+    ]
+   },
+   "narration": {
+    "pt-BR": "Passo três: escolher como o painel vai ser acessado. O jeito recomendado é o túnel da Cloudflare, porque você ganha HTTPS, proteção contra ataque e não abre nenhuma porta no servidor. No painel da Cloudflare, vá em Zero Trust, Networks, Tunnels e crie um túnel do tipo Cloudflared. Na tela de instalação, copie só o token, aquele texto longo. Em Public Hostname, aponte o seu endereço, por exemplo crm ponto sua casa ponto com, para o serviço proxy na porta oitenta. Depois, rode o instalador com o token e o endereço.",
+    "en": "Step three: choose how the panel will be reached. The recommended way is the Cloudflare tunnel, because you get HTTPS and attack protection, and you open no ports on the server. In the Cloudflare dashboard, go to Zero Trust, Networks, Tunnels and create a Cloudflared tunnel. On the install screen, copy only the token, that long string. Under Public Hostname, point your address, for example crm dot yourhouse dot com, to the proxy service on port eighty. Then run the installer with the token and the address.",
+    "zh-CN": "第三步:选择面板的访问方式。推荐用 Cloudflare 隧道,这样你能直接得到 HTTPS 和防攻击保护,而且服务器不用开放任何端口。在 Cloudflare 后台进入 Zero Trust、Networks、Tunnels,创建一个 Cloudflared 类型的隧道。在安装页面只复制 token,就是那串很长的文字。在 Public Hostname 里,把你的地址,比如 crm 点你的域名,指向 proxy 服务的八十端口。然后带上 token 和地址运行安装程序。",
+    "es": "Paso tres: elegir cómo se va a acceder al panel. La forma recomendada es el túnel de Cloudflare, porque obtiene HTTPS y protección contra ataques, sin abrir ningún puerto en el servidor. En el panel de Cloudflare, vaya a Zero Trust, Networks, Tunnels y cree un túnel de tipo Cloudflared. En la pantalla de instalación, copie solo el token, ese texto largo. En Public Hostname, apunte su dirección, por ejemplo crm punto sucasa punto com, al servicio proxy en el puerto ochenta. Después, ejecute el instalador con el token y la dirección."
+   }
+  },
+  {
+   "kind": "code",
+   "caption": {
+    "pt-BR": "Outras formas de acesso",
+    "en": "Other ways to connect",
+    "zh-CN": "其他访问方式",
+    "es": "Otras formas de acceso"
+   },
+   "code": {
+    "pt-BR": [
+     "# B · HTTPS direto: DNS A → IP do servidor, portas 80 e 443",
+     "$ ./infra/install.sh --domain crm.suacasa.com --email voce@suacasa.com",
+     "",
+     "# C · só para testar no computador",
+     "$ ./infra/install.sh --local",
+     "# http://localhost:8080"
+    ],
+    "en": [
+     "# B · direct HTTPS: DNS A record → server IP, ports 80 and 443",
+     "$ ./infra/install.sh --domain crm.yourhouse.com --email you@yourhouse.com",
+     "",
+     "# C · local test only",
+     "$ ./infra/install.sh --local",
+     "# http://localhost:8080"
+    ],
+    "zh-CN": [
+     "# B · 直接 HTTPS:DNS A 记录 → 服务器 IP,开放 80 和 443",
+     "$ ./infra/install.sh --domain crm.yourdomain.com --email you@yourdomain.com",
+     "",
+     "# C · 只在本机测试",
+     "$ ./infra/install.sh --local",
+     "# http://localhost:8080"
+    ],
+    "es": [
+     "# B · HTTPS directo: DNS A → IP del servidor, puertos 80 y 443",
+     "$ ./infra/install.sh --domain crm.sucasa.com --email usted@sucasa.com",
+     "",
+     "# C · solo para probar en su computadora",
+     "$ ./infra/install.sh --local",
+     "# http://localhost:8080"
+    ]
+   },
+   "narration": {
+    "pt-BR": "Se preferir não usar a Cloudflare, existe a opção de HTTPS direto: aponte o domínio para o IP do servidor, libere as portas oitenta e quatrocentos e quarenta e três, e rode o instalador com o domínio e o seu e-mail. O certificado é emitido sozinho. E se você só quer testar no seu computador, use a opção local e abra o endereço localhost, porta oito mil e oitenta.",
+    "en": "If you'd rather not use Cloudflare, there's direct HTTPS: point the domain to the server's IP, open ports eighty and four forty-three, and run the installer with the domain and your email. The certificate is issued automatically. And if you just want to test on your computer, use the local option and open localhost on port eighty-eighty.",
+    "zh-CN": "如果不想用 Cloudflare,也可以直接用 HTTPS:把域名解析到服务器 IP,开放八十和四四三端口,再带上域名和你的邮箱运行安装程序,证书会自动签发。如果只是想在自己电脑上试一试,就用本地模式,打开 localhost 的八零八零端口。",
+    "es": "Si prefiere no usar Cloudflare, existe la opción de HTTPS directo: apunte el dominio a la IP del servidor, abra los puertos ochenta y cuatrocientos cuarenta y tres, y ejecute el instalador con el dominio y su correo. El certificado se emite solo. Y si solo quiere probar en su computadora, use la opción local y abra localhost, puerto ocho mil ochenta."
+   }
+  },
+  {
+   "kind": "code",
+   "caption": {
+    "pt-BR": "Passo 4 · O que o instalador faz",
+    "en": "Step 4 · What the installer does",
+    "zh-CN": "第 4 步 · 安装程序做了什么",
+    "es": "Paso 4 · Qué hace el instalador"
+   },
+   "code": {
+    "pt-BR": [
+     "✓ .env com senhas e chaves aleatórias",
+     "✓ portas presas em 127.0.0.1",
+     "✓ banco · filas · API · painel · proxy · túnel",
+     "✓ migrações do banco",
+     "✓ https://crm.suacasa.com  ·  admin: ********"
+    ],
+    "en": [
+     "✓ .env with random passwords and keys",
+     "✓ ports bound to 127.0.0.1",
+     "✓ database · queues · API · panel · proxy · tunnel",
+     "✓ database migrations",
+     "✓ https://crm.yourhouse.com  ·  admin: ********"
+    ],
+    "zh-CN": [
+     "✓ .env:随机密码和密钥",
+     "✓ 端口只绑定 127.0.0.1",
+     "✓ 数据库 · 队列 · API · 面板 · 代理 · 隧道",
+     "✓ 数据库迁移",
+     "✓ https://crm.yourdomain.com · admin: ********"
+    ],
+    "es": [
+     "✓ .env con contraseñas y claves aleatorias",
+     "✓ puertos atados a 127.0.0.1",
+     "✓ base de datos · colas · API · panel · proxy · túnel",
+     "✓ migraciones de la base",
+     "✓ https://crm.sucasa.com  ·  admin: ********"
+    ]
+   },
+   "narration": {
+    "pt-BR": "O instalador faz o resto sozinho. Ele cria o arquivo ponto env com senhas e chaves aleatórias, fecha as portas para fora, sobe o banco de dados, as filas, a API, o painel e o túnel, e prepara o banco. No final, mostra o endereço do painel e o usuário administrador. Guarde uma cópia do arquivo ponto env num lugar seguro, fora do servidor.",
+    "en": "The installer does the rest on its own. It creates the dot env file with random passwords and keys, closes the ports to the outside, starts the database, queues, API, panel and tunnel, and prepares the database. At the end it shows the panel address and the admin user. Keep a copy of the dot env file somewhere safe, off the server.",
+    "zh-CN": "剩下的交给安装程序。它会生成 .env 文件,里面是随机的密码和密钥;关闭对外端口;启动数据库、队列、API、面板和隧道;并初始化数据库。最后会显示面板地址和管理员账号。请把 .env 文件备份一份,放在服务器以外的安全地方。",
+    "es": "El instalador hace el resto solo. Crea el archivo punto env con contraseñas y claves aleatorias, cierra los puertos hacia afuera, levanta la base de datos, las colas, la API, el panel y el túnel, y prepara la base. Al final muestra la dirección del panel y el usuario administrador. Guarde una copia del archivo punto env en un lugar seguro, fuera del servidor."
+   }
+  },
+  {
+   "kind": "screen",
+   "route": "/tutorials",
+   "actions": [
+    {
+     "wait": 900
+    },
+    {
+     "click": "[data-tour=open-wizard]"
+    },
+    {
+     "wait": 1200
+    }
+   ],
+   "highlight": null,
+   "narration": {
+    "pt-BR": "Passo cinco: o primeiro acesso. Abra o endereço, entre com o administrador e troque a senha. O assistente de primeira configuração abre sozinho e te leva pela mão: idioma, empresa e moeda base, a primeira casa com país, moeda e fuso, a licença e a chave de API. Se fechar sem querer, ele está aqui no menu de tutoriais.",
+    "en": "Step five: first login. Open the address, sign in as admin and change the password. The first-setup assistant opens by itself and walks you through it: language, company and base currency, the first house with country, currency and time zone, the license and the API key. If you close it by accident, it's here in the tutorials menu.",
+    "zh-CN": "第五步:第一次登录。打开地址,用管理员账号登录,然后修改密码。首次配置向导会自动打开,一步步带你完成:语言、公司和基础货币、第一个站点的国家、货币和时区、授权,以及 API 密钥。如果不小心关掉了,在教程菜单这里可以重新打开。",
+    "es": "Paso cinco: el primer acceso. Abra la dirección, entre con el administrador y cambie la contraseña. El asistente de primera configuración se abre solo y lo guía: idioma, empresa y moneda base, la primera casa con país, moneda y huso horario, la licencia y la clave de API. Si lo cierra sin querer, está aquí en el menú de tutoriales."
+   }
+  },
+  {
+   "kind": "screen",
+   "route": "/settings?tab=license",
+   "actions": [
+    {
+     "wait": 1000
+    },
+    {
+     "scroll": "[data-tour=license-upload]"
+    }
+   ],
+   "highlight": "[data-tour=license-upload]",
+   "narration": {
+    "pt-BR": "Na tela de licença você carrega o arquivo que recebeu. No teste de sete dias é uma licença de teste, com tudo liberado. Quando chegar a licença definitiva, é só carregar aqui de novo, sem reinstalar nada e sem perder dados.",
+    "en": "On the license screen you upload the file you received. During the seven-day trial it's a trial license with everything unlocked. When the full license arrives, just upload it here again, with no reinstall and no data lost.",
+    "zh-CN": "在授权页面上传你收到的授权文件。七天试用期间用的是试用授权,所有功能都开放。拿到正式授权后,在这里重新上传就行,不用重装,数据也不会丢。",
+    "es": "En la pantalla de licencia carga el archivo que recibió. En la prueba de siete días es una licencia de prueba, con todo habilitado. Cuando llegue la licencia definitiva, solo cárguela aquí de nuevo, sin reinstalar nada y sin perder datos."
+   }
+  },
+  {
+   "kind": "screen",
+   "route": "/integrations",
+   "actions": [
+    {
+     "wait": 900
+    }
+   ],
+   "highlight": "[data-tour=api-keys]",
+   "narration": {
+    "pt-BR": "O último passo é ligar a plataforma da casa. Gere a chave de API e entregue ao programador da plataforma a chave, o segredo, o endereço do webhook e o contrato de eventos. Isso tem um vídeo só para ele: Integração de eventos.",
+    "en": "The last step is connecting the house's platform. Generate the API key and hand the platform developer the key, the secret, the webhook address and the event contract. There's a whole video just for that: Event integration.",
+    "zh-CN": "最后一步是接入平台。生成 API 密钥,把公钥、密钥、Webhook 地址和事件协议交给平台的开发人员。这部分有专门的视频:事件对接。",
+    "es": "El último paso es conectar la plataforma de la casa. Genere la clave de API y entregue al programador de la plataforma la clave, el secreto, la dirección del webhook y el contrato de eventos. Hay un video solo para eso: Integración de eventos."
+   }
+  },
+  {
+   "kind": "code",
+   "caption": {
+    "pt-BR": "Backup automático no Cloudflare R2",
+    "en": "Automatic backup to Cloudflare R2",
+    "zh-CN": "自动备份到 Cloudflare R2",
+    "es": "Respaldo automático en Cloudflare R2"
+   },
+   "code": {
+    "pt-BR": [
+     "$ docker compose -f infra/docker-compose.yml --env-file .env --profile backup run --rm backup keygen",
+     "# .env: R2_BUCKET · R2_ENDPOINT · R2_ACCESS_KEY_ID · R2_SECRET_ACCESS_KEY · BACKUP_AGE_RECIPIENT",
+     "$ ./infra/install.sh",
+     "✓ backup criptografado todo dia às 03:00 UTC"
+    ],
+    "en": [
+     "$ docker compose -f infra/docker-compose.yml --env-file .env --profile backup run --rm backup keygen",
+     "# .env: R2_BUCKET · R2_ENDPOINT · R2_ACCESS_KEY_ID · R2_SECRET_ACCESS_KEY · BACKUP_AGE_RECIPIENT",
+     "$ ./infra/install.sh",
+     "✓ encrypted backup every day at 03:00 UTC"
+    ],
+    "zh-CN": [
+     "$ docker compose -f infra/docker-compose.yml --env-file .env --profile backup run --rm backup keygen",
+     "# .env: R2_BUCKET · R2_ENDPOINT · R2_ACCESS_KEY_ID · R2_SECRET_ACCESS_KEY · BACKUP_AGE_RECIPIENT",
+     "$ ./infra/install.sh",
+     "✓ 每天 03:00 UTC 加密备份"
+    ],
+    "es": [
+     "$ docker compose -f infra/docker-compose.yml --env-file .env --profile backup run --rm backup keygen",
+     "# .env: R2_BUCKET · R2_ENDPOINT · R2_ACCESS_KEY_ID · R2_SECRET_ACCESS_KEY · BACKUP_AGE_RECIPIENT",
+     "$ ./infra/install.sh",
+     "✓ respaldo cifrado todos los días a las 03:00 UTC"
+    ]
+   },
+   "narration": {
+    "pt-BR": "Recomendo ligar o backup automático. Crie um bucket no R2 da Cloudflare e um token só de leitura e escrita. Gere o par de chaves do backup com o primeiro comando e guarde as três linhas num cofre de senhas, fora do servidor: sem elas não há restauração. Coloque os dados do R2 e a chave pública no ponto env e rode o instalador de novo. A partir daí, todo dia às três da manhã, o banco sai criptografado para o R2. Teste a restauração uma vez por mês.",
+    "en": "I recommend turning on automatic backup. Create a bucket in Cloudflare R2 and a read and write token. Generate the backup key pair with the first command and store the three lines in a password vault, off the server: without them there is no restore. Put the R2 details and the public key in the dot env and run the installer again. From then on, every day at three in the morning, the database goes encrypted to R2. Test a restore once a month.",
+    "zh-CN": "建议打开自动备份。在 Cloudflare R2 建一个存储桶,再建一个只有读写权限的令牌。用第一条命令生成备份密钥对,把那三行保存在服务器以外的密码库里,没有它们就无法恢复。把 R2 的信息和公钥填进 .env,再运行一次安装程序。之后每天凌晨三点,数据库会加密备份到 R2。每个月测试一次恢复。",
+    "es": "Recomiendo activar el respaldo automático. Cree un bucket en R2 de Cloudflare y un token solo de lectura y escritura. Genere el par de claves del respaldo con el primer comando y guarde las tres líneas en un gestor de contraseñas, fuera del servidor: sin ellas no hay restauración. Ponga los datos de R2 y la clave pública en el punto env y ejecute el instalador de nuevo. Desde ahí, todos los días a las tres de la mañana, la base sale cifrada a R2. Pruebe la restauración una vez al mes."
+   }
+  },
+  {
+   "kind": "code",
+   "caption": {
+    "pt-BR": "Comandos do dia a dia",
+    "en": "Everyday commands",
+    "zh-CN": "日常命令",
+    "es": "Comandos del día a día"
+   },
+   "code": {
+    "all": [
+     "$ docker compose -f infra/docker-compose.yml --env-file .env ps",
+     "$ docker compose -f infra/docker-compose.yml --env-file .env logs -f api",
+     "$ ./infra/update.sh pacote.tar.gz",
+     "$ docker compose -f infra/docker-compose.yml --env-file .env down"
+    ]
+   },
+   "narration": {
+    "pt-BR": "Quatro comandos resolvem o dia a dia. O primeiro mostra se está tudo de pé. O segundo mostra os registros da API, para quando algo não chega. O terceiro atualiza para uma versão nova: ele faz backup, migra e volta sozinho para a versão anterior se algo falhar. O quarto para tudo, e os dados continuam guardados.",
+    "en": "Four commands cover the day to day. The first shows whether everything is up. The second shows the API logs, for when something isn't arriving. The third updates to a new version: it backs up, migrates and rolls itself back if anything fails. The fourth stops everything, and your data stays saved.",
+    "zh-CN": "日常用这四条命令就够了。第一条看所有服务是否正常运行。第二条看 API 日志,数据没进来时用。第三条升级到新版本:它会先备份、迁移,出错时自动回滚到旧版本。第四条停止全部服务,数据会保留。",
+    "es": "Cuatro comandos resuelven el día a día. El primero muestra si todo está en pie. El segundo muestra los registros de la API, para cuando algo no llega. El tercero actualiza a una versión nueva: hace respaldo, migra y vuelve solo a la versión anterior si algo falla. El cuarto detiene todo, y los datos quedan guardados."
+   }
+  },
+  {
+   "kind": "tips",
+   "bullets": {
+    "pt-BR": [
+     "Guarde o .env e as chaves do backup fora do servidor",
+     "Mantenha o relógio do servidor sincronizado",
+     "Dúvida em qualquer tela: botão ? no topo ou fale comigo"
+    ],
+    "en": [
+     "Keep .env and the backup keys off the server",
+     "Keep the server clock in sync",
+     "Questions on any screen: the ? button at the top, or talk to me"
+    ],
+    "zh-CN": [
+     "把 .env 和备份密钥保存在服务器以外",
+     "保持服务器时间同步",
+     "任何页面有疑问:点顶部的 ? 按钮,或直接联系我"
+    ],
+    "es": [
+     "Guarde el .env y las claves del respaldo fuera del servidor",
+     "Mantenga sincronizado el reloj del servidor",
+     "Dudas en cualquier pantalla: botón ? arriba o hable conmigo"
+    ]
+   },
+   "narration": {
+    "pt-BR": "Três dicas para fechar. Guarde o ponto env e as chaves do backup fora do servidor. Mantenha o relógio do servidor sincronizado, porque a integração depende dele. E se tiver dúvida em qualquer tela, use o botão de interrogação no topo ou fale comigo direto no WhatsApp ou no Telegram.",
+    "en": "Three tips to finish. Keep the dot env and the backup keys off the server. Keep the server clock in sync, because the integration depends on it. And if you have a question on any screen, use the question mark button at the top or talk to me directly on WhatsApp or Telegram.",
+    "zh-CN": "最后三个提示。把 .env 和备份密钥保存在服务器以外。保持服务器时间同步,因为对接要依赖它。任何页面有疑问,点顶部的问号按钮,或者直接在 WhatsApp 或 Telegram 上联系我。",
+    "es": "Tres consejos para cerrar. Guarde el punto env y las claves del respaldo fuera del servidor. Mantenga sincronizado el reloj del servidor, porque la integración depende de él. Y si tiene dudas en cualquier pantalla, use el botón de interrogación arriba o hable conmigo directo por WhatsApp o Telegram."
+   }
+  }
+ ]
+}

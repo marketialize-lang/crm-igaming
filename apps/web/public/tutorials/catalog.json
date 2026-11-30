@@ -38,6 +38,37 @@
       }
     },
     {
+      "id": "installation",
+      "icon": "Server",
+      "routes": [
+        "/settings"
+      ],
+      "title": {
+        "pt-BR": "Instalação no seu servidor",
+        "en": "Installing on your server",
+        "zh-CN": "安装到你的服务器",
+        "es": "Instalación en su servidor"
+      },
+      "summary": {
+        "pt-BR": "Do servidor vazio ao painel no ar em cerca de 30 minutos, com backup automático.",
+        "en": "From an empty server to a live panel in about 30 minutes, with automatic backup.",
+        "zh-CN": "从空服务器到面板上线,大约 30 分钟,含自动备份。",
+        "es": "Del servidor vacío al panel en línea en unos 30 minutos, con respaldo automático."
+      },
+      "video": {
+        "pt-BR": "/tutorials/installation/pt-BR.mp4",
+        "en": "/tutorials/installation/en.mp4",
+        "zh-CN": "/tutorials/installation/zh-CN.mp4",
+        "es": "/tutorials/installation/es.mp4"
+      },
+      "captions": {
+        "pt-BR": "/tutorials/installation/pt-BR.vtt",
+        "en": "/tutorials/installation/en.vtt",
+        "zh-CN": "/tutorials/installation/zh-CN.vtt",
+        "es": "/tutorials/installation/es.vtt"
+      }
+    },
+    {
       "id": "connect-brand",
       "icon": "Plug",
       "routes": [
@@ -66,6 +97,37 @@
         "en": "/tutorials/connect-brand/en.vtt",
         "zh-CN": "/tutorials/connect-brand/zh-CN.vtt",
         "es": "/tutorials/connect-brand/es.vtt"
+      }
+    },
+    {
+      "id": "event-integration",
+      "icon": "Code",
+      "routes": [
+        "/integrations"
+      ],
+      "title": {
+        "pt-BR": "Integração de eventos",
+        "en": "Event integration",
+        "zh-CN": "事件对接",
+        "es": "Integración de eventos"
+      },
+      "summary": {
+        "pt-BR": "Para o programador da plataforma: assinatura, eventos, respostas e testes.",
+        "en": "For the platform developer: signing, events, responses and testing.",
+        "zh-CN": "给平台开发人员:签名、事件、响应和测试。",
+        "es": "Para el programador de la plataforma: firma, eventos, respuestas y pruebas."
+      },
+      "video": {
+        "pt-BR": "/tutorials/event-integration/pt-BR.mp4",
+        "en": "/tutorials/event-integration/en.mp4",
+        "zh-CN": "/tutorials/event-integration/zh-CN.mp4",
+        "es": "/tutorials/event-integration/es.mp4"
+      },
+      "captions": {
+        "pt-BR": "/tutorials/event-integration/pt-BR.vtt",
+        "en": "/tutorials/event-integration/en.vtt",
+        "zh-CN": "/tutorials/event-integration/zh-CN.vtt",
+        "es": "/tutorials/event-integration/es.vtt"
       }
     },
     {

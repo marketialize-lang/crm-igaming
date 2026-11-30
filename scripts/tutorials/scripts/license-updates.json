@@ -5,6 +5,27 @@
    "kind": "title"
   },
   {
+   "kind": "why",
+   "text": {
+    "pt-BR": "A licença libera o uso no seu servidor, e as atualizações trazem melhorias e correções. A atualização é um script seguro sozinho que faz backup, migra, confere a saúde e volta sozinho se algo der errado.",
+    "en": "The license unlocks use on your server, and updates bring improvements and fixes. The update is a script that is safe on its own and that backs up, migrates, checks health and rolls back by itself if something goes wrong.",
+    "zh-CN": "授权允许您在自己的服务器上使用系统,更新则带来改进和修复。更新由脚本完成,自身足够安全:自动备份、迁移、检查健康状态,出问题时自动回滚。",
+    "es": "La licencia habilita el uso en su servidor, y las actualizaciones traen mejoras y correcciones. La actualización es un script seguro por sí solo, que hace respaldo, migra, verifica la salud y revierte solo si algo sale mal."
+   },
+   "where": {
+    "pt-BR": "Configurações > Licença e atualizações, e o script infra/update.sh no servidor.",
+    "en": "Settings > License and updates, and the infra/update.sh script on the server.",
+    "zh-CN": "设置 > 授权与更新,以及服务器上的 infra/update.sh 脚本。",
+    "es": "Configuración > Licencia y actualizaciones, y el script infra/update.sh en el servidor."
+   },
+   "narration": {
+    "pt-BR": "A licença libera o uso no seu servidor, e as atualizações trazem melhorias e correções. A atualização é um script seguro sozinho que faz backup, migra, confere a saúde e volta sozinho se algo der errado.",
+    "en": "The license unlocks use on your server, and updates bring improvements and fixes. The update is a script that is safe on its own and that backs up, migrates, checks health and rolls back by itself if something goes wrong.",
+    "zh-CN": "授权允许您在自己的服务器上使用系统,更新则带来改进和修复。更新由脚本完成,自身足够安全:自动备份、迁移、检查健康状态,出问题时自动回滚。",
+    "es": "La licencia habilita el uso en su servidor, y las actualizaciones traen mejoras y correcciones. La actualización es un script seguro por sí solo, que hace respaldo, migra, verifica la salud y revierte solo si algo sale mal."
+   }
+  },
+  {
    "kind": "screen",
    "route": "/settings?tab=license",
    "actions": [
@@ -101,6 +122,45 @@
     "en": "Even with support close by, plan the update for a quiet hour, with the backup ready.",
     "zh-CN": "即使有技术支持,也请在业务清淡的时段更新,并提前备好备份。",
     "es": "Aunque tenga soporte cerca, planifique la actualización en un horario tranquilo, con el respaldo a mano."
+   }
+  },
+  {
+   "kind": "steps",
+   "bullets": {
+    "pt-BR": [
+     "Em Configurações > Licença e atualizações, copie o ID da instalação e envie ao vendedor para receber o arquivo de licença.",
+     "Carregue o arquivo de licença (ou cole o conteúdo). Sem licença, o sistema roda em modo demonstração ou de teste.",
+     "Veja ali a versão instalada e até quando você tem direito a atualizações.",
+     "Para atualizar, baixe o pacote .tar.gz e rode no servidor: ./infra/update.sh pacote.tar.gz",
+     "O script faz backup, aplica, migra, reinicia e verifica. Se falhar, restaura sozinho. Para desfazer depois: ./infra/update.sh --rollback"
+    ],
+    "en": [
+     "In Settings > License and updates, copy the installation ID and send it to the vendor to receive the license file.",
+     "Load the license file (or paste its content). Without a license the system runs in demo or trial mode.",
+     "Check there the installed version and until when you are entitled to updates.",
+     "To update, download the .tar.gz package and run on the server: ./infra/update.sh package.tar.gz",
+     "The script backs up, applies, migrates, restarts and checks. If it fails it restores by itself. To undo later: ./infra/update.sh --rollback"
+    ],
+    "zh-CN": [
+     "在 设置 > 授权与更新 中复制安装 ID,发给卖方以获取授权文件。",
+     "上传授权文件(或粘贴其内容)。没有授权时,系统以演示或试用模式运行。",
+     "在同一页面查看已安装的版本以及可更新的截止日期。",
+     "更新时下载 .tar.gz 包,在服务器上运行:./infra/update.sh package.tar.gz",
+     "脚本会自动备份、应用、迁移、重启并检查;失败时自动恢复。之后如需撤销:./infra/update.sh --rollback"
+    ],
+    "es": [
+     "En Configuración > Licencia y actualizaciones, copie el ID de la instalación y envíelo al vendedor para recibir el archivo de licencia.",
+     "Cargue el archivo de licencia (o pegue el contenido). Sin licencia, el sistema corre en modo demostración o de prueba.",
+     "Vea allí la versión instalada y hasta cuándo tiene derecho a actualizaciones.",
+     "Para actualizar, descargue el paquete .tar.gz y ejecute en el servidor: ./infra/update.sh paquete.tar.gz",
+     "El script hace respaldo, aplica, migra, reinicia y verifica. Si falla, restaura solo. Para deshacer después: ./infra/update.sh --rollback"
+    ]
+   },
+   "narration": {
+    "pt-BR": "Para fixar, o passo a passo completo. Em Configurações, Licença e atualizações, copie o ID da instalação e envie ao vendedor para receber o arquivo de licença. Carregue o arquivo de licença (ou cole o conteúdo). Sem licença, o sistema roda em modo demonstração ou de teste. Veja ali a versão instalada e até quando você tem direito a atualizações. Para atualizar, baixe o pacote .tar.gz e rode no servidor: ./infra/update.sh pacote.tar.gz. O script faz backup, aplica, migra, reinicia e verifica. Se falhar, restaura sozinho. Para desfazer depois: ./infra/update.sh --rollback.",
+    "en": "To lock it in, here is the full step by step. In Settings, License and updates, copy the installation ID and send it to the vendor to receive the license file. Load the license file (or paste its content). Without a license the system runs in demo or trial mode. Check there the installed version and until when you are entitled to updates. To update, download the .tar.gz package and run on the server: ./infra/update.sh package.tar.gz. The script backs up, applies, migrates, restarts and checks. If it fails it restores by itself. To undo later: ./infra/update.sh --rollback.",
+    "zh-CN": "最后把完整步骤再过一遍。在 设置, 授权与更新 中复制安装 ID,发给卖方以获取授权文件。上传授权文件(或粘贴其内容)。没有授权时,系统以演示或试用模式运行。在同一页面查看已安装的版本以及可更新的截止日期。更新时下载 .tar.gz 包,在服务器上运行:./infra/update.sh package.tar.gz。脚本会自动备份、应用、迁移、重启并检查;失败时自动恢复。之后如需撤销:./infra/update.sh --rollback。",
+    "es": "Para fijarlo, el paso a paso completo. En Configuración, Licencia y actualizaciones, copie el ID de la instalación y envíelo al vendedor para recibir el archivo de licencia. Cargue el archivo de licencia (o pegue el contenido). Sin licencia, el sistema corre en modo demostración o de prueba. Vea allí la versión instalada y hasta cuándo tiene derecho a actualizaciones. Para actualizar, descargue el paquete .tar.gz y ejecute en el servidor: ./infra/update.sh paquete.tar.gz. El script hace respaldo, aplica, migra, reinicia y verifica. Si falla, restaura solo. Para deshacer después: ./infra/update.sh --rollback."
    }
   },
   {

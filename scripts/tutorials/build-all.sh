@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# Grava todos os tutoriais (prints + voz + legenda) nos 3 idiomas.
-# Pre-requisito: ambiente demo no ar (scripts/tutorials/demo-up.sh) e voz Kokoro em $TTS_DIR.
+# Grava todos os tutoriais (prints + voz + legenda) nos 4 idiomas.
+# Pre-requisito: ambiente demo no ar (scripts/tutorials/demo-up.sh) e vozes em $TTS_DIR e $PIPER_DIR (ver render.py).
 # Uso: scripts/tutorials/build-all.sh [id ...]   (sem argumentos = todos)
 # Ja gravado e pulado; apague o mp4 (ou use FORCE=1) para regravar.
 set -uo pipefail

@@ -5,6 +5,27 @@
    "kind": "title"
   },
   {
+   "kind": "why",
+   "text": {
+    "pt-BR": "A ficha mostra toda a trajetória do jogador em um só lugar: quando cadastrou, se depositou, quanto tempo levou, quantas vezes depositou e há quanto tempo está parado. É o que o atendente precisa antes de falar com ele.",
+    "en": "The card shows the player's whole journey in one place: when they registered, whether they deposited, how long it took, how many times and how long they have been idle. It is what an agent needs before reaching out.",
+    "zh-CN": "档案把会员的完整轨迹集中在一处:何时注册、是否充值、用了多久、充值几次、已经多久没充值。客服联系会员之前最需要这些信息。",
+    "es": "La ficha muestra toda la trayectoria del jugador en un solo lugar: cuándo se registró, si depositó, cuánto tardó, cuántas veces depositó y hace cuánto está detenido. Es lo que el agente necesita antes de hablar con él."
+   },
+   "where": {
+    "pt-BR": "Clique em qualquer jogador (Kanban, Fila do dia, Conversas ou a busca Ctrl K).",
+    "en": "Click any player (Board, Daily queue, Inbox or the Ctrl K search).",
+    "zh-CN": "点击任意会员(看板、今日待办、会话或 Ctrl K 搜索)。",
+    "es": "Haga clic en cualquier jugador (Kanban, Cola del día, Conversaciones o la búsqueda Ctrl K)."
+   },
+   "narration": {
+    "pt-BR": "A ficha mostra toda a trajetória do jogador em um só lugar: quando cadastrou, se depositou, quanto tempo levou, quantas vezes depositou e há quanto tempo está parado. É o que o atendente precisa antes de falar com ele.",
+    "en": "The card shows the player's whole journey in one place: when they registered, whether they deposited, how long it took, how many times and how long they have been idle. It is what an agent needs before reaching out.",
+    "zh-CN": "档案把会员的完整轨迹集中在一处:何时注册、是否充值、用了多久、充值几次、已经多久没充值。客服联系会员之前最需要这些信息。",
+    "es": "La ficha muestra toda la trayectoria del jugador en un solo lugar: cuándo se registró, si depositó, cuánto tardó, cuántas veces depositó y hace cuánto está detenido. Es lo que el agente necesita antes de hablar con él."
+   }
+  },
+  {
    "kind": "screen",
    "route": "/board",
    "actions": [

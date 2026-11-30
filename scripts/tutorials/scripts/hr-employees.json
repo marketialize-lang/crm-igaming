@@ -5,6 +5,27 @@
    "kind": "title"
   },
   {
+   "kind": "why",
+   "text": {
+    "pt-BR": "Reúne o cadastro da equipe, o ponto, o espelho do mês e a folha em um lugar só, com as regras que VOCÊ define. O sistema não traz lei trabalhista de nenhum país: confirme tudo com seu contador.",
+    "en": "Keeps your team records, time clock, monthly timesheet and payroll in one place, using rules YOU define. The system embeds no country's labor law: confirm everything with your accountant.",
+    "zh-CN": "把员工档案、打卡、月度考勤表和工资放在一处,规则全部由您自己设置。系统不内置任何国家的劳动法规:请与您的会计师确认。",
+    "es": "Reúne el registro del equipo, el control horario, la hoja de asistencia del mes y la nómina en un solo lugar, con las reglas que USTED define. El sistema no trae legislación laboral de ningún país: confirme todo con su contador."
+   },
+   "where": {
+    "pt-BR": "Configure as regras em Configurações de RH, cadastre os funcionários e as escalas, acompanhe o ponto durante o mês e, no fim, calcule e feche a folha.",
+    "en": "Set the rules under HR settings, register employees and schedules, follow the time clock through the month and finally calculate and close payroll.",
+    "zh-CN": "先在「人事设置」里配置规则,登记员工和排班,月中查看打卡,月底计算并结账。",
+    "es": "Configure las reglas en Configuración de RR. HH., registre a los empleados y los turnos, siga el control horario durante el mes y, al final, calcule y cierre la nómina."
+   },
+   "narration": {
+    "pt-BR": "Reúne o cadastro da equipe, o ponto, o espelho do mês e a folha em um lugar só, com as regras que VOCÊ define. O sistema não traz lei trabalhista de nenhum país: confirme tudo com seu contador.",
+    "en": "Keeps your team records, time clock, monthly timesheet and payroll in one place, using rules YOU define. The system embeds no country's labor law: confirm everything with your accountant.",
+    "zh-CN": "把员工档案、打卡、月度考勤表和工资放在一处,规则全部由您自己设置。系统不内置任何国家的劳动法规:请与您的会计师确认。",
+    "es": "Reúne el registro del equipo, el control horario, la hoja de asistencia del mes y la nómina en un solo lugar, con las reglas que USTED define. El sistema no trae legislación laboral de ningún país: confirme todo con su contador."
+   }
+  },
+  {
    "kind": "screen",
    "route": "/hr/settings",
    "actions": [
@@ -98,6 +119,95 @@
     "en": "In Payroll, pick the month, add bonuses or advances, click calculate, review and close. Reopening requires a reason and is audited.",
     "zh-CN": "在「工资」中选择月份,添加奖金或预支,点击计算,核对后结账。重新打开需要填写原因并留下审计记录。",
     "es": "En Nómina, elija el mes, cargue bonos o adelantos, haga clic en calcular, revise y cierre. Reabrir exige un motivo y queda en la auditoría."
+   }
+  },
+  {
+   "kind": "code",
+   "_ex": 1,
+   "caption": {
+    "pt-BR": "Do ponto ao holerite",
+    "en": "From time clock to payslip",
+    "zh-CN": "从打卡到工资单",
+    "es": "Del fichaje al recibo de sueldo"
+   },
+   "code": {
+    "pt-BR": [
+     "ponto      entrada · lanche · volta · saída (link pessoal)",
+     "escala     turnos da equipe",
+     "banco de horas  extras e faltas somam sozinhas",
+     "folha      regras configuráveis por você",
+     "holerite   cada funcionário vê o seu · 4 idiomas"
+    ],
+    "en": [
+     "clock      in · lunch · back · out (personal link)",
+     "schedules  team shifts",
+     "hours bank overtime and absences add up by themselves",
+     "payroll    rules you configure",
+     "payslip    each employee sees their own · 4 languages"
+    ],
+    "zh-CN": [
+     "打卡   上班 · 午餐 · 回来 · 下班(个人链接)",
+     "排班   团队班次",
+     "工时银行 加班和缺勤自动累计",
+     "工资   按你设置的规则",
+     "工资单 每人看自己的 · 4 种语言"
+    ],
+    "es": [
+     "fichaje    entrada · almuerzo · regreso · salida (enlace personal)",
+     "turnos     turnos del equipo",
+     "banco de horas  extras y faltas se suman solas",
+     "nómina     reglas que usted configura",
+     "recibo     cada empleado ve el suyo · 4 idiomas"
+    ]
+   },
+   "narration": {
+    "pt-BR": "O caminho é este. Cada funcionário bate o ponto pelo próprio link: entrada, lanche, volta e saída. As escalas organizam os turnos. O banco de horas soma extras e faltas sozinho. A folha segue as regras que você configurar para o seu país, e cada funcionário vê o próprio holerite, no idioma dele. Confira as regras com o seu contador antes de fechar a primeira folha.",
+    "en": "This is the path. Each employee clocks in with their own link: in, lunch, back and out. Schedules organize the shifts. The hours bank adds overtime and absences on its own. Payroll follows the rules you set for your country, and each employee sees their own payslip, in their language. Check the rules with your accountant before closing the first payroll.",
+    "zh-CN": "流程是这样的。每个员工用自己的链接打卡:上班、午餐、回来、下班。排班安排好各个班次。工时银行自动累计加班和缺勤。工资按你为所在国家设置的规则计算,每个员工都能用自己的语言看到自己的工资单。第一次结算工资前,请先和会计核对规则。",
+    "es": "El camino es este. Cada empleado ficha con su propio enlace: entrada, almuerzo, regreso y salida. Los turnos organizan al equipo. El banco de horas suma extras y faltas solo. La nómina sigue las reglas que usted configure para su país, y cada empleado ve su propio recibo, en su idioma. Revise las reglas con su contador antes de cerrar la primera nómina."
+   }
+  },
+  {
+   "kind": "steps",
+   "bullets": {
+    "pt-BR": [
+     "Em Configurações de RH, defina tolerâncias, adicional noturno, multiplicador das extras e se as extras vão para a folha ou para o banco de horas.",
+     "Cadastre os encargos e impostos do seu país como % ou valor fixo (Configurações de RH > Encargos).",
+     "Crie as escalas (turnos que viram o dia são aceitos) e cadastre cada funcionário, com moeda, salário e escala.",
+     "Quem tem login bate o ponto na aba Ponto; quem não tem usa a página com matrícula + PIN (link nas Configurações de RH).",
+     "Ajustes de ponto são feitos pelo gestor, com justificativa; o registro original nunca é apagado.",
+     "Em Folha, escolha a competência, lance bônus ou adiantamentos, clique em Calcular, confira e feche. Reabrir exige motivo e fica na auditoria."
+    ],
+    "en": [
+     "Under HR settings, define tolerances, night differential, overtime multiplier and whether overtime goes to payroll or to the time bank.",
+     "Register your country's charges and taxes as a % or fixed amount (HR settings > Charges).",
+     "Create schedules (overnight shifts are supported) and register each employee with currency, salary and schedule.",
+     "People with a login clock in on the Time clock tab; others use the ID + PIN page (link in HR settings).",
+     "Punch adjustments are made by a manager with a reason; the original record is never deleted.",
+     "In Payroll, pick the period, add bonuses or advances, click Calculate, review and close. Reopening requires a reason and is audited."
+    ],
+    "zh-CN": [
+     "在「人事设置」中设定容忍时间、夜班津贴、加班倍数,以及加班计入工资还是调休。",
+     "把您所在国家的费用与税款按百分比或固定金额登记(人事设置 > 费用与税款)。",
+     "创建排班(支持跨天夜班),并登记每位员工的币种、工资和排班。",
+     "有账号的员工在「打卡」页打卡;没有账号的使用工号+PIN页面(链接在人事设置中)。",
+     "打卡调整由主管填写理由后进行,原始记录永不删除。",
+     "在「工资」中选择月份,添加奖金或预支,点击计算,核对后结账。重新打开须填写原因并留痕。"
+    ],
+    "es": [
+     "En Configuración de RR. HH., defina tolerancias, adicional nocturno, multiplicador de las extras y si las extras van a la nómina o a la bolsa de horas.",
+     "Registre las cargas e impuestos de su país como % o valor fijo (Configuración de RR. HH. > Cargas).",
+     "Cree los turnos (se aceptan turnos que cruzan el día) y registre a cada empleado, con moneda, salario y turno.",
+     "Quien tiene inicio de sesión marca en la pestaña Control horario; quien no, usa la página con n.º de empleado + PIN (enlace en la Configuración de RR. HH.).",
+     "Los ajustes de marcación los hace el gestor, con justificación; el registro original nunca se borra.",
+     "En Nómina, elija el período, cargue bonos o adelantos, haga clic en Calcular, revise y cierre. Reabrir exige motivo y queda en la auditoría."
+    ]
+   },
+   "narration": {
+    "pt-BR": "Para fixar, o passo a passo completo. Em Configurações de RH, defina tolerâncias, adicional noturno, multiplicador das extras e se as extras vão para a folha ou para o banco de horas. Cadastre os encargos e impostos do seu país como % ou valor fixo (Configurações de RH, Encargos). Crie as escalas (turnos que viram o dia são aceitos) e cadastre cada funcionário, com moeda, salário e escala. Quem tem login bate o ponto na aba Ponto; quem não tem usa a página com matrícula + PIN (link nas Configurações de RH). Ajustes de ponto são feitos pelo gestor, com justificativa; o registro original nunca é apagado. Em Folha, escolha a competência, lance bônus ou adiantamentos, clique em Calcular, confira e feche. Reabrir exige motivo e fica na auditoria.",
+    "en": "To lock it in, here is the full step by step. Under HR settings, define tolerances, night differential, overtime multiplier and whether overtime goes to payroll or to the time bank. Register your country's charges and taxes as a % or fixed amount (HR settings, Charges). Create schedules (overnight shifts are supported) and register each employee with currency, salary and schedule. People with a login clock in on the Time clock tab; others use the ID + PIN page (link in HR settings). Punch adjustments are made by a manager with a reason; the original record is never deleted. In Payroll, pick the period, add bonuses or advances, click Calculate, review and close. Reopening requires a reason and is audited.",
+    "zh-CN": "最后把完整步骤再过一遍。在「人事设置」中设定容忍时间、夜班津贴、加班倍数,以及加班计入工资还是调休。把您所在国家的费用与税款按百分比或固定金额登记(人事设置, 费用与税款)。创建排班(支持跨天夜班),并登记每位员工的币种、工资和排班。有账号的员工在「打卡」页打卡;没有账号的使用工号+PIN页面(链接在人事设置中)。打卡调整由主管填写理由后进行,原始记录永不删除。在「工资」中选择月份,添加奖金或预支,点击计算,核对后结账。重新打开须填写原因并留痕。",
+    "es": "Para fijarlo, el paso a paso completo. En Configuración de RR. HH., defina tolerancias, adicional nocturno, multiplicador de las extras y si las extras van a la nómina o a la bolsa de horas. Registre las cargas e impuestos de su país como % o valor fijo (Configuración de RR. HH., Cargas). Cree los turnos (se aceptan turnos que cruzan el día) y registre a cada empleado, con moneda, salario y turno. Quien tiene inicio de sesión marca en la pestaña Control horario; quien no, usa la página con n.º de empleado + PIN (enlace en la Configuración de RR. HH.). Los ajustes de marcación los hace el gestor, con justificación; el registro original nunca se borra. En Nómina, elija el período, cargue bonos o adelantos, haga clic en Calcular, revise y cierre. Reabrir exige motivo y queda en la auditoría."
    }
   },
   {

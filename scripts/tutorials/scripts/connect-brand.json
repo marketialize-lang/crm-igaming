@@ -5,6 +5,27 @@
    "kind": "title"
   },
   {
+   "kind": "why",
+   "text": {
+    "pt-BR": "Sem a conexão, o CRM não recebe cadastros nem depósitos. A plataforma da casa envia eventos assinados para o seu servidor, e é isso que alimenta tudo o mais.",
+    "en": "Without the connection the CRM receives no registrations or deposits. Your brand's platform sends signed events to your server, and everything else is built on them.",
+    "zh-CN": "没有接入,CRM 就收不到注册和充值。站点平台把签名事件发送到您的服务器,其他一切功能都基于这些事件。",
+    "es": "Sin la conexión, el CRM no recibe registros ni depósitos. La plataforma de la casa envía eventos firmados a su servidor, y eso alimenta todo lo demás."
+   },
+   "where": {
+    "pt-BR": "Integrações (ou o assistente de primeira configuração) > Chaves de API > Nova chave.",
+    "en": "Integrations (or the first-setup assistant) > API keys > New key.",
+    "zh-CN": "「接口对接」(或首次配置向导)> API密钥 > 新建密钥。",
+    "es": "Integraciones (o el asistente de primera configuración) > Claves de API > Nueva clave."
+   },
+   "narration": {
+    "pt-BR": "Sem a conexão, o CRM não recebe cadastros nem depósitos. A plataforma da casa envia eventos assinados para o seu servidor, e é isso que alimenta tudo o mais.",
+    "en": "Without the connection the CRM receives no registrations or deposits. Your brand's platform sends signed events to your server, and everything else is built on them.",
+    "zh-CN": "没有接入,CRM 就收不到注册和充值。站点平台把签名事件发送到您的服务器,其他一切功能都基于这些事件。",
+    "es": "Sin la conexión, el CRM no recibe registros ni depósitos. La plataforma de la casa envía eventos firmados a su servidor, y eso alimenta todo lo demás."
+   }
+  },
+  {
    "kind": "screen",
    "route": "/integrations",
    "actions": [
@@ -113,6 +134,45 @@
     "en": "In the key list you see which ones are active and can revoke one without affecting the others. That is why you use one key per system.",
     "zh-CN": "在密钥列表里能看到哪些密钥有效,并可以只撤销其中一个,不影响其他。所以每个系统都建议单独一个密钥。",
     "es": "En la lista de claves ve cuáles están activas y puede revocar una sin afectar a las otras. Por eso, una clave por sistema."
+   }
+  },
+  {
+   "kind": "steps",
+   "bullets": {
+    "pt-BR": [
+     "Escolha a casa no seletor do topo e abra Integrações.",
+     "Clique em Nova chave, dê um nome (ex.: Plataforma) e, se quiser, limite os IPs permitidos.",
+     "Copie a chave pública, o segredo e a URL do webhook. O segredo aparece só uma vez: guarde em local seguro.",
+     "Entregue essas três informações e o contrato de eventos (docs/CONTRATO-DE-EVENTOS-V1.md) ao programador da plataforma.",
+     "Volte ao painel e espere o primeiro evento chegar; o indicador ao vivo confirma a conexão."
+    ],
+    "en": [
+     "Pick the brand in the selector at the top and open Integrations.",
+     "Click New key, give it a name (e.g. Platform) and, optionally, restrict the allowed IPs.",
+     "Copy the public key, the secret and the webhook URL. The secret is shown only once: store it safely.",
+     "Hand these three items and the event contract (docs/en/EVENT-CONTRACT-V1.md) to your platform developer.",
+     "Go back to the panel and wait for the first event; the live indicator confirms the connection."
+    ],
+    "zh-CN": [
+     "在顶部选择站点,打开「接口对接」。",
+     "点击「新建密钥」,填写名称(例如:平台),也可限制允许的 IP。",
+     "复制公钥、密钥(secret)和回调地址。密钥只显示一次,请妥善保存。",
+     "把这三项信息和事件契约(docs/zh/EVENT-CONTRACT-V1.md)交给平台开发人员。",
+     "回到面板等待第一个事件到达;实时指示灯会确认接入成功。"
+    ],
+    "es": [
+     "Elija la casa en el selector superior y abra Integraciones.",
+     "Haga clic en Nueva clave, póngale un nombre (ej.: Plataforma) y, si quiere, limite las IP permitidas.",
+     "Copie la clave pública, el secreto y la URL del webhook. El secreto aparece una sola vez: guárdelo en un lugar seguro.",
+     "Entregue esos tres datos y el contrato de eventos (docs/CONTRATO-DE-EVENTOS-V1.md) al programador de la plataforma.",
+     "Vuelva al panel y espere a que llegue el primer evento; el indicador en vivo confirma la conexión."
+    ]
+   },
+   "narration": {
+    "pt-BR": "Para fixar, o passo a passo completo. Escolha a casa no seletor do topo e abra Integrações. Clique em Nova chave, dê um nome (por exemplo Plataforma) e, se quiser, limite os IPs permitidos. Copie a chave pública, o segredo e a URL do webhook. O segredo aparece só uma vez: guarde em local seguro. Entregue essas três informações e o contrato de eventos (docs/CONTRATO-DE-EVENTOS-V1.md) ao programador da plataforma. Volte ao painel e espere o primeiro evento chegar; o indicador ao vivo confirma a conexão.",
+    "en": "To lock it in, here is the full step by step. Pick the brand in the selector at the top and open Integrations. Click New key, give it a name (for example Platform) and, optionally, restrict the allowed IPs. Copy the public key, the secret and the webhook URL. The secret is shown only once: store it safely. Hand these three items and the event contract (docs/en/EVENT-CONTRACT-V1.md) to your platform developer. Go back to the panel and wait for the first event; the live indicator confirms the connection.",
+    "zh-CN": "最后把完整步骤再过一遍。在顶部选择站点,打开「接口对接」。点击「新建密钥」,填写名称(例如:平台),也可限制允许的 IP。复制公钥、密钥(secret)和回调地址。密钥只显示一次,请妥善保存。把这三项信息和事件契约(docs/zh/EVENT-CONTRACT-V1.md)交给平台开发人员。回到面板等待第一个事件到达;实时指示灯会确认接入成功。",
+    "es": "Para fijarlo, el paso a paso completo. Elija la casa en el selector superior y abra Integraciones. Haga clic en Nueva clave, póngale un nombre (ej.: Plataforma) y, si quiere, limite las IP permitidas. Copie la clave pública, el secreto y la URL del webhook. El secreto aparece una sola vez: guárdelo en un lugar seguro. Entregue esos tres datos y el contrato de eventos (docs/CONTRATO-DE-EVENTOS-V1.md) al programador de la plataforma. Vuelva al panel y espere a que llegue el primer evento; el indicador en vivo confirma la conexión."
    }
   },
   {
