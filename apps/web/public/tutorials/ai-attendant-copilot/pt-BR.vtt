@@ -1,0 +1,50 @@
+WEBVTT
+
+1
+00:00:00.450 --> 00:00:02.517
+Copiloto do atendente.
+
+2
+00:00:02.797 --> 00:00:08.253
+Leia o resumo, identifique o assunto e revise uma resposta sugerida na conversa.
+
+3
+00:00:09.683 --> 00:00:14.989
+Leia o resumo, identifique o assunto e revise uma resposta sugerida na conversa.
+
+4
+00:00:16.417 --> 00:00:20.573
+Configure um copiloto ativo para a casa e o idioma da conversa.
+
+5
+00:00:20.853 --> 00:00:24.870
+A função usa o provedor configurado e consome tokens.
+
+6
+00:00:26.317 --> 00:00:30.682
+Com permissão de responder, escolha o copiloto e gere o resumo.
+
+7
+00:00:30.962 --> 00:00:37.858
+Em Aprovação humana, leve a sugestão à caixa de resposta, revise e mostre o botão Enviar.
+
+8
+00:00:38.138 --> 00:00:40.809
+Use somente a conversa fictícia.
+
+9
+00:00:42.250 --> 00:00:45.025
+Confira o consumo no painel de IA.
+
+10
+00:00:45.305 --> 00:00:52.944
+Se faltar saldo ou o agente atingir o teto, ajuste o limite autorizado ou abra Recarregar tokens para falar com o suporte.
+
+11
+00:00:54.383 --> 00:00:57.123
+Confira o consumo no painel de IA.
+
+12
+00:00:57.403 --> 00:01:04.869
+Se faltar saldo ou o agente atingir o teto, ajuste o limite autorizado ou abra Recarregar tokens para falar com o suporte.
+
