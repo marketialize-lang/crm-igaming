@@ -31,3 +31,11 @@ Definido na instalação (`SUPPORT_WHATSAPP`, `SUPPORT_TELEGRAM`, `SUPPORT_EMAIL
 - **Rede de saída:** o nome é resolvido uma vez, o IP é validado e a conexão usa esse IP (sem janela de rebinding de DNS); portas 443/8443; redirects nunca são seguidos.
 - **Dados enviados ao provedor:** a IA recebe jogadores como pseudônimos (`J-xxxxxx`). Em texto livre (pergunta, tradução, redator) são removidos e-mail, telefone, CPF/CNPJ, cartão, IBAN e UUID (chave PIX aleatória). **Nome, endereço e chave PIX em texto livre não são detectados**: oriente a equipe a não colá-los.
 - **Rótulos externos** (origem/UTM, nome de campanha) são tratados como dado não confiável; se algo suspeito é removido, nenhuma ação do gerente do dia sai sem aprovação, mesmo no piloto. Texto escrito pela IA nunca leva link, e-mail ou telefone. O gerente do dia exige quem escreve para jogadores (`players.write`); há teto por usuário/hora (`AI_USER_HOURLY_CALLS`, padrão 120).
+
+## Saldo e consumo de tokens
+
+Dono e administrador podem informar em Configurações > IA o crédito disponível no provedor, incluindo o bônus de compra quando aplicável. O CRM identifica o saldo como estimativa e subtrai os tokens contabilizados após essa configuração. Quando o provedor omite a medição, o CRM calcula uma estimativa de uso. As faixas iniciais são 20%, 10% e esgotado. Cada alerta é registrado uma vez por crédito informado.
+
+O CRM reserva tokens ao iniciar uma chamada e concilia a reserva ao registrar o resultado. O teto mensal em moeda continua independente do saldo. Uma recusa de saldo pelo provedor suspende novas chamadas. Use **Recarregar tokens** para abrir o contato de suporte. Após recarregar com o vendedor, informe o novo total disponível no painel.
+
+O instalador pode disponibilizar **Tokens do vendedor** configurando `VENDOR_AI_BASE_URL` no ambiente. É uma predefinição de URL compatível com OpenAI. O modelo e a chave são informados pelo administrador. A configuração padrão não inclui URL nem integração de saldo real. O relatório mensal detalha as funções, os modelos e os registros por casa e dia em UTC.

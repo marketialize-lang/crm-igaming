@@ -13,7 +13,7 @@ import { money, num, percent, duration, dateShort } from "@/lib/format";
 import { cn } from "@/lib/cn";
 import { LiveFeed } from "@/components/live-feed";
 import { HelpButton } from "@/components/help-button";
-import { AskDataBox, ManagerPanel } from "@/components/ai";
+import { AskDataBox, ManagerPanel, TokenBalanceNotice } from "@/components/ai";
 
 export default function DashboardPage() {
   const t = useTranslations("dashboard");
@@ -49,6 +49,7 @@ export default function DashboardPage() {
 
       <div className="grid gap-4 xl:grid-cols-2">
         <ManagerPanel />
+        <TokenBalanceNotice />
         <AskDataBox />
       </div>
 

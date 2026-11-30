@@ -24,6 +24,7 @@ export interface AiSettings {
   defaults: { price: { in: number; out: number }; baseUrl: string };
   suggestions: Record<AiProvider, string[]>;
   costIsEstimate: true;
+  vendorBaseUrl: string | null;
 }
 export interface AiSettingsInput {
   enabled: boolean;
@@ -39,7 +40,13 @@ export interface AiSettingsInput {
   priceOutPerMtok?: number | null;
 }
 export interface AiStatus { configured: boolean; autonomy: AiAutonomy; remainingUsd: number; capReached: boolean }
+export type TokenAlert = { level: "warning" | "critical" | "exhausted"; createdAt: string };
+export type TokenAccount =
+  | { source: "estimate"; initial: number; remaining: number; warningPercent: number; criticalPercent: number; providerBlocked: boolean; level: TokenAlert["level"] | null; alerts: TokenAlert[] }
+  | { source: "unavailable"; providerBlocked: true; level: "exhausted"; alerts: TokenAlert[] };
 export interface AiUsage {
+  days: { day: string; brand_id: string | null; brand_name: string | null; agent_id: string | null; fn: string; model: string; tokens: number; cost_usd: number }[];
+  top: { fn: string; agent_id: string | null; model: string; tokens: number } | null;
   month: { fn: string; calls: number; input_tokens: number; output_tokens: number; cost_usd: number }[];
   recent: { fn: string; model: string; input_tokens: number; output_tokens: number; cost_usd: number; ok: boolean; created_at: string }[];
 }
@@ -64,6 +71,9 @@ export const aiApi = {
   settings: () => req<AiSettings>("GET", "/ai/settings"),
   putSettings: (b: AiSettingsInput) => req<AiSettings>("PUT", "/ai/settings", b),
   test: () => req<{ ok: boolean }>("POST", "/ai/test"),
+  tokenAccount: async () => (await req<{ account: TokenAccount | null }>("GET", "/ai/token-account")).account,
+  putTokenAccount: (body: { credit?: number; warningPercent: number; criticalPercent: number }) =>
+    req<TokenAccount>("PUT", "/ai/token-account", body),
   usage: () => req<AiUsage>("GET", "/ai/usage"),
   manager: (lang: AiLocale, brandId?: string) => req<AiManagerResult>("POST", "/ai/manager", { lang, ...(brandId ? { brandId } : {}) }),
   ask: (question: string, lang: AiLocale) => req<AiAskResult>("POST", "/ai/ask", { question, lang }),

@@ -2742,11 +2742,33 @@
     "saved": "Salvo ✓"
   },
   "ai": {
+    "tokens": {
+      "title": "Saldo de tokens",
+      "vendor": "Tokens do vendedor",
+      "estimate": "Saldo estimado: {amount} tokens",
+      "unconfigured": "Informe o crédito disponível para ver a estimativa de saldo.",
+      "credit": "Crédito disponível em tokens",
+      "creditHint": "Informe o total disponível após a recarga. Esse valor inicia uma nova estimativa.",
+      "warningPercent": "Avisar quando restar (%)",
+      "criticalPercent": "Aviso crítico quando restar (%)",
+      "warning": "O saldo estimado de tokens atingiu o limite de aviso.",
+      "critical": "O saldo estimado de tokens atingiu o limite crítico.",
+      "exhausted": "As chamadas de IA estão suspensas por falta de saldo.",
+      "top": "Maior consumo no mês: {agent} · {model} · {tokens} tokens",
+      "byDay": "Consumo por casa e dia",
+      "day": "Dia (UTC)",
+      "brand": "Casa",
+      "save": "Salvar saldo e avisos",
+      "saved": "Configuração de tokens salva.",
+      "recharge": "Recarregar tokens"
+    },
     "buyCredits": "Quero comprar créditos de IA",
     "buyCreditsMsg": "Olá! Quero comprar créditos de IA para o meu CRM.",
     "notConfigured": "A IA ainda não está ativa. Use a sua própria chave (Anthropic, OpenAI ou compatível) ou fale com o suporte para comprar créditos.",
     "setupOwnKey": "Configurar minha chave",
     "errors": {
+      "ai_calls_pending": "Aguarde as chamadas de IA em andamento e tente novamente.",
+      "ai_tokens_exhausted": "Saldo de tokens insuficiente para esta chamada.",
       "ai_not_configured": "IA não configurada. Informe a sua chave em Configurações > IA.",
       "ai_cap_reached": "O teto de gasto mensal da IA foi atingido. Aumente o teto em Configurações > IA.",
       "tool_not_allowed": "A IA pediu uma consulta que não existe na lista segura. Nada foi executado.",

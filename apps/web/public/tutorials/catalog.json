@@ -657,6 +657,37 @@
       }
     },
     {
+      "id": "ai-token-balance",
+      "icon": "Bot",
+      "routes": [
+        "/settings/ai?tab=usage"
+      ],
+      "title": {
+        "pt-BR": "Saldo e consumo de IA",
+        "en": "AI balance and usage",
+        "zh-CN": "AI 余额与用量",
+        "es": "Saldo y consumo de IA"
+      },
+      "summary": {
+        "pt-BR": "Acompanhe o saldo estimado e receba um aviso antes que as chamadas de IA parem.",
+        "en": "Track your estimated balance and get a warning before AI requests stop.",
+        "zh-CN": "查看估算余额，在 AI 请求停止前收到提醒。",
+        "es": "Consulte el saldo estimado y reciba un aviso antes de que se detengan las solicitudes de IA."
+      },
+      "video": {
+        "pt-BR": "/tutorials/ai-token-balance/pt-BR.mp4",
+        "en": "/tutorials/ai-token-balance/en.mp4",
+        "zh-CN": "/tutorials/ai-token-balance/zh-CN.mp4",
+        "es": "/tutorials/ai-token-balance/es.mp4"
+      },
+      "captions": {
+        "pt-BR": "/tutorials/ai-token-balance/pt-BR.vtt",
+        "en": "/tutorials/ai-token-balance/en.vtt",
+        "zh-CN": "/tutorials/ai-token-balance/zh-CN.vtt",
+        "es": "/tutorials/ai-token-balance/es.vtt"
+      }
+    },
+    {
       "id": "ai-agent",
       "icon": "Sparkles",
       "routes": [

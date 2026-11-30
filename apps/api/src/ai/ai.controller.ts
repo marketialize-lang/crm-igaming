@@ -4,6 +4,7 @@ import { z } from "zod";
 import type { SessionUser } from "@crm/shared";
 import { CurrentUser, RequirePermission, type AuthedRequest } from "../auth/permissions.js";
 import { parseBody } from "../common/http.js";
+import { tokenAccountSchema } from "./ai-tokens.js";
 import { AI_LANGS, AiService, aiSettingsSchema } from "./ai.service.js";
 
 const lang = z.enum(AI_LANGS);
@@ -48,6 +49,18 @@ export class AiController {
   @RequirePermission("settings.manage")
   test(@Req() req: AuthedRequest) {
     return this.ai.test(req.user, req.ip);
+  }
+
+  @Get("token-account")
+  @RequirePermission("users.manage")
+  async tokenAccount(@CurrentUser() u: SessionUser) {
+    return { account: await this.ai.getTokenAccount(u) };
+  }
+
+  @Put("token-account")
+  @RequirePermission("users.manage")
+  putTokenAccount(@Req() req: AuthedRequest, @Body() body: unknown) {
+    return this.ai.putTokenAccount(req.user, parseBody(tokenAccountSchema, body), req.ip);
   }
 
   @Get("usage")

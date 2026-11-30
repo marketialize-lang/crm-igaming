@@ -2742,11 +2742,33 @@
     "saved": "已保存 ✓"
   },
   "ai": {
+    "tokens": {
+      "title": "令牌余额",
+      "vendor": "供应商令牌",
+      "estimate": "估算余额：{amount} 个令牌",
+      "unconfigured": "输入可用额度以查看估算余额。",
+      "credit": "可用令牌额度",
+      "creditHint": "请输入充值后的可用总量。系统将以此重新估算余额。",
+      "warningPercent": "余额提醒阈值（%）",
+      "criticalPercent": "余额严重不足提醒阈值（%）",
+      "warning": "估算令牌余额已达到提醒阈值。",
+      "critical": "估算令牌余额已达到严重不足阈值。",
+      "exhausted": "余额已用尽，AI 请求已暂停。",
+      "top": "本月用量最高：{agent} · {model} · {tokens} 个令牌",
+      "byDay": "按站点和日期查看用量",
+      "day": "日期（UTC）",
+      "brand": "站点",
+      "save": "保存余额和提醒",
+      "saved": "令牌设置已保存。",
+      "recharge": "充值令牌"
+    },
     "buyCredits": "我想购买 AI 额度",
     "buyCreditsMsg": "您好!我想为我的 CRM 购买 AI 额度。",
     "notConfigured": "AI 尚未启用。请使用您自己的密钥(Anthropic、OpenAI 或兼容接口),或联系客服购买额度。",
     "setupOwnKey": "配置我的密钥",
     "errors": {
+      "ai_calls_pending": "请等待当前 AI 请求完成后重试。",
+      "ai_tokens_exhausted": "令牌余额不足，无法执行此请求。",
       "ai_not_configured": "AI 未配置。请在「设置 > AI」中填写密钥。",
       "ai_cap_reached": "已达到 AI 每月支出上限。请在「设置 > AI」中提高上限。",
       "tool_not_allowed": "AI 请求了不在安全列表中的查询,未执行任何操作。",

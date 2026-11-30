@@ -4,7 +4,7 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useTranslations } from "next-intl";
 import { useEffect, useState } from "react";
 import { ArrowLeft, Bot, KeyRound, LifeBuoy, Save, Trash2, Zap } from "lucide-react";
-import { aiApi, supportApi, type AiAutonomy, type AiProvider, type AiSettings } from "@/lib/data";
+import { aiApi, supportApi, type AiAutonomy, type AiProvider, type AiSettings, type TokenAccount } from "@/lib/data";
 import { useApp } from "@/components/providers";
 import { PageTitle, Skeleton } from "@/components/ui";
 import { Field, Pill, QueryError, ReadOnlyNote } from "@/components/p2";
@@ -33,6 +33,7 @@ export default function AiSettingsPage() {
         <div className="grid gap-5 xl:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]">
           <AiForm s={q.data} />
           <div className="space-y-5">
+            {can("users.manage") && <TokenAccountCard />}
             <UsageCard s={q.data} />
             <SupportCard />
           </div>
@@ -44,6 +45,7 @@ export default function AiSettingsPage() {
 
 function AiForm({ s }: { s: AiSettings }) {
   const t = useTranslations("ai.settings");
+  const tt = useTranslations("ai.tokens");
   const { readOnly } = useApp();
   const qc = useQueryClient();
   const err = useAiError();
@@ -95,6 +97,11 @@ function AiForm({ s }: { s: AiSettings }) {
               {t(`providers.${p}`)}
             </button>
           ))}
+          {s.vendorBaseUrl && (
+            <button type="button" className="chip" onClick={() => set({ provider: "openai_compat", baseUrl: s.vendorBaseUrl ?? "", model: "" })}>
+              {tt("vendor")}
+            </button>
+          )}
         </div>
       </div>
 
@@ -185,8 +192,70 @@ function AiForm({ s }: { s: AiSettings }) {
   );
 }
 
+function TokenAccountCard() {
+  const q = useQuery({ queryKey: ["ai-token-account"], queryFn: aiApi.tokenAccount, refetchInterval: 60_000, retry: false });
+  if (q.isLoading) return <Skeleton className="h-40" />;
+  if (q.error) return <QueryError error={q.error} />;
+  return <TokenAccountEditor account={q.data ?? null} />;
+}
+
+function TokenAccountEditor({ account }: { account: TokenAccount | null }) {
+  const t = useTranslations("ai.tokens");
+  const { readOnly, locale } = useApp();
+  const qc = useQueryClient();
+  const error = useAiError();
+  const estimate = account?.source === "estimate" ? account : null;
+  const [credit, setCredit] = useState("");
+  const [warning, setWarning] = useState(String(estimate?.warningPercent ?? 20));
+  const [critical, setCritical] = useState(String(estimate?.criticalPercent ?? 10));
+  const save = useMutation({
+    mutationFn: () => aiApi.putTokenAccount({
+      ...(credit === "" ? {} : { credit: Number(credit) }),
+      warningPercent: Number(warning),
+      criticalPercent: Number(critical),
+    }),
+    onSuccess: (value) => {
+      qc.setQueryData(["ai-token-account"], value);
+      qc.invalidateQueries({ queryKey: ["ai-status"] });
+      setCredit("");
+    },
+  });
+  const alert = account?.level;
+  return (
+    <section className="card space-y-4 p-5" data-tour="ai-token-account">
+      <h2 className="font-display text-2xl">{t("title")}</h2>
+      {estimate ? (
+        <p className="text-sm">{t("estimate", { amount: new Intl.NumberFormat(locale).format(estimate.remaining) })}</p>
+      ) : <p className="text-sm text-muted">{t("unconfigured")}</p>}
+      {alert && <p className="text-sm text-amber-200" role="status">{t(alert)}</p>}
+      <form className="space-y-3" onSubmit={(event) => { event.preventDefault(); save.mutate(); }}>
+        <Field label={t("credit")} hint={t("creditHint")}>
+          <input className="input" type="number" min={0} max={1_000_000_000_000} step={1} value={credit} required={!estimate} onChange={(e) => setCredit(e.target.value)} />
+        </Field>
+        <div className="grid gap-3 sm:grid-cols-2">
+          <Field label={t("warningPercent")}>
+            <input className="input" type="number" min={2} max={100} step={1} required value={warning} onChange={(e) => setWarning(e.target.value)} />
+          </Field>
+          <Field label={t("criticalPercent")}>
+            <input className="input" type="number" min={1} max={99} step={1} required value={critical} onChange={(e) => setCritical(e.target.value)} />
+          </Field>
+        </div>
+        <div className="flex flex-wrap gap-2">
+          <button className="btn-ghost" disabled={readOnly || save.isPending} type="submit">{t("save")}</button>
+          <BuyCreditsButton recharge />
+        </div>
+        {save.error && <p role="alert" className="text-sm text-red-300">{error(save.error)}</p>}
+        {save.isSuccess && <p role="status" className="text-sm text-up">{t("saved")}</p>}
+      </form>
+    </section>
+  );
+}
+
 function UsageCard({ s }: { s: AiSettings }) {
   const t = useTranslations("ai.settings");
+  const tt = useTranslations("ai.tokens");
+  const { locale } = useApp();
+  const number = new Intl.NumberFormat(locale);
   const u = useQuery({ queryKey: ["ai-usage"], queryFn: aiApi.usage, retry: false });
   const pct = s.monthlyCapUsd > 0 ? Math.min(100, (s.spentMonthUsd / s.monthlyCapUsd) * 100) : 100;
   return (
@@ -225,6 +294,38 @@ function UsageCard({ s }: { s: AiSettings }) {
         </table>
       ) : (
         <p className="text-xs text-muted">{t("noUsage")}</p>
+      )}
+      {u.error && <QueryError error={u.error} />}
+      {u.data?.top && (
+        <p className="text-sm">{tt("top", {
+          agent: t.has(`fn.${u.data.top.fn}`) ? t(`fn.${u.data.top.fn}`) : u.data.top.fn,
+          model: u.data.top.model,
+          tokens: number.format(u.data.top.tokens),
+        })}</p>
+      )}
+      {!!u.data?.days.length && (
+        <details data-tour="ai-token-usage">
+          <summary className="cursor-pointer text-sm">{tt("byDay")}</summary>
+          <div className="overflow-x-auto">
+            <table className="w-full text-xs">
+              <thead className="text-left text-muted">
+                <tr>
+                  <th>{tt("day")}</th><th>{tt("brand")}</th><th>{t("function")}</th><th>{t("model")}</th>
+                  <th className="text-right">{t("tokens")}</th>
+                </tr>
+              </thead>
+              <tbody>
+                {u.data.days.map((row) => (
+                  <tr key={[row.day, row.brand_id, row.agent_id, row.fn, row.model].join(":")} className="border-t border-line/40">
+                    <td>{row.day}</td><td>{row.brand_name ?? "—"}</td>
+                    <td>{t.has(`fn.${row.fn}`) ? t(`fn.${row.fn}`) : row.fn}</td><td>{row.model}</td>
+                    <td className="text-right">{number.format(row.tokens)}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </details>
       )}
     </div>
   );
