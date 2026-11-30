@@ -27,8 +27,12 @@ export class SupportService {
   constructor(private readonly db: DbService, private readonly audit: AuditService) {}
 
   envValues() {
-    const e = process.env;
-    return { whatsapp: normalizeSupportPhone(e.SUPPORT_WHATSAPP ?? ""), telegram: normalizeTelegram(e.SUPPORT_TELEGRAM ?? ""), email: (e.SUPPORT_EMAIL ?? "").trim() };
+    const env = process.env;
+    return {
+      whatsapp: normalizeSupportPhone(env.SUPPORT_WHATSAPP ?? ""),
+      telegram: normalizeTelegram(env.SUPPORT_TELEGRAM ?? ""),
+      email: (env.SUPPORT_EMAIL ?? "").trim(),
+    };
   }
 
   async get(): Promise<SupportInfo> {

@@ -235,7 +235,7 @@ Ao terminar cada uma, atualize a seção "Estado" no fim deste arquivo com: tare
 | T6 | codex/t6-player-vsl → main | [#6](https://github.com/marketialize-lang/crm-igaming/pull/6) | Barra contínua, busca sincronizada e retomada ou expansão por toque |
 | T7 | codex/t7-diagnostico → main | [#5](https://github.com/marketialize-lang/crm-igaming/pull/5) | Diagnóstico interativo com quatro cenários, estimativas mensais e anuais e mensagem no WhatsApp |
 | T8 | codex/t8-teste-2-dias → main | [#4](https://github.com/marketialize-lang/crm-igaming/pull/4) | Teste grátis padrão de 2 dias e lembretes a 24 h e 3 h da expiração |
-| T10 | | | |
+| T10 | codex/t10-config → main | [#7](https://github.com/marketialize-lang/crm-igaming/pull/7) | Configuração alinhada e verificada automaticamente no CI |
 | T11 | | | |
 | T12 | | | |
 | T13 | | | |

@@ -12,9 +12,6 @@ Formato: `- [ ] (gravidade) o que é · onde · por que importa · origem`
 - [ ] (decisão) Contraste do laranja da marca (#ff6a00) com texto branco/fundo claro abaixo do WCAG · `site/index.html` · aguarda decisão do Rafael
 - [ ] (decisão) `hreflang` com URL absoluta · `site/` · falta o domínio definitivo da página
 
-
-- [ ] (média) Revisar as 33 divergências de variáveis de ambiente já presentes na `main` · `scripts/check-env.mjs`, `infra/docker-compose.yml` e `.env.example` · valores podem faltar no contêiner e o verificador não passa · T8
-
 - [ ] (baixa) Adicionar um marco semântico de conteúdo principal à página de vendas · `site/index.html` e versões geradas · o Lighthouse sinaliza a ausência de um landmark `main` na base e na T7 · T7
 
 ## Feito
