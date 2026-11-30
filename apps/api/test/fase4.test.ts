@@ -218,8 +218,12 @@ describe("3. concentracao de receita e baleia esfriando", () => {
     assert.ok(JSON.stringify(al.body).includes(big.id));
     const q = await api(ctx.url, agent, `/queue`);
     assert.ok(q.body.sections[0].items.some((i: any) => i.player.id === big.id));
-    // idempotente no mesmo dia/temperatura
+    // Mesmo com temperatura estável, uma mudança de ranking gera outro alerta; o mesmo ranking não repete.
+    await ownerQuery(T(), `update money_alerts set details = jsonb_set(details, '{rank}', to_jsonb((details->>'rank')::int + 1))
+      where kind = 'baleia_esfriando' and player_id = $1`, [big.id]);
+    assert.equal(await db.withTenant(T(), (tx) => money.whaleCooling(tx, T(), big.id, new Date())), true);
     assert.equal(await db.withTenant(T(), (tx) => money.whaleCooling(tx, T(), big.id, new Date())), false);
+    assert.equal((await ownerQuery(T(), `select count(*)::int n from money_alerts where kind = 'baleia_esfriando' and player_id = $1`, [big.id]))[0].n, 2);
   });
 });
 

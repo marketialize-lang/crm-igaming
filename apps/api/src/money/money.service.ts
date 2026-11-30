@@ -125,10 +125,26 @@ export class MoneyService {
     if (!p || !(["morno", "frio", "congelado"].includes(p.temperature) || Number(p.risk_score) > 50)) return false;
     const rank = (await whaleRanks(tx, p.brand_id, now)).get(playerId);
     if (!rank) return false;
+    const dayKey = now.toISOString().slice(0, 10);
+    const dedupKey = `${playerId}:${p.temperature}:${dayKey}`;
+    const details = { temperature: p.temperature, riskScore: p.risk_score, rank: rank.rk, ngr90: money2(rank.ngr) };
+    const dayStart = new Date(`${dayKey}T00:00:00.000Z`);
+    const dayEnd = new Date(dayStart.getTime() + DAY_MS);
+    const previous = await one(tx, sql`select id, details from money_alerts
+      where tenant_id = ${tenantId} and brand_id = ${p.brand_id} and player_id = ${playerId} and kind = 'baleia_esfriando'
+        and details->>'temperature' = ${p.temperature} and at >= ${dayStart} and at < ${dayEnd}
+      order by at desc, id desc limit 1 for update`);
+    if (previous) {
+      if (Number((previous.details as Record<string, unknown> | null)?.rank) === rank.rk) return false;
+      const updated = await one(tx, sql`
+        insert into money_alerts (tenant_id, brand_id, kind, dedup_key, player_id, details, at)
+        values (${tenantId}, ${p.brand_id}, 'baleia_esfriando', ${`${dedupKey}:${rank.rk}:${now.getTime()}`}, ${playerId}, ${JSON.stringify(details)}::jsonb, ${now})
+        on conflict do nothing returning id`);
+      return !!updated;
+    }
     const ins = await one(tx, sql`
       insert into money_alerts (tenant_id, brand_id, kind, dedup_key, player_id, details, at)
-      values (${tenantId}, ${p.brand_id}, 'baleia_esfriando', ${`${playerId}:${p.temperature}:${now.toISOString().slice(0, 10)}`}, ${playerId},
-              ${JSON.stringify({ temperature: p.temperature, riskScore: p.risk_score, rank: rank.rk, ngr90: money2(rank.ngr) })}::jsonb, ${now})
+      values (${tenantId}, ${p.brand_id}, 'baleia_esfriando', ${dedupKey}, ${playerId}, ${JSON.stringify(details)}::jsonb, ${now})
       on conflict do nothing returning id`);
     return !!ins;
   }
