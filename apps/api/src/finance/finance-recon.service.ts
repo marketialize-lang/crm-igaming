@@ -1,14 +1,23 @@
 import { Injectable } from "@nestjs/common";
+import { createHmac, timingSafeEqual } from "node:crypto";
 import { sql } from "drizzle-orm";
 import { z } from "zod";
 import type { SessionUser } from "@crm/shared";
 import { arr, one, rows, type Tx } from "../db/db.service.js";
 import { badRequest, notFound } from "../common/http.js";
 import { FinanceService } from "./finance.service.js";
+import { CryptoService } from "../common/crypto.service.js";
+import { ApiException } from "../common/http.js";
+import { currencyMinorUnitExponent, providerAdapter, type ProviderSettlement } from "./provider-adapters.js";
+import { requestPinnedProviderJson, resolvePublicProviderAddresses } from "./provider-http.js";
 import { addDays, toCents } from "./fin-math.js";
 import { lineHashes, parseProviderStatement, parseStatementCsv, scoreMatch, type BankLineIn, type Candidate, type ProviderCsvMapping } from "./fin-recon.js";
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+const FEE_TOLERANCE = 0.01;
+export function calculateProviderFee(amount: number | string, pct: number | string, fixed: number | string): number {
+  return Math.abs(Number(amount)) * Number(pct) / 100 + Number(fixed);
+}
 export const importSchema = z.object({
   accountId: z.string().regex(UUID),
   csv: z.string().max(5_000_000).optional(),
@@ -20,6 +29,9 @@ export const providerMappingSchema = z.object({
   accountId: z.string().regex(UUID), provider: providerKey, paymentMethod: z.string().trim().min(1).max(64),
   columns: z.object({ transactionId: z.string().trim().min(1).max(80), date: z.string().trim().min(1).max(80), amount: z.string().trim().min(1).max(80), currency: z.string().trim().min(1).max(80), fee: z.string().trim().min(1).max(80), status: z.string().trim().min(1).max(80) }),
   delimiter: z.enum([",", ";", "\t"]).default(","), toleranceMinutes: z.number().int().min(0).max(10080).default(1440),
+  webhookSecret: z.string().min(16).max(256).optional(), pollUrl: z.string().url().optional().nullable(),
+  apiSecret: z.string().min(1).max(512).optional(), apiAuthHeader: z.string().trim().regex(/^[a-zA-Z0-9-]{1,80}$/).default("authorization"),
+  pollIntervalSeconds: z.number().int().min(60).max(86400).default(300), adapterConfig: z.record(z.string(), z.unknown()).default({}),
 });
 export const providerImportSchema = z.object({ accountId: z.string().regex(UUID), provider: providerKey, csv: z.string().min(1).max(1_800_000) });
 export const resolveProviderReconSchema = z.object({ note: z.string().trim().min(1).max(1000) });
@@ -29,7 +41,7 @@ interface Sug { kind: "entry" | "settlement"; id: string; score: number; descrip
 /** Conciliacao simples: importa extrato CSV e casa cada linha com baixas existentes ou contas em aberto (valor exato + data + descricao). */
 @Injectable()
 export class FinanceReconService {
-  constructor(private readonly fin: FinanceService) {}
+  constructor(private readonly fin: FinanceService, private readonly crypto: CryptoService) {}
 
   importLines(user: SessionUser, b: z.infer<typeof importSchema>, ip?: string) {
     return this.fin.db.withTenant(user.tenantId, async (tx) => {
@@ -153,7 +165,10 @@ export class FinanceReconService {
       const acc = await one(tx, sql`select brand_id from fin_accounts where id = ${accountId}`);
       if (!acc) throw notFound("conta financeira");
       if (!acc.brand_id) throw badRequest("vincule a conta financeira a uma casa antes de configurar provedores");
-      return rows(tx, sql`select id, provider, payment_method as "paymentMethod", columns, delimiter, tolerance_minutes as "toleranceMinutes"
+      return rows(tx, sql`select id, provider, payment_method as "paymentMethod", columns, delimiter, tolerance_minutes as "toleranceMinutes",
+        (webhook_secret_enc is not null) as "hasWebhookSecret", (api_secret_enc is not null) as "hasApiSecret", webhook_id as "webhookId",
+        ('/api/v1/public/finance/recon/providers/' || webhook_id::text) as "webhookPath", poll_url as "pollUrl", api_auth_header as "apiAuthHeader",
+        poll_interval_seconds as "pollIntervalSeconds", adapter_config as "adapterConfig"
         from fin_provider_mappings where account_id = ${accountId} order by provider`);
     });
   }
@@ -163,12 +178,20 @@ export class FinanceReconService {
       const acc = await one(tx, sql`select brand_id from fin_accounts where id = ${b.accountId}`);
       if (!acc) throw notFound("conta financeira");
       if (!acc.brand_id) throw badRequest("vincule a conta financeira a uma casa antes de configurar provedores");
-      const saved = await one(tx, sql`insert into fin_provider_mappings (tenant_id, brand_id, account_id, provider, payment_method, columns, delimiter, tolerance_minutes)
-        values (${user.tenantId}, ${acc.brand_id}, ${b.accountId}, ${b.provider}, ${b.paymentMethod.toLowerCase()}, ${JSON.stringify(b.columns)}::jsonb, ${b.delimiter}, ${b.toleranceMinutes})
+      if (b.pollUrl) await this.validatePollUrl(b.pollUrl);
+      const saved = await one(tx, sql`insert into fin_provider_mappings (tenant_id, brand_id, account_id, provider, payment_method, columns, delimiter, tolerance_minutes,
+        webhook_secret_enc, api_secret_enc, api_auth_header, poll_url, poll_interval_seconds, adapter_config)
+        values (${user.tenantId}, ${acc.brand_id}, ${b.accountId}, ${b.provider}, ${b.paymentMethod.toLowerCase()}, ${JSON.stringify(b.columns)}::jsonb, ${b.delimiter}, ${b.toleranceMinutes},
+          ${b.webhookSecret ? this.crypto.encrypt(b.webhookSecret) : null}, ${b.apiSecret ? this.crypto.encrypt(b.apiSecret) : null}, ${b.apiAuthHeader.toLowerCase()},
+          ${b.pollUrl ?? null}, ${b.pollIntervalSeconds}, ${JSON.stringify(b.adapterConfig)}::jsonb)
         on conflict (tenant_id, account_id, provider) do update set payment_method = excluded.payment_method, columns = excluded.columns,
-          delimiter = excluded.delimiter, tolerance_minutes = excluded.tolerance_minutes, updated_at = now() returning id`);
+          delimiter = excluded.delimiter, tolerance_minutes = excluded.tolerance_minutes,
+          webhook_secret_enc = coalesce(excluded.webhook_secret_enc, fin_provider_mappings.webhook_secret_enc), poll_url = excluded.poll_url,
+          api_secret_enc = coalesce(excluded.api_secret_enc, fin_provider_mappings.api_secret_enc), api_auth_header = excluded.api_auth_header,
+          poll_interval_seconds = excluded.poll_interval_seconds, adapter_config = excluded.adapter_config, updated_at = now() returning id, webhook_id`);
       await this.fin.audit.log(tx, user.tenantId, user, "finance.provider-recon.mapping", { type: "fin_provider_mapping", id: saved!.id }, { accountId: b.accountId, provider: b.provider, columns: b.columns, toleranceMinutes: b.toleranceMinutes }, ip);
-      return { id: saved!.id };
+      return { id: saved!.id, webhookSecret: b.webhookSecret, apiSecret: b.apiSecret,
+        webhookPath: `/api/v1/public/finance/recon/providers/${saved!.webhook_id}` };
     });
   }
 
@@ -231,8 +254,8 @@ export class FinanceReconService {
               where method = ${mapping.payment_method} and direction = ${direction}`);
             if (cost) {
               if (cost.currency !== line.currency) rowIssues.push("fx_difference");
-              const expected = Math.abs(Number(crm.amount)) * Number(cost.pct) / 100 + (cost.currency === line.currency ? Number(cost.fixed) : 0);
-              if (cost.currency === line.currency && Math.abs(Number(line.fee) - expected) >= 0.01) {
+              const expected = calculateProviderFee(crm.amount, cost.pct, cost.currency === line.currency ? cost.fixed : 0);
+              if (cost.currency === line.currency && Math.abs(Number(line.fee) - expected) >= FEE_TOLERANCE) {
                 const inserted = await addIssue(line, "fee_difference", crm);
                 await tx.execute(sql`update fin_provider_recon_items set expected_fee = ${expected}::numeric where id = ${inserted!.id}`);
               }
@@ -250,6 +273,93 @@ export class FinanceReconService {
         { accountId: b.accountId, provider: b.provider, rows: parsed.lines.length, rejected: parsed.rejected, issues: report.length }, ip);
       return { imported: parsed.lines.length, rejected: parsed.rejected, issues: report.length, byType: Object.fromEntries([...new Set(report.map((r) => r.issue))].map((issue) => [issue, report.filter((r) => r.issue === issue).length])) };
     });
+  }
+
+  private async validatePollUrl(value: string) {
+    const u = new URL(value);
+    if (u.protocol !== "https:" || u.username || u.password || /^(localhost|.*\.localhost|.*\.local|metadata\.google\.internal)$/i.test(u.hostname)) throw badRequest("pollUrl deve ser HTTPS público");
+    try { await resolvePublicProviderAddresses(u.hostname.replace(/^\[|\]$/g, "")); }
+    catch { throw badRequest("pollUrl deve resolver somente para endereços públicos"); }
+  }
+
+  private async ingestEvents(tenantId: string, mappingId: string, events: ProviderSettlement[]) {
+    return this.fin.db.withTenant(tenantId, async (tx) => {
+      const mapping = await one(tx, sql`select id, tenant_id, brand_id, account_id, provider from fin_provider_mappings where id = ${mappingId}`);
+      if (!mapping) throw notFound("mapeamento");
+      let accepted = 0, duplicates = 0, issues = 0;
+      for (const [index, e] of events.entries()) {
+        if (!e.eventId || !e.transactionId || !Number.isFinite(Date.parse(e.date)) || !Number.isFinite(Number(e.amount)) || !/^[A-Z]{3}$/i.test(e.currency)) throw badRequest("evento de liquidação inválido");
+        const inserted = await one(tx, sql`insert into fin_provider_events (tenant_id, mapping_id, event_id, provider_transaction_id, occurred_at, payload)
+          values (${mapping.tenant_id}, ${mapping.id}, ${e.eventId}, ${e.transactionId}, ${e.date}::timestamptz, ${JSON.stringify(e)}::jsonb)
+          on conflict (mapping_id, event_id) do nothing returning id`);
+        if (!inserted) { duplicates++; continue; }
+        accepted++;
+        const crm = await one(tx, sql`select transaction_id, kind, amount::text as amount, currency, occurred_at from transactions where brand_id = ${mapping.brand_id} and transaction_id = ${e.transactionId} limit 1`);
+        const eventIssues = new Set<string>();
+        let expectedFee: number | null = null;
+        if (!crm) eventIssues.add("unmatched_crm");
+        else if (crm.currency !== e.currency) eventIssues.add("fx_difference");
+        else {
+          const minorFactor = 10 ** currencyMinorUnitExponent(e.currency);
+          if (Math.round(Math.abs(Number(crm.amount)) * minorFactor) !== Math.round(Math.abs(Number(e.amount)) * minorFactor)) eventIssues.add("amount_difference");
+        }
+        if (crm && e.fee !== null && crm.currency === e.currency) {
+          const direction = crm.kind === "withdrawal" ? "withdraw" : "deposit";
+          const cost = await one(tx, sql`select pct::text as pct, fixed::text as fixed, currency from cost_payment_fees
+            where method = ${mapping.payment_method} and direction = ${direction}`);
+          if (cost) {
+            if (cost.currency !== e.currency) eventIssues.add("fx_difference");
+            else {
+              expectedFee = calculateProviderFee(crm.amount, cost.pct, cost.fixed);
+              if (Math.abs(Number(e.fee) - expectedFee) >= FEE_TOLERANCE) eventIssues.add("fee_difference");
+            }
+          }
+        }
+        const newer = await one(tx, sql`select max(occurred_at) as latest from fin_provider_events where mapping_id = ${mapping.id} and id <> ${inserted.id}`);
+        if (newer?.latest && Date.parse(e.date) < Date.parse(String(newer.latest))) eventIssues.add("out_of_order");
+        if (/pending|processing|settling|awaiting|pendente|processando|aguardando/i.test(e.status)) eventIssues.add("payout_pending");
+        for (const issue of eventIssues) {
+          await tx.execute(sql`insert into fin_provider_recon_items (tenant_id, brand_id, account_id, provider, row_number, provider_transaction_id, transaction_id,
+            statement_date, statement_amount, statement_currency, statement_fee, provider_status, crm_amount, crm_currency, expected_fee, issue)
+            values (${mapping.tenant_id}, ${mapping.brand_id}, ${mapping.account_id}, ${mapping.provider}, ${index + 1}, ${e.transactionId}, ${crm?.transaction_id ?? null},
+              ${e.date}::timestamptz, ${e.amount}::numeric, ${e.currency}, ${e.fee}::numeric, ${e.status}, ${crm?.amount ?? null}::numeric, ${crm?.currency ?? null}, ${issue === "fee_difference" ? expectedFee : null}::numeric, ${issue})`);
+          issues++;
+        }
+      }
+      return { ok: true, accepted, duplicates, issues };
+    });
+  }
+
+  async webhook(webhookId: string, rawBody: Buffer | undefined, signature: string | undefined) {
+    if (!rawBody || !signature || !/^sha256=[0-9a-f]{64}$/i.test(signature)) throw new ApiException(401, "invalid_signature", "assinatura inválida");
+    const found = await this.fin.db.rawRows(sql`select tenant_id, mapping_id, secret_enc from provider_mapping_by_webhook(${webhookId}::uuid)`);
+    const row = found[0];
+    if (!row) throw new ApiException(401, "invalid_signature", "assinatura inválida");
+    const expected = createHmac("sha256", this.crypto.decrypt(row.secret_enc)).update(rawBody).digest();
+    const supplied = Buffer.from(signature.slice(7), "hex");
+    if (supplied.length !== expected.length || !timingSafeEqual(supplied, expected)) throw new ApiException(401, "invalid_signature", "assinatura inválida");
+    let parsed: unknown;
+    try { parsed = JSON.parse(rawBody.toString("utf8")); } catch { throw badRequest("JSON inválido"); }
+    const mapping = await this.fin.db.withTenant(row.tenant_id, (tx) => one(tx, sql`select provider, adapter_config from fin_provider_mappings where id = ${row.mapping_id}`));
+    if (!mapping) throw notFound("mapeamento");
+    const events = providerAdapter(mapping.provider, mapping.adapter_config).normalize(parsed);
+    return this.ingestEvents(row.tenant_id, row.mapping_id, events);
+  }
+
+  async pollDue() {
+    const candidates = await this.fin.db.rawRows(sql`select * from provider_mappings_due()`);
+    for (const m of candidates) {
+      try {
+        await this.validatePollUrl(m.poll_url);
+        const headers: Record<string, string> = { accept: "application/json" };
+        if (m.api_secret_enc) headers[m.api_auth_header] = m.api_auth_header.toLowerCase() === "authorization" ? `Bearer ${this.crypto.decrypt(m.api_secret_enc)}` : this.crypto.decrypt(m.api_secret_enc);
+        const json = await requestPinnedProviderJson(m.poll_url, headers);
+        const events = providerAdapter(m.provider, m.adapter_config).normalize(json);
+        await this.ingestEvents(m.tenant_id, m.id, events);
+      } catch { /* uma falha de provedor não interrompe o lote de polling */ }
+      finally { await this.fin.db.withTenant(m.tenant_id, (tx) => tx.execute(sql`update fin_provider_mappings set last_polled_at = now() where id = ${m.id}`)).catch(() => undefined); }
+    }
+    return { checked: candidates.length };
   }
 
   providerReconItems(user: SessionUser, q: { accountId: string; status?: string; limit?: number }) {

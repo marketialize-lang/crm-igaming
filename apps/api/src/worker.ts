@@ -19,6 +19,7 @@ const { sql } = await import("drizzle-orm");
 const { WorkerModule } = await import("./worker.module.js");
 const { DbService } = await import("./db/db.service.js");
 const { QueueService } = await import("./queue/queue.service.js");
+const { FinanceReconService } = await import("./finance/finance-recon.service.js");
 const { initClock, clockInfo } = await import("./common/clock.js");
 const { redisForClock } = await import("./common/clock-redis.js");
 
@@ -27,6 +28,9 @@ const ctx = await NestFactory.createApplicationContext(WorkerModule, { logger: [
 ctx.enableShutdownHooks();
 const db = ctx.get(DbService);
 const queue = ctx.get(QueueService);
+const financeRecon = ctx.get(FinanceReconService);
+const providerPollTimer = setInterval(() => { void financeRecon.pollDue(); }, 60_000);
+providerPollTimer.unref();
 
 const port = Number(process.env.WORKER_HEALTH_PORT ?? process.env.API_PORT ?? 4001);
 const health = createServer(async (req, res) => {
@@ -48,6 +52,7 @@ new Logger("Worker").log(
 
 for (const sig of ["SIGTERM", "SIGINT"] as const) {
   process.once(sig, async () => {
+    clearInterval(providerPollTimer);
     health.close();
     await ctx.close();
     process.exit(0);

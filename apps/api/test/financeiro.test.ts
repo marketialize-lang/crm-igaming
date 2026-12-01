@@ -4,11 +4,14 @@
  */
 import { after, before, describe, test } from "node:test";
 import assert from "node:assert/strict";
+import { createHmac } from "node:crypto";
 import { setup, login, api, ownerQuery, type TestCtx } from "./helpers.js";
 import {
   addMonthsClamped, buildDre, csvEscape, displayStatus, installmentDates, recurrenceDates, splitInstallments, toCents,
 } from "../src/finance/fin-math.js";
 import { parseAmount, parseDate, parseProviderStatement, parseStatementCsv, scoreMatch } from "../src/finance/fin-recon.js";
+import { providerAdapter, stripeMinorUnitAmount } from "../src/finance/provider-adapters.js";
+import { createPinnedLookup, isPublicProviderAddress, resolvePublicProviderAddresses } from "../src/finance/provider-http.js";
 
 describe("matematica pura", () => {
   test("parcelas: soma exata, sobra na ultima; datas mantem o dia (31 -> fim de mes -> 31)", () => {
@@ -73,6 +76,32 @@ describe("matematica pura", () => {
     const en = parseProviderStatement("ID,Date,Amount,Currency,Fee,Status\nTX-2,2026-11-01,1234.56,USD,12.34,paid", { transactionId: "ID", date: "Date", amount: "Amount", currency: "Currency", fee: "Fee", status: "Status" }, ",");
     assert.equal(en.lines[0]!.amount, "1234.56");
     assert.equal(en.lines[0]!.fee, "12.34");
+  });
+  test("Stripe converte unidade menor com expoentes ISO 0/2/3 e DNS pinado bloqueia IPv4 privado mapeado em IPv6", async () => {
+    assert.equal(stripeMinorUnitAmount(1234, "JPY"), "1234");
+    assert.equal(stripeMinorUnitAmount(1234, "MGA"), "1234");
+    assert.equal(stripeMinorUnitAmount(1234, "USD"), "12.34");
+    assert.equal(stripeMinorUnitAmount(1234, "KWD"), "1.234");
+    assert.equal(isPublicProviderAddress("::ffff:127.0.0.1"), false);
+    assert.equal(isPublicProviderAddress("::ffff:10.1.2.3"), false);
+    assert.equal(isPublicProviderAddress("::ffff:8.8.8.8"), true);
+    assert.equal(isPublicProviderAddress("64:ff9b::a00:1"), false, "prefixo NAT64 bloqueado para impedir acesso a IPv4 privado");
+    await assert.rejects(resolvePublicProviderAddresses("provider.example", (async () => [
+      { address: "8.8.8.8", family: 4 }, { address: "::ffff:127.0.0.1", family: 6 },
+    ]) as never), /public unicast/);
+    const pinnedLookup = createPinnedLookup({ address: "8.8.8.8", family: 4 });
+    pinnedLookup("provider.example", { all: true }, (err, addresses) => {
+      if (err) throw err;
+      assert.deepEqual(addresses, [{ address: "8.8.8.8", family: 4 }]);
+    });
+    pinnedLookup("provider.example", { all: false }, (err, address, family) => {
+      if (err) throw err;
+      assert.equal(address, "8.8.8.8");
+      assert.equal(family, 4);
+    });
+    const stripe = providerAdapter("stripe-example", {});
+    assert.equal(stripe.normalize({ id: "evt-zero", data: { object: { id: "pi-1", created: 1793534400, amount: 1234, currency: "jpy", status: "succeeded" } } })[0]!.amount, "1234");
+    assert.equal(stripe.normalize({ id: "evt-three", data: { object: { id: "pi-2", created: 1793534400, amount: 1234, currency: "kwd", status: "succeeded" } } })[0]!.amount, "1.234");
   });
 });
 
@@ -212,9 +241,42 @@ describe("conciliacao de extrato do provedor", () => {
     assert.equal((await api(ctx.url, ownerB, `/finance/recon/providers/items?accountId=${accountId}`)).body.items.length, 0);
     assert.equal((await q(`select count(*)::int as n from fin_provider_recon_items`))[0].n, 8);
     const rls = await q(`select c.relrowsecurity, c.relforcerowsecurity, exists (select 1 from pg_policies p where p.schemaname='public' and p.tablename=c.relname and p.policyname='tenant_isolation') as policy
-      from pg_class c where c.relname in ('fin_provider_mappings','fin_provider_recon_items') order by c.relname`);
-    assert.equal(rls.length, 2);
+      from pg_class c where c.relname in ('fin_provider_mappings','fin_provider_recon_items','fin_provider_events') order by c.relname`);
+    assert.equal(rls.length, 3);
     for (const table of rls) { assert.equal(table.relrowsecurity, true); assert.equal(table.relforcerowsecurity, true); assert.equal(table.policy, true); }
+  });
+
+  test("webhook assinado rejeita assinatura inválida, é idempotente e aponta evento fora de ordem", async () => {
+    const brandId = ctx.a.brands[0]!.id;
+    const accountId = (await api(ctx.url, owner, "/finance/accounts", json({ name: "Conta webhook T40", currency: "BRL", brandId, openingDate: "2026-01-01" }))).body.id as string;
+    const playerId = (await q(`insert into players (tenant_id, brand_id, external_id) values ($1,$2,'t40-player') returning id`, [T(), brandId]))[0].id as string;
+    await q(`insert into transactions (tenant_id, brand_id, player_id, kind, transaction_id, status, state_rank, amount, currency, occurred_at, first_seen_at)
+      values ($1,$2,$3,'deposit','t40-tx-new','confirmado',1,100,'BRL','2026-11-01T10:00:00Z','2026-11-01T10:00:00Z')`, [T(), brandId, playerId]);
+    await q(`insert into cost_payment_fees (tenant_id, method, direction, pct, fixed, currency) values ($1,'pix','deposit',2,1,'BRL')
+      on conflict (tenant_id, method, direction) do update set pct = excluded.pct, fixed = excluded.fixed, currency = excluded.currency`, [T()]);
+    const secret = "webhook-secret-t40-123456";
+    await api(ctx.url, owner, "/finance/recon/providers", put({ accountId, provider: "gateway-t40", paymentMethod: "pix", columns: { transactionId: "id", date: "date", amount: "amount", currency: "currency", fee: "fee", status: "status" }, webhookSecret: secret }));
+    const mapping = (await api(ctx.url, owner, `/finance/recon/providers?accountId=${accountId}`)).body[0];
+    assert.equal(mapping.hasWebhookSecret, true);
+    const endpoint = new URL(mapping.webhookPath as string, ctx.url).toString();
+    const raw = JSON.stringify({ events: [
+      { eventId: "newer-event", transactionId: "t40-tx-new", date: "2026-11-01T10:05:00Z", amount: "100.00", currency: "BRL", fee: "5.00", status: "settled" },
+      { eventId: "older-event", transactionId: "t40-tx-new", date: "2026-11-01T09:00:00Z", amount: "100.00", currency: "BRL", fee: "3.00", status: "settled" },
+    ] });
+    const sign = (body: string) => `sha256=${createHmac("sha256", secret).update(body).digest("hex")}`;
+    const bad = await fetch(endpoint, { method: "POST", headers: { "content-type": "application/json", "x-signature": `sha256=${"0".repeat(64)}` }, body: raw });
+    assert.equal(bad.status, 401);
+    const send = () => fetch(endpoint, { method: "POST", headers: { "content-type": "application/json", "x-signature": sign(raw) }, body: raw });
+    const first = await send();
+    assert.equal(first.status, 200);
+    assert.deepEqual(await first.json(), { ok: true, accepted: 2, duplicates: 0, issues: 2 });
+    const replay = await send();
+    assert.deepEqual(await replay.json(), { ok: true, accepted: 0, duplicates: 2, issues: 0 });
+    const items = (await api(ctx.url, owner, `/finance/recon/providers/items?accountId=${accountId}`)).body.items;
+    assert.equal(items.filter((x: any) => x.issue === "out_of_order").length, 1);
+    assert.equal(items.filter((x: any) => x.issue === "fee_difference").length, 1);
+    assert.equal(items.find((x: any) => x.issue === "fee_difference").expectedFee, "3.00000000");
+    assert.equal((await q(`select count(*)::int n from fin_provider_events where mapping_id = $1`, [mapping.id]))[0].n, 2);
   });
 });
 

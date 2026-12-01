@@ -68,7 +68,7 @@ import { TeamCommissionService } from "./money/team-commission.service.js";
 import { ReportsService } from "./money/reports.service.js";
 import { MoneyController } from "./money/money.controller.js";
 import { HrController } from "./hr/hr.controller.js";
-import { FinanceController } from "./finance/finance.controller.js";
+import { FinanceController, FinanceProviderWebhookController } from "./finance/finance.controller.js";
 import { FinanceService } from "./finance/finance.service.js";
 import { FinanceReportsService } from "./finance/finance-reports.service.js";
 import { FinanceAutoService } from "./finance/finance-auto.service.js";
@@ -156,6 +156,7 @@ import { PocketService } from "./pocket/pocket.service.js";
     MoneyController,
     HrController,
     FinanceController,
+    FinanceProviderWebhookController,
     ProfitController,
     LiquidityController,
     UpliftController,
