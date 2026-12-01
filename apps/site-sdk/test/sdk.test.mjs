@@ -122,6 +122,7 @@ test("V11-8: signPlayerToken inclui a versao de revogacao so quando > 0 e o TTL 
   assert.equal(a.v, undefined);
   assert.ok(a.e - now >= 24 * 3600 - 2 && a.e - now <= 24 * 3600 + 2);
   assert.equal(dec(signPlayerToken({ secret: "s", publicKey: "pk", playerId: "j", version: 3 })).v, 3);
+  assert.deepEqual(dec(signPlayerToken({ secret: "s", publicKey: "pk", playerId: "j", missionClaims: ["secure_account", "email_verified", "invalid"] })).m, ["secure_account", "email_verified"]);
 });
 
 test("recommendedGames: GET /games/recommended com token e devolve a lista", async () => {
@@ -134,4 +135,19 @@ test("recommendedGames: GET /games/recommended com token e devolve a lista", asy
   const g = await CrmSite.recommendedGames(3);
   assert.equal(g.length, 1);
   assert.equal(g[0].creatorGame, true);
+});
+
+test("free missions: o SDK lê o progresso e confirma a orientação de jogo responsável", async () => {
+  const id = "123e4567-e89b-42d3-a456-426614174000";
+  const calls = [];
+  const fetch = fakeApi({
+    "GET /config": { push: { enabled: false }, popup: { enabled: false }, vapidPublicKey: null },
+    "GET /missions": [{ id, task: "read_rg", status: "started" }],
+    [`POST /missions/${id}/complete`]: { body: { status: "completed", control: false, granted: true } },
+  }, calls);
+  await CrmSite.init({ apiUrl: "https://crm.test/api/v1", brandKey: "pk", playerToken: "signed", fetch, env: {}, popup: false });
+  assert.deepEqual(await CrmSite.missions(), [{ id, task: "read_rg", status: "started" }]);
+  assert.deepEqual(await CrmSite.completeMission(id, { readConfirmed: true }), { status: "completed", control: false, granted: true });
+  assert.equal(calls.at(-1).body.readConfirmed, true);
+  await assert.rejects(CrmSite.completeMission("bad-id"), /id de missão inválido/);
 });

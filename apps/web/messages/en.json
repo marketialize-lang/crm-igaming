@@ -47,7 +47,8 @@
     "moneyQueue": "Money queue",
     "finance": "Finance",
     "paymentExceptions": "Payment exceptions",
-    "vipServiceQueue": "VIP queue"
+    "vipServiceQueue": "VIP queue",
+    "freeMissions": "Free missions"
   },
   "login": {
     "titleA": "Sign in to",
@@ -3248,6 +3249,48 @@
       "stOff": "off",
       "never": "never"
     }
+  },
+  "freeMissions": {
+    "title": "Free missions",
+    "subtitle": "Configure missions per brand with a bonus, budget, grant limit, and control group.",
+    "new": "New mission",
+    "empty": "No missions configured for this brand.",
+    "save": "Create mission",
+    "titleField": "Title",
+    "description": "Player guidance",
+    "taskField": "Mission",
+    "firstDepositRule": "I confirm the house rules allow a reward for the first deposit",
+    "bonus": "Active bonus",
+    "startsAt": "Starts",
+    "endsAt": "Ends",
+    "totalBudget": "Total budget",
+    "playerBudget": "Limit per player",
+    "maxGrants": "Grant limit",
+    "controlPct": "Control group (%)",
+    "active": "Active",
+    "participants": "Participants",
+    "treatedCompleted": "Completed · treated",
+    "controlCompleted": "Completed · control",
+    "spent": "Budget spent",
+    "grants": "Grants",
+    "blocked": "Blocked",
+    "taskName": "Mission type",
+    "task": {
+      "secure_account": "Complete account security",
+      "verify_contact": "Confirm email and phone",
+      "read_rg": "Read responsible gambling guidance",
+      "first_deposit": "First confirmed deposit"
+    },
+    "locale": {
+      "pt-BR": "Portuguese",
+      "en": "English",
+      "zh-CN": "Chinese",
+      "es": "Spanish"
+    },
+    "error": "Could not save the mission.",
+    "rgNote": "Self-excluded players and players under a risk lock never receive a bonus. The control group receives no grant.",
+    "pause": "Pause",
+    "resume": "Resume"
   },
   "uplift": {
     "save": "Save",

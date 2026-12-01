@@ -47,7 +47,8 @@
     "moneyQueue": "Fila de dinheiro",
     "finance": "Financeiro",
     "paymentExceptions": "Exceções de pagamento",
-    "vipServiceQueue": "Fila VIP"
+    "vipServiceQueue": "Fila VIP",
+    "freeMissions": "Missões grátis"
   },
   "login": {
     "titleA": "Entrar no",
@@ -3248,6 +3249,43 @@
       "stOff": "desligado",
       "never": "nunca"
     }
+  },
+  "freeMissions": {
+    "title": "Missões grátis",
+    "subtitle": "Configure missões por casa com bônus, orçamento, limite de concessões e grupo de controle.",
+    "new": "Nova missão",
+    "empty": "Nenhuma missão cadastrada para esta casa.",
+    "save": "Criar missão",
+    "titleField": "Título",
+    "description": "Orientação ao jogador",
+    "taskField": "Missão",
+    "firstDepositRule": "Confirmo que a regra da casa permite recompensar o primeiro depósito",
+    "bonus": "Bônus ativo",
+    "startsAt": "Início",
+    "endsAt": "Fim",
+    "totalBudget": "Orçamento total",
+    "playerBudget": "Limite por jogador",
+    "maxGrants": "Limite de concessões",
+    "controlPct": "Grupo de controle (%)",
+    "active": "Ativa",
+    "pause": "Pausar",
+    "resume": "Reativar",
+    "participants": "Participantes",
+    "treatedCompleted": "Concluíram · tratado",
+    "controlCompleted": "Concluíram · controle",
+    "spent": "Orçamento gasto",
+    "grants": "Concessões",
+    "blocked": "Bloqueados",
+    "taskName": "Tipo de missão",
+    "task": {
+      "secure_account": "Completar a segurança da conta",
+      "verify_contact": "Confirmar e-mail e telefone",
+      "read_rg": "Ler orientação de jogo responsável",
+      "first_deposit": "Primeiro depósito confirmado"
+    },
+    "locale": { "pt-BR": "Português", "en": "Inglês", "zh-CN": "Chinês", "es": "Espanhol" },
+    "error": "Não foi possível salvar a missão.",
+    "rgNote": "Autoexcluídos e jogadores com trava de risco nunca recebem bônus. O grupo de controle não recebe a concessão."
   },
   "uplift": {
     "save": "Salvar",

@@ -47,7 +47,8 @@
     "moneyQueue": "Cola de dinero",
     "finance": "Finanzas",
     "paymentExceptions": "Excepciones de pago",
-    "vipServiceQueue": "Cola VIP"
+    "vipServiceQueue": "Cola VIP",
+    "freeMissions": "Misiones gratis"
   },
   "login": {
     "titleA": "Entrar a",
@@ -3248,6 +3249,43 @@
       "stOff": "apagado",
       "never": "nunca"
     }
+  },
+  "freeMissions": {
+    "title": "Misiones gratis",
+    "subtitle": "Configure misiones por casa con bono, presupuesto, límite de concesiones y grupo de control.",
+    "new": "Nueva misión",
+    "empty": "No hay misiones configuradas para esta casa.",
+    "save": "Crear misión",
+    "titleField": "Título",
+    "description": "Instrucciones para el jugador",
+    "taskField": "Misión",
+    "firstDepositRule": "Confirmo que las reglas de la casa permiten premiar el primer depósito",
+    "bonus": "Bono activo",
+    "startsAt": "Inicio",
+    "endsAt": "Fin",
+    "totalBudget": "Presupuesto total",
+    "playerBudget": "Límite por jugador",
+    "maxGrants": "Límite de concesiones",
+    "controlPct": "Grupo de control (%)",
+    "active": "Activa",
+    "pause": "Pausar",
+    "resume": "Reactivar",
+    "participants": "Participantes",
+    "treatedCompleted": "Completaron · tratado",
+    "controlCompleted": "Completaron · control",
+    "spent": "Presupuesto gastado",
+    "grants": "Concesiones",
+    "blocked": "Bloqueados",
+    "taskName": "Tipo de misión",
+    "task": {
+      "secure_account": "Completar la seguridad de la cuenta",
+      "verify_contact": "Confirmar correo y teléfono",
+      "read_rg": "Leer orientación de juego responsable",
+      "first_deposit": "Primer depósito confirmado"
+    },
+    "locale": { "pt-BR": "Portugués", "en": "Inglés", "zh-CN": "Chino", "es": "Español" },
+    "error": "No se pudo guardar la misión.",
+    "rgNote": "Los jugadores autoexcluidos y quienes tienen un bloqueo de riesgo nunca reciben bonos. El grupo de control no recibe la concesión."
   },
   "uplift": {
     "save": "Guardar",

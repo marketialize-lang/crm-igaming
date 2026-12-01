@@ -1592,6 +1592,35 @@
       }
     },
     {
+      "id": "free-missions",
+      "icon": "Gift",
+      "routes": ["/free-missions"],
+      "title": {
+        "pt-BR": "Missões grátis",
+        "en": "Free missions",
+        "zh-CN": "免费任务",
+        "es": "Misiones gratis"
+      },
+      "summary": {
+        "pt-BR": "Configure tarefas com bônus, orçamento e grupo de controle; acompanhe as concessões e bloqueios.",
+        "en": "Set up tasks with bonuses, a budget, and a control group; track grants and blocks.",
+        "zh-CN": "设置带有彩金、预算和对照组的任务；跟踪发放和拦截情况。",
+        "es": "Configure tareas con bonos, presupuesto y grupo de control; siga las concesiones y los bloqueos."
+      },
+      "video": {
+        "pt-BR": "/tutorials/free-missions/pt-BR.mp4",
+        "en": "/tutorials/free-missions/en.mp4",
+        "zh-CN": "/tutorials/free-missions/zh-CN.mp4",
+        "es": "/tutorials/free-missions/es.mp4"
+      },
+      "captions": {
+        "pt-BR": "/tutorials/free-missions/pt-BR.vtt",
+        "en": "/tutorials/free-missions/en.vtt",
+        "zh-CN": "/tutorials/free-missions/zh-CN.vtt",
+        "es": "/tutorials/free-missions/es.vtt"
+      }
+    },
+    {
       "id": "payment-reconciliation",
       "icon": "Scale",
       "routes": [

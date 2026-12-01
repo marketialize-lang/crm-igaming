@@ -89,6 +89,7 @@ import { ForecastController, ForecastService } from "./forecast/forecast.service
 import { MoneyQueueController, MoneyQueueService } from "./money-queue/money-queue.service.js";
 import { PaymentExceptionsController, PaymentExceptionsService } from "./money-queue/payment-exceptions.service.js";
 import { VipServiceQueueController, VipServiceQueueService } from "./money-queue/vip-service-queue.service.js";
+import { FreeMissionsController, FreeMissionsService } from "./missions/free-missions.service.js";
 import { ChannelsService } from "./channels/channels.service.js";
 import { ChannelsController } from "./channels/channels.controller.js";
 import { SiteController } from "./channels/site.controller.js";
@@ -162,6 +163,7 @@ import { PocketService } from "./pocket/pocket.service.js";
     MoneyQueueController,
     PaymentExceptionsController,
     VipServiceQueueController,
+    FreeMissionsController,
     GamesController,
   ],
   providers: [
@@ -214,6 +216,7 @@ import { PocketService } from "./pocket/pocket.service.js";
     MoneyQueueService,
     PaymentExceptionsService,
     VipServiceQueueService,
+    FreeMissionsService,
     AutomationCopyService,
     GamesService,
     FreeRoundsService,
