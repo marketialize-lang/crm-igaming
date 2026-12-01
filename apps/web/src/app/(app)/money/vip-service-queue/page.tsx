@@ -27,7 +27,7 @@ export default function VipServiceQueuePage() {
   return <div className="space-y-5">
     <PageTitle title={t("titleA")} accent={t("titleB")} subtitle={t("subtitle")} />
     <p className="rounded-xl border border-blue-400/30 bg-blue-400/10 p-3 text-sm text-blue-100">{t("priorityRule")}</p>
-    {brandId && brandId !== "all" && <div className="card flex flex-wrap items-end gap-3 p-4">
+    {brandId && brandId !== "all" && user.permissions.includes("settings.manage") && <div className="card flex flex-wrap items-end gap-3 p-4">
       <Field label={t("slaGold")} hint={t("slaHint")}><input className="input w-28" type="number" min={1} max={720} value={hours.ouro} onChange={(e) => setHours({ ...hours, ouro: Number(e.target.value) })} /></Field>
       <Field label={t("slaDiamond")}><input className="input w-28" type="number" min={1} max={720} value={hours.diamante} onChange={(e) => setHours({ ...hours, diamante: Number(e.target.value) })} /></Field>
       <button className="btn-primary" onClick={() => sla.mutate()} disabled={sla.isPending}>{t("saveSla")}</button>

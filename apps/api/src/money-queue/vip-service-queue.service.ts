@@ -117,10 +117,10 @@ export class VipServiceQueueController {
   list(@CurrentUser() user: SessionUser, @Query() q: Record<string, string>) { return this.service.list(user, q.brandId, q.status); }
   @Post() @RequirePermission("queue.read") @HttpCode(201)
   create(@Req() req: AuthedRequest, @Body() body: unknown) { return this.service.create(req.user, parseBody(ticketSchema, body), req.ip); }
-  @Patch(":id") @RequirePermission("finance.manage") @HttpCode(200)
+  @Patch(":id") @RequirePermission("players.write") @HttpCode(200)
   update(@Req() req: AuthedRequest, @Param("id") id: string, @Body() body: unknown) { return this.service.update(req.user, id, parseBody(workSchema, body), req.ip); }
   @Get(":brandId/settings") @RequirePermission("queue.read")
   settings(@CurrentUser() user: SessionUser, @Param("brandId") brandId: string) { return this.service.settings(user, brandId); }
-  @Patch(":brandId/settings") @RequirePermission("finance.manage") @HttpCode(200)
+  @Patch(":brandId/settings") @RequirePermission("settings.manage") @HttpCode(200)
   putSettings(@Req() req: AuthedRequest, @Param("brandId") brandId: string, @Body() body: unknown) { return this.service.putSettings(req.user, brandId, parseBody(slaSchema, body), req.ip); }
 }
