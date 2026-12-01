@@ -2,7 +2,7 @@
 /** Assistente de primeira configuracao (GET/PUT /onboarding, so dono/admin). So API real: apps/api/src/onboarding. */
 import { req } from "./http";
 
-export const ONBOARDING_FLOW = ["language", "company", "brand", "license", "apikey", "connection", "whatsapp", "channels", "team"] as const;
+export const ONBOARDING_FLOW = ["language", "company", "brand", "license", "apikey", "connection", "aiAgents", "whatsapp", "channels", "team"] as const;
 export type OnboardingStepId = (typeof ONBOARDING_FLOW)[number] | "done";
 export type OnboardingStepState = "done" | "skipped";
 
