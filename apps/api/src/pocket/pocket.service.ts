@@ -9,6 +9,7 @@ import { CryptoService } from "../common/crypto.service.js";
 import { AuditService } from "../audit/audit.service.js";
 import { ReportsService } from "../money/reports.service.js";
 import { MoneyQueueService } from "../money-queue/money-queue.service.js";
+import { VipServiceQueueService } from "../money-queue/vip-service-queue.service.js";
 import { LiquidityService } from "../liquidity/liquidity.service.js";
 import { AiService } from "../ai/ai.service.js";
 import { AiSupervisorService } from "../ai/ai-supervisor.js";
@@ -73,6 +74,7 @@ export class PocketService {
   constructor(private readonly db: DbService, private readonly crypto: CryptoService, private readonly audit: AuditService, private readonly reports: ReportsService, private readonly moduleRef: ModuleRef) {}
 
   private get queue() { return this.moduleRef.get(MoneyQueueService, { strict: false }); }
+  private get vipQueue() { return this.moduleRef.get(VipServiceQueueService, { strict: false }); }
   private get liquidity() { return this.moduleRef.get(LiquidityService, { strict: false }); }
   private ai(): AiService | null { try { return this.moduleRef.get(AiService, { strict: false }); } catch { return null; } }
   private supervisor(): AiSupervisorService | null { try { return this.moduleRef.get(AiSupervisorService, { strict: false }); } catch { return null; } }
@@ -636,6 +638,7 @@ export class PocketService {
   }
 
   private async sendAlerts(tenantId: string, l: Link, user: SessionUser, L: Locale): Promise<number> {
+    if (l.alerts.includes("vip") && can(user, "queue.read")) await this.vipQueue.syncPendingPayments(user);
     const kinds = Object.entries(ALERT_KIND_CATEGORY).filter(([, c]) => l.alerts.includes(c)).map(([k]) => k);
     const wantPause = l.alerts.includes("autopausa");
     const { lines, maxAlert, maxAudit, vipKeys } = await this.db.withTenant(tenantId, async (tx) => {

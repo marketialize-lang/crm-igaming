@@ -21,23 +21,29 @@ export class VipServiceQueueService {
     if (!allowedBrand(user, brandId)) throw forbidden("sem acesso a esta casa");
   }
 
+  async syncPendingPayments(user: SessionUser, brandId?: string) {
+    if (brandId) this.checkBrand(user, brandId);
+    const scope = user.brandIds === "all" ? sql`` : sql`and p.brand_id = any(${arr(user.brandIds)}::uuid[])`;
+    return this.db.withTenant(user.tenantId, (tx) => tx.execute(sql`
+      insert into vip_service_work (tenant_id, brand_id, player_id, kind, transaction_id, title, created_at)
+      select t.tenant_id, t.brand_id, t.player_id, 'payment', t.kind || ':' || t.transaction_id,
+        case when t.kind = 'withdrawal' then 'Saque pendente' when t.kind = 'deposit' then 'Depósito pendente' else 'Chargeback' end,
+        t.first_seen_at
+      from transactions t join players p on p.id = t.player_id
+      where (p.value_tier in ('ouro','diamante') or p.early_whale_at is not null) ${scope}
+        and ((t.kind = 'deposit' and t.status = 'iniciado') or (t.kind = 'withdrawal' and t.status in ('solicitado','pendente')) or (t.kind = 'chargeback' and t.status = 'registrado'))
+      on conflict (tenant_id, brand_id, kind, transaction_id) do nothing`));
+  }
+
   async list(user: SessionUser, brandId?: string, status = "open") {
     if (brandId) this.checkBrand(user, brandId);
     if (!["open", "in_progress", "resolved", "dismissed", "all"].includes(status)) throw badRequest("status inválido");
-    const scope = user.brandIds === "all" ? sql`` : sql`and p.brand_id = any(${arr(user.brandIds)}::uuid[])`;
     const filter = brandId ? sql`and w.brand_id = ${brandId}` : sql``;
+    const scope = user.brandIds === "all" ? sql`` : sql`and p.brand_id = any(${arr(user.brandIds)}::uuid[])`;
     const statusFilter = status === "all" ? sql`` : status === "open" ? sql`and w.status in ('open','in_progress')` : sql`and w.status = ${status}`;
+    await this.syncPendingPayments(user, brandId);
     return this.db.withTenant(user.tenantId, async (tx) => {
       // Só materializa pendências operacionais. Não há ordenação, pontuação ou filtro por perda/receita.
-      await tx.execute(sql`
-        insert into vip_service_work (tenant_id, brand_id, player_id, kind, transaction_id, title, created_at)
-        select t.tenant_id, t.brand_id, t.player_id, 'payment', t.kind || ':' || t.transaction_id,
-          case when t.kind = 'withdrawal' then 'Saque pendente' when t.kind = 'deposit' then 'Depósito pendente' else 'Chargeback' end,
-          t.first_seen_at
-        from transactions t join players p on p.id = t.player_id
-        where (p.value_tier in ('ouro','diamante') or p.early_whale_at is not null) ${scope}
-          and ((t.kind = 'deposit' and t.status = 'iniciado') or (t.kind = 'withdrawal' and t.status in ('solicitado','pendente')) or (t.kind = 'chargeback' and t.status = 'registrado'))
-        on conflict (tenant_id, brand_id, kind, transaction_id) do nothing`);
       const result = await rows(tx, sql`
         select w.id, w.brand_id as "brandId", b.name as "brandName", w.player_id as "playerId", p.name as "playerName",
           p.value_tier as "valueTier", (p.early_whale_at is not null) as "earlyWhale", coalesce(p.self_excluded, false) as "selfExcluded",
