@@ -46,7 +46,8 @@
     "profitGames": "Ganancia por juego",
     "moneyQueue": "Cola de dinero",
     "finance": "Finanzas",
-    "paymentExceptions": "Excepciones de pago"
+    "paymentExceptions": "Excepciones de pago",
+    "vipServiceQueue": "Cola VIP"
   },
   "login": {
     "titleA": "Entrar a",
@@ -4025,7 +4026,8 @@
       "baleia": "Ballena",
       "queda_depositos": "Caída de depósitos",
       "pagamentos": "Pagos",
-      "saques": "Retiros"
+      "saques": "Retiros",
+      "vip": "Atención VIP"
     }
   },
   "finance": {
@@ -4309,6 +4311,57 @@
       "in_progress": "En curso",
       "resolved": "Resuelta",
       "dismissed": "Descartada"
+    }
+  },
+  "vipServiceQueue": {
+    "titleA": "Atención",
+    "titleB": "VIP",
+    "subtitle": "Dé seguimiento a solicitudes de atención y pagos pendientes de jugadores VIP por casa.",
+    "priorityRule": "La cola usa la situación de la cuenta y el tiempo de espera. Las pérdidas, depósitos, saldo e ingresos del jugador nunca influyen en la prioridad. Esta cola no envía ofertas.",
+    "slaGold": "SLA · Oro (horas)",
+    "slaDiamond": "SLA · Diamante (horas)",
+    "slaHint": "Plazo de atención según el nivel VIP.",
+    "saveSla": "Guardar plazos",
+    "saved": "Elemento actualizado.",
+    "slaSaved": "Plazos actualizados.",
+    "created": "Solicitud creada.",
+    "error": "No se pudo completar la acción.",
+    "player": "Jugador VIP",
+    "selectPlayer": "Seleccione un jugador",
+    "request": "Motivo de atención",
+    "requestHint": "Ej.: consulta sobre un retiro",
+    "createTicket": "Abrir solicitud",
+    "empty": "No hay solicitudes ni pagos VIP pendientes.",
+    "playerUnknown": "Jugador",
+    "earlyWhale": "Ballena temprana",
+    "waitingSince": "En cola desde",
+    "due": "Plazo",
+    "overdue": "Plazo vencido",
+    "dueSoon": "Vence en 15 min",
+    "owner": "Responsable",
+    "unassigned": "Sin asignar",
+    "assign": "Hacerse cargo",
+    "resolve": "Resolver",
+    "resolution": "Verificación",
+    "resolutionPrompt": "Registre lo verificado antes de resolver:",
+    "rgNote": "Juego responsable: atención humana sin ofertas. Revise las restricciones antes de contactar.",
+    "situation": {
+      "self_excluded": "Autoexclusión activa",
+      "responsible_gaming": "Restricción de juego responsable",
+      "payment_pending": "Pago pendiente",
+      "service_request": "Solicitud de atención"
+    },
+    "status": {
+      "open": "Abierto",
+      "in_progress": "En curso",
+      "resolved": "Resuelto",
+      "dismissed": "Descartado"
+    },
+    "payment": {
+      "deposit": "Depósito pendiente",
+      "withdrawal": "Retiro pendiente",
+      "chargeback": "Contracargo",
+      "unknown": "Pago pendiente"
     }
   }
 }

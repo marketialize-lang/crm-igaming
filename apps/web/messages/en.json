@@ -46,7 +46,8 @@
     "profitGames": "Profit by game",
     "moneyQueue": "Money queue",
     "finance": "Finance",
-    "paymentExceptions": "Payment exceptions"
+    "paymentExceptions": "Payment exceptions",
+    "vipServiceQueue": "VIP queue"
   },
   "login": {
     "titleA": "Sign in to",
@@ -4025,7 +4026,8 @@
       "baleia": "Whale",
       "queda_depositos": "Deposit drop",
       "pagamentos": "Payments",
-      "saques": "Withdrawals"
+      "saques": "Withdrawals",
+      "vip": "VIP service"
     }
   },
   "finance": {
@@ -4309,6 +4311,57 @@
       "in_progress": "In progress",
       "resolved": "Resolved",
       "dismissed": "Dismissed"
+    }
+  },
+  "vipServiceQueue": {
+    "titleA": "VIP service",
+    "titleB": "queue",
+    "subtitle": "Track service requests and payment issues for VIP players by brand.",
+    "priorityRule": "The queue uses account situation and waiting time. Player losses, deposits, balance, and revenue never affect priority. Offers are not sent from this queue.",
+    "slaGold": "SLA · Gold (hours)",
+    "slaDiamond": "SLA · Diamond (hours)",
+    "slaHint": "Service deadline by VIP level.",
+    "saveSla": "Save deadlines",
+    "saved": "Item updated.",
+    "slaSaved": "Deadlines updated.",
+    "created": "Service request created.",
+    "error": "Could not complete the action.",
+    "player": "VIP player",
+    "selectPlayer": "Select a player",
+    "request": "Service request",
+    "requestHint": "e.g. withdrawal question",
+    "createTicket": "Open request",
+    "empty": "No open VIP service or payment items.",
+    "playerUnknown": "Player",
+    "earlyWhale": "Early whale",
+    "waitingSince": "Waiting since",
+    "due": "Deadline",
+    "overdue": "Past due",
+    "dueSoon": "Due within 15 min",
+    "owner": "Owner",
+    "unassigned": "Unassigned",
+    "assign": "Take ownership",
+    "resolve": "Resolve",
+    "resolution": "Review",
+    "resolutionPrompt": "Record what you checked before resolving:",
+    "rgNote": "Responsible gaming: human support only, with no offer. Check restrictions before any contact.",
+    "situation": {
+      "self_excluded": "Active self-exclusion",
+      "responsible_gaming": "Responsible gaming restriction",
+      "payment_pending": "Payment pending",
+      "service_request": "Service request"
+    },
+    "status": {
+      "open": "Open",
+      "in_progress": "In progress",
+      "resolved": "Resolved",
+      "dismissed": "Dismissed"
+    },
+    "payment": {
+      "deposit": "Pending deposit",
+      "withdrawal": "Pending withdrawal",
+      "chargeback": "Chargeback",
+      "unknown": "Pending payment"
     }
   }
 }
