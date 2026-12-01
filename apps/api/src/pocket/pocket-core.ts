@@ -10,9 +10,9 @@ export type PocketChannel = (typeof POCKET_CHANNELS)[number];
 export const POCKET_LOCALES: Locale[] = ["pt-BR", "en", "zh-CN", "es"];
 
 /** Categorias de alerta que o usuario liga/desliga; cada uma agrupa tipos de money_alerts (ou eventos de auditoria). */
-export const ALERT_CATEGORIES = ["autopausa", "liquidez", "baleia", "queda_depositos", "pagamentos", "saques"] as const;
+export const ALERT_CATEGORIES = ["autopausa", "liquidez", "baleia", "queda_depositos", "pagamentos", "saques", "vip"] as const;
 export type AlertCategory = (typeof ALERT_CATEGORIES)[number];
-export const DEFAULT_ALERTS: AlertCategory[] = ["autopausa", "liquidez", "baleia", "queda_depositos"];
+export const DEFAULT_ALERTS: AlertCategory[] = ["autopausa", "liquidez", "baleia", "queda_depositos", "vip"];
 export const ALERT_KIND_CATEGORY: Record<string, AlertCategory> = {
   auto_pausa: "autopausa", liquidez_saque: "liquidez", baleia_esfriando: "baleia", baleia_precoce: "baleia",
   gateway_caiu: "pagamentos", queda_aprovacao: "pagamentos", saque_vip: "saques", saque_sla: "saques",
@@ -102,7 +102,7 @@ export const MSG: Record<Locale, Dict> = {
     withdrawTitle: "Saques e liquidez", withdrawNone: "Nenhum canal de saque com risco agora.", hoursLeft: "horas ate o piso", topup: "recarga sugerida",
     todayTitle: "Hoje (parcial)", noAi: "A IA nao esta configurada. Use: hoje, ontem, alertas, fila, saque.",
     aiOff: "Nao consegui responder agora.", voiceOn: "Resposta em audio ligada.", voiceOff: "Resposta em audio desligada.", voiceNA: "Voz nao configurada pelo dono.",
-    alertAutopausa: "Auto-pausa", alertLiquidez: "Liquidez de saque", alertBaleia: "Baleia", alertQueda: "Queda de depositos", alertPagamentos: "Pagamentos", alertSaques: "Saques",
+    alertAutopausa: "Auto-pausa", alertLiquidez: "Liquidez de saque", alertBaleia: "Baleia", alertQueda: "Queda de depositos", alertPagamentos: "Pagamentos", alertSaques: "Saques", alertVip: "Atendimento VIP vencendo",
     dropText: "Depositos das ultimas 6h estao", below: "abaixo da media", openAlert: "Abra o painel para ver.", reportOpen: "Relatorio diario disponivel.",
     tplFallback: "Seu relatorio esta pronto. Responda qualquer mensagem para recebe-lo.",
     whales: "baleias esfriando/precoces", total: "Total esperado",
@@ -127,7 +127,7 @@ export const MSG: Record<Locale, Dict> = {
     withdrawTitle: "Withdrawals and liquidity", withdrawNone: "No withdrawal channel at risk right now.", hoursLeft: "hours to floor", topup: "suggested top-up",
     todayTitle: "Today (so far)", noAi: "AI is not configured. Use: today, yesterday, alerts, queue, withdrawals.",
     aiOff: "I could not answer right now.", voiceOn: "Audio replies on.", voiceOff: "Audio replies off.", voiceNA: "Voice is not configured by the owner.",
-    alertAutopausa: "Auto-pause", alertLiquidez: "Withdrawal liquidity", alertBaleia: "Whale", alertQueda: "Deposit drop", alertPagamentos: "Payments", alertSaques: "Withdrawals",
+    alertAutopausa: "Auto-pause", alertLiquidez: "Withdrawal liquidity", alertBaleia: "Whale", alertQueda: "Deposit drop", alertPagamentos: "Payments", alertSaques: "Withdrawals", alertVip: "VIP service deadline approaching",
     dropText: "Deposits in the last 6h are", below: "below the average", openAlert: "Open the panel to see.", reportOpen: "Daily report available.",
     tplFallback: "Your report is ready. Reply with any message to receive it.",
     whales: "whales cooling/early", total: "Total expected",
@@ -152,7 +152,7 @@ export const MSG: Record<Locale, Dict> = {
     withdrawTitle: "提款与流动性", withdrawNone: "目前没有风险的提款通道。", hoursLeft: "小时后触底", topup: "建议充值",
     todayTitle: "今日（截至目前）", noAi: "未配置 AI。可用：今天、昨天、警报、队列、提款。",
     aiOff: "暂时无法回答。", voiceOn: "语音回复已开启。", voiceOff: "语音回复已关闭。", voiceNA: "老板尚未配置语音。",
-    alertAutopausa: "自动暂停", alertLiquidez: "提款流动性", alertBaleia: "大户", alertQueda: "充值下滑", alertPagamentos: "支付", alertSaques: "提款",
+    alertAutopausa: "自动暂停", alertLiquidez: "提款流动性", alertBaleia: "大户", alertQueda: "充值下滑", alertPagamentos: "支付", alertSaques: "提款", alertVip: "VIP 客服时限即将到期",
     dropText: "最近 6 小时充值", below: "低于平均", openAlert: "请打开后台查看。", reportOpen: "日报已生成。",
     tplFallback: "你的日报已就绪。回复任意消息即可接收。",
     whales: "大户降温/潜力", total: "预期合计",
@@ -177,7 +177,7 @@ export const MSG: Record<Locale, Dict> = {
     withdrawTitle: "Retiros y liquidez", withdrawNone: "Ningún canal de retiro en riesgo ahora.", hoursLeft: "horas hasta el piso", topup: "recarga sugerida",
     todayTitle: "Hoy (parcial)", noAi: "La IA no está configurada. Use: hoy, ayer, alertas, cola, retiros.",
     aiOff: "No pude responder ahora.", voiceOn: "Respuesta en audio activada.", voiceOff: "Respuesta en audio desactivada.", voiceNA: "Voz no configurada por el dueño.",
-    alertAutopausa: "Autopausa", alertLiquidez: "Liquidez de retiros", alertBaleia: "Ballena", alertQueda: "Caída de depósitos", alertPagamentos: "Pagos", alertSaques: "Retiros",
+    alertAutopausa: "Autopausa", alertLiquidez: "Liquidez de retiros", alertBaleia: "Ballena", alertQueda: "Caída de depósitos", alertPagamentos: "Pagos", alertSaques: "Retiros", alertVip: "Plazo de atención VIP próximo",
     dropText: "Los depósitos de las últimas 6 h están", below: "por debajo del promedio", openAlert: "Abra el panel para ver.", reportOpen: "Informe diario disponible.",
     tplFallback: "Su informe está listo. Responda cualquier mensaje para recibirlo.",
     whales: "ballenas enfriándose/tempranas", total: "Total esperado",

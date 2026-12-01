@@ -46,7 +46,8 @@
     "profitGames": "按游戏利润",
     "moneyQueue": "资金行动队列",
     "finance": "财务",
-    "paymentExceptions": "支付异常"
+    "paymentExceptions": "支付异常",
+    "vipServiceQueue": "VIP 队列"
   },
   "login": {
     "titleA": "登录",
@@ -4015,7 +4016,8 @@
       "baleia": "大户",
       "queda_depositos": "充值下滑",
       "pagamentos": "支付",
-      "saques": "提款"
+      "saques": "提款",
+      "vip": "VIP 客服"
     }
   },
   "finance": {
@@ -4293,6 +4295,51 @@
       "deposit_pending": "待处理存款",
       "withdrawal_delayed": "延迟提款",
       "chargeback": "拒付"
+    },
+    "status": {
+      "open": "待处理",
+      "in_progress": "处理中",
+      "resolved": "已解决",
+      "dismissed": "已忽略"
+    }
+  },
+  "vipServiceQueue": {
+    "titleA": "VIP 客服",
+    "titleB": "队列",
+    "subtitle": "按站点跟进 VIP 会员的服务请求和支付待办。",
+    "priorityRule": "队列根据账户情况和等待时间排序。玩家的损失、充值、余额和收入绝不会影响优先级。本队列不会发送优惠。",
+    "slaGold": "SLA · 黄金（小时）",
+    "slaDiamond": "SLA · 钻石（小时）",
+    "slaHint": "按 VIP 等级设置客服时限。",
+    "saveSla": "保存时限",
+    "saved": "事项已更新。",
+    "slaSaved": "时限已更新。",
+    "created": "客服请求已创建。",
+    "error": "无法完成操作。",
+    "player": "VIP 会员",
+    "selectPlayer": "选择会员",
+    "request": "服务请求",
+    "requestHint": "例如：咨询提款",
+    "createTicket": "创建请求",
+    "empty": "目前没有待处理的 VIP 客服或支付事项。",
+    "playerUnknown": "会员",
+    "earlyWhale": "早期大户",
+    "waitingSince": "等待开始",
+    "due": "截止时间",
+    "overdue": "已超时",
+    "dueSoon": "15 分钟内到期",
+    "owner": "负责人",
+    "unassigned": "未分配",
+    "assign": "接手",
+    "resolve": "解决",
+    "resolution": "核查记录",
+    "resolutionPrompt": "解决前请记录核查内容：",
+    "rgNote": "负责任博彩：仅提供人工客服，不提供优惠。联系前请检查限制。",
+    "situation": {
+      "self_excluded": "已启用自我排除",
+      "responsible_gaming": "负责任博彩限制",
+      "payment_pending": "支付待处理",
+      "service_request": "客服请求"
     },
     "status": {
       "open": "待处理",

@@ -457,7 +457,7 @@ export class PocketService {
 
   private alertLine(L: Locale, kind: string, brand: string | null, n: number): string {
     const cat = ALERT_KIND_CATEGORY[kind];
-    const name = cat ? tr(L, { autopausa: "alertAutopausa", liquidez: "alertLiquidez", baleia: "alertBaleia", queda_depositos: "alertQueda", pagamentos: "alertPagamentos", saques: "alertSaques" }[cat]) : kind;
+    const name = cat ? tr(L, { autopausa: "alertAutopausa", liquidez: "alertLiquidez", baleia: "alertBaleia", queda_depositos: "alertQueda", pagamentos: "alertPagamentos", saques: "alertSaques", vip: "alertVip" }[cat]) : kind;
     return `- ${name}${brand ? ` (${brand})` : ""}${n > 1 ? ` x${n}` : ""}`;
   }
 
@@ -638,7 +638,7 @@ export class PocketService {
   private async sendAlerts(tenantId: string, l: Link, user: SessionUser, L: Locale): Promise<number> {
     const kinds = Object.entries(ALERT_KIND_CATEGORY).filter(([, c]) => l.alerts.includes(c)).map(([k]) => k);
     const wantPause = l.alerts.includes("autopausa");
-    const { lines, maxAlert, maxAudit } = await this.db.withTenant(tenantId, async (tx) => {
+    const { lines, maxAlert, maxAudit, vipKeys } = await this.db.withTenant(tenantId, async (tx) => {
       const out: string[] = [];
       let maxA = Number(l.last_alert_id), maxU = Number(l.last_audit_id);
       const a = await rows(tx, sql`
@@ -651,6 +651,27 @@ export class PocketService {
         g.n++; grp.set(`${x.kind}:${x.brand_id}`, g);
       }
       for (const g of grp.values()) out.push(this.alertLine(L, g.kind, g.brand, g.n));
+      const vipKeys: string[] = [];
+      if (l.alerts.includes("vip") && can(user, "queue.read")) {
+        const due = await rows(tx, sql`
+          select w.id, w.brand_id, b.name as brand from vip_service_work w
+          join players p on p.id = w.player_id join brands b on b.id = w.brand_id
+          where w.status in ('open','in_progress') and w.created_at + make_interval(hours => coalesce((select s.hours from vip_service_sla s where s.brand_id=w.brand_id and s.value_tier=case when p.value_tier='diamante' then 'diamante' else 'ouro' end),1)) <= now() + interval '15 minutes'
+            and (p.value_tier in ('ouro','diamante') or p.early_whale_at is not null)
+            and not exists (select 1 from pocket_sent ps where ps.link_id=${l.id} and ps.dedup_key='vip_due:'||w.id::text)
+          order by w.created_at limit 200`);
+        const grouped = new Map<string, { brand: string; n: number }>();
+        for (const x of due) {
+          if (!allowedBrand(user, x.brand_id)) continue;
+          const key = `vip_due:${x.id}`;
+          const inserted = await one(tx, sql`insert into pocket_sent (tenant_id, link_id, dedup_key) values (${tenantId}, ${l.id}, ${key}) on conflict do nothing returning id`);
+          if (!inserted) continue;
+          vipKeys.push(key);
+          const g = grouped.get(x.brand_id) ?? { brand: x.brand, n: 0 };
+          g.n++; grouped.set(x.brand_id, g);
+        }
+        for (const g of grouped.values()) out.push(`- ${tr(L, "alertVip")}${g.brand ? ` (${g.brand})` : ""}${g.n > 1 ? ` x${g.n}` : ""}`);
+      }
       const au = await rows(tx, sql`
         select a.id, c.brand_id, b.name as brand from audit_log a left join campaigns c on c.id::text = a.target_id left join brands b on b.id = c.brand_id
         where a.id > ${l.last_audit_id}::bigint and a.action = 'campaign.auto_pause' order by a.id limit 100`);
@@ -663,11 +684,12 @@ export class PocketService {
         g.n++; ag.set(x.brand_id ?? "-", g);
       }
       for (const g of ag.values()) out.push(this.alertLine(L, "auto_pausa", g.brand, g.n));
-      return { lines: out, maxAlert: maxA, maxAudit: maxU };
+      return { lines: out, maxAlert: maxA, maxAudit: maxU, vipKeys };
     });
     let ok = true;
     if (lines.length) ok = await this.deliver(tenantId, l, `${tr(L, "alertsTitle")}:\n${lines.join("\n")}`, "alert");
     if (ok) await this.db.withTenant(tenantId, (tx) => tx.execute(sql`update pocket_links set last_alert_id = ${maxAlert}, last_audit_id = ${maxAudit} where id = ${l.id}`));
+    else if (vipKeys.length) await this.db.withTenant(tenantId, (tx) => tx.execute(sql`delete from pocket_sent where link_id = ${l.id} and dedup_key = any(${arr(vipKeys)}::text[])`));
     return ok && lines.length ? 1 : 0;
   }
 }

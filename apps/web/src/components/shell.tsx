@@ -36,6 +36,7 @@ const NAV = [
   { href: "/profit-proof", icon: ShieldCheck, key: "profitProof" },
   { href: "/money-queue", icon: BadgeDollarSign, key: "moneyQueue" },
   { href: "/money/payment-exceptions", icon: ListChecks, key: "paymentExceptions" },
+  { href: "/money/vip-service-queue", icon: Star, key: "vipServiceQueue" },
   { href: "/wasted-bonus", icon: Ban, key: "wastedBonus" },
   { href: "/withdrawal-radar", icon: Droplets, key: "payoutRadar" },
   { href: "/reports", icon: FileBarChart, key: "reports" },
