@@ -11,7 +11,7 @@ test("T44: imagens aprovadas vinculadas ao canal WhatsApp, privadas por URL HMAC
   const ownerUser = ctx.a.users.find((u) => u.role === "owner")!;
   const [{ id: ownerUserId }] = await ownerQuery(ctx.a.tenantId, `select id from users where email=$1`, [ownerUser.email]);
   const cookie = await login(ctx.url, ownerUser.email, ownerUser.password);
-  const [agent] = await ownerQuery(ctx.a.tenantId, `select id from ai_agents where brand_id=$1 limit 1`, [brand.id]);
+  const [agent] = await ownerQuery(ctx.a.tenantId, `select agent_id as id from ai_agent_brands where brand_id=$1 limit 1`, [brand.id]);
   assert.ok(agent, "seed fornece agente da biblioteca");
 
   const addAsset = async (channels: string[], status = "approved", assetBrand = brand.id, tenantId = ctx.a.tenantId) => {
