@@ -152,7 +152,7 @@ describe("BM de disparo", () => {
     assert.equal((await t()).body.error.code, "template_exists");
 
     // Imagem de cabeçalho usa somente asset da mesma casa, aprovado e com canal BM; bytes seguem na fila privada do gateway.
-    const [imageAgent] = await q(`select id from ai_agents where tenant_id=$1 limit 1`, [ctx.a.tenantId]);
+    const [imageAgent] = await q(`insert into ai_agents (tenant_id) values ($1) returning id`, [ctx.a.tenantId]);
     const [imageOwner] = await q(`select id from users where email=$1`, [ctx.a.users.find((u) => u.role === "owner")!.email]);
     const imageBytes = Buffer.from("89504e470d0a1a0a01020304", "hex");
     const [bmImage] = await q(`insert into ai_media_assets (tenant_id,brand_id,agent_id,ratio,purpose,png,language,channels,status,approved_by,approved_at)
