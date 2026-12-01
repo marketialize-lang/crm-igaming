@@ -48,7 +48,9 @@
     "finance": "Finanzas",
     "paymentExceptions": "Excepciones de pago",
     "vipServiceQueue": "Cola VIP",
-    "freeMissions": "Misiones gratis"
+    "freeMissions": "Misiones gratis",
+    "support": "Soporte",
+    "updates": "Actualizaciones"
   },
   "login": {
     "titleA": "Entrar a",
@@ -527,14 +529,14 @@
     "validity": "Vigencia",
     "perpetual": "Vitalicia",
     "trialEnds": "La prueba termina el {date}",
-    "updates": "Actualizaciones hasta",
+    "updates": "Siempre gratis",
     "licenseId": "N.º de licencia",
     "modulesTitle": "Módulos",
     "active": "activo",
     "notIncluded": "no incluido",
     "buyTitleA": "Tenga el sistema",
     "buyTitleB": "para siempre",
-    "buyText": "Pague una vez y úselo para siempre, en su servidor, con su marca. Sin mensualidad.",
+    "buyText": "Licencia vitalicia sin límite de casas, con todos los módulos, soporte de por vida y futuras actualizaciones gratis.",
     "points": {
       "p1": "Código fuente e instalación en 1 comando",
       "p2": "Sus datos nunca salen de su servidor",
@@ -566,13 +568,14 @@
     },
     "updateTitle": "Versión y actualizaciones",
     "installedVersion": "Versión instalada",
-    "updateText": "Seguro por sí solo: el script hace respaldo, migra, verifica la salud y revierte solo si algo falla. Ejecútelo en el servidor donde está instalado el sistema.",
+    "updateText": "Todas las actualizaciones futuras son gratis, para siempre. El script crea una copia de seguridad, comprueba la salud y revierte solo si algo falla.",
     "cmd": {
       "update": "Actualizar (paquete .tar.gz)",
       "rollback": "Deshacer la última actualización"
     },
     "updateGuide": "Guía de actualización",
-    "updateTutorial": "Ver el tutorial"
+    "updateTutorial": "Ver el tutorial",
+    "openUpdates": "Abrir Actualizaciones"
   },
   "expired": {
     "titleA": "Su prueba",
@@ -2879,7 +2882,40 @@
       "none": "no configurado"
     },
     "save": "Guardar soporte",
-    "saved": "Guardado ✓"
+    "saved": "Guardado ✓",
+    "pageTitle": "Soporte del vendedor",
+    "pageSubtitle": "Abra y consulte solicitudes de soporte. Envíe solo datos técnicos del sistema.",
+    "newTicket": "Abrir solicitud",
+    "privacyNotice": "No incluya nombres, contactos, ID, documentos ni ningún dato de jugadores. El informe de doctor está pensado para el diagnóstico técnico.",
+    "subject": "Asunto",
+    "description": "Descripción",
+    "doctorReport": "Informe de doctor (opcional)",
+    "doctorReportHint": "Adjunte el archivo de texto generado por doctor; máximo 64 KB. Revíselo antes de enviarlo.",
+    "reportAttached": "Informe adjunto ({chars} caracteres)",
+    "removeReport": "Quitar informe",
+    "reportTooLarge": "El informe debe tener 64 KB o menos.",
+    "openTicket": "Crear solicitud",
+    "sending": "Creando…",
+    "ticketError": "No se pudo abrir la solicitud.",
+    "ticketCreated": "Solicitud {id} creada. Use un canal de abajo para enviarla al vendedor.",
+    "ticketMessage": "Solicitud CAIYUAN {id}",
+    "history": "Historial de solicitudes",
+    "noTickets": "Aún no hay solicitudes.",
+    "status": {
+      "open": "Abierta",
+      "closed": "Cerrada por usted"
+    },
+    "downloadReport": "Descargar informe para adjuntar",
+    "closeTicket": "Cerrar solicitud",
+    "channel": {
+      "whatsapp": "Enviar por WhatsApp",
+      "telegram": "Abrir Telegram",
+      "email": "Enviar por correo"
+    },
+    "responseDaysLabel": "Plazo de primera respuesta (días hábiles)",
+    "responseDaysHint": "Déjelo vacío si aún no está definido.",
+    "responseTime": "Plazo de primera respuesta: hasta {days} días hábiles.",
+    "responseTimeUnset": "El vendedor le confirmará el plazo de primera respuesta."
   },
   "ai": {
     "workflows": {
@@ -3343,6 +3379,82 @@
       "stOff": "apagado",
       "never": "nunca"
     }
+  },
+  "gamification": {
+    "title": "Gamificación",
+    "subtitle": "Desafíos, niveles, monedas, tienda, torneos y ruleta con presupuesto, grupo de control y medición del lucro.",
+    "new": "Nueva mecánica",
+    "mechanics": "Mecánicas",
+    "participants": "Participantes elegibles",
+    "controlParticipants": "En control",
+    "spent": "Presupuesto utilizado",
+    "rgNote": "La autoexclusión, el riesgo de daño, las pausas de juego responsable y los límites activos excluyen toda participación y eliminan la cuenta de las clasificaciones. Los puntos y premios nunca dependen de pérdidas.",
+    "existingMissions": "Ver misiones existentes de T34",
+    "kind": {
+      "challenge": "Desafíos",
+      "levels": "Niveles y puntos",
+      "coins": "Moneda de la casa",
+      "shop": "Tienda",
+      "tournament": "Torneo y clasificación",
+      "roulette": "Ruleta"
+    },
+    "titleField": "Nombre",
+    "startsAt": "Inicio",
+    "endsAt": "Fin",
+    "totalBudget": "Presupuesto total",
+    "playerBudget": "Límite por jugador",
+    "controlPct": "Grupo de control (%)",
+    "config": "Configuración JSON de la mecánica",
+    "active": "Activar ahora",
+    "depositOptIn": "Permitir deposita y gana (opcional)",
+    "depositWarning": "Desactivado por defecto. No hace falta depositar para jugar y el depósito no garantiza un premio. Revisa las reglas de la casa y el juego responsable antes de activarlo.",
+    "save": "Guardar",
+    "error": "No se pudo guardar. Revisa los campos y la configuración JSON.",
+    "empty": "No hay mecánicas configuradas para esta casa.",
+    "pause": "Pausar",
+    "resume": "Activar",
+    "progress": "Objetivo:",
+    "target": "meta",
+    "treated": "Grupo tratado",
+    "control": "Grupo de control",
+    "suppressed": "Excluidos",
+    "budget": "Gastado / total",
+    "profitTitle": "Resultado en la Prueba de lucro",
+    "proof": {
+      "mechanic": "Mecánica",
+      "arms": "Tratado / control",
+      "incremental": "Lucro incremental",
+      "cost": "Costo",
+      "net": "Neto después del costo",
+      "empty": "Aún no hay datos para comparar con la Prueba de lucro."
+    },
+    "locale": {
+      "pt-BR": "Portugués",
+      "en": "Inglés",
+      "zh-CN": "Chino",
+      "es": "Español"
+    },
+    "historyTitle": "Historial auditable de puntos y monedas",
+    "history": "Movimientos",
+    "date": "Fecha",
+    "player": "Jugador",
+    "unit": "Unidad",
+    "amount": "Valor",
+    "reason": {
+      "challenge": "desafío",
+      "coins": "moneda de la casa",
+      "level": "nivel y puntos",
+      "tournament": "torneo",
+      "roulette": "ruleta",
+      "purchase": "canje en tienda",
+      "gift": "regalo",
+      "expiry": "caducidad",
+      "adjustment": "ajuste"
+    },
+    "expires": "Caduca",
+    "costCoverageWarning": "Hay canjes sin costo base registrado; el neto puede estar incompleto.",
+    "settle": "Cerrar torneo y acreditar premios",
+    "emptyHistory": "No se encontraron movimientos."
   },
   "freeMissions": {
     "title": "Misiones gratis",
@@ -4376,6 +4488,21 @@
       "delimiter": "Separador CSV",
       "tab": "Tabulación",
       "tolerance": "Tolerancia de fecha (minutos)",
+      "webhookSecret": "Secreto del webhook",
+      "webhookSecretPlaceholder": "Déjelo vacío para conservar el secreto guardado",
+      "apiSecret": "Secreto de autenticación de la API",
+      "apiSecretPlaceholder": "Déjelo vacío para conservar el secreto guardado",
+      "apiAuthHeader": "Encabezado de autenticación",
+      "pollUrl": "URL pública HTTPS de la API",
+      "pollInterval": "Intervalo de consulta (segundos)",
+      "adapterConfig": "Configuración del adaptador (JSON)",
+      "adapterConfigInvalid": "La configuración del adaptador debe ser un objeto JSON válido.",
+      "integrationHelp": "La consulta automática usa la URL HTTPS y el intervalo configurados. Secreto del webhook: {secret}; secreto de la API: {apiSecret}.",
+      "secretConfigured": "configurado",
+      "secretMissing": "no configurado",
+      "webhookEndpoint": "Registre este endpoint de webhook en el proveedor:",
+      "webhookSecretOnce": "Copie ahora el secreto; no volverá a mostrarse.",
+      "apiSecretOnce": "Copie ahora el secreto de la API; no volverá a mostrarse.",
       "saveMapping": "Guardar mapeo",
       "providerImport": "Importar y conciliar archivo",
       "csvPlaceholder": "Pegue aquí el CSV; el archivo se procesa en el servidor de su instalación.",
@@ -4607,5 +4734,18 @@
       "chargeback": "Contracargo",
       "unknown": "Pago pendiente"
     }
+  },
+  "updates": {
+    "title": "Actualizaciones",
+    "subtitle": "Actualice el sistema con el script seguro de actualización.",
+    "promise": "Todas las actualizaciones futuras son gratis, para siempre.",
+    "version": "Versión instalada",
+    "news": "Novedades de esta versión",
+    "run": "Copiar comando de actualización",
+    "command": "./infra/update.sh --git",
+    "runHint": "Ejecute este comando en la terminal del servidor. El script crea una copia de seguridad, aplica las migraciones, verifica la salud y restaura la versión anterior si algo falla.",
+    "guide": "Abrir guía de actualización",
+    "tutorial": "Ver tutorial",
+    "rollback": "Para deshacer una actualización, ejecute ./infra/update.sh --rollback."
   }
 }

@@ -64,13 +64,37 @@ function ProviderRecon({ accountId }: { accountId: string }) {
   const [columns, setColumns] = useState({ transactionId: "transaction_id", date: "date", amount: "amount", currency: "currency", fee: "fee", status: "status" });
   const [delimiter, setDelimiter] = useState(",");
   const [toleranceMinutes, setToleranceMinutes] = useState(1440);
+  const [webhookSecret, setWebhookSecret] = useState("");
+  const [apiSecret, setApiSecret] = useState("");
+  const [apiAuthHeader, setApiAuthHeader] = useState("Authorization");
+  const [pollUrl, setPollUrl] = useState("");
+  const [pollIntervalSeconds, setPollIntervalSeconds] = useState("");
+  const [adapterConfig, setAdapterConfig] = useState("{}");
+  const [webhookDetails, setWebhookDetails] = useState<{ path?: string; secret?: string; apiSecret?: string } | null>(null);
   const [csv, setCsv] = useState("");
   const [status, setStatus] = useState("open");
   const [msg, setMsg] = useState("");
   const maps = useQuery({ queryKey: ["fin-provider-mappings", accountId], queryFn: () => fin.providerMappings(accountId), enabled: !!accountId });
   const items = useQuery({ queryKey: ["fin-provider-recon", accountId, status], queryFn: () => fin.providerReconItems(accountId, status), enabled: !!accountId });
   const run = (p: Promise<unknown>, ok?: (r: never) => string) => { setMsg(""); p.then((r) => { if (ok) setMsg((ok as (x: unknown) => string)(r)); refresh(); }).catch((e) => setMsg(err(e))); };
-  const save = () => run(fin.saveProviderMapping({ accountId, provider, paymentMethod, columns, delimiter, toleranceMinutes }), () => t("mappingSaved"));
+  const save = () => {
+    let parsedAdapterConfig: Record<string, unknown>;
+    try {
+      const parsed: unknown = JSON.parse(adapterConfig);
+      if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) throw new Error("object required");
+      parsedAdapterConfig = parsed as Record<string, unknown>;
+    } catch {
+      setMsg(t("adapterConfigInvalid"));
+      return;
+    }
+    setWebhookDetails(null);
+    run(fin.saveProviderMapping({ accountId, provider, paymentMethod, columns, delimiter, toleranceMinutes, webhookSecret: webhookSecret || undefined, apiSecret: apiSecret || undefined, apiAuthHeader, pollUrl: pollUrl || undefined, pollIntervalSeconds: pollIntervalSeconds ? Number(pollIntervalSeconds) : undefined, adapterConfig: parsedAdapterConfig }), (r) => {
+      const saved = r as { webhookSecret?: string; apiSecret?: string; webhookPath: string };
+      setWebhookSecret(""); setApiSecret("");
+      setWebhookDetails(saved);
+      return t("mappingSaved");
+    });
+  };
   const importFile = () => run(fin.importProvider({ accountId, provider, csv }).then((r) => { setCsv(""); return r; }), (raw) => {
     const r = raw as { imported: number; rejected: number; issues: number };
     return t("providerImported", r);
@@ -83,6 +107,7 @@ function ProviderRecon({ accountId }: { accountId: string }) {
     const m = maps.data?.find((x) => x.id === id);
     if (!m) return;
     setProvider(m.provider); setPaymentMethod(m.paymentMethod); setColumns(m.columns as typeof columns); setDelimiter(m.delimiter); setToleranceMinutes(m.toleranceMinutes);
+    setWebhookSecret(""); setApiSecret(""); setApiAuthHeader(m.apiAuthHeader || "Authorization"); setPollUrl(m.pollUrl ?? ""); setPollIntervalSeconds(m.pollIntervalSeconds ? String(m.pollIntervalSeconds) : ""); setAdapterConfig(JSON.stringify(m.adapterConfig ?? {}, null, 2)); setWebhookDetails(null);
   };
   const fields = ["transactionId", "date", "amount", "currency", "fee", "status"] as const;
   return (
@@ -97,8 +122,16 @@ function ProviderRecon({ accountId }: { accountId: string }) {
           {fields.map((key) => <Field key={key} label={t(`column.${key}`)}><input className="input" value={columns[key]} onChange={(e) => setColumns({ ...columns, [key]: e.target.value })} /></Field>)}
           <Field label={t("delimiter")}><select className="input" value={delimiter} onChange={(e) => setDelimiter(e.target.value)}><option value=",">,</option><option value=";">;</option><option value="\t">{t("tab")}</option></select></Field>
           <Field label={t("tolerance")}><input className="input" type="number" min={0} max={10080} value={toleranceMinutes} onChange={(e) => setToleranceMinutes(Number(e.target.value))} /></Field>
+          <Field label={t("webhookSecret")}><input className="input" type="password" autoComplete="new-password" value={webhookSecret} onChange={(e) => setWebhookSecret(e.target.value)} placeholder={t("webhookSecretPlaceholder")} /></Field>
+          <Field label={t("apiSecret")}><input className="input" type="password" autoComplete="new-password" value={apiSecret} onChange={(e) => setApiSecret(e.target.value)} placeholder={t("apiSecretPlaceholder")} /></Field>
+          <Field label={t("apiAuthHeader")}><input className="input" value={apiAuthHeader} maxLength={100} onChange={(e) => setApiAuthHeader(e.target.value)} placeholder="Authorization" /></Field>
+          <Field label={t("pollUrl")}><input className="input" type="url" value={pollUrl} onChange={(e) => setPollUrl(e.target.value)} placeholder="https://api.example.com/settlements" /></Field>
+          <Field label={t("pollInterval")}><input className="input" type="number" min={60} max={86400} value={pollIntervalSeconds} onChange={(e) => setPollIntervalSeconds(e.target.value)} placeholder="300" /></Field>
+          <Field label={t("adapterConfig")}><textarea className="input h-24 font-mono text-xs" value={adapterConfig} onChange={(e) => setAdapterConfig(e.target.value)} /></Field>
         </div>
+        <p className="text-xs text-muted">{t("integrationHelp", { secret: maps.data?.find((m) => m.provider === provider)?.hasWebhookSecret ? t("secretConfigured") : t("secretMissing"), apiSecret: maps.data?.find((m) => m.provider === provider)?.hasApiSecret ? t("secretConfigured") : t("secretMissing") })}</p>
         <button className="btn-ghost" disabled={!accountId || !provider.trim()} onClick={save}>{t("saveMapping")}</button>
+        {webhookDetails?.path && <div className="rounded border border-line/50 p-3 text-xs"><p>{t("webhookEndpoint")}</p><code className="break-all">{webhookDetails.path}</code>{webhookDetails.secret && <><p className="mt-2">{t("webhookSecretOnce")}</p><code className="break-all">{webhookDetails.secret}</code></>}{webhookDetails.apiSecret && <><p className="mt-2">{t("apiSecretOnce")}</p><code className="break-all">{webhookDetails.apiSecret}</code></>}</div>}
         <div className="space-y-2 border-t border-line/40 pt-3"><h4 className="font-display">{t("providerImport")}</h4>
           <input type="file" accept=".csv,text/csv,text/plain" className="text-sm" onChange={(e) => e.target.files?.[0]?.text().then(setCsv)} />
           <textarea className="input h-24 font-mono text-xs" placeholder={t("csvPlaceholder")} value={csv} onChange={(e) => setCsv(e.target.value)} />

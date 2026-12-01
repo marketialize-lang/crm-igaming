@@ -10,6 +10,7 @@ import {
 import { FinanceReportsService } from "./finance-reports.service.js";
 import { FinanceAutoService } from "./finance-auto.service.js";
 import { FinanceReconService, importSchema, matchSchema, providerImportSchema, providerMappingSchema, resolveProviderReconSchema } from "./finance-recon.service.js";
+import { Public } from "../auth/permissions.js";
 
 const str = (v: unknown) => (typeof v === "string" && v ? v : undefined);
 const num = (v: unknown) => (typeof v === "string" && v !== "" ? Number(v) : undefined);
@@ -92,5 +93,14 @@ export class FinanceController {
   @Post("recon/auto") @HttpCode(200) @RequirePermission("finance.manage") autoMatch(@Req() r: AuthedRequest, @Body() b: unknown) {
     const p = parseBody(z.object({ accountId: z.string().uuid(), minScore: z.number().min(60).max(100).default(85) }), b);
     return this.recon.autoMatch(r.user, p.accountId, p.minScore, r.ip);
+  }
+}
+
+@Controller("public/finance/recon/providers")
+export class FinanceProviderWebhookController {
+  constructor(private readonly recon: FinanceReconService) {}
+  @Public() @HttpCode(200) @Post(":webhookId")
+  webhook(@Req() r: AuthedRequest & { rawBody?: Buffer; headers: Record<string, string | string[] | undefined> }, @Param("webhookId") id: string) {
+    return this.recon.webhook(id, r.rawBody, typeof r.headers["x-signature"] === "string" ? r.headers["x-signature"] : undefined);
   }
 }

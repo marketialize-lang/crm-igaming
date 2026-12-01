@@ -91,12 +91,25 @@ export interface SupportInfo {
   whatsappUrl: string | null;
   telegramUrl: string | null;
   emailUrl: string | null;
+  firstResponseBusinessDays: number | null;
   source: "env" | "panel" | "mixed" | "none";
   canEdit: boolean;
 }
+export interface SupportTicket {
+  id: string;
+  subject: string;
+  description: string;
+  doctorReport: string;
+  status: "open" | "closed";
+  createdAt: string;
+  updatedAt: string;
+}
 export const supportApi = {
   get: () => req<SupportInfo>("GET", "/support"),
-  put: (b: { whatsapp: string; telegram: string; email: string }) => req<SupportInfo>("PUT", "/support", b),
+  put: (b: { whatsapp: string; telegram: string; email: string; firstResponseBusinessDays: number | null }) => req<SupportInfo>("PUT", "/support", b),
+  tickets: () => req<{ tickets: SupportTicket[] }>("GET", "/support/tickets"),
+  createTicket: (b: { subject: string; description: string; doctorReport: string }) => req<SupportTicket>("POST", "/support/tickets", b),
+  closeTicket: (id: string) => req<SupportTicket>("PATCH", `/support/tickets/${id}/close`),
 };
 
 export type AnalysisKind = "owner_analysis" | "partner_analysis" | "setup_assistance";

@@ -29,7 +29,7 @@
 另外：**多站点一键复制**（新站几分钟上线）、**所有站点汇总一屏**、**中文行业术语**（首充、二充、复充、流水）、**万为单位、红涨绿跌**、**客服看不到完整手机号、导出有水印和权限**——会员库是你的，谁也带不走。
 
 #### 和你见过的系统不一样
-- **永久是你的。** 一次买断，源码交付。没有月费，没有年年涨价，不依赖供应商。
+- **终身许可证。** US$2,997，可通过 Pix 或 USDT 付款。包含全部站点和模块、终身支持及未来免费更新。由客户技术人员安装。
 - **数据在你的服务器。** 会员数据从不经过我们。
 - **24小时接通。** 你的技术在后台生成API密钥，按我们的文档推送事件，当天就能看到会员在看板上动起来。
 
@@ -67,7 +67,7 @@
 Plus: **clone a brand in minutes**, **all brands on one screen**, **native Chinese industry terms**, **masked phone numbers for staff and watermarked, permission-only exports** — your player base stays yours.
 
 #### Not like the systems you've seen
-- **Yours forever.** One-time license, full source code. No monthly fee, no yearly renegotiation, no vendor lock-in.
+- **Yours forever.** US$2,997 lifetime license, all brands and modules included, with lifetime support and free future updates. Your technician installs it.
 - **Your data, your server.** Player data never touches us.
 - **Connected in 24 hours.** Your developer generates an API key in the panel, sends events following our docs, and players start moving on the board the same day.
 
@@ -105,9 +105,9 @@ Plus: **clone a brand in minutes**, **all brands on one screen**, **native Chine
 E mais: **clonar casa em minutos**, **todas as casas numa tela**, **termos do setor em chinês**, **celular mascarado para a equipe e exportação com permissão e marca d'água** — a base é sua, ninguém leva.
 
 #### Diferente dos sistemas que você já viu
-- **Seu para sempre.** Licença única, código-fonte completo. Sem mensalidade, sem renegociação anual, sem depender do fornecedor.
+- **Seu para sempre.** Licença vitalícia de US$ 2.997, com todos os módulos e casas, suporte vitalício e atualizações futuras grátis. Seu técnico faz a instalação.
 - **Dados no seu servidor.** Os dados dos jogadores nunca passam por nós.
-- **Conectado em 24 horas.** Seu programador gera a chave de API no painel, envia os eventos seguindo a documentação, e os jogadores começam a se mover no quadro no mesmo dia.
+- **Instalado pelo seu técnico.** A documentação orienta a integração; o suporte vitalício ajuda por mensagem em dúvidas de instalação e conexão.
 
 #### O que você vê na demo
 - Um cadastro novo aparece no quadro e "voa" para Pegando fogo depois do 1º depósito — ao vivo;

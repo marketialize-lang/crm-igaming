@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#080808">
 <title>CAIYUAN 财源 · Player CRM that shows real profit</title>
-<meta name="description" content="Player CRM for betting houses and casinos: players, messaging, team, finance and real profit in one panel, on your computer and your phone. Lifetime license on your server, no monthly fee.">
+<meta name="description" content="Player CRM for betting operators and casinos: players, campaigns, teams, finance and real profit in one panel. Lifetime license, lifetime support and free future updates.">
 <link rel="icon" href="../favicon.png">
 <link rel="alternate" hreflang="pt-BR" href="../"><link rel="alternate" hreflang="en" href="../en/"><link rel="alternate" hreflang="zh-CN" href="../zh/"><link rel="alternate" hreflang="es" href="../es/">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -185,7 +185,7 @@ background:transparent;box-shadow:none;color:#cbd5e1;font:600 13px/1 var(--upw-f
     <div class="upw-gl-copy">
       <p class="upw-gl-eyebrow upw-gl-rv"><span class="upw-gl-live" aria-hidden="true"></span>Player CRM · 财源</p>
       <h1 class="upw-gl-title">Your whole house <span class="upw-gl-hl">in one panel<svg class="upw-gl-swoosh" viewBox="0 0 200 24" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient class="upw-gl-grad"><stop offset="0"/><stop offset="1"/></linearGradient></defs><path d="M3 21C55 4 140 1 197 13" pathLength="1"/></svg></span> .</h1>
-      <p class="upw-gl-sub upw-gl-rv" style="--upw-d:.55s">One spreadsheet for expenses, another for affiliates, another for payroll, deposits in one panel and messages in another. At month-end someone pulls it all together and hopes the numbers match. CAIYUAN brings players, messaging, team, finance and the <strong>real profit of each player</strong> together in one place you open on your computer and your phone. A CRM you buy once and install on your own server, with no monthly fee.</p>
+      <p class="upw-gl-sub upw-gl-rv" style="--upw-d:.55s">One spreadsheet for expenses, another for affiliates, another for payroll, deposits in one panel and messages in another. At month-end someone pulls it all together and hopes the numbers match. CAIYUAN brings players, messaging, team, finance and the <strong>real profit of each player</strong> num lugar só, que você abre no computador e no celular. Um CRM com licença vitalícia, instalado no seu servidor pelo técnico que você escolher.</p>
       <div class="upw-gl-ctas upw-gl-rv" style="--upw-d:.7s">
         <a class="upw-gl-btn" href="#contato">Show me on my operation<span class="upw-gl-arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
         <a class="upw-gl-ghost" href="#motores"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M10 8.5l5 3.5-5 3.5z" fill="currentColor"/></svg>See how it works</a>
@@ -750,7 +750,7 @@ document.addEventListener('visibilitychange', function () { if (document.hidden)
   const player = document.getElementById('vsl-frame');
   const language = {"pt-BR":'pt',en:'en','zh-CN':'zh',es:'es'}[document.documentElement.lang] || 'pt';
   const base = (language === 'pt' ? '' : '../') + 'vsl/' + language + '/';
-  const DURS = {"pt": [64.69, 60.458, 105.009, 66.525], "en": [80.61, 75.2, 134.46, 82.34], "zh": [68.24, 66.17, 118.85, 68.82], "es": [79.904, 81.928, 137.021, 83.511]};
+  const DURS = {"pt": [64.69, 60.458, 105.009, 70.915], "en": [80.61, 75.2, 134.46, 88.24], "zh": [68.24, 66.17, 118.85, 73.42], "es": [79.904, 81.928, 137.021, 88.162]};
   const durations = DURS[language];
   const offsets = [0];
   durations.forEach((duration) => offsets.push(offsets[offsets.length - 1] + duration));
@@ -2637,11 +2637,11 @@ document.addEventListener('visibilitychange', function () { if (document.hidden)
   </header>
   <div class="cc-track">
     <article class="cc-step"><span class="n">01</span><h3>2-day trial</h3><p>You get a live panel with sample data in your currency and your country. No real message goes out during the trial.</p><ul><li>Live kanban</li><li>Flows</li><li>Real profit</li></ul><span class="t">Today</span></article>
-    <article class="cc-step"><span class="n">02</span><h3>Install on your server</h3><p>A simple server and a free Cloudflare account. Your own IT person installs it by following the video for the system you use, in about 30 minutes, without opening any port on the server.</p><pre><b>$</b> curl -fsSL https://get.docker.com | sh
+    <article class="cc-step"><span class="n">02</span><h3>Install on your server</h3><p>A simple server and a free Cloudflare account. Your IT technician installs it by following the video for your system, in about 30 minutes, without opening any server ports.</p><pre><b>$</b> curl -fsSL https://get.docker.com | sh
 <b>$</b> ./infra/install.sh --tunnel YOUR_TOKEN --host crm.yourhouse.com ✓ panel live with HTTPS</pre><span class="t">Day 1 · 30 minutes</span></article>
     <article class="cc-step"><span class="n">03</span><h3>Connect the house's events</h3><p>The house platform sends sign-ups, deposits, withdrawals and bets to CAIYUAN. The event contract and the website SDK come ready, with examples, for the platform's developer.</p><ul><li>Sign-up</li><li>Deposit</li><li>Withdrawal</li><li>Bet</li><li>Channel balance</li></ul><span class="t">Day 1 to 3</span></article>
     <article class="cc-step"><span class="n">04</span><h3>30-day diagnosis</h3><p>With the house's history, CAIYUAN shows where the money is leaking: wasted bonus, games that bill and don't profit, traffic sources that lose money.</p><ul><li>Report in PT, EN and 中文</li><li>No personal data</li></ul><span class="t">First week</span></article>
-    <article class="cc-step"><span class="n">05</span><h3>Turn on the engines</h3><p>Réguas com grupo de controle, fila de dinheiro e chefe no bolso. Cada função tem vídeo tutorial nos 4 idiomas, e o suporte pelo WhatsApp e pelo Telegram é vitalício.</p><ul><li>51 tutorials</li><li>PT · EN · 中文 · ES</li><li>Lifetime support</li></ul><span class="t">From then on</span></article>
+    <article class="cc-step"><span class="n">05</span><h3>Turn on the engines</h3><p>Journeys with control groups, the money queue and the owner’s mobile assistant. Every feature has a video tutorial in all four languages, and lifetime support is available through the Support screen and seller-configured channels.</p><ul><li>51 tutorials</li><li>PT · EN · 中文 · ES</li><li>Suporte vitalício</li></ul><span class="t">From then on</span></article>
   </div>
  </div>
 </section>
@@ -2717,21 +2717,21 @@ document.addEventListener('visibilitychange', function () { if (document.hidden)
 <section class="cp" id="comparar" aria-labelledby="cp-t">
  <div class="cp-in">
   <p class="cp-idx">15 / Buy or rent</p>
-  <h2 id="cp-t">A subscription bills you every month. And your history <em>lives with them</em>.</h2>
-  <p class="cp-lead">There are good CRMs built for betting houses. The best-known ones charge a monthly fee that follows the size of your active player base, and they keep the data in the vendor's cloud. The more your house grows, the more you pay to keep seeing your own players.</p>
+  <h2 id="cp-t">Compare controle, <em>data and support</em> antes de escolher.</h2>
+  <p class="cp-lead">Existem várias soluções de CRM para casas de apostas. Compare a forma de hospedagem, o controle dos dados, as funções e o suporte oferecido antes de escolher.</p>
   <table class="cp-tb">
-   <thead><tr><th scope="col"><span class="sr">Criterion</span></th><th scope="col">Subscription betting CRM</th><th scope="col" class="us">CAIYUAN</th></tr></thead>
+   <thead><tr><th scope="col"><span class="sr">Criterion</span></th><th scope="col">Other solutions</th><th scope="col" class="us">CAIYUAN</th></tr></thead>
    <tbody>
-    <tr><th scope="row">How you pay</th><td><span class="cp-m">Subscription</span>A monthly fee for as long as you use it. Smartico and Xtremepush charge by active players; Optimove, by data volume and modules.</td><td class="us"><span class="cp-m">CAIYUAN</span>One purchase. Lifetime license.</td></tr>
-    <tr><th scope="row">Entry price</th><td><span class="cp-m">Subscription</span>Optimove from US$ 4,000 per month at the price listed on G2 and Capterra, which comes to US$ 48,000 per year.<small>Fast Track does not publish prices; RaftLabs estimates US$ 3,000 to 8,000 per month for houses with fewer than 50,000 active players.</small></td><td class="us"><span class="cp-m">CAIYUAN</span>US$ 2,997, just once, for as many houses as you want.</td></tr>
-    <tr><th scope="row">Where the data lives</th><td><span class="cp-m">Subscription</span>In the vendor's cloud. Optimove states that its applications and data reside in AWS, Google Cloud and Microsoft Azure datacenters.</td><td class="us"><span class="cp-m">CAIYUAN</span>On your server, in your database.</td></tr>
-    <tr><th scope="row">If you stop paying</th><td><span class="cp-m">Subscription</span>Access depends on the subscription. Smartico itself advises operators to confirm which player data they keep when choosing a vendor.</td><td class="us"><span class="cp-m">CAIYUAN</span>There is nothing to stop paying. The code is yours.</td></tr>
-    <tr><th scope="row">Real profit per player</th><td><span class="cp-m">Subscription</span>Check in the contract whether the panel deducts royalty per provider, tax per country and fee per payment method.</td><td class="us"><span class="cp-m">CAIYUAN</span>Per player, per country, per game and per traffic source.</td></tr>
-    <tr><th scope="row">Over 3 years</th><td><span class="cp-m">Subscription</span>Optimove at the listed entry price, for 1 house: US$ 144,000.</td><td class="us"><span class="cp-m">CAIYUAN</span>US$ 2,997, for as many houses as you want. Nothing more.</td></tr>
+    <tr><th scope="row">License</th><td><span class="cp-m">Other solutions</span>Check commercial terms directly with each provider.</td><td class="us"><span class="cp-m">CAIYUAN</span>Licença vitalícia, sem limite de casas.</td></tr>
+    <tr><th scope="row">Investment</th><td><span class="cp-m">Other solutions</span>Terms and scope vary by provider.</td><td class="us"><span class="cp-m">CAIYUAN</span>US$2,997, one-time payment by Pix or USDT.</td></tr>
+    <tr><th scope="row">Where the data lives</th><td><span class="cp-m">Other solutions</span>Check each provider’s hosting and data-control options.</td><td class="us"><span class="cp-m">CAIYUAN</span>On your server, in your database.</td></tr>
+    <tr><th scope="row">Code access</th><td><span class="cp-m">Other solutions</span>Check each provider’s code access terms.</td><td class="us"><span class="cp-m">CAIYUAN</span>The source code is included with the license.</td></tr>
+    <tr><th scope="row">Real profit per player</th><td><span class="cp-m">Other solutions</span>Check scope and metrics directly with each provider.</td><td class="us"><span class="cp-m">CAIYUAN</span>Per player, per country, per game and per traffic source.</td></tr>
+    <tr><th scope="row">Updates</th><td><span class="cp-m">Other solutions</span>Consulte as condições de cada fornecedor.</td><td class="us"><span class="cp-m">CAIYUAN</span>Free forever.</td></tr>
    </tbody>
   </table>
-  <p class="cp-punch">A subscription is rent. You pay every month for a building that will never be yours.</p>
-  <p class="cp-src">Research on public pages done on 12/1/2026. Subscription prices vary by contract; the figure cited is the listed entry price. Sources: <a href="https://www.capterra.com/p/131771/Optimove/" target="_blank" rel="noopener">Optimove on Capterra</a>, <a href="https://www.g2.com/products/optimove/reviews" target="_blank" rel="noopener">Optimove on G2</a>, <a href="https://academy.optimove.com/hc/en-us/articles/8662764625309-Optimove-GDPR-CCPA-Compliance" target="_blank" rel="noopener">Optimove: where the data lives</a>, <a href="https://www.smartico.ai/blog-post/crm-services-for-igaming" target="_blank" rel="noopener">Smartico: pricing by active players</a>, <a href="https://www.smartico.ai/blog-post/best-white-label-casino-solution-providers" target="_blank" rel="noopener">Smartico: confirm which data you keep</a>, <a href="https://www.raftlabs.com/blog/top-igaming-crm-platforms" target="_blank" rel="noopener">RaftLabs: Fast Track estimate</a>, <a href="https://www.itqlick.com/optimove/pricing" target="_blank" rel="noopener">ITQlick: how Optimove charges</a>.</p>
+  <p class="cp-punch">Compare scope, control and support to choose the right CRM.</p>
+  <p class="cp-src">Compare features, commercial terms, hosting and support policies directly with each provider.</p>
  </div>
 </section>
 <section class="ls" id="licenca" aria-labelledby="ls-t">
@@ -2739,29 +2739,29 @@ document.addEventListener('visibilitychange', function () { if (document.hidden)
   <header class="ls-head">
     <p class="ls-idx">16 / License and security</p>
     <h2 id="ls-t" data-anot-box>The system is yours. <span data-anot="marca-texto">The data</span> too.</h2>
-    <p class="ls-lead">You get the source code and install it on your server. There is no monthly fee. Player data stays in your database, and I have no access to it.</p>
+    <p class="ls-lead">One purchase: a lifetime license with unlimited brands, lifetime support and free future updates. Your chosen technician installs it on your server. Your data stays in your database.</p>
   </header>
   <div class="ls-grid">
     <div class="ls-card">
       <div class="ls-brand"><b>CAIYUAN <span>财源</span></b>Lifetime license</div>
       <h3>Source code, forever.</h3>
-      <p>One purchase. Runs for as long as you want.</p>
+      <p>One-time payment. License with no expiration date.</p>
       <div class="ls-price one">
-        <div><span>Lifetime license · unlimited houses</span><b>US$ 2,997</b></div>
+        <div><span>Lifetime license · unlimited brands</span><b>US$2,997</b></div>
       </div>
-      <p class="ls-pnote">One-time payment, by Pix or USDT. No monthly fee, no renewal and no charge per house or per player.</p>
+      <p class="ls-pnote">One-time payment by Pix or USDT. Every module is included.</p>
       <ul class="ls-li">
-        <li>Full source code, to use and modify as you wish, in as many houses as you want</li>
-        <li>Installation videos for Ubuntu, Debian, Rocky, Windows and aaPanel (宝塔面板), so your IT person installs it on your server, with your domain</li>
+        <li>License with no expiration date and unlimited brands, including every module</li>
+        <li>Your technician installs it on your server and domain</li>
         <li>Every feature on this page, no module charged separately</li>
         <li>8 AI agents and 100 million bonus tokens</li>
-        <li>Free future updates, forever, with backup and automatic rollback if something fails</li>
+        <li>All future updates are free, forever, with backup and automatic rollback if anything fails</li>
         <li>Panel, reports and 51 tutorials in PT, EN, 中文 and ES</li>
-        <li>Lifetime support with me on WhatsApp and Telegram</li>
+        <li>Lifetime product support through the channels configured by the seller</li>
         <li>2-day trial before buying</li>
       </ul>
-      <p class="ls-gar"><b>Lifetime support and free updates.</b> For as long as you use CAIYUAN, I answer usage questions, fix system bugs and help your IT person by message. Every new update arrives at no cost, as the market changes.</p>
-      <div class="ls-cta"><a data-contato="whatsapp" href="#contato">I want to try it for 2 days <i aria-hidden="true">→</i></a><small>I reply personally.</small></div>
+      <p class="ls-gar"><b>Não há garantia de devolução.</b> Antes de comprar, você pode testar por 2 dias com dados de exemplo.</p>
+      <div class="ls-cta"><a data-contato="whatsapp" href="#contato">Try it for 2 days <i aria-hidden="true">→</i></a><small>Lifetime support through configured channels.</small></div>
     </div>
     <ul class="ls-sec">
       <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M7 7.5h.01M7 16.5h.01"/></svg></span><b>Data on your server</b><span>Players, deposits and conversations stay in your database. You decide who accesses them and how long you keep them.</span></li>
@@ -2808,20 +2808,19 @@ document.addEventListener('visibilitychange', function () { if (document.hidden)
 </style>
 <section class="fq" id="faq" aria-labelledby="fq-t">
  <div class="fq-in">
-  <div class="fq-side"><p class="fq-idx">17 / Questions</p><h2 id="fq-t">Before you <em>ask</em>.</h2><p>If your question isn't here, message me on WhatsApp or Telegram and I'll answer personally.</p></div>
+  <div class="fq-side"><p class="fq-idx">17 / Questions</p><h2 id="fq-t">Before you <em>ask</em>.</h2><p>If your question is not answered here, open a support request or use the channels configured by the seller.</p></div>
   <div class="fq-list">
-   <div class="fq-it"><button class="fq-q" type="button" aria-expanded="false">How much does it cost?<i aria-hidden="true"></i></button><div class="fq-a"><div><p>US$ 2,997, as a one-time payment by Pix or USDT, for as many houses as you want. It includes the full source code, the installation videos, the 8 agents with 100 million bonus tokens, free future updates and lifetime support. After that, there is no charge of any kind. The system is yours.</p></div></div></div>
-   <div class="fq-it"><button class="fq-q" type="button" aria-expanded="false">How do I pay?<i aria-hidden="true"></i></button><div class="fq-a"><div><p>By Pix or USDT, as a one-time payment. You receive the source code and the license right after confirmation.</p></div></div></div>
-   <div class="fq-it"><button class="fq-q" type="button" aria-expanded="false">Why buy instead of subscribing to a betting CRM?<i aria-hidden="true"></i></button><div class="fq-a"><div><p>Because a subscription never ends and grows with your player base. Optimove's listed entry price is US$ 4,000 per month, US$ 48,000 per year, and the data lives in the vendor's cloud. The CAIYUAN license costs US$ 2,997, just once, for as many houses as you want, and the data stays on your server. A single month of that subscription already costs more than the whole license.</p></div></div></div>
-   <div class="fq-it"><button class="fq-q" type="button" aria-expanded="false">How does support work?<i aria-hidden="true"></i></button><div class="fq-a"><div><p>Before buying, you test it for 2 days with sample data in your currency and country. After buying, support is for life: I answer usage questions, fix system bugs and help your IT person by message, on WhatsApp and Telegram. Future updates arrive at no cost. Custom development and running the house are not part of support.</p></div></div></div>
-   <div class="fq-it"><button class="fq-q" type="button" aria-expanded="false">Do I need a developer?<i aria-hidden="true"></i></button><div class="fq-a"><div><p>For daily use, no: everything is done on the panel, and every feature has a video in 4 languages. To install, your IT person follows the video for the system you use, in about 30 minutes. To connect the house, they send the platform events using the contract and examples that come ready. If they get stuck anywhere, I help by message.</p></div></div></div>
+   <div class="fq-it"><button class="fq-q" type="button" aria-expanded="false">How much does it cost?<i aria-hidden="true"></i></button><div class="fq-a"><div><p>US$2,997, paid once by Pix or USDT. The lifetime license has unlimited brands and includes every module, lifetime support and free future updates. Your technician installs it on your server.</p></div></div></div>
+   <div class="fq-it"><button class="fq-q" type="button" aria-expanded="false">How does the CAIYUAN license work?<i aria-hidden="true"></i></button><div class="fq-a"><div><p>CAIYUAN is a US$2,997 lifetime license, paid once by Pix or USDT, with unlimited brands. It runs on your server and includes lifetime support and free future updates.</p></div></div></div>
+   <div class="fq-it"><button class="fq-q" type="button" aria-expanded="false">Can I try it before buying?<i aria-hidden="true"></i></button><div class="fq-a"><div><p>Yes. You can try it for 2 days with sample data. There is no refund guarantee after purchase.</p></div></div></div>
+   <div class="fq-it"><button class="fq-q" type="button" aria-expanded="false">Do I need a developer?<i aria-hidden="true"></i></button><div class="fq-a"><div><p>No programming is needed for daily use: work in the panel, with videos for every feature in 4 languages. Your IT technician installs and connects the platform using the documentation. Lifetime support helps your technician with installation and integration questions by message.</p></div></div></div>
    <div class="fq-it"><button class="fq-q" type="button" aria-expanded="false">Does it work with my platform?<i aria-hidden="true"></i></button><div class="fq-a"><div><p>It works with any platform that can notify CAIYUAN when a sign-up, a deposit, a withdrawal or a bet happens. That covers your own platform, white label and rented platforms (包网). Before buying, your platform's developer gets the events contract to confirm they can send the data. If the platform is rented, I send the contract to the vendor to confirm.</p></div></div></div>
    <div class="fq-it"><button class="fq-q" type="button" aria-expanded="false">Does my data go through you?<i aria-hidden="true"></i></button><div class="fq-a"><div><p>In your installation, no: the system runs on your server and I only see what you show me. The 2-day trial runs on a server of mine, with sample data only. Texts sent to the AI go through the AI provider, with the player replaced by a code and phone, email, ID document and address removed.</p></div></div></div>
-   <div class="fq-it"><button class="fq-q" type="button" aria-expanded="false">Is there a monthly fee?<i aria-hidden="true"></i></button><div class="fq-a"><div><p>No. The license is lifetime. The costs that remain are yours: the server, Meta's WhatsApp messages, SMS from the provider you choose and AI tokens once the bonus runs out. You see and control each one.</p></div></div></div>
+   <div class="fq-it"><button class="fq-q" type="button" aria-expanded="false">Which costs remain under my control?<i aria-hidden="true"></i></button><div class="fq-a"><div><p>The license is perpetual. You choose and pay directly for your server, Meta WhatsApp messages, your SMS provider and AI tokens after the bonus is used. The panel helps track these costs.</p></div></div></div>
    <div class="fq-it"><button class="fq-q" type="button" aria-expanded="false">And AI, how much does it cost?<i aria-hidden="true"></i></button><div class="fq-a"><div><p>With the purchase you get 100 million bonus tokens, the fuel for the agents. The panel shows how much each agent spent and warns you before they run out. After that, you top up with me or use a compatible key of your own. Without tokens, the whole CRM keeps working; only the agents stop.</p></div></div></div>
    <div class="fq-it"><button class="fq-q" type="button" aria-expanded="false">Does it work for those who operated in Brazil?<i aria-hidden="true"></i></button><div class="fq-a"><div><p>Since Provisional Measure 1,394/2026, offering bets to people in Brazil is prohibited, including by companies based abroad. CAIYUAN is not sold to operate in that market. If you are Brazilian and operate in countries where your license allows it, CAIYUAN runs with the currency, time zone and language of each house.</p></div></div></div>
    <div class="fq-it"><button class="fq-q" type="button" aria-expanded="false">What if Meta blocks my WhatsApp?<i aria-hidden="true"></i></button><div class="fq-a"><div><p>Meta only allows WhatsApp for real-money gaming with prior approval and in a few countries. CAIYUAN uses the official API and does not work around that rule. Where WhatsApp is not allowed, the journey uses SMS, email, push and pop-up, and the conversations and history stay in your database.</p></div></div></div>
-   <div class="fq-it"><button class="fq-q" type="button" aria-expanded="false">What if I lose your support?<i aria-hidden="true"></i></button><div class="fq-a"><div><p>The system runs on your server and does not depend on me to work. You keep the full source code, the documentation, the 51 tutorials in 4 languages and the update script, and any developer you hire can maintain it.</p></div></div></div>
+   <div class="fq-it"><button class="fq-q" type="button" aria-expanded="false">What if I lose your support?<i aria-hidden="true"></i></button><div class="fq-a"><div><p>Lifetime support covers usage questions, system errors, message-based help for your technician during installation, and updates. It does not include custom development, operating your business, or administering servers or third-party accounts. The configurable first-response target in business days appears on the Support screen.</p></div></div></div>
    <div class="fq-it"><button class="fq-q" type="button" aria-expanded="false">What server do I need?<i aria-hidden="true"></i></button><div class="fq-a"><div><p>A Linux server with 2 vCPU, 4 GB of RAM and 40 GB of disk (Ubuntu 22.04 or 24.04). For many houses and high volume, 4 vCPU and 8 GB. It runs on Docker, with PostgreSQL and Redis.</p></div></div></div>
    <div class="fq-it"><button class="fq-q" type="button" aria-expanded="false">Can I have several houses?<i aria-hidden="true"></i></button><div class="fq-a"><div><p>Yes, as many as you want, at no extra cost. All in the same panel, each one isolated in the database, with its own currency, time zone and language. A journey that proved profit in one house can be copied to another with one click.</p></div></div></div>
    <div class="fq-it"><button class="fq-q" type="button" aria-expanded="false">In which languages?<i aria-hidden="true"></i></button><div class="fq-a"><div><p>The panel, reports and tutorials are in Portuguese, English, Chinese and Spanish. Each user picks their language, and each player gets messages in their own language.</p></div></div></div>

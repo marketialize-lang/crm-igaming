@@ -69,7 +69,7 @@ import { TeamCommissionService } from "./money/team-commission.service.js";
 import { ReportsService } from "./money/reports.service.js";
 import { MoneyController } from "./money/money.controller.js";
 import { HrController } from "./hr/hr.controller.js";
-import { FinanceController } from "./finance/finance.controller.js";
+import { FinanceController, FinanceProviderWebhookController } from "./finance/finance.controller.js";
 import { FinanceService } from "./finance/finance.service.js";
 import { FinanceReportsService } from "./finance/finance-reports.service.js";
 import { FinanceAutoService } from "./finance/finance-auto.service.js";
@@ -91,6 +91,7 @@ import { MoneyQueueController, MoneyQueueService } from "./money-queue/money-que
 import { PaymentExceptionsController, PaymentExceptionsService } from "./money-queue/payment-exceptions.service.js";
 import { VipServiceQueueController, VipServiceQueueService } from "./money-queue/vip-service-queue.service.js";
 import { FreeMissionsController, FreeMissionsService } from "./missions/free-missions.service.js";
+import { GamificationController, GamificationService } from "./missions/gamification.service.js";
 import { ChannelsService } from "./channels/channels.service.js";
 import { ChannelsController } from "./channels/channels.controller.js";
 import { SiteController } from "./channels/site.controller.js";
@@ -157,6 +158,7 @@ import { PocketService } from "./pocket/pocket.service.js";
     MoneyController,
     HrController,
     FinanceController,
+    FinanceProviderWebhookController,
     ProfitController,
     LiquidityController,
     UpliftController,
@@ -165,6 +167,7 @@ import { PocketService } from "./pocket/pocket.service.js";
     PaymentExceptionsController,
     VipServiceQueueController,
     FreeMissionsController,
+    GamificationController,
     GamesController,
   ],
   providers: [
@@ -219,6 +222,7 @@ import { PocketService } from "./pocket/pocket.service.js";
     PaymentExceptionsService,
     VipServiceQueueService,
     FreeMissionsService,
+    GamificationService,
     AutomationCopyService,
     GamesService,
     FreeRoundsService,

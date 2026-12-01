@@ -59,7 +59,7 @@ cd crm
 ```
 
 The installer:
-1. Asks for the public address (e.g. `https://crm.yourbrand.com`) and the panel's base currency.
+1. Guides you through the access mode, hostname, language, and administrator email.
 2. Generates the `.env` file with all passwords and keys **randomly** (keep a copy somewhere safe, off the server).
 3. Builds and starts everything: database, queues, API, panel, proxy and Tunnel.
 4. Runs the database migrations.
@@ -161,3 +161,132 @@ docker compose -f infra/docker-compose.yml --env-file .env --profile demo run --
 - All passwords and keys are generated randomly by the installer; `.env` is readable only by its owner.
 - Containers run as non-`root`.
 - Backups leave the server encrypted.
+
+---
+
+## Guided installation by operating system
+
+`infra/install.sh` guides you through access mode (Cloudflare Tunnel, direct HTTPS, or local testing), domain/hostname, language, and administrator email. Before starting it checks CPU, memory, free disk, Docker, Compose v2, OpenSSL, and port conflicts. Minimum: 2 vCPU, 4 GB RAM, and 40 GB free. The first run creates the administrator; the initial password appears once in the terminal and must be changed at first login. Reruns preserve secrets and existing accounts.
+
+Use the source package supplied to the customer (or the authorized Git URL). Run the installer from the package root. Noninteractive example: `./infra/install.sh --local --lang en --admin-email admin@example.com` (local is testing only). For production use `--tunnel TOKEN --host crm.example.com` or `--domain crm.example.com --email it@example.com`.
+
+### Ubuntu Server 22.04/24.04 and Debian 12
+
+```bash
+sudo apt-get update
+sudo apt-get install -y ca-certificates curl git openssl
+curl -fsSL https://get.docker.com | sudo sh
+sudo usermod -aG docker "$USER"
+# log out and reconnect over SSH; extract the package and enter its folder
+cd crm
+./infra/install.sh --lang en --admin-email admin@example.com
+```
+
+Choose Tunnel to avoid opening ports, or direct HTTPS after pointing DNS and allowing TCP 80/443. Expected screen: `Preflight: 2 vCPU · 4 GB RAM · 40 GB free`, `✔ Docker, Compose v2 and OpenSSL found`, `✔ System is up`, `✔ Ready!`, then URL, admin email and initial password. Errors: `permission denied ... /var/run/docker.sock` → reconnect after `usermod`; `docker: 'compose' is not a docker command` → install/update Docker Engine and Compose v2 plugin; `port 80/443 is already in use` → choose Tunnel or free the port; `at least 4 GB RAM` → resize the VPS.
+
+### Rocky Linux 9 and AlmaLinux 9
+
+```bash
+sudo dnf install -y dnf-plugins-core curl git openssl
+sudo dnf config-manager --add-repo https://download.docker.com/linux/rhel/docker-ce.repo
+sudo dnf install -y docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin
+sudo systemctl enable --now docker
+sudo usermod -aG docker "$USER"
+# reconnect over SSH, extract the package and enter it
+cd crm
+./infra/install.sh --lang en --admin-email admin@example.com
+```
+
+On the provider/server firewall allow SSH and, for direct HTTPS only, TCP 80/443. Expected screen is the same passing preflight and `Ready!` message as Ubuntu. Errors: `No match for argument: docker-ce` → verify the RHEL repo and run `sudo dnf makecache`; `Unit docker.service not found` → install `docker-ce` and `containerd.io`; `permission denied` → reconnect after `usermod` or use a Docker-group user.
+
+### Amazon Linux 2023
+
+```bash
+sudo dnf update -y
+sudo dnf install -y docker git openssl
+sudo systemctl enable --now docker
+sudo usermod -aG docker "$USER"
+# reconnect over SSH, extract the package and enter it
+cd crm
+./infra/install.sh --lang en --admin-email admin@example.com
+```
+
+Use a security group that restricts SSH to the technician IP. For direct HTTPS, add TCP 80/443; Tunnel requires no published inbound ports. Expected screen: Docker active, preflight passed, and final URL. Errors: `docker: command not found` → `sudo dnf install -y docker`; `permission denied` → reconnect after `usermod`; missing `docker compose` → update Amazon Linux 2023 Docker packages and check `docker compose version`.
+
+### 宝塔面板 (aaPanel / BT Panel)
+
+The recommended setup leaves aaPanel Nginx running and uses Tunnel to avoid port 80/443 conflicts. In the panel open **App Store → Docker Manager**, install/enable Docker Engine, and confirm `docker compose version` from an SSH terminal as root. Extract the package to `/opt/crm`, then run:
+
+```bash
+cd /opt/crm
+chmod +x infra/install.sh scripts/doctor.sh
+./infra/install.sh --lang en --admin-email admin@example.com
+```
+
+Choose Cloudflare Tunnel, create a public hostname, and route it to `HTTP proxy:80` in the Compose `cloudflared` service. Do not configure aaPanel reverse proxy for the CRM's 80/443 ports and do not stop panel Nginx. Expected screen: detected system, passing preflight, and `https://crm.example.com`. `address already in use` → choose Tunnel; Compose v2 unavailable → update Docker Manager and check `docker compose version`; Tunnel hostname returns 502 → check that Tunnel is healthy and its destination is `proxy:80`.
+
+### Windows 11 with WSL2 and Docker Desktop
+
+In PowerShell as Administrator:
+
+```powershell
+wsl --install -d Ubuntu-24.04
+```
+
+Restart if requested, finish creating the Ubuntu user, and install Docker Desktop. Under **Settings → Resources → WSL Integration**, enable Ubuntu-24.04. Open Ubuntu (WSL), put/extract the package in the Linux filesystem (for example `~/crm`), then run in Linux, not PowerShell:
+
+```bash
+cd ~/crm
+./infra/install.sh --local --lang en --admin-email admin@example.com
+./scripts/doctor.sh
+```
+
+Open `http://localhost:8080` in Windows. This mode is for testing; do not use real data. `docker: command not found` → enable WSL Integration and restart Docker Desktop; `Cannot connect to the Docker daemon` → start Docker Desktop and wait until ready; `wsl --install` fails → update Windows and enable Virtual Machine Platform.
+
+### Windows Server 2022 with WSL2
+
+Docker Desktop is not officially supported on Windows Server. Install an Ubuntu distribution under WSL2 and install Docker Engine **inside that distribution**. In elevated PowerShell, enable WSL2 according to company policy and install the distribution. In Ubuntu WSL:
+
+```bash
+sudo apt-get update
+sudo apt-get install -y ca-certificates curl openssl
+curl -fsSL https://get.docker.com | sudo sh
+sudo service docker start
+sudo usermod -aG docker "$USER"
+# close and reopen Ubuntu WSL; extract the package into ~/crm
+cd ~/crm
+./infra/install.sh --local --lang en --admin-email admin@example.com
+./scripts/doctor.sh
+```
+
+Open `http://localhost:8080` in the Windows browser; this is a test environment. `wsl --status` does not show version 2 → set WSL2 as default and convert the distribution; `Cannot connect to Docker daemon` → run `sudo service docker start` in WSL; missing `docker compose` → update Docker Engine with the official script. For production, use a supported Linux Server.
+
+### macOS (testing only)
+
+Install and open Docker Desktop for Mac, wait for **Engine running**, and extract the package locally. In Terminal:
+
+```bash
+cd crm
+./infra/install.sh --local --lang en --admin-email admin@example.com
+./scripts/doctor.sh
+```
+
+Open `http://localhost:8080`. macOS is for local evaluation, not production hosting. `Cannot connect to Docker daemon` → open Docker Desktop; `no space left on device` → free at least 40 GB and remove unused images; `port is already allocated` → stop the process using 8080 and retry.
+
+### Post-install diagnosis
+
+On Linux, macOS, and WSL2 run `./scripts/doctor.sh`; in PowerShell run `./scripts/doctor.ps1` from the package folder. Example screen:
+
+```text
+PASS  PostgreSQL accepts connections
+PASS  Redis responds PONG
+PASS  API and proxy health check succeeded
+PASS  Event endpoint received the test probe and validated the request
+PASS  HTTPS is valid and public service is reachable
+Summary: PASS / WARN / FAIL counts
+Secret-free report: /tmp/crm-doctor-....txt
+```
+
+The unsigned event probe must be rejected (401/403); this confirms the endpoint was reached and its protection is active. To verify a real test event, follow [`EVENT-CONTRACT-V1.md`](EVENT-CONTRACT-V1.md) and use Integrations → validate integration. The report excludes `.env`, passwords, tokens, and keys; send only the report to support. If PostgreSQL or Redis fails, check `docker compose -f infra/docker-compose.yml --env-file .env ps` and the affected service logs. If HTTPS fails, check DNS, Tunnel/certificate, and firewall. If the license is inactive, upload it in **Settings → License**.
+
+Tutorials: `install-ubuntu`, `install-baota`, `install-windows`, `install-cloud`, `connect-platform`, and `update-and-backup` in **Tutorials** (video files and captions are published separately; scripts are available now).

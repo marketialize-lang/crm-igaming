@@ -10,9 +10,9 @@
 - **PT:** O back-office conta o que aconteceu ontem. Nós mostramos quem está indo embora hoje, quanto vale — e agimos sozinhos.
 
 ### 2. 太贵了。/ Too expensive. / Está caro.
-- **中文：** 国外CRM每月1,500到15,000美元，年年付。我们是一次买断，不到它们一年的费用，永久是您的。
-- **EN:** Specialist CRMs charge US$1,500–15,000 a month, every month. Ours is one payment — less than one year of theirs — and yours forever.
-- **PT:** CRM especializado cobra US$ 1.500 a 15.000 por mês, todo mês. O nosso é um pagamento só — menos que um ano deles — e é seu para sempre.
+- **中文：** CAIYUAN 许可证售价为 US$2,997，一次付清，包含全部站点、模块、终身支持和未来免费更新。
+- **EN:** The CAIYUAN license is US$2,997, paid once. It includes all brands and modules, lifetime support, and free future updates.
+- **PT:** A licença é US$ 2.997, paga uma vez. Inclui todas as casas e módulos, suporte vitalício e atualizações futuras grátis.
 
 ### 3. 我们的平台是自己开发的，接不上。/ Our platform is in-house, it won't connect. / Nossa plataforma é própria, não vai conectar.
 - **中文：** 正是为自研平台设计的。您的技术生成API密钥，按文档推送事件，有五种语言的示例代码，当天接通。
@@ -60,14 +60,14 @@
 - **PT:** Você recebe o código-fonte completo e a documentação. Funciona e pode ser alterado sem nós.
 
 ### 12. 你们有客户案例吗？/ Do you have references? / Vocês têm referência de cliente?
-- **中文：** 我们正在招募前5家创始客户：七折、免费安装，用案例和反馈交换。演示里您可以直接操作。
-- **EN:** We're signing our first 5 founding clients: 30% off and free installation in exchange for a case study and feedback. In the demo you can drive it yourself.
-- **PT:** Estamos fechando os 5 primeiros clientes fundadores: 30% de desconto e instalação grátis em troca de estudo de caso e feedback. Na demo você mesmo pode mexer.
+- **中文：** 购买前可先用示例数据试用 2 天。安装由您自己的技术人员完成，卖方通过消息提供终身产品支持。
+- **EN:** You can try the product with sample data for 2 days before buying. Your own technician installs it, and the seller provides lifetime product support by message.
+- **PT:** Antes de comprar, você pode testar por 2 dias com dados de exemplo. Seu técnico faz a instalação, e o vendedor oferece suporte vitalício ao produto por mensagem.
 
 ### 13. 实施要多久？/ How long to implement? / Quanto tempo para implantar?
-- **中文：** 安装一天；您的技术推送事件当天就能看到数据。历史数据可以导入。
-- **EN:** Installation in a day; once your dev pushes events, you see data the same day. History can be imported.
-- **PT:** Instalação em um dia; quando seu dev envia os eventos, os dados aparecem no mesmo dia. O histórico pode ser importado.
+- **中文：** 由您自己的技术人员按文档安装；卖方通过消息提供安装和集成方面的帮助。
+- **EN:** Your own technician installs the product using the documentation. The seller can help with installation and integration questions by message.
+- **PT:** Seu técnico instala o produto seguindo a documentação. O vendedor pode ajudar por mensagem com dúvidas de instalação e integração.
 
 ### 14. 能和Meta广告配合吗？/ Does it work with our Meta ads? / Funciona com nossos anúncios da Meta?
 - **中文：** 能。首充和每笔充值带金额回传到像素，广告去找会充值的人。广告账户的审批由您负责。
@@ -75,6 +75,6 @@
 - **PT:** Sim. O 1º depósito e cada depósito vão para o Pixel com valor, e o anúncio busca quem deposita. A aprovação da conta de anúncio é sua.
 
 ### 15. 我们想加自己的功能。/ We want to add our own features. / Queremos adicionar recursos nossos.
-- **中文：** 源码是您的，可以随意修改；也可以请我们按小时定制。
-- **EN:** The source code is yours to change; or hire us for custom work by the hour.
-- **PT:** O código é seu para alterar; ou contrate customização por hora com a gente.
+- **中文：** 许可证包含全部现有模块；不包含定制开发。
+- **EN:** The license includes all existing modules. Custom development is not included.
+- **PT:** A licença inclui todos os módulos existentes. Desenvolvimento sob medida não está incluído.

@@ -1,0 +1,165 @@
+{
+  "id": "connect-platform",
+  "scenes": [
+    {
+      "kind": "title",
+      "narration": {
+        "pt-BR": "Conectar a plataforma e receber o primeiro evento. Crie uma chave por casa, configure o contrato de eventos e confira a chegada com teste.",
+        "en": "Connect the platform and receive the first event. Create a key per brand, configure the event contract and verify delivery with a test.",
+        "zh-CN": "连接平台并接收首个事件. 为每个站点创建独立密钥，配置事件契约并测试接收。",
+        "es": "Conectar la plataforma y recibir el primer evento. Cree una clave por marca, configure el contrato de eventos y confirme la recepción."
+      }
+    },
+    {
+      "kind": "code",
+      "caption": {
+        "pt-BR": "Criar uma casa e chave",
+        "en": "Create a brand and key",
+        "zh-CN": "创建站点与密钥",
+        "es": "Crear una marca y clave"
+      },
+      "code": {
+        "pt-BR": [
+          "Entre como administrador",
+          "Assistente → crie a empresa e a primeira casa",
+          "Integrações → chaves da API → criar chave",
+          "Copie URL do webhook, chave pública e segredo para o cofre"
+        ],
+        "en": [
+          "Sign in as administrator",
+          "Setup wizard → create company and first brand",
+          "Integrations → API keys → create key",
+          "Copy webhook URL, public key and secret into a password vault"
+        ],
+        "zh-CN": [
+          "以管理员身份登录",
+          "配置向导 → 创建公司与首个站点",
+          "集成 → API 密钥 → 创建密钥",
+          "将 webhook URL、公钥与密钥保存到密码库"
+        ],
+        "es": [
+          "Entre como administrador",
+          "Asistente → cree la empresa y la primera marca",
+          "Integraciones → claves API → crear clave",
+          "Guarde URL del webhook, clave pública y secreto en una bóveda"
+        ]
+      },
+      "narration": {
+        "pt-BR": "O segredo só é mostrado na criação. Não o envie por chat aberto nem o inclua na gravação.",
+        "en": "The secret is shown only when created. Do not send it in public chat or include it in the recording.",
+        "zh-CN": "密钥仅在创建时显示。不要通过公开聊天发送，也不要录入视频。",
+        "es": "El secreto solo aparece al crearlo. No lo envíe en chats públicos ni lo muestre en el vídeo."
+      }
+    },
+    {
+      "kind": "code",
+      "caption": {
+        "pt-BR": "Enviar evento de teste",
+        "en": "Send a test event",
+        "zh-CN": "发送测试事件",
+        "es": "Enviar evento de prueba"
+      },
+      "code": {
+        "pt-BR": [
+          "# Use uma casa de teste; não dispare automações de produção",
+          "export CRM_URL=\"https://crm.exemplo.com\"",
+          "export CRM_BRAND_KEY=\"brk_live_<chave-publica>\"",
+          "read -rsp \"Segredo de teste: \" CRM_SECRET; echo",
+          "ts=$(date +%s)",
+          "body=\"{\\\"event_id\\\":\\\"tutorial-$ts\\\",\\\"type\\\":\\\"cadastro\\\",\\\"occurred_at\\\":\\\"$(date -u +%Y-%m-%dT%H:%M:%SZ)\\\",\\\"player_id\\\":\\\"tutorial-test-$ts\\\"}\"",
+          "sig=$(printf \"%s.%s\" \"$ts\" \"$body\" | openssl dgst -sha256 -hmac \"$CRM_SECRET\" -hex | awk '{print $2}')",
+          "curl -i -X POST \"$CRM_URL/api/v1/events\" \\",
+          "  -H \"X-Brand-Key: $CRM_BRAND_KEY\" -H \"X-Timestamp: $ts\" \\",
+          "  -H \"X-Signature: sha256=$sig\" -H \"Content-Type: application/json\" \\",
+          "  --data \"$body\""
+        ],
+        "en": [
+          "# Use a test brand; do not trigger production automations",
+          "export CRM_URL=\"https://crm.example.com\"",
+          "export CRM_BRAND_KEY=\"brk_live_<public-key>\"",
+          "read -rsp \"Test secret: \" CRM_SECRET; echo",
+          "ts=$(date +%s)",
+          "body=\"{\\\"event_id\\\":\\\"tutorial-$ts\\\",\\\"type\\\":\\\"cadastro\\\",\\\"occurred_at\\\":\\\"$(date -u +%Y-%m-%dT%H:%M:%SZ)\\\",\\\"player_id\\\":\\\"tutorial-test-$ts\\\"}\"",
+          "sig=$(printf \"%s.%s\" \"$ts\" \"$body\" | openssl dgst -sha256 -hmac \"$CRM_SECRET\" -hex | awk '{print $2}')",
+          "curl -i -X POST \"$CRM_URL/api/v1/events\" \\",
+          "  -H \"X-Brand-Key: $CRM_BRAND_KEY\" -H \"X-Timestamp: $ts\" \\",
+          "  -H \"X-Signature: sha256=$sig\" -H \"Content-Type: application/json\" \\",
+          "  --data \"$body\""
+        ],
+        "zh-CN": [
+          "# 使用测试站点；不要触发生产自动化",
+          "export CRM_URL=\"https://crm.example.com\"",
+          "export CRM_BRAND_KEY=\"brk_live_<公钥>\"",
+          "read -rsp \"测试密钥: \" CRM_SECRET; echo",
+          "ts=$(date +%s)",
+          "body=\"{\\\"event_id\\\":\\\"tutorial-$ts\\\",\\\"type\\\":\\\"cadastro\\\",\\\"occurred_at\\\":\\\"$(date -u +%Y-%m-%dT%H:%M:%SZ)\\\",\\\"player_id\\\":\\\"tutorial-test-$ts\\\"}\"",
+          "sig=$(printf \"%s.%s\" \"$ts\" \"$body\" | openssl dgst -sha256 -hmac \"$CRM_SECRET\" -hex | awk '{print $2}')",
+          "curl -i -X POST \"$CRM_URL/api/v1/events\" \\",
+          "  -H \"X-Brand-Key: $CRM_BRAND_KEY\" -H \"X-Timestamp: $ts\" \\",
+          "  -H \"X-Signature: sha256=$sig\" -H \"Content-Type: application/json\" \\",
+          "  --data \"$body\""
+        ],
+        "es": [
+          "# Use una marca de prueba; no active automatizaciones de producción",
+          "export CRM_URL=\"https://crm.example.com\"",
+          "export CRM_BRAND_KEY=\"brk_live_<clave-publica>\"",
+          "read -rsp \"Secreto de prueba: \" CRM_SECRET; echo",
+          "ts=$(date +%s)",
+          "body=\"{\\\"event_id\\\":\\\"tutorial-$ts\\\",\\\"type\\\":\\\"cadastro\\\",\\\"occurred_at\\\":\\\"$(date -u +%Y-%m-%dT%H:%M:%SZ)\\\",\\\"player_id\\\":\\\"tutorial-test-$ts\\\"}\"",
+          "sig=$(printf \"%s.%s\" \"$ts\" \"$body\" | openssl dgst -sha256 -hmac \"$CRM_SECRET\" -hex | awk '{print $2}')",
+          "curl -i -X POST \"$CRM_URL/api/v1/events\" \\",
+          "  -H \"X-Brand-Key: $CRM_BRAND_KEY\" -H \"X-Timestamp: $ts\" \\",
+          "  -H \"X-Signature: sha256=$sig\" -H \"Content-Type: application/json\" \\",
+          "  --data \"$body\""
+        ]
+      },
+      "narration": {
+        "pt-BR": "Use uma casa de teste sem automações de produção. O comando cria um identificador fictício sem nome nem telefone. Ele assina timestamp e corpo exato conforme o contrato. HTTP 202 confirma que o evento foi aceito. Remova a chave do terminal ao terminar.",
+        "en": "Use a test brand with no production automations. This command sends a fictional ID with no name or phone. It signs the timestamp and exact body as required by the contract. HTTP 202 confirms acceptance. Clear the secret from the terminal when done.",
+        "zh-CN": "请使用未启用生产自动化的测试站点。命令使用虚构 ID，不含姓名或电话。它按契约对时间戳和原始正文签名。HTTP 202 表示事件已接收。完成后清除终端中的密钥。",
+        "es": "Use una marca de prueba sin automatizaciones de producción. El comando envía un ID ficticio sin nombre ni teléfono. Firma la fecha y el cuerpo exacto según el contrato. HTTP 202 confirma la recepción. Borre el secreto del terminal al terminar."
+      }
+    },
+    {
+      "kind": "code",
+      "caption": {
+        "pt-BR": "Confirmar chegada",
+        "en": "Confirm delivery",
+        "zh-CN": "确认接收",
+        "es": "Confirmar recepción"
+      },
+      "code": {
+        "pt-BR": [
+          "Resposta HTTP 202 = evento aceito",
+          "Abra Integrações → validação e veja atraso/duplicata/campos",
+          "HTTP 401 → chave ou assinatura; 422 → corpo; timeout → DNS/TLS/firewall",
+          "./scripts/doctor.sh"
+        ],
+        "en": [
+          "HTTP 202 = event accepted",
+          "Open Integrations → validation and inspect delay/duplicates/fields",
+          "HTTP 401 → key/signature; 422 → body; timeout → DNS/TLS/firewall",
+          "./scripts/doctor.sh"
+        ],
+        "zh-CN": [
+          "HTTP 202 = 事件已接收",
+          "打开 集成 → 验证，检查延迟/重复/字段",
+          "HTTP 401 → 密钥或签名；422 → 正文；超时 → DNS/TLS/防火墙",
+          "./scripts/doctor.sh"
+        ],
+        "es": [
+          "HTTP 202 = evento aceptado",
+          "Abra Integraciones → validación y revise retraso/duplicados/campos",
+          "HTTP 401 → clave o firma; 422 → cuerpo; timeout → DNS/TLS/firewall",
+          "./scripts/doctor.sh"
+        ]
+      },
+      "narration": {
+        "pt-BR": "Confira um evento de teste na casa correta. Nunca inclua dados pessoais de jogador em teste.",
+        "en": "Verify a test event in the correct brand. Never put player personal data in test payloads.",
+        "zh-CN": "在正确站点中确认测试事件。测试载荷中不要包含玩家个人信息。",
+        "es": "Compruebe el evento de prueba en la marca correcta. No incluya datos personales de jugadores."
+      }
+    }
+  ]
+}

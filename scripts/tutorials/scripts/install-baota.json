@@ -1,0 +1,137 @@
+{
+  "id": "install-baota",
+  "scenes": [
+    {
+      "kind": "title",
+      "narration": {
+        "pt-BR": "Instalar com 宝塔面板 (aaPanel). Evite conflito entre Nginx do painel e as portas do CRM usando Cloudflare Tunnel.",
+        "en": "Install with 宝塔面板 (aaPanel). Avoid conflicts between panel Nginx and CRM ports by using Cloudflare Tunnel.",
+        "zh-CN": "使用 宝塔面板 (aaPanel) 安装. 使用 Cloudflare Tunnel，避免面板 Nginx 与 CRM 端口冲突。",
+        "es": "Instalar con 宝塔面板 (aaPanel). Evite conflictos entre Nginx del panel y los puertos del CRM con Cloudflare Tunnel."
+      }
+    },
+    {
+      "kind": "code",
+      "caption": {
+        "pt-BR": "Verifique o painel",
+        "en": "Check the panel",
+        "zh-CN": "检查面板",
+        "es": "Revise el panel"
+      },
+      "code": {
+        "pt-BR": [
+          "宝塔面板 / aaPanel com acesso root",
+          "App Store → Docker Manager → instalar/ativar Docker",
+          "Não crie site usando 80/443 para o CRM"
+        ],
+        "en": [
+          "宝塔面板 / aaPanel with root access",
+          "App Store → Docker Manager → install/enable Docker",
+          "Do not bind CRM to ports 80/443 through the panel"
+        ],
+        "zh-CN": [
+          "宝塔面板 / aaPanel 管理权限",
+          "软件商店 → Docker 管理器 → 安装/启用 Docker",
+          "不要让 CRM 直接占用面板的 80/443 端口"
+        ],
+        "es": [
+          "宝塔面板 / aaPanel con acceso root",
+          "App Store → Docker Manager → instalar/activar Docker",
+          "No asigne al CRM los puertos 80/443 del panel"
+        ]
+      },
+      "narration": {
+        "pt-BR": "O nome do menu varia conforme a tradução e a versão do aaPanel.",
+        "en": "Menu names vary with aaPanel version and language.",
+        "zh-CN": "菜单名称会随 aaPanel 版本和语言而变化。",
+        "es": "El nombre del menú puede variar según la versión e idioma de aaPanel."
+      }
+    },
+    {
+      "kind": "code",
+      "caption": {
+        "pt-BR": "Pacote e instalação",
+        "en": "Package and install",
+        "zh-CN": "源代码包与安装",
+        "es": "Paquete e instalación"
+      },
+      "code": {
+        "pt-BR": [
+          "# carregue e extraia o pacote do CRM em /opt/crm",
+          "cd /opt/crm",
+          "chmod +x infra/install.sh scripts/doctor.sh",
+          "./infra/install.sh --lang pt-BR --admin-email admin@empresa.com",
+          "# selecione Cloudflare Tunnel e informe hostname/token"
+        ],
+        "en": [
+          "# upload and extract the CRM package into /opt/crm",
+          "cd /opt/crm",
+          "chmod +x infra/install.sh scripts/doctor.sh",
+          "./infra/install.sh --lang en --admin-email admin@example.com",
+          "# select Cloudflare Tunnel and enter hostname/token"
+        ],
+        "zh-CN": [
+          "# 将 CRM 源代码包上传并解压到 /opt/crm",
+          "cd /opt/crm",
+          "chmod +x infra/install.sh scripts/doctor.sh",
+          "./infra/install.sh --lang zh-CN --admin-email admin@example.com",
+          "# 选择 Cloudflare Tunnel 并输入主机名/token"
+        ],
+        "es": [
+          "# cargue y extraiga el paquete CRM en /opt/crm",
+          "cd /opt/crm",
+          "chmod +x infra/install.sh scripts/doctor.sh",
+          "./infra/install.sh --lang es --admin-email admin@example.com",
+          "# seleccione Cloudflare Tunnel e indique hostname/token"
+        ]
+      },
+      "narration": {
+        "pt-BR": "Crie o Tunnel e a rota pública para o serviço HTTP proxy:80. Não exponha o token na gravação.",
+        "en": "Create the Tunnel and public route to HTTP service proxy:80. Keep the token off screen.",
+        "zh-CN": "创建 Tunnel，并将公共路由指向 HTTP 服务 proxy:80。录屏时隐藏 token。",
+        "es": "Cree el Tunnel y la ruta pública al servicio HTTP proxy:80. Oculte el token en la grabación."
+      }
+    },
+    {
+      "kind": "code",
+      "caption": {
+        "pt-BR": "Conferir e resolver conflito",
+        "en": "Verify and troubleshoot",
+        "zh-CN": "检查与排错",
+        "es": "Verificar y resolver conflictos"
+      },
+      "code": {
+        "pt-BR": [
+          "./scripts/doctor.sh",
+          "HTTP direto falha com “address already in use” → volte e escolha Tunnel",
+          "Se 80/443 já pertencem ao aaPanel, não pare Nginx",
+          "Abra o hostname HTTPS do Tunnel"
+        ],
+        "en": [
+          "./scripts/doctor.sh",
+          "Direct HTTP fails with “address already in use” → rerun and choose Tunnel",
+          "If aaPanel owns 80/443, do not stop Nginx",
+          "Open the Tunnel HTTPS hostname"
+        ],
+        "zh-CN": [
+          "./scripts/doctor.sh",
+          "直接 HTTP 出现“address already in use”→ 重新运行并选择 Tunnel",
+          "若 80/443 属于 aaPanel，请勿停止 Nginx",
+          "打开 Tunnel 的 HTTPS 域名"
+        ],
+        "es": [
+          "./scripts/doctor.sh",
+          "HTTP directo falla con “address already in use” → repita y elija Tunnel",
+          "Si aaPanel usa 80/443, no detenga Nginx",
+          "Abra el hostname HTTPS del Tunnel"
+        ]
+      },
+      "narration": {
+        "pt-BR": "O Tunnel evita publicar portas e permite manter o site do aaPanel ativo.",
+        "en": "The Tunnel avoids publishing ports and lets aaPanel keep serving its sites.",
+        "zh-CN": "Tunnel 无需开放服务器端口，也不会影响 aaPanel 网站。",
+        "es": "El Tunnel evita publicar puertos y permite mantener activos los sitios de aaPanel."
+      }
+    }
+  ]
+}

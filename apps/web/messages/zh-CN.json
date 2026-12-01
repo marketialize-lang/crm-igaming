@@ -48,7 +48,9 @@
     "finance": "财务",
     "paymentExceptions": "支付异常",
     "vipServiceQueue": "VIP 队列",
-    "freeMissions": "免费任务"
+    "freeMissions": "免费任务",
+    "support": "支持",
+    "updates": "更新"
   },
   "login": {
     "titleA": "登录",
@@ -527,14 +529,14 @@
     "validity": "有效期",
     "perpetual": "永久",
     "trialEnds": "试用到期:{date}",
-    "updates": "更新服务至",
+    "updates": "永久免费",
     "licenseId": "授权编号",
     "modulesTitle": "功能模块",
     "active": "已启用",
     "notIncluded": "未包含",
     "buyTitleA": "系统买断,",
     "buyTitleB": "永久归您",
-    "buyText": "一次付费,永久使用,部署在您的服务器上,使用您自己的品牌。无月费。",
+    "buyText": "终身许可证，站点数量不限，包含全部模块、终身支持和未来免费更新。",
     "points": {
       "p1": "提供源码,一条命令完成安装",
       "p2": "数据永不离开您的服务器",
@@ -566,13 +568,14 @@
     },
     "updateTitle": "版本与更新",
     "installedVersion": "已安装版本",
-    "updateText": "自身安全:脚本会自动备份、迁移、检查健康状态,出现问题时自动回滚。请在安装系统的服务器上运行。",
+    "updateText": "未来的更新永久免费。脚本会先备份、检查健康状态，若有问题会自动回滚。",
     "cmd": {
       "update": "更新(.tar.gz 包)",
       "rollback": "撤销上次更新"
     },
     "updateGuide": "更新指南",
-    "updateTutorial": "查看教程"
+    "updateTutorial": "查看教程",
+    "openUpdates": "打开更新"
   },
   "expired": {
     "titleA": "您的试用",
@@ -2879,7 +2882,40 @@
       "none": "未设置"
     },
     "save": "保存客服信息",
-    "saved": "已保存 ✓"
+    "saved": "已保存 ✓",
+    "pageTitle": "卖方支持",
+    "pageSubtitle": "提交并跟踪支持请求。只发送系统技术信息。",
+    "newTicket": "提交请求",
+    "privacyNotice": "请勿填写会员姓名、联系方式、ID、证件或任何会员数据。doctor 报告仅用于系统技术诊断。",
+    "subject": "主题",
+    "description": "描述",
+    "doctorReport": "doctor 诊断报告（可选）",
+    "doctorReportHint": "附加 doctor 生成的文本文件；最大 64 KB。发送前请先检查。",
+    "reportAttached": "已附加报告（{chars} 个字符）",
+    "removeReport": "移除报告",
+    "reportTooLarge": "报告不能超过 64 KB。",
+    "openTicket": "创建请求",
+    "sending": "正在创建…",
+    "ticketError": "无法创建支持请求。",
+    "ticketCreated": "请求 {id} 已创建。请使用下方渠道发送给卖方。",
+    "ticketMessage": "CAIYUAN 支持请求 {id}",
+    "history": "请求记录",
+    "noTickets": "还没有支持请求。",
+    "status": {
+      "open": "处理中",
+      "closed": "由您关闭"
+    },
+    "downloadReport": "下载报告并附加",
+    "closeTicket": "关闭请求",
+    "channel": {
+      "whatsapp": "通过 WhatsApp 发送",
+      "telegram": "打开 Telegram",
+      "email": "通过电子邮件发送"
+    },
+    "responseDaysLabel": "首次回复时限（工作日）",
+    "responseDaysHint": "尚未设定时请留空。",
+    "responseTime": "首次回复时限：最多 {days} 个工作日。",
+    "responseTimeUnset": "首次回复时限将由卖方告知。"
   },
   "ai": {
     "workflows": {
@@ -3343,6 +3379,82 @@
       "stOff": "已关闭",
       "never": "从未"
     }
+  },
+  "gamification": {
+    "title": "游戏化",
+    "subtitle": "挑战、等级、积分、商店、锦标赛和转盘，均含预算、对照组与利润衡量。",
+    "new": "新建机制",
+    "mechanics": "机制",
+    "participants": "符合条件的参与者",
+    "controlParticipants": "对照组",
+    "spent": "已用预算",
+    "rgNote": "自我排除、伤害风险、负责任游戏暂停和生效中的限额都会阻止参与，并从排行榜中移除账户。积分和奖励绝不取决于损失。",
+    "existingMissions": "查看 T34 现有任务",
+    "kind": {
+      "challenge": "挑战",
+      "levels": "等级与积分",
+      "coins": "平台货币",
+      "shop": "商店",
+      "tournament": "锦标赛与排名",
+      "roulette": "转盘"
+    },
+    "titleField": "名称",
+    "startsAt": "开始",
+    "endsAt": "结束",
+    "totalBudget": "总预算",
+    "playerBudget": "每位玩家上限",
+    "controlPct": "对照组 (%)",
+    "config": "机制 JSON 配置",
+    "active": "立即启用",
+    "depositOptIn": "允许存款赢奖励（可选）",
+    "depositWarning": "默认关闭。无需存款即可参与，存款也不保证获得奖励。启用前请检查平台规则和负责任游戏保护措施。",
+    "save": "保存",
+    "error": "保存失败，请检查字段和 JSON 配置。",
+    "empty": "此品牌尚未配置机制。",
+    "pause": "暂停",
+    "resume": "启用",
+    "progress": "目标：",
+    "target": "目标值",
+    "treated": "实验组",
+    "control": "对照组",
+    "suppressed": "已排除",
+    "budget": "已用 / 总额",
+    "profitTitle": "利润证明结果",
+    "proof": {
+      "mechanic": "机制",
+      "arms": "实验组 / 对照组",
+      "incremental": "增量利润",
+      "cost": "成本",
+      "net": "扣除成本后净额",
+      "empty": "暂无可与利润证明进行比较的参与者数据。"
+    },
+    "locale": {
+      "pt-BR": "葡萄牙语",
+      "en": "英语",
+      "zh-CN": "中文",
+      "es": "西班牙语"
+    },
+    "historyTitle": "可审计的积分与平台货币记录",
+    "history": "账目记录",
+    "date": "日期",
+    "player": "玩家",
+    "unit": "单位",
+    "amount": "数量",
+    "reason": {
+      "challenge": "挑战",
+      "coins": "平台货币",
+      "level": "等级与积分",
+      "tournament": "锦标赛",
+      "roulette": "转盘",
+      "purchase": "商店兑换",
+      "gift": "赠送",
+      "expiry": "过期",
+      "adjustment": "调整"
+    },
+    "expires": "到期",
+    "costCoverageWarning": "部分兑换没有记录基础成本，净利润可能不完整。",
+    "settle": "结束锦标赛并发放奖励",
+    "emptyHistory": "没有账目记录。"
   },
   "freeMissions": {
     "title": "免费任务",
@@ -4376,6 +4488,21 @@
       "delimiter": "CSV 分隔符",
       "tab": "制表符",
       "tolerance": "日期容差（分钟）",
+      "webhookSecret": "Webhook 密钥",
+      "webhookSecretPlaceholder": "留空以保留已保存的密钥",
+      "apiSecret": "API 身份验证密钥",
+      "apiSecretPlaceholder": "留空以保留已保存的密钥",
+      "apiAuthHeader": "身份验证请求头",
+      "pollUrl": "公开的 HTTPS API 地址",
+      "pollInterval": "查询间隔（秒）",
+      "adapterConfig": "适配器配置（JSON）",
+      "adapterConfigInvalid": "适配器配置必须是有效的 JSON 对象。",
+      "integrationHelp": "自动查询使用已配置的 HTTPS 地址和间隔。Webhook 密钥：{secret}；API 密钥：{apiSecret}。",
+      "secretConfigured": "已配置",
+      "secretMissing": "未配置",
+      "webhookEndpoint": "请在服务商处登记此 Webhook 地址：",
+      "webhookSecretOnce": "请立即复制此密钥；它不会再次显示。",
+      "apiSecretOnce": "请立即复制 API 密钥；它不会再次显示。",
       "saveMapping": "保存映射",
       "providerImport": "导入并对账文件",
       "csvPlaceholder": "在此粘贴 CSV；文件由您安装的服务器处理。",
@@ -4607,5 +4734,18 @@
       "chargeback": "拒付",
       "unknown": "待处理支付"
     }
+  },
+  "updates": {
+    "title": "更新",
+    "subtitle": "使用安全更新脚本更新系统。",
+    "promise": "未来的更新永久免费。",
+    "version": "已安装版本",
+    "news": "此版本的新内容",
+    "run": "复制更新命令",
+    "command": "./infra/update.sh --git",
+    "runHint": "在服务器终端运行此命令。脚本会先备份，再应用迁移并检查健康状态；若有步骤失败，会恢复到之前的版本。",
+    "guide": "打开更新指南",
+    "tutorial": "观看教程",
+    "rollback": "如需撤销更新，请运行 ./infra/update.sh --rollback。"
   }
 }
