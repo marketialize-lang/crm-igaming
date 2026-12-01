@@ -1,0 +1,66 @@
+WEBVTT
+
+1
+00:00:00.450 --> 00:00:02.609
+Agentes prontos de fábrica.
+
+2
+00:00:02.889 --> 00:00:08.056
+Configure uma chave, teste texto e imagem e instale os agentes da casa.
+
+3
+00:00:09.483 --> 00:00:15.242
+Configure uma chave, teste texto e imagem e instale os agentes prontos da casa.
+
+4
+00:00:16.683 --> 00:00:20.491
+No modo Tokens do vendedor, cole uma única chave.
+
+5
+00:00:20.771 --> 00:00:25.253
+Texto e imagem usam a mesma chave e base URL.
+
+6
+00:00:25.533 --> 00:00:29.654
+Sem VENDOR_AI_BASE_URL, configure o seu provedor BYOK.
+
+7
+00:00:29.934 --> 00:00:34.126
+Salve e use Testar para ver cada resultado separadamente.
+
+8
+00:00:35.550 --> 00:00:38.708
+Escolha a casa e crie os agentes prontos.
+
+9
+00:00:38.988 --> 00:00:45.629
+A rota POST /ai/agents/factory é idempotente; executar de novo não duplica os agentes.
+
+10
+00:00:45.909 --> 00:00:54.047
+Eles começam em Aprovar, e os modelos de resposta do Suporte precisam ser revisados e aprovados antes do uso.
+
+11
+00:00:55.483 --> 00:01:00.000
+A mesma rota pode ser chamada pelo passo Ativar agentes no onboarding.
+
+12
+00:01:00.280 --> 00:01:03.914
+A chamada cria apenas o que falta para a casa informada.
+
+13
+00:01:05.350 --> 00:01:09.715
+Confira o custo estimado por agente e o consumo no painel de IA.
+
+14
+00:01:09.995 --> 00:01:17.101
+Os limites diário e mensal continuam valendo; se a imagem falhar, o teste mostra essa falha separadamente.
+
+15
+00:01:18.517 --> 00:01:20.978
+Os agentes começam em Aprovar.
+
+16
+00:01:21.258 --> 00:01:25.995
+Revise os limites e as respostas-modelo do Suporte antes de usar.
+

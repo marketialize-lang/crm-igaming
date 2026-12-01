@@ -1,0 +1,66 @@
+WEBVTT
+
+1
+00:00:00.450 --> 00:00:02.389
+Agentes de IA listos.
+
+2
+00:00:02.669 --> 00:00:08.602
+Configure una clave, pruebe texto e imágenes e instale los agentes de la casa.
+
+3
+00:00:10.017 --> 00:00:15.949
+Configure una clave, pruebe texto e imágenes e instale los agentes listos de la casa.
+
+4
+00:00:17.383 --> 00:00:21.319
+En el modo Tokens del vendedor, pegue una sola clave.
+
+5
+00:00:21.599 --> 00:00:25.697
+Texto e imágenes usan la misma clave y URL base.
+
+6
+00:00:25.977 --> 00:00:29.635
+Sin VENDOR_AI_BASE_URL, configure su proveedor BYOK.
+
+7
+00:00:29.915 --> 00:00:33.549
+Guarde y use Probar para ver cada resultado por separado.
+
+8
+00:00:34.983 --> 00:00:37.897
+Elija la casa y cree los agentes listos.
+
+9
+00:00:38.177 --> 00:00:44.308
+POST /ai/agents/factory es idempotente: repetirlo no duplica agentes.
+
+10
+00:00:44.588 --> 00:00:52.250
+Empiezan en modo Aprobar y las respuestas de ejemplo de Soporte deben revisarse y aprobarse antes de usarlas.
+
+11
+00:00:53.683 --> 00:00:58.014
+El paso Activar agentes del asistente usa la misma ruta.
+
+12
+00:00:58.294 --> 00:01:01.405
+Solo crea lo que falta para la casa seleccionada.
+
+13
+00:01:02.850 --> 00:01:07.680
+Revise el costo estimado por agente y el consumo en el panel de IA.
+
+14
+00:01:07.960 --> 00:01:14.647
+Siguen vigentes los límites diarios y mensuales; si falla la imagen, la prueba lo indica por separado.
+
+15
+00:01:16.083 --> 00:01:18.719
+Los agentes empiezan en modo Aprobar.
+
+16
+00:01:18.999 --> 00:01:24.223
+Revise los límites y las respuestas de ejemplo de Soporte antes de usarlas.
+

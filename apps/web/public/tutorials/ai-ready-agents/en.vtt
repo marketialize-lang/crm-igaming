@@ -1,0 +1,66 @@
+WEBVTT
+
+1
+00:00:00.450 --> 00:00:02.199
+Ready-made AI agents.
+
+2
+00:00:02.479 --> 00:00:07.237
+Set one key, test text and images, and install the agents for the brand.
+
+3
+00:00:08.650 --> 00:00:14.239
+Set one key, test text and images, and install the ready-made agents for the brand.
+
+4
+00:00:15.683 --> 00:00:18.329
+In Seller tokens mode, paste one key.
+
+5
+00:00:18.609 --> 00:00:22.086
+Text and image use the same key and base URL.
+
+6
+00:00:22.366 --> 00:00:27.315
+Without VENDOR_AI_BASE_URL, configure your own BYOK provider.
+
+7
+00:00:27.595 --> 00:00:30.689
+Save, then use Test to see each result separately.
+
+8
+00:00:32.117 --> 00:00:35.146
+Choose the brand and create the ready-made agents.
+
+9
+00:00:35.426 --> 00:00:43.042
+POST /ai/agents/factory is idempotent, so running it again does not duplicate agents.
+
+10
+00:00:43.322 --> 00:00:49.445
+They start in Approve mode, and Support sample answers must be reviewed and approved before use.
+
+11
+00:00:50.883 --> 00:00:54.595
+The Activate agents onboarding step calls the same route.
+
+12
+00:00:54.875 --> 00:00:58.502
+It creates only what is missing for the selected brand.
+
+13
+00:00:59.917 --> 00:01:04.439
+Review estimated cost per agent and usage in the AI panel.
+
+14
+00:01:04.719 --> 00:01:11.397
+Daily and monthly caps still apply; if image generation fails, its test reports that separately.
+
+15
+00:01:12.817 --> 00:01:14.993
+Agents start in Approve mode.
+
+16
+00:01:15.273 --> 00:01:18.601
+Review the caps and Support sample answers before use.
+
