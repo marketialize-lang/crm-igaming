@@ -145,6 +145,8 @@ Depósito **confirmado** (dinheiro caiu).
 | `bonus_cancelado` | `bonus_grant_id` | `reason` |
 | `aposta` | `bet_id`, `stake`, `currency`, `category` | `payout`, `game_id`, `provider` (v1.1) |
 | `login` | — | `ip`, `device_id`, `user_agent` |
+| `responsible_pause` | `active` (true/false) | `until` | Estado verificado de pausa responsável; `active: true` sem `until` permanece ativo até novo evento inativo |
+| `deposit_limit` | `active` (true/false) | — | Estado verificado de limite de depósito ativo; o evento mais recente prevalece |
 | `kyc` | `status` (`pendente`, `aprovado`, `rejeitado`) | — |
 | `chargeback` | `transaction_id`, `amount`, `currency` | `reason` |
 | `ticket_aberto` | `ticket_id` | `subject` |

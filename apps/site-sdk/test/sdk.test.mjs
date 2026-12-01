@@ -151,3 +151,25 @@ test("free missions: o SDK lê o progresso e confirma a orientação de jogo res
   assert.equal(calls.at(-1).body.readConfirmed, true);
   await assert.rejects(CrmSite.completeMission("bad-id"), /id de missão inválido/);
 });
+
+test("gamificação: widgets usam token assinado, eventos idempotentes, roleta e loja", async () => {
+  const eventId="123e4567-e89b-42d3-a456-426614174000";const calls=[];
+  const snapshot=[{id:"c1",kind:"challenge",title:{"pt-BR":"Sequência"},progress:2,score:2,config:{target:5},eligible:true}];
+  const fetch=fakeApi({
+    "GET /config":{push:{enabled:false},popup:{enabled:false},vapidPublicKey:null},
+    "GET /gamification":snapshot,
+    "POST /gamification/events":{accepted:true,granted:2},
+    "POST /gamification/roulette/spin":{eligible:true,prize:{id:"p1",coins:10}},
+    "POST /gamification/shop/item-1/buy":{eligible:true,balance:5},
+  },calls);
+  await CrmSite.init({apiUrl:"https://crm.test/api/v1",brandKey:"pk",playerToken:"signed",fetch,env:{},popup:false});
+  assert.deepEqual(await CrmSite.gamification(),snapshot);
+  assert.deepEqual(await CrmSite.trackGamificationEvent("spin",eventId,1,0),{accepted:true,granted:2});
+  assert.deepEqual(await CrmSite.spinRoulette(),{eligible:true,prize:{id:"p1",coins:10}});
+  assert.deepEqual(await CrmSite.buyShopItem("item-1"),{eligible:true,balance:5});
+  assert.deepEqual(calls.filter(x=>x.path==="/gamification/events")[0].body,{event:"spin",eventId,value:1,seconds:0});
+  assert.ok(calls.filter(x=>x.path!=="/config").every(x=>x.headers.authorization==="Bearer signed"));
+  const shopCall=calls.find(x=>x.path==="/gamification/shop/item-1/buy");
+  assert.match(shopCall.body.idempotencyKey,/^[0-9a-f-]{36}$/i);
+  await assert.rejects(CrmSite.trackGamificationEvent("loss",eventId),/perdas nunca/);
+});
