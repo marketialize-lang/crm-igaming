@@ -2675,8 +2675,8 @@
     }
   },
   "profit": {
-    "titleA": "Real",
-    "titleB": "profit",
+    "titleA": "From GGR to",
+    "titleB": "net profit",
     "subtitle": "What is really left after bonuses, game royalties, payment fees, tax and commissions — per player, brand, country and game.",
     "period": "Period",
     "lastDays": "Last {n} days",
@@ -2694,7 +2694,7 @@
     "empty": "No data in the period. Real profit is computed every day for the previous day; use \"Recalculate history\" if the brand just started sending data.",
     "perMonth": "/month",
     "waterfall": "From GGR to real profit",
-    "waterfallHint": "Each bar takes a part out of GGR: bonuses, royalty, payment fees, tax and commissions.",
+    "waterfallHint": "Select any bar to inspect its query and source entries.",
     "step": {
       "ggr": "GGR",
       "bonus": "Bonus",
@@ -2702,7 +2702,12 @@
       "payment": "Payment",
       "tax": "Tax",
       "commissions": "Commissions",
-      "net": "Real profit"
+      "net": "Real profit",
+      "ngr": "NGR",
+      "chargebacks": "Chargebacks",
+      "messaging": "Channel delivery",
+      "ai": "AI cost",
+      "payroll": "Payroll"
     },
     "card": {
       "ggr": "GGR",
@@ -2753,6 +2758,49 @@
       "prioritize": "Prioritize",
       "prioritized": "Prioritized",
       "transparency": "Transparency: the CAIYUAN creator's games have a configurable royalty (default 0%). Prioritizing only highlights the provider and uses it in the migration scenario; the owner decides and nothing changes by itself."
+    },
+    "detail": {
+      "close": "Close",
+      "query": "Query used",
+      "date": "Date",
+      "origin": "Query and source",
+      "empty": "No source entries were found for this step in the period."
+    },
+    "export": {
+      "csv": "Download CSV",
+      "pdf": "Download PDF",
+      "stage": "Step",
+      "amount": "Amount"
+    },
+    "comparison": {
+      "title": "Previous period and target",
+      "previous": "Previous period",
+      "net": "Previous net profit",
+      "target": "Monthly target",
+      "none": "The comparison uses the immediately preceding period."
+    },
+    "alerts": {
+      "title": "Cost alerts",
+      "ratio": "over GGR compared with the previous period",
+      "none": "No cost increased by 20% or more relative to the previous GGR ratio."
+    },
+    "reports": {
+      "title": "Delivered profit reports",
+      "hint": "The agent sends the waterfall, top gains and losses, recorded activity and measured incremental profit. Delivery time uses your account time zone.",
+      "frequency": "Frequency",
+      "daily": "Daily",
+      "weekly": "Weekly",
+      "monthly": "Monthly",
+      "channels": "Authorized channels",
+      "telegram": "Telegram",
+      "whatsapp": "WhatsApp",
+      "email": "Email",
+      "language": "Report language",
+      "userLanguage": "Account language",
+      "hour": "Send from (local hour)",
+      "enabled": "Enable reports",
+      "save": "Save preferences",
+      "saved": "Preferences saved."
     }
   },
   "costs": {

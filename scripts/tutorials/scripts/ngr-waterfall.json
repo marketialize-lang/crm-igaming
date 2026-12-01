@@ -1,0 +1,42 @@
+{
+  "id": "ngr-waterfall",
+  "scenes": [
+    { "kind": "title" },
+    {
+      "kind": "screen",
+      "route": "/profit",
+      "actions": [{ "wait": 800 }],
+      "highlight": "[data-tour=profit-waterfall]",
+      "narration": {
+        "pt-BR": "A cascata fecha a conta desde o GGR: bônus levam ao NGR; depois entram impostos, pagamentos, royalties, comissões, chargebacks, mensagens, IA e folha.",
+        "en": "The waterfall reconciles the result from GGR: bonuses lead to NGR, followed by tax, payment fees, royalties, commissions, chargebacks, messaging, AI and payroll.",
+        "zh-CN": "瀑布图从 GGR 展示完整核算：扣除红利得到 NGR，再计入税费、支付手续费、版税、佣金、拒付、消息、AI 和工资。",
+        "es": "La cascada concilia el resultado desde el GGR: los bonos llevan al NGR; después se descuentan impuestos, pagos, regalías, comisiones, contracargos, mensajes, IA y nómina."
+      }
+    },
+    {
+      "kind": "screen",
+      "route": "/profit",
+      "actions": [{ "wait": 800 }],
+      "highlight": "[data-tour=profit-waterfall]",
+      "narration": {
+        "pt-BR": "Clique em um degrau para conferir a consulta e os lançamentos de origem. O detalhe respeita a casa e o país escolhidos.",
+        "en": "Select a step to inspect its query and source entries. Details respect the selected brand and country.",
+        "zh-CN": "点击任一阶段可查看对应查询和来源记录。明细遵循所选站点和国家范围。",
+        "es": "Seleccione un paso para revisar su consulta y los asientos de origen. El detalle respeta la casa y el país seleccionados."
+      }
+    },
+    {
+      "kind": "screen",
+      "route": "/profit",
+      "actions": [{ "wait": 800 }],
+      "highlight": "[data-tour=profit-report-settings]",
+      "narration": {
+        "pt-BR": "Configure os relatórios diários, semanais ou mensais e escolha Telegram, WhatsApp já vinculado ou e-mail da sua conta. Os números passam pela conferência automática.",
+        "en": "Schedule daily, weekly or monthly reports and choose Telegram, a linked WhatsApp account or your account email. Report figures pass an automatic verification check.",
+        "zh-CN": "设置日报、周报或月报，并选择 Telegram、已关联的 WhatsApp 或账户邮箱。报告中的数字会经过自动核验。",
+        "es": "Configure informes diarios, semanales o mensuales y elija Telegram, un WhatsApp vinculado o el correo de su cuenta. Las cifras pasan por una verificación automática."
+      }
+    }
+  ]
+}

@@ -2675,8 +2675,8 @@
     }
   },
   "profit": {
-    "titleA": "真实",
-    "titleB": "利润",
+    "titleA": "从 GGR 到",
+    "titleB": "净利润",
     "subtitle": "扣除红利、游戏版税、支付手续费、税费和佣金之后真正剩下的钱——按会员、站点、国家和游戏统计。",
     "period": "周期",
     "lastDays": "最近 {n} 天",
@@ -2694,7 +2694,7 @@
     "empty": "该周期没有数据。真实利润每天按前一天计算;站点刚开始推送数据时,请点击「重新计算历史」。",
     "perMonth": "/月",
     "waterfall": "从公司输赢(GGR)到真实利润",
-    "waterfallHint": "每根柱子从 GGR 中扣掉一部分:红利、版税、支付手续费、税费和佣金。",
+    "waterfallHint": "点击任意柱形可查看查询及来源记录。",
     "step": {
       "ggr": "GGR",
       "bonus": "红利",
@@ -2702,7 +2702,12 @@
       "payment": "支付",
       "tax": "税费",
       "commissions": "佣金",
-      "net": "真实利润"
+      "net": "真实利润",
+      "ngr": "NGR",
+      "chargebacks": "拒付",
+      "messaging": "各渠道发送",
+      "ai": "AI 成本",
+      "payroll": "工资"
     },
     "card": {
       "ggr": "公司输赢(GGR)",
@@ -2753,6 +2758,49 @@
       "prioritize": "优先",
       "prioritized": "已优先",
       "transparency": "透明说明:CAIYUAN 创始人的游戏版税可配置(默认 0%)。「优先」只是突出该服务商并用于迁移情景;由老板决定,系统不会自动更改。"
+    },
+    "detail": {
+      "close": "关闭",
+      "query": "使用的查询",
+      "date": "日期",
+      "origin": "查询与来源",
+      "empty": "此期间未找到该阶段的来源记录。"
+    },
+    "export": {
+      "csv": "下载 CSV",
+      "pdf": "下载 PDF",
+      "stage": "阶段",
+      "amount": "金额"
+    },
+    "comparison": {
+      "title": "上期与目标",
+      "previous": "上期",
+      "net": "上期净利润",
+      "target": "月度目标",
+      "none": "对比区间为紧邻的上一个期间。"
+    },
+    "alerts": {
+      "title": "成本提醒",
+      "ratio": "占 GGR 的比例，高于上一期间",
+      "none": "没有成本相较上一期间的 GGR 比例上升 20% 或以上。"
+    },
+    "reports": {
+      "title": "利润报告发送",
+      "hint": "智能体会发送瀑布图、主要收益与亏损、已记录活动和测得的增量利润。发送时间使用账户时区。",
+      "frequency": "频率",
+      "daily": "每日",
+      "weekly": "每周",
+      "monthly": "每月",
+      "channels": "已授权渠道",
+      "telegram": "Telegram",
+      "whatsapp": "WhatsApp",
+      "email": "电子邮件",
+      "language": "报告语言",
+      "userLanguage": "账户语言",
+      "hour": "本地发送时间",
+      "enabled": "启用报告",
+      "save": "保存设置",
+      "saved": "设置已保存。"
     }
   },
   "costs": {
