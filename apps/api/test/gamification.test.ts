@@ -30,11 +30,19 @@ test("T35: desafios, ledger idempotente, bloqueio responsável e RLS por tenant"
   const mechanics=await snap.json() as {id:string;kind:string;eligible:boolean;progress:number;balance:number}[];
   assert.equal(mechanics[0]?.eligible,true);assert.equal(mechanics[0]?.progress,2);
 
-  await ownerQuery(ctx.a.tenantId,`update players set deposit_limit_active=true where tenant_id=$1 and external_id=$2`,[ctx.a.tenantId,ext]);
+  const limitedAt=new Date().toISOString();
+  await sendEvents(ctx.url,brand,{event_id:uid(),player_id:ext,occurred_at:limitedAt,type:"deposit_limit",active:true});
   const blocked=await (await site("/gamification")).json() as {eligible:boolean;blocked:string}[];
   assert.equal(blocked[0]?.eligible,false);assert.equal(blocked[0]?.blocked,"limite_ativo");
   const denied=await site("/gamification/events",{method:"POST",body:JSON.stringify({event:"spin",eventId:"333e4567-e89b-42d3-a456-426614174000"})});
   assert.deepEqual(await denied.json(),{accepted:false,reason:"limite_ativo",granted:0});
+  await sendEvents(ctx.url,brand,{event_id:uid(),player_id:ext,occurred_at:new Date(Date.now()-60_000).toISOString(),type:"deposit_limit",active:false});
+  assert.equal(((await (await site("/gamification")).json()) as {eligible:boolean}[])[0]?.eligible,false,"evento antigo não limpa limite ativo");
+  await sendEvents(ctx.url,brand,{event_id:uid(),player_id:ext,occurred_at:new Date(Date.now()+1_000).toISOString(),type:"deposit_limit",active:false});
+  assert.equal(((await (await site("/gamification")).json()) as {eligible:boolean}[])[0]?.eligible,true);
+  await sendEvents(ctx.url,brand,{event_id:uid(),player_id:ext,occurred_at:new Date(Date.now()+2_000).toISOString(),type:"responsible_pause",active:true});
+  const paused=await (await site("/gamification")).json() as {eligible:boolean;blocked:string}[];
+  assert.equal(paused[0]?.eligible,false);assert.equal(paused[0]?.blocked,"pausa_responsavel");
   const loss=await site("/gamification/events",{method:"POST",body:JSON.stringify({event:"loss",eventId:"444e4567-e89b-42d3-a456-426614174000"})});
   assert.equal(loss.status,400,"evento de perda nunca gera pontos");
 

@@ -1,7 +1,10 @@
 -- Gamificação com orçamento, holdout determinístico e isolamento por casa.
 ALTER TABLE players
+  ADD COLUMN IF NOT EXISTS responsible_pause_active boolean NOT NULL DEFAULT false,
   ADD COLUMN IF NOT EXISTS responsible_pause_until timestamptz,
-  ADD COLUMN IF NOT EXISTS deposit_limit_active boolean NOT NULL DEFAULT false;
+  ADD COLUMN IF NOT EXISTS responsible_pause_at timestamptz,
+  ADD COLUMN IF NOT EXISTS deposit_limit_active boolean NOT NULL DEFAULT false,
+  ADD COLUMN IF NOT EXISTS deposit_limit_at timestamptz;
 
 CREATE TABLE gamification_mechanics (
   id uuid PRIMARY KEY DEFAULT gen_random_uuid(),

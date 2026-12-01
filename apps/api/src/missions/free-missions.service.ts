@@ -75,7 +75,7 @@ export class FreeMissionsService {
   }
 
   private async player(tx: Tx, tenantId: string, brandId: string, externalId: string) {
-    const p = await one(tx, sql`select id, self_excluded, self_excluded_until, rg_level, rg_hold_until, responsible_pause_until, deposit_limit_active from players where tenant_id=${tenantId} and brand_id=${brandId} and external_id=${externalId}`);
+    const p = await one(tx, sql`select id, self_excluded, self_excluded_until, rg_level, rg_hold_until, responsible_pause_active, responsible_pause_until, deposit_limit_active from players where tenant_id=${tenantId} and brand_id=${brandId} and external_id=${externalId}`);
     if (!p) throw notFound("jogador");
     return p;
   }
@@ -85,7 +85,7 @@ export class FreeMissionsService {
     const rg = responsibleGameFilter({ self_excluded: p.self_excluded, rg_level: p.rg_level });
     if (rg === "autoexcluido") return "autoexcluido";
     if (rg === "risco_de_dano" || (p.rg_hold_until && new Date(p.rg_hold_until) > new Date())) return "risco";
-    if (p.responsible_pause_until && new Date(p.responsible_pause_until) > new Date()) return "pausa_responsavel";
+    if (p.responsible_pause_active || (p.responsible_pause_until && new Date(p.responsible_pause_until) > new Date())) return "pausa_responsavel";
     if (p.deposit_limit_active) return "limite_ativo";
     return null;
   }

@@ -74,7 +74,7 @@ export class GamificationService {
   }
 
   private async player(tx: Tx, a: SiteAuth) {
-    const p = await one(tx, sql`select id,self_excluded,self_excluded_until,rg_level,rg_hold_until,responsible_pause_until,deposit_limit_active,device_id,document_hash from players where tenant_id=${a.tenantId} and brand_id=${a.brandId} and external_id=${a.externalId}`);
+    const p = await one(tx, sql`select id,self_excluded,self_excluded_until,rg_level,rg_hold_until,responsible_pause_active,responsible_pause_until,deposit_limit_active,device_id,document_hash from players where tenant_id=${a.tenantId} and brand_id=${a.brandId} and external_id=${a.externalId}`);
     if (!p) throw notFound("jogador");
     return p;
   }
@@ -83,7 +83,7 @@ export class GamificationService {
     const now = Date.now();
     if (p.self_excluded || (p.self_excluded_until && new Date(p.self_excluded_until).getTime() > now)) return "autoexcluido";
     if (Number(p.rg_level ?? 0) >= 2 || (p.rg_hold_until && new Date(p.rg_hold_until).getTime() > now)) return "risco_de_dano";
-    if (p.responsible_pause_until && new Date(p.responsible_pause_until).getTime() > now) return "pausa_responsavel";
+    if (p.responsible_pause_active || (p.responsible_pause_until && new Date(p.responsible_pause_until).getTime() > now)) return "pausa_responsavel";
     if (p.deposit_limit_active) return "limite_ativo";
     return null;
   }
@@ -298,7 +298,7 @@ export class GamificationService {
       if(!m||m.kind!=="tournament"||!allowedBrand(user,m.brand_id))throw notFound("torneio");
       if(!m.ends_at||new Date(m.ends_at)>new Date())throw badRequest("aguarde o encerramento do torneio para fechar o ranking");
       const cfg=m.config as Record<string,unknown>,tiers=Array.isArray(cfg.prizes)?cfg.prizes as Record<string,unknown>[]:[];
-      const winners=await rows(tx,sql`select gp.*,p.self_excluded,p.self_excluded_until,p.rg_level,p.rg_hold_until,p.responsible_pause_until,p.deposit_limit_active,
+      const winners=await rows(tx,sql`select gp.*,p.self_excluded,p.self_excluded_until,p.rg_level,p.rg_hold_until,p.responsible_pause_active,p.responsible_pause_until,p.deposit_limit_active,
         row_number() over(order by gp.score desc,gp.created_at asc)::int rank from gamification_participants gp join players p on p.id=gp.player_id
         where gp.mechanic_id=${id} and gp.arm='treated' and gp.blocked_reason is null order by gp.score desc,gp.created_at asc`);
       const paid=[];
@@ -322,7 +322,7 @@ export class GamificationService {
       const sender=await this.player(tx,a);if(this.blocked(sender))throw forbidden("presentes indisponíveis para esta conta");
       const m=await one(tx,sql`select * from gamification_mechanics where tenant_id=${a.tenantId} and brand_id=${a.brandId} and kind='coins' and active and starts_at<=now() and (ends_at is null or ends_at>now()) and coalesce((config->>'allowGifts')::boolean,false) order by created_at desc limit 1 for update`);
       if(!m)throw notFound("presentes desligados");
-      const receiver=await one(tx,sql`select id,external_id,self_excluded,self_excluded_until,rg_level,rg_hold_until,responsible_pause_until,deposit_limit_active,device_id,document_hash from players where tenant_id=${a.tenantId} and brand_id=${a.brandId} and external_id=${recipientExternalId}`);
+      const receiver=await one(tx,sql`select id,external_id,self_excluded,self_excluded_until,rg_level,rg_hold_until,responsible_pause_active,responsible_pause_until,deposit_limit_active,device_id,document_hash from players where tenant_id=${a.tenantId} and brand_id=${a.brandId} and external_id=${recipientExternalId}`);
       if(!receiver||String(receiver.id)===String(sender.id)||this.blocked(receiver))throw forbidden("destinatário não elegível");
       const s=await this.participant(tx,a,m,sender),r=await this.participant(tx,a,m,receiver);
       if(s.blocked||r.blocked||!s.entry||!r.entry||s.entry.arm!=="treated"||r.entry.arm!=="treated")throw forbidden("presentes não disponíveis para este grupo");

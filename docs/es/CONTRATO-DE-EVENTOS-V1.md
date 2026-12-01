@@ -147,6 +147,8 @@ Un depósito **confirmado** (dinero recibido).
 | `bonus_cancelado` (bono cancelado) | `bonus_grant_id` | `reason` |
 | `aposta` (apuesta individual) | `bet_id`, `stake`, `currency`, `category` | `payout`, `game_id`, `provider` (v1.1) |
 | `login` | — | `ip`, `device_id`, `user_agent` |
+| `responsible_pause` (pausa responsable) | `active` (true/false) | `until` | Estado verificado de la pausa; `active: true` sin `until` permanece activo hasta un evento inactivo posterior |
+| `deposit_limit` (límite de depósito) | `active` (true/false) | — | Estado verificado del límite de depósito activo; prevalece el evento más reciente |
 | `kyc` | `status` (`pendente` pendiente, `aprovado` aprobado, `rejeitado` rechazado) | — |
 | `chargeback` | `transaction_id`, `amount`, `currency` | `reason` |
 | `ticket_aberto` (ticket de soporte abierto) | `ticket_id` | `subject` |
