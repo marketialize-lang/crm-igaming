@@ -124,6 +124,81 @@ export class IntegrationsService {
     return { ok: results.every((r) => r.ok), rulesApplied: rules.length, results };
   }
 
+  /** Diagnóstico agregado de 30 dias. Nunca retorna payloads, IDs de eventos ou dados de jogadores. */
+  async validateIntegration(user: SessionUser, brandId: string) {
+    return this.db.withTenant(user.tenantId, async (tx) => {
+      const brand = await this.brands.getBrand(tx, brandId, user);
+      const currency = String((brand.settings as { currency?: string }).currency ?? "USD").toUpperCase();
+      const timezone = String((brand.settings as { timezone?: string }).timezone ?? "UTC");
+      const counts = await rows(tx, sql`
+        select type, count(*)::int as count,
+          count(*) filter (where status = 'rejected')::int as rejected
+        from events_raw where brand_id = ${brandId} and received_at >= now() - interval '30 days'
+        group by type`);
+      const totals = await one(tx, sql`
+        select count(*)::int as total,
+          count(*) filter (where status <> 'rejected')::int as accepted,
+          count(*) filter (where status = 'rejected')::int as rejected,
+          count(*) filter (where occurred_at < received_at - interval '2 hours' and status <> 'rejected')::int as delayed,
+          count(*) filter (where payload ? 'currency' and upper(payload->>'currency') <> ${currency})::int as currency_mismatch,
+          count(*) filter (where type in ('deposito','deposito_iniciado','saque_solicitado','saque_pago','saque_cancelado','deposito_falhou','chargeback','aposta','saldo_canal')
+            and (payload->>'amount') is not null and nullif(payload->>'currency', '') is null)::int as currency_missing,
+          count(*) filter (where status = 'rejected' and coalesce(error, '') like 'invalid_payload: occurred_at%')::int as timezone_rejected,
+          count(*) filter (where status <> 'rejected' and coalesce(payload->>'occurred_at', '') !~ '([Zz]|[+-][0-9]{2}:[0-9]{2})$')::int as timezone_without_offset
+        from events_raw where brand_id = ${brandId} and received_at >= now() - interval '30 days'`);
+      const duplicateEvents = await one(tx, sql`
+        select count(*)::int as count from (
+          select event_id from events_raw where brand_id = ${brandId} and received_at >= now() - interval '30 days'
+            and event_id is not null group by event_id having count(*) > 1
+        ) d`);
+      const duplicateTransactions = await one(tx, sql`
+        select count(*)::int as count from (
+          select type, payload->>'transaction_id' from events_raw where brand_id = ${brandId}
+            and received_at >= now() - interval '30 days' and status <> 'rejected' and payload ? 'transaction_id'
+          group by type, payload->>'transaction_id' having count(*) > 1
+        ) d`);
+      const requiredFields = await rows(tx, sql`
+        select error from events_raw where brand_id = ${brandId} and received_at >= now() - interval '30 days'
+          and status = 'rejected' and coalesce(error, '') like 'invalid_payload:%'`);
+      const fieldCounts = new Map<string, number>();
+      for (const row of requiredFields) {
+        const field = /^invalid_payload:\s*([^:]+)/.exec(String(row.error))?.[1]?.trim() ?? "evento";
+        fieldCounts.set(field, (fieldCounts.get(field) ?? 0) + 1);
+      }
+      const eventTypes = counts.map((row) => ({ type: row.type ?? "unknown", count: row.count, rejected: row.rejected }));
+      const byType = new Map(eventTypes.map((row) => [row.type, row.count - row.rejected]));
+      const requiredTypes = ["cadastro", "deposito"];
+      const recommendedTypes = ["deposito_iniciado", "saque_solicitado", "saque_pago", "chargeback", "autoexclusao"];
+      const missingRequiredEvents = requiredTypes.filter((type) => !byType.get(type));
+      const missingRecommendedEvents = recommendedTypes.filter((type) => !byType.get(type));
+      const n = (v: unknown) => Number(v ?? 0);
+      const total = n(totals?.total);
+      const duplicateCount = n(duplicateEvents?.count) + n(duplicateTransactions?.count);
+      const currencyIssues = n(totals?.currency_mismatch) + n(totals?.currency_missing);
+      const timestampIssues = n(totals?.timezone_rejected) + n(totals?.timezone_without_offset);
+      const rejectedRate = total ? n(totals?.rejected) / total : 1;
+      const delayedRate = total ? n(totals?.delayed) / total : 0;
+      const score = total ? Math.max(0, Math.round(100
+        - missingRequiredEvents.length * 15
+        - Math.min(25, rejectedRate * 100)
+        - Math.min(20, duplicateCount * 5)
+        - Math.min(20, delayedRate * 100)
+        - Math.min(20, currencyIssues * 5)
+        - Math.min(15, timestampIssues * 5))) : 0;
+      return {
+        brandId, windowDays: 30, score,
+        timezone, currency,
+        totals: { events: total, accepted: n(totals?.accepted), rejected: n(totals?.rejected) },
+        eventTypes, missingRequiredEvents, missingRecommendedEvents,
+        duplicates: { eventIds: n(duplicateEvents?.count), transactions: n(duplicateTransactions?.count) },
+        delayedEvents: n(totals?.delayed),
+        currencyIssues: { mismatched: n(totals?.currency_mismatch), missing: n(totals?.currency_missing) },
+        timezoneIssues: { rejectedTimestamp: n(totals?.timezone_rejected), acceptedWithoutOffset: n(totals?.timezone_without_offset) },
+        requiredFields: [...fieldCounts.entries()].map(([field, count]) => ({ field, count })).sort((a, b) => b.count - a.count),
+      };
+    });
+  }
+
   async events(user: SessionUser, brandId: string, q: { status?: string; type?: string; cursor?: string; limit?: number }): Promise<Paginated<EventLogItem>> {
     const limit = Math.min(Math.max(q.limit ?? 50, 1), 200);
     const offset = decodeCursor(q.cursor);

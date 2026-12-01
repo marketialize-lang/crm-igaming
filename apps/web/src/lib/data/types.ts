@@ -31,6 +31,23 @@ export interface ConnectionTestResult {
   errors: { path: string; message: string }[];
 }
 
+export interface IntegrationValidationResult {
+  brandId: string;
+  windowDays: number;
+  score: number;
+  timezone: string;
+  currency: string;
+  totals: { events: number; accepted: number; rejected: number };
+  eventTypes: { type: string; count: number; rejected: number }[];
+  missingRequiredEvents: string[];
+  missingRecommendedEvents: string[];
+  duplicates: { eventIds: number; transactions: number };
+  delayedEvents: number;
+  currencyIssues: { mismatched: number; missing: number };
+  timezoneIssues: { rejectedTimestamp: number; acceptedWithoutOffset: number };
+  requiredFields: { field: string; count: number }[];
+}
+
 export interface EventLogItem {
   id: string;
   eventId: string;
@@ -76,6 +93,7 @@ export interface DataSource {
   getFieldMapping(brandId: string): Promise<{ rules: FieldMappingRule[] }>;
   putFieldMapping(brandId: string, rules: FieldMappingRule[]): Promise<{ rules: FieldMappingRule[] }>;
   connectionTest(brandId: string, sample: unknown): Promise<ConnectionTestResult>;
+  validateIntegration(brandId: string): Promise<IntegrationValidationResult>;
   listEvents(brandId: string, params: { status?: string; type?: string; cursor?: string | null }): Promise<Paginated<EventLogItem>>;
   reprocessEvent(brandId: string, eventId: string): Promise<void>;
   // kanban e jogadores

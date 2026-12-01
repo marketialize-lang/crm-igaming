@@ -836,6 +836,23 @@ export const mockSource: DataSource = {
     }
     return { ok: errors.length === 0, mapped, errors };
   },
+  async validateIntegration(brandId) {
+    await wait(300);
+    const events = eventLog[brandId] ?? [];
+    const counts = new Map<string, number>();
+    for (const event of events) counts.set(event.type, (counts.get(event.type) ?? 0) + 1);
+    const required = ["cadastro", "deposito"];
+    const recommended = ["deposito_iniciado", "saque_solicitado", "saque_pago", "chargeback", "autoexclusao"];
+    return {
+      brandId, windowDays: 30, score: events.length ? 100 : 0, timezone: "UTC", currency: "USD",
+      totals: { events: events.length, accepted: events.filter((e) => e.status !== "rejected").length, rejected: events.filter((e) => e.status === "rejected").length },
+      eventTypes: [...counts].map(([type, count]) => ({ type, count, rejected: events.filter((e) => e.type === type && e.status === "rejected").length })),
+      missingRequiredEvents: required.filter((type) => !counts.has(type)),
+      missingRecommendedEvents: recommended.filter((type) => !counts.has(type)),
+      duplicates: { eventIds: 0, transactions: 0 }, delayedEvents: 0,
+      currencyIssues: { mismatched: 0, missing: 0 }, timezoneIssues: { rejectedTimestamp: 0, acceptedWithoutOffset: 0 }, requiredFields: [],
+    };
+  },
   async listEvents(brandId, { status, type, cursor }) {
     await wait();
     let list = eventLog[brandId] ?? [];

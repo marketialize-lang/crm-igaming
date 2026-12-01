@@ -2583,4 +2583,30 @@ export const GUIDES: Record<string, Record<GuideLocale, Guide>> = {
       tips: ["Reenvíe solo con 5xx, 429 (respete Retry-After) o falla de red; 400/401/403 se corrigen, no se reenvían.", "Un reloj desfasado más de 5 minutos hace rechazar la solicitud: use NTP.", "Para volumen alto, envíe lotes de hasta 500 eventos."],
     },
   },
+  "integration-validation": {
+    "pt-BR": {
+      why: "Valide o conector antes de operar e encontre lacunas de contrato, duplicidades e atrasos numa janela recente.",
+      how: "Integrações > Validar minha integração.",
+      steps: ["Escolha a casa que deseja conferir.", "Execute a validação para analisar os últimos 30 dias.", "Confira a nota de prontidão, eventos obrigatórios ausentes e tipos recomendados ainda não recebidos.", "Revise rejeições e contagens de campos, moeda, timestamps, atrasos e duplicidades.", "Corrija o mapeamento ou o emissor na plataforma e valide de novo."],
+      tips: ["O relatório é agregado e não exibe payloads ou dados pessoais.", "A nota resume contagens e não substitui os testes de conexão por amostra.", "Timestamps sem fuso e eventos com mais de duas horas de atraso exigem revisão do relógio e da origem."],
+    },
+    en: {
+      why: "Validate the connector before operating and find contract gaps, duplicates and delays in a recent window.",
+      how: "Integrations > Validate my integration.",
+      steps: ["Choose the brand to check.", "Run validation to analyze the last 30 days.", "Review the readiness score, missing required events and recommended event types not yet received.", "Check rejection and field, currency, timestamp, delay and duplicate counts.", "Fix the platform mapping or sender, then run validation again."],
+      tips: ["The report is aggregated and does not show payloads or personal data.", "The score summarizes counts and does not replace sample connection tests.", "Timestamps without a time zone and events delayed by more than two hours call for a clock and source review."],
+    },
+    "zh-CN": {
+      why: "上线前验证连接器，及时发现近期数据中的协议缺口、重复项和延迟。",
+      how: "集成 > 验证我的集成。",
+      steps: ["选择要检查的站点。", "运行验证，分析过去 30 天的数据。", "查看就绪度评分、缺少的必需事件以及尚未收到的推荐事件类型。", "检查拒绝、字段、币种、时间戳、延迟和重复项的数量。", "修正平台映射或发送端，然后重新验证。"],
+      tips: ["报告仅提供汇总，不显示原始载荷或个人数据。", "评分是数量汇总，不能替代样例连接测试。", "缺少时区的时间戳以及延迟超过两小时的事件需要检查时钟和来源。"],
+    },
+    es: {
+      why: "Valide el conector antes de operar y encuentre brechas del contrato, duplicados y retrasos en una ventana reciente.",
+      how: "Integraciones > Validar mi integración.",
+      steps: ["Elija la casa que desea revisar.", "Ejecute la validación para analizar los últimos 30 días.", "Revise la nota de preparación, los eventos obligatorios faltantes y los tipos recomendados aún no recibidos.", "Compruebe los conteos de rechazos, campos, moneda, marcas de tiempo, retrasos y duplicados.", "Corrija el mapeo o el emisor de la plataforma y vuelva a validar."],
+      tips: ["El informe es agregado y no muestra payloads ni datos personales.", "La nota resume conteos y no sustituye las pruebas de conexión con muestras.", "Las marcas de tiempo sin zona horaria y los eventos con más de dos horas de retraso requieren revisar el reloj y el origen."],
+    },
+  },
 };

@@ -131,6 +131,35 @@
       }
     },
     {
+      "id": "integration-validation",
+      "icon": "ScanSearch",
+      "routes": ["/integrations"],
+      "title": {
+        "pt-BR": "Validar minha integração",
+        "en": "Validate my integration",
+        "zh-CN": "验证我的集成",
+        "es": "Validar mi integración"
+      },
+      "summary": {
+        "pt-BR": "Encontre eventos faltantes, rejeitados, duplicados, atrasados e problemas de moeda ou fuso.",
+        "en": "Find missing, rejected, duplicated or delayed events and currency or time-zone issues.",
+        "zh-CN": "检查缺失、拒绝、重复或延迟的事件，以及币种或时区问题。",
+        "es": "Detecte eventos faltantes, rechazados, duplicados o atrasados y problemas de moneda o zona horaria."
+      },
+      "video": {
+        "pt-BR": "/tutorials/integration-validation/pt-BR.mp4",
+        "en": "/tutorials/integration-validation/en.mp4",
+        "zh-CN": "/tutorials/integration-validation/zh-CN.mp4",
+        "es": "/tutorials/integration-validation/es.mp4"
+      },
+      "captions": {
+        "pt-BR": "/tutorials/integration-validation/pt-BR.vtt",
+        "en": "/tutorials/integration-validation/en.vtt",
+        "zh-CN": "/tutorials/integration-validation/zh-CN.vtt",
+        "es": "/tutorials/integration-validation/es.vtt"
+      }
+    },
+    {
       "id": "temperature-board",
       "icon": "Columns3",
       "routes": [
