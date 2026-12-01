@@ -11,7 +11,7 @@ export const LICENSE_PREFIX = "CRM1";
 export const PLANS = ["trial", "single", "multi5", "unlimited"] as const;
 export type Plan = (typeof PLANS)[number];
 
-/** Modulos premium (vendidos a parte). Fases 1-2 (CRM, Kanban, WhatsApp, reguas, campanhas) sao nucleo. */
+/** Modulos adicionais da licenca. Fases 1-2 (CRM, Kanban, WhatsApp, reguas, campanhas) sao nucleo. */
 export const PREMIUM_MODULES = [
   "influencers_advanced", // comissao avancada, extrato, portal do influenciador
   "money_layer", // previsao, fila do dia, saude do bonus, monitor de pagamentos
@@ -24,6 +24,15 @@ export type PremiumModule = (typeof PREMIUM_MODULES)[number];
 
 /** Padrao de casas por plano (a licenca pode trazer outro numero). */
 export const PLAN_MAX_BRANDS: Record<Plan, number | null> = { trial: 3, single: 1, multi5: 5, unlimited: null };
+
+/** Condicoes padrao da emissao: compra ilimitada vitalicia; teste permanece com 2 dias e 3 casas. */
+export function defaultLicenseTerms(plan: Plan, issuedAt = new Date()): Pick<LicensePayload, "maxBrands" | "modules" | "expiresAt"> {
+  return {
+    maxBrands: PLAN_MAX_BRANDS[plan],
+    modules: [...PREMIUM_MODULES],
+    expiresAt: plan === "trial" ? new Date(issuedAt.getTime() + 2 * 86_400_000).toISOString() : null,
+  };
+}
 
 export const licensePayloadSchema = z
   .object({
