@@ -9,6 +9,7 @@ import { now as clockNow } from "../common/clock.js";
 import { DbService, one, rows } from "../db/db.service.js";
 import { AiAgentsService } from "./ai-agents.js";
 import { PaymentExceptionsService } from "../money-queue/payment-exceptions.service.js";
+import { FreeMissionsService } from "../missions/free-missions.service.js";
 import { AI_LANGS, AiService } from "./ai.service.js";
 import { RG_PROMPT, rgViolations } from "./rg-guard.js";
 
@@ -19,12 +20,33 @@ export const campaignDraftSchema = scope.extend({
   languages: z.array(z.enum(AI_LANGS)).min(1).max(4),
 });
 export const operationReviewSchema = scope;
+export const gamificationPlanSchema = scope.extend({
+  goal: z.string().trim().min(3).max(500), kind: z.enum(["challenge", "tournament"]),
+  mechanic: z.enum(["secure_account", "read_responsible_play", "tutorial_completion", "consecutive_logins"]),
+  eligiblePlayers: z.number().int().min(0).max(1_000_000), rewardUnitCost: z.number().min(0).max(1_000_000_000),
+  budget: z.number().min(0).max(1_000_000_000), durationDays: z.number().int().min(1).max(90),
+});
 export const decisionSchema = z.object({ approve: z.boolean() });
 const alertKinds = ["queue", "deposits", "withdrawals", "events"] as const;
+export const calculateGamificationBudget = (eligiblePlayers: number, rewardUnitCost: number, budget: number) => {
+  const maximumCost = eligiblePlayers * rewardUnitCost;
+  return { maximumCost, budget, remainingBudget: budget - maximumCost, withinBudget: maximumCost <= budget };
+};
 
 @Injectable()
 export class AiWorkflowsService {
-  constructor(private readonly db: DbService, private readonly audit: AuditService, private readonly ai: AiService, private readonly agents: AiAgentsService, private readonly paymentExceptions: PaymentExceptionsService) {}
+  constructor(private readonly db: DbService, private readonly audit: AuditService, private readonly ai: AiService, private readonly agents: AiAgentsService, private readonly paymentExceptions: PaymentExceptionsService, private readonly missions: FreeMissionsService) {}
+
+  async gamificationPlan(user: SessionUser, agentId: string, body: z.infer<typeof gamificationPlanSchema>, ip?: string) {
+    const agent = await this.agents.configuration(user, agentId, body.brandId, "gamification", body.language);
+    if (rgViolations(body.goal).length) throw new ApiException(422, "ai_workflow_blocked", "pedido bloqueado pelas regras de jogo responsável");
+    const cost = calculateGamificationBudget(body.eligiblePlayers, body.rewardUnitCost, body.budget);
+    const current = await this.missions.list(user, body.brandId); // Mesma API pública de leitura usada por GET /free-missions; nunca grava gamificação.
+    const activeMissions = current.filter((item) => item.active).map((item) => ({ title: item.title, task: item.task, budget: item.totalBudget, spent: item.spent, endsAt: item.endsAt }));
+    const response = await this.ai.structured({ user, fn: "gamification", brandId: body.brandId, agentId, agentVersion: agent.version, ip }, `Suggest one optional, non-monetary engagement challenge or tournament concept in locale ${body.language}. Only propose the supplied safe mechanic. Never reward deposits, wagers, losses or chasing losses. Do not create or modify anything. State that this is a draft for human review. ${RG_PROMPT} Reply only JSON {title:string, description:string}.`, JSON.stringify({ goal: body.goal, kind: body.kind, mechanic: body.mechanic, durationDays: body.durationDays, activeMissions, instructions: agent.instructions }), z.object({ title: z.string().trim().min(1).max(100), description: z.string().trim().min(1).max(700) }), 350);
+    if (rgViolations(`${response.title}\n${response.description}`).length) throw new ApiException(422, "ai_workflow_blocked", "sugestão bloqueada pelas regras de jogo responsável");
+    return { ...response, kind: body.kind, mechanic: body.mechanic, durationDays: body.durationDays, eligiblePlayers: body.eligiblePlayers, rewardUnitCost: body.rewardUnitCost, ...cost, status: "pending_review", activeMissions };
+  }
 
   async campaign(user: SessionUser, agentId: string, body: z.infer<typeof campaignDraftSchema>, ip?: string) {
     const agent = await this.agents.configuration(user, agentId, body.brandId, "campaign", body.language);

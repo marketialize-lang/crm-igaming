@@ -1,9 +1,10 @@
-import { Body, Controller, Get, HttpCode, Param, ParseUUIDPipe, Patch, Post, Query, Req } from "@nestjs/common";
+import { Body, Controller, Get, HttpCode, Param, ParseUUIDPipe, Patch, Post, Put, Query, Req } from "@nestjs/common";
 import { Throttle } from "@nestjs/throttler";
 import type { SessionUser } from "@crm/shared";
 import { CurrentUser, RequirePermission, type AuthedRequest } from "../auth/permissions.js";
 import { parseBody } from "../common/http.js";
-import { agentSchema, AiAgentsService, conversationRunSchema, factorySchema, knowledgeSchema } from "./ai-agents.js";
+import { agentSchema, AiAgentsService, conversationRunSchema, factorySchema, houseRulesSchema, knowledgeSchema } from "./ai-agents.js";
+import { AGENT_EXAMPLES, AGENT_MANUALS } from "./ai-training.js";
 
 @Controller("ai")
 export class AiAgentsController {
@@ -43,6 +44,26 @@ export class AiAgentsController {
   @RequirePermission("settings.manage")
   factory(@Req() req: AuthedRequest, @Body() body: unknown) {
     return this.agents.installFactory(req.user, parseBody(factorySchema, body).brandId, req.ip);
+  }
+
+  @Get("agents/guides")
+  @RequirePermission("settings.manage")
+  guides() { return { manuals: AGENT_MANUALS, examples: AGENT_EXAMPLES }; }
+
+  @Get("agents/health")
+  @RequirePermission("settings.manage")
+  health(@CurrentUser() user: SessionUser) { return this.agents.health(user); }
+
+  @Get("agents/house-rules")
+  @RequirePermission("settings.manage")
+  houseRules(@CurrentUser() user: SessionUser, @Query("brandId", ParseUUIDPipe) brandId: string) {
+    return this.agents.houseRules(user, brandId);
+  }
+
+  @Put("agents/house-rules")
+  @RequirePermission("settings.manage")
+  saveHouseRules(@Req() req: AuthedRequest, @Body() body: unknown) {
+    return this.agents.saveHouseRules(req.user, parseBody(houseRulesSchema, body), req.ip);
   }
 
   @Get("knowledge")
