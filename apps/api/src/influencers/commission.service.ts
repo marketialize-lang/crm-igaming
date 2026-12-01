@@ -357,11 +357,11 @@ export class CommissionService {
     const stored = await one(tx, sql`
       select total::text, currency, status from commission_statements
       where influencer_id = ${q.influencerId} and brand_id = ${q.brandId} and period = ${period}`);
-    let commission: { amount: string; currency: string; status: "pending" | "approved" | "paid" } | null = null;
+    let commission: { amount: string; currency: string; status: "pending" | "approved" | "paid" | "contested" } | null = null;
     if (stored) {
       commission = {
         amount: stored.total, currency: stored.currency,
-        status: stored.status === "pago" ? "paid" : stored.status === "aprovado" ? "approved" : "pending",
+        status: stored.status === "pago" ? "paid" : stored.status === "aprovado" ? "approved" : stored.status === "contestado" ? "contested" : "pending",
       };
     } else {
       const closings = await this.closings(tx, q.brandId);
@@ -378,6 +378,22 @@ export class CommissionService {
       players: Number(totals?.players ?? 0), depositors: Number(totals?.depositors ?? 0), commission,
       playerCodes: codes.map((r) => createHash("sha256").update(`${q.influencerId}:${r.id}`).digest("hex").slice(0, 20)), pageSize,
     };
+  }
+
+  /** Contestacao do parceiro autenticado pelo link secreto: registra motivo sem expor dados de jogador. */
+  async contestFromStatementLink(tx: Tx, q: { tenantId: string; brandId: string; influencerId: string; period: string; comment: string }) {
+    const at = clockNow().toISOString();
+    const changed = await one(tx, sql`
+      update commission_statements set status = 'contestado', approved_at = null, approved_by = null,
+        history = history || jsonb_build_array(jsonb_build_object(
+          'at', ${at}::text, 'to', 'contestado', 'from', status, 'byName', 'parceiro via link',
+          'channel', 'statement_link', 'comment', ${q.comment}::text
+        )), updated_at = now()
+      where tenant_id = ${q.tenantId} and brand_id = ${q.brandId} and influencer_id = ${q.influencerId}
+        and period = ${q.period} and status in ('pendente', 'aprovado')
+      returning id`);
+    if (!changed) throw new ApiException(HttpStatus.CONFLICT, "statement_not_contestable", "este extrato nao pode ser contestado neste estado");
+    return { ok: true, status: "contestado" as const };
   }
 
   /** Previa (periodo aberto) do extrato de 1 influenciador. */

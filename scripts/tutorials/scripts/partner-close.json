@@ -1,0 +1,41 @@
+{
+  "id": "partner-close",
+  "scenes": [
+    { "kind": "title" },
+    {
+      "kind": "screen",
+      "route": "/commissions",
+      "actions": [{ "wait": 900 }],
+      "highlight": "[data-tour=commission-statement]",
+      "narration": {
+        "pt-BR": "Em Comissões, escolha a casa e um período encerrado. Confira atribuição, comissão, chargebacks e estornos no snapshot mensal.",
+        "en": "In Commissions, choose a brand and a closed period. Review attribution, commission, chargebacks and refunds in the monthly snapshot.",
+        "zh-CN": "在「佣金」中选择站点和已结束的月份。请在月度快照中核对归因、佣金、拒付和退款。",
+        "es": "En Comisiones, elija la casa y un período cerrado. Revise atribución, comisión, contracargos y reembolsos en la instantánea mensual."
+      }
+    },
+    {
+      "kind": "screen",
+      "route": "/influencers",
+      "actions": [{ "wait": 900 }],
+      "narration": {
+        "pt-BR": "Gere um link individual do extrato e compartilhe com o parceiro. O link permite escolher idioma e consultar valores sem revelar dados pessoais dos jogadores.",
+        "en": "Create an individual statement link and share it with the partner. It supports language selection and shows totals without revealing players' personal data.",
+        "zh-CN": "生成专属账单链接并分享给合作伙伴。链接支持语言选择，只显示汇总，不会泄露玩家个人数据。",
+        "es": "Genere un enlace individual del extracto y compártalo con el socio. Permite elegir idioma y consultar totales sin revelar datos personales de jugadores."
+      }
+    },
+    {
+      "kind": "screen",
+      "route": "/influencer-statement",
+      "actions": [{ "wait": 900 }],
+      "narration": {
+        "pt-BR": "Se houver divergência, o parceiro informa o motivo pelo formulário do link. A ocorrência entra no histórico e o extrato passa para contestado; após a revisão, responda para voltar a pendente.",
+        "en": "If there is a discrepancy, the partner records the reason through the link form. It is added to the history and the statement becomes disputed; after review, respond to return it to pending.",
+        "zh-CN": "如有差异，合作伙伴可通过链接表单填写原因。异议会写入历史并将账单标记为有异议；核实后回复，账单会回到待处理状态。",
+        "es": "Si hay una discrepancia, el socio registra el motivo en el formulario del enlace. Queda en el historial y el extracto pasa a reclamado; tras revisarlo, responda para volver a pendiente."
+      }
+    },
+    { "kind": "end" }
+  ]
+}

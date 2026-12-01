@@ -5,7 +5,7 @@ import type { Locale } from "@crm/shared/browser";
 import { NextIntlClientProvider, useLocale, useTranslations } from "next-intl";
 import { useEffect, useState } from "react";
 import { LOCALE_OPTIONS, isLocale } from "@/i18n/config";
-import type { SharedInfluencerStatement } from "@/lib/data/fase3";
+import { f3, type SharedInfluencerStatement } from "@/lib/data/fase3";
 import { money, num } from "@/lib/format";
 
 type Messages = typeof import("../../../messages/pt-BR.json")["statementLink"];
@@ -45,6 +45,25 @@ function StatementContent({ locale, onLocale }: { locale: Locale; onLocale: (val
   const [selection, setSelection] = useState({ period: undefined as string | undefined, offset: 0 });
   const [data, setData] = useState<SharedInfluencerStatement | null>(null);
   const [status, setStatus] = useState<"loading" | "ready" | "invalid" | "limited" | "error">("loading");
+  const [comment, setComment] = useState("");
+  const [contestError, setContestError] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+
+  async function submitContest() {
+    if (!data?.commission || comment.trim().length < 3 || submitting) return;
+    setSubmitting(true);
+    setContestError(false);
+    try {
+      const token = window.location.hash.slice(1);
+      await f3.contestSharedStatement(token, data.period, comment.trim());
+      setData({ ...data, commission: { ...data.commission, status: "contested" } });
+      setComment("");
+    } catch {
+      setContestError(true);
+    } finally {
+      setSubmitting(false);
+    }
+  }
 
   useEffect(() => {
     const cancel = new AbortController();
@@ -122,6 +141,20 @@ function StatementContent({ locale, onLocale }: { locale: Locale; onLocale: (val
               ) : <dd>{t("noCommission")}</dd>}
             </div>
           </dl>
+          {data.commission && (data.commission.status === "pending" || data.commission.status === "approved") && (
+            <section className="card space-y-3 p-4" aria-labelledby="contest-title">
+              <h2 id="contest-title" className="font-display text-2xl">{t("contestTitle")}</h2>
+              <p className="text-sm text-muted">{t("contestHelp")}</p>
+              <label className="block space-y-1 text-sm" htmlFor="contest-reason">
+                <span>{t("contestReason")}</span>
+                <textarea id="contest-reason" className="input min-h-24 w-full" maxLength={2000} value={comment} onChange={(e) => setComment(e.target.value)} />
+              </label>
+              {contestError && <p role="alert" className="text-sm text-red-300">{t("contestError")}</p>}
+              <button className="btn-primary" disabled={submitting || comment.trim().length < 3} onClick={submitContest}>
+                {submitting ? t("contestSending") : t("contestSubmit")}
+              </button>
+            </section>
+          )}
           <section className="card space-y-3 p-4">
             <h2 className="font-display text-2xl">{t("codes")}</h2>
             {data.playerCodes.length === 0 ? <p className="text-sm text-muted">{t("noPlayers")}</p> : (

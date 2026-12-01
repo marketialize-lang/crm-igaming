@@ -16,7 +16,7 @@ import {
 } from "./influencers.service.js";
 import { CommissionService, commentSchema, paySchema, previewDealSchema } from "./commission.service.js";
 
-import { StatementLinkService, statementLinkCreate, statementLinkRead } from "./statement-link.service.js";
+import { StatementLinkService, statementLinkContest, statementLinkCreate, statementLinkRead } from "./statement-link.service.js";
 
 const str = (v: unknown) => (typeof v === "string" && v ? v : undefined);
 
@@ -141,6 +141,14 @@ export class InfluencersController {
   @HttpCode(200)
   readStatementLink(@Body() body: unknown) {
     return this.statementLinks.read(parseBody(statementLinkRead, body));
+  }
+
+  @Post("shared/influencer-statement/contest")
+  @Public()
+  @Throttle({ default: { limit: 10, ttl: 60_000 } })
+  @HttpCode(200)
+  contestStatementLink(@Body() body: unknown) {
+    return this.statementLinks.contest(parseBody(statementLinkContest, body));
   }
 
   @Get("influencers/:id/statements/:period")

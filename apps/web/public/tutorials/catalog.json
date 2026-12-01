@@ -407,6 +407,35 @@
       }
     },
     {
+      "id": "partner-close",
+      "icon": "Receipt",
+      "routes": ["/commissions", "/influencer-statement"],
+      "title": {
+        "pt-BR": "Fechamento e contestação de parceiros",
+        "en": "Partner closing and disputes",
+        "zh-CN": "合作伙伴结算与异议",
+        "es": "Cierre y reclamación de socios"
+      },
+      "summary": {
+        "pt-BR": "Feche por mês, confira atribuição e ajustes, e registre divergências pelo link seguro.",
+        "en": "Close by month, review attribution and adjustments, and record discrepancies through the secure link.",
+        "zh-CN": "按月结算，核对归因与调整，并通过安全链接记录差异。",
+        "es": "Cierre por mes, revise atribución y ajustes, y registre discrepancias mediante el enlace seguro."
+      },
+      "video": {
+        "pt-BR": "/tutorials/partner-close/pt-BR.mp4",
+        "en": "/tutorials/partner-close/en.mp4",
+        "zh-CN": "/tutorials/partner-close/zh-CN.mp4",
+        "es": "/tutorials/partner-close/es.mp4"
+      },
+      "captions": {
+        "pt-BR": "/tutorials/partner-close/pt-BR.vtt",
+        "en": "/tutorials/partner-close/en.vtt",
+        "zh-CN": "/tutorials/partner-close/zh-CN.vtt",
+        "es": "/tutorials/partner-close/es.vtt"
+      }
+    },
+    {
       "id": "meta-pixel",
       "icon": "Target",
       "routes": [

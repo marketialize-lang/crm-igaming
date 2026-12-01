@@ -710,6 +710,32 @@ export const GUIDES: Record<string, Record<GuideLocale, Guide>> = {
     },
   },
 
+  "partner-close": {
+    "pt-BR": {
+      why: "O fechamento mensal deixa a comissão reproduzível e oferece ao parceiro um caminho seguro para apontar divergências sem compartilhar dados pessoais de jogadores.",
+      how: "Comissões e Influenciadores > link do extrato do parceiro.",
+      steps: ["Escolha a casa e o mês encerrado em Comissões.", "Revise comissão, atribuição, estornos e chargebacks no extrato fechado.", "Gere ou copie o link individual do parceiro em Influenciadores.", "O parceiro abre o link, escolhe o idioma e registra o motivo da divergência, se houver.", "A contestação aparece no histórico do extrato; revise e responda para devolver o estado a pendente.", "Após aprovação, registre o pagamento com referência para concluir o fluxo."],
+      tips: ["O link não mostra nome, contato ou identificadores reais de jogadores.", "O fechamento e seu hash são imutáveis; fatos tardios entram como ajustes no período seguinte.", "Um extrato pago não pode ser contestado pelo link."],
+    },
+    en: {
+      why: "Monthly closing keeps commission reproducible and gives partners a secure way to flag discrepancies without sharing personal player data.",
+      how: "Commissions and Influencers > the partner's statement link.",
+      steps: ["Choose the brand and closed month in Commissions.", "Review commission, attribution, refunds and chargebacks in the frozen statement.", "Create or copy the partner's individual link under Influencers.", "The partner opens the link, selects a language and records a reason for any discrepancy.", "The dispute appears in statement history; review it and respond to return the statement to pending.", "After approval, record the payment reference to complete the flow."],
+      tips: ["The link shows no player names, contact details or real identifiers.", "The closing and its hash are immutable; late facts become adjustments in the next period.", "A paid statement cannot be disputed through the link."],
+    },
+    "zh-CN": {
+      why: "月度结算可复核佣金，并为合作伙伴提供安全的差异反馈方式，无需共享玩家个人数据。",
+      how: "佣金 > 合作伙伴账单链接；或在「主播」中管理链接。",
+      steps: ["在「佣金」中选择站点和已结束的月份。", "检查冻结账单中的佣金、归因、退款和拒付。", "在「主播」中生成或复制该合作伙伴的专属链接。", "合作伙伴打开链接、选择语言，并为差异填写原因。", "异议会写入账单历史；核实并回复后，账单回到待处理状态。", "批准后填写付款参考信息，完成流程。"],
+      tips: ["链接不会显示玩家姓名、联系方式或真实标识。", "结算及其哈希不可更改；迟到的数据会作为下一期调整。", "已付款的账单不能通过链接提出异议。"],
+    },
+    es: {
+      why: "El cierre mensual permite reproducir las comisiones y ofrece al socio una forma segura de señalar discrepancias sin compartir datos personales de jugadores.",
+      how: "Comisiones y Influencers > enlace del extracto del socio.",
+      steps: ["Elija la casa y el mes cerrado en Comisiones.", "Revise comisión, atribución, reembolsos y contracargos en el extracto congelado.", "Genere o copie el enlace individual del socio en Influencers.", "El socio abre el enlace, elige el idioma y registra el motivo de la discrepancia.", "La reclamación aparece en el historial; revísela y responda para devolver el extracto a pendiente.", "Tras aprobarlo, registre la referencia del pago para completar el flujo."],
+      tips: ["El enlace no muestra nombres, contactos ni identificadores reales de jugadores.", "El cierre y su hash son inmutables; los datos tardíos se ajustan en el período siguiente.", "Un extracto pagado no puede reclamarse desde el enlace."],
+    },
+  },
   "meta-pixel": {
     "pt-BR": {
       why: "O Pixel da Meta envia cadastros e depósitos do servidor para a Conversions API, para que os anúncios otimizem por quem deposita de verdade, mesmo com bloqueadores de rastreamento.",

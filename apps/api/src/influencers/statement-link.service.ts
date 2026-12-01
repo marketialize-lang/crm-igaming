@@ -21,6 +21,11 @@ export const statementLinkRead = z.object({
   period: z.string().regex(/^[1-9]\d{3}-(0[1-9]|1[0-2])$/).optional(),
   offset: z.number().int().min(0).max(2_147_483_647).default(0),
 });
+export const statementLinkContest = z.object({
+  token: z.string().max(80),
+  period: z.string().regex(/^[1-9]\d{3}-(0[1-9]|1[0-2])$/),
+  comment: z.string().trim().min(3).max(2000),
+});
 
 @Injectable()
 export class StatementLinkService {
@@ -79,6 +84,22 @@ export class StatementLinkService {
         where l.tenant_id = ${tenantId} and l.token_hash = ${hash(body.token)} and l.expires_at > now()`);
       if (!inf) throw missingLink();
       return this.commission.sharedStatement(tx, { tenantId, brandId: inf.brand_id, influencerId: inf.id, period: body.period, offset: body.offset });
+    });
+  }
+
+  async contest(body: z.infer<typeof statementLinkContest>) {
+    const tenantId = TOKEN.exec(body.token)?.[1];
+    if (!tenantId) throw missingLink();
+    return this.db.withTenant(tenantId, async (tx) => {
+      const inf = await one(tx, sql`
+        select i.id, i.brand_id from influencer_statement_links l
+        join influencers i on i.id = l.influencer_id and i.tenant_id = l.tenant_id
+        where l.tenant_id = ${tenantId} and l.token_hash = ${hash(body.token)} and l.expires_at > now()
+        for update of l`);
+      if (!inf) throw missingLink();
+      return this.commission.contestFromStatementLink(tx, {
+        tenantId, brandId: inf.brand_id, influencerId: inf.id, period: body.period, comment: body.comment,
+      });
     });
   }
 }

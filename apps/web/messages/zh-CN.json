@@ -1147,6 +1147,12 @@
     "players": "带来的玩家",
     "depositors": "本期带来且在本期存款的玩家",
     "commission": "佣金",
+    "contestTitle": "对账单异议",
+    "contestHelp": "请描述本期差异。原因会记录在历史中；不会发送玩家个人数据。",
+    "contestReason": "差异原因",
+    "contestSubmit": "提交异议",
+    "contestSending": "正在提交…",
+    "contestError": "无法提交异议。请确认此对账单仍可提出异议。",
     "noCommission": "本期无佣金",
     "codes": "玩家编号",
     "noPlayers": "本期没有带来玩家。",
@@ -1157,7 +1163,8 @@
     "commissionStatus": {
       "pending": "待审批",
       "approved": "已批准",
-      "paid": "已支付"
+      "paid": "已支付",
+      "contested": "有异议"
     }
   },
   "inf": {

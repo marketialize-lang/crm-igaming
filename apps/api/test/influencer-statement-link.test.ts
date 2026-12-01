@@ -82,6 +82,30 @@ test("extrato público limita dados, expiração, revogação, auditoria e acess
 
   const closed = await post(a, `/brands/${brandA.id}/commission/periods/${period}/close`, {});
   assert.equal(closed.status, 200, JSON.stringify(closed.body));
+  const partnerLink = await post(a, path(neighbor), {});
+  assert.equal(partnerLink.status, 201);
+  const disputeResponse = await fetch(ctx.url + "/shared/influencer-statement/contest", {
+    method: "POST", headers: { "content-type": "application/json", "x-crm-request": "1" },
+    body: JSON.stringify({ token: partnerLink.body.token, period, comment: "A atribuição de dois depósitos diverge do relatório enviado." }),
+  });
+  const disputeBody = await disputeResponse.json();
+  assert.equal(disputeResponse.status, 200, JSON.stringify(disputeBody));
+  assert.deepEqual(disputeBody, { ok: true, status: "contestado" });
+  assert.deepEqual((await (await read(partnerLink.body.token)).json()).commission, { amount: "356.00", currency: "USD", status: "contested" });
+  const [contested] = await ownerQuery(ctx.a.tenantId, "select status, history from commission_statements where influencer_id = $1 and period = $2", [neighbor, period]);
+  assert.equal(contested.status, "contestado");
+  assert.equal(contested.history.at(-1).channel, "statement_link");
+  assert.match(contested.history.at(-1).comment, /atribuição de dois depósitos/);
+  const repeatedContest = await fetch(ctx.url + "/shared/influencer-statement/contest", {
+    method: "POST", headers: { "content-type": "application/json", "x-crm-request": "1" },
+    body: JSON.stringify({ token: partnerLink.body.token, period, comment: "Motivo repetido." }),
+  });
+  assert.equal(repeatedContest.status, 409);
+  const foreignContest = await fetch(ctx.url + "/shared/influencer-statement/contest", {
+    method: "POST", headers: { "content-type": "application/json", "x-crm-request": "1" },
+    body: JSON.stringify({ token: `${ctx.b.tenantId}.${partnerLink.body.token.split(".")[1]}`, period, comment: "Tentativa entre tenants." }),
+  });
+  assert.equal(foreignContest.status, 404);
   const [frozen] = await ownerQuery(ctx.a.tenantId, "select id from commission_statements where influencer_id = $1 and period = $2", [id, period]);
   assert.equal((await post(a, `/commission/statements/${frozen.id}/approve`, {})).status, 200);
   assert.equal((await (await read(token)).json()).commission.status, "approved");
