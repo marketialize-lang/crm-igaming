@@ -259,7 +259,7 @@ export type BmTemplateCategory = (typeof BM_TEMPLATE_CATEGORIES)[number];
 export type BmTemplateLanguage = (typeof BM_TEMPLATE_LANGUAGES)[number];
 
 export const bmSyncCommandSchema = z.object({ type: z.literal("bm.sync"), ...bmRef });
-export const bmTemplateCreateCommandSchema = z.object({
+const bmTemplateCreateCommandBaseSchema = z.object({
   type: z.literal("bm.template.create"),
   ...bmRef,
   /** Id do modelo no CRM (volta no evento). */
@@ -268,11 +268,18 @@ export const bmTemplateCreateCommandSchema = z.object({
   language: z.enum(BM_TEMPLATE_LANGUAGES),
   category: z.enum(BM_TEMPLATE_CATEGORIES),
   components: z.array(z.record(z.unknown())).min(1).max(8),
+  /** PNG aprovado enviado apenas pelo Redis interno para o gateway gerar header_handle temporário da Meta. */
+  mediaAsset: z.object({ assetId: z.string().uuid(), pngBase64: z.string().min(4).max(734_000).regex(/^(?:[A-Za-z0-9+/]{4})*(?:[A-Za-z0-9+/]{2}==|[A-Za-z0-9+/]{3}=)?$/) }).optional(),
 });
+function refineBmTemplateMedia(v: z.infer<typeof bmTemplateCreateCommandBaseSchema>, ctx: z.RefinementCtx) {
+  const imageHeader = v.components.some((c) => c.type === "HEADER" && c.format === "IMAGE");
+  if (imageHeader !== !!v.mediaAsset) ctx.addIssue({ code: "custom", path: ["mediaAsset"], message: "header IMAGE requer bytes PNG aprovados e não aceita URL do cliente" });
+}
+export const bmTemplateCreateCommandSchema = bmTemplateCreateCommandBaseSchema.superRefine(refineBmTemplateMedia);
 
 export const controlCommandSchema = z.discriminatedUnion("type", [
   bmSyncCommandSchema,
-  bmTemplateCreateCommandSchema,
+  bmTemplateCreateCommandBaseSchema,
   z.object({ type: z.literal("account.upsert"), account: accountConfigSchema }),
   z.object({ type: z.literal("account.remove"), accountId: z.string() }),
   z.object({ type: z.literal("brand.policy"), tenantId: z.string().uuid(), brandId: z.string().uuid(), policy: brandPolicyPatchSchema }),
@@ -287,7 +294,7 @@ export const controlCommandSchema = z.discriminatedUnion("type", [
   /** Plugins de QR: iniciar pareamento / desconectar. */
   z.object({ type: z.literal("account.connect"), accountId: z.string() }),
   z.object({ type: z.literal("account.logout"), accountId: z.string() }),
-]);
+]).superRefine((v, ctx) => { if (v.type === "bm.template.create") refineBmTemplateMedia(v, ctx); });
 export type ControlCommand = z.infer<typeof controlCommandSchema>;
 
 // ---------------------------------------------------------------------------

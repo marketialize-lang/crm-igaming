@@ -71,6 +71,7 @@ export interface BmTemplate {
   submittedAt: string | null;
   statusAt: string | null;
   createdAt: string;
+  aiMediaId?: string | null;
 }
 export interface BmTemplateInput {
   name: string;
@@ -78,6 +79,7 @@ export interface BmTemplateInput {
   category: BmCategory;
   body: string;
   examples?: Record<string, string>;
+  aiMediaId?: string;
 }
 export interface BmAlert {
   level: "critical" | "warning" | "info";

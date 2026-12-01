@@ -101,7 +101,7 @@ import { SmsService } from "./channels/sms/sms.service.js";
 import { SmsController } from "./channels/sms/sms.controller.js";
 import { AiService } from "./ai/ai.service.js";
 import { AiToolsService } from "./ai/ai-tools.js";
-import { AiWorkflowsController } from "./ai/ai-workflows.controller.js";
+import { AiMediaPublicController, AiWorkflowsController } from "./ai/ai-workflows.controller.js";
 import { AiWorkflowsService } from "./ai/ai-workflows.js";
 import { AiMediaService } from "./ai/ai-media.js";
 import { AiAnalysesController } from "./ai/ai-analyses.controller.js";
@@ -127,6 +127,7 @@ import { NextBestActionService } from "./next-best-action/next-best-action.servi
     AiSupervisorController,
     AiAnalysesController,
     AiWorkflowsController,
+    AiMediaPublicController,
     PocketController,
     SupportController,
     SiteController,

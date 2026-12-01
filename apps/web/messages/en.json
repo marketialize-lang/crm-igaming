@@ -715,6 +715,8 @@
       "document": "Document"
     },
     "mediaUrl": "Media URL",
+    "chooseBrandForMedia": "Select a house to see approved images from its library.",
+    "clearImage": "Remove attached image",
     "buttonHint": "For a link, put '{link}' in the text: the URL is set in the flow or campaign and becomes a tracked link.",
     "approvalNote": "Marketing and notice templates go through Meta approval before they can be used on the official API.",
     "preview": "Preview"
@@ -2932,13 +2934,18 @@
       "previousDraft": "Approved drafts for this operation",
       "none": "None",
       "remove": "Remove",
-      "attachImage": "Operation image for email or pop-up",
+      "attachImage": "Approved library image",
       "noImage": "No image",
+      "noApprovedImages": "No approved version is compatible with this channel.",
+      "approvedVersion": "Approved version v{version}",
+      "templateHeaderImage": "Header image inherited from the approved template",
       "mediaLibrary": "Image library",
       "mediaChannels": "Channels where this creative can be used",
       "mediaChannel": {
         "email": "Email",
-        "popup": "Pop-up"
+        "popup": "Pop-up",
+        "whatsapp": "WhatsApp",
+        "bm": "WhatsApp Business (BM)"
       },
       "mediaStatus": {
         "pending": "Pending review",

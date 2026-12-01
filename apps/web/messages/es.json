@@ -715,6 +715,8 @@
       "document": "Documento"
     },
     "mediaUrl": "Dirección del archivo",
+    "chooseBrandForMedia": "Selecciona una casa para ver las imágenes aprobadas de su biblioteca.",
+    "clearImage": "Quitar imagen adjunta",
     "buttonHint": "Para enlace, use '{link}' en el texto: la dirección se define en el flujo o campaña y se vuelve un enlace rastreado.",
     "approvalNote": "Las plantillas de marketing y aviso pasan por la aprobación de Meta antes de usarse en la API oficial.",
     "preview": "Vista previa"
@@ -2932,13 +2934,18 @@
       "previousDraft": "Borradores aprobados de la casa",
       "none": "Ninguno",
       "remove": "Quitar",
-      "attachImage": "Imagen de la casa para correo o ventana emergente",
+      "attachImage": "Imagen aprobada de la biblioteca",
       "noImage": "Sin imagen",
+      "noApprovedImages": "No hay una versión aprobada compatible con este canal.",
+      "approvedVersion": "Versión aprobada v{version}",
+      "templateHeaderImage": "Imagen de encabezado heredada de la plantilla aprobada",
       "mediaLibrary": "Biblioteca de imágenes",
       "mediaChannels": "Canales en los que se puede usar esta creatividad",
       "mediaChannel": {
         "email": "Correo",
-        "popup": "Ventana emergente"
+        "popup": "Ventana emergente",
+        "whatsapp": "WhatsApp",
+        "bm": "WhatsApp Business (BM)"
       },
       "mediaStatus": {
         "pending": "Pendiente de revisión",

@@ -5,6 +5,8 @@ import { useEffect, useMemo, useState } from "react";
 import { Activity, AlertTriangle, CheckCircle2, Cloud, FlaskConical, Image as ImageIcon, LogOut, MessageSquareText, Pencil, Plug, Plus, QrCode, RefreshCw, ShieldAlert } from "lucide-react";
 import { DAILY_LIMIT_CAP } from "@crm/shared/browser";
 import { ds, TEMPLATE_LANGS, TEMPLATE_VARS, type MessageTemplate, type TemplateLang, type WaAccount, type WaProvider } from "@/lib/data";
+import { aiWorkflowsApi } from "@/lib/data";
+import { AiMediaPicker } from "@/components/ai-workflows";
 import { useApp } from "@/components/providers";
 import { Modal, PageTitle, Skeleton, Toggle } from "@/components/ui";
 import { Field, Pill, QueryError, ReadOnlyNote, Stat, previewText, useBrandFilter, type Tone } from "@/components/p2";
@@ -415,7 +417,9 @@ function TemplateEditor({ tpl, onClose }: { tpl: MessageTemplate | null; onClose
   const [scope, setScope] = useState<string>(tpl?.brandId ?? brandId ?? "");
   const [bodies, setBodies] = useState<Partial<Record<TemplateLang, string>>>(tpl?.bodies ?? { "pt-BR": "" });
   const [lang, setLang] = useState<TemplateLang>("pt-BR");
-  const [mediaUrl, setMediaUrl] = useState(tpl?.media?.url ?? "");
+  const [aiMediaId, setAiMediaId] = useState(tpl?.media?.type === "image" && "aiMediaId" in tpl.media ? tpl.media.aiMediaId : "");
+  const [legacyImageUrl, setLegacyImageUrl] = useState(tpl?.media?.type === "image" && "url" in tpl.media ? tpl.media.url : "");
+  const [mediaUrl, setMediaUrl] = useState(tpl?.media && tpl.media.type !== "image" && "url" in tpl.media ? tpl.media.url : "");
   const [mediaType, setMediaType] = useState<"image" | "video" | "document">(tpl?.media?.type ?? "image");
   const [error, setError] = useState<string | null>(null);
   const sample = useMemo(
@@ -438,7 +442,7 @@ function TemplateEditor({ tpl, onClose }: { tpl: MessageTemplate | null; onClose
         name,
         category,
         bodies,
-        media: mediaUrl ? { type: mediaType, url: mediaUrl } : null,
+        media: mediaType === "image" ? (aiMediaId ? { type: "image", aiMediaId } : legacyImageUrl ? { type: "image", url: legacyImageUrl } : null) : mediaUrl ? { type: mediaType, url: mediaUrl } : null,
       });
       qc.invalidateQueries({ queryKey: ["templates"] });
       onClose();
@@ -499,10 +503,14 @@ function TemplateEditor({ tpl, onClose }: { tpl: MessageTemplate | null; onClose
                 <option value="document">{t("mediaType.document")}</option>
               </select>
             </Field>
-            <Field label={t("mediaUrl")}>
+            {mediaType !== "image" && <Field label={t("mediaUrl")}>
               <input className="input" value={mediaUrl} onChange={(e) => setMediaUrl(e.target.value)} placeholder="https://…" />
-            </Field>
+            </Field>}
           </div>
+          {mediaType === "image" && <>
+            {scope ? <AiMediaPicker brandId={scope} value={aiMediaId} onChange={(id) => { setAiMediaId(id); if (id) setLegacyImageUrl(""); }} channels={["whatsapp"]} /> : <p className="text-xs text-muted">{t("chooseBrandForMedia")}</p>}
+            {legacyImageUrl && <button type="button" className="btn-ghost text-xs" onClick={() => setLegacyImageUrl("")}>{t("clearImage")}</button>}
+          </>}
           <p className="text-[11px] text-muted">{t("buttonHint")}</p>
           {category !== "service" && <p className="text-[11px] text-muted">{t("approvalNote")}</p>}
         </div>
@@ -515,9 +523,13 @@ function TemplateEditor({ tpl, onClose }: { tpl: MessageTemplate | null; onClose
               <MessageSquareText size={14} /> {sample.casa}
             </div>
             <div className="ml-auto max-w-[92%] overflow-hidden rounded-xl rounded-tr-sm bg-[#005c4b] text-[13px] text-white">
-              {mediaUrl && mediaType === "image" && (
+              {aiMediaId && mediaType === "image" && (
                 // eslint-disable-next-line @next/next/no-img-element
-                <img src={mediaUrl} alt="" className="h-28 w-full object-cover" />
+                <img src={aiWorkflowsApi.imageUrl(aiMediaId)} alt="" className="h-28 w-full object-cover" />
+              )}
+              {!aiMediaId && legacyImageUrl && mediaType === "image" && (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img src={legacyImageUrl} alt="" className="h-28 w-full object-cover" />
               )}
               {mediaUrl && mediaType !== "image" && <div className="bg-black/30 px-3 py-2 text-xs">📎 {t(`mediaType.${mediaType}`)}</div>}
               <p className="whitespace-pre-line px-3 py-2">{previewText(body, sample) || "…"}</p>

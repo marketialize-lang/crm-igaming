@@ -5,9 +5,10 @@ import { useTranslations } from "next-intl";
 import { useEffect, useMemo, useState } from "react";
 import { AlertTriangle, ArrowLeft, Calculator, Pause, Play, Plus, RefreshCw, Send, Trash2, Plug, FlaskConical, Info } from "lucide-react";
 import { BM_VARIABLES, TEMPERATURES } from "@crm/shared/browser";
-import { bmApi, ds, type Bm, type BmCampaign, type BmCategory, type BmDashboard, type BmEstimate, type BmLanguage, type BmProgress, type BmPricing, type BmStatus, type BmTemplate, type BmTemplateStatus } from "@/lib/data";
+import { aiWorkflowsApi, bmApi, ds, type Bm, type BmCampaign, type BmCategory, type BmDashboard, type BmEstimate, type BmLanguage, type BmProgress, type BmPricing, type BmStatus, type BmTemplate, type BmTemplateStatus } from "@/lib/data";
 import { useApp } from "@/components/providers";
 import { Modal, Skeleton, TempBadge } from "@/components/ui";
+import { AiMediaPicker } from "@/components/ai-workflows";
 import { Field, Pill, QueryError, Stat, previewText, useBrandFilter, type Tone } from "@/components/p2";
 import { dateTime, num } from "@/lib/format";
 import { cn } from "@/lib/cn";
@@ -546,6 +547,7 @@ function BmTemplateModal({ bm, onClose }: { bm: Bm; onClose: () => void }) {
   const [category, setCategory] = useState<BmCategory>("MARKETING");
   const [language, setLanguage] = useState<BmLanguage>("pt_BR");
   const [body, setBody] = useState("");
+  const [aiMediaId, setAiMediaId] = useState("");
   const [examples, setExamples] = useState<Record<string, string>>({});
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
@@ -558,7 +560,7 @@ function BmTemplateModal({ bm, onClose }: { bm: Bm; onClose: () => void }) {
     if (!body.trim()) return setError(t("bodyRequired"));
     setBusy(true);
     try {
-      await bmApi.createTemplate(bm.id, { name, category, language, body: body.trim(), examples: Object.fromEntries(used.map((v) => [v, examples[v]?.trim() || SAMPLE[v] || ""])) });
+      await bmApi.createTemplate(bm.id, { name, category, language, body: body.trim(), examples: Object.fromEntries(used.map((v) => [v, examples[v]?.trim() || SAMPLE[v] || ""])), ...(aiMediaId ? { aiMediaId } : {}) });
       qc.invalidateQueries({ queryKey: ["bm-tpls"] });
       qc.invalidateQueries({ queryKey: ["bm-dash"] });
       onClose();
@@ -598,6 +600,7 @@ function BmTemplateModal({ bm, onClose }: { bm: Bm; onClose: () => void }) {
           <Field label={t("body")} hint={t("bodyHint")}>
             <textarea className="input min-h-[140px] font-sans" value={body} onChange={(e) => setBody(e.target.value)} maxLength={1024} placeholder={t("bodyPh")} />
           </Field>
+          <AiMediaPicker brandId={bm.brandId} value={aiMediaId} onChange={setAiMediaId} channels={["bm"]} />
           <div className="flex flex-wrap gap-1">
             {BM_VARIABLES.map((v) => (
               <button key={v} type="button" className="rounded-md border border-line px-1.5 py-0.5 font-mono text-[11px] text-muted hover:border-accent hover:text-white" onClick={() => setBody(`${body}{${v}}`)}>
@@ -621,6 +624,10 @@ function BmTemplateModal({ bm, onClose }: { bm: Bm; onClose: () => void }) {
           <div className="label">{t("preview")}</div>
           <div className="rounded-[28px] border border-line bg-[#0b141a] p-3">
             <div className="ml-auto max-w-[95%] overflow-hidden rounded-xl rounded-tr-sm bg-[#005c4b] text-[13px] text-white">
+              {aiMediaId && <>
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={aiWorkflowsApi.imageUrl(aiMediaId)} alt="" className="h-28 w-full object-cover" />
+              </>}
               <p className="whitespace-pre-line px-3 py-2">{previewText(body, sample) || "…"}</p>
               <div className="px-3 pb-1 text-right text-[10px] text-white/60">12:30 ✓✓</div>
             </div>
@@ -733,6 +740,7 @@ export function BmCampaignsPanel() {
 
 export function BmCampaignModal({ defaultBrand, onClose }: { defaultBrand: string; onClose: () => void }) {
   const t = useTranslations("bm.campaign");
+  const tw = useTranslations("ai.workflows");
   const ts = useTranslations("source");
   const tc = useTranslations("common");
   const { brands, locale, chinese } = useApp();
@@ -896,6 +904,11 @@ export function BmCampaignModal({ defaultBrand, onClose }: { defaultBrand: strin
                 ))}
               </select>
             </Field>
+            {tplQ.data?.find((item) => item.id === templateId)?.aiMediaId && <div className="sm:col-span-2 flex items-center gap-3 rounded-lg border border-line p-2">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={aiWorkflowsApi.imageUrl(tplQ.data.find((item) => item.id === templateId)!.aiMediaId!)} alt="" className="h-14 w-14 rounded object-cover" />
+              <span className="text-xs text-muted">{tw("templateHeaderImage")}</span>
+            </div>}
             <Field label={t("speed")} hint={t("speedHint")}>
               <input className="input" type="number" min={1} max={80} value={maxPerSecond} onChange={(e) => setMaxPerSecond(Math.min(80, Math.max(1, Math.round(Number(e.target.value) || 1))))} />
             </Field>

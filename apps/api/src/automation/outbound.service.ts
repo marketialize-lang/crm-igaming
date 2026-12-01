@@ -13,6 +13,7 @@ import { CostService, costSettingsOf } from "../whatsapp/cost.service.js";
 import { WalletService } from "../whatsapp/wallet.service.js";
 import { recommendedGameText } from "../games/games.service.js";
 import { FreeWindowsService } from "../whatsapp/free-windows.service.js";
+import { approvedMediaAsset, publicMediaUrl } from "../ai/ai-media-links.js";
 
 const HOUR = 3_600_000;
 
@@ -388,24 +389,32 @@ export class OutboundService {
     let message: OutboundMessage = { kind: "text", text: bodyText, previewUrl: false };
     if (m.bm_template_id && m.category !== "service") {
       // Modelo da BM do dono: so sai se estiver APROVADO na Meta. Variaveis vazias viram "-" (a Meta recusa parametro vazio).
-      const t = await one(tx, sql`select name, language, status, variables, url_button_var from wa_bm_templates where id = ${m.bm_template_id}`);
+      const t = await one(tx, sql`select name, language, status, variables, url_button_var, ai_media_id from wa_bm_templates where id = ${m.bm_template_id}`);
       if (!t || t.status !== "approved") throw new Error(`modelo da BM nao aprovado (${t?.status ?? "inexistente"})`);
       const vars = messageVariables(this.crypto, m);
+      const imageAsset = t.ai_media_id
+        ? await approvedMediaAsset(tx, m.tenant_id, m.brand_id, t.ai_media_id, "bm")
+        : null;
       message = {
         kind: "template", name: t.name, language: t.language,
         bodyParams: (t.variables as string[]).map((k) => ({ type: "text" as const, text: (vars[k] || "-").slice(0, 1024) })),
         buttons: t.url_button_var && vars[t.url_button_var] ? [{ index: 0, subType: "url" as const, param: vars[t.url_button_var]! }] : [],
+        ...(imageAsset ? { header: { type: "image" as const, link: publicMediaUrl({ tenantId: m.tenant_id, brandId: m.brand_id, assetId: imageAsset.id, channel: "bm" }) } } : {}),
       };
     } else if (m.template_id && m.category !== "service") {
-      const t = await one(tx, sql`select meta, media from message_templates where id = ${m.template_id}`);
+      const t = await one(tx, sql`select meta, media, ai_media_id from message_templates where id = ${m.template_id}`);
       const meta = t?.meta?.[m.locale ?? ""] as { name?: string; language?: string; params?: string[]; urlButtonVar?: string } | undefined;
       if (meta?.name && meta.language) {
         const vars = messageVariables(this.crypto, m);
+        const imageAsset = t?.ai_media_id
+          ? await approvedMediaAsset(tx, m.tenant_id, m.brand_id, t.ai_media_id, "whatsapp")
+          : null;
         message = {
           kind: "template", name: meta.name, language: meta.language,
           bodyParams: (meta.params ?? []).map((k) => ({ type: "text" as const, text: (vars[k] ?? "").slice(0, 1024) })),
           buttons: meta.urlButtonVar && vars[meta.urlButtonVar] ? [{ index: 0, subType: "url" as const, param: vars[meta.urlButtonVar]! }] : [],
-          ...(t?.media?.link ? { header: { type: t.media.type, link: t.media.link } } : {}),
+          ...(imageAsset ? { header: { type: "image" as const, link: publicMediaUrl({ tenantId: m.tenant_id, brandId: m.brand_id, assetId: imageAsset.id, channel: "whatsapp" }) } }
+            : t?.media?.link ? { header: { type: t.media.type, link: t.media.link } } : {}),
         };
       }
     }

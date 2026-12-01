@@ -535,7 +535,9 @@ export class Gateway {
           return;
         }
         try {
-          const r = await p.bmCreateTemplate({ wabaId: cmd.wabaId, accessTokenEnc: cmd.accessTokenEnc, apiVersion: cmd.apiVersion }, { name: cmd.name, language: cmd.language, category: cmd.category, components: cmd.components });
+          const r = await p.bmCreateTemplate({ wabaId: cmd.wabaId, accessTokenEnc: cmd.accessTokenEnc, apiVersion: cmd.apiVersion }, {
+            name: cmd.name, language: cmd.language, category: cmd.category, components: cmd.components, ...(cmd.mediaAsset ? { mediaAsset: cmd.mediaAsset } : {}),
+          });
           await this.d.emit({ type: "bm.template_submitted", ...base, ok: true, metaTemplateId: r.metaTemplateId, status: r.status });
           if (cmd.simulated) {
             // BM de demonstracao: imita o webhook message_template_status_update da Meta (aprovacao alguns segundos depois do envio).

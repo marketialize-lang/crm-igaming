@@ -16,6 +16,7 @@ import { config } from "../config.js";
 import { WaBusService } from "./wa-bus.service.js";
 import { accountConfigFromRow } from "./account-config.js";
 import { WaEventsService } from "./wa-events.service.js";
+import { approvedMediaAsset } from "../ai/ai-media-links.js";
 
 const UUID = /^[0-9a-f-]{36}$/i;
 export const RISK_TERMS_VERSION = "qr-2026-11";
@@ -45,7 +46,15 @@ export const templateSchema = z.object({
   name: z.string().trim().min(1).max(120),
   category: z.enum(["marketing", "utility", "service"]).default("marketing"),
   body: z.record(z.string().min(2).max(10), z.string().max(4000)).refine((b) => Object.values(b).some((t) => t.trim()), "mensagem vazia"),
-  media: z.object({ type: z.enum(["image", "video", "document"]), link: z.string().url().max(2000).refine((u) => u.startsWith("https://"), "use https://") }).nullable().optional(),
+  media: z.object({
+    type: z.enum(["image", "video", "document"]),
+    link: z.string().url().max(2000).refine((u) => u.startsWith("https://"), "use https://").optional(),
+    aiMediaId: z.string().uuid().optional(),
+  }).nullable().optional().superRefine((v, ctx) => {
+    if (!v) return;
+    if (!!v.link === !!v.aiMediaId) ctx.addIssue({ code: "custom", path: ["aiMediaId"], message: "informe link legado ou imagem aprovada, nunca ambos" });
+    if (v.aiMediaId && v.type !== "image") ctx.addIssue({ code: "custom", path: ["type"], message: "a biblioteca fornece imagem PNG" });
+  }),
   /** Template aprovado na Meta por idioma: { "pt-BR": { name, language: "pt_BR", params: ["nome","bonus"], urlButtonVar?: "link_code" } } */
   meta: z.record(z.string().min(2).max(10), z.object({
     name: z.string().min(1).max(512), language: z.string().min(2).max(10),
@@ -81,7 +90,8 @@ function accountView(r: Row) {
 }
 
 function templateView(r: Row) {
-  return { id: r.id, brandId: r.brand_id, name: r.name, category: r.category, body: r.body, media: r.media ?? null, meta: r.meta ?? {}, active: r.active, createdAt: iso(r.created_at), updatedAt: iso(r.updated_at) };
+  const media = r.ai_media_id ? { type: "image", aiMediaId: r.ai_media_id } : r.media ?? null;
+  return { id: r.id, brandId: r.brand_id, name: r.name, category: r.category, body: r.body, media, meta: r.meta ?? {}, active: r.active, createdAt: iso(r.created_at), updatedAt: iso(r.updated_at) };
 }
 
 /**
@@ -287,12 +297,17 @@ export class WaService implements OnApplicationBootstrap, OnModuleDestroy {
   createTemplate(user: SessionUser, brandId: string, b: z.infer<typeof templateSchema>) {
     return this.db.withTenant(user.tenantId, async (tx) => {
       await this.brands.getBrand(tx, brandId, user);
+      const aiMediaId = b.media?.aiMediaId ?? null;
+      if (aiMediaId) await approvedMediaAsset(tx, user.tenantId, brandId, aiMediaId, "whatsapp");
+      const media = b.media?.aiMediaId ? { type: "image", aiMediaId } : b.media ?? null;
       const r = await one(tx, sql`
-        insert into message_templates (tenant_id, brand_id, name, category, body, media, meta, active, created_by)
-        values (${user.tenantId}, ${brandId}, ${b.name}, ${b.category}, ${JSON.stringify(b.body)}::jsonb, ${b.media ? JSON.stringify(b.media) : null}::jsonb,
+        insert into message_templates (tenant_id, brand_id, name, category, body, media, ai_media_id, meta, active, created_by)
+        values (${user.tenantId}, ${brandId}, ${b.name}, ${b.category}, ${JSON.stringify(b.body)}::jsonb, ${media ? JSON.stringify(media) : null}::jsonb, ${aiMediaId},
                 ${JSON.stringify(b.meta ?? {})}::jsonb, ${b.active ?? true}, ${user.id})
         returning *`);
-      await this.audit.log(tx, user.tenantId, user, "template.create", { type: "template", id: r!.id }, { brandId, name: b.name });
+      await this.audit.log(tx, user.tenantId, user, "template.create", { type: "template", id: r!.id }, {
+        brandId, name: b.name, channel: "whatsapp", aiMediaId,
+      });
       return templateView(r!);
     });
   }
@@ -303,12 +318,18 @@ export class WaService implements OnApplicationBootstrap, OnModuleDestroy {
       const cur = await one(tx, sql`select * from message_templates where id = ${id}`);
       if (!cur) throw notFound("modelo");
       await this.brands.getBrand(tx, cur.brand_id, user);
+      const nextMedia = b.media !== undefined ? b.media : cur.media;
+      const aiMediaId = b.media !== undefined ? b.media?.aiMediaId ?? null : cur.ai_media_id ?? null;
+      if (aiMediaId) await approvedMediaAsset(tx, user.tenantId, cur.brand_id, aiMediaId, "whatsapp");
+      const storedMedia = b.media !== undefined ? (b.media?.aiMediaId ? { type: "image", aiMediaId } : b.media) : nextMedia;
       const r = await one(tx, sql`
         update message_templates set name = ${b.name ?? cur.name}, category = ${b.category ?? cur.category},
-               body = ${JSON.stringify(b.body ?? cur.body)}::jsonb, media = ${b.media !== undefined ? (b.media ? JSON.stringify(b.media) : null) : cur.media ? JSON.stringify(cur.media) : null}::jsonb,
+               body = ${JSON.stringify(b.body ?? cur.body)}::jsonb, media = ${storedMedia ? JSON.stringify(storedMedia) : null}::jsonb, ai_media_id = ${aiMediaId},
                meta = ${JSON.stringify(b.meta ?? cur.meta)}::jsonb, active = ${b.active ?? cur.active}, updated_at = now()
         where id = ${id} returning *`);
-      await this.audit.log(tx, user.tenantId, user, "template.update", { type: "template", id }, { fields: Object.keys(b) });
+      await this.audit.log(tx, user.tenantId, user, "template.update", { type: "template", id }, {
+        fields: Object.keys(b), channel: "whatsapp", aiMediaId,
+      });
       return templateView(r!);
     });
   }
