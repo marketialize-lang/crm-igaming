@@ -358,6 +358,25 @@ Decisão do dono: **sem garantia de devolução, sem instalação feita pelo ven
 
 Cada tarefa: PR próprio, CI verde, 4 idiomas, Estado e BACKLOG atualizados. Migrações: próximo número livre depois das que existirem em main.
 
+## Rodada 10 — fila do Chefe de obra (plugin CAIYUAN Dev Team)
+
+Fila para o Chefe de obra puxar quando T35 a T39 estiverem em PR. Uma tarefa por vez por sessão, PR próprio, CI verde, 4 idiomas, Estado e BACKLOG atualizados. Não começar uma tarefa que já tenha branch `codex/tNN-*` aberta.
+
+## T40 — Conciliação de pagamentos por API e webhook
+- Item do BACKLOG (média): além dos arquivos da T33, receber as liquidações por webhook assinado e por consulta periódica à API dos provedores (adaptadores com contrato comum; implementar um genérico configurável por JSON e deixar os específicos como exemplo). Mesma tela e mesmas divergências da T33. Testes com assinatura inválida, repetição e fora de ordem.
+
+## T41 — Fila VIP com ofertas auditadas e tutorial
+- Itens do BACKLOG: qualquer oferta iniciada pela fila VIP passa pelo fluxo de aprovação auditado, com nova conferência de consentimento, jogo responsável e limite; registrar `vip-service-queue` no `catalog.json` e gerar o roteiro do tutorial.
+
+## T42 — Próxima melhor ação por jogador
+- No perfil do jogador e na fila do dia: uma recomendação de ação (mensagem, oferta, ligação VIP, nada) com o lucro incremental esperado vindo da Prova de lucro e dos grupos de controle, o motivo em linguagem simples e o custo. Nunca recomenda nada para autoexcluído ou em risco; "não fazer nada" é opção válida quando o incremental é negativo. Botão que manda para aprovação. Testes e tutorial `next-best-action.json`.
+
+## T43 — Caixa de mensagens do jogador no site
+- Widget do SDK: caixa de entrada no site da casa com as mensagens e ofertas do jogador (lidas/não lidas, expiração), nos 4 idiomas, token assinado, respeitando consentimento e jogo responsável. Canal novo "inbox" nas réguas, com custo zero e medição na Prova de lucro. Tutorial `player-inbox.json`.
+
+## T44 — Imagens da biblioteca nos modelos de WhatsApp/BM
+- Item do BACKLOG (baixa): usar as imagens versionadas da T31 no cabeçalho de mídia dos modelos WhatsApp/BM, com rastreio por casa e canal.
+
 ## Depois das tarefas
 
 Ao terminar cada uma, atualize a seção "Estado" no fim deste arquivo com: tarefa · branch · link do PR · resumo de uma linha. Claude revisa e faz o merge.
