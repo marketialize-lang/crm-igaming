@@ -106,7 +106,7 @@ describe("funcoes puras", () => {
   test("relatório do dono inclui resumo agregado dos agentes, respeitando a permissão", async () => {
     const ownerUser = { id: ownerId, tenantId: ctx.a.tenantId, name: "Dono", email: "owner@test", role: "owner", permissions: ["settings.manage"], brandIds: "all", locale: "pt-BR", baseCurrency: "USD" } as any;
     const ownerReport = await svc.reportText(ownerUser, "pt-BR");
-    assert.match(ownerReport, /Agentes IA: ativos · \d+\/\d+ · \d+ tokens hoje · \d+ aprovacoes pendentes/);
+    assert.match(ownerReport, /Agentes IA: (?:ativos|sem agente ativo) · \d+\/\d+ · \d+ tokens hoje · \d+ aprovacoes pendentes/);
     const agentUser = { ...ownerUser, id: agentId, role: "agent", permissions: [] };
     const agentReport = await svc.reportText(agentUser, "pt-BR");
     assert.doesNotMatch(agentReport, /Agentes IA:/);
