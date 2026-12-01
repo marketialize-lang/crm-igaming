@@ -2678,8 +2678,8 @@
     }
   },
   "profit": {
-    "titleA": "Lucro",
-    "titleB": "real",
+    "titleA": "Do GGR ao",
+    "titleB": "lucro líquido",
     "subtitle": "O que sobra de verdade depois de bônus, royalty dos jogos, taxas de pagamento, imposto e comissões — por jogador, casa, país e jogo.",
     "period": "Período",
     "lastDays": "Últimos {n} dias",
@@ -2697,7 +2697,7 @@
     "empty": "Sem dados no período. O lucro real é calculado todo dia para o dia anterior; use \"Recalcular histórico\" se a casa acabou de enviar dados.",
     "perMonth": "/mês",
     "waterfall": "Do GGR ao lucro real",
-    "waterfallHint": "Cada barra tira uma parte do GGR: bônus, royalty, taxa de pagamento, imposto e comissões.",
+    "waterfallHint": "Clique em qualquer barra para ver a consulta e os lançamentos de origem.",
     "step": {
       "ggr": "GGR",
       "bonus": "Bônus",
@@ -2705,7 +2705,12 @@
       "payment": "Pagamento",
       "tax": "Imposto",
       "commissions": "Comissões",
-      "net": "Lucro real"
+      "net": "Lucro real",
+      "ngr": "NGR",
+      "chargebacks": "Chargebacks",
+      "messaging": "Envio por canal",
+      "ai": "Custo de IA",
+      "payroll": "Folha"
     },
     "card": {
       "ggr": "GGR",
@@ -2756,6 +2761,49 @@
       "prioritize": "Priorizar",
       "prioritized": "Priorizado",
       "transparency": "Transparência: os jogos do criador do CAIYUAN têm royalty configurável (padrão 0%). Priorizar apenas destaca o provedor e o usa no cenário de migração; o dono decide e nada muda sozinho."
+    },
+    "detail": {
+      "close": "Fechar",
+      "query": "Consulta usada",
+      "date": "Data",
+      "origin": "Consulta e origem",
+      "empty": "Nenhum lançamento encontrado para este degrau no período."
+    },
+    "export": {
+      "csv": "Baixar CSV",
+      "pdf": "Baixar PDF",
+      "stage": "Degrau",
+      "amount": "Valor"
+    },
+    "comparison": {
+      "title": "Período anterior e meta",
+      "previous": "Período anterior",
+      "net": "Lucro líquido anterior",
+      "target": "Meta do mês",
+      "none": "A comparação usa o período imediatamente anterior."
+    },
+    "alerts": {
+      "title": "Alertas de custo",
+      "ratio": "sobre GGR no período anterior",
+      "none": "Nenhum custo subiu 20% ou mais em relação à proporção do GGR anterior."
+    },
+    "reports": {
+      "title": "Relatórios de lucro enviados",
+      "hint": "O agente envia a cascata, maiores ganhos e perdas, atividade registrada e lucro incremental medido. O horário usa o fuso da sua conta.",
+      "frequency": "Frequência",
+      "daily": "Diário",
+      "weekly": "Semanal",
+      "monthly": "Mensal",
+      "channels": "Canais autorizados",
+      "telegram": "Telegram",
+      "whatsapp": "WhatsApp",
+      "email": "E-mail",
+      "language": "Idioma do relatório",
+      "userLanguage": "Idioma da conta",
+      "hour": "Enviar a partir das (hora local)",
+      "enabled": "Ativar relatórios",
+      "save": "Salvar preferências",
+      "saved": "Preferências salvas."
     }
   },
   "costs": {

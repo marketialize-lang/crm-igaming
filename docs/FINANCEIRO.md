@@ -12,5 +12,14 @@
 - **Período fechado**: não aceita novo lançamento, mudança de valor/categoria/data nem cancelamento (API e gatilho no banco; fontes automáticas pulam). Reabrir exige motivo e fica na auditoria (`fin_period_events` + `audit_log`).
 - Exportação CSV de lançamentos, a pagar, a receber, fluxo de caixa, DRE e orçamento.
 
+## Cascata de lucro líquido
+Em **Lucro real**, a cascata consolida GGR → bônus → NGR → imposto → taxas de pagamento → royalties → comissões de afiliados/influenciadores → chargebacks → mensagens → IA → folha → lucro líquido. A função `netProfitWaterfall()` é a fonte única da ordem e da matemática dos degraus; o ledger existente continua sendo a fonte dos valores de jogo e custos já calculados.
+
+Cada barra abre a consulta usada e as linhas de origem, com o escopo de casa e país aplicado. Chargebacks vêm de `transactions`; mensagens e folha usam lançamentos de competência do Financeiro; IA usa `ai_usage`. Mensagens e folha sem lançamento cadastrado não são estimadas. O custo de IA é convertido da moeda USD para a moeda base pela cotação registrada.
+
+A comparação usa o período imediatamente anterior, e os alertas aparecem quando o custo por unidade de GGR sobe pelo menos 20% frente ao período anterior. A meta exibida vem do orçamento mensal consolidado, quando há orçamento no mês corrente.
+
+O usuário pode receber relatórios diários, semanais e mensais em Telegram, WhatsApp já vinculado ou e-mail da própria conta. Os relatórios trazem os degraus, maiores resultados diários, atividade observada em `ai_usage` e `journey_runs` e lucro incremental medido em `automation_proof`. `verify-numbers` confere os números antes do envio. A cascata pode ser exportada em CSV ou impressa/salva como PDF pelo navegador.
+
 ## API (`/api/v1/finance`)
 `config`, `lists`, `categories`, `cost-centers`, `accounts`, `parties`, `entries` (+`/:id/settle`, `/:id/cancel`, `/:id/settlements`), `settlements/:id` (DELETE), `recurrences`, `periods` (+`/:p/close`, `/:p/reopen`), `budgets`, `summary`, `alerts`, `balances`, `cashflow`, `dre`, `budget-vs-actual`, `export?type=entries|payables|receivables|dre|cashflow|budget`, `sync`, `recon/{import,lines,auto}`.
