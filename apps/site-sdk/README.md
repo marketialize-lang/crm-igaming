@@ -30,7 +30,7 @@ token   = payload + "." + base64url( HMAC_SHA256( segredo, "site-player.v1:" + c
 - Validade máxima de 24 horas (padrão da API, `SITE_TOKEN_TTL_SEC`; renove a cada login). Revogação: `POST /brands/:id/channels/site-tokens/:playerId/revoke` devolve a nova `version`; assine com ela (`signPlayerToken({ ..., version })`).
 - O token só vale para a chave pública da casa. Token adulterado, vencido ou de outra casa recebe `401`.
 
-Node: `import { signPlayerToken } from "./sign-token.mjs"; signPlayerToken({ secret, publicKey, playerId, ttlSeconds: 86400 })`
+Node: `import { signPlayerToken } from "./sign-token.mjs"; signPlayerToken({ secret, publicKey, playerId, ttlSeconds: 86400 })`. Para missões de segurança/contato, o servidor pode incluir comprovantes que ele próprio verificou: `missionClaims: ["secure_account", "email_verified", "phone_verified"]`. Nunca aceite esses valores diretamente do navegador; o CRM valida a assinatura do token.
 
 PHP:
 ```php
@@ -96,4 +96,8 @@ Prefixo `/api/v1/public/site`, CORS aberto, sem cookie. Cabeçalhos: `X-Brand-Ke
 | `POST /push/unsubscribe` | `{ endpoint }` | `{ ok, removed }` |
 | `POST /optout` | `{ channel:"email"\|"webpush"\|"popup" }` | `{ ok }` |
 | `GET /popup/next` | — | `{ message: { id, title, body, url, lang, expiresAt, token } \| null }` |
+| `GET /missions` | — | Missões ativas, progresso e grupo atribuído do jogador. |
+| `POST /missions/:id/complete` | `{ readConfirmed?: true }` | Conclui a orientação de jogo responsável ou devolve bloqueio/atribuição de controle; a concessão é idempotente. |
+
+Para exibir as missões, coloque um container na página e chame `await CrmSite.renderMissions("#missoes")`. O widget mantém o estilo isolado; para criar a sua própria interface, use `await CrmSite.missions()` e `CrmSite.completeMission(id, { readConfirmed: true })` para a orientação de jogo responsável.
 | `POST /track` | `{ token, event:"shown"\|"clicked" }` (token da mensagem) | `{ ok }` |

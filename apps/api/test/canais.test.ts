@@ -91,7 +91,7 @@ describe("pecas puras", () => {
   test("token do jogador: assinado pelo servidor da casa; adulterado, de outra chave, expirado ou longo demais e recusado", () => {
     const now = Math.floor(Date.now() / 1000);
     const t = signPlayerToken("segredo", "pk_1", "jogador-1", now + 600);
-    assert.deepEqual(verifyPlayerToken("segredo", "pk_1", t, now), { ok: true, externalId: "jogador-1", version: 0 });
+    assert.deepEqual(verifyPlayerToken("segredo", "pk_1", t, now), { ok: true, externalId: "jogador-1", version: 0, missionClaims: [] });
     assert.equal(verifyPlayerToken("outro", "pk_1", t, now).ok, false);
     assert.equal(verifyPlayerToken("segredo", "pk_2", t, now).ok, false, "o token vale so para a chave publica da casa");
     const [payload, sig] = t.split(".");
@@ -671,5 +671,36 @@ describe("V11: regressoes de seguranca dos canais", () => {
     const fresh = signPlayerToken(brand.secret, brand.publicKey, p.external_id, now + 600, 1);
     assert.equal((await site("/push/unsubscribe", { method: "POST", headers: hdr(fresh), body: JSON.stringify({ endpoint: FCM("rev") }) })).status, 200);
     assert.equal((await api(ctx.url, agent, `/brands/${brand.id}/channels/site-tokens/${p.external_id}/revoke`, { method: "POST" })).status, 403);
+  });
+
+  test("T34: missao usa comprovante assinado, concede idempotente e bloqueia autoexclusao/risco", async () => {
+    const bonus = await api(ctx.url, owner, `/brands/${brand.id}/bonuses`, { method: "POST", body: JSON.stringify({ name: "Bônus da missão", type: "outro", value: "10 créditos", amount: "10", amountCurrency: "BRL", active: true }) });
+    assert.equal(bonus.status, 201, JSON.stringify(bonus.body));
+    const mission = await api(ctx.url, owner, "/free-missions", { method: "POST", body: JSON.stringify({
+      brandId: brand.id,
+      title: { "pt-BR": "Proteja sua conta", en: "Secure your account", "zh-CN": "保护账户", es: "Proteja su cuenta" },
+      description: { "pt-BR": "Conclua a verificação de segurança.", en: "Complete the security check.", "zh-CN": "完成安全验证。", es: "Complete la verificación de seguridad." },
+      task: "secure_account", bonusId: bonus.body.id, startsAt: new Date(Date.now() - 60_000).toISOString(), endsAt: new Date(Date.now() + 86_400_000).toISOString(),
+      totalBudget: 100, playerBudget: 20, maxGrants: 3, controlPct: 0, active: true,
+    }) });
+    assert.equal(mission.status, 201, JSON.stringify(mission.body));
+    const p = await mk();
+    const signed = signPlayerToken(brand.secret, brand.publicKey, p.external_id, Math.floor(Date.now() / 1000) + 3600, 0, ["secure_account"]);
+    const listed = await site("/missions", { headers: hdr(signed) });
+    assert.equal(listed.status, 200);
+    assert.equal((await listed.json() as any[]).find((x) => x.id === mission.body.id).task, "secure_account");
+    const path = `/missions/${mission.body.id}/complete`;
+    const first = await site(path, { method: "POST", headers: hdr(signed), body: JSON.stringify({}) });
+    const repeat = await site(path, { method: "POST", headers: hdr(signed), body: JSON.stringify({}) });
+    assert.equal((await first.json() as any).status, "granted");
+    assert.equal((await repeat.json() as any).duplicate, true);
+    assert.equal((await q(`select count(*)::int as n from bonus_grants where brand_id=$1 and player_id=$2 and bonus_grant_id like 'mission:%'`, [brand.id, p.id]))[0].n, 1);
+
+    const excluded = await mk();
+    await q(`update players set self_excluded=true,rg_level=3 where id=$1`, [excluded.id]);
+    const excludedToken = signPlayerToken(brand.secret, brand.publicKey, excluded.external_id, Math.floor(Date.now() / 1000) + 3600, 0, ["secure_account"]);
+    const denied = await site(path, { method: "POST", headers: hdr(excludedToken), body: JSON.stringify({}) });
+    assert.deepEqual(await denied.json(), { status: "blocked", reason: "autoexcluido", granted: false });
+    assert.equal((await q(`select count(*)::int as n from bonus_grants where brand_id=$1 and player_id=$2`, [brand.id, excluded.id]))[0].n, 0);
   });
 });

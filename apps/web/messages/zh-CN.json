@@ -47,7 +47,8 @@
     "moneyQueue": "资金行动队列",
     "finance": "财务",
     "paymentExceptions": "支付异常",
-    "vipServiceQueue": "VIP 队列"
+    "vipServiceQueue": "VIP 队列",
+    "freeMissions": "免费任务"
   },
   "login": {
     "titleA": "登录",
@@ -3236,6 +3237,48 @@
       "stOff": "已关闭",
       "never": "从未"
     }
+  },
+  "freeMissions": {
+    "title": "免费任务",
+    "subtitle": "按站点配置任务、彩金、预算、发放上限和对照组。",
+    "new": "新建任务",
+    "empty": "此站点尚未配置任务。",
+    "save": "创建任务",
+    "titleField": "标题",
+    "description": "给玩家的说明",
+    "taskField": "任务",
+    "firstDepositRule": "我确认站点规则允许奖励首次充值",
+    "bonus": "启用的彩金",
+    "startsAt": "开始时间",
+    "endsAt": "结束时间",
+    "totalBudget": "总预算",
+    "playerBudget": "每位玩家上限",
+    "maxGrants": "发放上限",
+    "controlPct": "对照组比例 (%)",
+    "active": "已启用",
+    "participants": "参与人数",
+    "treatedCompleted": "完成 · 实验组",
+    "controlCompleted": "完成 · 对照组",
+    "spent": "已用预算",
+    "grants": "已发放",
+    "blocked": "已拦截",
+    "taskName": "任务类型",
+    "task": {
+      "secure_account": "完成账户安全设置",
+      "verify_contact": "确认邮箱和电话",
+      "read_rg": "阅读负责任游戏指引",
+      "first_deposit": "首次充值确认"
+    },
+    "locale": {
+      "pt-BR": "葡萄牙语",
+      "en": "英语",
+      "zh-CN": "中文",
+      "es": "西班牙语"
+    },
+    "error": "无法保存任务。",
+    "rgNote": "自我排除的玩家和处于风险锁定的玩家不会收到彩金。对照组不会获得奖励。",
+    "pause": "暂停",
+    "resume": "重新启用"
   },
   "uplift": {
     "save": "保存",

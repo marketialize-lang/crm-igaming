@@ -288,6 +288,8 @@ export interface Bonus {
   type: "deposit" | "cashback" | "free_spins" | "free_bet" | "other" | "free_rounds";
   /** Tipo free_rounds (rodadas gratis em jogo de cost_games). */
   freeRounds?: { gameId: string; rounds: number; valuePerRound: string } | null;
+  amount?: string | null;
+  amountCurrency?: string | null;
   value: string; // "100%", "50 rodadas", "R$ 20"
   code: string;
   validUntil: string | null;

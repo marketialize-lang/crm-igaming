@@ -265,6 +265,73 @@
     return (r && r.games) || [];
   }
 
+  /** Missões ativas do jogador. Comprovantes de segurança e contato vêm do servidor da casa no token assinado. */
+  async function missions() {
+    return api("GET", "/missions");
+  }
+
+  /** Confirma a leitura da orientação de jogo responsável. */
+  async function completeMission(missionId, options) {
+    if (!/^[0-9a-f-]{36}$/i.test(String(missionId || ""))) throw new Error("id de missão inválido");
+    return api("POST", "/missions/" + encodeURIComponent(missionId) + "/complete", { readConfirmed: !!(options && options.readConfirmed) });
+  }
+
+  /** Renderiza o progresso em um container da casa. O Shadow DOM mantém o CSS do site isolado. */
+  async function renderMissions(target) {
+    var list = await missions();
+    var doc = cfg && cfg.env && cfg.env.document;
+    if (!target || !doc) return list;
+    var mount = typeof target === "string" ? doc.querySelector(target) : target;
+    if (!mount || !mount.appendChild) throw new Error("container de missões não encontrado");
+    var host = mount.querySelector && mount.querySelector("[data-crm-missions-widget]");
+    if (!host) {
+      host = doc.createElement("div");
+      host.setAttribute("data-crm-missions-widget", "");
+      mount.appendChild(host);
+    }
+    var shadow = host.shadowRoot || (host.attachShadow ? host.attachShadow({ mode: "open" }) : host);
+    var lang = String(cfg.lang || (doc.documentElement && doc.documentElement.lang) || "en").toLowerCase();
+    var locale = lang.indexOf("zh") === 0 ? "zh-CN" : lang.indexOf("es") === 0 ? "es" : lang.indexOf("pt") === 0 ? "pt-BR" : "en";
+    var labels = {
+      "pt-BR": { title: "Missões", empty: "Nenhuma missão disponível.", complete: "Concluída", progress: "Em andamento", blocked: "Indisponível", control: "Concluída — grupo de controle, sem bônus", read: "Li a orientação", error: "Não foi possível atualizar. Tente novamente." },
+      en: { title: "Missions", empty: "No missions available.", complete: "Completed", progress: "In progress", blocked: "Unavailable", control: "Completed — control group, no bonus", read: "I read the guidance", error: "Could not update. Please try again." },
+      "zh-CN": { title: "任务", empty: "暂无可用任务。", complete: "已完成", progress: "进行中", blocked: "不可参与", control: "已完成 — 对照组，不发放彩金", read: "我已阅读指引", error: "无法更新，请重试。" },
+      es: { title: "Misiones", empty: "No hay misiones disponibles.", complete: "Completada", progress: "En curso", blocked: "No disponible", control: "Completada — grupo de control, sin bono", read: "Leí la orientación", error: "No se pudo actualizar. Inténtelo de nuevo." },
+    }[locale];
+    var style = doc.createElement("style");
+    style.textContent = ":host{all:initial;display:block;font:14px/1.45 system-ui,sans-serif;color:#17212b}.panel{border:1px solid #d7dee6;border-radius:14px;padding:16px;background:#fff}.title{font-size:18px;font-weight:700;margin:0 0 12px}.item{padding:12px 0;border-top:1px solid #e8edf2}.name{font-weight:650;margin:0 0 4px}.desc{margin:0 0 8px;color:#475569;white-space:pre-line}.state{font-size:12px;color:#475569}.reward{margin-top:6px;font-weight:600;color:#166534}button{margin-top:9px;border:0;border-radius:8px;padding:8px 12px;background:#176b43;color:#fff;font:inherit;font-weight:600;cursor:pointer}button:disabled{opacity:.6;cursor:wait}.error{color:#b42318;font-size:12px}";
+    function textOf(map) { return map && (map[locale] || map["pt-BR"] || map.en) || ""; }
+    function paint(items) {
+      while (shadow.firstChild) shadow.removeChild(shadow.firstChild);
+      shadow.appendChild(style);
+      var panel = doc.createElement("section"); panel.className = "panel"; panel.setAttribute("aria-label", labels.title);
+      var heading = doc.createElement("h2"); heading.className = "title"; heading.textContent = labels.title; panel.appendChild(heading);
+      if (!items.length) { var empty = doc.createElement("p"); empty.textContent = labels.empty; panel.appendChild(empty); }
+      items.forEach(function (m) {
+        var row = doc.createElement("article"); row.className = "item";
+        var h = doc.createElement("h3"); h.className = "name"; h.textContent = textOf(m.title); row.appendChild(h);
+        var p = doc.createElement("p"); p.className = "desc"; p.textContent = textOf(m.description); row.appendChild(p);
+        var state = doc.createElement("div"); state.className = "state";
+        state.textContent = m.blocked ? labels.blocked : m.control && m.completed ? labels.control : m.completed ? labels.complete : labels.progress;
+        row.appendChild(state);
+        if (m.reward) { var reward = doc.createElement("div"); reward.className = "reward"; reward.textContent = [m.reward.value, m.reward.code].filter(Boolean).join(" · "); row.appendChild(reward); }
+        if (!m.completed && !m.blocked && !m.control && m.task === "read_rg") {
+          var button = doc.createElement("button"); button.type = "button"; button.textContent = labels.read;
+          button.addEventListener("click", async function () {
+            button.disabled = true;
+            try { await completeMission(m.id, { readConfirmed: true }); await renderMissions(target); }
+            catch (_) { var err = doc.createElement("div"); err.className = "error"; err.textContent = labels.error; row.appendChild(err); button.disabled = false; }
+          });
+          row.appendChild(button);
+        }
+        panel.appendChild(row);
+      });
+      shadow.appendChild(panel);
+    }
+    paint(list);
+    return list;
+  }
+
   var CrmSite = {
     version: VERSION,
     init: init,
@@ -274,6 +341,9 @@
     optOut: optOut,
     checkPopup: checkPopup,
     recommendedGames: recommendedGames,
+    missions: missions,
+    completeMission: completeMission,
+    renderMissions: renderMissions,
     _internal: { urlBase64ToUint8Array: urlBase64ToUint8Array },
   };
   root.CrmSite = CrmSite;
