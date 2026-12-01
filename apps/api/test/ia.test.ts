@@ -620,11 +620,44 @@ describe("campanhas, imagens e tarefas operacionais", () => {
     const result = await post(path, input);
     assert.equal(result.status, 201, JSON.stringify(result.body));
     assert.equal(result.body.ratio, "9:16");
+    assert.equal(result.body.version, 1);
+    assert.equal(result.body.status, "pending");
+    const [versionRow] = await q(`select language, format, channels, generation_model, generation_cost_usd from ai_media_assets where id = $1`, [result.body.id]);
+    assert.equal(versionRow.language, "pt-BR");
+    assert.equal(versionRow.format, "image/png");
+    assert.deepEqual(versionRow.channels, ["email", "popup"]);
+    assert.equal(versionRow.generation_model, "image-test");
+    assert.ok(Number.isFinite(Number(versionRow.generation_cost_usd)));
     const [stored] = await q(`select png from ai_media_assets where id = $1`, [result.body.id]);
     const metadata = await sharp(stored.png).metadata();
     assert.deepEqual([metadata.width, metadata.height], [540, 960]);
     const [meter] = await q(`select sum(output_tokens)::int as n from ai_usage where fn = 'image_generation' and agent_id = $1`, [id]);
     assert.equal(meter.n, 1024);
+    const libraryPath = `/ai/media?brandId=${brand.id}`;
+    assert.equal((await api(ctx.url, owner, `${libraryPath}&channels=email`)).body.length, 0, "pendente nao deve aparecer na campanha");
+    const approval = await post(`/ai/media/${result.body.id}/decision`, {
+      approve: true, checklist: { brandIdentity: true, prohibitedText: true, adultSafe: true },
+    });
+    assert.equal(approval.status, 200, JSON.stringify(approval.body));
+    assert.equal(approval.body.status, "approved");
+    const [{ id: ownerId }] = await q(`select id from users where role = 'owner' limit 1`);
+    assert.equal(approval.body.approvedBy, ownerId);
+    assert.ok(approval.body.approvedAt);
+    assert.equal((await api(ctx.url, owner, `${libraryPath}&channels=email`)).body[0].id, result.body.id);
+    const restored = await api(ctx.url, owner, `/ai/media/${result.body.id}/restore`, { method: "POST", body: "{}" });
+    assert.equal(restored.status, 201, JSON.stringify(restored.body));
+    assert.equal(restored.body.version, 2);
+    assert.equal(restored.body.status, "pending");
+    const history = await api(ctx.url, owner, `/ai/media/${result.body.id}/versions`);
+    assert.deepEqual(history.body.map((item: any) => [item.version, item.status]), [[2, "pending"], [1, "approved"]]);
+    const approval2 = await post(`/ai/media/${restored.body.id}/decision`, {
+      approve: true, checklist: { brandIdentity: true, prohibitedText: true, adultSafe: true },
+    });
+    assert.equal(approval2.status, 200);
+    const latest = await api(ctx.url, owner, `${libraryPath}&channels=email`);
+    assert.equal(latest.body.length, 1);
+    assert.equal(latest.body[0].id, restored.body.id);
+    assert.equal((await q(`select status from ai_media_assets where id = $1`, [result.body.id]))[0].status, "superseded");
     const b = ctx.b.users.find((u) => u.role === "owner")!;
     const other = await login(ctx.url, b.email, b.password);
     assert.equal((await api(ctx.url, other, `/ai/media/${result.body.id}`)).status, 404);

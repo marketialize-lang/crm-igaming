@@ -1,7 +1,7 @@
 "use client";
 
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useTranslations } from "next-intl";
 import { aiWorkflowsApi, type AiCampaignDraft, type AiMediaAsset, type CampaignAiChannel, type ImagePurpose, type ImageRatio, type WorkflowKind } from "@/lib/data";
 import { useAiError } from "./ai";
@@ -92,30 +92,46 @@ export function AiCampaignComposer({ brandId, applied, onApply }: { brandId: str
   );
 }
 
-export function AiMediaPicker({ brandId, value, onChange }: { brandId: string; value: string; onChange: (id: string) => void }) {
+export function AiMediaPicker({ brandId, value, onChange, channels }: { brandId: string; value: string; onChange: (id: string) => void; channels: ("email" | "popup")[] }) {
   const t = useTranslations("ai.workflows");
   const { can } = useApp();
-  const q = useQuery({ queryKey: ["ai-media", brandId], queryFn: () => aiWorkflowsApi.library(brandId), enabled: !!brandId && can("settings.manage"), retry: false });
+  const q = useQuery({ queryKey: ["ai-media-approved", brandId, channels], queryFn: () => aiWorkflowsApi.library(brandId, channels), enabled: !!brandId && channels.length > 0 && can("settings.manage"), retry: false });
+  useEffect(() => { if (value && q.data && !q.data.some((item) => item.id === value)) onChange(""); }, [onChange, q.data, value]);
   if (!q.data?.length) return null;
   return (
-    <Field label={t("attachImage")}>
+    <div data-tour="creative-approved-picker"><Field label={t("attachImage")}>
       <select className="input" value={value} onChange={(event) => onChange(event.target.value)}>
         <option value="">{t("noImage")}</option>
         {q.data.map((item) => <option key={item.id} value={item.id}>{t(item.purpose)} · {item.ratio} · {item.createdAt.slice(0, 10)}</option>)}
       </select>
-    </Field>
+    </Field></div>
   );
+}
+
+function AiMediaHistory({ asset, onRestore }: { asset: AiMediaAsset; onRestore: (id: string) => void }) {
+  const t = useTranslations("ai.workflows");
+  const [open, setOpen] = useState(false);
+  const history = useQuery({ queryKey: ["ai-media-versions", asset.id], queryFn: () => aiWorkflowsApi.versions(asset.id), enabled: open });
+  return <details className="mt-2" onToggle={(event) => setOpen(event.currentTarget.open)}>
+    <summary className="cursor-pointer underline">{t("versionHistory")}</summary>
+    {history.data?.map((version) => <p key={version.id} className="mt-1">
+      v{version.version} · {t(`mediaStatus.${version.status}`)}{version.approvedAt ? ` · ${version.approvedByName ?? "—"} · ${new Date(version.approvedAt).toLocaleString()}` : ""}
+      {version.id !== asset.id && <button type="button" className="ml-2 underline" onClick={() => onRestore(version.id)}>{t("restoreVersion")}</button>}
+    </p>)}
+  </details>;
 }
 
 export function AiMediaStudio({ brandId }: { brandId: string }) {
   const t = useTranslations("ai.workflows");
   const error = useAiError();
   const qc = useQueryClient();
-  const { user, can, readOnly } = useApp();
+  const { user, can, readOnly, locale } = useApp();
   const { agent, language, agents, select } = useWorkflow(brandId, "image");
   const [ratio, setRatio] = useState<ImageRatio>("1:1");
   const [purpose, setPurpose] = useState<ImagePurpose>("campaign");
   const [prompt, setPrompt] = useState("");
+  const [mediaChannels, setMediaChannels] = useState<("email" | "popup")[]>(["email", "popup"]);
+  const [checklists, setChecklists] = useState<Record<string, { brandIdentity: boolean; prohibitedText: boolean; adultSafe: boolean }>>({});
   const [promptPreset, setPromptPreset] = useState("");
   const [colors, setColors] = useState<string | null>(null);
   const [logo, setLogo] = useState<string | null | undefined>(undefined);
@@ -127,17 +143,46 @@ export function AiMediaStudio({ brandId }: { brandId: string }) {
     onSuccess: (value) => { qc.setQueryData(["ai-visuals", brandId], value); setColors(null); setLogo(undefined); },
   });
   const generate = useMutation({
-    mutationFn: () => aiWorkflowsApi.generate(agent!.id, { brandId, language: language!, ratio, purpose, prompt }),
+    mutationFn: () => aiWorkflowsApi.generate(agent!.id, { brandId, language: language!, ratio, purpose, prompt, channels: mediaChannels }),
     onSuccess: () => qc.invalidateQueries({ queryKey: ["ai-media", brandId] }),
   });
+  const decideMedia = useMutation({
+    mutationFn: ({ id, approve }: { id: string; approve: boolean }) => aiWorkflowsApi.decideMedia(id, approve, approve ? checklists[id] : undefined),
+    onSuccess: () => {
+      qc.invalidateQueries({ queryKey: ["ai-media", brandId] });
+      qc.invalidateQueries({ queryKey: ["ai-media-approved", brandId] });
+    },
+  });
+  const restoreMedia = useMutation({ mutationFn: (id: string) => aiWorkflowsApi.restoreMedia(id), onSuccess: () => {
+    qc.invalidateQueries({ queryKey: ["ai-media", brandId] });
+    qc.invalidateQueries({ queryKey: ["ai-media-approved", brandId] });
+  } });
   if (!can("settings.manage")) return null;
   const gallery = (asset: AiMediaAsset) => (
     <figure key={asset.id} className="rounded border border-line p-2">
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img className="aspect-square w-full rounded object-contain" alt="" src={aiWorkflowsApi.imageUrl(asset.id)} />
-      <figcaption className="mt-2 flex items-center justify-between gap-1 text-xs">
-        {t(asset.purpose)} · {asset.ratio}
-        <a className="underline" href={aiWorkflowsApi.imageUrl(asset.id)} download="caiyuan.png">{t("download")}</a>
+      <figcaption className="mt-2 space-y-2 text-xs">
+        <p>{t(asset.purpose)} · {asset.ratio} · v{asset.version} · {asset.language} · {t(`mediaStatus.${asset.status}`)}</p>
+        <p>{asset.creativeId.slice(0, 8)} · {asset.channels.map((channel) => t(`mediaChannel.${channel}`)).join(", ")} · {asset.model ?? "—"} · {new Intl.NumberFormat(locale, { style: "currency", currency: "USD", maximumFractionDigits: 6 }).format(asset.generationCostUsd)}</p>
+        {asset.rejectedAt && <p>{t("rejectedBy", { name: asset.rejectedByName ?? asset.rejectedBy ?? "—", date: new Date(asset.rejectedAt).toLocaleString() })}</p>}
+        {asset.approvedAt && <p>{t("approvedBy", { name: asset.approvedByName ?? asset.approvedBy ?? "—", date: new Date(asset.approvedAt).toLocaleString() })}</p>}
+        <AiMediaHistory asset={asset} onRestore={(id) => restoreMedia.mutate(id)} />
+        <div className="flex flex-wrap gap-2">
+          <a className="underline" href={aiWorkflowsApi.imageUrl(asset.id)} download="caiyuan.png">{t("download")}</a>
+          {asset.status === "pending" && <>
+            {(["brandIdentity", "prohibitedText", "adultSafe"] as const).map((key) => <label key={key} className="flex items-center gap-1">
+              <input type="checkbox" checked={checklists[asset.id]?.[key] ?? false} onChange={(event) => setChecklists((all) => {
+                const current = all[asset.id] ?? { brandIdentity: false, prohibitedText: false, adultSafe: false };
+                return { ...all, [asset.id]: { ...current, [key]: event.target.checked } };
+              })} />
+              {t(`mediaChecks.${key}`)}
+            </label>)}
+            <button type="button" className="btn-ghost" disabled={readOnly || decideMedia.isPending || !Object.values(checklists[asset.id] ?? {}).every(Boolean)} onClick={() => decideMedia.mutate({ id: asset.id, approve: true })}>{t("approveMedia")}</button>
+            <button type="button" className="btn-ghost" disabled={readOnly || decideMedia.isPending} onClick={() => decideMedia.mutate({ id: asset.id, approve: false })}>{t("reject")}</button>
+          </>}
+          {asset.status !== "pending" && <button type="button" className="btn-ghost" disabled={readOnly || restoreMedia.isPending} onClick={() => restoreMedia.mutate(asset.id)}>{t("restoreVersion")}</button>}
+        </div>
       </figcaption>
     </figure>
   );
@@ -173,6 +218,12 @@ export function AiMediaStudio({ brandId }: { brandId: string }) {
             <Field label={t("ratio")}><select className="input" value={ratio} onChange={(event) => setRatio(event.target.value as ImageRatio)}>{ratios.map((item) => <option key={item}>{item}</option>)}</select></Field>
             <Field label={t("purpose")}><select className="input" value={purpose} onChange={(event) => setPurpose(event.target.value as ImagePurpose)}>{purposes.map((item) => <option key={item} value={item}>{t(item)}</option>)}</select></Field>
           </div>
+          <Field label={t("mediaChannels")}>
+            <div className="flex gap-4">{(["email", "popup"] as const).map((channel) => <label key={channel} className="flex items-center gap-2">
+              <input type="checkbox" checked={mediaChannels.includes(channel)} onChange={(event) => setMediaChannels((items) => event.target.checked ? [...items, channel] : items.filter((item) => item !== channel))} />
+              {t(`mediaChannel.${channel}`)}
+            </label>)}</div>
+          </Field>
         <Field label={t("promptPreset")}>
           <select className="input" value={promptPreset} onChange={(event) => {
             const value = event.target.value;
@@ -184,7 +235,9 @@ export function AiMediaStudio({ brandId }: { brandId: string }) {
           </select>
         </Field>
         <Field label={t("brief")} hint={t("imageHint")}><textarea className="input" maxLength={600} value={prompt} onChange={(event) => { setPromptPreset(""); setPrompt(event.target.value); }} /></Field>
-          <button type="button" className="btn-primary" disabled={readOnly || prompt.trim().length < 4 || generate.isPending} onClick={() => generate.mutate()}>{t("generate")}</button>
+        <button type="button" className="btn-primary" disabled={readOnly || prompt.trim().length < 4 || mediaChannels.length === 0 || generate.isPending} onClick={() => generate.mutate()}>{t("generate")}</button>
+        {decideMedia.error && <p role="alert" className="text-sm text-red-300">{error(decideMedia.error)}</p>}
+        {restoreMedia.error && <p role="alert" className="text-sm text-red-300">{error(restoreMedia.error)}</p>}
           {generate.error && <p role="alert" className="text-sm text-red-300">{error(generate.error)}</p>}
         </> : <p className="text-sm text-muted">{t("noImageAgent")}</p>}
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">{library.data?.map(gallery)}</div>

@@ -65,7 +65,7 @@ const pseudo = (crypto: CryptoService, playerId: string) => `J-${crypto.lookupHa
 
 const SYSTEM_BASE = "You are an assistant inside a CRM for online gambling operators. Reply ONLY with one valid JSON object, no markdown, no commentary. Never invent numbers: use only the data given.";
 
-interface Ctx { user: SessionUser; fn: string; ip?: string; brandId?: string; agentId?: string; agentVersion?: number; useDefaultModel?: boolean; extraInputTokens?: number }
+interface Ctx { user: SessionUser; fn: string; ip?: string; brandId?: string; agentId?: string; agentVersion?: number; useDefaultModel?: boolean; extraInputTokens?: number; onUsage?: (usage: { model: string; costUsd: number }) => void }
 
 @Injectable()
 export class AiService {
@@ -267,6 +267,7 @@ export class AiService {
         error, brandId: c.brandId ?? null, agentId: c.agentId ?? null, agentVersion: c.agentVersion ?? null, estimated,
       }, c.ip);
     });
+    c.onUsage?.({ model: s.model, costUsd: cost });
     if (exhausted) throw new ApiException(402, "ai_tokens_exhausted", "provedor sem saldo de tokens");
     if (!out) throw new ApiException(httpStatus === 401 ? 502 : httpStatus, "ai_provider_error", error ?? "falha no provedor de IA");
     return out.text;

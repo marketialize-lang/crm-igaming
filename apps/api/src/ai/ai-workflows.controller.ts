@@ -5,7 +5,7 @@ import type { SessionUser } from "@crm/shared";
 import { CurrentUser, RequirePermission, type AuthedRequest } from "../auth/permissions.js";
 import { badRequest, parseBody } from "../common/http.js";
 import { AiAgentsService } from "./ai-agents.js";
-import { AiMediaService, brandVisualSchema, imageSchema } from "./ai-media.js";
+import { AiMediaService, brandVisualSchema, imageSchema, mediaDecisionSchema } from "./ai-media.js";
 import { AiWorkflowsService, campaignDraftSchema, decisionSchema, operationReviewSchema } from "./ai-workflows.js";
 
 const workflowKinds = ["campaign", "image", "operation"] as const;
@@ -53,8 +53,25 @@ export class AiWorkflowsController {
   }
 
   @Get("media")
-  library(@CurrentUser() user: SessionUser, @Query("brandId", ParseUUIDPipe) brandId: string) {
-    return this.media.list(user, brandId);
+  library(@CurrentUser() user: SessionUser, @Query("brandId", ParseUUIDPipe) brandId: string, @Query("channels") channels?: string) {
+    return this.media.list(user, brandId, channels);
+  }
+
+  @Get("media/:id/versions")
+  versions(@CurrentUser() user: SessionUser, @Param("id", ParseUUIDPipe) id: string) {
+    return this.media.versions(user, id);
+  }
+
+  @Post("media/:id/decision")
+  @HttpCode(200)
+  decideMedia(@Req() req: AuthedRequest, @Param("id", ParseUUIDPipe) id: string, @Body() body: unknown) {
+    return this.media.decide(req.user, id, parseBody(mediaDecisionSchema, body), req.ip);
+  }
+
+  @Post("media/:id/restore")
+  @HttpCode(201)
+  restoreMedia(@Req() req: AuthedRequest, @Param("id", ParseUUIDPipe) id: string) {
+    return this.media.restore(req.user, id, req.ip);
   }
 
   @Get("media/:id")

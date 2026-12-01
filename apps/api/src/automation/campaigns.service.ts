@@ -161,8 +161,10 @@ export class CampaignsService {
         throw new ApiException(409, "ai_draft_approval_required", "as variantes precisam corresponder ao conteúdo aprovado");
       }
     }
-    if (message.aiMediaId && (!message.channels?.some((channel: string) => channel === "email" || channel === "popup")
-      || !await one(tx, sql`select id from ai_media_assets where id = ${message.aiMediaId} and brand_id = ${brandId}`))) {
+    const imageChannels = message.channels?.filter((channel: string) => channel === "email" || channel === "popup") ?? [];
+    if (message.aiMediaId && (!imageChannels.length
+      || !await one(tx, sql`select id from ai_media_assets where id = ${message.aiMediaId} and brand_id = ${brandId}
+        and status = 'approved' and channels @> ${arr(imageChannels)}::text[]`))) {
       throw badRequest("selecione uma imagem aprovada desta casa e o canal e-mail ou pop-up");
     }
   }

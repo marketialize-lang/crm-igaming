@@ -9,7 +9,7 @@ Formato: `- [ ] (gravidade) o que é · onde · por que importa · origem`
 - [ ] (média) Ligar qualquer ação futura de oferta iniciada pela fila VIP ao fluxo auditado de aprovação, com nova conferência de consentimento, jogo responsável e limites imediatamente antes do envio · `apps/api/src/money-queue/vip-service-queue.service.ts` · esta entrega mantém ofertas indisponíveis na fila para impedir envio sem esses controles · T30
 - [ ] (baixa) Registrar `vip-service-queue` no catálogo e gerar os arquivos visuais do tutorial · `apps/web/public/tutorials/catalog.json` e `apps/web/public/tutorials/vip-service-queue/**` · os diretórios de saída são reservados para Claude; o roteiro fonte foi entregue em `scripts/tutorials/scripts/vip-service-queue.json` · T30
 
-- [ ] (baixa) Integrar imagens da biblioteca ao cabeçalho de mídia dos modelos WhatsApp/BM · `apps/api/src/automation/bm-campaigns.service.ts` · o canal exige mídia aprovada pelo provedor e a seleção direta já funciona para e-mail e pop-up · T17
+- [ ] (baixa) Integrar imagens da biblioteca ao cabeçalho de mídia dos modelos WhatsApp/BM · `apps/api/src/automation/bm-campaigns.service.ts` · a T31 cobre e-mail e pop-up; integração BM exige o fluxo próprio de upload/aprovação do provedor e não foi incluída · T17/T31
 
 - [ ] (baixa) Reavaliar referências de primeiro e segundo depósito quando houver coortes públicas com amostra e janela explícitas · `docs/pesquisa/REFERENCIAS-DIAGNOSTICO.md` · permite contextualizar as taxas por mercado · T21
 
