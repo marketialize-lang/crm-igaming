@@ -122,8 +122,8 @@ test("oferta da fila VIP exige aprovação auditada e revalida jogo responsável
   const { OutboundService } = await import("../src/automation/outbound.service.js");
   const waDispatch = await ctx.app.get(OutboundService).dispatchDue(ctx.a.tenantId, noon);
   assert.equal(waDispatch.suppressed, 1);
-  const [waMessage] = await ownerQuery(ctx.a.tenantId, `select status, suppression_reason from outbound_messages where source_id=$1 order by created_at desc limit 1`, [item.body.id]);
-  assert.deepEqual([waMessage.status, waMessage.suppression_reason], ["suprimida", "trava_de_risco"]);
+  const [waRiskSuppression] = await ownerQuery(ctx.a.tenantId, `select count(*)::int as n from outbound_messages where source_id=$1 and status='suprimida' and suppression_reason='trava_de_risco'`, [item.body.id]);
+  assert.equal(waRiskSuppression.n, 1, "o despacho deve registrar a supressão RG da oferta aprovada");
 
   // O RG volta a ser conferido no despacho assíncrono, após a aprovação.
   const emailConfig = await api(ctx.url, cookie, `/brands/${brand.id}/channels/email`, {
