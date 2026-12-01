@@ -18,7 +18,7 @@ Formato: `- [ ] (gravidade) o que é · onde · por que importa · origem`
 - [x] (média) Ligar qualquer ação de oferta iniciada pela fila VIP ao fluxo auditado de aprovação, com nova conferência de consentimento, jogo responsável e limites imediatamente antes do envio · `apps/api/src/money-queue/vip-service-queue.service.ts`, despachantes de canal e fila VIP · proposta exige aprovação humana e os controles são revalidados na aprovação e no envio · T41
 - [ ] (baixa) Gerar os arquivos visuais do tutorial da fila VIP · `apps/web/public/tutorials/vip-service-queue/**` · pasta reservada para Claude; catálogo e roteiro fonte foram entregues em `apps/web/public/tutorials/catalog.json` e `scripts/tutorials/scripts/vip-service-queue.json` · T41
 
-- [ ] (baixa) Integrar imagens da biblioteca ao cabeçalho de mídia dos modelos WhatsApp/BM · `apps/api/src/automation/bm-campaigns.service.ts` · a T31 cobre e-mail e pop-up; integração BM exige o fluxo próprio de upload/aprovação do provedor e não foi incluída · T17/T31
+
 
 - [ ] (baixa) Reavaliar referências de primeiro e segundo depósito quando houver coortes públicas com amostra e janela explícitas · `docs/pesquisa/REFERENCIAS-DIAGNOSTICO.md` · permite contextualizar as taxas por mercado · T21
 
@@ -32,6 +32,8 @@ Formato: `- [ ] (gravidade) o que é · onde · por que importa · origem`
 - [ ] (média) Definir como a integração identifica afiliados sem misturá-los com influenciadores · `apps/api/src/influencers/linking.ts` e contrato v1 · o painel separa as origens armazenadas, mas o vínculo atual por `ref_id` classifica a indicação como influenciador · T11
 
 ## Feito
+
+- [x] (baixa) Integrar imagens versionadas da biblioteca aos cabeçalhos dos modelos WhatsApp/BM · API e gateway WhatsApp · valida casa, aprovação e canal; usa URL HMAC curta no WhatsApp e upload resumível da Meta na BM; referências ficam nos modelos e campanhas BM herdam o template · T44
 
 - [x] (média) Recomendar a próxima ação por jogador com controle, lucro incremental, custo e bloqueios de jogo responsável; enviar somente para aprovação humana · T42 · prova segmentada, público validado, custos multicanal e FX conhecidos, consentimento/contato revalidados por canal e aprovação auditada; tutorial em 4 idiomas
 
