@@ -9,7 +9,7 @@ import {
 } from "./finance.service.js";
 import { FinanceReportsService } from "./finance-reports.service.js";
 import { FinanceAutoService } from "./finance-auto.service.js";
-import { FinanceReconService, importSchema, matchSchema } from "./finance-recon.service.js";
+import { FinanceReconService, importSchema, matchSchema, providerImportSchema, providerMappingSchema, resolveProviderReconSchema } from "./finance-recon.service.js";
 
 const str = (v: unknown) => (typeof v === "string" && v ? v : undefined);
 const num = (v: unknown) => (typeof v === "string" && v !== "" ? Number(v) : undefined);
@@ -80,6 +80,11 @@ export class FinanceController {
   }
 
   @Post("recon/import") @HttpCode(200) @RequirePermission("finance.manage") import(@Req() r: AuthedRequest, @Body() b: unknown) { return this.recon.importLines(r.user, parseBody(importSchema, b), r.ip); }
+  @Get("recon/providers") @RequirePermission("finance.read") providerMappings(@CurrentUser() u: SessionUser, @Query("accountId") accountId: string) { return this.recon.providerMappings(u, accountId); }
+  @Put("recon/providers") @RequirePermission("finance.manage") saveProviderMapping(@Req() r: AuthedRequest, @Body() b: unknown) { return this.recon.saveProviderMapping(r.user, parseBody(providerMappingSchema, b), r.ip); }
+  @Post("recon/providers/import") @HttpCode(200) @RequirePermission("finance.manage") importProvider(@Req() r: AuthedRequest, @Body() b: unknown) { return this.recon.importProviderFile(r.user, parseBody(providerImportSchema, b), r.ip); }
+  @Get("recon/providers/items") @RequirePermission("finance.read") providerReconItems(@CurrentUser() u: SessionUser, @Query() q: Record<string, unknown>) { return this.recon.providerReconItems(u, { accountId: str(q.accountId) ?? "", status: str(q.status), limit: num(q.limit) }); }
+  @Post("recon/providers/items/:id/resolve") @HttpCode(200) @RequirePermission("finance.manage") resolveProviderRecon(@Req() r: AuthedRequest, @Param("id") id: string, @Body() b: unknown) { return this.recon.resolveProviderRecon(r.user, id, parseBody(resolveProviderReconSchema, b).note, r.ip); }
   @Get("recon/lines") @RequirePermission("finance.read") lines(@CurrentUser() u: SessionUser, @Query() q: Record<string, unknown>) { return this.recon.lines(u, { accountId: str(q.accountId), status: str(q.status), limit: num(q.limit) }); }
   @Post("recon/lines/:id/match") @HttpCode(200) @RequirePermission("finance.manage") match(@Req() r: AuthedRequest, @Param("id") id: string, @Body() b: unknown) { return this.recon.match(r.user, id, parseBody(matchSchema, b), r.ip); }
   @Post("recon/lines/:id/ignore") @HttpCode(200) @RequirePermission("finance.manage") ignore(@Req() r: AuthedRequest, @Param("id") id: string) { return this.recon.setStatus(r.user, id, "ignored", r.ip); }
