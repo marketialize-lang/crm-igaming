@@ -4,7 +4,7 @@
 
 **US$ 19.900, pagamento único, casas ilimitadas.** O comprador recebe o código-fonte e faz o que quiser com ele (usar e modificar, em quantas casas quiser). Sem mensalidade, sem renovação e sem cobrança por casa ou por jogador. Não existe taxa de 15% de atualização.
 
-**Incluído:** código-fonte completo; instalação feita com o comprador; todas as funções; 8 agentes de IA + supervisor; 100 milhões de tokens de bônus; 12 meses de atualizações; tutoriais em PT/EN/中文/ES; suporte direto no WhatsApp e no Telegram; teste de 2 dias antes da compra.
+**Incluído:** código-fonte completo; instalação pelo técnico de TI do cliente, com guia e tutoriais em vídeo; todas as funções; 8 agentes de IA + supervisor; 100 milhões de tokens de bônus; 12 meses de atualizações; tutoriais em PT/EN/中文/ES; suporte direto no WhatsApp e no Telegram; teste de 2 dias antes da compra.
 
 **Garantia de 30 dias (proposta do Claude, publicada):** se em até 30 dias depois do pagamento o CAIYUAN não estiver instalado no servidor do comprador e recebendo os eventos da plataforma dele, ou se uma função mostrada na página não funcionar como descrito e não for corrigida em até 7 dias, devolução de 100% do valor.
 

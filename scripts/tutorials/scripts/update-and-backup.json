@@ -1,0 +1,141 @@
+{
+  "id": "update-and-backup",
+  "scenes": [
+    {
+      "kind": "title",
+      "narration": {
+        "pt-BR": "Atualizar e restaurar backup. Crie um backup verificável antes da atualização e saiba como reverter com segurança.",
+        "en": "Update and restore a backup. Create a verifiable backup before updating and learn how to roll back safely.",
+        "zh-CN": "更新与恢复备份. 更新前创建可验证备份，并学习安全回滚。",
+        "es": "Actualizar y restaurar una copia. Cree una copia verificable antes de actualizar y aprenda a revertir con seguridad."
+      }
+    },
+    {
+      "kind": "code",
+      "caption": {
+        "pt-BR": "Antes de atualizar",
+        "en": "Before updating",
+        "zh-CN": "更新之前",
+        "es": "Antes de actualizar"
+      },
+      "code": {
+        "pt-BR": [
+          "cd crm",
+          "./scripts/doctor.sh",
+          "docker compose -f infra/docker-compose.yml --env-file .env ps",
+          "docker compose -f infra/docker-compose.yml --env-file .env --profile backup run --rm backup keygen"
+        ],
+        "en": [
+          "cd crm",
+          "./scripts/doctor.sh",
+          "docker compose -f infra/docker-compose.yml --env-file .env ps",
+          "docker compose -f infra/docker-compose.yml --env-file .env --profile backup run --rm backup keygen"
+        ],
+        "zh-CN": [
+          "cd crm",
+          "./scripts/doctor.sh",
+          "docker compose -f infra/docker-compose.yml --env-file .env ps",
+          "docker compose -f infra/docker-compose.yml --env-file .env --profile backup run --rm backup keygen"
+        ],
+        "es": [
+          "cd crm",
+          "./scripts/doctor.sh",
+          "docker compose -f infra/docker-compose.yml --env-file .env ps",
+          "docker compose -f infra/docker-compose.yml --env-file .env --profile backup run --rm backup keygen"
+        ]
+      },
+      "narration": {
+        "pt-BR": "A chave privada de backup deve ficar fora do servidor. Teste a restauração antes de depender do backup.",
+        "en": "Keep the backup private key off the server. Test restoration before relying on the backup.",
+        "zh-CN": "备份私钥应保存在服务器之外。依赖备份前先测试恢复。",
+        "es": "Guarde la clave privada de la copia fuera del servidor. Pruebe la restauración antes de confiar en ella."
+      }
+    },
+    {
+      "kind": "code",
+      "caption": {
+        "pt-BR": "Atualizar",
+        "en": "Update",
+        "zh-CN": "更新",
+        "es": "Actualizar"
+      },
+      "code": {
+        "pt-BR": [
+          "# com o pacote de atualização aprovado",
+          "./infra/update.sh pacote.tar.gz",
+          "# alternativa por git (se configurado)",
+          "./infra/update.sh --git",
+          "./scripts/doctor.sh"
+        ],
+        "en": [
+          "# with the approved update package",
+          "./infra/update.sh package.tar.gz",
+          "# Git alternative (if configured)",
+          "./infra/update.sh --git",
+          "./scripts/doctor.sh"
+        ],
+        "zh-CN": [
+          "# 使用已批准的更新包",
+          "./infra/update.sh package.tar.gz",
+          "# Git 方式（已配置时）",
+          "./infra/update.sh --git",
+          "./scripts/doctor.sh"
+        ],
+        "es": [
+          "# con el paquete de actualización aprobado",
+          "./infra/update.sh paquete.tar.gz",
+          "# alternativa Git (si está configurada)",
+          "./infra/update.sh --git",
+          "./scripts/doctor.sh"
+        ]
+      },
+      "narration": {
+        "pt-BR": "A atualização faz backup e checagens. Não interrompa o terminal durante migrações.",
+        "en": "The update runs backup and checks. Do not interrupt the terminal during migrations.",
+        "zh-CN": "更新会执行备份与检查。迁移期间不要中断终端。",
+        "es": "La actualización realiza copia y verificaciones. No interrumpa el terminal durante las migraciones."
+      }
+    },
+    {
+      "kind": "code",
+      "caption": {
+        "pt-BR": "Se a atualização falhar",
+        "en": "If the update fails",
+        "zh-CN": "更新失败时",
+        "es": "Si falla la actualización"
+      },
+      "code": {
+        "pt-BR": [
+          "# mantenha o backup e capture o erro",
+          "docker compose -f infra/docker-compose.yml --env-file .env logs --tail=200",
+          "./scripts/doctor.sh",
+          "Não restaure sobre a única cópia; confirme o arquivo antes de recuperar"
+        ],
+        "en": [
+          "# keep the backup and capture the error",
+          "docker compose -f infra/docker-compose.yml --env-file .env logs --tail=200",
+          "./scripts/doctor.sh",
+          "Never restore over the only copy; verify the archive first"
+        ],
+        "zh-CN": [
+          "# 保留备份并记录错误",
+          "docker compose -f infra/docker-compose.yml --env-file .env logs --tail=200",
+          "./scripts/doctor.sh",
+          "不要覆盖唯一备份；恢复前先验证归档文件"
+        ],
+        "es": [
+          "# conserve la copia y registre el error",
+          "docker compose -f infra/docker-compose.yml --env-file .env logs --tail=200",
+          "./scripts/doctor.sh",
+          "No restaure sobre la única copia; verifique el archivo antes"
+        ]
+      },
+      "narration": {
+        "pt-BR": "Envie ao suporte somente o relatório do doctor e a mensagem de erro, sem .env ou segredos.",
+        "en": "Send support only the doctor report and error message, never .env or secrets.",
+        "zh-CN": "仅将 doctor 报告和错误消息发给支持人员，不要发送 .env 或密钥。",
+        "es": "Envíe a soporte solo el informe doctor y el mensaje de error, nunca .env ni secretos."
+      }
+    }
+  ]
+}

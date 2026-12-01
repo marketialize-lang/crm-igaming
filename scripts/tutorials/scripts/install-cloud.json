@@ -1,0 +1,137 @@
+{
+  "id": "install-cloud",
+  "scenes": [
+    {
+      "kind": "title",
+      "narration": {
+        "pt-BR": "Criar VPS e instalar na nuvem. Crie uma VPS em AWS, Aliyun, Tencent Cloud ou Hetzner e prepare acesso seguro.",
+        "en": "Create a VPS and install in the cloud. Create a VPS on AWS, Aliyun, Tencent Cloud or Hetzner and prepare secure access.",
+        "zh-CN": "创建云 VPS 并安装. 在 AWS、阿里云、腾讯云或 Hetzner 创建 VPS 并配置安全访问。",
+        "es": "Crear VPS e instalar en la nube. Cree una VPS en AWS, Aliyun, Tencent Cloud o Hetzner y prepare el acceso seguro."
+      }
+    },
+    {
+      "kind": "code",
+      "caption": {
+        "pt-BR": "Escolher a instância",
+        "en": "Choose an instance",
+        "zh-CN": "选择实例",
+        "es": "Elegir instancia"
+      },
+      "code": {
+        "pt-BR": [
+          "Ubuntu 22.04/24.04 LTS",
+          "2 vCPU · 4 GB RAM · 40 GB SSD, mínimo",
+          "Chave SSH pessoal; firewall sem portas de banco/Redis"
+        ],
+        "en": [
+          "Ubuntu 22.04/24.04 LTS",
+          "2 vCPU · 4 GB RAM · 40 GB SSD minimum",
+          "Personal SSH key; firewall with no database/Redis ports"
+        ],
+        "zh-CN": [
+          "Ubuntu 22.04/24.04 LTS",
+          "至少 2 vCPU · 4 GB 内存 · 40 GB SSD",
+          "个人 SSH 密钥；防火墙不开放数据库/Redis 端口"
+        ],
+        "es": [
+          "Ubuntu 22.04/24.04 LTS",
+          "Mínimo 2 vCPU · 4 GB RAM · 40 GB SSD",
+          "Clave SSH personal; firewall sin puertos de base de datos/Redis"
+        ]
+      },
+      "narration": {
+        "pt-BR": "AWS, Aliyun, Tencent e Hetzner são exemplos de provedores. O vídeo não cria cobranças ou recursos no painel.",
+        "en": "AWS, Aliyun, Tencent and Hetzner are provider examples. The video does not create billable resources.",
+        "zh-CN": "AWS、阿里云、腾讯云与 Hetzner 仅为云服务商示例。视频不创建付费资源。",
+        "es": "AWS, Aliyun, Tencent y Hetzner son ejemplos de proveedores. El vídeo no crea recursos de pago."
+      }
+    },
+    {
+      "kind": "code",
+      "caption": {
+        "pt-BR": "DNS e proteção",
+        "en": "DNS and protection",
+        "zh-CN": "DNS 与防护",
+        "es": "DNS y protección"
+      },
+      "code": {
+        "pt-BR": [
+          "# na VPS",
+          "sudo apt-get update && sudo apt-get install -y openssh-server curl",
+          "ssh usuario@IP_DA_VPS",
+          "# Cloudflare Tunnel: nenhum inbound necessário",
+          "./infra/install.sh --tunnel TOKEN --host crm.seudominio.com --admin-email admin@empresa.com"
+        ],
+        "en": [
+          "# on the VPS",
+          "sudo apt-get update && sudo apt-get install -y openssh-server curl",
+          "ssh user@VPS_IP",
+          "# Cloudflare Tunnel: no inbound ports required",
+          "./infra/install.sh --tunnel TOKEN --host crm.example.com --admin-email admin@example.com"
+        ],
+        "zh-CN": [
+          "# 在 VPS 上",
+          "sudo apt-get update && sudo apt-get install -y openssh-server curl",
+          "ssh 用户名@VPS_IP",
+          "# Cloudflare Tunnel：无需开放入站端口",
+          "./infra/install.sh --tunnel TOKEN --host crm.example.com --admin-email admin@example.com"
+        ],
+        "es": [
+          "# en la VPS",
+          "sudo apt-get update && sudo apt-get install -y openssh-server curl",
+          "ssh usuario@IP_DE_VPS",
+          "# Cloudflare Tunnel: no requiere puertos de entrada",
+          "./infra/install.sh --tunnel TOKEN --host crm.sudominio.com --admin-email admin@example.com"
+        ]
+      },
+      "narration": {
+        "pt-BR": "No firewall do provedor, limite SSH ao IP técnico; sem Tunnel, libere apenas TCP 80/443 para HTTPS.",
+        "en": "In the provider firewall, restrict SSH to the technician IP; without Tunnel, allow only TCP 80/443 for HTTPS.",
+        "zh-CN": "在云防火墙中将 SSH 限制为技术人员 IP；不使用 Tunnel 时，仅开放 TCP 80/443。",
+        "es": "En el firewall del proveedor, limite SSH a la IP técnica; sin Tunnel, permita solo TCP 80/443 para HTTPS."
+      }
+    },
+    {
+      "kind": "code",
+      "caption": {
+        "pt-BR": "Validar a instalação",
+        "en": "Verify the installation",
+        "zh-CN": "验证安装",
+        "es": "Verificar instalación"
+      },
+      "code": {
+        "pt-BR": [
+          "./scripts/doctor.sh",
+          "https://crm.seudominio.com",
+          "Se “connection timed out”: verifique DNS, rota do Tunnel e saída HTTPS da VPS",
+          "Guarde acesso SSH, .env e backups sob controle do cliente"
+        ],
+        "en": [
+          "./scripts/doctor.sh",
+          "https://crm.example.com",
+          "If “connection timed out”: check DNS, Tunnel route and VPS outbound HTTPS",
+          "Keep SSH access, .env and backups under the customer’s control"
+        ],
+        "zh-CN": [
+          "./scripts/doctor.sh",
+          "https://crm.example.com",
+          "若出现“connection timed out”：检查 DNS、Tunnel 路由和 VPS HTTPS 出站连接",
+          "SSH、.env 和备份由客户自行保管"
+        ],
+        "es": [
+          "./scripts/doctor.sh",
+          "https://crm.sudominio.com",
+          "Si aparece “connection timed out”: revise DNS, ruta del Tunnel y salida HTTPS de la VPS",
+          "El cliente conserva SSH, .env y copias de seguridad"
+        ]
+      },
+      "narration": {
+        "pt-BR": "Não grave chaves de acesso, tokens nem tela com senhas.",
+        "en": "Do not record access keys, tokens or screens containing passwords.",
+        "zh-CN": "不要录制访问密钥、token 或含密码的屏幕。",
+        "es": "No grabe claves de acceso, tokens ni pantallas con contraseñas."
+      }
+    }
+  ]
+}

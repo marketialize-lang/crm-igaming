@@ -119,6 +119,9 @@ services:
     environment:
       <<: *api-env
       DATABASE_OWNER_URL: postgres://crm_owner:${OWNER_DB_PASSWORD:?}@postgres:5432/crm
+      BOOTSTRAP_ADMIN_EMAIL: ${BOOTSTRAP_ADMIN_EMAIL:-}
+      BOOTSTRAP_ADMIN_PASSWORD: ${BOOTSTRAP_ADMIN_PASSWORD:-}
+      INSTALL_LANGUAGE: ${INSTALL_LANGUAGE:-pt-BR}
     depends_on:
       postgres:
         condition: service_healthy
