@@ -353,6 +353,13 @@ export class OutboundService {
       const oo = await one(tx, sql`select opted_out from contact_opt_outs where phone_hash = ${p.phone_hash}`);
       if (p.opted_out_at || oo?.opted_out || p.marketing_consent?.whatsapp === false) return "opt_out";
       if (p.marketing_consent?.whatsapp !== true) return "sem_opt_in";
+      if (category === "marketing") {
+        const limit = waPolicyOf(settings).dailyCapPerPerson ?? (await tenantSettings(tx, m.tenant_id)).messaging.dailyLimitPerPerson;
+        const since = new Date(now.getTime() - 24 * HOUR);
+        const waCount = await one(tx, sql`select count(*)::int as n from outbound_messages where id <> ${m.id} and category <> 'service' and status in ('na_fila','despachada','enviada','entregue','lida') and scheduled_for > ${since} and (player_id = ${p.id} or (phone_hash is not null and phone_hash = ${p.phone_hash}))`);
+        const channelCount = await one(tx, sql`select count(*)::int as n from channel_messages where player_id = ${p.id} and category <> 'service' and status in ('na_fila','enviada','entregue') and scheduled_for > ${since}`);
+        if ((waCount?.n ?? 0) + (channelCount?.n ?? 0) >= limit) return "limite_diario";
+      }
       if (quietUntil(now, playerTimezone(p.country, settings), automationOf(settings).quietHours)) return "silencio";
     }
     return null;

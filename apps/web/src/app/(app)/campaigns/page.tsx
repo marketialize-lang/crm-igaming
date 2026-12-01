@@ -7,7 +7,7 @@ import { useTranslations } from "next-intl";
 import { useEffect, useMemo, useState } from "react";
 import { CalendarClock, FlaskConical, Megaphone, Plus, Send, ShieldCheck, TrendingUp, Users } from "lucide-react";
 import { TEMPERATURES, TEMPERATURE_COLORS, type Temperature } from "@crm/shared/browser";
-import { channelsApi, ds, SmsEstimatePending, type Campaign, type SmsEstimate } from "@/lib/data";
+import { channelsApi, ds, CampaignPreviewPending, type Campaign, type SmsEstimate, type CampaignReachPreview } from "@/lib/data";
 import { req } from "@/lib/data/http";
 import { ChannelPicker, ChannelsReportTable, EMPTY_CHANNELS, channelsError, channelsPayload, type ChannelsFormValue } from "@/components/channels";
 import { useApp } from "@/components/providers";
@@ -257,7 +257,7 @@ function CampaignWizard({ initialTemps, defaultBrand, onClose }: { initialTemps:
   const supportsImage = draft ? draft.channel === "email" || draft.channel === "popup" : multi.channels.includes("email") || multi.channels.includes("popup");
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
-  const [smsPending, setSmsPending] = useState<{ id: string; est: SmsEstimate } | null>(null);
+  const [pendingSend, setPendingSend] = useState<{ id: string; preview: CampaignReachPreview; est: SmsEstimate | null } | null>(null);
 
   const est = useQuery({ queryKey: ["audience", brandId, temps, source], queryFn: () => ds.estimateAudience({ brandId, temperatures: temps, source: source || null }), enabled: !!brandId });
   const tplQ = useQuery({ queryKey: ["templates", brandId], queryFn: () => ds.listTemplates(brandId) });
@@ -292,20 +292,20 @@ function CampaignWizard({ initialTemps, defaultBrand, onClose }: { initialTemps:
       qc.invalidateQueries({ queryKey: ["campaigns"] });
       onClose();
     } catch (e) {
-      if (e instanceof SmsEstimatePending) {
+      if (e instanceof CampaignPreviewPending) {
         qc.invalidateQueries({ queryKey: ["campaigns"] });
-        setSmsPending({ id: e.campaignId, est: e.estimate });
+        setPendingSend({ id: e.campaignId, preview: e.preview, est: e.estimate });
       } else setError(e instanceof Error ? e.message : String(e));
     } finally {
       setBusy(false);
     }
   }
   async function confirmSms() {
-    if (!smsPending) return;
+    if (!pendingSend) return;
     setBusy(true);
     setError(null);
     try {
-      await req("POST", `/campaigns/${smsPending.id}/send`);
+      await req("POST", `/campaigns/${pendingSend.id}/send`);
       qc.invalidateQueries({ queryKey: ["campaigns"] });
       onClose();
     } catch (e) {
@@ -315,36 +315,40 @@ function CampaignWizard({ initialTemps, defaultBrand, onClose }: { initialTemps:
     }
   }
   async function discardSms() {
-    if (smsPending) await req("POST", `/campaigns/${smsPending.id}/cancel`).catch(() => undefined);
+    if (pendingSend) await req("POST", `/campaigns/${pendingSend.id}/cancel`).catch(() => undefined);
     qc.invalidateQueries({ queryKey: ["campaigns"] });
     onClose();
   }
 
-  if (smsPending) {
-    const e = smsPending.est;
+  if (pendingSend) {
+    const e = pendingSend.est;
+    const p = pendingSend.preview;
     return (
-      <Modal open onClose={discardSms} title={t("smsEstimate.title")}>
-        <div className="space-y-3" data-tour="sms-campaign-estimate">
-          <p className="text-sm text-muted">{t("smsEstimate.desc")}</p>
-          <div className="space-y-1 rounded-xl border border-line bg-panel2 p-3 text-sm">
-            <div>
-              {t("smsEstimate.segments")}: <b>{e.segments}</b> ({e.encoding}) · {t("smsEstimate.billable")}: <b>{num(e.billable, locale, chinese)}</b>
-            </div>
-            {e.totals.map((x) => (
-              <div key={x.currency}>
-                {t("smsEstimate.total")}: <b>{x.cost.toFixed(2)} {x.currency}</b>
-              </div>
-            ))}
-            <p className="text-[11px] text-muted">{t("smsEstimate.upperBound")}</p>
+      <Modal open onClose={discardSms} title={t("preview.title")}>
+        <div className="space-y-3" data-tour="campaign-reach-preview">
+          <p className="text-sm text-muted">{t("preview.desc", { channel: p.channel })}</p>
+          <div className="grid grid-cols-2 gap-2 rounded-xl border border-line bg-panel2 p-3 text-sm">
+            <div>{t("preview.audience")}: <b>{num(p.test, locale, chinese)}</b></div>
+            <div>{t("preview.eligible")}: <b className="text-up">{num(p.eligible, locale, chinese)}</b></div>
+            <div>{t("preview.control")}: <b>{num(p.control, locale, chinese)}</b></div>
+            <div>{t("preview.blockedTotal")}: <b>{num(Object.values(p.blocked).reduce((a, b) => a + b, 0), locale, chinese)}</b></div>
           </div>
-          {e.missingRates.length > 0 && <p className="rounded-xl border border-yellow-500/40 bg-yellow-500/10 p-3 text-xs text-yellow-100">{t("smsEstimate.missing", { list: e.missingRates.join(", ") })}</p>}
+          <div className="space-y-1 rounded-xl border border-line bg-panel2/50 p-3 text-xs">
+            {Object.entries(p.blocked).map(([reason, count]) => <div key={reason} className="flex justify-between gap-3"><span>{t(`preview.reasons.${reason}`)}</span><b>{num(count, locale, chinese)}</b></div>)}
+          </div>
+          {e && <div className="space-y-1 rounded-xl border border-line bg-panel2 p-3 text-sm" data-tour="sms-campaign-estimate">
+            <div>{t("smsEstimate.segments")}: <b>{e.segments}</b> ({e.encoding}) · {t("smsEstimate.billable")}: <b>{num(e.billable, locale, chinese)}</b></div>
+            {e.totals.map((x) => <div key={x.currency}>{t("smsEstimate.total")}: <b>{x.cost.toFixed(2)} {x.currency}</b></div>)}
+            <p className="text-[11px] text-muted">{t("smsEstimate.upperBound")}</p>
+            {e.missingRates.length > 0 && <p className="rounded-xl border border-yellow-500/40 bg-yellow-500/10 p-3 text-xs text-yellow-100">{t("smsEstimate.missing", { list: e.missingRates.join(", ") })}</p>}
+          </div>}
           {error && <p className="rounded-lg border border-red-500/30 bg-red-500/10 px-3 py-2 text-sm text-red-300">{error}</p>}
           <div className="flex justify-end gap-2">
             <button className="btn-ghost" onClick={discardSms}>
-              {t("smsEstimate.discard")}
+              {t("preview.discard")}
             </button>
-            <button className="btn-primary" onClick={confirmSms} disabled={busy || e.missingRates.length > 0}>
-              <Send size={14} /> {busy ? "…" : t("smsEstimate.confirm")}
+            <button className="btn-primary" onClick={confirmSms} disabled={busy || !!e?.missingRates.length || p.eligible === 0}>
+              <Send size={14} /> {busy ? "…" : t(when === "later" ? "preview.confirmSchedule" : "preview.confirm")}
             </button>
           </div>
         </div>

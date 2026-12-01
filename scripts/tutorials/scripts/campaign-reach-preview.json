@@ -1,0 +1,42 @@
+{
+  "id": "campaign-reach-preview",
+  "scenes": [
+    { "kind": "title" },
+    {
+      "kind": "screen",
+      "route": "/campaigns?new=1",
+      "actions": [{ "wait": 900 }],
+      "narration": {
+        "pt-BR": "Monte a campanha e escolha o público e os canais. Antes de enviar, o CRM mostra a prévia de alcance.",
+        "en": "Build the campaign and choose its audience and channels. Before sending, the CRM shows a reach preview.",
+        "zh-CN": "创建活动并选择受众和渠道。发送前，CRM 会展示触达预览。",
+        "es": "Prepare la campaña y elija el público y los canales. Antes de enviarla, el CRM muestra una vista previa del alcance."
+      }
+    },
+    {
+      "kind": "screen",
+      "route": "/campaigns?new=1",
+      "actions": [{ "wait": 900 }],
+      "highlight": "[data-tour=campaign-reach-preview]",
+      "narration": {
+        "pt-BR": "Revise quantas pessoas podem receber e quantas ficam bloqueadas por consentimento, autoexclusão, risco, falta de contato ou frequência. A elegibilidade é verificada novamente no envio.",
+        "en": "Review who can receive and who is blocked by consent, self-exclusion, risk, missing contact, or frequency. Eligibility is checked again when sending.",
+        "zh-CN": "查看可接收人数，以及因未同意、自我排除、风险、缺少联系方式或频次上限而被拦截的人数。发送时会再次检查资格。",
+        "es": "Revise quién puede recibir y quién queda bloqueado por consentimiento, autoexclusión, riesgo, falta de contacto o frecuencia. La elegibilidad se verifica de nuevo al enviar."
+      }
+    },
+    {
+      "kind": "screen",
+      "route": "/journeys",
+      "actions": [{ "wait": 900 }],
+      "highlight": "[data-tour=journey-reach-preview]",
+      "narration": {
+        "pt-BR": "Ao ativar uma régua, confira os eventos frescos das últimas duas horas; réguas de ritmo mostram a amostra atualmente atrasada. Mensagens futuras também serão revalidadas no envio.",
+        "en": "When activating a journey, review fresh events from the last two hours; rhythm journeys show the currently overdue cohort. Future messages are also revalidated when sent.",
+        "zh-CN": "启用自动流程时，查看过去两小时的新鲜事件；节奏流程展示当前逾期用户。未来发送的消息也会在发送时重新检查。",
+        "es": "Al activar una regla, revise los eventos recientes de las últimas dos horas; las reglas de ritmo muestran el grupo actualmente atrasado. Los mensajes futuros también se vuelven a validar al enviarse."
+      }
+    },
+    { "kind": "end" }
+  ]
+}

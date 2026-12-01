@@ -860,7 +860,25 @@
       "cancel": "取消",
       "confirm": "立即全部暂停"
     },
-    "missingVars": "模板使用了 {vars}，但尚未设置对应内容：消息会出现空白。请选择彩金 / 填写链接。"
+    "missingVars": "模板使用了 {vars}，但尚未设置对应内容：消息会出现空白。请选择彩金 / 填写链接。",
+    "preview": {
+      "title": "自动流程预览",
+      "desc": "样本基于新鲜事件（最多 {hours} 小时）；节奏流程使用当前延迟状态。发送时会再次检查拦截条件。",
+      "candidates": "近期符合条件的人数",
+      "eligible": "可接收",
+      "blocked": "已拦截",
+      "confirm": "启用自动流程",
+      "cancel": "返回",
+      "empty": "近期没有符合此触发条件的事件。",
+      "reasons": {
+        "sem_consentimento": "未同意或已退订",
+        "autoexcluido": "已自我排除",
+        "trava_de_risco": "风险限制",
+        "canal_sem_contato": "该渠道无联系方式",
+        "limite_de_frequencia": "达到频次上限"
+      },
+      "channel": "渠道"
+    }
   },
   "campaigns": {
     "titleA": "营销活动",
@@ -938,7 +956,24 @@
         "later": "定时"
       },
       "rules": "仅发送给已授权营销的会员。自我排除和已退订的会员永远不会收到。免打扰时段和每人每日上限同样生效——不在允许时段的消息会在次日早上发出。",
-      "preview": "预览",
+      "preview": {
+        "title": "触达预览",
+        "desc": "{channel} 渠道预览。发送时会再次检查接收资格。",
+        "audience": "测试组受众",
+        "eligible": "可接收",
+        "control": "对照组",
+        "blockedTotal": "已拦截",
+        "discard": "放弃活动",
+        "confirm": "确认并发送",
+        "reasons": {
+          "sem_consentimento": "未同意或已退订",
+          "autoexcluido": "已自我排除",
+          "trava_de_risco": "风险限制",
+          "canal_sem_contato": "该渠道无联系方式",
+          "limite_de_frequencia": "达到频次上限"
+        },
+        "confirmSchedule": "确认并安排"
+      },
       "previewNote": "每位会员收到自己语言的版本，带有本人姓名和优惠码。",
       "sendNow": "立即发送",
       "schedule": "定时发送",
@@ -2830,7 +2865,12 @@
       "imageHint": "使用兼容 OpenAI 的服务商和支持图像审核的模型。",
       "promptPreset": "基础提示词",
       "customPrompt": "编写自定义提示词",
-      "imagePromptNames": { "welcome": "欢迎奖金", "reload": "充值", "freeSpins": "免费旋转", "reactivation": "重新激活" },
+      "imagePromptNames": {
+        "welcome": "欢迎奖金",
+        "reload": "充值",
+        "freeSpins": "免费旋转",
+        "reactivation": "重新激活"
+      },
       "imagePrompts": {
         "welcome": "制作介绍欢迎奖金的抽象宣传图。使用站点颜色，构图简洁，并为 CRM 后续添加的文字留出空间。不要出现人物、未成年人、金钱、硬币、奖品承诺或保证赢钱。",
         "reload": "制作充值活动的抽象宣传图。使用站点颜色，构图简洁，并为 CRM 后续添加的文字留出空间。不要出现人物、未成年人、金钱、硬币、奖品承诺或保证赢钱。",

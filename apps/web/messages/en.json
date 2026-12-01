@@ -860,7 +860,25 @@
       "cancel": "Cancel",
       "confirm": "Pause everything now"
     },
-    "missingVars": "The template uses {vars} but no value is set: the message would go out with a gap. Pick the bonus / enter the link."
+    "missingVars": "The template uses {vars} but no value is set: the message would go out with a gap. Pick the bonus / enter the link.",
+    "preview": {
+      "title": "Journey preview",
+      "desc": "The sample uses fresh events (up to {hours}h); rhythm journeys use current delay. Blocks are checked again when sending.",
+      "candidates": "People in recent cohort",
+      "eligible": "Can receive",
+      "blocked": "Blocked",
+      "confirm": "Activate journey",
+      "cancel": "Back",
+      "empty": "No recent event matches this trigger.",
+      "reasons": {
+        "sem_consentimento": "No consent or opted out",
+        "autoexcluido": "Self-excluded",
+        "trava_de_risco": "Risk hold",
+        "canal_sem_contato": "No channel contact",
+        "limite_de_frequencia": "Frequency limit"
+      },
+      "channel": "Channel"
+    }
   },
   "campaigns": {
     "titleA": "Campaigns",
@@ -938,7 +956,24 @@
         "later": "Schedule"
       },
       "rules": "Only players who gave consent receive it. Self-excluded players and anyone who opted out never do. Quiet hours and the daily per-person limit apply — messages outside allowed hours go out the next morning.",
-      "preview": "Preview",
+      "preview": {
+        "title": "Reach preview",
+        "desc": "Preview for the {channel} channel. Eligibility is checked again when sending.",
+        "audience": "Test audience",
+        "eligible": "Can receive",
+        "control": "Control group",
+        "blockedTotal": "Blocked",
+        "discard": "Discard campaign",
+        "confirm": "Confirm and send",
+        "reasons": {
+          "sem_consentimento": "No consent or opted out",
+          "autoexcluido": "Self-excluded",
+          "trava_de_risco": "Risk hold",
+          "canal_sem_contato": "No channel contact",
+          "limite_de_frequencia": "Frequency limit"
+        },
+        "confirmSchedule": "Confirm and schedule"
+      },
       "previewNote": "Each player gets it in their own language, with their name and code.",
       "sendNow": "Send now",
       "schedule": "Schedule",
@@ -2830,7 +2865,12 @@
       "imageHint": "Use an OpenAI-compatible provider and a review model with image support.",
       "promptPreset": "Base prompt",
       "customPrompt": "Write a custom prompt",
-      "imagePromptNames": { "welcome": "Welcome bonus", "reload": "Reload", "freeSpins": "Free spins", "reactivation": "Reactivation" },
+      "imagePromptNames": {
+        "welcome": "Welcome bonus",
+        "reload": "Reload",
+        "freeSpins": "Free spins",
+        "reactivation": "Reactivation"
+      },
       "imagePrompts": {
         "welcome": "Create abstract promotional artwork introducing a welcome bonus. Use the house colors and a clean composition, leaving room for text the CRM will add. No people, minors, money, coins, prize promises or guaranteed winnings.",
         "reload": "Create abstract promotional artwork for a reload campaign. Use the house colors and a clean composition, leaving room for text the CRM will add. No people, minors, money, coins, prize promises or guaranteed winnings.",

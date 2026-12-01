@@ -16,6 +16,7 @@ import { journeyDefinitionSchema, type Condition, type JourneyDefinition, type S
 import { CostService, costSettingsOf } from "../whatsapp/cost.service.js";
 import { clipToFreeWindow } from "@crm/shared";
 import { JOURNEY_LIBRARY } from "./journey-library.js";
+import { tenantSettings } from "../common/tenant-settings.js";
 import type { ProcessOutcome } from "../engine/processor.service.js";
 import type { RecomputeResult } from "../engine/stats.service.js";
 
@@ -92,6 +93,78 @@ export class JourneysService {
       const j = await this.load(tx, user, id);
       const versions = await rows(tx, sql`select version, definition, created_by, created_at from journey_versions where journey_id = ${id} order by version desc`);
       return { ...journeyView(j), versions: versions.map((v) => ({ version: v.version, definition: v.definition, createdBy: v.created_by, createdAt: iso(v.created_at) })), stats: await this.statsTx(tx, id) };
+    });
+  }
+
+  /** Prévia sem PII dos eventos frescos (janela que pode iniciar uma régua) e dos bloqueios atuais. */
+  preview(user: SessionUser, id: string) {
+    return this.db.withTenant(user.tenantId, async (tx) => {
+      const j = await this.load(tx, user, id);
+      const v = j.active_version ? await one(tx, sql`select definition from journey_versions where journey_id = ${id} and version = ${j.active_version}`)
+        : await one(tx, sql`select definition from journey_versions where journey_id = ${id} order by version desc limit 1`);
+      const def = v?.definition as JourneyDefinition | undefined;
+      const step = def?.steps.find((s) => s.type === "mensagem");
+      const msgChannels = step?.type === "mensagem" ? (step.channels ?? ["whatsapp"]).filter((ch) => !(step.freeOnly && ["whatsapp", "sms"].includes(ch))) : ["whatsapp"];
+      const selected = msgChannels.length ? msgChannels : ["whatsapp"];
+      const channel = selected.join(" → ");
+      const rawType = j.trigger_type === "primeiro_deposito" ? "deposito" : j.trigger_type as string;
+      const triggerGuard = j.trigger_type === "primeiro_deposito" ? sql`and p.deposit_count = 1` : sql``;
+      const candidateSource = j.trigger_type === "ritmo_atrasado"
+        ? sql`select p.* from players p where p.brand_id = ${j.brand_id} and p.deposit_count >= 2 and p.avg_interval_days is not null and p.last_deposit_at <= now() - make_interval(secs => p.avg_interval_days::float8 * 1.5 * 86400)`
+        : j.trigger_type === "temperatura"
+          ? sql`select distinct p.* from events_raw e join players p on p.brand_id = e.brand_id and p.external_id = e.player_ext_id
+               where e.brand_id = ${j.brand_id} and e.type in ('cadastro','deposito','saque_pago') and e.status = 'processed' and e.fresh
+                 and e.historical = false and e.occurred_at >= now() - interval '2 hours'
+                 and p.temperature = any(${sql.param((def?.trigger.type === "temperatura" ? def.trigger.to : []) ?? [])}::text[])`
+          : sql`select distinct p.* from events_raw e join players p on p.brand_id = e.brand_id and p.external_id = e.player_ext_id
+               where e.brand_id = ${j.brand_id} and e.type = ${rawType} and e.status = 'processed' and e.fresh
+                 and e.historical = false and e.occurred_at >= now() - interval '2 hours' ${triggerGuard}`;
+      const contactFor = (ch: string) => ch === "email" ? sql`p.email_enc is not null`
+        : ch === "webpush" ? sql`exists (select 1 from push_subscriptions ps where ps.player_id = p.id)`
+        : ch === "popup" ? sql`exists (select 1 from player_site_presence sp where sp.player_id = p.id and sp.last_seen_at > now() - interval '30 days')`
+        : ch === "sms" ? sql`p.phone_enc is not null` : sql`p.phone_hash is not null`;
+      const availableFor = (ch: string) => {
+        const contact = contactFor(ch);
+        const optout = sql`not exists (select 1 from channel_opt_outs co where co.player_id = p.id and co.channel = ${ch})`;
+        const consent = ch === "whatsapp" ? sql`p.marketing_consent->>'whatsapp' = 'true' and p.opted_out_at is null and not exists (select 1 from contact_opt_outs co where co.phone_hash = p.phone_hash and co.opted_out)`
+          : ch === "email" ? sql`p.marketing_consent->>'email' = 'true'`
+          : ch === "sms" ? sql`p.marketing_consent->>'sms' = 'true' and not exists (select 1 from sms_blocklist sb where sb.brand_id = p.brand_id and sb.phone_hash = p.phone_hash)`
+          : sql`true`;
+        return sql`(${contact} and ${optout} and ${consent})`;
+      };
+      const hasContact = sql`(${sql.join(selected.map(contactFor), sql` or `)})`;
+      const hasConsent = sql`(${sql.join(selected.map(availableFor), sql` or `)})`;
+      const brand = await one(tx, sql`select settings from brands where id = ${j.brand_id}`);
+      const brandCap = (brand?.settings as any)?.whatsappPolicy?.dailyCapPerPerson as number | undefined;
+      const dailyLimit = brandCap ?? (await tenantSettings(tx, user.tenantId)).messaging.dailyLimitPerPerson;
+      const result = await one(tx, sql`
+        with candidates as (
+          select distinct on (p.id) p.id, p.self_excluded, p.rg_level, p.rg_hold_until, p.phone_hash,
+                 case
+                   when p.self_excluded then 'autoexcluido'
+                   when coalesce(p.rg_hold_until > now(), false) or coalesce(p.rg_level, 0) >= 2 then 'trava_de_risco'
+                   when not ${hasContact} then 'canal_sem_contato'
+                   when not ${hasConsent} then 'sem_consentimento'
+                   when (select count(*) from outbound_messages om where om.category <> 'service' and om.status in ('na_fila','despachada','enviada','entregue','lida') and om.scheduled_for > now() - interval '24 hours' and (om.player_id = p.id or (p.phone_hash is not null and om.phone_hash = p.phone_hash)))
+                      + (select count(*) from channel_messages cm where cm.player_id = p.id and cm.category <> 'service' and cm.status in ('na_fila','enviada','entregue') and cm.scheduled_for > now() - interval '24 hours') >= ${dailyLimit} then 'limite_de_frequencia'
+                   else 'elegivel'
+                 end as reason
+          from (${candidateSource}) p
+          order by p.id
+        )
+        select count(*)::int as candidates,
+               count(*) filter (where reason = 'elegivel')::int as eligible,
+               count(*) filter (where reason = 'autoexcluido')::int as self_excluded,
+               count(*) filter (where reason = 'trava_de_risco')::int as risk_locked,
+               count(*) filter (where reason = 'canal_sem_contato')::int as no_contact,
+               count(*) filter (where reason = 'sem_consentimento')::int as no_consent,
+               count(*) filter (where reason = 'limite_de_frequencia')::int as frequency_capped
+        from candidates`);
+      return {
+        journeyId: id, trigger: j.trigger_type, channel, lookbackHours: 2,
+        candidates: result!.candidates, eligible: result!.eligible,
+        blocked: { sem_consentimento: result!.no_consent, autoexcluido: result!.self_excluded, trava_de_risco: result!.risk_locked, canal_sem_contato: result!.no_contact, limite_de_frequencia: result!.frequency_capped },
+      };
     });
   }
 
@@ -448,6 +521,13 @@ export class JourneysController {
   @RequirePermission("players.read")
   get(@CurrentUser() u: SessionUser, @Param("id") id: string) {
     return this.j.get(u, id);
+  }
+
+  @Post("journeys/:id/preview")
+  @HttpCode(200)
+  @RequirePermission("players.read")
+  preview(@CurrentUser() u: SessionUser, @Param("id") id: string) {
+    return this.j.preview(u, id);
   }
 
   @Put("journeys/:id")
