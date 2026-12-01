@@ -1429,7 +1429,8 @@
       "resolve": "Resolve dispute",
       "approve": "Approve",
       "pay": "Mark as paid",
-      "previewNote": "Preview: the statement is stored (with hash) when the period closes."
+      "previewNote": "Preview: the statement is stored (with hash) when the period closes.",
+      "print": "Print / save as PDF"
     },
     "detail": {
       "back": "Influencers",

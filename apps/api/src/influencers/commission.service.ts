@@ -76,6 +76,26 @@ type BrandRow = { id: string; tenantId: string; tz: string; settings: BrandSetti
  * Comissao de influenciadores com o motor PURO @crm/commission: previa do periodo aberto, fechamento mensal (snapshot imutavel
  * com hash; eventos atrasados viram ajuste no periodo aberto seguinte), extratos com status, CSV, ranking e selo de qualidade.
  */
+/**
+ * Previa publica (link do parceiro): o calculo do periodo aberto cobre a casa inteira (acordos em arvore), entao varios parceiros
+ * abrindo o link ao mesmo tempo recalculariam tudo. Guarda o resultado por casa+periodo por 60 s e compartilha o calculo em andamento.
+ * So vale para a previa (rotulada como estimativa); extratos fechados vem do banco.
+ */
+const SHARED_PREVIEW_TTL_MS = 60_000;
+const sharedPreviewCache = new Map<string, { at: number; p: Promise<{ results: Map<string, PeriodResult>; infs: Map<string, Row> }> }>();
+function sharedPreview(key: string, compute: () => Promise<{ results: Map<string, PeriodResult>; infs: Map<string, Row> }>) {
+  const now = Date.now();
+  const hit = sharedPreviewCache.get(key);
+  if (hit && now - hit.at < SHARED_PREVIEW_TTL_MS) return hit.p;
+  if (sharedPreviewCache.size > 500) for (const [k, v] of sharedPreviewCache) if (now - v.at >= SHARED_PREVIEW_TTL_MS) sharedPreviewCache.delete(k);
+  const p = compute();
+  sharedPreviewCache.set(key, { at: now, p });
+  p.catch(() => sharedPreviewCache.delete(key));
+  return p;
+}
+/** Testes: limpa a previa publica em memoria. */
+export const resetSharedPreview = () => sharedPreviewCache.clear();
+
 @Injectable()
 export class CommissionService {
   private readonly log = new Logger("Commission");
@@ -369,7 +389,7 @@ export class CommissionService {
         select 1 from influencer_deals where influencer_id = ${q.influencerId} and brand_id = ${q.brandId}
           and starts_on < ${nextPeriod(period) + "-01"}::date limit 1`);
       if (hasDeal && !closings.some((c) => c.periodo === period)) {
-        const preview = (await this.computePeriod(tx, brand, period, now, closings)).results.get(q.influencerId)?.statement;
+        const preview = (await sharedPreview(`${q.tenantId}:${q.brandId}:${period}`, () => this.computePeriod(tx, brand, period, now, closings))).results.get(q.influencerId)?.statement;
         if (preview) commission = { amount: preview.resumo.total, currency: preview.moeda, status: "pending" };
       }
     }

@@ -1429,7 +1429,8 @@
       "resolve": "Resolver disputa",
       "approve": "Aprobar",
       "pay": "Marcar como pagado",
-      "previewNote": "Vista previa: el extracto se guarda (con hash) cuando el período cierra."
+      "previewNote": "Vista previa: el extracto se guarda (con hash) cuando el período cierra.",
+      "print": "Imprimir / guardar como PDF"
     },
     "detail": {
       "back": "Influencers",

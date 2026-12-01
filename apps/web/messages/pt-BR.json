@@ -1429,7 +1429,8 @@
       "resolve": "Resolver contestação",
       "approve": "Aprovar",
       "pay": "Marcar como pago",
-      "previewNote": "Prévia: o extrato é guardado (com hash) quando o período fecha."
+      "previewNote": "Prévia: o extrato é guardado (com hash) quando o período fecha.",
+      "print": "Imprimir / salvar como PDF"
     },
     "detail": {
       "back": "Influenciadores",

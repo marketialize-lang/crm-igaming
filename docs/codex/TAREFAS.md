@@ -290,7 +290,7 @@ Fila do gerente VIP por casa: pendências de atendimento e de pagamento dos joga
 ## T31 — Criativos rastreáveis por casa e canal (diferencial 9)
 Na biblioteca de imagens: versão, idioma, formato, modelo/custo de geração, quem aprovou e quando. Checagem antes do uso (logo/cores da casa, texto proibido: ganho garantido, menores, promessa de dinheiro). Só a versão aprovada aparece para escolher em campanha; histórico de versões com restaurar. Feche também o item do BACKLOG de mídia aprovada no cabeçalho dos modelos WhatsApp/BM se couber. Roteiro `creative-versions`.
 
-## T32 — Pendências do BACKLOG (média/baixa)
+## T32 — Pendências do BACKLOG (média/baixa) · **feita por Claude em 01/12, Codex não precisa fazer**
 - Detecção de dados pessoais em texto livre antes da análise de conversas (`rg-guard.ts`): endereços, telefones em formatos asiáticos, nomes de terceiros quando possível; testes nos 4 idiomas.
 - Traduzir `docs/CANAIS-GRATIS.md` para espanhol (`docs/es/`) e apontar o assistente para ele.
 - Extrato do influenciador: oferecer PDF além do CSV (ou registrar por que não).
@@ -357,4 +357,4 @@ Ao terminar cada uma, atualize a seção "Estado" no fim deste arquivo com: tare
 | T29 | | | |
 | T30 | | | |
 | T31 | | | |
-| T32 | | | |
+| T32 | wip/fase-1 → main | (feito por Claude) | Guia de canais grátis em espanhol (assistente e painel apontam para ele), filtro de dados pessoais em texto livre nos 4 idiomas, extrato do influenciador em PDF, prévia pública com cache de 60 s por casa |

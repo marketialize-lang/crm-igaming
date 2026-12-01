@@ -2,7 +2,7 @@
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useTranslations } from "next-intl";
 import { useState, type ReactNode } from "react";
-import { BadgeCheck, CheckCircle2, Download, FileCheck2, Lock, Plus, ShieldAlert, Trash2 } from "lucide-react";
+import { BadgeCheck, CheckCircle2, Download, FileCheck2, Lock, Plus, Printer, ShieldAlert, Trash2 } from "lucide-react";
 import { ApiRequestError } from "@/lib/data";
 import { f3, isModuleLocked, type CommissionStatement, type DealTerms, type InfluencerInput, type QualityScore } from "@/lib/data/fase3";
 import { useApp } from "./providers";
@@ -364,6 +364,23 @@ export function useDealText() {
 // Extrato: pendente → aprovado → pago; contestado; ajustes; hash; CSV
 // ---------------------------------------------------------------------------
 const RESUMO_KEYS = ["ggr", "bonus", "chargebacks", "taxaAdmin", "imposto", "ngr", "ajustesNgr", "carryAnterior", "base", "carryNovo", "fixo", "cpa", "revshare", "override", "complemento", "estornos"] as const;
+const escHtml = (v: unknown) => String(v ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!);
+/** Extrato pronto para imprimir / salvar como PDF no navegador (mesmo modelo do holerite). Telefone sempre mascarado, como na tela. */
+function printStatement(s: CommissionStatement, t: (k: string, v?: Record<string, string>) => string, m: (v: string | number) => string) {
+  const w = window.open("", "_blank", "noopener=no");
+  if (!w) return;
+  const rows = RESUMO_KEYS.map((k) => `<tr><td>${escHtml(t(`r.${k}`))}</td><td class="n">${escHtml(m(s.resumo[k]))}</td></tr>`).join("");
+  const lines = (s.lines ?? []).map((l) => `<tr><td>${escHtml(t(`type.${l.tipo}`))}</td><td>${escHtml(l.descricao)}${l.player ? ` (${escHtml(l.player.externalId)}${l.player.phoneMasked ? ` · ${escHtml(l.player.phoneMasked)}` : ""})` : ""}${l.periodoRef ? ` [${escHtml(l.periodoRef)}]` : ""}</td><td class="n">${escHtml(m(l.valor))}</td></tr>`).join("");
+  w.document.write(`<!doctype html><html><head><meta charset="utf-8"><title>${escHtml(s.number ?? s.period)}</title><style>body{font:13px/1.45 system-ui,sans-serif;color:#111;margin:24px}h1{font-size:18px;margin:0 0 4px}.m{color:#555;font-size:12px}table{width:100%;border-collapse:collapse;margin-top:14px}td,th{border-bottom:1px solid #ddd;padding:5px 6px;text-align:left}.n{text-align:right;font-variant-numeric:tabular-nums}.tot{font-size:22px;font-weight:700;margin-top:12px}button{margin-bottom:12px;padding:6px 12px}@media print{button{display:none}body{margin:8mm}}</style></head><body>
+<button onclick="window.print()">${escHtml(t("print"))}</button>
+<h1>${escHtml(s.number ?? t("previewTitle", { period: s.period }))}</h1>
+<div class="m">${escHtml(s.influencer.refId)} · ${escHtml(s.influencer.name)} · ${escHtml(s.period)} · ${escHtml(s.status)}${s.hash ? ` · hash ${escHtml(s.hash)}` : ""}</div>
+<div class="tot">${escHtml(t("total"))}: ${escHtml(m(s.total))}</div>
+<table>${rows}<tr><td>${escHtml(t("r.ftds"))}</td><td class="n">${escHtml(`${s.resumo.ftds} / ${s.resumo.qualificados}`)}</td></tr></table>
+${lines ? `<table><tr><th>${escHtml(t("line"))}</th><th>${escHtml(t("description"))}</th><th class="n">${escHtml(t("value"))}</th></tr>${lines}</table>` : ""}
+</body></html>`);
+  w.document.close();
+}
 export function StatementModal({ id, influencerId, period, onClose }: { id: string | null; influencerId: string; period: string; onClose: () => void }) {
   const t = useTranslations("inf.statement");
   const { locale, chinese, can } = useApp();
@@ -499,6 +516,9 @@ export function StatementModal({ id, influencerId, period, onClose }: { id: stri
                 <Download size={14} /> CSV
               </button>
             )}
+            <button className="btn-ghost" onClick={() => printStatement(s, t as never, m)}>
+              <Printer size={14} /> PDF
+            </button>
             {s.status === "pendente" && can("influencers.approve") && <button className="btn-primary" onClick={() => run(() => f3.approve(s.id!))}>{t("approve")}</button>}
             {s.status === "aprovado" && can("influencers.pay") && <button className="btn-primary" onClick={() => setAction("pay")}>{t("pay")}</button>}
             {(s.status === "pendente" || s.status === "aprovado") && s.id && <button className="btn-danger" onClick={() => setAction("contest")}><ShieldAlert size={14} /> {t("contest")}</button>}

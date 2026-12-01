@@ -96,12 +96,29 @@ const luhn = (d: string): boolean => {
   return sum % 10 === 0;
 };
 
-/** Remove dados pessoais de um texto antes de envia-lo ao provedor de IA: e-mail, telefone, CPF/CNPJ (com ou sem pontuacao), cartao, IBAN, UUID (chave PIX aleatoria). */
+// Nome proprio apos frase de apresentacao (pt/en/es): "meu nome e Ana Souza", "my name is John", "me llamo Juan Perez".
+const NAME_INTRO = /\b((?:[Mm]eu nome (?:[eé]|é)|[Mm]e chamo|[Mm]y name is|[Mm]e llamo|[Mm]i nombre es|[Ii]'?m called)\s+)\p{Lu}[\p{L}'-]+(?:\s+(?:d[aeo]s?|de la|del|van|von)?\s*\p{Lu}[\p{L}'-]+){0,3}/gu;
+// Endereco: logradouro + numero (pt/es), numero + via (en), 路/街/道/巷 + 号 (zh); CEP brasileiro.
+const ADDRESS = [
+  /\b(?:rua|r\.|avenida|av\.|avda\.|travessa|alameda|rodovia|estrada|pra[cç]a|calle|carrera|paseo|jir[oó]n)\s+[^\n,;:]{2,60}?,?\s*(?:n[º°o.]?\s*)?\d{1,5}\b/giu,
+  /\b\d{1,5}\s+(?:[A-Z][a-z]+\.?\s+){1,3}(?:street|st\.?|avenue|ave\.?|road|rd\.?|boulevard|blvd\.?|lane|ln\.?|drive|dr\.?|barangay|brgy\.?)\b/gi,
+  /[一-龥]{1,12}[路街道巷弄]\d{1,5}号(?:\d{1,5}室)?/gu,
+  /\b\d{5}-\d{3}\b/g,
+];
+
+/**
+ * Remove dados pessoais de um texto antes de envia-lo ao provedor de IA: e-mail, telefone, CPF/CNPJ (com ou sem pontuacao), cartao, IBAN, UUID (chave PIX aleatoria),
+ * documento chines (18 posicoes), PAN indiano, endereco (pt/en/es/zh, CEP) e nome proprio logo apos "meu nome e" / "my name is" / "me llamo" / "我叫".
+ */
 export function redactPii(text: string): string {
-  return text
+  let t = text.replace(NAME_INTRO, "$1[nome]").replace(/(我叫|我的名字是)[一-龥]{2,4}/gu, "$1[姓名]");
+  for (const re of ADDRESS) t = t.replace(re, "[endereco]");
+  return t
     .replace(/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/gi, "[email]")
     .replace(/\b[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\b/gi, "[chave]")
     .replace(/\b[A-Z]{2}\d{2}[A-Z0-9]{11,30}\b/g, "[conta]")
+    .replace(/(?<![\w])\d{6}(?:19|20)\d{2}(?:0[1-9]|1[0-2])(?:0[1-9]|[12]\d|3[01])\d{3}[\dXx](?![\w])/g, "[doc]")
+    .replace(/\b[A-Z]{5}\d{4}[A-Z]\b/g, "[doc]")
     .replace(/(?<![\w])\d{2}\.?\d{3}\.?\d{3}\/?\d{4}-?\d{2}(?![\w])/g, "[doc]")
     .replace(/(?<![\w])\d{3}\.?\d{3}\.?\d{3}-?\d{2}(?![\w])/g, "[doc]")
     .replace(/(?<![\w+])(?:\d[ -]?){12,18}\d(?![\w])/g, (m) => (luhn(m.replace(/\D/g, "")) ? "[cartao]" : m))

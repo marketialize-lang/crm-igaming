@@ -27,7 +27,7 @@ export const setupAnalysisSchema = selectionSchema.extend({
 const documents = {
   install: { "pt-BR": "INSTALACAO.md", en: "en/INSTALLATION.md", "zh-CN": "zh/INSTALLATION.md", es: "es/INSTALACION.md" },
   connection: { "pt-BR": "CONTRATO-DE-EVENTOS-V1.md", en: "en/EVENT-CONTRACT-V1.md", "zh-CN": "zh/EVENT-CONTRACT-V1.md", es: "es/CONTRATO-DE-EVENTOS-V1.md" },
-  channels: { "pt-BR": "CANAIS-GRATIS.md", en: "en/FREE-CHANNELS.md", "zh-CN": "zh/FREE-CHANNELS.md", es: "CANAIS-GRATIS.md" },
+  channels: { "pt-BR": "CANAIS-GRATIS.md", en: "en/FREE-CHANNELS.md", "zh-CN": "zh/FREE-CHANNELS.md", es: "es/CANALES-GRATIS.md" },
 } as const;
 const docType = { install: "installation", connection: "event-contract", channels: "free-channels" } as const;
 const responseSchema = z.object({

@@ -6,17 +6,11 @@ Formato: `- [ ] (gravidade) o que é · onde · por que importa · origem`
 
 ## Aberto
 
+- [ ] (média) Teste `influencers › fechamento automatico no dia D+N` falha nas horas da virada do mês entre a meia-noite de São Paulo e a de Nova York (o teste calcula os meses no fuso de NY e a Casa Brasil já virou o mês) · `apps/api/test/influencers.test.ts` · congelar o relógio do teste em meio de mês ou calcular os meses no fuso de cada casa · Claude 01/12
+
 - [ ] (baixa) Integrar imagens da biblioteca ao cabeçalho de mídia dos modelos WhatsApp/BM · `apps/api/src/automation/bm-campaigns.service.ts` · o canal exige mídia aprovada pelo provedor e a seleção direta já funciona para e-mail e pop-up · T17
 
-- [ ] (baixa) Traduzir o guia de canais gratuitos para espanhol · `docs/CANAIS-GRATIS.md` · o assistente responde em espanhol e cita o guia em português até existir tradução versionada · T16
-
-- [ ] (média) Ampliar a detecção de dados pessoais em texto livre antes da análise de conversas · `apps/api/src/ai/rg-guard.ts` · endereços e nomes de terceiros digitados na conversa podem escapar dos filtros atuais · T15
-
-- [ ] (baixa) Conferir a entrega do PDF do extrato de influenciadores · `StatementModal` em `apps/web/src/components/influencers.tsx` · a tarefa T12 cita PDF, e o painel atual oferece CSV · T13
-
 - [ ] (baixa) Reavaliar referências de primeiro e segundo depósito quando houver coortes públicas com amostra e janela explícitas · `docs/pesquisa/REFERENCIAS-DIAGNOSTICO.md` · permite contextualizar as taxas por mercado · T21
-
-- [ ] (média) Medir o custo da prévia pública de comissão em casas grandes · `apps/api/src/influencers/commission.service.ts` · períodos em aberto reutilizam o cálculo por casa por causa dos acordos em árvore, a cada consulta do extrato compartilhado · T12
 
 - [ ] (decisão) Validar contrato de saldo, autenticação, unidade, medição e códigos de erro do provedor de tokens do vendedor · `apps/api/src/ai/ai-http.ts` · habilita saldo real e reconciliação de consumo externo · T14
 
@@ -28,6 +22,14 @@ Formato: `- [ ] (gravidade) o que é · onde · por que importa · origem`
 - [ ] (média) Definir como a integração identifica afiliados sem misturá-los com influenciadores · `apps/api/src/influencers/linking.ts` e contrato v1 · o painel separa as origens armazenadas, mas o vínculo atual por `ref_id` classifica a indicação como influenciador · T11
 
 ## Feito
+
+- [x] (média) Medir o custo da prévia pública de comissão em casas grandes · `apps/api/src/influencers/commission.service.ts` · períodos em aberto reutilizam o cálculo por casa por causa dos acordos em árvore, a cada consulta do extrato compartilhado · T12 · feito: prévia pública guardada 60 s por casa+período e cálculo compartilhado (T32, Claude)
+
+- [x] (baixa) Conferir a entrega do PDF do extrato de influenciadores · `StatementModal` em `apps/web/src/components/influencers.tsx` · a tarefa T12 cita PDF, e o painel atual oferece CSV · T13 · feito: botão PDF no extrato (impressão do navegador, mesmo modelo do holerite) (T32, Claude)
+
+- [x] (média) Ampliar a detecção de dados pessoais em texto livre antes da análise de conversas · `apps/api/src/ai/rg-guard.ts` · endereços e nomes de terceiros digitados na conversa podem escapar dos filtros atuais · T15 · feito: nomes após apresentação, endereços pt/en/es/zh, CEP, documento chinês e PAN; teste `pii-texto-livre.test.ts` (T32, Claude)
+
+- [x] (baixa) Traduzir o guia de canais gratuitos para espanhol · `docs/CANAIS-GRATIS.md` · o assistente responde em espanhol e cita o guia em português até existir tradução versionada · T16 · feito: `docs/es/CANALES-GRATIS.md` (T32, Claude)
 
 - [x] (média) Evitar consultas simultâneas do ranking de uma casa grande logo após o cache vencer · `apps/api/src/money/common.ts` · pico de conexões no banco · REVISAO-2026-11-30 · feito (#23/#24)
 

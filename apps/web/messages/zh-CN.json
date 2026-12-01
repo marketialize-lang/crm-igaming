@@ -1429,7 +1429,8 @@
       "resolve": "处理异议",
       "approve": "审核通过",
       "pay": "标记已支付",
-      "previewNote": "预估：期间结账时账单会连同哈希一起保存。"
+      "previewNote": "预估：期间结账时账单会连同哈希一起保存。",
+      "print": "打印 / 另存为PDF"
     },
     "detail": {
       "back": "主播",
