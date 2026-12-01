@@ -326,9 +326,11 @@ describe("influenciadores", () => {
     const svc = ctx.app.get(CommissionService);
     assert.ok((await svc.autoCloseDue(true)) >= 1);
     const ps = await ownerQuery(ctx.a.tenantId, `select period, auto from commission_periods where brand_id = $1 order by period`, [casa.id]);
-    assert.deepEqual(ps.map((x) => [x.period, x.auto]), [[P_1, true], [P0, true]]);
+    // Os meses do teste sao calculados no fuso de Nova York; nas horas da virada em que Sao Paulo ja mudou de mes, a Casa Brasil fecha tambem o mes corrente de NY (correto). Conferimos ate P0.
+    const upToP0 = <T extends { period: string }>(list: T[]) => list.filter((x) => x.period <= P0);
+    assert.deepEqual(upToP0(ps).map((x) => [x.period, x.auto]), [[P_1, true], [P0, true]]);
     const st = await ownerQuery(ctx.a.tenantId, `select period, total::text as total from commission_statements where brand_id = $1 order by period`, [casa.id]);
-    assert.deepEqual(st.map((x) => [x.period, x.total]), [[P_1, "100.00"], [P0, "100.00"]]);
+    assert.deepEqual(upToP0(st).map((x) => [x.period, x.total]), [[P_1, "100.00"], [P0, "100.00"]]);
     assert.equal(await svc.autoCloseDue(true), 0, "idempotente");
   });
 

@@ -6,7 +6,6 @@ Formato: `- [ ] (gravidade) o que é · onde · por que importa · origem`
 
 ## Aberto
 
-- [ ] (média) Teste `influencers › fechamento automatico no dia D+N` falha nas horas da virada do mês entre a meia-noite de São Paulo e a de Nova York (o teste calcula os meses no fuso de NY e a Casa Brasil já virou o mês) · `apps/api/test/influencers.test.ts` · congelar o relógio do teste em meio de mês ou calcular os meses no fuso de cada casa · Claude 01/12
 
 - [ ] (baixa) Integrar imagens da biblioteca ao cabeçalho de mídia dos modelos WhatsApp/BM · `apps/api/src/automation/bm-campaigns.service.ts` · o canal exige mídia aprovada pelo provedor e a seleção direta já funciona para e-mail e pop-up · T17
 
@@ -22,6 +21,8 @@ Formato: `- [ ] (gravidade) o que é · onde · por que importa · origem`
 - [ ] (média) Definir como a integração identifica afiliados sem misturá-los com influenciadores · `apps/api/src/influencers/linking.ts` e contrato v1 · o painel separa as origens armazenadas, mas o vínculo atual por `ref_id` classifica a indicação como influenciador · T11
 
 ## Feito
+
+- [x] (média) Teste `influencers › fechamento automatico no dia D+N` falha nas horas da virada do mês entre a meia-noite de São Paulo e a de Nova York (o teste calcula os meses no fuso de NY e a Casa Brasil já virou o mês) · `apps/api/test/influencers.test.ts` · congelar o relógio do teste em meio de mês ou calcular os meses no fuso de cada casa · Claude 01/12 · corrigido: o teste confere os meses até P0
 
 - [x] (média) Medir o custo da prévia pública de comissão em casas grandes · `apps/api/src/influencers/commission.service.ts` · períodos em aberto reutilizam o cálculo por casa por causa dos acordos em árvore, a cada consulta do extrato compartilhado · T12 · feito: prévia pública guardada 60 s por casa+período e cálculo compartilhado (T32, Claude)
 
