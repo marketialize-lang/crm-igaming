@@ -2675,8 +2675,8 @@
     }
   },
   "profit": {
-    "titleA": "Ganancia",
-    "titleB": "real",
+    "titleA": "Del GGR a la",
+    "titleB": "ganancia neta",
     "subtitle": "Lo que realmente queda después de bonos, regalías de los juegos, comisiones de pago, impuestos y comisiones — por jugador, casa, país y juego.",
     "period": "Período",
     "lastDays": "Últimos {n} días",
@@ -2694,7 +2694,7 @@
     "empty": "Sin datos en el período. La ganancia real se calcula cada día para el día anterior; use \"Recalcular historial\" si la casa acaba de enviar datos.",
     "perMonth": "/mes",
     "waterfall": "Del GGR a la ganancia real",
-    "waterfallHint": "Cada barra quita una parte del GGR: bonos, regalías, comisión de pago, impuestos y comisiones.",
+    "waterfallHint": "Seleccione cualquier barra para ver la consulta y los asientos de origen.",
     "step": {
       "ggr": "GGR",
       "bonus": "Bonos",
@@ -2702,7 +2702,12 @@
       "payment": "Pago",
       "tax": "Impuesto",
       "commissions": "Comisiones",
-      "net": "Ganancia real"
+      "net": "Ganancia real",
+      "ngr": "NGR",
+      "chargebacks": "Contracargos",
+      "messaging": "Envíos por canal",
+      "ai": "Costo de IA",
+      "payroll": "Nómina"
     },
     "card": {
       "ggr": "GGR",
@@ -2753,6 +2758,49 @@
       "prioritize": "Priorizar",
       "prioritized": "Priorizado",
       "transparency": "Transparencia: los juegos del creador de CAIYUAN tienen regalías configurables (estándar 0%). Priorizar solo destaca al proveedor y lo usa en el escenario de migración; el dueño decide y nada cambia solo."
+    },
+    "detail": {
+      "close": "Cerrar",
+      "query": "Consulta utilizada",
+      "date": "Fecha",
+      "origin": "Consulta y origen",
+      "empty": "No se encontraron asientos de origen para este paso en el período."
+    },
+    "export": {
+      "csv": "Descargar CSV",
+      "pdf": "Descargar PDF",
+      "stage": "Paso",
+      "amount": "Importe"
+    },
+    "comparison": {
+      "title": "Período anterior y meta",
+      "previous": "Período anterior",
+      "net": "Ganancia neta anterior",
+      "target": "Meta mensual",
+      "none": "La comparación usa el período inmediatamente anterior."
+    },
+    "alerts": {
+      "title": "Alertas de costos",
+      "ratio": "sobre GGR frente al período anterior",
+      "none": "Ningún costo aumentó un 20% o más respecto a la proporción del GGR anterior."
+    },
+    "reports": {
+      "title": "Envío de informes de ganancias",
+      "hint": "El agente envía la cascada, las mayores ganancias y pérdidas, la actividad registrada y la ganancia incremental medida. Usa la zona horaria de su cuenta.",
+      "frequency": "Frecuencia",
+      "daily": "Diario",
+      "weekly": "Semanal",
+      "monthly": "Mensual",
+      "channels": "Canales autorizados",
+      "telegram": "Telegram",
+      "whatsapp": "WhatsApp",
+      "email": "Correo electrónico",
+      "language": "Idioma del informe",
+      "userLanguage": "Idioma de la cuenta",
+      "hour": "Enviar desde (hora local)",
+      "enabled": "Activar informes",
+      "save": "Guardar preferencias",
+      "saved": "Preferencias guardadas."
     }
   },
   "costs": {
@@ -3283,7 +3331,12 @@
       "read_rg": "Leer orientación de juego responsable",
       "first_deposit": "Primer depósito confirmado"
     },
-    "locale": { "pt-BR": "Portugués", "en": "Inglés", "zh-CN": "Chino", "es": "Español" },
+    "locale": {
+      "pt-BR": "Portugués",
+      "en": "Inglés",
+      "zh-CN": "Chino",
+      "es": "Español"
+    },
     "error": "No se pudo guardar la misión.",
     "rgNote": "Los jugadores autoexcluidos y quienes tienen un bloqueo de riesgo nunca reciben bonos. El grupo de control no recibe la concesión."
   },

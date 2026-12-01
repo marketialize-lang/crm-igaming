@@ -4,8 +4,8 @@ import { qs, req } from "./http";
 
 export type ProfitScenario = "atual" | "sem_royalty" | "migracao_originais";
 export interface ProfitTotals {
-  stake: string; payout: string; ggr: string; bonusCost: string; royaltyCost: string; paymentFees: string;
-  tax: string; taxMinimumTopup: string; commissions: string; netProfit: string;
+  stake: string; payout: string; ggr: string; bonusCost: string; ngr: string; royaltyCost: string; paymentFees: string;
+  tax: string; taxMinimumTopup: string; commissions: string; chargebacks: string; messagingCost: string; aiCost: string; payrollCost: string; netProfit: string;
 }
 export interface ProfitGroup extends ProfitTotals { baselineNetProfit: string; country?: string; brandId?: string; brandName?: string }
 export interface ProfitSummary {
@@ -14,7 +14,10 @@ export interface ProfitSummary {
   totals: ProfitTotals;
   baseline: { royaltyCost: string; netProfit: string };
   gain: string; gainPerMonth: string;
-  cascade: { key: "ggr" | "bonus" | "royalty" | "payment" | "tax" | "commissions" | "net"; value: string }[];
+  cascade: { key: "ggr" | "bonus" | "ngr" | "royalty" | "payment" | "tax" | "commissions" | "chargebacks" | "messaging" | "ai" | "payroll" | "net"; value: string }[];
+  comparison: { from: string; to: string; totals: ProfitTotals } | null;
+  targetNetProfit: string | null;
+  costAlerts: { key: "bonus" | "tax" | "payment" | "royalty" | "commissions" | "chargebacks" | "messaging" | "ai" | "payroll"; currentRatio: string; previousRatio: string; increasePct: string }[];
   byCountry: (ProfitGroup & { country: string })[];
   byBrand: (ProfitGroup & { brandId: string; brandName: string })[];
   daily: { date: string; ggr: string; netProfit: string }[];
@@ -37,9 +40,15 @@ export interface CostTables {
   providers: CostProvider[]; games: CostGame[]; paymentFees: CostFee[]; taxes: CostTax[];
 }
 export type ProfitFilter = { brandId?: string; country?: string; from: string; to: string };
+export type WaterfallStage = ProfitSummary["cascade"][number]["key"];
+export interface WaterfallEntries { stage: WaterfallStage; from: string; to: string; query: string; items: { id: string; date: string; brandId: string; description: string; amount: string; origin: Record<string, unknown> }[] }
+export interface ProfitReportPreferences { frequencies: ("daily" | "weekly" | "monthly")[]; channels: ("telegram" | "whatsapp" | "email")[]; locale: "pt-BR" | "en" | "zh-CN" | "es" | null; hour: number; enabled: boolean; availableChannels: string[] }
 
 export const profitApi = {
   summary: (f: ProfitFilter & { scenario?: ProfitScenario; pct?: number }) => req<ProfitSummary>("GET", "/profit/summary" + qs({ ...f, pct: f.scenario === "migracao_originais" ? f.pct : undefined })),
+  waterfallEntries: (f: ProfitFilter & { stage: WaterfallStage }) => req<WaterfallEntries>("GET", "/profit/waterfall/entries" + qs(f)),
+  reportPreferences: () => req<ProfitReportPreferences>("GET", "/profit/reports/preferences"),
+  saveReportPreferences: (b: Omit<ProfitReportPreferences, "availableChannels">) => req<ProfitReportPreferences>("PUT", "/profit/reports/preferences", b),
   players: (f: ProfitFilter & { order: "worst" | "best"; page?: number; pageSize?: number; lossOnly?: boolean }) =>
     req<ProfitPlayers>("GET", "/profit/players" + qs({ ...f, lossOnly: f.lossOnly ? "1" : undefined })),
   games: (f: ProfitFilter) => req<{ currency: string; items: ProfitGame[] }>("GET", "/profit/games" + qs(f)),

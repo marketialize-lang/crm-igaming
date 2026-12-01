@@ -13,6 +13,31 @@
  */
 import { Dec, type DecIn, type Fx } from "@crm/commission";
 
+/** Fonte única do cálculo da cascata. Custos são informados como valores positivos e
+ * descontados uma única vez; cada degrau expõe o saldo resultante para a auditoria. */
+export interface NetProfitWaterfallInput {
+  ggr: DecIn; bonus?: DecIn; tax?: DecIn; paymentFees?: DecIn; royalty?: DecIn;
+  affiliateCommissions?: DecIn; chargebacks?: DecIn; messaging?: DecIn; ai?: DecIn; payroll?: DecIn;
+}
+export interface NetProfitWaterfallStage { key: string; amount: string; balance: string }
+export function netProfitWaterfall(input: NetProfitWaterfallInput) {
+  const value = (v: DecIn | undefined) => Dec.of(v ?? 0);
+  const ggr = value(input.ggr), bonus = value(input.bonus), tax = value(input.tax), fees = value(input.paymentFees);
+  const royalty = value(input.royalty), commissions = value(input.affiliateCommissions), chargebacks = value(input.chargebacks);
+  const messaging = value(input.messaging), ai = value(input.ai), payroll = value(input.payroll);
+  const ngr = ggr.sub(bonus);
+  const stages: NetProfitWaterfallStage[] = [];
+  let balance = ggr;
+  const add = (key: string, cost: Dec) => { balance = balance.sub(cost); stages.push({ key, amount: cost.neg().toFixed(2), balance: balance.toFixed(2) }); };
+  stages.push({ key: "ggr", amount: ggr.toFixed(2), balance: ggr.toFixed(2) });
+  add("bonus", bonus);
+  stages.push({ key: "ngr", amount: ngr.toFixed(2), balance: ngr.toFixed(2) });
+  add("tax", tax); add("payment", fees); add("royalty", royalty); add("commissions", commissions);
+  add("chargebacks", chargebacks); add("messaging", messaging); add("ai", ai); add("payroll", payroll);
+  stages.push({ key: "net", amount: balance.toFixed(2), balance: balance.toFixed(2) });
+  return { ggr, bonusCost: bonus, ngr, tax, paymentFees: fees, royaltyCost: royalty, commissions, chargebacks, messagingCost: messaging, aiCost: ai, payrollCost: payroll, netProfit: balance, stages };
+}
+
 export const UNKNOWN_PROVIDER = "_unknown";
 export const UNSPECIFIED_GAME = "_unspecified";
 
@@ -120,7 +145,7 @@ export function computePlayerDay(inp: PlayerDayInput, cfg: CostConfig, fx: Fx): 
   const rule = inp.country ? taxRuleFor(cfg, inp.country, inp.date) : null;
   const tax = rule ? (rule.base === "ggr" ? ggr : stake).mul(rule.rate) : Dec.ZERO;
 
-  const net = ggr.sub(bonus).sub(royalty).sub(fees).sub(tax).sub(commissions);
+  const net = netProfitWaterfall({ ggr, bonus, royalty, paymentFees: fees, tax, affiliateCommissions: commissions }).netProfit;
   return { stake, payout, ggr, bonus, royalty, fees, tax, commissions, net, games };
 }
 

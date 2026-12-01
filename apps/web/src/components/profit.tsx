@@ -4,7 +4,7 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useTranslations } from "next-intl";
 import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { Bar, BarChart, CartesianGrid, Cell, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
-import { profitApi, fractionToPercent, percentToFraction, type CostTables, type ProfitScenario } from "@/lib/data";
+import { profitApi, fractionToPercent, percentToFraction, type CostTables, type ProfitScenario, type WaterfallStage } from "@/lib/data";
 import { Empty, Skeleton } from "./ui";
 import { Pill, QueryError, Stat } from "./p2";
 import { useErrText, useFmt, useHas } from "./money-common";
@@ -51,6 +51,7 @@ export function ProfitView({ brandId }: { brandId?: string }) {
   const [pctQ, setPctQ] = useState(0);
   const [picked, setPicked] = useState<string[]>([]);
   const [notice, setNotice] = useState<string | null>(null);
+  const [detailStage, setDetailStage] = useState<WaterfallStage | null>(null);
   useEffect(() => {
     const id = setTimeout(() => setPctQ(pct), 250);
     return () => clearTimeout(id);
@@ -65,6 +66,7 @@ export function ProfitView({ brandId }: { brandId?: string }) {
   const losers = useQuery({ queryKey: ["profit-losers", f], queryFn: () => profitApi.players({ ...f, order: "worst", lossOnly: true, pageSize: 20 }) });
   const best = useQuery({ queryKey: ["profit-best", f], queryFn: () => profitApi.players({ ...f, order: "best", pageSize: 5 }) });
   const games = useQuery({ queryKey: ["profit-games", f], queryFn: () => profitApi.games(f) });
+  const detail = useQuery({ queryKey: ["profit-waterfall-entries", f, detailStage], queryFn: () => profitApi.waterfallEntries({ ...f, stage: detailStage! }), enabled: !!detailStage });
 
   useEffect(() => {
     if (!sum.data) return;
@@ -99,7 +101,7 @@ export function ProfitView({ brandId }: { brandId?: string }) {
     let run = 0;
     return d.cascade.map((c) => {
       const v = num(c.value);
-      const total = c.key === "ggr" || c.key === "net";
+      const total = c.key === "ggr" || c.key === "ngr" || c.key === "net";
       const a = total ? 0 : run, b = total ? v : run + v;
       if (!total || c.key === "ggr") run = total ? v : b;
       return { key: c.key, name: t(`step.${c.key}`), range: [Math.min(a, b), Math.max(a, b)], value: v, fill: total ? (v >= 0 ? "#34d399" : "#f87171") : "#FF6A00" };
@@ -107,9 +109,19 @@ export function ProfitView({ brandId }: { brandId?: string }) {
   }, [d, t]);
   const gainMonth = mig.data ? mig.data.gainPerMonth : "0.00";
   const canTag = has("profit.manage") && has("players.write");
+  const exportCsv = () => {
+    if (!d) return;
+    const csv = [[t("export.stage"), t("export.amount")], ...d.cascade.map((x) => [t(`step.${x.key}`), x.value])]
+      .map((row) => row.map((cell) => `"${String(cell).replaceAll('"', '""')}"`).join(",")).join("\r\n");
+    const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob(["\ufeff", csv], { type: "text/csv;charset=utf-8" })); a.download = `ggr-lucro-${d.from}-${d.to}.csv`; a.click(); URL.revokeObjectURL(a.href);
+  };
 
   return (
     <div className="space-y-5">
+      <div className="flex flex-wrap justify-end gap-2">
+        <button className="btn-ghost" disabled={!d} onClick={exportCsv}>{t("export.csv")}</button>
+        <button className="btn-ghost" disabled={!d} onClick={() => window.print()}>{t("export.pdf")}</button>
+      </div>
       <div className="flex flex-wrap items-center gap-2" data-tour="profit-filters">
         <select className="input w-auto" value={days} onChange={(e) => setDays(Number(e.target.value))} aria-label={t("period")}>
           {[7, 30, 90].map((n) => <option key={n} value={n}>{t("lastDays", { n })}</option>)}
@@ -146,6 +158,15 @@ export function ProfitView({ brandId }: { brandId?: string }) {
             <Stat label={t("card.commissions")} value={fmt.money(d.totals.commissions, true)} />
           </div>
 
+          <div className="grid gap-3 md:grid-cols-2">
+            <div className="card p-4"><h3 className="mb-2 font-display text-lg">{t("comparison.title")}</h3>
+              {d.comparison ? <><p className="text-sm">{t("comparison.previous")}: {d.comparison.from} – {d.comparison.to}</p><p className="text-sm">{t("comparison.net")}: {fmt.money(d.comparison.totals.netProfit)} · {t("comparison.target")}: {d.targetNetProfit === null ? "—" : fmt.money(d.targetNetProfit)}</p></> : <p className="text-xs text-muted">{t("comparison.none")}</p>}
+            </div>
+            <div className="card p-4"><h3 className="mb-2 font-display text-lg">{t("alerts.title")}</h3>
+              {d.costAlerts.length ? <ul className="space-y-1 text-sm">{d.costAlerts.map((a) => <li key={a.key}>{t(`step.${a.key}`)}: +{a.increasePct}% {t("alerts.ratio")}</li>)}</ul> : <p className="text-xs text-muted">{t("alerts.none")}</p>}
+            </div>
+          </div>
+
           <div className="grid gap-5 xl:grid-cols-[1.5fr_1fr]">
             <div className="card p-4" data-tour="profit-waterfall">
               <h3 className="mb-1 font-display text-xl">{t("waterfall")}</h3>
@@ -158,11 +179,21 @@ export function ProfitView({ brandId }: { brandId?: string }) {
                     <YAxis stroke="#8b8b96" fontSize={11} tickFormatter={(v) => fmt.money(v, true)} width={70} />
                     <Tooltip {...TT} formatter={(_v, _n, p) => fmt.money((p.payload as { value: number }).value)} />
                     <Bar dataKey="range" radius={[4, 4, 4, 4]}>
-                      {wf.map((w) => <Cell key={w.key} fill={w.fill} />)}
+                      {wf.map((w) => <Cell key={w.key} fill={w.fill} cursor="pointer" onClick={() => setDetailStage(w.key as WaterfallStage)} />)}
                     </Bar>
                   </BarChart>
                 </ResponsiveContainer>
               </div>
+              {detailStage && <div className="mt-3 rounded-xl border border-line p-3 text-sm" role="dialog" aria-label={t(`step.${detailStage}`)}>
+                <div className="mb-2 flex items-center justify-between"><strong>{t(`step.${detailStage}`)}</strong><button className="text-accent" onClick={() => setDetailStage(null)}>{t("detail.close")}</button></div>
+                {detail.isLoading ? <Skeleton className="h-12" /> : detail.error ? <QueryError error={detail.error} /> : <>
+                  <p className="mb-2 text-xs text-muted">{t("detail.query")}: {detail.data?.query}</p>
+                  <div className="max-h-48 overflow-auto"><table className="w-full text-xs"><thead><tr className="text-muted"><th className="text-left">{t("detail.date")}</th><th className="text-left">{t("detail.origin")}</th><th className="text-right">{t(`step.${detailStage}`)}</th></tr></thead>
+                    <tbody>{detail.data?.items.map((item) => <tr key={item.id} className="border-t border-line/40"><td className="py-1">{item.date}</td><td className="py-1">{item.description || JSON.stringify(item.origin)}</td><td className="py-1 text-right">{fmt.money(item.amount)}</td></tr>)}</tbody>
+                  </table></div>
+                  {!detail.data?.items.length && <p className="text-xs text-muted">{t("detail.empty")}</p>}
+                </>}
+              </div>}
             </div>
             <div className="card space-y-3 p-4" data-tour="profit-slider">
               <h3 className="font-display text-xl">{t("migrate.title")}</h3>
@@ -223,8 +254,45 @@ export function ProfitView({ brandId }: { brandId?: string }) {
           <GamesTable items={games.data.items} canEdit={has("profit.manage")} onChanged={refreshAll} />
         )}
       </section>
+      <ProfitReportSettings />
     </div>
   );
+}
+
+function ProfitReportSettings() {
+  const t = useTranslations("profit.reports");
+  const err = useErrText();
+  const qc = useQueryClient();
+  const q = useQuery({ queryKey: ["profit-report-preferences"], queryFn: () => profitApi.reportPreferences() });
+  const [frequencies, setFrequencies] = useState<("daily" | "weekly" | "monthly")[]>(["daily"]);
+  const [channels, setChannels] = useState<("telegram" | "whatsapp" | "email")[]>(["telegram"]);
+  const [locale, setLocale] = useState<"pt-BR" | "en" | "zh-CN" | "es" | "">("");
+  const [hour, setHour] = useState(9);
+  const [enabled, setEnabled] = useState(true);
+  useEffect(() => {
+    if (!q.data) return;
+    setFrequencies(q.data.frequencies); setChannels(q.data.channels); setLocale(q.data.locale ?? ""); setHour(q.data.hour); setEnabled(q.data.enabled);
+  }, [q.data]);
+  const save = useMutation({
+    mutationFn: () => profitApi.saveReportPreferences({ frequencies, channels, locale: locale || null, hour, enabled }),
+    onSuccess: (data) => { qc.setQueryData(["profit-report-preferences"], data); },
+  });
+  const toggle = <T extends string,>(values: T[], set: (v: T[]) => void, value: T, checked: boolean) => set(checked ? [...new Set([...values, value])] : values.filter((x) => x !== value));
+  return <section className="card space-y-3 p-4" data-tour="profit-report-settings">
+    <div><h3 className="font-display text-xl">{t("title")}</h3><p className="text-xs text-muted">{t("hint")}</p></div>
+    {q.error && <QueryError error={q.error} />}
+    <div className="grid gap-4 md:grid-cols-2">
+      <fieldset className="space-y-2"><legend className="mb-1 text-sm font-medium">{t("frequency")}</legend>
+        {(["daily", "weekly", "monthly"] as const).map((v) => <label key={v} className="mr-4 inline-flex items-center gap-2 text-sm"><input type="checkbox" checked={frequencies.includes(v)} onChange={(e) => toggle(frequencies, setFrequencies, v, e.target.checked)} />{t(v)}</label>)}
+      </fieldset>
+      <fieldset className="space-y-2"><legend className="mb-1 text-sm font-medium">{t("channels")}</legend>
+        {(["telegram", "whatsapp", "email"] as const).map((v) => <label key={v} className="mr-4 inline-flex items-center gap-2 text-sm"><input type="checkbox" disabled={!q.data?.availableChannels.includes(v)} checked={channels.includes(v)} onChange={(e) => toggle(channels, setChannels, v, e.target.checked)} />{t(v)}</label>)}
+      </fieldset>
+      <label className="flex flex-col gap-1 text-sm">{t("language")}<select className="input w-auto" value={locale} onChange={(e) => setLocale(e.target.value as typeof locale)}><option value="">{t("userLanguage")}</option>{(["pt-BR", "en", "zh-CN", "es"] as const).map((v) => <option key={v}>{v}</option>)}</select></label>
+      <label className="flex flex-col gap-1 text-sm">{t("hour")}<input className="input w-24" type="number" min={0} max={23} value={hour} onChange={(e) => setHour(Math.max(0, Math.min(23, Number(e.target.value))))} /></label>
+    </div>
+    <div className="flex flex-wrap items-center gap-3"><label className="inline-flex items-center gap-2 text-sm"><input type="checkbox" checked={enabled} onChange={(e) => setEnabled(e.target.checked)} />{t("enabled")}</label><button className="btn-primary" disabled={save.isPending || frequencies.length === 0 || channels.length === 0} onClick={() => save.mutate()}>{t("save")}</button>{save.error && <span className="text-sm text-red-300">{err(save.error)}</span>}{save.isSuccess && <span className="text-sm text-emerald-300">{t("saved")}</span>}</div>
+  </section>;
 }
 
 function GroupTable({ title, head, rows }: { title: string; head: string; rows: { key: string; label: string; r: { ggr: string; royaltyCost: string; tax: string; netProfit: string; baselineNetProfit: string } }[] }) {
