@@ -46,39 +46,39 @@ export class AiAgentsController {
     return this.agents.installFactory(req.user, parseBody(factorySchema, body).brandId, req.ip);
   }
 
-  @Get("guides")
+  @Get("agents/guides")
   @RequirePermission("settings.manage")
   guides() { return { manuals: AGENT_MANUALS, examples: AGENT_EXAMPLES }; }
 
-  @Get("health")
+  @Get("agents/health")
   @RequirePermission("settings.manage")
   health(@CurrentUser() user: SessionUser) { return this.agents.health(user); }
 
-  @Get("house-rules")
+  @Get("agents/house-rules")
   @RequirePermission("settings.manage")
   houseRules(@CurrentUser() user: SessionUser, @Query("brandId", ParseUUIDPipe) brandId: string) {
     return this.agents.houseRules(user, brandId);
   }
 
-  @Put("house-rules")
+  @Put("agents/house-rules")
   @RequirePermission("settings.manage")
   saveHouseRules(@Req() req: AuthedRequest, @Body() body: unknown) {
     return this.agents.saveHouseRules(req.user, parseBody(houseRulesSchema, body), req.ip);
   }
 
-  @Get("knowledge")
+  @Get("agents/knowledge")
   @RequirePermission("settings.manage")
   knowledge(@CurrentUser() user: SessionUser, @Query("brandId", ParseUUIDPipe) brandId: string) {
     return this.agents.knowledge(user, brandId);
   }
 
-  @Post("knowledge")
+  @Post("agents/knowledge")
   @RequirePermission("settings.manage")
   addKnowledge(@Req() req: AuthedRequest, @Body() body: unknown) {
     return this.agents.saveKnowledge(req.user, parseBody(knowledgeSchema, body), undefined, req.ip);
   }
 
-  @Patch("knowledge/:id")
+  @Patch("agents/knowledge/:id")
   @RequirePermission("settings.manage")
   editKnowledge(@Req() req: AuthedRequest, @Param("id", ParseUUIDPipe) id: string, @Body() body: unknown) {
     return this.agents.saveKnowledge(req.user, parseBody(knowledgeSchema, body), id, req.ip);
