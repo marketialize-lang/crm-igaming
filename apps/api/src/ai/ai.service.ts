@@ -290,8 +290,23 @@ export class AiService {
 
   async test(user: SessionUser, ip?: string) {
     const out = z.object({ ok: z.boolean() });
-    const r = await this.structured({ user, fn: "teste", ip }, SYSTEM_BASE, 'Reply with {"ok": true}', out, 50);
-    return { ok: r.ok };
+    let text: { ok: boolean; error?: string };
+    try {
+      const r = await this.structured({ user, fn: "teste_texto", ip }, SYSTEM_BASE, 'Reply with {"ok": true}', out, 50);
+      text = { ok: r.ok };
+    } catch (e) {
+      text = { ok: false, error: e instanceof Error ? e.message : "falha no teste de texto" };
+    }
+    let image: { ok: boolean; error?: string };
+    try {
+      const r = await this.complete({ user, fn: "teste_imagem", ip }, "Create a simple abstract blue square with no text.", "Create a simple abstract blue square with no text.", 1,
+        (input) => aiTransport.image(input, "1024x1024"), 1);
+      image = { ok: /^[A-Za-z0-9+/]+={0,2}$/.test(r) };
+      if (!image.ok) image.error = "o provedor devolveu uma imagem inválida";
+    } catch (e) {
+      image = { ok: false, error: e instanceof Error ? e.message : "falha no teste de imagem" };
+    }
+    return { text, image };
   }
 
   async getTokenAccount(user: SessionUser) {

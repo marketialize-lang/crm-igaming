@@ -158,13 +158,15 @@ describe("configuracao e cifra da chave", () => {
     script = [reply({ ok: true })];
     const t = await post("/ai/test");
     assert.equal(t.status, 200);
-    const last = seen.at(-1)!;
+    assert.equal(t.body.text.ok, true);
+    assert.equal(t.body.image.ok, false, "Anthropic não oferece o endpoint de imagens");
+    const last = seen.find((request) => request.path.endsWith("/v1/messages"))!;
     assert.equal(last.headers["x-api-key"], KEY);
-    assert.ok(last.path.endsWith("/v1/messages"));
-    // erro 401 do provedor: a mensagem devolvida nao carrega a chave
+    // erro do provedor: a mensagem devolvida nao carrega a chave e a falha fica separada no resultado do texto
     script = [{ status: 401 }];
     const bad = await post("/ai/test");
-    assert.ok(bad.status >= 400);
+    assert.equal(bad.status, 200);
+    assert.equal(bad.body.text.ok, false);
     assert.ok(!JSON.stringify(bad.body).includes("SEGREDO"));
     const dump = JSON.stringify([await q(`select * from ai_usage`), await q(`select details from audit_log where action like 'ai.%'`)]);
     assert.ok(!dump.includes("SEGREDO"));
@@ -175,10 +177,11 @@ describe("configuracao e cifra da chave", () => {
   test("OpenAI e compativel: Bearer + /v1/chat/completions", async () => {
     await putSettings({ provider: "openai_compat", model: "meu-modelo", baseUrl: mockUrl });
     script = [reply({ ok: true })];
-    assert.equal((await post("/ai/test")).status, 200);
-    const last = seen.at(-1)!;
+    const result = await post("/ai/test");
+    assert.equal(result.status, 200);
+    assert.equal(result.body.text.ok, true);
+    const last = [...seen].reverse().find((request) => request.path.endsWith("/v1/chat/completions"))!;
     assert.equal(last.headers.authorization, `Bearer ${KEY}`);
-    assert.ok(last.path.endsWith("/v1/chat/completions"));
     assert.equal(last.body.model, "meu-modelo");
     await putSettings();
   });
@@ -190,8 +193,9 @@ describe("configuracao e cifra da chave", () => {
     await post("/ai/test"); // pode passar (ainda no teto) ou ja estourado
     script = [reply({ ok: true })];
     const r = await post("/ai/test");
-    assert.equal(r.status, 402);
-    assert.equal(r.body.error.code, "ai_cap_reached");
+    assert.equal(r.status, 200);
+    assert.equal(r.body.text.ok, false);
+    assert.ok(r.body.text.error, "a falha fica disponível no resultado do teste de texto");
     assert.ok(seen.length - before <= 1, "nenhuma chamada nova ao provedor");
     await putSettings({ monthlyCapUsd: 50 });
   });

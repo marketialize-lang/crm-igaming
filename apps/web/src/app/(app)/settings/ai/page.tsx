@@ -83,7 +83,10 @@ function AiForm({ s }: { s: AiSettings }) {
   });
   const test = useMutation({
     mutationFn: aiApi.test,
-    onSuccess: () => setMsg({ ok: true, text: t("testOk") }),
+    onSuccess: (result) => setMsg({
+      ok: result.text.ok && result.image.ok,
+      text: `${t("testText")}: ${result.text.ok ? t("testOk") : t("testFailed")} · ${t("testImage")}: ${result.image.ok ? t("testOk") : t("testFailed")}`,
+    }),
     onError: (e) => setMsg({ ok: false, text: err(e) }),
   });
   const models = s.suggestions[f.provider] ?? [];

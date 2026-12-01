@@ -3067,6 +3067,9 @@
       "saved": "已保存 ✓",
       "test": "测试连接",
       "testOk": "连接正常。",
+      "testText": "文本",
+      "testImage": "图像",
+      "testFailed": "失败",
       "noKeyHelp": "没有自己的密钥?联系客服购买 AI 额度。",
       "usage": "本月用量",
       "ofCap": "/ {cap}",
@@ -3081,7 +3084,9 @@
         "pergunte_aos_dados": "向数据提问",
         "redator": "文案撰写",
         "tradutor": "翻译",
-        "teste": "测试"
+        "teste": "测试",
+        "teste_texto": "文本测试",
+        "teste_imagem": "图像测试"
       }
     },
     "supervisor": {
