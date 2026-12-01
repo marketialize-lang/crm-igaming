@@ -310,6 +310,28 @@ Missões simples e gratuitas por casa (completar segurança da conta, confirmar 
 
 Cada tarefa: PR próprio, CI verde, 4 idiomas, Estado e BACKLOG atualizados.
 
+# Rodada 8 — gamificação completa e agentes treinados (01/12/2026)
+
+Rodada 7 concluída (T33 e T34 no `main`). Referência de mercado: Fast Track Rewards (https://www.fasttrack.ai/pt-br/rewards) descreve desafios (logins consecutivos, aposte e ganhe, deposite e ganhe, vitórias consecutivas, multiplicadores, total de giros), torneios com ranking ao vivo e multimarca, roletas com elegibilidade, progressão em níveis com pontos e missões, moedas virtuais com loja e bônus gamificados. A página deles **não** mostra controles de jogo responsável: aqui isso é obrigatório e é diferencial. Mesmas regras de sempre: nada pago, nada de chave real, jogo responsável por cima de tudo, nunca usar perda/salário do jogador como critério, nunca premiar perda ("perca X e ganhe").
+
+## T35 — Gamificação completa (estende as missões da T34, não duplica)
+- **Desafios**: tipos logins consecutivos, aposte e ganhe, deposite e ganhe (desligado por padrão, com aviso), vitórias consecutivas, total de giros, completar segurança da conta. Meta, prazo, prêmio (bônus/rodadas existentes ou moedas), progresso em tempo real a cada evento.
+- **Níveis e pontos**: progressão por pontos com níveis configuráveis por casa (nome, ícone, benefícios), pontos que expiram (configurável), histórico auditável.
+- **Moeda da casa e loja**: ganhar, gastar e, se a casa ligar, presentear; loja com itens (bônus existentes, rodadas, brindes não monetários), estoque e teto por jogador.
+- **Torneios e ranking**: ranking ao vivo por pontuação de giros/apostas/multiplicador, faixas de prêmio, vagas, multimarca opcional; anti-fraude (contas ligadas pelo mesmo aparelho/documento não pontuam juntas).
+- **Roleta**: prêmios com pesos e probabilidade exibida ao jogador, elegibilidade e limite por dia.
+- **Widgets do SDK do site**: barra de progresso, desafios do dia, ranking, roleta e loja, nos 4 idiomas, com token assinado (mesmo padrão da T34).
+- **Controles**: orçamento total e por jogador em cada mecânica; grupo de controle; resultado em lucro real na Prova de lucro; autoexcluído, risco de dano, pausa de jogo responsável e limite de depósito ativo **nunca entram** e somem do ranking; limite diário de tempo/participação configurável; nada que estimule correr atrás de perda.
+- Painel "Gamificação" com tudo isso, 4 idiomas, migração com o próximo número livre (hoje 0040), RLS (ENABLE + FORCE + tenant_isolation). Roteiro `gamification.json` + entrada no `catalog.json`.
+
+## T36 — Agentes de IA treinados de verdade (a casa só coloca os tokens)
+- Para cada um dos 8 agentes de fábrica (e um 9º novo, **Gamificação**, que sugere desafios/torneios e calcula o custo com o orçamento): manual de trabalho completo (objetivo, o que pode e o que não pode, quando passar para humano, formato de saída), **exemplos de entrada e saída nos 4 idiomas** (no mínimo 6 por agente) e regras da casa preenchíveis (tom, nome da marca, horários, política de saque/bônus).
+- **Base de conhecimento pronta**: gerar artigos aprovados a partir dos docs e tutoriais do produto (para o agente de Configuração) e ampliar as respostas-modelo do Suporte (depósito, saque, verificação, bônus, rodadas, missões/níveis, jogo responsável, limites, autoexclusão), 4 idiomas, entrando como "para revisar".
+- **Avaliação automática**: conjunto de casos de teste por agente (respostas esperadas, proibições: prometer ganho, pedir senha/cartão, incentivar jogo de risco, inventar número) rodando no CI com provedor simulado, e uma tela "Saúde dos agentes" mostrando aprovação nos testes e última verificação.
+- Tutorial `ai-agents-trained.json` + entrada no `catalog.json`. Atualizar `docs/IA.md`.
+
+Cada tarefa: PR próprio, CI verde, 4 idiomas, Estado e BACKLOG atualizados. As duas rodam em paralelo: T35 não mexe em `apps/api/src/ai/**`; T36 não mexe em missões/gamificação (só lê, para o agente de Gamificação, via API pública do serviço).
+
 ## Depois das tarefas
 
 Ao terminar cada uma, atualize a seção "Estado" no fim deste arquivo com: tarefa · branch · link do PR · resumo de uma linha. Claude revisa e faz o merge.
@@ -373,4 +395,5 @@ Ao terminar cada uma, atualize a seção "Estado" no fim deste arquivo com: tare
 | T33 | codex/t33-conciliacao → main | [#32](https://github.com/marketialize-lang/crm-igaming/pull/32) | Conciliação CSV por provedor e casa, pareamento e sete divergências com resolução auditada; migração 0038 e tutorial em quatro idiomas |
 
 | T34 | codex/t34-missoes → main | [#31](https://github.com/marketialize-lang/crm-igaming/pull/31) | Missões com orçamento, controle, concessão idempotente e bloqueios de jogo responsável; SDK e tutorial em 4 idiomas; torneios no BACKLOG |
-
+| T35 | | | |
+| T36 | | | |
