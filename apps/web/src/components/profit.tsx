@@ -286,7 +286,7 @@ function ProfitReportSettings() {
         {(["daily", "weekly", "monthly"] as const).map((v) => <label key={v} className="mr-4 inline-flex items-center gap-2 text-sm"><input type="checkbox" checked={frequencies.includes(v)} onChange={(e) => toggle(frequencies, setFrequencies, v, e.target.checked)} />{t(v)}</label>)}
       </fieldset>
       <fieldset className="space-y-2"><legend className="mb-1 text-sm font-medium">{t("channels")}</legend>
-        {(["telegram", "whatsapp", "email"] as const).map((v) => <label key={v} className="mr-4 inline-flex items-center gap-2 text-sm"><input type="checkbox" disabled={!q.data?.availableChannels.includes(v)} checked={channels.includes(v)} onChange={(e) => toggle(channels, setChannels, v, e.target.checked)} />{t(v)}</label>)}
+        {(["telegram", "whatsapp", "email"] as const).map((v) => <label key={v} className="mr-4 inline-flex items-center gap-2 text-sm"><input type="checkbox" disabled={!q.data?.availableChannels.includes(v) && !channels.includes(v)} checked={channels.includes(v)} onChange={(e) => toggle(channels, setChannels, v, e.target.checked)} />{t(v)}</label>)}
       </fieldset>
       <label className="flex flex-col gap-1 text-sm">{t("language")}<select className="input w-auto" value={locale} onChange={(e) => setLocale(e.target.value as typeof locale)}><option value="">{t("userLanguage")}</option>{(["pt-BR", "en", "zh-CN", "es"] as const).map((v) => <option key={v}>{v}</option>)}</select></label>
       <label className="flex flex-col gap-1 text-sm">{t("hour")}<input className="input w-24" type="number" min={0} max={23} value={hour} onChange={(e) => setHour(Math.max(0, Math.min(23, Number(e.target.value))))} /></label>

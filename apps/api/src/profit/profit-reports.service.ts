@@ -52,7 +52,7 @@ export class ProfitReportsService {
       const linked = await rows(tx, sql`select channel from pocket_links where user_id=${user.id} and active`);
       const enabled = await rows(tx, sql`select channel from pocket_channels where enabled`);
       const active = new Set(linked.map((x) => x.channel).filter((c) => enabled.some((e) => e.channel === c)));
-      return { frequencies: p?.frequencies ?? ["daily"], channels: p?.channels ?? ["telegram"], locale: p?.locale ?? null, hour: p?.hour ?? 9, enabled: p?.enabled ?? true,
+      return { frequencies: p?.frequencies ?? ["daily"], channels: p?.channels ?? (active.has("telegram") ? ["telegram"] : ["email"]), locale: p?.locale ?? null, hour: p?.hour ?? 9, enabled: p?.enabled ?? true,
         availableChannels: [...(active.has("telegram") ? ["telegram"] : []), ...(active.has("whatsapp") ? ["whatsapp"] : []), "email"] };
     });
   }
