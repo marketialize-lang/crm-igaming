@@ -9,7 +9,8 @@ test("fila VIP: prazos por nível, situação e espera, atendimento humano e iso
   const playerA = uid("vip-open");
   const playerB = uid("vip-risk");
   for (const playerId of [playerA, playerB]) await sendEvents(ctx.url, brand, { event_id: uid(), player_id: playerId, occurred_at: ago(60), type: "cadastro", marketing_consent: { whatsapp: true } });
-  const [a, b] = await ownerQuery(ctx.a.tenantId, `select id, external_id from players where external_id = any($1::text[])`, [[playerA, playerB]]);
+  const [a] = await ownerQuery(ctx.a.tenantId, `select id, external_id from players where external_id = $1`, [playerA]);
+  const [b] = await ownerQuery(ctx.a.tenantId, `select id, external_id from players where external_id = $1`, [playerB]);
   await ownerQuery(ctx.a.tenantId, `update players set value_tier='ouro', revenue_at_risk_base=900000 where id=$1`, [a.id]);
   await ownerQuery(ctx.a.tenantId, `update players set value_tier='diamante', self_excluded=true, rg_level=3, revenue_at_risk_base=0 where id=$1`, [b.id]);
   await sendEvents(ctx.url, brand, { event_id: uid(), player_id: playerA, occurred_at: ago(90), type: "deposito_iniciado", transaction_id: "vip-deposit", amount: "10", currency: brand.currency });
