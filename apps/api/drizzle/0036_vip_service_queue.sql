@@ -39,3 +39,6 @@ CREATE POLICY tenant_isolation ON vip_service_work
   WITH CHECK (tenant_id = NULLIF(current_setting('app.tenant_id', true), '')::uuid);
 GRANT SELECT, INSERT, UPDATE, DELETE ON vip_service_sla, vip_service_work TO crm_app;
 
+-- Habilita o novo aviso nos vínculos existentes do Chefe no bolso sem alterar os demais alertas.
+UPDATE pocket_links SET alerts = alerts || '["vip"]'::jsonb WHERE NOT (alerts ? 'vip');
+
