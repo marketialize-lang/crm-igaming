@@ -332,6 +332,32 @@ Rodada 7 concluída (T33 e T34 no `main`). Referência de mercado: Fast Track Re
 
 Cada tarefa: PR próprio, CI verde, 4 idiomas, Estado e BACKLOG atualizados. As duas rodam em paralelo: T35 não mexe em `apps/api/src/ai/**`; T36 não mexe em missões/gamificação (só lê, para o agente de Gamificação, via API pública do serviço).
 
+## Rodada 9 — nova oferta (01/12, 14h): licença única de US$ 2.997, Pix ou USDT, o técnico do cliente instala, suporte vitalício e atualizações grátis
+
+Decisão do dono: **sem garantia de devolução, sem instalação feita pelo vendedor, sem renovação e sem 15%**. O comprador paga uma vez, recebe o código, o técnico de TI dele instala seguindo os vídeos, e tem suporte vitalício e atualizações futuras grátis. As três tarefas abaixo rodam em paralelo e não mexem nos mesmos arquivos.
+
+## T37 — Instalação por qualquer técnico, em qualquer sistema, com vídeo para cada um
+- `infra/install.sh` vira instalador guiado de um comando (perguntas: domínio, modo Tunnel/HTTPS/local, idioma, e-mail do admin), idempotente, com checagem prévia (CPU, RAM, disco, portas, Docker) e mensagem clara em 4 idiomas para cada falha. Ao final mostra a URL, o usuário admin e o próximo passo.
+- Suporte testado a: **Ubuntu 22/24, Debian 12, Rocky/Alma 9, Amazon Linux 2023, 宝塔面板 (aaPanel/BT Panel, muito usado por operadores chineses), Windows Server 2022 e Windows 11 com WSL2 + Docker Desktop, macOS (só para teste)**. Para cada um: seção em `docs/INSTALACAO.md` (e en/zh/es) com comandos exatos, prints em texto do que aparece e "se der erro X, faça Y".
+- `scripts/doctor.sh` (e `doctor.ps1` para Windows): diagnóstico pós-instalação que testa banco, Redis, filas, recebimento de evento de teste, HTTPS e licença, e imprime um relatório para mandar ao suporte (sem segredos).
+- Tutoriais em vídeo (roteiros JSON + entradas no `catalog.json`, mesmo padrão dos atuais): `install-ubuntu`, `install-baota`, `install-windows`, `install-cloud` (AWS/Aliyun/Tencent/Hetzner, criando a VPS), `connect-platform` (ligar a plataforma da casa e ver o primeiro evento) e `update-and-backup`. Precisam mostrar os comandos na tela do terminal e funcionar para quem nunca viu o sistema.
+- Remover de docs e textos do produto qualquer promessa de "instalação feita pelo vendedor" ou "instalação com você".
+
+## T38 — Do GGR ao lucro líquido, com relatórios enviados pelos agentes (nível Fast Track ou acima)
+- Tela **"Do GGR ao lucro"** (cascata/waterfall) por casa, país, canal de aquisição, provedor de jogo, afiliado e período: GGR → bônus → **NGR** → imposto do país → taxa de pagamento por método → royalty do provedor → comissão de afiliado/influenciador → chargebacks → custo de envio por canal (WhatsApp, SMS, e-mail, push) → custo de IA → custo de equipe (folha) → **lucro líquido**. Cada barra clicável mostra a consulta e os lançamentos de origem. Reusar `money/`, `finance/`, `profit/`, `uplift/`; não duplicar cálculo, criar uma função única `netProfitWaterfall()` e fazer as telas existentes usarem ela.
+- Comparação com período anterior e com meta; alerta quando um custo sobe acima do normal (ex.: taxa de pagamento ou bônus/GGR).
+- **Relatórios enviados pelos agentes**: diário, semanal e mensal, por Telegram, WhatsApp (onde autorizado) e e-mail, em 4 idiomas, com a cascata, os 3 maiores ganhos e perdas, o que cada agente e automação fez no período e o resultado medido (lucro incremental da Prova de lucro), e os números verificados pelo `verify-numbers`. Configurável por usuário (quem recebe o quê). Botão "baixar PDF/CSV".
+- Testes com dados conhecidos verificando cada degrau da cascata. Tutorial `ngr-waterfall.json` + catálogo. Atualizar `docs/FINANCEIRO.md`.
+
+## T39 — Licença vitalícia de verdade e suporte vitalício dentro do produto
+- Licença: emissão padrão **sem data de validade e sem limite de casas** (`expiresAt=null`, `maxBrands=null`), todos os módulos; a licença de teste de 2 dias continua igual. Remover do produto, dos docs (pt/en/zh/es) e do site qualquer menção a renovação, 15%, cobrança por casa, por jogador ou por mês.
+- Tela **Suporte** no painel: abrir chamado para o vendedor (assunto, descrição, anexar o relatório do `doctor`), histórico, status, canais configuráveis pelo vendedor (Telegram, WhatsApp, e-mail). Sem enviar dados de jogador.
+- Tela **Atualizações**: canal de atualização gratuito, novidades da versão nos 4 idiomas, botão que roda o `update.sh` com volta automática (já existe; só deixar visível e explicado). Texto: "Atualizações futuras grátis, para sempre."
+- `docs/venda/SUPORTE-VITALICIO.md` (4 idiomas): o que o suporte cobre (dúvidas de uso, erros do sistema, ajuda ao técnico na instalação por mensagem, atualizações) e o que não cobre (desenvolvimento sob medida, operar a casa pelo cliente, servidor e contas de terceiros). Prazo de primeira resposta em dias úteis, configurável.
+- Testes da licença sem validade e sem limite de casas.
+
+Cada tarefa: PR próprio, CI verde, 4 idiomas, Estado e BACKLOG atualizados. Migrações: próximo número livre depois das que existirem em main.
+
 ## Depois das tarefas
 
 Ao terminar cada uma, atualize a seção "Estado" no fim deste arquivo com: tarefa · branch · link do PR · resumo de uma linha. Claude revisa e faz o merge.
