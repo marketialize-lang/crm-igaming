@@ -242,3 +242,7 @@ EXTRA.update({
 EXTRA.update({
     'Como funciona a licença do CAIYUAN?': ('How does the CAIYUAN license work?', 'CAIYUAN 许可证如何运作？', '¿Cómo funciona la licencia de CAIYUAN?'),
 })
+EXTRA.update({
+    'Um servidor simples e uma conta grátis na Cloudflare. O técnico de TI da sua casa instala seguindo o vídeo do sistema que vocês usam, em cerca de 30 minutos, sem abrir nenhuma porta do servidor.': ('A simple server and a free Cloudflare account. Your IT technician installs it by following the video for your system, in about 30 minutes, without opening any server ports.', '一台普通服务器和一个免费的 Cloudflare 账号。您的技术人员按照对应系统的视频安装，大约 30 分钟，无需开放服务器端口。', 'Un servidor sencillo y una cuenta gratuita de Cloudflare. El técnico de TI de tu casa lo instala siguiendo el video del sistema, en unos 30 minutos y sin abrir puertos del servidor.'),
+    'Réguas com grupo de controle, fila de dinheiro e chefe no bolso. Cada função tem vídeo tutorial nos 4 idiomas, e o suporte pelo WhatsApp e pelo Telegram é vitalício.': ('Journeys with control groups, the money queue and the owner’s mobile assistant. Every feature has a video tutorial in all four languages, and lifetime support is available through the Support screen and seller-configured channels.', '带有对照组的营销流程、资金队列和手机端老板助手。每项功能都有四种语言的视频教程，并可通过产品内支持页面和卖方配置的渠道获得终身支持。', 'Flujos con grupo de control, cola de dinero y asistente móvil del dueño. Cada función tiene un tutorial en video en los cuatro idiomas, y el soporte de por vida está disponible en la pantalla Soporte y por los canales configurados por el vendedor.'),
+})

@@ -751,7 +751,7 @@ document.addEventListener('visibilitychange', function () { if (document.hidden)
   const player = document.getElementById('vsl-frame');
   const language = {"pt-BR":'pt',en:'en','zh-CN':'zh',es:'es'}[document.documentElement.lang] || 'pt';
   const base = (language === 'pt' ? '' : '../') + 'vsl/' + language + '/';
-  const DURS = {"pt": [64.69, 60.458, 105.009, 66.525], "en": [80.61, 75.2, 134.46, 82.34], "zh": [68.24, 66.17, 118.85, 68.82], "es": [79.904, 81.928, 137.021, 83.511]};
+  const DURS = {"pt": [64.69, 60.458, 105.009, 70.915], "en": [80.61, 75.2, 134.46, 88.24], "zh": [68.24, 66.17, 118.85, 73.42], "es": [79.904, 81.928, 137.021, 88.162]};
   const durations = DURS[language];
   const offsets = [0];
   durations.forEach((duration) => offsets.push(offsets[offsets.length - 1] + duration));
@@ -2638,11 +2638,11 @@ document.addEventListener('visibilitychange', function () { if (document.hidden)
   </header>
   <div class="cc-track">
     <article class="cc-step"><span class="n">01</span><h3>2 天试用</h3><p>你会进入一个实时运行的面板,用的是你本币和你所在国家的示例数据。试用期间不会发出任何真实消息。</p><ul><li>实时看板</li><li>流程</li><li>真实利润</li></ul><span class="t">今天</span></article>
-    <article class="cc-step"><span class="n">02</span><h3>装到你的服务器</h3><p>一台普通服务器加一个免费的 Cloudflare 账号。你们自己的技术人员按对应系统的视频安装,大约 30 分钟,服务器不开放任何端口。</p><pre><b>$</b> curl -fsSL https://get.docker.com | sh
+    <article class="cc-step"><span class="n">02</span><h3>装到你的服务器</h3><p>一台普通服务器和一个免费的 Cloudflare 账号。您的技术人员按照对应系统的视频安装，大约 30 分钟，无需开放服务器端口。</p><pre><b>$</b> curl -fsSL https://get.docker.com | sh
 <b>$</b> ./infra/install.sh --tunnel YOUR_TOKEN --host crm.yourhouse.com ✓ 面板已上线,HTTPS</pre><span class="t">第 1 天 · 30 分钟</span></article>
     <article class="cc-step"><span class="n">03</span><h3>接入平台事件</h3><p>平台把注册、充值、提现和下注发给 CAIYUAN。事件协议和网站 SDK 都已备好,附带示例,交给平台技术即可。</p><ul><li>注册</li><li>充值</li><li>提现</li><li>下注</li><li>通道余额</li></ul><span class="t">第 1 到 3 天</span></article>
     <article class="cc-step"><span class="n">04</span><h3>30 天诊断</h3><p>根据平台历史数据,CAIYUAN 指出钱从哪里漏掉:浪费的彩金、有流水没利润的游戏、亏钱的流量来源。</p><ul><li>报告支持 PT、EN、中文</li><li>不含个人数据</li></ul><span class="t">第一周</span></article>
-    <article class="cc-step"><span class="n">05</span><h3>启动引擎</h3><p>Réguas com grupo de controle, fila de dinheiro e chefe no bolso. Cada função tem vídeo tutorial nos 4 idiomas, e o suporte pelo WhatsApp e pelo Telegram é vitalício.</p><ul><li>51 个教程</li><li>PT · EN · 中文 · ES</li><li>终身支持</li></ul><span class="t">之后一直</span></article>
+    <article class="cc-step"><span class="n">05</span><h3>启动引擎</h3><p>带有对照组的营销流程、资金队列和手机端老板助手。每项功能都有四种语言的视频教程，并可通过产品内支持页面和卖方配置的渠道获得终身支持。</p><ul><li>51 个教程</li><li>PT · EN · 中文 · ES</li><li>Suporte vitalício</li></ul><span class="t">之后一直</span></article>
   </div>
  </div>
 </section>

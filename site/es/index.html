@@ -750,7 +750,7 @@ document.addEventListener('visibilitychange', function () { if (document.hidden)
   const player = document.getElementById('vsl-frame');
   const language = {"pt-BR":'pt',en:'en','zh-CN':'zh',es:'es'}[document.documentElement.lang] || 'pt';
   const base = (language === 'pt' ? '' : '../') + 'vsl/' + language + '/';
-  const DURS = {"pt": [64.69, 60.458, 105.009, 66.525], "en": [80.61, 75.2, 134.46, 82.34], "zh": [68.24, 66.17, 118.85, 68.82], "es": [79.904, 81.928, 137.021, 83.511]};
+  const DURS = {"pt": [64.69, 60.458, 105.009, 70.915], "en": [80.61, 75.2, 134.46, 88.24], "zh": [68.24, 66.17, 118.85, 73.42], "es": [79.904, 81.928, 137.021, 88.162]};
   const durations = DURS[language];
   const offsets = [0];
   durations.forEach((duration) => offsets.push(offsets[offsets.length - 1] + duration));
@@ -2637,11 +2637,11 @@ document.addEventListener('visibilitychange', function () { if (document.hidden)
   </header>
   <div class="cc-track">
     <article class="cc-step"><span class="n">01</span><h3>Prueba de 2 días</h3><p>Entras a un panel con datos de ejemplo de tu moneda y tu país, funcionando en vivo. Ningún mensaje real sale durante la prueba.</p><ul><li>Kanban en vivo</li><li>Flujos</li><li>Ganancia real</li></ul><span class="t">Hoy</span></article>
-    <article class="cc-step"><span class="n">02</span><h3>Instálalo en tu servidor</h3><p>Un servidor simple y una cuenta gratis en Cloudflare. El técnico de TI de tu casa lo instala siguiendo el video del sistema que usan, en unos 30 minutos, sin abrir ningún puerto del servidor.</p><pre><b>$</b> curl -fsSL https://get.docker.com | sh
+    <article class="cc-step"><span class="n">02</span><h3>Instálalo en tu servidor</h3><p>Un servidor sencillo y una cuenta gratuita de Cloudflare. El técnico de TI de tu casa lo instala siguiendo el video del sistema, en unos 30 minutos y sin abrir puertos del servidor.</p><pre><b>$</b> curl -fsSL https://get.docker.com | sh
 <b>$</b> ./infra/install.sh --tunnel TU_TOKEN --host crm.tucasa.com ✓ panel en línea con HTTPS</pre><span class="t">Día 1 · 30 minutos</span></article>
     <article class="cc-step"><span class="n">03</span><h3>Conecta los eventos de la casa</h3><p>La plataforma de la casa envía registros, depósitos, retiros y apuestas a CAIYUAN. El contrato de eventos y el SDK del sitio vienen listos, con ejemplos, para el técnico de la plataforma.</p><ul><li>Registro</li><li>Depósito</li><li>Retiro</li><li>Apuesta</li><li>Saldo del canal</li></ul><span class="t">Día 1 a 3</span></article>
     <article class="cc-step"><span class="n">04</span><h3>Diagnóstico de 30 días</h3><p>Con el historial de la casa, CAIYUAN muestra dónde se escapa el dinero: bono desperdiciado, juego que factura y no da ganancia, fuente de tráfico que da pérdida.</p><ul><li>Informe en PT, EN y 中文</li><li>Sin datos personales</li></ul><span class="t">Primera semana</span></article>
-    <article class="cc-step"><span class="n">05</span><h3>Enciende los motores</h3><p>Réguas com grupo de controle, fila de dinheiro e chefe no bolso. Cada função tem vídeo tutorial nos 4 idiomas, e o suporte pelo WhatsApp e pelo Telegram é vitalício.</p><ul><li>51 tutoriales</li><li>PT · EN · 中文 · ES</li><li>Soporte de por vida</li></ul><span class="t">De ahí en adelante</span></article>
+    <article class="cc-step"><span class="n">05</span><h3>Enciende los motores</h3><p>Flujos con grupo de control, cola de dinero y asistente móvil del dueño. Cada función tiene un tutorial en video en los cuatro idiomas, y el soporte de por vida está disponible en la pantalla Soporte y por los canales configurados por el vendedor.</p><ul><li>51 tutoriales</li><li>PT · EN · 中文 · ES</li><li>Suporte vitalício</li></ul><span class="t">De ahí en adelante</span></article>
   </div>
  </div>
 </section>
