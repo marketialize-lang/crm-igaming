@@ -1,5 +1,5 @@
 {
- "duration": 64.3,
+ "duration": 64.69,
  "paragraphs": [
   {
    "start": 0.3,
@@ -7,97 +7,97 @@
     {
      "text": "Todo dono de casa de apostas abre o painel e olha primeiro o GGR.",
      "start": 0.3,
-     "end": 3.722
+     "end": 3.822
     },
     {
      "text": "E é justamente esse número que esconde para onde o seu dinheiro está indo.",
-     "start": 4.102,
-     "end": 7.554
+     "start": 4.202,
+     "end": 7.624
     }
    ]
   },
   {
-   "start": 8.214,
+   "start": 8.284,
    "sentences": [
     {
      "text": "Pega uma casa que fez um milhão de GGR no mês.",
-     "start": 8.214,
-     "end": 10.709
+     "start": 8.284,
+     "end": 10.759
     },
     {
      "text": "Primeiro sai o royalty de cada provedor de jogo.",
-     "start": 11.089,
-     "end": 13.463
+     "start": 11.139,
+     "end": 13.453
     },
     {
      "text": "Depois sai o imposto do país.",
-     "start": 13.843,
-     "end": 15.529
+     "start": 13.833,
+     "end": 15.47
     },
     {
      "text": "Depois sai a taxa de cada método de pagamento, no depósito e no saque.",
-     "start": 15.909,
-     "end": 19.711
+     "start": 15.85,
+     "end": 19.601
     }
    ]
   },
   {
-   "start": 20.371,
+   "start": 20.261,
    "sentences": [
     {
      "text": "Sai o bônus, e boa parte dele vai para quem ia depositar de qualquer jeito.",
-     "start": 20.371,
-     "end": 24.112
+     "start": 20.261,
+     "end": 23.983
     },
     {
      "text": "Sai a comissão de afiliado e de blogueiro, inclusive por depositante que nunca mais voltou.",
-     "start": 24.492,
-     "end": 28.902
+     "start": 24.363,
+     "end": 28.842
     }
    ]
   },
   {
-   "start": 29.562,
+   "start": 29.502,
    "sentences": [
     {
      "text": "Nesse exemplo, de um milhão sobram quatrocentos e quarenta e cinco mil.",
-     "start": 29.562,
-     "end": 33.114
+     "start": 29.502,
+     "end": 33.094
     },
     {
      "text": "E o seu painel não mostra em qual jogador, em qual país e em qual jogo o resto ficou.",
-     "start": 33.494,
-     "end": 37.695
+     "start": 33.474,
+     "end": 37.645
     }
    ]
   },
   {
-   "start": 38.355,
+   "start": 38.305,
    "sentences": [
     {
      "text": "Sem enxergar isso, a casa corta o que dá lucro, continua pagando o que dá prejuízo, e repete o mesmo erro todo mês.",
-     "start": 38.355,
-     "end": 44.311
+     "start": 38.305,
+     "end": 44.261
     }
    ]
   },
   {
-   "start": 44.971,
+   "start": 44.921,
    "sentences": [
     {
      "text": "E esse erro fica mais caro a cada mês, porque a casa concorrente que já mede o lucro de cada jogador consegue pagar mais pelo mesmo tráfego e leva os seus melhores jogadores.",
-     "start": 44.971,
-     "end": 53.701
+     "start": 44.921,
+     "end": 53.771
     },
     {
      "text": "Existem CRMs de apostas por assinatura, que cobram todo mês e ficam mais caros conforme a sua base cresce.",
-     "start": 54.081,
-     "end": 59.868
+     "start": 54.151,
+     "end": 60.207
     },
     {
      "text": "E o histórico dos seus jogadores fica guardado na nuvem do fornecedor.",
-     "start": 60.248,
-     "end": 63.64
+     "start": 60.587,
+     "end": 64.03
     }
    ]
   }

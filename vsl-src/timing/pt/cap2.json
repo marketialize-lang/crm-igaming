@@ -1,5 +1,5 @@
 {
- "duration": 60.268,
+ "duration": 60.458,
  "paragraphs": [
   {
    "start": 0.3,
@@ -7,87 +7,87 @@
     {
      "text": "O CAIYUAN foi feito para resolver isso: é um CRM que junta a casa inteira num painel só, no computador e no celular, e mostra o lucro real.",
      "start": 0.3,
-     "end": 7.723
+     "end": 7.743
     },
     {
      "text": "De cada jogador, de cada país e de cada jogo, já descontando royalty, imposto, taxa, bônus e comissão.",
-     "start": 8.103,
-     "end": 14.548
+     "start": 8.123,
+     "end": 14.658
     }
    ]
   },
   {
-   "start": 15.208,
+   "start": 15.318,
    "sentences": [
     {
      "text": "Cada depósito aparece na hora.",
-     "start": 15.208,
-     "end": 16.765
+     "start": 15.318,
+     "end": 16.925
     },
     {
      "text": "Cada jogador fica numa coluna, de novo cadastro até congelado, e muda de coluna sozinho quando deposita ou some.",
-     "start": 17.145,
-     "end": 23.411
+     "start": 17.305,
+     "end": 23.491
     }
    ]
   },
   {
-   "start": 24.071,
+   "start": 24.151,
    "sentences": [
     {
      "text": "Quando um jogador esfria, a régua chama ele de volta.",
-     "start": 24.071,
-     "end": 26.745
+     "start": 24.151,
+     "end": 26.854
     },
     {
      "text": "Pelo WhatsApp da sua própria BM, por SMS, e-mail, push ou popup no site.",
-     "start": 27.125,
-     "end": 31.255
+     "start": 27.234,
+     "end": 31.365
     },
     {
      "text": "Cada um recebe no idioma dele, com o nome e o bônus dele.",
-     "start": 31.635,
-     "end": 34.808
+     "start": 31.745,
+     "end": 34.918
     }
    ]
   },
   {
-   "start": 35.468,
+   "start": 35.578,
    "sentences": [
     {
      "text": "A régua confere tudo antes de cada envio.",
-     "start": 35.468,
-     "end": 37.753
+     "start": 35.578,
+     "end": 37.853
     },
     {
      "text": "Se o jogador já depositou, ela para.",
-     "start": 38.133,
-     "end": 40.198
+     "start": 38.233,
+     "end": 40.368
     },
     {
      "text": "Você não paga mensagem para quem já voltou.",
-     "start": 40.578,
-     "end": 42.683
+     "start": 40.748,
+     "end": 42.943
     }
    ]
   },
   {
-   "start": 43.343,
+   "start": 43.603,
    "sentences": [
     {
      "text": "No tráfego, cada jogador fica ligado à fonte que trouxe ele: anúncio, blogueiro, afiliado ou orgânico.",
-     "start": 43.343,
-     "end": 48.981
+     "start": 43.603,
+     "end": 49.35
     },
     {
      "text": "E aparece o que ninguém te mostrava: às vezes o depositante mais barato é o que dá prejuízo.",
-     "start": 49.361,
-     "end": 53.97
+     "start": 49.73,
+     "end": 54.2
     },
     {
      "text": "Sinais de fraude, como o mesmo aparelho em várias contas, seguram o pagamento do CPA até você decidir.",
-     "start": 54.35,
-     "end": 59.608
+     "start": 54.58,
+     "end": 59.798
     }
    ]
   }
