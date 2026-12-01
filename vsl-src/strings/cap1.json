@@ -168,27 +168,27 @@
   "es": "mejores jugadores"
  },
  "CRMC": {
-  "pt": "Um CRM comum",
-  "en": "A typical CRM",
-  "zh": "普通 CRM",
-  "es": "Un CRM común"
+  "pt": "CRM por assinatura",
+  "en": "Subscription CRM",
+  "zh": "订阅制 CRM",
+  "es": "CRM por suscripción"
  },
  "K1": {
-  "pt": "Conta depósitos",
-  "en": "Counts deposits",
-  "zh": "统计充值",
-  "es": "Cuenta depósitos"
+  "pt": "Cobra todo mês",
+  "en": "Bills every month",
+  "zh": "每月收费",
+  "es": "Cobra cada mes"
  },
  "K2": {
-  "pt": "Dispara mensagens",
-  "en": "Sends messages",
-  "zh": "群发消息",
-  "es": "Envía mensajes"
+  "pt": "Sobe com a sua base",
+  "en": "Grows with your base",
+  "zh": "会员越多越贵",
+  "es": "Sube con tu base"
  },
  "K3": {
-  "pt": "Lucro real de cada ação",
-  "en": "Real profit of each action",
-  "zh": "每个动作的真实利润",
-  "es": "Ganancia real de cada acción"
+  "pt": "Dados com você",
+  "en": "Data stays with you",
+  "zh": "数据在你手里",
+  "es": "Datos contigo"
  }
 }
