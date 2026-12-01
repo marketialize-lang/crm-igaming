@@ -65,6 +65,7 @@ export interface AiAskResult { lang: AiLocale; answer: string; figures: { label:
 export interface AiWriteInput { goal: string; tone: "amigavel" | "profissional" | "direto" | "caloroso" | "vip"; channel: "whatsapp" | "email" | "sms" | "push" | "popup"; langs: AiLocale[]; offer?: string }
 export interface AiWriteResult { variants: Record<string, { subject?: string; text?: string; blocked: string[] }> }
 export interface AiTranslateResult { translation: string; detected: string | null; warnings: string[] }
+export interface AiActionDecisionResult { id: string; status: string; result?: { reason?: string; [key: string]: unknown } }
 
 export const aiApi = {
   status: () => req<AiStatus>("GET", "/ai/status"),
@@ -79,8 +80,8 @@ export const aiApi = {
   ask: (question: string, lang: AiLocale) => req<AiAskResult>("POST", "/ai/ask", { question, lang }),
   write: (b: AiWriteInput) => req<AiWriteResult>("POST", "/ai/write", b),
   translate: (text: string, target: AiLocale, direction: "incoming" | "outgoing") => req<AiTranslateResult>("POST", "/ai/translate", { text, target, direction }),
-  approve: (id: string) => req<{ id: string; status: string }>("POST", `/ai/actions/${id}/approve`),
-  reject: (id: string) => req<{ id: string; status: string }>("POST", `/ai/actions/${id}/reject`),
+  approve: (id: string) => req<AiActionDecisionResult>("POST", `/ai/actions/${id}/approve`),
+  reject: (id: string) => req<AiActionDecisionResult>("POST", `/ai/actions/${id}/reject`),
 };
 
 export interface SupportInfo {

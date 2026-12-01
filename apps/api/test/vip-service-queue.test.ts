@@ -47,3 +47,104 @@ test("fila VIP: prazos por nível, situação e espera, atendimento humano e iso
   const open = await api(ctx.url, cookie, `/money/vip-service-queue?brandId=${brand.id}`);
   assert.equal(open.body.items.some((x: any) => x.id === item.id), false);
 });
+
+test("oferta da fila VIP exige aprovação auditada e revalida jogo responsável", async (t) => {
+  const ctx = await setup();
+  t.after(async () => {
+    const { configureClockForTests } = await import("../src/common/clock.js");
+    configureClockForTests({ demo: false, speed: 1, originMs: Date.now() });
+    await ctx.close();
+  });
+  const brand = ctx.a.brands[0]!;
+  const externalId = uid("vip-offer");
+  await sendEvents(ctx.url, brand, { event_id: uid(), player_id: externalId, occurred_at: ago(10), type: "cadastro", phone: "+5511991234567", email: `${externalId}@mail.test`, country: "BR", marketing_consent: { whatsapp: true, email: true } });
+  const [player] = await ownerQuery(ctx.a.tenantId, `select id from players where external_id = $1`, [externalId]);
+  await ownerQuery(ctx.a.tenantId, `update players set value_tier='ouro' where id=$1`, [player.id]);
+
+  const owner = ctx.a.users.find((u) => u.role === "owner")!;
+  const cookie = await login(ctx.url, owner.email, owner.password);
+  await ownerQuery(ctx.a.tenantId, `insert into ai_settings (tenant_id, autonomy) values ($1, 'sugerir') on conflict (tenant_id) do update set autonomy='sugerir'`, [ctx.a.tenantId]);
+  const item = await api(ctx.url, cookie, "/money/vip-service-queue", {
+    method: "POST", body: JSON.stringify({ brandId: brand.id, playerId: player.id, title: "Atendimento VIP" }),
+  });
+  assert.equal(item.status, 201, JSON.stringify(item.body));
+  const proposal = await api(ctx.url, cookie, `/money/vip-service-queue/${item.body.id}/offer`, {
+    method: "POST", body: JSON.stringify({ channel: "whatsapp", text: "Olá, temos uma atualização da sua conta.", title: "Oferta VIP" }),
+  });
+  assert.equal(proposal.status, 201, JSON.stringify(proposal.body));
+  assert.equal(proposal.body.status, "sugerida");
+  assert.equal((await ownerQuery(ctx.a.tenantId, `select status from ai_actions where id=$1`, [proposal.body.id]))[0].status, "sugerida");
+
+  // Consentimento revogado depois da proposta é conferido de novo durante a aprovação.
+  await ownerQuery(ctx.a.tenantId, `update players set marketing_consent=jsonb_set(marketing_consent, '{whatsapp}', 'false'::jsonb) where id=$1`, [player.id]);
+  const consentApproval = await api(ctx.url, cookie, `/ai/actions/${proposal.body.id}/approve`, { method: "POST", body: "{}" });
+  assert.equal(consentApproval.status, 200, JSON.stringify(consentApproval.body));
+  assert.equal(consentApproval.body.status, "bloqueada");
+  assert.equal(consentApproval.body.result.reason, "opt_out");
+
+  // Mesmo em modo somente sugestão, ação VIP pode receber aprovação humana, mas RG nível 2 bloqueia o envio.
+  await ownerQuery(ctx.a.tenantId, `update players set marketing_consent=jsonb_set(marketing_consent, '{whatsapp}', 'true'::jsonb) where id=$1`, [player.id]);
+  const secondProposal = await api(ctx.url, cookie, `/money/vip-service-queue/${item.body.id}/offer`, {
+    method: "POST", body: JSON.stringify({ channel: "whatsapp", text: "Olá, temos uma atualização da sua conta.", title: "Oferta VIP" }),
+  });
+  assert.equal(secondProposal.status, 201, JSON.stringify(secondProposal.body));
+  await ownerQuery(ctx.a.tenantId, `update players set rg_level=2 where id=$1`, [player.id]);
+  const approval = await api(ctx.url, cookie, `/ai/actions/${secondProposal.body.id}/approve`, { method: "POST", body: "{}" });
+  assert.equal(approval.status, 200, JSON.stringify(approval.body));
+  assert.equal(approval.body.status, "bloqueada");
+  assert.equal(approval.body.result.reason, "jogo_responsavel");
+  assert.equal((await ownerQuery(ctx.a.tenantId, `select status, result->>'reason' as reason from ai_actions where id=$1`, [secondProposal.body.id]))[0].reason, "jogo_responsavel");
+
+  await ownerQuery(ctx.a.tenantId, `update players set rg_level=0, rg_hold_until=null where id=$1`, [player.id]);
+  const thirdProposal = await api(ctx.url, cookie, `/money/vip-service-queue/${item.body.id}/offer`, {
+    method: "POST", body: JSON.stringify({ channel: "whatsapp", text: "Olá, temos uma atualização da sua conta.", title: "Oferta VIP" }),
+  });
+  assert.equal(thirdProposal.status, 201, JSON.stringify(thirdProposal.body));
+  await ownerQuery(ctx.a.tenantId, `update players set rg_hold_until=now() + interval '1 hour' where id=$1`, [player.id]);
+  const holdApproval = await api(ctx.url, cookie, `/ai/actions/${thirdProposal.body.id}/approve`, { method: "POST", body: "{}" });
+  assert.equal(holdApproval.status, 200, JSON.stringify(holdApproval.body));
+  assert.equal(holdApproval.body.status, "bloqueada");
+  assert.equal(holdApproval.body.result.reason, "jogo_responsavel");
+
+  // WhatsApp também revalida RG no despacho assíncrono, após uma aprovação válida.
+  const { configureClockForTests } = await import("../src/common/clock.js");
+  const noon = new Date(Date.UTC(new Date().getUTCFullYear(), new Date().getUTCMonth(), new Date().getUTCDate(), 15, 0, 0));
+  configureClockForTests({ demo: true, speed: 0, originMs: noon.getTime() });
+  await ownerQuery(ctx.a.tenantId, `update players set rg_level=0, rg_hold_until=null where id=$1`, [player.id]);
+  const waProposal = await api(ctx.url, cookie, `/money/vip-service-queue/${item.body.id}/offer`, {
+    method: "POST", body: JSON.stringify({ channel: "whatsapp", text: "Olá, temos uma atualização da sua conta.", title: "Oferta VIP" }),
+  });
+  assert.equal(waProposal.status, 201, JSON.stringify(waProposal.body));
+  const waApproval = await api(ctx.url, cookie, `/ai/actions/${waProposal.body.id}/approve`, { method: "POST", body: "{}" });
+  assert.equal(waApproval.status, 200, JSON.stringify(waApproval.body));
+  assert.equal(waApproval.body.status, "executada");
+  await ownerQuery(ctx.a.tenantId, `update players set rg_level=2 where id=$1`, [player.id]);
+  const { OutboundService } = await import("../src/automation/outbound.service.js");
+  const waDispatch = await ctx.app.get(OutboundService).dispatchDue(ctx.a.tenantId, noon);
+  assert.equal(waDispatch.suppressed, 1);
+  const [waMessage] = await ownerQuery(ctx.a.tenantId, `select status, suppression_reason from outbound_messages where source_id=$1 order by created_at desc limit 1`, [item.body.id]);
+  assert.deepEqual([waMessage.status, waMessage.suppression_reason], ["suprimida", "trava_de_risco"]);
+
+  // O RG volta a ser conferido no despacho assíncrono, após a aprovação.
+  const emailConfig = await api(ctx.url, cookie, `/brands/${brand.id}/channels/email`, {
+    method: "PUT", body: JSON.stringify({ enabled: true, mode: "brand", host: "smtp.casa.example", port: 587, user: "u", password: "test-secret", fromEmail: "contato@casa.example" }),
+  });
+  assert.equal(emailConfig.status, 200, JSON.stringify(emailConfig.body));
+  await ownerQuery(ctx.a.tenantId, `update players set rg_level=0, rg_hold_until=null where id=$1`, [player.id]);
+  const emailProposal = await api(ctx.url, cookie, `/money/vip-service-queue/${item.body.id}/offer`, {
+    method: "POST", body: JSON.stringify({ channel: "email", text: "Olá, temos uma atualização da sua conta.", title: "Oferta VIP" }),
+  });
+  assert.equal(emailProposal.status, 201, JSON.stringify(emailProposal.body));
+  const emailApproval = await api(ctx.url, cookie, `/ai/actions/${emailProposal.body.id}/approve`, { method: "POST", body: "{}" });
+  assert.equal(emailApproval.status, 200, JSON.stringify(emailApproval.body));
+  assert.equal(emailApproval.body.status, "executada");
+  const { ChannelsService } = await import("../src/channels/channels.service.js");
+  await ownerQuery(ctx.a.tenantId, `update channel_messages set scheduled_for=$2 where source_id=$1`, [item.body.id, noon]);
+  await ownerQuery(ctx.a.tenantId, `update players set rg_level=2 where id=$1`, [player.id]);
+  const dispatch = await ctx.app.get(ChannelsService).dispatchDue(ctx.a.tenantId, noon);
+  assert.equal(dispatch.suppressed, 1);
+  const [message] = await ownerQuery(ctx.a.tenantId, `select status, suppression_reason from channel_messages where source_id=$1`, [item.body.id]);
+  assert.deepEqual([message.status, message.suppression_reason], ["suprimida", "trava_de_risco"]);
+  assert.equal((await ownerQuery(ctx.a.tenantId, `select count(*)::int as n from outbound_messages where player_id=$1 and status in ('na_fila','despachada','enviada','entregue','lida')`, [player.id]))[0].n, 0);
+  configureClockForTests({ demo: false, speed: 1, originMs: Date.now() });
+});

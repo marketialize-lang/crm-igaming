@@ -435,6 +435,9 @@ export class ChannelsService {
     if (p.self_excluded) return "autoexcluido";
     if (isMinor(p, now)) return "menor_de_idade";
     if (riskLocked(p, now) && !o.informational) return "trava_de_risco";
+    // Mensagem manual vinculada a um item VIP segue a trava de RG nível 2 também na fila e no despacho.
+    if (!o.informational && o.sourceType === "manual" && o.sourceId && Number(p.rg_level) >= 2
+      && await one(tx, sql`select 1 from vip_service_work where id = ${o.sourceId} and player_id = ${p.id}`)) return "trava_de_risco";
     if (o.sourceType === "journey" && Number(p.rg_level) >= 2 && (!o.informational || o.bonusId)) return "trava_de_risco";
     if (o.sourceType === "journey" && p.bonus_hunter && o.bonusId) return "cacador_bonus";
     if (o.sourceType === "journey" && p.ignores_automation_at && !o.informational) return "vip_contato_humano";
@@ -641,7 +644,7 @@ export class ChannelsService {
 
   /** Reconfere as supressoes no momento do envio (a pessoa pode ter saido, se autoexcluido ou mudado de ideia enquanto esperava). */
   private async recheck(tx: Tx, p: Row, m: Row, settings: BrandSettingsExt, now: Date): Promise<SuppressionReason | null> {
-    const g = await this.globalSuppression(tx, p, { tenantId: m.tenant_id, settings, sourceType: m.source_type, informational: !m.is_offer, bonusId: m.bonus_id, excludeChannelMessageId: m.id }, now);
+    const g = await this.globalSuppression(tx, p, { tenantId: m.tenant_id, settings, sourceType: m.source_type, sourceId: m.source_id, informational: !m.is_offer, bonusId: m.bonus_id, excludeChannelMessageId: m.id }, now);
     if (g) return g;
     const cfg = await this.loadCfg(tx, m.brand_id);
     // Web Push sem inscricao valida e tratado no envio (com fallback); aqui so o que depende de consentimento/configuracao.
