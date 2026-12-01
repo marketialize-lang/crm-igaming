@@ -4346,6 +4346,12 @@
       "in_progress": "En curso",
       "resolved": "Resuelto",
       "dismissed": "Descartado"
+    },
+    "payment": {
+      "deposit": "Depósito pendiente",
+      "withdrawal": "Retiro pendiente",
+      "chargeback": "Contracargo",
+      "unknown": "Pago pendiente"
     }
   }
 }

@@ -3,7 +3,7 @@ import { qs, req } from "./http";
 export type VipServiceItem = {
   id: string; brandId: string; brandName: string; playerId: string; playerName: string | null; valueTier: string | null;
   earlyWhale: boolean; selfExcluded: boolean; rgLevel: number; kind: "service" | "payment"; transactionId: string | null;
-  title: string; status: "open" | "in_progress" | "resolved" | "dismissed"; owner: string | null; resolution: string | null;
+  title: string; paymentKind: "deposit" | "withdrawal" | "chargeback" | null; status: "open" | "in_progress" | "resolved" | "dismissed"; owner: string | null; resolution: string | null;
   createdAt: string; updatedAt: string; dueAt: string; slaHours: number; accountSituation: string;
   whatsappConsent: boolean; emailConsent: boolean; offerBlockedByResponsibleGaming: boolean;
 };

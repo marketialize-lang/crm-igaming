@@ -43,7 +43,7 @@ export default function VipServiceQueuePage() {
       const dueSoon = !overdue && new Date(item.dueAt).getTime() - Date.now() <= 15 * 60_000;
       return <article key={item.id} className="card flex flex-col gap-3 p-4 md:flex-row md:items-center md:justify-between">
         <div className="min-w-0 space-y-1"><div className="flex flex-wrap items-center gap-2"><strong>{item.playerName || t("playerUnknown")}</strong><Pill tone={overdue ? "red" : dueSoon ? "yellow" : "blue"}>{overdue ? t("overdue") : dueSoon ? t("dueSoon") : t(`status.${item.status}`)}</Pill><Pill tone="blue">{item.valueTier || (item.earlyWhale ? t("earlyWhale") : "VIP")}</Pill><span className="text-xs text-muted">{item.brandName}</span></div>
-          <div className="text-sm">{item.title} · {t(`situation.${item.accountSituation}`)}</div>
+          <div className="text-sm">{item.kind === "payment" ? t(`payment.${item.paymentKind ?? "unknown"}`) : item.title} · {t(`situation.${item.accountSituation}`)}</div>
           <div className="text-xs text-muted">{t("waitingSince")}: {date(item.createdAt)} · {t("due")}: {date(item.dueAt)} · {item.owner ? `${t("owner")}: ${item.owner}` : t("unassigned")}</div>
           {item.selfExcluded || item.rgLevel >= 2 ? <div className="text-xs font-medium text-yellow-200">{t("rgNote")}</div> : null}
           {item.resolution && <div className="text-xs text-muted">{t("resolution")}: {item.resolution}</div>}

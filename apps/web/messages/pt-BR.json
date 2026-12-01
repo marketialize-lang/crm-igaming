@@ -4346,6 +4346,12 @@
       "in_progress": "Em andamento",
       "resolved": "Resolvido",
       "dismissed": "Descartado"
+    },
+    "payment": {
+      "deposit": "Depósito pendente",
+      "withdrawal": "Saque pendente",
+      "chargeback": "Chargeback",
+      "unknown": "Pagamento pendente"
     }
   }
 }

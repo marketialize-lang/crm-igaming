@@ -4346,6 +4346,12 @@
       "in_progress": "处理中",
       "resolved": "已解决",
       "dismissed": "已忽略"
+    },
+    "payment": {
+      "deposit": "待处理存款",
+      "withdrawal": "待处理提款",
+      "chargeback": "拒付",
+      "unknown": "待处理支付"
     }
   }
 }

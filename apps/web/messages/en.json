@@ -4346,6 +4346,12 @@
       "in_progress": "In progress",
       "resolved": "Resolved",
       "dismissed": "Dismissed"
+    },
+    "payment": {
+      "deposit": "Pending deposit",
+      "withdrawal": "Pending withdrawal",
+      "chargeback": "Chargeback",
+      "unknown": "Pending payment"
     }
   }
 }

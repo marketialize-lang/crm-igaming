@@ -47,7 +47,7 @@ export class VipServiceQueueService {
       const result = await rows(tx, sql`
         select w.id, w.brand_id as "brandId", b.name as "brandName", w.player_id as "playerId", p.name as "playerName",
           p.value_tier as "valueTier", (p.early_whale_at is not null) as "earlyWhale", coalesce(p.self_excluded, false) as "selfExcluded",
-          coalesce(p.rg_level, 0)::int as "rgLevel", w.kind, w.transaction_id as "transactionId", w.title,
+          coalesce(p.rg_level, 0)::int as "rgLevel", w.kind, w.transaction_id as "transactionId", w.title, t.kind as "paymentKind",
           w.status, w.owner, w.resolution, w.created_at as "createdAt", w.updated_at as "updatedAt",
           coalesce(s.hours, 1) as "slaHours", w.created_at + make_interval(hours => coalesce(s.hours, 1)) as "dueAt",
           case when p.self_excluded then 'self_excluded' when coalesce(p.rg_level, 0) >= 2 then 'responsible_gaming' when w.kind = 'payment' then 'payment_pending' else 'service_request' end as "accountSituation",
@@ -56,6 +56,7 @@ export class VipServiceQueueService {
           (p.self_excluded or coalesce(p.rg_level,0) >= 2 or coalesce(p.rg_hold_until > now(), false)) as "offerBlockedByResponsibleGaming",
           case when p.self_excluded then 0 when coalesce(p.rg_level,0) >= 2 then 1 when w.kind = 'payment' then 2 else 3 end as priority
         from vip_service_work w join players p on p.id = w.player_id join brands b on b.id = w.brand_id
+        left join transactions t on w.kind = 'payment' and (t.kind || ':' || t.transaction_id) = w.transaction_id and t.player_id = w.player_id and t.brand_id = w.brand_id
         left join vip_service_sla s on s.tenant_id = w.tenant_id and s.brand_id = w.brand_id and s.value_tier = case when p.value_tier = 'diamante' then 'diamante' else 'ouro' end
         where true ${filter} ${statusFilter}
           and (p.value_tier in ('ouro','diamante') or p.early_whale_at is not null)
