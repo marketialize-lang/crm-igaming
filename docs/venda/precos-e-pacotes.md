@@ -6,6 +6,8 @@ Licença única de **US$ 2.997**, com pagamento por **Pix ou USDT**. A licença 
 
 O comprador recebe o código e seu técnico de TI instala no servidor do cliente. O vendedor não faz a instalação. Há um teste de 2 dias com dados de exemplo antes da compra. Não há garantia de devolução.
 
+**Incluído:** código-fonte completo; instalação pelo técnico de TI do cliente, com guia e tutoriais em vídeo; todas as funções; 8 agentes de IA + supervisor; 100 milhões de tokens de bônus; 12 meses de atualizações; tutoriais em PT/EN/中文/ES; suporte direto no WhatsApp e no Telegram; teste de 2 dias antes da compra.
+
 ## Suporte incluído
 
 O suporte cobre dúvidas de uso, erros do sistema, ajuda por mensagem ao técnico do cliente durante a instalação e atualizações. Consulte [`SUPORTE-VITALICIO.md`](SUPORTE-VITALICIO.md) para limites, canais e configuração do prazo da primeira resposta em dias úteis.

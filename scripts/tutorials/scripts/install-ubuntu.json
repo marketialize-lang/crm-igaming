@@ -1,0 +1,182 @@
+{
+  "id": "install-ubuntu",
+  "scenes": [
+    {
+      "kind": "title",
+      "narration": {
+        "pt-BR": "Instalar no Ubuntu 22.04/24.04. Prepare uma VPS Ubuntu, instale Docker e conclua a instalação guiada.",
+        "en": "Install on Ubuntu 22.04/24.04. Prepare an Ubuntu VPS, install Docker and finish the guided setup.",
+        "zh-CN": "在 Ubuntu 22.04/24.04 上安装. 准备 Ubuntu VPS，安装 Docker 并完成引导安装。",
+        "es": "Instalar en Ubuntu 22.04/24.04. Prepare una VPS Ubuntu, instale Docker y complete la instalación guiada."
+      }
+    },
+    {
+      "kind": "code",
+      "caption": {
+        "pt-BR": "Antes de começar",
+        "en": "Before you begin",
+        "zh-CN": "开始之前",
+        "es": "Antes de empezar"
+      },
+      "code": {
+        "pt-BR": [
+          "Ubuntu Server 22.04 ou 24.04",
+          "2 vCPU · 4 GB RAM · 40 GB livres",
+          "SSH + pacote de código fornecido ao cliente"
+        ],
+        "en": [
+          "Ubuntu Server 22.04 or 24.04",
+          "2 vCPU · 4 GB RAM · 40 GB free",
+          "SSH + source package supplied to the customer"
+        ],
+        "zh-CN": [
+          "Ubuntu Server 22.04 或 24.04",
+          "2 vCPU · 4 GB 内存 · 40 GB 可用空间",
+          "SSH + 客户收到的源代码包"
+        ],
+        "es": [
+          "Ubuntu Server 22.04 o 24.04",
+          "2 vCPU · 4 GB RAM · 40 GB libres",
+          "SSH + paquete fuente entregado al cliente"
+        ]
+      },
+      "narration": {
+        "pt-BR": "Confirme CPU, memória, disco e acesso ao pacote antes de alterar o servidor.",
+        "en": "Check CPU, memory, disk and source access before changing the server.",
+        "zh-CN": "修改服务器前，先确认 CPU、内存、磁盘和源代码包访问权限。",
+        "es": "Antes de cambiar el servidor, confirme CPU, memoria, disco y acceso al código."
+      }
+    },
+    {
+      "kind": "code",
+      "caption": {
+        "pt-BR": "Docker e preparação",
+        "en": "Docker and preparation",
+        "zh-CN": "Docker 与准备",
+        "es": "Docker y preparación"
+      },
+      "code": {
+        "pt-BR": [
+          "sudo apt-get update",
+          "sudo apt-get install -y ca-certificates curl git openssl",
+          "curl -fsSL https://get.docker.com | sudo sh",
+          "sudo usermod -aG docker $USER",
+          "# encerre e abra o SSH novamente"
+        ],
+        "en": [
+          "sudo apt-get update",
+          "sudo apt-get install -y ca-certificates curl git openssl",
+          "curl -fsSL https://get.docker.com | sudo sh",
+          "sudo usermod -aG docker $USER",
+          "# sign out and reconnect over SSH"
+        ],
+        "zh-CN": [
+          "sudo apt-get update",
+          "sudo apt-get install -y ca-certificates curl git openssl",
+          "curl -fsSL https://get.docker.com | sudo sh",
+          "sudo usermod -aG docker $USER",
+          "# 退出 SSH 并重新登录"
+        ],
+        "es": [
+          "sudo apt-get update",
+          "sudo apt-get install -y ca-certificates curl git openssl",
+          "curl -fsSL https://get.docker.com | sudo sh",
+          "sudo usermod -aG docker $USER",
+          "# cierre SSH y vuelva a conectarse"
+        ]
+      },
+      "narration": {
+        "pt-BR": "Use a conta técnica com sudo. Não cole token do Tunnel em gravações públicas.",
+        "en": "Use a technician account with sudo. Never show a Tunnel token in a public recording.",
+        "zh-CN": "使用具有 sudo 权限的技术账号。不要在公开录屏中展示 Tunnel token。",
+        "es": "Use una cuenta técnica con sudo. No muestre el token del Tunnel en grabaciones públicas."
+      }
+    },
+    {
+      "kind": "code",
+      "caption": {
+        "pt-BR": "Instalador guiado",
+        "en": "Guided installer",
+        "zh-CN": "引导安装程序",
+        "es": "Instalador guiado"
+      },
+      "code": {
+        "pt-BR": [
+          "# extraia o pacote e entre na pasta crm",
+          "cd crm",
+          "./infra/install.sh --lang pt-BR --admin-email admin@empresa.com",
+          "# escolha Tunnel, HTTPS ou local para teste",
+          "./scripts/doctor.sh"
+        ],
+        "en": [
+          "# extract the package and enter the crm folder",
+          "cd crm",
+          "./infra/install.sh --lang en --admin-email admin@example.com",
+          "# choose Tunnel, HTTPS or local for testing",
+          "./scripts/doctor.sh"
+        ],
+        "zh-CN": [
+          "# 解压源代码包并进入 crm 目录",
+          "cd crm",
+          "./infra/install.sh --lang zh-CN --admin-email admin@example.com",
+          "# 选择 Tunnel、HTTPS 或仅供测试的本地模式",
+          "./scripts/doctor.sh"
+        ],
+        "es": [
+          "# extraiga el paquete y entre en la carpeta crm",
+          "cd crm",
+          "./infra/install.sh --lang es --admin-email admin@example.com",
+          "# elija Tunnel, HTTPS o local para pruebas",
+          "./scripts/doctor.sh"
+        ]
+      },
+      "narration": {
+        "pt-BR": "O terminal mostra pré-checagens, pergunta domínio/modo e inicia os contêineres. Guarde a senha inicial fora do vídeo e troque-a no primeiro acesso.",
+        "en": "The terminal shows preflight checks, asks for domain/access mode and starts containers. Keep the initial password out of the video and change it at first login.",
+        "zh-CN": "终端会显示预检结果，询问域名/访问方式并启动容器。不要在视频中显示初始密码，首次登录后立即修改。",
+        "es": "El terminal muestra las verificaciones, pregunta por dominio/modo de acceso y arranca los contenedores. Oculte la contraseña inicial y cámbiela al entrar."
+      }
+    },
+    {
+      "kind": "code",
+      "caption": {
+        "pt-BR": "Se algo falhar",
+        "en": "If something fails",
+        "zh-CN": "遇到错误时",
+        "es": "Si algo falla"
+      },
+      "code": {
+        "pt-BR": [
+          "Docker indisponível → sudo systemctl enable --now docker",
+          "Compose v2 ausente → instale o plugin Docker Compose",
+          "Porta 80/443 ocupada → escolha Tunnel ou libere a porta",
+          "./scripts/doctor.sh"
+        ],
+        "en": [
+          "Docker unavailable → sudo systemctl enable --now docker",
+          "Compose v2 missing → install the Docker Compose plugin",
+          "Port 80/443 busy → choose Tunnel or free the port",
+          "./scripts/doctor.sh"
+        ],
+        "zh-CN": [
+          "Docker 不可用 → sudo systemctl enable --now docker",
+          "缺少 Compose v2 → 安装 Docker Compose 插件",
+          "80/443 端口占用 → 选择 Tunnel 或释放端口",
+          "./scripts/doctor.sh"
+        ],
+        "es": [
+          "Docker no disponible → sudo systemctl enable --now docker",
+          "Falta Compose v2 → instale el plugin Docker Compose",
+          "Puerto 80/443 ocupado → elija Tunnel o libere el puerto",
+          "./scripts/doctor.sh"
+        ]
+      },
+      "narration": {
+        "pt-BR": "Rode o doctor e envie o relatório sem segredos ao suporte.",
+        "en": "Run doctor and send its secret-free report to support.",
+        "zh-CN": "运行 doctor，并将不含密钥的报告发给支持人员。",
+        "es": "Ejecute doctor y envíe a soporte el informe sin secretos."
+      }
+    }
+  ]
+}
