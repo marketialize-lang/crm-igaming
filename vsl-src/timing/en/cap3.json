@@ -1,173 +1,173 @@
 {
- "duration": 134.2,
+ "duration": 134.46,
  "paragraphs": [
   {
    "start": 0.3,
    "sentences": [
     {
-     "text": "Now comes the part those other systems don't do.",
+     "text": "Now comes the part that separates guesswork from profit.",
      "start": 0.3,
-     "end": 3.34
+     "end": 3.6
     },
     {
      "text": "Each journey randomly sets aside a group of players who get nothing.",
-     "start": 3.72,
-     "end": 7.77
+     "start": 3.98,
+     "end": 8.03
     },
     {
      "text": "CAIYUAN compares the two groups and shows how much extra real profit the journey brought.",
-     "start": 8.15,
-     "end": 13.89
+     "start": 8.41,
+     "end": 14.15
     }
    ]
   },
   {
-   "start": 14.55,
+   "start": 14.81,
    "sentences": [
     {
      "text": "If it made money, you see the amount.",
-     "start": 14.55,
-     "end": 16.77
+     "start": 14.81,
+     "end": 17.03
     },
     {
      "text": "If it lost money, with statistical confidence, the journey pauses on its own.",
-     "start": 17.15,
-     "end": 22.31
+     "start": 17.41,
+     "end": 22.57
     },
     {
      "text": "And between two offers, the one that earns more starts getting more players.",
-     "start": 22.69,
-     "end": 27.3
+     "start": 22.95,
+     "end": 27.56
     }
    ]
   },
   {
-   "start": 27.96,
+   "start": 28.22,
    "sentences": [
     {
      "text": "On top of that run the profit engines.",
-     "start": 27.96,
-     "end": 30.4
+     "start": 28.22,
+     "end": 30.66
     },
     {
      "text": "The wasted bonus detector finds the groups where the bonus changes nothing, and cuts it there.",
-     "start": 30.78,
-     "end": 36.6
+     "start": 31.04,
+     "end": 36.86
     }
    ]
   },
   {
-   "start": 37.26,
+   "start": 37.52,
    "sentences": [
     {
      "text": "When free spins cost less than a cash bonus, it sends the order for your platform to grant them.",
-     "start": 37.26,
-     "end": 43.32
+     "start": 37.52,
+     "end": 43.58
     }
    ]
   },
   {
-   "start": 43.98,
+   "start": 44.24,
    "sentences": [
     {
      "text": "The withdrawal radar forecasts withdrawals for each payment channel and warns you before the balance runs out.",
-     "start": 43.98,
-     "end": 50.86
+     "start": 44.24,
+     "end": 51.12
     },
     {
      "text": "It only warns, no withdrawal is ever held.",
-     "start": 51.24,
-     "end": 54.41
+     "start": 51.5,
+     "end": 54.67
     }
    ]
   },
   {
-   "start": 55.07,
+   "start": 55.33,
    "sentences": [
     {
      "text": "Profit by game shows that the game with the highest revenue isn't always the one that leaves the most money.",
-     "start": 55.07,
-     "end": 61.56
+     "start": 55.33,
+     "end": 61.82
     },
     {
      "text": "And with CAIYUAN's original games, with no royalty, the recommendation prefers them in a tie, never with a lower RTP.",
-     "start": 61.94,
-     "end": 70.32
+     "start": 62.2,
+     "end": 70.58
     }
    ]
   },
   {
-   "start": 70.98,
+   "start": 71.24,
    "sentences": [
     {
      "text": "All of this becomes a money queue, with actions ranked by value and how much each one should bring.",
-     "start": 70.98,
-     "end": 77.2
+     "start": 71.24,
+     "end": 77.46
     },
     {
      "text": "You approve with one click.",
-     "start": 77.58,
-     "end": 79.17
+     "start": 77.84,
+     "end": 79.43
     }
    ]
   },
   {
-   "start": 79.83,
+   "start": 80.09,
    "sentences": [
     {
      "text": "Or from your phone.",
-     "start": 79.83,
-     "end": 80.93
+     "start": 80.09,
+     "end": 81.19
     },
     {
      "text": "Every day the report arrives on your Telegram or WhatsApp, in Portuguese, English or Chinese.",
-     "start": 81.31,
-     "end": 87.68
+     "start": 81.57,
+     "end": 87.94
     },
     {
      "text": "You reply with a code and it's approved.",
-     "start": 88.06,
-     "end": 90.41
+     "start": 88.32,
+     "end": 90.67
     }
    ]
   },
   {
-   "start": 91.07,
+   "start": 91.33,
    "sentences": [
     {
      "text": "And your whole operation lives in the same place.",
-     "start": 91.07,
-     "end": 94.25
+     "start": 91.33,
+     "end": 94.51
     },
     {
      "text": "Each employee clocks in on the dashboard, and their hours, salary and commission are calculated for you.",
-     "start": 94.63,
-     "end": 101.39
+     "start": 94.89,
+     "end": 101.65
     },
     {
      "text": "Finance closes the month with bills to pay, cash flow and the result of each house.",
-     "start": 101.77,
-     "end": 107.56
+     "start": 102.03,
+     "end": 107.82
     }
    ]
   },
   {
-   "start": 108.22,
+   "start": 108.48,
    "sentences": [
     {
      "text": "And you also get eight artificial intelligence agents working for your house.",
-     "start": 108.22,
-     "end": 112.94
+     "start": 108.48,
+     "end": 113.2
     },
     {
      "text": "One answers support, another helps your agents, another writes and translates campaigns, another creates the bonus images, and another watches deposits, withdrawals and queues.",
-     "start": 113.32,
-     "end": 125.94
+     "start": 113.58,
+     "end": 126.2
     },
     {
      "text": "You create as many agents as you want, each with a spending limit, and nothing reaches a player without your approval.",
-     "start": 126.32,
-     "end": 133.54
+     "start": 126.58,
+     "end": 133.8
     }
    ]
   }

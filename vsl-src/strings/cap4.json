@@ -90,10 +90,10 @@
   "es": "contrato de eventos + ejemplos listos"
  },
  "HS1": {
-  "pt": "Casa Brasil",
-  "en": "Brazil house",
-  "zh": "巴西站",
-  "es": "Casa Brasil"
+  "pt": "Casa Colômbia",
+  "en": "Colombia house",
+  "zh": "哥伦比亚站",
+  "es": "Casa Colombia"
  },
  "HS2": {
   "pt": "Casa Filipinas",
@@ -186,10 +186,10 @@
   "es": "Habla conmigo"
  },
  "L4": {
-  "pt": "Quanto a sua casa <span class=\"hl\"><i></i>deixa na mesa</span>?",
-  "en": "How much is your house <span class=\"hl\"><i></i>leaving on the table</span>?",
-  "zh": "你的平台<span class=\"hl\"><i></i>白白漏掉</span>了多少?",
-  "es": "¿Cuánto deja tu casa <span class=\"hl\"><i></i>sobre la mesa</span>?"
+  "pt": "Descubra quanto a sua casa <span class=\"hl\"><i></i>deixa na mesa</span>.",
+  "en": "Find out how much your house is <span class=\"hl\"><i></i>leaving on the table</span>.",
+  "zh": "看看你的平台<span class=\"hl\"><i></i>白白漏掉</span>了多少。",
+  "es": "Descubre cuánto deja tu casa <span class=\"hl\"><i></i>sobre la mesa</span>."
  },
  "TOKC": {
   "pt": "Bônus na compra",

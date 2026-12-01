@@ -1,5 +1,5 @@
 {
- "duration": 74.411,
+ "duration": 78.626,
  "paragraphs": [
   {
    "start": 0.3,
@@ -10,89 +10,89 @@
      "end": 1.966
     },
     {
-     "text": "Recibes el código fuente con licencia vitalicia, sin mensualidad, y lo instalas en tu servidor.",
+     "text": "Recibes el código fuente con licencia vitalicia, en un pago único desde siete mil novecientos dólares, y lo instalas en tu servidor.",
      "start": 2.346,
-     "end": 8.971
+     "end": 11.525
     },
     {
      "text": "Los datos de tus jugadores se quedan contigo y no pasan por el servidor de nadie.",
-     "start": 9.351,
-     "end": 14.4
+     "start": 11.905,
+     "end": 17.024
     }
    ]
   },
   {
-   "start": 15.06,
+   "start": 17.684,
    "sentences": [
     {
-     "text": "La instalación toma unos treinta minutos en un servidor sencillo.",
-     "start": 15.06,
-     "end": 19.367
+     "text": "Yo hago la instalación contigo, en unos treinta minutos, en un servidor sencillo.",
+     "start": 17.684,
+     "end": 23.361
     },
     {
      "text": "La plataforma de la casa envía los eventos usando el contrato y los ejemplos que ya vienen listos.",
-     "start": 19.747,
-     "end": 25.598
+     "start": 23.741,
+     "end": 29.581
     },
     {
      "text": "Varias casas caben en un solo panel, cada una aislada, con su moneda, zona horaria e idioma.",
-     "start": 25.978,
-     "end": 32.097
+     "start": 29.961,
+     "end": 36.087
     }
    ]
   },
   {
-   "start": 32.757,
+   "start": 36.747,
    "sentences": [
     {
      "text": "El panel funciona en portugués, inglés, chino y español.",
-     "start": 32.757,
-     "end": 36.618
+     "start": 36.747,
+     "end": 40.798
     },
     {
      "text": "Cada función tiene video tutorial en los cuatro idiomas.",
-     "start": 36.998,
-     "end": 40.939
+     "start": 41.178,
+     "end": 45.158
     },
     {
      "text": "Y el soporte es conmigo, directo, por WhatsApp y Telegram.",
-     "start": 41.319,
-     "end": 44.931
+     "start": 45.538,
+     "end": 49.09
     }
    ]
   },
   {
-   "start": 45.591,
+   "start": 49.75,
    "sentences": [
     {
      "text": "Para empezar, lo pruebas durante dos días.",
-     "start": 45.591,
-     "end": 48.604
+     "start": 49.75,
+     "end": 52.754
     },
     {
      "text": "Con treinta días de datos de tu casa, te entrego un diagnóstico de dónde se está escapando el dinero.",
-     "start": 48.984,
-     "end": 55.358
+     "start": 53.134,
+     "end": 59.252
     },
     {
      "text": "Y con la compra recibes cien millones de tokens de bono, para que los agentes trabajen desde el primer día.",
-     "start": 55.738,
-     "end": 62.681
+     "start": 59.632,
+     "end": 66.749
     }
    ]
   },
   {
-   "start": 63.341,
+   "start": 67.409,
    "sentences": [
     {
      "text": "Cada mes sin ver esto es dinero que no vuelve.",
-     "start": 63.341,
-     "end": 66.057
+     "start": 67.409,
+     "end": 70.123
     },
     {
      "text": "Haz clic en el botón debajo del video, habla conmigo, y vamos a descubrir cuánto deja tu casa sobre la mesa.",
-     "start": 66.437,
-     "end": 73.751
+     "start": 70.503,
+     "end": 77.966
     }
    ]
   }

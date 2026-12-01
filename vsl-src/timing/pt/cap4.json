@@ -1,5 +1,5 @@
 {
- "duration": 67.133,
+ "duration": 62.125,
  "paragraphs": [
   {
    "start": 0.3,
@@ -7,92 +7,92 @@
     {
      "text": "E o CAIYUAN é seu.",
      "start": 0.3,
-     "end": 1.587
+     "end": 1.537
     },
     {
-     "text": "Você recebe o código-fonte com licença vitalícia, sem mensalidade, e instala no seu servidor.",
-     "start": 1.967,
-     "end": 7.973
+     "text": "Você recebe o código-fonte com licença vitalícia, num pagamento único a partir de sete mil e novecentos dólares, e instala no seu servidor.",
+     "start": 1.917,
+     "end": 9.171
     },
     {
      "text": "Os dados dos seus jogadores ficam com você e não passam pelo servidor de ninguém.",
-     "start": 8.353,
-     "end": 12.763
+     "start": 9.551,
+     "end": 13.701
     }
    ]
   },
   {
-   "start": 13.423,
+   "start": 14.361,
    "sentences": [
     {
-     "text": "A instalação leva cerca de trinta minutos num servidor simples.",
-     "start": 13.423,
-     "end": 17.175
+     "text": "Eu faço a instalação com você, em cerca de trinta minutos, num servidor simples.",
+     "start": 14.361,
+     "end": 18.492
     },
     {
      "text": "A plataforma da casa envia os eventos usando o contrato e os exemplos que já vêm prontos.",
-     "start": 17.555,
-     "end": 22.783
+     "start": 18.872,
+     "end": 23.561
     },
     {
      "text": "Várias casas cabem num painel só, cada uma isolada, com moeda, fuso e idioma próprios.",
-     "start": 23.163,
-     "end": 29.209
+     "start": 23.941,
+     "end": 28.92
     }
    ]
   },
   {
-   "start": 29.869,
+   "start": 29.58,
    "sentences": [
     {
      "text": "O painel funciona em português, inglês, chinês e espanhol.",
-     "start": 29.869,
-     "end": 33.691
+     "start": 29.58,
+     "end": 32.573
     },
     {
      "text": "Cada função tem vídeo tutorial nos quatro idiomas.",
-     "start": 34.071,
-     "end": 36.834
+     "start": 32.953,
+     "end": 35.677
     },
     {
      "text": "E o suporte é comigo, direto, no WhatsApp e no Telegram.",
-     "start": 37.214,
-     "end": 40.806
+     "start": 36.057,
+     "end": 39.21
     }
    ]
   },
   {
-   "start": 41.466,
+   "start": 39.87,
    "sentences": [
     {
      "text": "Para começar, você testa por dois dias.",
-     "start": 41.466,
-     "end": 44.01
+     "start": 39.87,
+     "end": 42.015
     },
     {
      "text": "Com trinta dias de dados da sua casa, eu te entrego um diagnóstico de onde o dinheiro está escapando.",
-     "start": 44.39,
-     "end": 50.257
+     "start": 42.395,
+     "end": 47.274
     },
     {
      "text": "E na compra você ganha cem milhões de tokens de bônus, para os agentes trabalharem desde o primeiro dia.",
-     "start": 50.637,
-     "end": 56.663
+     "start": 47.654,
+     "end": 52.603
     }
    ]
   },
   {
-   "start": 57.323,
+   "start": 53.263,
    "sentences": [
     {
      "text": "Cada mês sem enxergar isso é dinheiro que não volta.",
-     "start": 57.323,
-     "end": 59.858
+     "start": 53.263,
+     "end": 55.458
     },
     {
      "text": "Clica no botão abaixo do vídeo, fala comigo, e vamos descobrir quanto a sua casa está deixando na mesa.",
-     "start": 60.238,
-     "end": 66.473
+     "start": 55.838,
+     "end": 61.465
     }
    ]
   }

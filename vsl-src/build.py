@@ -10,7 +10,7 @@ AUDIO = None
 if '--audio' in args:
     i = args.index('--audio'); AUDIO = Path(args[i + 1]); del args[i:i + 2]
 CAPS = args or ['cap1', 'cap2', 'cap3', 'cap4']
-LANGS = {'pt': ('pt-BR', 'pt-BR', 'R$ '), 'en': ('en', 'en-US', '$'), 'zh': ('zh-CN', 'zh-CN', '$'), 'es': ('es', 'es-ES', 'US$ ')}
+LANGS = {'pt': ('pt-BR', 'pt-BR', 'US$ '), 'en': ('en', 'en-US', '$'), 'zh': ('zh-CN', 'zh-CN', '$'), 'es': ('es', 'es-ES', 'US$ ')}
 COMMON = json.load(open(SRC / 'strings' / 'common.json', encoding='utf-8'))
 base = open(SRC / 'base.html', encoding='utf-8').read()
 shutil.copytree(SRC / 'assets', SITE / 'assets', dirs_exist_ok=True)

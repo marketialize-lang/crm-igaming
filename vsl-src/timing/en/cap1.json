@@ -1,5 +1,5 @@
 {
- "duration": 79.56,
+ "duration": 80.61,
  "paragraphs": [
   {
    "start": 0.3,
@@ -90,14 +90,14 @@
      "end": 68.75
     },
     {
-     "text": "There are other betting CRMs out there.",
+     "text": "There are subscription betting CRMs that bill you every month and get more expensive as your player base grows.",
      "start": 69.13,
-     "end": 71.49
+     "end": 76.24
     },
     {
-     "text": "They count deposits and send messages, but they don't show how much real profit each action left in your pocket.",
-     "start": 71.87,
-     "end": 78.9
+     "text": "And your players' history is stored in the vendor's cloud.",
+     "start": 76.62,
+     "end": 79.95
     }
    ]
   }

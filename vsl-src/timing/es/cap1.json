@@ -1,5 +1,5 @@
 {
- "duration": 77.561,
+ "duration": 79.904,
  "paragraphs": [
   {
    "start": 0.3,
@@ -7,97 +7,97 @@
     {
      "text": "Todo dueño de casa de apuestas abre el panel y mira primero el GGR.",
      "start": 0.3,
-     "end": 4.82
+     "end": 4.83
     },
     {
      "text": "Y es justamente ese número el que esconde adónde se está yendo tu dinero.",
-     "start": 5.2,
-     "end": 9.251
+     "start": 5.21,
+     "end": 9.161
     }
    ]
   },
   {
-   "start": 9.911,
+   "start": 9.821,
    "sentences": [
     {
      "text": "Toma una casa que hizo un millón de GGR en el mes.",
-     "start": 9.911,
-     "end": 13.293
+     "start": 9.821,
+     "end": 13.183
     },
     {
      "text": "Primero sale la regalía de cada proveedor de juegos.",
-     "start": 13.673,
-     "end": 17.121
+     "start": 13.563,
+     "end": 17.069
     },
     {
      "text": "Después sale el impuesto del país.",
-     "start": 17.501,
-     "end": 19.616
+     "start": 17.449,
+     "end": 19.455
     },
     {
      "text": "Después sale la comisión de cada método de pago, en el depósito y en el retiro.",
-     "start": 19.996,
-     "end": 25.544
+     "start": 19.835,
+     "end": 25.362
     }
    ]
   },
   {
-   "start": 26.204,
+   "start": 26.022,
    "sentences": [
     {
      "text": "Sale el bono, y buena parte se va a quien iba a depositar de todos modos.",
-     "start": 26.204,
-     "end": 31.372
+     "start": 26.022,
+     "end": 31.091
     },
     {
      "text": "Sale la comisión de afiliados e influencers, incluso por depositantes que nunca volvieron.",
-     "start": 31.752,
-     "end": 37.719
+     "start": 31.471,
+     "end": 37.543
     }
    ]
   },
   {
-   "start": 38.379,
+   "start": 38.203,
    "sentences": [
     {
      "text": "En este ejemplo, de un millón quedan cuatrocientos cuarenta y cinco mil.",
-     "start": 38.379,
-     "end": 43.039
+     "start": 38.203,
+     "end": 42.922
     },
     {
      "text": "Y tu panel no muestra en qué jugador, en qué país y en qué juego quedó el resto.",
-     "start": 43.419,
-     "end": 48.517
+     "start": 43.302,
+     "end": 48.291
     }
    ]
   },
   {
-   "start": 49.177,
+   "start": 48.951,
    "sentences": [
     {
      "text": "Sin ver esto, la casa corta lo que da ganancia, sigue pagando lo que da pérdida, y repite el mismo error cada mes.",
-     "start": 49.177,
-     "end": 55.982
+     "start": 48.951,
+     "end": 55.915
     }
    ]
   },
   {
-   "start": 56.642,
+   "start": 56.575,
    "sentences": [
     {
      "text": "Y ese error sale más caro cada mes, porque la casa competidora que ya mide la ganancia de cada jugador puede pagar más por el mismo tráfico y se lleva a tus mejores jugadores.",
-     "start": 56.642,
-     "end": 67.242
+     "start": 56.575,
+     "end": 67.151
     },
     {
-     "text": "Hay otros CRM de apuestas por ahí.",
-     "start": 67.622,
-     "end": 70.066
+     "text": "Hay CRM de apuestas por suscripción que cobran todos los meses y se encarecen a medida que crece tu base.",
+     "start": 67.531,
+     "end": 74.662
     },
     {
-     "text": "Cuentan depósitos y envían mensajes, pero no muestran cuánta ganancia real dejó cada acción en tu bolsillo.",
-     "start": 70.446,
-     "end": 76.901
+     "text": "Y el historial de tus jugadores queda guardado en la nube del proveedor.",
+     "start": 75.042,
+     "end": 79.244
     }
    ]
   }
