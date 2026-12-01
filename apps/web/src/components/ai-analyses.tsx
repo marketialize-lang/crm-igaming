@@ -83,12 +83,17 @@ export function AiAnalysisCard(props: AnalysisProps) {
       {run.error && <p role="alert" className="text-sm text-red-300">{error(run.error)}</p>}
       {result && (
         <div className="space-y-3 text-sm" aria-live="polite">
+          {result.check && (result.check.verified
+            ? <p className="text-xs text-emerald-400">✓ {t("verified")}</p>
+            : <p role="status" className="rounded-lg border border-amber-500/30 bg-amber-500/10 px-3 py-2 text-xs text-amber-200">{t("unverified", { list: result.check.unverified.join(", ") })}</p>)}
           <p className="whitespace-pre-wrap">{result.summary}</p>
           {result.nextSteps.length > 0 && <ul className="list-disc pl-5">{result.nextSteps.map((item, index) => <li key={index}>{item}</li>)}</ul>}
           <div className="space-x-3 text-xs text-muted">
             {result.period && <span>{t("period")} · {result.period}</span>}
             {result.comparison && <span>{t("comparison")} · {result.comparison}</span>}
-            <a className="underline" href={result.source.href}>{t("source")} · {t(result.source.id)}</a>
+            <a className="underline" href={result.source.href}>{t("viewInPanel")} · {t(result.source.id)}</a>
+            {result.source.query && <span>{t("query")} · <code className="font-mono">{result.source.query}</code></span>}
+            {result.run && <span>{t("cost", { tokens: result.run.tokens.toLocaleString(locale) })}</span>}
           </div>
           <dl className="grid gap-2 sm:grid-cols-2">
             {Object.entries(result.facts).map(([key, value]) => (

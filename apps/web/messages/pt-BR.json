@@ -2924,7 +2924,12 @@
         "hasActiveKey": "Chave de integração ativa",
         "eventsReceived": "Eventos aceitos",
         "eventsRejected": "Eventos rejeitados"
-      }
+      },
+      "verified": "Números conferidos com os dados do painel",
+      "unverified": "Atenção: estes números não aparecem nos dados do painel e não devem ser usados sem conferir: {list}",
+      "viewInPanel": "Ver no painel",
+      "query": "Consulta",
+      "cost": "Custo desta análise: {tokens} tokens (estimativa)"
     },
     "agents": {
       "campaign": "Agente de campanhas",

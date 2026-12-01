@@ -2924,7 +2924,12 @@
         "hasActiveKey": "有效集成密钥",
         "eventsReceived": "已接受事件",
         "eventsRejected": "已拒绝事件"
-      }
+      },
+      "verified": "数字已与面板数据核对",
+      "unverified": "注意：以下数字未出现在面板数据中，使用前请核对：{list}",
+      "viewInPanel": "在面板中查看",
+      "query": "查询",
+      "cost": "本次分析消耗：{tokens} 个令牌（估算）"
     },
     "agents": {
       "campaign": "营销活动智能体",

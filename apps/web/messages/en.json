@@ -2924,7 +2924,12 @@
         "hasActiveKey": "Active integration key",
         "eventsReceived": "Accepted events",
         "eventsRejected": "Rejected events"
-      }
+      },
+      "verified": "Figures checked against the panel data",
+      "unverified": "Warning: these figures do not appear in the panel data and should not be used without checking: {list}",
+      "viewInPanel": "View in panel",
+      "query": "Query",
+      "cost": "Cost of this analysis: {tokens} tokens (estimate)"
     },
     "agents": {
       "campaign": "Campaign agent",

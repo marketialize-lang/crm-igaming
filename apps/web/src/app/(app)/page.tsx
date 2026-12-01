@@ -71,7 +71,7 @@ export default function DashboardPage() {
               <Stat icon={<Users2 size={16} />} label={t("registrationsToday")} value={num(d.registrationsToday.value, locale, chinese)} delta={d.registrationsToday.deltaPct} hint={t("vsYesterday")} />
               <Stat icon={<Repeat size={16} />} label={t("netDepositsToday")} value={m(d.netDepositsToday.value)} delta={d.netDepositsToday.deltaPct} hint={t("vsYesterday")} />
             </div>
-            <div className="card p-5">
+            <div className="card p-5" id="deposits">
               <div className="mb-3 flex items-center justify-between">
                 <div>
                   <h2 className="font-display text-2xl leading-none">{t("depositsByDay")}</h2>

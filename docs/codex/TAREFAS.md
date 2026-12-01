@@ -353,7 +353,7 @@ Ao terminar cada uma, atualize a seção "Estado" no fim deste arquivo com: tare
 | T25 | codex/t25 → main | [#26](https://github.com/marketialize-lang/crm-igaming/pull/26) | Fechamento do parceiro com divergências e contestação pelo link; tutorial `partner-close` |
 | T26 | codex/t26 → main | [#27](https://github.com/marketialize-lang/crm-igaming/pull/27) | Validar minha integração com nota de prontidão; tutorial `integration-validation` |
 | T27 | codex/t27 → main | [#28](https://github.com/marketialize-lang/crm-igaming/pull/28) | Prévia de alcance e bloqueios com revalidação no envio; tutorial `campaign-reach-preview` |
-| T28 | | | |
+| T28 | wip/fase-1 → main | (feito por Claude) | Análises do dono e de parceiros: conferência de cada número contra as evidências (aviso na tela quando não bate), consulta nomeada, casa, link "ver no painel" no mesmo período e custo em tokens da execução. **Falta:** mesma conferência no Chefe no bolso e roteiro `ai-verified-report` |
 | T29 | | | |
 | T30 | | | |
 | T31 | | | |

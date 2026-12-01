@@ -532,6 +532,16 @@ describe("analistas e documentação da configuração", () => {
     assert.match(result.body.period, /^\d{4}-\d{2}-\d{2} – \d{4}-\d{2}-\d{2}$/);
     assert.notEqual(result.body.period, result.body.comparison);
     assert.equal(typeof result.body.facts.transactions, "number");
+    // T28: consulta nomeada, casa, custo da execução e conferência dos números
+    assert.equal(result.body.source.query, "dashboard.summary");
+    assert.equal(result.body.source.brandId, brand.id);
+    assert.equal(result.body.check.verified, true);
+    assert.ok(result.body.run.tokens > 0, JSON.stringify(result.body.run));
+    script = [reply({ summary: `Os depósitos somaram ${result.body.facts.deposits} e houve 98.765 cadastros novos.`, nextSteps: [] })];
+    const invented = await post(`/ai/analyses/${id}/owner`, body);
+    assert.equal(invented.status, 200, JSON.stringify(invented.body));
+    assert.equal(invented.body.check.verified, false);
+    assert.deepEqual(invented.body.check.unverified, ["98.765"]);
     const before = seen.length;
     assert.equal((await post(`/ai/analyses/${id}/owner`, { ...body, brandId: ctx.b.brands[0]!.id })).status, 404);
     assert.equal(seen.length, before);

@@ -153,8 +153,11 @@ export type AnalysisResult = {
   facts: Record<string, string | number | boolean | null>;
   period: string | null;
   comparison?: string;
-  source: { id: string; href: string };
+  source: { id: string; href: string; query?: string; brandId?: string };
   exportPath?: string | null;
+  /** T28: números do texto conferidos contra as evidências; custo desta execução. */
+  check?: { verified: boolean; unverified: string[] };
+  run?: { tokens: number; costUsd: string; estimate: boolean };
 };
 type AnalysisScope = { brandId: string; language: AiLocale };
 export const aiAnalysesApi = {

@@ -23,7 +23,11 @@ export default function InfluencerPage() {
   const { locale, chinese, can } = useApp();
   const advanced = useAdvanced();
   const dealText = useDealText();
-  const [period, setPeriod] = useState(() => new Date().toISOString().slice(0, 7));
+  const [period, setPeriod] = useState(() => {
+    // T28: o link "ver no painel" da análise abre no mesmo período (?period=AAAA-MM)
+    const fromUrl = typeof window !== "undefined" ? new URLSearchParams(window.location.search).get("period") : null;
+    return fromUrl && /^20\d{2}-(0[1-9]|1[0-2])$/.test(fromUrl) ? fromUrl : new Date().toISOString().slice(0, 7);
+  });
   const inf = useQuery({ queryKey: ["influencer", id], queryFn: () => f3.getInfluencer(id) });
   const ov = useQuery({ queryKey: ["inf-overview", id, period], queryFn: () => f3.overview(id, period) });
   const [dealOpen, setDealOpen] = useState(false);
