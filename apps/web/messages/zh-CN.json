@@ -2301,7 +2301,7 @@
   "channels": {
     "titleA": "发送",
     "titleB": "渠道",
-    "subtitle": "{brand} 的邮件、网页通知和站内弹窗：免费渠道，无消息费用。",
+    "subtitle": "{brand} 的邮件、网页通知、站内弹窗和收件箱：免费渠道，无消息费用。",
     "tabs": {
       "email": "邮件",
       "push": "网页通知",
@@ -2313,6 +2313,7 @@
       "webpush": "网页通知",
       "email": "邮件",
       "popup": "站内弹窗",
+      "inbox": "站内收件箱",
       "whatsapp": "WhatsApp",
       "sms": "短信"
     },
@@ -2434,7 +2435,7 @@
     "picker": {
       "title": "发送渠道",
       "freeOnly": "仅免费渠道",
-      "freeOnlyHint": "不使用付费 WhatsApp：仅邮件、网页通知和弹窗。",
+      "freeOnlyHint": "不使用付费 WhatsApp：仅邮件、网页通知、弹窗和收件箱。",
       "hint": "使用第一个对该玩家可用的渠道。可拖动或用箭头调整顺序。",
       "legacy": "未选择渠道：仅通过 WhatsApp 发送。",
       "paid": "付费",

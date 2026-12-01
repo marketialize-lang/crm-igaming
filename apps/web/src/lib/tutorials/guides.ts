@@ -590,6 +590,32 @@ export const GUIDES: Record<string, Record<GuideLocale, Guide>> = {
     },
   },
 
+  "player-inbox": {
+    "pt-BR": {
+      why: "A caixa de mensagens mostra mensagens e ofertas na área do jogador no site da casa, com estado de leitura e expiração. O canal inbox tem custo zero e pode ser medido na Prova de lucro.",
+      how: "Adicione inbox à régua e integre o SDK do site com token assinado gerado no servidor da casa. Confira consentimento, jogo responsável e exibição no site.",
+      steps: ["Adicione o canal inbox à régua e prepare conteúdo nos idiomas da casa.", "Peça ao programador para integrar o SDK e obter o token assinado de um serviço do servidor; não exponha o segredo no navegador.", "Confira no site as mensagens, o estado de leitura e a expiração.", "Verifique consentimento e bloqueios de jogo responsável antes de ativar a régua.", "Use a Prova de lucro para medir o resultado incremental frente ao grupo de controle; o canal não tem custo."],
+      tips: ["Mensagens promocionais dependem de consentimento e das regras de jogo responsável.", "Jogadores autoexcluídos ou em risco não devem receber comunicações promocionais.", "Respeite a expiração configurada para cada mensagem ou oferta."],
+    },
+    en: {
+      why: "The player inbox shows messages and offers in the player's area on the brand site, with read status and expiration. The inbox channel costs zero and can be measured with Profit proof.",
+      how: "Add inbox to a flow and integrate the site SDK with a signed token generated on the brand server. Check consent, responsible gaming, and the site display.",
+      steps: ["Add the inbox channel to the flow and prepare content in the brand's languages.", "Ask the developer to integrate the SDK and obtain the signed token from a server-side service; do not expose the secret in the browser.", "Check messages, read status, and expiration on the site.", "Review consent and responsible gaming blocks before activating the flow.", "Use Profit proof to measure incremental results against the control group; the channel has no cost."],
+      tips: ["Promotional messages require consent and must follow responsible gaming rules.", "Self-excluded or at-risk players must not receive promotional communication.", "Respect the expiration configured for each message or offer."],
+    },
+    "zh-CN": {
+      why: "会员消息箱会在站点会员区域显示消息和优惠，并标记已读状态和过期时间。inbox 渠道零成本，可在「利润验证」中衡量效果。",
+      how: "在自动化流程中添加 inbox，并集成站点 SDK；签名令牌应由站点服务器生成。核对同意状态、负责任博彩规则和站点显示效果。",
+      steps: ["在流程中添加 inbox 渠道，并使用站点所需语言准备内容。", "请开发人员集成 SDK，并从服务器端服务获取签名令牌；不要在浏览器中暴露密钥。", "在站点上检查消息、已读状态和过期时间。", "启用流程前核对同意状态和负责任博彩拦截规则。", "使用「利润验证」与对照组比较，衡量增量效果；该渠道没有成本。"],
+      tips: ["促销消息须取得同意并遵守负责任博彩规则。", "自我排除或有风险的会员不得收到促销信息。", "遵守每条消息或优惠设定的过期时间。"],
+    },
+    es: {
+      why: "La bandeja del jugador muestra mensajes y ofertas en su área del sitio de la casa, con estado de lectura y vencimiento. El canal inbox no tiene costo y puede medirse en la Prueba de ganancia.",
+      how: "Añada inbox a un flujo e integre el SDK del sitio con un token firmado generado en el servidor de la casa. Revise el consentimiento, el juego responsable y la visualización en el sitio.",
+      steps: ["Añada el canal inbox al flujo y prepare contenido en los idiomas de la casa.", "Pida al programador que integre el SDK y obtenga el token firmado desde un servicio del servidor; no exponga el secreto en el navegador.", "Compruebe en el sitio los mensajes, el estado de lectura y el vencimiento.", "Revise el consentimiento y los bloqueos de juego responsable antes de activar el flujo.", "Use la Prueba de ganancia para medir el resultado incremental frente al grupo de control; el canal no tiene costo."],
+      tips: ["Los mensajes promocionales requieren consentimiento y deben cumplir las reglas de juego responsable.", "Los jugadores autoexcluidos o en riesgo no deben recibir comunicaciones promocionales.", "Respete el vencimiento configurado para cada mensaje u oferta."],
+    },
+  },
   "free-channels": {
     "pt-BR": {
       why: "E-mail, notificação no navegador e pop-up no site não têm custo por mensagem. Servem para o que não precisa de WhatsApp e como alternativa quando uma janela paga não vale a pena.",

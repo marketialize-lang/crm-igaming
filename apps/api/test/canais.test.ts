@@ -706,4 +706,42 @@ describe("V11: regressoes de seguranca dos canais", () => {
     assert.deepEqual(await denied.json(), { status: "blocked", reason: "autoexcluido", granted: false });
     assert.equal((await q(`select count(*)::int as n from bonus_grants where brand_id=$1 and player_id=$2`, [brand.id, excluded.id]))[0].n, 0);
   });
+
+  test("T43: inbox de regua usa token do jogador, consentimento, RG, leitura, expiração e custo zero", async () => {
+    const p = await mk({ marketing_consent: { whatsapp: true, email: true, inbox: true } });
+    assert.equal(p.marketing_consent.inbox, true, "o evento de cadastro deve persistir consentimento do inbox");
+    const queued = await multi(p.id, { channels: ["inbox"], sourceType: "journey", body: { "pt-BR": "Mensagem da regua", en: "Journey message" }, subject: { "pt-BR": "Aviso", en: "Notice" } });
+    assert.deepEqual([queued.channel, queued.status], ["inbox", "entregue"], JSON.stringify(queued));
+    const row = await cm(queued.messageId);
+    assert.equal(row.cost, "0.000000");
+    assert.equal(row.currency, null);
+    assert.ok(row.delivered_at);
+    assert.ok(row.expires_at > new Date());
+
+    const token = tokenFor(p.external_id);
+    const listed = await site("/inbox", { headers: hdr(token) });
+    assert.equal(listed.status, 200, await listed.clone().text());
+    const items = (await listed.json() as any).items;
+    assert.equal(items.length, 1);
+    assert.deepEqual([items[0].title, items[0].body, items[0].isRead, items[0].isOffer], ["Aviso", "Mensagem da regua", false, true]);
+
+    const wrongPlayer = await mk({ marketing_consent: { inbox: true } });
+    const wrong = await site(`/inbox/${queued.messageId}/read`, { method: "POST", headers: hdr(tokenFor(wrongPlayer.external_id)), body: "{}" });
+    assert.equal(wrong.status, 404, "outro jogador não pode marcar a mensagem como lida");
+    const read = await site(`/inbox/${queued.messageId}/read`, { method: "POST", headers: hdr(token), body: "{}" });
+    assert.equal(read.status, 200, await read.clone().text());
+    assert.ok((await read.json() as any).readAt);
+    assert.equal(((await (await site("/inbox", { headers: hdr(token) })).json() as any).items[0]).isRead, true);
+
+    await q(`update players set rg_level=2 where id=$1`, [p.id]);
+    assert.deepEqual((await (await site("/inbox", { headers: hdr(token) })).json() as any).items, [], "RG2 esconde a caixa mesmo sem hold");
+    const blockedRead = await site(`/inbox/${queued.messageId}/read`, { method: "POST", headers: hdr(token), body: "{}" });
+    assert.equal(blockedRead.status, 403);
+    await q(`update players set rg_level=0,marketing_consent=marketing_consent || '{"inbox":false}'::jsonb where id=$1`, [p.id]);
+    assert.deepEqual((await (await site("/inbox", { headers: hdr(token) })).json() as any).items, [], "retirada de consentimento oculta conteúdo existente");
+    await q(`update players set marketing_consent=marketing_consent || '{"inbox":true}'::jsonb where id=$1`, [p.id]);
+    await q(`update channel_messages set expires_at=now()-interval '1 second' where id=$1`, [queued.messageId]);
+    assert.deepEqual((await (await site("/inbox", { headers: hdr(token) })).json() as any).items, [], "mensagem expirada não é exposta");
+    assert.equal((await site(`/inbox/${queued.messageId}/read`, { method: "POST", headers: hdr(token), body: "{}" })).status, 404, "mensagem expirada não pode ser marcada como lida");
+  });
 });

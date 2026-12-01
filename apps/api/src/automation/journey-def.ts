@@ -35,6 +35,11 @@ export const multiChannelFields = {
   /** Modelo de e-mail da casa (3 idiomas); sem ele, o e-mail usa o texto do passo. */
   emailTemplateId: z.string().uuid().nullable().optional(),
 };
+/** Campanhas não oferecem inbox: o canal é exclusivo das réguas/jornadas. */
+export const campaignMultiChannelFields = {
+  ...multiChannelFields,
+  channels: channelsSchema.refine((channels) => !channels.includes("inbox"), "inbox so pode ser usado em reguas").optional(),
+};
 export function refineChannels(v: { channels?: string[]; freeOnly?: boolean; emailTemplateId?: string | null }, ctx: z.RefinementCtx) {
   if (v.freeOnly && v.channels && !v.channels.some((c) => c !== "whatsapp" && c !== "sms")) {
     ctx.addIssue({ code: z.ZodIssueCode.custom, path: ["channels"], message: "somente canais gratis: inclua e-mail, webpush ou popup" });

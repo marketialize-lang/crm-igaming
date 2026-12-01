@@ -55,6 +55,10 @@ test("contrato: aceita cadastro e deposito, rejeita valor float", () => {
   assert.ok(!bad.success);
   const extra = crmEventSchema.safeParse({ event_id: "e2", type: "cadastro", occurred_at: "2026-11-18T14:05:00-03:00", player_id: "u1", campo_novo: 1 });
   assert.ok(extra.success && (extra.data as Record<string, unknown>).campo_novo === 1);
+  for (const type of ["cadastro", "atualizacao_jogador"] as const) {
+    const inboxConsent = crmEventSchema.parse({ event_id: `e-${type}`, type, occurred_at: "2026-11-18T14:05:00-03:00", player_id: "u1", marketing_consent: { inbox: true } });
+    assert.equal((inboxConsent.marketing_consent as { inbox?: boolean }).inbox, true, `${type} preserves inbox consent`);
+  }
 });
 
 test("fase 3 no shared: permissoes de influenciadores/Pixel e entrada do navegador sem node:crypto", async () => {

@@ -375,6 +375,38 @@
       }
     },
     {
+      "id": "player-inbox",
+      "icon": "Inbox",
+      "routes": [
+        "/journeys",
+        "/channels"
+      ],
+      "title": {
+        "pt-BR": "Caixa de mensagens do jogador",
+        "en": "Player inbox",
+        "zh-CN": "会员消息箱",
+        "es": "Bandeja del jugador"
+      },
+      "summary": {
+        "pt-BR": "Exiba mensagens e ofertas no site com estados de leitura e expiração, respeitando consentimento e jogo responsável.",
+        "en": "Show messages and offers on the site with read status and expiration, respecting consent and responsible gaming.",
+        "zh-CN": "在站点显示消息和优惠及其已读状态和过期时间，并遵守同意状态和负责任博彩规则。",
+        "es": "Muestre mensajes y ofertas en el sitio con estado de lectura y vencimiento, respetando el consentimiento y el juego responsable."
+      },
+      "video": {
+        "pt-BR": "/tutorials/player-inbox/pt-BR.mp4",
+        "en": "/tutorials/player-inbox/en.mp4",
+        "zh-CN": "/tutorials/player-inbox/zh-CN.mp4",
+        "es": "/tutorials/player-inbox/es.mp4"
+      },
+      "captions": {
+        "pt-BR": "/tutorials/player-inbox/pt-BR.vtt",
+        "en": "/tutorials/player-inbox/en.vtt",
+        "zh-CN": "/tutorials/player-inbox/zh-CN.vtt",
+        "es": "/tutorials/player-inbox/es.vtt"
+      }
+    },
+    {
       "id": "free-channels",
       "icon": "Radio",
       "routes": [

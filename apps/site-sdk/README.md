@@ -1,13 +1,14 @@
 # @crm/site-sdk — notificações web e pop-up no site da casa
 
 Script leve (sem dependências) que o dev da casa coloca no site para o CRM falar com o jogador **sem custo de WhatsApp**:
-**notificação web (Web Push)** e **pop-up no site**. O e-mail não precisa de nada no site (só o consentimento no cadastro).
+**notificação web (Web Push)**, **pop-up no site** e **caixa de entrada**. O e-mail não precisa de nada no site (só o consentimento no cadastro).
 
 Arquivos (rode `pnpm --filter @crm/site-sdk build` e publique o conteúdo de `dist/`):
 
 | Arquivo | Onde publicar |
 |---|---|
 | `crm-site.js` | qualquer pasta do site (carregado com `<script>`) |
+| `crm-site.d.ts` | tipagens opcionais para a integração com TypeScript |
 | `crm-sw.js` | **na raiz do site** (`https://suacasa.com/crm-sw.js`): o escopo do service worker precisa cobrir todas as páginas |
 | `sign-token.mjs` | só no **servidor** da casa (exemplo de como gerar o token do jogador) |
 
@@ -74,8 +75,21 @@ O SDK pede a permissão, registra o service worker, cria a inscrição e a envia
 ### 5. Pop-up
 Com o canal ligado, o SDK busca a próxima mensagem pendente do jogador ao iniciar e quando a aba volta ao foco (`popupPollSeconds: 60` para consultar de minuto em minuto). O pop-up usa Shadow DOM (não quebra o CSS do site), mostra o título, o texto e o botão com o link rastreado, e registra **exibido** e **clicado**. Para desenhar o seu: `onPopup(msg, { shown, clicked })`.
 
-### 6. Preferências do jogador
-`CrmSite.optOut("webpush" | "popup" | "email")` (ex.: tela "minhas notificações"). Quem se inscrever de novo no navegador reativa o Web Push.
+### 6. Caixa de entrada no site
+Coloque um container na página autenticada do jogador e renderize o widget. Ele mostra mensagens e ofertas não expiradas, indica lidas/não lidas, informa a validade e permite marcar uma mensagem como lida:
+
+```html
+<div id="crm-inbox"></div>
+<script>
+  CrmSite.init({ apiUrl: "https://crm.suacasa.com/api/v1", brandKey: "<chave pública>", getPlayerToken: getSignedPlayerToken, lang: "pt-BR" })
+    .then(function () { return CrmSite.renderInbox("#crm-inbox"); });
+</script>
+```
+
+O servidor da casa assina o token de jogador; o SDK usa o mesmo token HMAC já usado pelo pop-up e pelo Web Push. O conteúdo é montado com texto seguro dentro de Shadow DOM. A interface padrão está em pt-BR, inglês, chinês simplificado e espanhol. Para uma interface própria, use `await CrmSite.getInbox()` e `await CrmSite.markInboxRead(messageId)`. As tipagens ficam em `dist/crm-site.d.ts`.
+
+### 7. Preferências do jogador
+`CrmSite.optOut("webpush" | "popup" | "email" | "inbox")` (ex.: tela "minhas notificações"). Quem se inscrever de novo no navegador reativa o Web Push.
 
 `await CrmSite.recommendedGames(5)` devolve a vitrine de jogos do jogador logado (`gameId`, `name`, `provider`, `rtp`, `creatorGame`, `label`): ranking por afinidade, RTP sempre exibido e selo "jogo do criador do CAIYUAN". O royalty nunca vai na resposta; autoexcluído, menor e jogador com trava de risco recebem lista vazia.
 
@@ -94,8 +108,10 @@ Prefixo `/api/v1/public/site`, CORS aberto, sem cookie. Cabeçalhos: `X-Brand-Ke
 | `GET /config` | — | `{ vapidPublicKey, push:{enabled}, popup:{enabled} }` |
 | `POST /push/subscribe` | `{ subscription:{endpoint,keys:{p256dh,auth}}, userAgent?, language? }` | `201 { ok }` (`404 player_not_found`: tente de novo) |
 | `POST /push/unsubscribe` | `{ endpoint }` | `{ ok, removed }` |
-| `POST /optout` | `{ channel:"email"\|"webpush"\|"popup" }` | `{ ok }` |
+| `POST /optout` | `{ channel:"email"\|"webpush"\|"popup"\|"inbox" }` | `{ ok }` |
 | `GET /popup/next` | — | `{ message: { id, title, body, url, lang, expiresAt, token } \| null }` |
+| `GET /inbox` | — | `{ items: [{ id, title, body, isOffer, createdAt, expiresAt, readAt, isRead }] }` (itens expirados são omitidos) |
+| `POST /inbox/:id/read` | `{}` | `{ ok: true, readAt }` |
 | `GET /missions` | — | Missões ativas, progresso e grupo atribuído do jogador. |
 | `POST /missions/:id/complete` | `{ readConfirmed?: true }` | Conclui a orientação de jogo responsável ou devolve bloqueio/atribuição de controle; a concessão é idempotente. |
 | `GET /gamification` | — | Mecânicas elegíveis, progresso, saldo, ranking e probabilidades publicadas da roleta. |

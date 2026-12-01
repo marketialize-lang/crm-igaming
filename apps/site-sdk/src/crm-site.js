@@ -14,6 +14,8 @@
   var serverConfig = null;
   var popupTimer = null;
   var popupBusy = false;
+  var inboxHosts = [];
+  var inboxGeneration = 0;
 
   var T = {
     "pt-BR": { cta: "Ver agora", close: "Fechar" },
@@ -43,11 +45,11 @@
   }
 
   /** Chamada a API publica do CRM. `auth: false` so manda a chave publica. */
-  async function api(method, path, body, auth) {
+  async function api(method, path, body, auth, tokenSnapshot) {
     var c = need();
     var headers = { "content-type": "application/json", "x-brand-key": c.brandKey };
     if (auth !== false) {
-      var tk = await token();
+      var tk = tokenSnapshot === undefined ? await token() : tokenSnapshot;
       if (!tk) throw Object.assign(new Error("sem token do jogador"), { code: "no_token" });
       headers.authorization = "Bearer " + tk;
     }
@@ -70,6 +72,7 @@
    */
   async function init(options) {
     if (!options || !options.apiUrl || !options.brandKey) throw new Error("apiUrl e brandKey sao obrigatorios");
+    inboxGeneration++;
     cfg = {
       apiUrl: String(options.apiUrl).replace(/\/$/, ""),
       brandKey: options.brandKey,
@@ -96,7 +99,12 @@
   /** Troca o jogador (login/logout no mesmo carregamento de pagina). */
   function setPlayerToken(tk) {
     var c = need();
+    inboxGeneration++;
     c.playerToken = tk;
+    inboxHosts.forEach(function (host) {
+      var shadow = host.shadowRoot || host;
+      while (shadow.firstChild) shadow.removeChild(shadow.firstChild);
+    });
     if (!tk) stopPopup();
     else if (serverConfig && serverConfig.popup.enabled && c.popup) startPopup();
   }
@@ -157,7 +165,7 @@
     return true;
   }
 
-  /** Central de preferencias: o jogador desliga um canal ("email" | "webpush" | "popup"). */
+  /** Central de preferencias: o jogador desliga um canal ("email" | "webpush" | "popup" | "inbox"). */
   async function optOut(channel) {
     if (channel === "webpush") await unsubscribePush().catch(function () {});
     await api("POST", "/optout", { channel: channel });
@@ -263,6 +271,117 @@
   async function recommendedGames(limit) {
     var r = await api("GET", "/games/recommended?limit=" + encodeURIComponent(String(limit || 5)));
     return (r && r.games) || [];
+  }
+
+  /** Mensagens e ofertas ativas do jogador, sem conteúdo expirado. */
+  async function inbox() {
+    var r = await api("GET", "/inbox");
+    return (r && r.items) || [];
+  }
+
+  /** Marca uma mensagem como lida (id interno UUID). */
+  async function markInboxRead(messageId) {
+    if (!/^[0-9a-f-]{36}$/i.test(String(messageId || ""))) throw new Error("id de mensagem inválido");
+    return api("POST", "/inbox/" + encodeURIComponent(messageId) + "/read", {});
+  }
+  async function markInboxReadWithToken(messageId, tokenSnapshot) {
+    if (!/^[0-9a-f-]{36}$/i.test(String(messageId || ""))) throw new Error("id de mensagem inválido");
+    return api("POST", "/inbox/" + encodeURIComponent(messageId) + "/read", {}, true, tokenSnapshot);
+  }
+
+  /**
+   * Renderiza a caixa de entrada em um container da casa. Usa Shadow DOM e texto escapado por textContent.
+   * Cada item exibe o estado lido/não lido e sua expiração; a pessoa marca as mensagens explicitamente como lidas.
+   */
+  async function renderInbox(target) {
+    var c = need();
+    var doc = c.env && c.env.document;
+    var mount = !doc ? null : typeof target === "string" ? doc.querySelector(target) : target;
+    if (!mount || !mount.appendChild) throw new Error("container da caixa de entrada não encontrado");
+    var host = mount.querySelector && mount.querySelector("[data-crm-inbox-widget]");
+    if (!host) { host = doc.createElement("div"); host.setAttribute("data-crm-inbox-widget", ""); mount.appendChild(host); }
+    if (inboxHosts.indexOf(host) < 0) inboxHosts.push(host);
+    var shadow = host.shadowRoot || (host.attachShadow ? host.attachShadow({ mode: "open" }) : host);
+    var generation = inboxGeneration;
+    var requestEpoch = (host.__crmInboxRequestEpoch || 0) + 1;
+    host.__crmInboxRequestEpoch = requestEpoch;
+    var lang = String(c.lang || (doc.documentElement && doc.documentElement.lang) || (c.env.navigator && c.env.navigator.language) || "en").toLowerCase();
+    var locale = lang.indexOf("zh") === 0 ? "zh-CN" : lang.indexOf("es") === 0 ? "es" : lang.indexOf("pt") === 0 ? "pt-BR" : "en";
+    var labels = {
+      "pt-BR": { title: "Caixa de entrada", unread: "Não lida", read: "Lida", markRead: "Marcar como lida", offer: "Oferta", expires: "Expira em", expired: "Expirada", empty: "Nenhuma mensagem disponível.", error: "Não foi possível carregar as mensagens. Tente novamente.", loading: "Carregando…", readError: "Não foi possível marcar como lida. Tente novamente." },
+      en: { title: "Inbox", unread: "Unread", read: "Read", markRead: "Mark as read", offer: "Offer", expires: "Expires", expired: "Expired", empty: "No messages available.", error: "Could not load messages. Please try again.", loading: "Loading…", readError: "Could not mark as read. Please try again." },
+      "zh-CN": { title: "收件箱", unread: "未读", read: "已读", markRead: "标为已读", offer: "优惠", expires: "过期时间", expired: "已过期", empty: "暂无消息。", error: "无法加载消息，请重试。", loading: "正在加载…", readError: "无法标记为已读，请重试。" },
+      es: { title: "Bandeja de entrada", unread: "No leída", read: "Leída", markRead: "Marcar como leída", offer: "Oferta", expires: "Vence", expired: "Vencida", empty: "No hay mensajes disponibles.", error: "No se pudieron cargar los mensajes. Inténtalo de nuevo.", loading: "Cargando…", readError: "No se pudo marcar como leída. Inténtalo de nuevo." },
+    }[locale];
+    var style = doc.createElement("style");
+    style.textContent = ":host{all:initial;display:block;font:14px/1.5 system-ui,sans-serif;color:#17212b}.panel{border:1px solid #d7dee6;border-radius:14px;padding:16px;background:#fff}.head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px}.title{font-size:18px;font-weight:700;margin:0}.count{font-size:12px;color:#475569}.item{border-top:1px solid #e8edf2;padding:14px 0}.top{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.name{font-weight:650;margin:0}.badge{border-radius:999px;padding:2px 8px;font-size:11px;background:#edf2f7;color:#334155}.badge.new{background:#e8f4ed;color:#176b43}.badge.offer{background:#fff3d6;color:#805b00}.body{margin:8px 0;color:#334155;white-space:pre-line;overflow-wrap:anywhere}.expires,.empty,.error{font-size:12px;color:#64748b}.expired{color:#a33}.error{color:#b42318}button{margin-top:8px;border:0;border-radius:8px;padding:7px 11px;background:#176b43;color:#fff;font:inherit;font-weight:600;cursor:pointer}button:disabled{opacity:.55;cursor:wait}button:focus-visible{outline:3px solid #1c7ed6;outline-offset:2px}";
+    var items = [];
+    var tokenSnapshot;
+    async function currentRequest() {
+      if (generation !== inboxGeneration || host.__crmInboxRequestEpoch !== requestEpoch) return false;
+      var activeToken = await token().catch(function () { return null; });
+      return generation === inboxGeneration && host.__crmInboxRequestEpoch === requestEpoch && activeToken === tokenSnapshot;
+    }
+    function paint(errorText) {
+      while (shadow.firstChild) shadow.removeChild(shadow.firstChild);
+      shadow.appendChild(style);
+      var panel = doc.createElement("section"); panel.className = "panel"; panel.setAttribute("aria-label", labels.title);
+      var head = doc.createElement("header"); head.className = "head";
+      var title = doc.createElement("h2"); title.className = "title"; title.textContent = labels.title; head.appendChild(title);
+      var unreadCount = items.filter(function (m) { return !m.isRead && !m.readAt && !(Date.parse(m.expiresAt) <= Date.now()); }).length;
+      var count = doc.createElement("span"); count.className = "count"; count.textContent = unreadCount + " · " + labels.unread; head.appendChild(count);
+      panel.appendChild(head);
+      if (errorText) { var error = doc.createElement("p"); error.className = "error"; error.setAttribute("role", "alert"); error.textContent = errorText; panel.appendChild(error); }
+      else if (!items.length) { var empty = doc.createElement("p"); empty.className = "empty"; empty.textContent = labels.empty; panel.appendChild(empty); }
+      items.forEach(function (m) {
+        var row = doc.createElement("article"); row.className = "item";
+        var top = doc.createElement("div"); top.className = "top";
+        var h = doc.createElement("h3"); h.className = "name"; h.textContent = m.title || ""; top.appendChild(h);
+        var state = doc.createElement("span"); state.className = "badge" + (m.isRead || m.readAt ? "" : " new"); state.textContent = m.isRead || m.readAt ? labels.read : labels.unread; top.appendChild(state);
+        if (m.isOffer) { var offer = doc.createElement("span"); offer.className = "badge offer"; offer.textContent = labels.offer; top.appendChild(offer); }
+        row.appendChild(top);
+        var body = doc.createElement("p"); body.className = "body"; body.textContent = m.body || ""; row.appendChild(body);
+        var expiry = doc.createElement("div"); expiry.className = "expires";
+        var expiryTime = Date.parse(m.expiresAt);
+        var isExpired = Number.isFinite(expiryTime) && expiryTime <= Date.now();
+        var expiryText = Number.isFinite(expiryTime) ? new Intl.DateTimeFormat(locale, { dateStyle: "medium", timeStyle: "short" }).format(new Date(expiryTime)) : "—";
+        expiry.textContent = labels.expires + ": " + expiryText + (isExpired ? " · " + labels.expired : "");
+        if (isExpired) expiry.className += " expired";
+        row.appendChild(expiry);
+        if (!m.isRead && !m.readAt && !isExpired) {
+          var button = doc.createElement("button"); button.type = "button"; button.textContent = labels.markRead;
+          button.addEventListener("click", async function () {
+            button.disabled = true;
+            try {
+              if (!(await currentRequest())) return;
+              var result = await markInboxReadWithToken(m.id, tokenSnapshot);
+              if (!(await currentRequest())) return;
+              m.isRead = true; m.readAt = result.readAt || new Date().toISOString();
+              paint();
+            } catch (_) {
+              var err = doc.createElement("p"); err.className = "error"; err.textContent = labels.readError; row.appendChild(err); button.disabled = false;
+            }
+          });
+          row.appendChild(button);
+        }
+        panel.appendChild(row);
+      });
+      shadow.appendChild(panel);
+    }
+    try {
+      tokenSnapshot = await token();
+      if (!(await currentRequest())) return [];
+      paint(labels.loading);
+      var response = await api("GET", "/inbox", undefined, true, tokenSnapshot);
+      if (!(await currentRequest())) return [];
+      items = (response && response.items) || [];
+      paint();
+      return items;
+    } catch (_) {
+      if (!(await currentRequest())) return [];
+      paint(labels.error);
+      return [];
+    }
   }
 
   /** Missões ativas do jogador. Comprovantes de segurança e contato vêm do servidor da casa no token assinado. */
@@ -380,6 +499,10 @@
     optOut: optOut,
     checkPopup: checkPopup,
     recommendedGames: recommendedGames,
+    getInbox: inbox,
+    inbox: inbox,
+    markInboxRead: markInboxRead,
+    renderInbox: renderInbox,
     missions: missions,
     completeMission: completeMission,
     renderMissions: renderMissions,
