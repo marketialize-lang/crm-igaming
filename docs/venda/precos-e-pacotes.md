@@ -1,21 +1,18 @@
 # Preços e pacotes
 
-## Preço oficial (definido em 01/12/2026, publicado na página)
+## Preço oficial (decisão do Rafael, 01/12/2026, publicado na página)
 
-| Licença vitalícia | Preço (pagamento único) |
-|---|---|
-| 1 casa | **US$ 7.900** |
-| Até 5 casas | **US$ 19.900** |
-| Casas ilimitadas | **US$ 39.900** |
+**US$ 19.900, pagamento único, casas ilimitadas.** O comprador recebe o código-fonte e faz o que quiser com ele (usar e modificar, em quantas casas quiser). Sem mensalidade, sem renovação e sem cobrança por casa ou por jogador. Não existe taxa de 15% de atualização.
 
-**Incluído em todas:** código-fonte completo; instalação feita com o comprador no servidor dele; todas as funções (sem módulo pago à parte); 8 agentes de IA + supervisor; 100 milhões de tokens de bônus; 12 meses de atualizações; painel, relatórios e tutoriais em PT/EN/中文/ES; suporte direto no WhatsApp e no Telegram; teste de 2 dias antes da compra.
-**Depois de 12 meses:** atualizações opcionais, 15% do valor da licença por ano. O sistema continua funcionando sem elas.
+**Incluído:** código-fonte completo; instalação feita com o comprador; todas as funções; 8 agentes de IA + supervisor; 100 milhões de tokens de bônus; 12 meses de atualizações; tutoriais em PT/EN/中文/ES; suporte direto no WhatsApp e no Telegram; teste de 2 dias antes da compra.
+
+**Garantia de 30 dias (proposta do Claude, publicada):** se em até 30 dias depois do pagamento o CAIYUAN não estiver instalado no servidor do comprador e recebendo os eventos da plataforma dele, ou se uma função mostrada na página não funcionar como descrito e não for corrigida em até 7 dias, devolução de 100% do valor.
 
 **Por que esses valores (âncora com fonte, pesquisa de 01/12/2026):**
 - Optimove, o CRM de iGaming mais conhecido, aparece "a partir de US$ 4.000 por mês" nos diretórios G2/Capterra/GetApp: US$ 48.000 por ano. Consultoria do setor cita €8.000–25.000/mês. Os dados ficam na nuvem do fornecedor (AWS, GCP, Azure, segundo a própria Optimove).
 - Fast Track não publica preço; análises do setor estimam US$ 3.000–8.000/mês para operadores pequenos.
 - Smartico e Xtremepush cobram por jogadores ativos, sem preço público.
-- **1 casa = menos de 2 meses de Optimove, uma vez só.** Até 5 casas = 5 meses. Ilimitado = menos de 10 meses.
+- **Licença inteira (casas ilimitadas) = menos de 5 meses de Optimove no preço de entrada de 1 casa, uma vez só.** Em 3 anos a Optimove de entrada custa US$ 144.000.
 - Detalhes e links: `docs/pesquisa/PRECOS-CONCORRENTES-2026-12.md` e a seção "Comprar ou alugar" da página.
 
 **Pendências de decisão do Rafael:** formas de pagamento (Pix, USDT, transferência), se haverá condição de cliente fundador para as primeiras casas (só publicar se for real), garantia além do teste de 2 dias.
