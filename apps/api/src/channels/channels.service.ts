@@ -412,7 +412,7 @@ export class ChannelsService {
 
   // ---------------------------------------------------------------- supressao e disponibilidade
 
-  private async dailyCount(tx: Tx, p: Row, now: Date): Promise<number> {
+  private async dailyCount(tx: Tx, p: Row, now: Date, excludeChannelMessageId?: string): Promise<number> {
     const since = new Date(now.getTime() - 24 * HOUR);
     const a = await one(tx, sql`
       select count(*)::int as n from outbound_messages
@@ -420,7 +420,8 @@ export class ChannelsService {
         and (player_id = ${p.id} ${p.phone_hash ? sql`or phone_hash = ${p.phone_hash}` : sql``})`);
     const b = await one(tx, sql`
       select count(*)::int as n from channel_messages
-      where player_id = ${p.id} and status in ('na_fila','enviada','entregue') and scheduled_for > ${since}`);
+      where player_id = ${p.id} and (${excludeChannelMessageId ?? null}::uuid is null or id <> ${excludeChannelMessageId ?? null}::uuid)
+        and category <> 'service' and status in ('na_fila','enviada','entregue') and scheduled_for > ${since}`);
     return (a?.n ?? 0) + (b?.n ?? 0);
   }
 
@@ -428,7 +429,7 @@ export class ChannelsService {
    * Supressoes que valem para QUALQUER canal (autoexclusao, menor, trava de risco, casa pausada, cacador de bonus, VIP,
    * idade verificada e limite diario por pessoa somando canais).
    */
-  async globalSuppression(tx: Tx, p: Row, o: { tenantId: string; settings: BrandSettingsExt; sourceType: SourceType; informational?: boolean; bonusId?: string | null; skipCap?: boolean; sourceId?: string | null; campaignId?: string | null }, now: Date): Promise<SuppressionReason | null> {
+  async globalSuppression(tx: Tx, p: Row, o: { tenantId: string; settings: BrandSettingsExt; sourceType: SourceType; informational?: boolean; bonusId?: string | null; skipCap?: boolean; excludeChannelMessageId?: string; sourceId?: string | null; campaignId?: string | null }, now: Date): Promise<SuppressionReason | null> {
     const auto = automationOf(o.settings);
     if (auto.paused) return "casa_pausada";
     if (p.self_excluded) return "autoexcluido";
@@ -440,7 +441,7 @@ export class ChannelsService {
     if (!o.informational && waPolicyOf(o.settings).requireAgeVerified && !ageVerified(p, now)) return "menor_de_idade";
     if (!o.skipCap) {
       const limit = waPolicyOf(o.settings).dailyCapPerPerson ?? (await tenantSettings(tx, o.tenantId)).messaging.dailyLimitPerPerson;
-      if ((await this.dailyCount(tx, p, now)) >= limit) return "limite_diario";
+      if ((await this.dailyCount(tx, p, now, o.excludeChannelMessageId)) >= limit) return "limite_diario";
     }
     // Motores 2 e 3: ofertas de bonus passam pelo jogo responsavel, orcamento, supressao por segmento e controle (holdout).
     if (o.bonusId) {
@@ -640,7 +641,7 @@ export class ChannelsService {
 
   /** Reconfere as supressoes no momento do envio (a pessoa pode ter saido, se autoexcluido ou mudado de ideia enquanto esperava). */
   private async recheck(tx: Tx, p: Row, m: Row, settings: BrandSettingsExt, now: Date): Promise<SuppressionReason | null> {
-    const g = await this.globalSuppression(tx, p, { tenantId: m.tenant_id, settings, sourceType: m.source_type, informational: !m.is_offer, bonusId: m.bonus_id, skipCap: true }, now);
+    const g = await this.globalSuppression(tx, p, { tenantId: m.tenant_id, settings, sourceType: m.source_type, informational: !m.is_offer, bonusId: m.bonus_id, excludeChannelMessageId: m.id }, now);
     if (g) return g;
     const cfg = await this.loadCfg(tx, m.brand_id);
     // Web Push sem inscricao valida e tratado no envio (com fallback); aqui so o que depende de consentimento/configuracao.

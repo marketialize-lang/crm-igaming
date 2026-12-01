@@ -23,6 +23,7 @@ import { BM_DEFAULT_PER_SECOND, BM_MESSAGE_TTL_MINUTES, BmCampaignsService, camp
 import { bmTemplateView } from "../whatsapp/bm.service.js";
 import { pickVariant } from "../uplift/stats.js";
 import { loadUpliftSettings } from "../uplift/holdout.js";
+import { tenantSettings } from "../common/tenant-settings.js";
 
 const UUID = /^[0-9a-f-]{36}$/i;
 
@@ -231,17 +232,56 @@ export class CampaignsService {
     return this.db.withTenant(user.tenantId, async (tx) => {
       const c = await this.load(tx, user, id);
       const w = this.where(user, c.brand_id, c.filters);
+      const msg = c.message as Record<string, any>;
+      const channels = ((msg?.channels as string[] | undefined) ?? ["whatsapp"]).filter((ch) => !(msg?.freeOnly && ["whatsapp", "sms"].includes(ch)));
+      const selected = channels.length ? channels : ["whatsapp"];
+      const channel = selected.join(" → ");
+      const contactFor = (ch: string) => ch === "email" ? sql`p.email_enc is not null`
+        : ch === "webpush" ? sql`exists (select 1 from push_subscriptions ps where ps.player_id = p.id)`
+        : ch === "popup" ? sql`exists (select 1 from player_site_presence sp where sp.player_id = p.id and sp.last_seen_at > now() - interval '30 days')`
+        : ch === "sms" ? sql`p.phone_enc is not null`
+        : sql`p.phone_hash is not null`;
+      const availableFor = (ch: string) => {
+        const contact = contactFor(ch);
+        const optout = sql`not exists (select 1 from channel_opt_outs co where co.player_id = p.id and co.channel = ${ch})`;
+        const consent = ch === "whatsapp" ? sql`p.marketing_consent->>'whatsapp' = 'true' and p.opted_out_at is null and not exists (select 1 from contact_opt_outs co where co.phone_hash = p.phone_hash and co.opted_out)`
+          : ch === "email" ? sql`p.marketing_consent->>'email' = 'true'`
+          : ch === "sms" ? sql`p.marketing_consent->>'sms' = 'true' and not exists (select 1 from sms_blocklist sb where sb.brand_id = p.brand_id and sb.phone_hash = p.phone_hash)`
+          : sql`true`;
+        return sql`(${contact} and ${optout} and ${consent})`;
+      };
+      const hasContact = sql`(${sql.join(selected.map(contactFor), sql` or `)})`;
+      const hasConsent = sql`(${sql.join(selected.map(availableFor), sql` or `)})`;
+      const brand = await one(tx, sql`select settings from brands where id = ${c.brand_id}`);
+      const brandCap = (brand?.settings as any)?.whatsappPolicy?.dailyCapPerPerson as number | undefined;
+      const dailyLimit = brandCap ?? (await tenantSettings(tx, user.tenantId)).messaging.dailyLimitPerPerson;
       const r = await one(tx, sql`
+        with audience as (
+          select p.id, p.self_excluded, p.rg_level, p.rg_hold_until, p.phone_hash,
+                 abs(hashtext(${c.id}::text || p.id::text)) % 100 < ${c.control_pct} as control,
+                 case
+                   when p.self_excluded then 'autoexcluido'
+                   when coalesce(p.rg_hold_until > now(), false) or coalesce(p.rg_level, 0) >= 3 then 'trava_de_risco'
+                   when not ${hasContact} then 'canal_sem_contato'
+                   when not ${hasConsent} then 'sem_consentimento'
+                   when (select count(*) from outbound_messages om where om.category <> 'service' and om.status in ('na_fila','despachada','enviada','entregue','lida') and om.scheduled_for > now() - interval '24 hours' and (om.player_id = p.id or (p.phone_hash is not null and om.phone_hash = p.phone_hash)))
+                      + (select count(*) from channel_messages cm where cm.player_id = p.id and cm.category <> 'service' and cm.status in ('na_fila','enviada','entregue') and cm.scheduled_for > now() - interval '24 hours') >= ${dailyLimit} then 'limite_de_frequencia'
+                   else 'elegivel'
+                 end as reason
+          from players p ${w}
+        )
         select count(*)::int as audience,
-               count(*) filter (where abs(hashtext(${c.id}::text || p.id::text)) % 100 < ${c.control_pct})::int as control,
-               count(*) filter (where p.phone_hash is null)::int as no_phone,
-               count(*) filter (where coalesce((p.marketing_consent->>'whatsapp')::boolean, false) = false or p.opted_out_at is not null)::int as no_consent,
-               count(*) filter (where p.self_excluded)::int as self_excluded,
-               count(*) filter (where p.rg_hold_until > now() or p.rg_level >= 3)::int as risk_locked
-        from players p ${w}`);
+               count(*) filter (where control)::int as control,
+               count(*) filter (where not control and reason = 'elegivel')::int as eligible,
+               count(*) filter (where not control and reason = 'autoexcluido')::int as self_excluded,
+               count(*) filter (where not control and reason = 'trava_de_risco')::int as risk_locked,
+               count(*) filter (where not control and reason = 'canal_sem_contato')::int as no_contact,
+               count(*) filter (where not control and reason = 'sem_consentimento')::int as no_consent,
+               count(*) filter (where not control and reason = 'limite_de_frequencia')::int as frequency_capped
+        from audience`);
       return {
-        audience: r!.audience, control: r!.control, test: r!.audience - r!.control,
-        knownSuppressed: { sem_celular: r!.no_phone, opt_out_ou_sem_opt_in: r!.no_consent, autoexcluido: r!.self_excluded, trava_de_risco: r!.risk_locked },
+        audience: r!.audience, control: r!.control, test: r!.audience - r!.control, eligible: r!.eligible, channel,
+        blocked: { sem_consentimento: r!.no_consent, autoexcluido: r!.self_excluded, trava_de_risco: r!.risk_locked, canal_sem_contato: r!.no_contact, limite_de_frequencia: r!.frequency_capped },
       };
     });
   }

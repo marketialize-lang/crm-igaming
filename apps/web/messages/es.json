@@ -840,7 +840,25 @@
       "cancel": "Cancelar",
       "confirm": "Pausar todo ahora"
     },
-    "missingVars": "La plantilla usa {vars}, pero falta elegir el valor: el mensaje saldría con un espacio vacío. Elija el bono / indique el enlace."
+    "missingVars": "La plantilla usa {vars}, pero falta elegir el valor: el mensaje saldría con un espacio vacío. Elija el bono / indique el enlace.",
+    "preview": {
+      "title": "Vista previa de la regla",
+      "desc": "La muestra usa eventos recientes (hasta {hours} h); las reglas por ritmo usan el retraso actual. Los bloqueos se volverán a comprobar al enviar.",
+      "candidates": "Personas en el grupo reciente",
+      "eligible": "Pueden recibir",
+      "blocked": "Bloqueados",
+      "confirm": "Activar regla",
+      "cancel": "Volver",
+      "empty": "Ningún evento reciente coincide con este activador.",
+      "reasons": {
+        "sem_consentimento": "Sin consentimiento o baja",
+        "autoexcluido": "Autoexcluidos",
+        "trava_de_risco": "Bloqueo por riesgo",
+        "canal_sem_contato": "Sin contacto en el canal",
+        "limite_de_frequencia": "Límite de frecuencia"
+      },
+      "channel": "Canal"
+    }
   },
   "campaigns": {
     "titleA": "Campañas",
@@ -918,7 +936,24 @@
         "later": "Programar"
       },
       "rules": "Solo recibe quien dio su consentimiento. Los autoexcluidos y quienes pidieron salir nunca reciben. El horario de silencio y el límite diario por persona valen para todos — los envíos fuera de horario salen a la mañana siguiente.",
-      "preview": "Vista previa",
+      "preview": {
+        "title": "Vista previa del alcance",
+        "desc": "Vista previa del canal {channel}. La elegibilidad se verificará de nuevo al enviar.",
+        "audience": "Público de prueba",
+        "eligible": "Pueden recibir",
+        "control": "Grupo de control",
+        "blockedTotal": "Bloqueados",
+        "discard": "Descartar campaña",
+        "confirm": "Confirmar y enviar",
+        "reasons": {
+          "sem_consentimento": "Sin consentimiento o baja",
+          "autoexcluido": "Autoexcluidos",
+          "trava_de_risco": "Bloqueo por riesgo",
+          "canal_sem_contato": "Sin contacto en el canal",
+          "limite_de_frequencia": "Límite de frecuencia"
+        },
+        "confirmSchedule": "Confirmar y programar"
+      },
       "previewNote": "Cada jugador recibe en su propio idioma, con su nombre y su código.",
       "sendNow": "Enviar ahora",
       "schedule": "Programar",
@@ -2810,7 +2845,12 @@
       "imageHint": "Use un proveedor compatible con OpenAI y un modelo de revisión con soporte de imagen.",
       "promptPreset": "Prompt base",
       "customPrompt": "Escribir un prompt propio",
-      "imagePromptNames": { "welcome": "Bono de bienvenida", "reload": "Recarga", "freeSpins": "Tiradas gratis", "reactivation": "Reactivación" },
+      "imagePromptNames": {
+        "welcome": "Bono de bienvenida",
+        "reload": "Recarga",
+        "freeSpins": "Tiradas gratis",
+        "reactivation": "Reactivación"
+      },
       "imagePrompts": {
         "welcome": "Cree una imagen promocional abstracta para presentar un bono de bienvenida. Use los colores de la casa y una composición limpia, con espacio para el texto que añadirá el CRM. Sin personas, menores de edad, dinero, monedas, promesas de premios ni ganancias garantizadas.",
         "reload": "Cree una imagen promocional abstracta para una campaña de recarga. Use los colores de la casa y una composición limpia, con espacio para el texto que añadirá el CRM. Sin personas, menores de edad, dinero, monedas, promesas de premios ni ganancias garantizadas.",

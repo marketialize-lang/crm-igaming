@@ -840,7 +840,25 @@
       "cancel": "Cancelar",
       "confirm": "Pausar tudo agora"
     },
-    "missingVars": "O modelo usa {vars}, mas falta escolher o valor: a mensagem sairia com um espaço vazio. Escolha o bônus / informe o link."
+    "missingVars": "O modelo usa {vars}, mas falta escolher o valor: a mensagem sairia com um espaço vazio. Escolha o bônus / informe o link.",
+    "preview": {
+      "title": "Prévia da régua",
+      "desc": "A amostra usa eventos frescos (até {hours}h); réguas por ritmo usam o atraso atual. Os bloqueios serão conferidos novamente ao enviar.",
+      "candidates": "Pessoas no recorte recente",
+      "eligible": "Podem receber",
+      "blocked": "Bloqueios",
+      "confirm": "Ativar régua",
+      "cancel": "Voltar",
+      "empty": "Nenhum evento recente corresponde ao gatilho.",
+      "reasons": {
+        "sem_consentimento": "Sem consentimento ou opt-out",
+        "autoexcluido": "Autoexcluídos",
+        "trava_de_risco": "Trava de risco",
+        "canal_sem_contato": "Canal sem contato",
+        "limite_de_frequencia": "Limite de frequência"
+      },
+      "channel": "Canal"
+    }
   },
   "campaigns": {
     "titleA": "Campanhas",
@@ -918,7 +936,24 @@
         "later": "Agendar"
       },
       "rules": "Só recebe quem deu consentimento. Autoexcluídos e quem pediu para sair nunca recebem. Horário de silêncio e limite diário por pessoa valem para todos — envios fora do horário saem na manhã seguinte.",
-      "preview": "Prévia",
+      "preview": {
+        "title": "Prévia de alcance",
+        "desc": "Prévia para o canal {channel}. A elegibilidade será conferida de novo na hora do envio.",
+        "audience": "Público de teste",
+        "eligible": "Podem receber",
+        "control": "Grupo de controle",
+        "blockedTotal": "Bloqueados",
+        "discard": "Descartar campanha",
+        "confirm": "Confirmar e enviar",
+        "reasons": {
+          "sem_consentimento": "Sem consentimento ou opt-out",
+          "autoexcluido": "Autoexcluídos",
+          "trava_de_risco": "Trava de risco",
+          "canal_sem_contato": "Canal sem contato",
+          "limite_de_frequencia": "Limite de frequência"
+        },
+        "confirmSchedule": "Confirmar e agendar"
+      },
       "previewNote": "Cada jogador recebe no próprio idioma, com o nome e o código dele.",
       "sendNow": "Enviar agora",
       "schedule": "Agendar",
@@ -2810,7 +2845,12 @@
       "imageHint": "Use um provedor compatível com OpenAI e um modelo de revisão com suporte a imagem.",
       "promptPreset": "Prompt-base",
       "customPrompt": "Escrever um pedido próprio",
-      "imagePromptNames": { "welcome": "Bônus de boas-vindas", "reload": "Recarga", "freeSpins": "Rodadas grátis", "reactivation": "Reativação" },
+      "imagePromptNames": {
+        "welcome": "Bônus de boas-vindas",
+        "reload": "Recarga",
+        "freeSpins": "Rodadas grátis",
+        "reactivation": "Reativação"
+      },
       "imagePrompts": {
         "welcome": "Crie uma arte promocional abstrata para apresentar um bônus de boas-vindas. Use as cores da casa e uma composição limpa, reservando espaço para texto que será inserido pelo CRM. Sem pessoas, menores de idade, dinheiro, moedas, promessa de prêmio ou ganho garantido.",
         "reload": "Crie uma arte promocional abstrata para uma campanha de recarga. Use as cores da casa e uma composição limpa, reservando espaço para texto que será inserido pelo CRM. Sem pessoas, menores de idade, dinheiro, moedas, promessa de prêmio ou ganho garantido.",

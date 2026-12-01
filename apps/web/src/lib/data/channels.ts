@@ -127,6 +127,22 @@ export class SmsEstimatePending extends Error {
   }
 }
 
+/** Campanha criada como rascunho; a prévia de alcance precisa ser revisada antes do envio. */
+export class CampaignPreviewPending extends Error {
+  constructor(readonly campaignId: string, readonly preview: CampaignReachPreview, readonly estimate: SmsEstimate | null = null) {
+    super("campaign_preview_pending");
+  }
+}
+
+export interface CampaignReachPreview {
+  audience: number;
+  control: number;
+  test: number;
+  eligible: number;
+  channel: string;
+  blocked: Record<string, number>;
+}
+
 export const channelsApi = {
   config: (brandId: string) => req<ChannelsConfig>("GET", `/brands/${brandId}/channels`),
   putEmail: (brandId: string, b: EmailConfigInput) => req<ChannelsConfig>("PUT", `/brands/${brandId}/channels/email`, b),

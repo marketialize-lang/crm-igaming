@@ -28,6 +28,7 @@ import { ChannelPicker, ChannelsReportTable, channelsFrom, channelsPayload, chan
 import { SmartOptionsField, smartFrom, smartPayload } from "@/components/wa-economy";
 import { dateTime, duration, money, num, percent } from "@/lib/format";
 import { cn } from "@/lib/cn";
+import { req } from "@/lib/data/http";
 
 type Kind = JourneyStep["type"];
 const KINDS: Kind[] = ["esperar", "condicao", "mensagem", "tarefa", "atribuir", "tag"];
@@ -163,16 +164,29 @@ function JourneyList({ onEdit }: { onEdit: (j: Journey) => void }) {
   const q = useQuery({ queryKey: ["journeys", brandId], queryFn: () => ds.listJourneys(brandId) });
   const manage = can("settings.manage");
   const list = (q.data ?? []).filter((j) => j.status !== "archived");
+  const [pending, setPending] = useState<{ journey: Journey; preview: { candidates: number; eligible: number; channel: string; lookbackHours: number; blocked: Record<string, number> } } | null>(null);
 
   async function setStatus(j: Journey, status: Journey["status"]) {
     await ds.setJourneyStatus(j.id, status);
     qc.invalidateQueries({ queryKey: ["journeys"] });
   }
 
+  async function previewActivation(j: Journey) {
+    const preview = await req<{ candidates: number; eligible: number; channel: string; lookbackHours: number; blocked: Record<string, number> }>("POST", `/journeys/${j.id}/preview`);
+    setPending({ journey: j, preview });
+  }
+
+  async function confirmActivation() {
+    if (!pending) return;
+    await setStatus(pending.journey, "active");
+    setPending(null);
+  }
+
   if (q.isLoading) return <Skeleton className="h-60" />;
   if (q.error) return <QueryError error={q.error} />;
   if (!list.length) return <div className="rounded-2xl border border-dashed border-line px-4 py-10 text-center text-sm text-muted">{t("empty")}</div>;
   return (
+    <>
     <div className="grid gap-4 xl:grid-cols-2">
       {list.map((j) => (
         <div key={j.id} className="card space-y-4 p-5">
@@ -204,7 +218,7 @@ function JourneyList({ onEdit }: { onEdit: (j: Journey) => void }) {
                 <Pause size={13} /> {t("pauseOne")}
               </button>
             ) : (
-              <button className="btn-primary px-3 py-1.5 text-xs" onClick={() => setStatus(j, "active")} disabled={!manage}>
+              <button className="btn-primary px-3 py-1.5 text-xs" onClick={() => void previewActivation(j)} disabled={!manage}>
                 <Play size={13} /> {t("activate")}
               </button>
             )}
@@ -212,6 +226,25 @@ function JourneyList({ onEdit }: { onEdit: (j: Journey) => void }) {
         </div>
       ))}
     </div>
+    {pending && <Modal open onClose={() => setPending(null)} title={t("preview.title")}>
+      <div className="space-y-3" data-tour="journey-reach-preview">
+        <p className="text-sm text-muted">{t("preview.desc", { hours: pending.preview.lookbackHours })}</p>
+        <div className="grid grid-cols-2 gap-2 rounded-xl border border-line bg-panel2 p-3 text-sm">
+          <div>{t("preview.candidates")}: <b>{num(pending.preview.candidates, locale, chinese)}</b></div>
+          <div>{t("preview.eligible")}: <b className="text-up">{num(pending.preview.eligible, locale, chinese)}</b></div>
+          <div>{t("preview.blocked")}: <b>{num(Object.values(pending.preview.blocked).reduce((a, b) => a + b, 0), locale, chinese)}</b></div>
+          <div>{t("preview.channel")}: <b>{pending.preview.channel}</b></div>
+        </div>
+        {pending.preview.candidates > 0 ? <div className="space-y-1 rounded-xl border border-line bg-panel2/50 p-3 text-xs">
+          {Object.entries(pending.preview.blocked).map(([reason, count]) => <div key={reason} className="flex justify-between gap-3"><span>{t(`preview.reasons.${reason}`)}</span><b>{num(count, locale, chinese)}</b></div>)}
+        </div> : <p className="rounded-xl border border-line p-3 text-xs text-muted">{t("preview.empty")}</p>}
+        <div className="flex justify-end gap-2">
+          <button className="btn-ghost" onClick={() => setPending(null)}>{t("preview.cancel")}</button>
+          <button className="btn-primary" onClick={() => void confirmActivation()}><Play size={14} /> {t("preview.confirm")}</button>
+        </div>
+      </div>
+    </Modal>}
+    </>
   );
 }
 

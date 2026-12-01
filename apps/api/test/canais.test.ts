@@ -302,6 +302,25 @@ describe("e-mail", () => {
     assert.equal((await multi(p2.id)).reason, "limite_diario");
     await dispatch();
   });
+
+  test("revalida o limite diário ao despachar uma mensagem já enfileirada", async () => {
+    const p = await mk();
+    const first = await multi(p.id);
+    const second = await multi(p.id);
+    assert.deepEqual([first.status, second.status], ["na_fila", "na_fila"]);
+    const original = (await q(`select settings from brands where id = $1`, [brand.id]))[0].settings;
+    try {
+      await q(`update brands set settings = jsonb_set(coalesce(settings, '{}'::jsonb), '{whatsappPolicy,dailyCapPerPerson}', '1'::jsonb, true) where id = $1`, [brand.id]);
+      const dispatchOne = (ch as unknown as { dispatchOne: (tenantId: string, id: string, now: Date) => Promise<string> }).dispatchOne.bind(ch);
+      await dispatchOne(ctx.a.tenantId, first.messageId, new Date());
+      await dispatchOne(ctx.a.tenantId, second.messageId, new Date());
+      const states = await Promise.all([cm(first.messageId), cm(second.messageId)]);
+      assert.deepEqual(states.map((m) => m.status).sort(), ["suprimida", "entregue"]);
+      assert.equal(states.find((m) => m.status === "suprimida")?.suppression_reason, "limite_diario");
+    } finally {
+      await q(`update brands set settings = $1::jsonb where id = $2`, [JSON.stringify(original), brand.id]);
+    }
+  });
 });
 
 describe("Web Push e pop-up (API publica do site)", () => {

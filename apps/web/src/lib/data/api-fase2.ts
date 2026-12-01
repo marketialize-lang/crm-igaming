@@ -23,7 +23,7 @@ import {
   type UserLite,
   type WaAccount,
 } from "./types";
-import { SmsEstimatePending, type SmsEstimate } from "./channels";
+import { CampaignPreviewPending, type CampaignReachPreview } from "./channels";
 
 type F2 = Pick<
   DataSource,
@@ -303,13 +303,14 @@ export const fase2Api: F2 = {
       scheduledFor: input.scheduledAt,
       ...(input.smart ? { smart: input.smart } : {}),
     });
-    // SMS pago: estimativa de custo antes de enviar (a pagina mostra e pede confirmacao; o servidor tambem exige).
+    const preview = await req<CampaignReachPreview>("POST", `/campaigns/${c.id}/preview`);
+    // SMS pago: combinar a estimativa com a prévia de bloqueios para uma única confirmação.
+    let estimate = null;
     if (!input.aiDraft && input.multi?.channels?.includes("sms") && !input.multi.freeOnly) {
-      const est = await req<{ sms: SmsEstimate }>("POST", `/campaigns/${c.id}/estimate`);
-      throw new SmsEstimatePending(c.id, est.sms);
+      const est = await req<{ sms: import("./channels").SmsEstimate }>("POST", `/campaigns/${c.id}/estimate`);
+      estimate = est.sms;
     }
-    const sent = await req<ApiCampaign>("POST", `/campaigns/${c.id}/send`);
-    return toCampaign(sent);
+    throw new CampaignPreviewPending(c.id, preview, estimate);
   },
 
   // ---------- conversas

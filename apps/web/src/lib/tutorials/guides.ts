@@ -736,6 +736,32 @@ export const GUIDES: Record<string, Record<GuideLocale, Guide>> = {
       tips: ["El enlace no muestra nombres, contactos ni identificadores reales de jugadores.", "El cierre y su hash son inmutables; los datos tardíos se ajustan en el período siguiente.", "Un extracto pagado no puede reclamarse desde el enlace."],
     },
   },
+  "campaign-reach-preview": {
+    "pt-BR": {
+      why: "A prévia mostra quem pode receber uma campanha ou régua e separa os bloqueios antes da aprovação.",
+      how: "Campanhas > Nova campanha; Réguas > Ativar.",
+      steps: ["Configure público e canal da campanha.", "Revise elegíveis, grupo de controle e bloqueios por consentimento, autoexclusão, risco, contato e frequência.", "Confirme o envio; o servidor recalcula as regras no momento da fila.", "Ao ativar uma régua, veja a amostra de eventos frescos das últimas duas horas; nas réguas de ritmo, a amostra usa o atraso atual.", "Ative a régua; cada mensagem passa pelas supressões de novo ao ser enviada."],
+      tips: ["A prévia da campanha é uma estimativa do momento e pode mudar.", "A prévia da régua mostra eventos recentes que poderiam iniciar o fluxo, não prevê eventos futuros.", "Autoexclusão, risco, falta de consentimento e limite de frequência continuam bloqueando o envio."],
+    },
+    en: {
+      why: "The preview shows who can receive a campaign or journey and separates blocks before approval.",
+      how: "Campaigns > New campaign; Journeys > Activate.",
+      steps: ["Set the campaign audience and channel.", "Review eligible recipients, the control group, and blocks for consent, self-exclusion, risk, contact, and frequency.", "Confirm sending; the server recalculates the rules when it queues messages.", "When activating a journey, review fresh events from the last two hours; rhythm journeys use the current overdue cohort.", "Activate the journey; each message is checked again at send time."],
+      tips: ["Campaign reach is an estimate and can change.", "Journey preview shows recent events that could start the flow; it does not predict future events.", "Self-exclusion, risk, missing consent, and frequency limits continue to block messages."],
+    },
+    "zh-CN": {
+      why: "预览会在批准前展示活动或自动流程的可触达人数及各类拦截原因。",
+      how: "「活动」> 新建活动；「自动流程」> 启用。",
+      steps: ["设置活动受众和渠道。", "查看可接收人数、对照组以及同意状态、自我排除、风险、联系方式和频次限制的拦截数量。", "确认发送；服务器会在消息入队时重新计算规则。", "启用自动流程前，查看过去两小时的新鲜事件；节奏流程使用当前逾期用户样本。", "启用流程；每条消息发送时都会再次检查。"],
+      tips: ["活动触达预览是当前估算，可能变化。", "自动流程预览展示近期可能触发流程的事件，不预测未来事件。", "自我排除、风险、缺少同意以及频次上限仍会拦截消息。"],
+    },
+    es: {
+      why: "La vista previa muestra quién puede recibir una campaña o regla y separa los bloqueos antes de aprobar.",
+      how: "Campañas > Nueva campaña; Reglas > Activar.",
+      steps: ["Configure el público y el canal de la campaña.", "Revise los destinatarios elegibles, el grupo de control y los bloqueos por consentimiento, autoexclusión, riesgo, contacto y frecuencia.", "Confirme el envío; el servidor vuelve a calcular las reglas al poner los mensajes en cola.", "Al activar una regla, revise los eventos recientes de las últimas dos horas; las reglas de ritmo muestran el grupo actualmente atrasado.", "Active la regla; cada mensaje se verifica de nuevo al enviarse."],
+      tips: ["El alcance de la campaña es una estimación y puede cambiar.", "La vista previa de la regla muestra eventos recientes que podrían iniciar el flujo; no predice eventos futuros.", "La autoexclusión, el riesgo, la falta de consentimiento y el límite de frecuencia siguen bloqueando mensajes."],
+    },
+  },
   "meta-pixel": {
     "pt-BR": {
       why: "O Pixel da Meta envia cadastros e depósitos do servidor para a Conversions API, para que os anúncios otimizem por quem deposita de verdade, mesmo com bloqueadores de rastreamento.",

@@ -409,7 +409,10 @@
     {
       "id": "partner-close",
       "icon": "Receipt",
-      "routes": ["/commissions", "/influencer-statement"],
+      "routes": [
+        "/commissions",
+        "/influencer-statement"
+      ],
       "title": {
         "pt-BR": "Fechamento e contestação de parceiros",
         "en": "Partner closing and disputes",
@@ -433,6 +436,38 @@
         "en": "/tutorials/partner-close/en.vtt",
         "zh-CN": "/tutorials/partner-close/zh-CN.vtt",
         "es": "/tutorials/partner-close/es.vtt"
+      }
+    },
+    {
+      "id": "campaign-reach-preview",
+      "icon": "ShieldCheck",
+      "routes": [
+        "/campaigns",
+        "/journeys"
+      ],
+      "title": {
+        "pt-BR": "Prévia de alcance da campanha",
+        "en": "Campaign reach preview",
+        "zh-CN": "活动触达预览",
+        "es": "Vista previa del alcance"
+      },
+      "summary": {
+        "pt-BR": "Confira quem pode receber e os motivos de bloqueio antes de aprovar campanhas e réguas.",
+        "en": "Review who can receive and why others are blocked before approving campaigns and journeys.",
+        "zh-CN": "批准活动和自动流程前，查看可接收人数及其他用户被拦截的原因。",
+        "es": "Revise quién puede recibir y por qué se bloquea a los demás antes de aprobar campañas y reglas."
+      },
+      "video": {
+        "pt-BR": "/tutorials/campaign-reach-preview/pt-BR.mp4",
+        "en": "/tutorials/campaign-reach-preview/en.mp4",
+        "zh-CN": "/tutorials/campaign-reach-preview/zh-CN.mp4",
+        "es": "/tutorials/campaign-reach-preview/es.mp4"
+      },
+      "captions": {
+        "pt-BR": "/tutorials/campaign-reach-preview/pt-BR.vtt",
+        "en": "/tutorials/campaign-reach-preview/en.vtt",
+        "zh-CN": "/tutorials/campaign-reach-preview/zh-CN.vtt",
+        "es": "/tutorials/campaign-reach-preview/es.vtt"
       }
     },
     {
@@ -750,7 +785,10 @@
     {
       "id": "ai-supervisor",
       "icon": "Bot",
-      "routes": ["/settings/ai/supervisor", "/settings/pocket"],
+      "routes": [
+        "/settings/ai/supervisor",
+        "/settings/pocket"
+      ],
       "title": {
         "pt-BR": "Supervisor de agentes",
         "en": "Agent supervisor",
@@ -779,7 +817,10 @@
     {
       "id": "ai-ready-agents",
       "icon": "Bot",
-      "routes": ["/settings/ai", "/settings/ai/agents"],
+      "routes": [
+        "/settings/ai",
+        "/settings/ai/agents"
+      ],
       "title": {
         "pt-BR": "Agentes prontos de fábrica",
         "en": "Ready-made AI agents",
