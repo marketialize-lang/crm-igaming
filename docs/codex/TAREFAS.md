@@ -451,3 +451,5 @@ Ao terminar cada uma, atualize a seção "Estado" no fim deste arquivo com: tare
 | T36 | | | |
 | T37 | codex/t37-instalacao → main | [#35](https://github.com/marketialize-lang/crm-igaming/pull/35) | Instalação guiada multiplataforma, doctor.sh/doctor.ps1, documentação em 4 idiomas e 6 roteiros de tutorial |
 
+| T40 | codex/t40-conciliacao-api-webhook → main | [#36](https://github.com/marketialize-lang/crm-igaming/pull/36) | Webhook HMAC e polling API com adaptadores, proteção contra replay e divergências na tela da T33 |
+

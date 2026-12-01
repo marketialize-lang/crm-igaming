@@ -13,6 +13,8 @@ Formato: `- [ ] (gravidade) o que é · onde · por que importa · origem`
 - [ ] (baixa) Completar torneios multimarca, regras próprias de inscrição e prevenção de abuso além do ranking/inscrição básica da T35 · `apps/api/src/missions/gamification.service.ts` + painel · a primeira entrega limita o torneio a uma casa e à apuração explícita do ranking · T35
 - [ ] (média) Completar desafios de sequência real e progresso diário com reinício por dia/janela · `apps/api/src/missions/gamification.service.ts` · os tipos consecutivos e metas têm progresso por eventos, mas ainda não quebram sequência após ausência nem reiniciam meta diária · T35
 
+- [ ] (baixa) Implementar torneios com regras próprias de inscrição, classificação, prêmio e prevenção de abuso · `apps/api` + `apps/web` · a T34 entrega missões individuais gratuitas; torneios exigem ranking e mecânica de competição fora desse escopo · T34
+
 - [ ] (média) Ligar qualquer ação futura de oferta iniciada pela fila VIP ao fluxo auditado de aprovação, com nova conferência de consentimento, jogo responsável e limites imediatamente antes do envio · `apps/api/src/money-queue/vip-service-queue.service.ts` · esta entrega mantém ofertas indisponíveis na fila para impedir envio sem esses controles · T30
 - [ ] (baixa) Registrar `vip-service-queue` no catálogo e gerar os arquivos visuais do tutorial · `apps/web/public/tutorials/catalog.json` e `apps/web/public/tutorials/vip-service-queue/**` · os diretórios de saída são reservados para Claude; o roteiro fonte foi entregue em `scripts/tutorials/scripts/vip-service-queue.json` · T30
 
@@ -30,6 +32,8 @@ Formato: `- [ ] (gravidade) o que é · onde · por que importa · origem`
 - [ ] (média) Definir como a integração identifica afiliados sem misturá-los com influenciadores · `apps/api/src/influencers/linking.ts` e contrato v1 · o painel separa as origens armazenadas, mas o vínculo atual por `ref_id` classifica a indicação como influenciador · T11
 
 ## Feito
+
+- [x] (média) Automatizar a ingestão de conciliações por API/webhook dos provedores de pagamento · `apps/api/src/finance/finance-recon.service.ts` · T40 · feito: webhook HMAC raw body com idempotência, adaptador JSON e exemplo dedicado, polling periódico com credenciais cifradas e SSRF básico, divergências fora de ordem na tela da T33
 
 - [x] (média) Teste `influencers › fechamento automatico no dia D+N` falha nas horas da virada do mês entre a meia-noite de São Paulo e a de Nova York (o teste calcula os meses no fuso de NY e a Casa Brasil já virou o mês) · `apps/api/test/influencers.test.ts` · congelar o relógio do teste em meio de mês ou calcular os meses no fuso de cada casa · Claude 01/12 · corrigido: o teste confere os meses até P0
 

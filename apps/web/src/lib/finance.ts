@@ -19,7 +19,7 @@ export interface Dre { revenue: DreLine[]; costs: DreLine[]; expenses: DreLine[]
 export interface CfRow { bucket: string; realizedIn: number; realizedOut: number; forecastIn: number; forecastOut: number; withdrawals: number; net: number; balance: number }
 export interface Cmp { current: number; previous: number; delta: number; deltaPct: number | null }
 export interface ReconLine { id: string; date: string; description: string; amount: string; status: string; suggestions: { kind: "entry" | "settlement"; id: string; score: number; description: string; date: string; amount: string }[] }
-export interface ProviderMapping { id: string; provider: string; paymentMethod: string; columns: Record<string, string>; delimiter: string; toleranceMinutes: number }
+export interface ProviderMapping { id: string; provider: string; paymentMethod: string; columns: Record<string, string>; delimiter: string; toleranceMinutes: number; hasWebhookSecret: boolean; hasApiSecret: boolean; webhookId: string; webhookPath: string; pollUrl: string | null; pollIntervalSeconds: number | null; apiAuthHeader: string; adapterConfig: Record<string, unknown> | null }
 export interface ProviderReconItem { id: string; provider: string; rowNumber: number; providerTransactionId: string | null; transactionId: string | null; statementDate: string | null; statementAmount: string | null; statementCurrency: string | null; statementFee: string | null; providerStatus: string | null; crmAmount: string | null; crmCurrency: string | null; expectedFee: string | null; issue: string; status: string; resolutionNote: string | null }
 
 export const fin = {
@@ -55,7 +55,7 @@ export const fin = {
   reconSet: (id: string, what: "ignore" | "unmatch") => req<{ ok: true }>("POST", `/finance/recon/lines/${id}/${what}`, {}),
   reconAuto: (accountId: string) => req<{ matched: number; pending: number }>("POST", "/finance/recon/auto", { accountId }),
   providerMappings: (accountId: string) => req<ProviderMapping[]>("GET", `/finance/recon/providers${qs({ accountId })}`),
-  saveProviderMapping: (b: unknown) => req<{ id: string }>("PUT", "/finance/recon/providers", b),
+  saveProviderMapping: (b: unknown) => req<{ id: string; webhookSecret?: string; apiSecret?: string; webhookPath: string }>("PUT", "/finance/recon/providers", b),
   importProvider: (b: unknown) => req<{ imported: number; rejected: number; issues: number; byType: Record<string, number> }>("POST", "/finance/recon/providers/import", b),
   providerReconItems: (accountId: string, status: string) => req<{ items: ProviderReconItem[]; counts: { issue: string; status: string; count: number }[] }>("GET", `/finance/recon/providers/items${qs({ accountId, status })}`),
   resolveProviderRecon: (id: string, note: string) => req<{ ok: true }>("POST", `/finance/recon/providers/items/${id}/resolve`, { note }),
