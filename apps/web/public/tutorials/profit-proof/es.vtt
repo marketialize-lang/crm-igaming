@@ -1,122 +1,122 @@
 WEBVTT
 
 1
-00:00:00.450 --> 00:00:01.820
+00:00:00.450 --> 00:00:01.692
 Prueba de ganancia.
 
 2
-00:00:02.100 --> 00:00:09.008
+00:00:01.972 --> 00:00:09.043
 Pruebe con grupo de control cuánta ganancia genera cada automatización de bonos; pausa sola las que dan pérdida.
 
 3
-00:00:10.450 --> 00:00:13.306
+00:00:10.483 --> 00:00:13.200
 Un bono que solo parece rentable sale caro.
 
 4
-00:00:13.586 --> 00:00:22.340
+00:00:13.480 --> 00:00:22.373
 La Prueba de ganancia compara a quienes recibieron la automatización con un grupo de control sorteado y muestra la ganancia incremental real.
 
 5
-00:00:23.783 --> 00:00:29.553
+00:00:23.817 --> 00:00:29.575
 Defina el control global, el control por automatización y el presupuesto mensual de bonos.
 
 6
-00:00:29.834 --> 00:00:33.955
+00:00:29.855 --> 00:00:34.058
 El grupo de control no recibe bono, para una comparación honesta.
 
 7
-00:00:35.383 --> 00:00:41.583
+00:00:35.483 --> 00:00:41.602
 Cada automatización muestra un estado: aprendiendo, ganancia probada, sin prueba o pérdida probada.
 
 8
-00:00:41.863 --> 00:00:46.542
+00:00:41.882 --> 00:00:46.479
 Con variantes de oferta, el piloto reasigna el tráfico cada día.
 
 9
-00:00:47.983 --> 00:00:54.694
+00:00:47.917 --> 00:00:54.488
 Si una automatización da pérdida probada con muestra suficiente, el piloto la pausa solo y le avisa.
 
 10
-00:00:54.974 --> 00:00:58.306
+00:00:54.768 --> 00:00:58.077
 En el registro, use Deshacer para reactivarla.
 
 11
-00:00:59.750 --> 00:01:04.185
+00:00:59.517 --> 00:01:03.870
 Cuando una automatización esté probada, llévela a otras casas.
 
 12
-00:01:04.465 --> 00:01:10.851
+00:01:04.150 --> 00:01:10.733
 Vea la vista previa y cree borradores: cada copia mide de nuevo con su propio grupo de control.
 
 13
-00:01:12.283 --> 00:01:14.118
+00:01:12.150 --> 00:01:13.729
 Un ejemplo en números.
 
 14
-00:01:14.398 --> 00:01:20.609
+00:01:14.009 --> 00:01:20.267
 En el flujo de reactivación, quien lo recibió dejó cuarenta y dos de ganancia real por jugador.
 
 15
-00:01:20.889 --> 00:01:25.429
+00:01:20.547 --> 00:01:25.051
 Quien quedó fuera, sorteado, dejó treinta y uno.
 
 16
-00:01:25.709 --> 00:01:29.401
+00:01:25.331 --> 00:01:29.093
 El efecto del flujo es la diferencia: once por jugador.
 
 17
-00:01:29.681 --> 00:01:36.194
+00:01:29.373 --> 00:01:35.840
 Si el resultado da pérdida y eso se confirma estadísticamente, el flujo se pausa solo.
 
 18
-00:01:36.474 --> 00:01:42.801
+00:01:36.120 --> 00:01:42.413
 Y cuando prueba dos ofertas, la que rinde más pasa a recibir más jugadores automáticamente.
 
 19
-00:01:44.217 --> 00:01:47.491
+00:01:43.850 --> 00:01:47.356
 Para fijarlo, el paso a paso completo.
 
 20
-00:01:47.771 --> 00:01:59.195
+00:01:47.636 --> 00:01:59.084
 En Configuración de la propia página, defina el control global (estándar 5%, de 0 a 20%) y el control por automatización (estándar 10%, mínimo 2%).
 
 21
-00:01:59.475 --> 00:02:05.710
+00:01:59.364 --> 00:02:05.610
 Defina el presupuesto mensual de bonos, el retorno mínimo y los mínimos de días y jugadores por brazo.
 
 22
-00:02:05.990 --> 00:02:11.795
+00:02:05.890 --> 00:02:11.718
 Siga la tabla: ganancia incremental por jugador con intervalo, costo de bono y retorno.
 
 23
-00:02:12.075 --> 00:02:18.031
+00:02:11.998 --> 00:02:18.128
 Si el piloto pausa una automatización, vea el registro y use Deshacer para reactivarla.
 
 24
-00:02:18.311 --> 00:02:27.773
+00:02:18.408 --> 00:02:27.952
 En campañas con variantes de oferta, el piloto reasigna el tráfico todos los días (Thompson sampling) manteniendo una exploración mínima de 5%.
 
 25
-00:02:28.053 --> 00:02:40.940
+00:02:28.232 --> 00:02:40.968
 Cuando una automatización esté con "ganancia probada", use "Llevar a otras casas": elija las casas, vea la vista previa (idioma, moneda del bono, tope de la casa, canales) y cree los borradores.
 
 26
-00:02:41.220 --> 00:02:45.457
+00:02:41.248 --> 00:02:45.602
 Cada copia mide de nuevo, con su propio holdout.
 
 27
-00:02:46.883 --> 00:02:49.600
+00:02:47.017 --> 00:02:49.919
 Confíe en la prueba, no en la intuición.
 
 28
-00:02:49.880 --> 00:02:54.791
+00:02:50.199 --> 00:02:55.075
 Mire esta pantalla cada semana y deje que el piloto pause lo que da pérdida.
 
 29
-00:02:55.071 --> 00:03:00.911
+00:02:55.355 --> 00:03:01.474
 Antes de cualquier modelo, el juego responsable bloquea autoexcluidos y riesgo de daño.
 
 30
-00:03:01.191 --> 00:03:04.778
+00:03:01.754 --> 00:03:05.248
 Los resultados pasados no garantizan ganancias futuras.
 

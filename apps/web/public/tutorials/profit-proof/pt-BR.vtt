@@ -1,122 +1,122 @@
 WEBVTT
 
 1
-00:00:00.450 --> 00:00:02.226
+00:00:00.450 --> 00:00:02.133
 Prova de lucro.
 
 2
-00:00:02.506 --> 00:00:09.020
+00:00:02.413 --> 00:00:08.950
 Prove com grupo de controle quanto lucro cada automação de bônus gera; pausa sozinha as que dão prejuízo.
 
 3
-00:00:10.450 --> 00:00:13.596
+00:00:10.383 --> 00:00:13.564
 Bônus que só parece lucrativo custa caro.
 
 4
-00:00:13.876 --> 00:00:20.749
+00:00:13.844 --> 00:00:20.706
 A Prova de lucro compara quem recebeu a automação com um grupo de controle sorteado e mostra o lucro incremental real.
 
 5
-00:00:22.183 --> 00:00:27.628
+00:00:22.150 --> 00:00:27.827
 Defina o controle global, o controle por automação e o orçamento mensal de bônus.
 
 6
-00:00:27.908 --> 00:00:32.657
+00:00:28.107 --> 00:00:32.844
 O grupo de controle fica sem bônus para servir de comparação honesta.
 
 7
-00:00:34.083 --> 00:00:41.084
+00:00:34.283 --> 00:00:41.168
 Cada automação mostra um estado: aprendendo, provado lucro, sem prova ou prejuízo provado.
 
 8
-00:00:41.364 --> 00:00:45.788
+00:00:41.448 --> 00:00:45.767
 Com variantes de oferta, o piloto realoca o tráfego todo dia.
 
 9
-00:00:47.217 --> 00:00:54.415
+00:00:47.183 --> 00:00:54.289
 Se a automação der prejuízo provado e a amostra for suficiente, o piloto a pausa sozinho e avisa você.
 
 10
-00:00:54.695 --> 00:00:58.155
+00:00:54.569 --> 00:00:57.924
 No registro, use Desfazer para reativar.
 
 11
-00:00:59.583 --> 00:01:03.867
+00:00:59.350 --> 00:01:03.518
 Quando uma automação estiver provada, leve para outras casas.
 
 12
-00:01:04.147 --> 00:01:11.009
+00:01:03.798 --> 00:01:10.520
 Veja a prévia e crie rascunhos: cada cópia mede de novo, com o próprio grupo de controle.
 
 13
-00:01:12.450 --> 00:01:14.644
+00:01:11.950 --> 00:01:14.098
 Um exemplo em números.
 
 14
-00:01:14.924 --> 00:01:21.078
+00:01:14.378 --> 00:01:20.705
 Na régua de reativação, quem recebeu deixou quarenta e dois reais de lucro real por jogador.
 
 15
-00:01:21.358 --> 00:01:25.433
+00:01:20.985 --> 00:01:24.875
 Quem ficou de fora, sorteado, deixou trinta e um.
 
 16
-00:01:25.713 --> 00:01:30.066
+00:01:25.155 --> 00:01:29.636
 O efeito da régua é a diferença: onze reais por jogador.
 
 17
-00:01:30.346 --> 00:01:36.035
+00:01:29.916 --> 00:01:35.826
 Se o resultado der prejuízo e isso for confirmado estatisticamente, a régua pausa sozinha.
 
 18
-00:01:36.315 --> 00:01:43.177
+00:01:36.106 --> 00:01:42.712
 E quando você testa duas ofertas, a que rende mais passa a receber mais jogadores automaticamente.
 
 19
-00:01:44.617 --> 00:01:47.763
+00:01:44.150 --> 00:01:47.470
 Para fixar, o passo a passo completo.
 
 20
-00:01:48.043 --> 00:01:59.572
+00:01:47.750 --> 00:01:59.326
 Em Configurações da própria página, defina o controle global (padrão 5%, de 0 a 20%) e o controle por automação (padrão 10%, mínimo 2%).
 
 21
-00:01:59.852 --> 00:02:06.493
+00:01:59.606 --> 00:02:06.456
 Defina o orçamento mensal de bônus, o retorno mínimo e os mínimos de dias e jogadores por braço.
 
 22
-00:02:06.773 --> 00:02:12.775
+00:02:06.736 --> 00:02:12.738
 Acompanhe a tabela: lucro incremental por jogador com intervalo, custo de bônus e retorno.
 
 23
-00:02:13.055 --> 00:02:19.545
+00:02:13.018 --> 00:02:19.206
 Se uma automação for pausada pelo piloto, veja o registro e use Desfazer para reativar.
 
 24
-00:02:19.825 --> 00:02:28.010
+00:02:19.486 --> 00:02:27.729
 Em campanhas com variantes de oferta, o piloto realoca o tráfego todo dia (Thompson sampling) mantendo exploração mínima de 5%.
 
 25
-00:02:28.290 --> 00:02:41.897
+00:02:28.009 --> 00:02:41.535
 Quando uma automação estiver com "provado lucro", use "Levar para outras casas": escolha as casas, veja a prévia (idioma, moeda do bônus, teto da casa, canais) e crie os rascunhos.
 
 26
-00:02:42.177 --> 00:02:45.857
+00:02:41.815 --> 00:02:45.367
 Cada cópia mede de novo, com holdout próprio.
 
 27
-00:02:47.283 --> 00:02:50.372
+00:02:46.783 --> 00:02:49.918
 Confie na prova, não na intuição.
 
 28
-00:02:50.652 --> 00:02:55.330
+00:02:50.198 --> 00:02:54.854
 Olhe esta tela toda semana e deixe o piloto pausar o que dá prejuízo.
 
 29
-00:02:55.610 --> 00:03:01.160
+00:02:55.134 --> 00:03:00.672
 Antes de qualquer modelo, o jogo responsável bloqueia autoexcluídos e risco de dano.
 
 30
-00:03:01.440 --> 00:03:04.865
+00:03:00.952 --> 00:03:04.295
 Resultados passados não garantem lucro futuro.
 
