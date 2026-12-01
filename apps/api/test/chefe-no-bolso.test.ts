@@ -96,8 +96,20 @@ describe("funcoes puras", () => {
     assert.match(pt, /baleias esfriando\/precoces: 1/);
     assert.match(pt, /Acao X — ABCDE/);
     assert.ok(!pt.includes("JOGADOR-SECRETO") && !pt.includes("5511999998888"));
+    const withAgents = pocketReportText(c, "pt-BR", [], { paused: false, pendingApprovals: 2, agents: [{ enabled: true, dayTokens: 120 }, { enabled: false, dayTokens: 30 }] });
+    assert.match(withAgents, /Agentes IA: ativos · 1\/2 · 150 tokens hoje · 2 aprovacoes pendentes/);
+    assert.match(pocketReportText(c, "en", [], { paused: true, pendingApprovals: 0, agents: [] }), /AI agents: paused/);
     assert.match(pocketReportText(c, "en"), /Daily report/);
     assert.match(pocketReportText(c, "zh-CN"), /日报 — 2026-11-23/);
+  });
+
+  test("relatório do dono inclui resumo agregado dos agentes, respeitando a permissão", async () => {
+    const ownerUser = { id: ownerId, tenantId: ctx.a.tenantId, name: "Dono", email: "owner@test", role: "owner", permissions: ["settings.manage"], brandIds: "all", locale: "pt-BR", baseCurrency: "USD" } as any;
+    const ownerReport = await svc.reportText(ownerUser, "pt-BR");
+    assert.match(ownerReport, /Agentes IA: (?:ativos|sem agente ativo) · \d+\/\d+ · \d+ tokens hoje · \d+ aprovacoes pendentes/);
+    const agentUser = { ...ownerUser, id: agentId, role: "agent", permissions: [] };
+    const agentReport = await svc.reportText(agentUser, "pt-BR");
+    assert.doesNotMatch(agentReport, /Agentes IA:/);
   });
 });
 
