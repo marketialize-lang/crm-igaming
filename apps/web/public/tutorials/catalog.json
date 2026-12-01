@@ -133,7 +133,9 @@
     {
       "id": "integration-validation",
       "icon": "ScanSearch",
-      "routes": ["/integrations"],
+      "routes": [
+        "/integrations"
+      ],
       "title": {
         "pt-BR": "Validar minha integração",
         "en": "Validate my integration",
@@ -1525,6 +1527,68 @@
         "en": "/tutorials/payment-exceptions/en.vtt",
         "zh-CN": "/tutorials/payment-exceptions/zh-CN.vtt",
         "es": "/tutorials/payment-exceptions/es.vtt"
+      }
+    },
+    {
+      "id": "vip-service-queue",
+      "icon": "Crown",
+      "routes": [
+        "/money/vip-service-queue"
+      ],
+      "title": {
+        "pt-BR": "Fila de atendimento VIP",
+        "en": "VIP service queue",
+        "zh-CN": "VIP 客服队列",
+        "es": "Cola de atención VIP"
+      },
+      "summary": {
+        "pt-BR": "Atenda jogadores VIP no prazo, com prioridade pela situação da conta e tempo de espera.",
+        "en": "Serve VIP players on time, prioritized by account situation and waiting time.",
+        "zh-CN": "按账户状况和等待时间排序，按时服务 VIP 玩家。",
+        "es": "Atienda a los jugadores VIP a tiempo, con prioridad por la situación de la cuenta y el tiempo de espera."
+      },
+      "video": {
+        "pt-BR": "/tutorials/vip-service-queue/pt-BR.mp4",
+        "en": "/tutorials/vip-service-queue/en.mp4",
+        "zh-CN": "/tutorials/vip-service-queue/zh-CN.mp4",
+        "es": "/tutorials/vip-service-queue/es.mp4"
+      },
+      "captions": {
+        "pt-BR": "/tutorials/vip-service-queue/pt-BR.vtt",
+        "en": "/tutorials/vip-service-queue/en.vtt",
+        "zh-CN": "/tutorials/vip-service-queue/zh-CN.vtt",
+        "es": "/tutorials/vip-service-queue/es.vtt"
+      }
+    },
+    {
+      "id": "creative-versions",
+      "icon": "Images",
+      "routes": [
+        "/settings/ai/media"
+      ],
+      "title": {
+        "pt-BR": "Versões e aprovação de imagens",
+        "en": "Image versions and approval",
+        "zh-CN": "图片版本与审批",
+        "es": "Versiones y aprobación de imágenes"
+      },
+      "summary": {
+        "pt-BR": "Cada imagem com versão, idioma, custo e quem aprovou; só a versão aprovada entra na campanha.",
+        "en": "Every image with version, language, cost and approver; only the approved version goes into campaigns.",
+        "zh-CN": "每张图片记录版本、语言、成本和审批人；只有已批准的版本可用于活动。",
+        "es": "Cada imagen con versión, idioma, costo y quién aprobó; solo la versión aprobada entra en la campaña."
+      },
+      "video": {
+        "pt-BR": "/tutorials/creative-versions/pt-BR.mp4",
+        "en": "/tutorials/creative-versions/en.mp4",
+        "zh-CN": "/tutorials/creative-versions/zh-CN.mp4",
+        "es": "/tutorials/creative-versions/es.mp4"
+      },
+      "captions": {
+        "pt-BR": "/tutorials/creative-versions/pt-BR.vtt",
+        "en": "/tutorials/creative-versions/en.vtt",
+        "zh-CN": "/tutorials/creative-versions/zh-CN.vtt",
+        "es": "/tutorials/creative-versions/es.vtt"
       }
     }
   ]

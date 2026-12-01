@@ -298,6 +298,18 @@ Na biblioteca de imagens: versão, idioma, formato, modelo/custo de geração, q
 
 Cada tarefa: PR próprio, CI verde, 4 idiomas, roteiro de tutorial quando for função nova, Estado e BACKLOG atualizados.
 
+# Rodada 7 — últimos diferenciais (01/12/2026)
+
+Rodada 6 concluída e no `main`. Faltam os diferenciais 8 e 10 da T19 (`docs/pesquisa/CONCORRENTES-2026-11.md`). Mesmas regras: nada pago, nada de chave real, jogo responsável sempre por cima, nunca usar perda/salário do jogador como critério.
+
+## T33 — Conciliação de pagamentos com os arquivos dos provedores (diferencial 8)
+Em Financeiro › Conciliação: importar CSV/extrato do provedor de pagamento por casa (mapeamento de colunas salvo por provedor: id da transação, data, valor, moeda, taxa, status). Parear com `transactions` do CRM (id externo, depois valor+data±tolerância) e sinalizar: sem par no CRM, sem par no extrato, duplicata, diferença de valor, taxa diferente da cadastrada em custos, diferença cambial, repasse pendente. O financeiro marca cada divergência como resolvida (com nota) — auditado. Reaproveite a conciliação e os custos que já existem; não duplique. Arquivo só processado em memória/servidor do cliente, sem envio externo. Testes com CSV de exemplo (pt/en, vírgula e ponto decimal). Roteiro `payment-reconciliation`. Migração com o próximo número livre (hoje 0038).
+
+## T34 — Missões grátis com orçamento e elegibilidade (diferencial 10)
+Missões simples e gratuitas por casa (completar segurança da conta, confirmar e-mail/telefone, ler uma orientação de jogo responsável, primeiro depósito confirmado quando permitido pela regra da casa). Cada missão: público elegível, período, recompensa (bônus existente), orçamento total e por jogador, limite de concessões, grupo de controle. Progresso visível para o jogador pelo SDK do site; concessão idempotente com detecção de concessão repetida; autoexcluído/risco nunca recebe. Painel com conclusão × controle, orçamento gasto e concessões bloqueadas. Torneios ficam fora (registrar no BACKLOG). Roteiro `free-missions`.
+
+Cada tarefa: PR próprio, CI verde, 4 idiomas, Estado e BACKLOG atualizados.
+
 ## Depois das tarefas
 
 Ao terminar cada uma, atualize a seção "Estado" no fim deste arquivo com: tarefa · branch · link do PR · resumo de uma linha. Claude revisa e faz o merge.
@@ -358,3 +370,5 @@ Ao terminar cada uma, atualize a seção "Estado" no fim deste arquivo com: tare
 | T30 | codex/t30-fila-vip → main | [#30](https://github.com/marketialize-lang/crm-igaming/pull/30) | Fila VIP por casa com SLA por nível, prioridade pela situação da conta e espera, atribuição, resolução e alertas no Chefe no bolso; oferta direta indisponível e pendências registradas no BACKLOG |
 | T31 | codex/t31-criativos → main | [#29](https://github.com/marketialize-lang/crm-igaming/pull/29) | Criativos versionados e rastreáveis por casa/canal, revisão humana, uso restrito a versões aprovadas e restauração com nova aprovação; tutorial `creative-versions` |
 | T32 | wip/fase-1 → main | (feito por Claude) | Guia de canais grátis em espanhol (assistente e painel apontam para ele), filtro de dados pessoais em texto livre nos 4 idiomas, extrato do influenciador em PDF, prévia pública com cache de 60 s por casa |
+| T33 | | | |
+| T34 | | | |
