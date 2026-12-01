@@ -48,7 +48,9 @@
     "finance": "Financeiro",
     "paymentExceptions": "Exceções de pagamento",
     "vipServiceQueue": "Fila VIP",
-    "freeMissions": "Missões grátis"
+    "freeMissions": "Missões grátis",
+    "support": "Suporte",
+    "updates": "Atualizações"
   },
   "login": {
     "titleA": "Entrar no",
@@ -527,14 +529,14 @@
     "validity": "Validade",
     "perpetual": "Vitalícia",
     "trialEnds": "Teste termina em {date}",
-    "updates": "Atualizações até",
+    "updates": "Sempre grátis",
     "licenseId": "Nº da licença",
     "modulesTitle": "Módulos",
     "active": "ativo",
     "notIncluded": "não incluso",
     "buyTitleA": "Tenha o sistema",
     "buyTitleB": "para sempre",
-    "buyText": "Pague uma vez e use para sempre, no seu servidor, com a sua marca. Sem mensalidade.",
+    "buyText": "Licença vitalícia, sem limite de casas, com todos os módulos, suporte vitalício e atualizações futuras grátis.",
     "points": {
       "p1": "Código-fonte e instalação em 1 comando",
       "p2": "Seus dados nunca saem do seu servidor",
@@ -566,13 +568,14 @@
     },
     "updateTitle": "Versão e atualizações",
     "installedVersion": "Versão instalada",
-    "updateText": "Seguro sozinho: o script faz backup, migra, confere a saúde e volta sozinho se algo falhar. Rode no servidor onde o sistema está instalado.",
+    "updateText": "Atualizações futuras grátis, para sempre. O script faz backup, verifica a saúde e volta sozinho se algo falhar.",
     "cmd": {
       "update": "Atualizar (pacote .tar.gz)",
       "rollback": "Desfazer a última atualização"
     },
     "updateGuide": "Guia de atualização",
-    "updateTutorial": "Ver o tutorial"
+    "updateTutorial": "Ver o tutorial",
+    "openUpdates": "Abrir Atualizações"
   },
   "expired": {
     "titleA": "Seu teste",
@@ -2831,7 +2834,40 @@
       "none": "não configurado"
     },
     "save": "Salvar suporte",
-    "saved": "Salvo ✓"
+    "saved": "Salvo ✓",
+    "pageTitle": "Suporte ao vendedor",
+    "pageSubtitle": "Abra e acompanhe chamados. Envie apenas dados técnicos do sistema.",
+    "newTicket": "Abrir chamado",
+    "privacyNotice": "Não inclua nomes, contatos, IDs, documentos ou qualquer dado de jogador. O relatório do doctor foi feito para diagnóstico técnico.",
+    "subject": "Assunto",
+    "description": "Descrição",
+    "doctorReport": "Relatório do doctor (opcional)",
+    "doctorReportHint": "Anexe o arquivo de texto gerado pelo doctor; máximo de 64 KB. Confira antes de enviar.",
+    "reportAttached": "Relatório anexado ({chars} caracteres)",
+    "removeReport": "Remover relatório",
+    "reportTooLarge": "O relatório deve ter no máximo 64 KB.",
+    "openTicket": "Registrar chamado",
+    "sending": "Registrando…",
+    "ticketError": "Não foi possível abrir o chamado.",
+    "ticketCreated": "Chamado {id} registrado. Use um canal abaixo para enviar ao vendedor.",
+    "ticketMessage": "Chamado CAIYUAN {id}",
+    "history": "Histórico de chamados",
+    "noTickets": "Nenhum chamado ainda.",
+    "status": {
+      "open": "Aberto",
+      "closed": "Encerrado por você"
+    },
+    "downloadReport": "Baixar relatório para anexar",
+    "closeTicket": "Encerrar chamado",
+    "channel": {
+      "whatsapp": "Enviar por WhatsApp",
+      "telegram": "Abrir Telegram",
+      "email": "Enviar por e-mail"
+    },
+    "responseDaysLabel": "Prazo para primeira resposta (dias úteis)",
+    "responseDaysHint": "Deixe vazio se ainda não estiver definido.",
+    "responseTime": "Prazo de primeira resposta: até {days} dias úteis.",
+    "responseTimeUnset": "O prazo de primeira resposta será informado pelo vendedor."
   },
   "ai": {
     "workflows": {
@@ -4507,5 +4543,18 @@
       "chargeback": "Chargeback",
       "unknown": "Pagamento pendente"
     }
+  },
+  "updates": {
+    "title": "Atualizações",
+    "subtitle": "Atualize o sistema com o script seguro de atualização.",
+    "promise": "Atualizações futuras grátis, para sempre.",
+    "version": "Versão instalada",
+    "news": "Novidades desta versão",
+    "run": "Copiar comando de atualização",
+    "command": "./infra/update.sh --git",
+    "runHint": "Execute o comando no terminal do servidor. O script faz backup, aplica as migrações, verifica a saúde e restaura a versão anterior se algo falhar.",
+    "guide": "Abrir guia de atualização",
+    "tutorial": "Ver tutorial",
+    "rollback": "Se precisar desfazer, execute ./infra/update.sh --rollback."
   }
 }

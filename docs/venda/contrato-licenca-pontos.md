@@ -36,9 +36,10 @@
 - O cliente é o **controlador** dos dados; o licenciante **não acessa** os dados de produção (o sistema roda no servidor do cliente).
 - Se houver suporte com acesso, é só com autorização escrita, pelo tempo necessário e com registro; aplicar um acordo de tratamento de dados (DPA) quando a lei exigir (LGPD, GDPR e equivalentes).
 
-## 7. Garantias e limites
-- **Sem garantia de resultado** financeiro (depósitos, retenção, receita).
-- Garantia limitada: o software funciona conforme a documentação por **90 dias** após a entrega; correção de defeitos nesse prazo.
+## 7. Suporte, atualizações e limites
+- Suporte vitalício ao produto pelos canais configurados pelo vendedor. Escopo, exclusões e prazo de primeira resposta configurável em dias úteis constam em `SUPORTE-VITALICIO.md`.
+- Atualizações futuras do produto são gratuitas. O cliente aplica cada versão pelo `infra/update.sh`, que faz backup e tenta restaurar a versão anterior em caso de falha.
+- Não há garantia de resultado financeiro. Não há garantia de devolução.
 - Limitação de responsabilidade ao **valor pago** pela licença; exclusão de lucros cessantes e danos indiretos.
 - Nenhuma responsabilidade por mudanças de lei, bloqueios, banimentos de plataformas ou ações de terceiros.
 
@@ -48,7 +49,7 @@
 - Licença do plugin e das bibliotecas dele (incluindo componentes GPL) informadas por escrito.
 
 ## 9. Suporte, atualizações e entrega
-- Escopo da entrega (versão, módulos, documentação, instalação se contratada) e **cronograma** com responsáveis.
+- Escopo da licença (versão, todos os módulos e casas ilimitadas); a instalação cabe ao técnico do cliente. O vendedor presta suporte vitalício conforme `SUPORTE-VITALICIO.md`.
 - Suporte e atualizações conforme pacote contratado (prazo, canal, idioma, horário).
 
 ## 10. Pagamento

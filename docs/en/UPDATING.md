@@ -82,3 +82,5 @@ tar -xzf backups/code-YYYYMMDD-HHMMSS-vX.Y.Z.tar.gz        # puts the previous c
 - Copy the `backups/` folder **off the server** (or use the daily Cloudflare R2 backup, see `INSTALLATION.md`). A backup on the same server does not protect you if you lose the server.
 - Update at a quiet time. Ask the brand platform to resend any events that failed while the system was offline: resending is safe, the same `event_id` never duplicates (see the event contract).
 - When in doubt, run with `--dry-run` first.
+
+All future product updates are free, forever. Lifetime support covers usage questions, system errors and message-based help for the customer’s technician. See `docs/en/venda/LIFETIME-SUPPORT.md` for its scope and the configurable first-response target in business days.

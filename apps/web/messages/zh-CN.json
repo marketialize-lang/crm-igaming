@@ -48,7 +48,9 @@
     "finance": "财务",
     "paymentExceptions": "支付异常",
     "vipServiceQueue": "VIP 队列",
-    "freeMissions": "免费任务"
+    "freeMissions": "免费任务",
+    "support": "支持",
+    "updates": "更新"
   },
   "login": {
     "titleA": "登录",
@@ -527,14 +529,14 @@
     "validity": "有效期",
     "perpetual": "永久",
     "trialEnds": "试用到期:{date}",
-    "updates": "更新服务至",
+    "updates": "永久免费",
     "licenseId": "授权编号",
     "modulesTitle": "功能模块",
     "active": "已启用",
     "notIncluded": "未包含",
     "buyTitleA": "系统买断,",
     "buyTitleB": "永久归您",
-    "buyText": "一次付费,永久使用,部署在您的服务器上,使用您自己的品牌。无月费。",
+    "buyText": "终身许可证，站点数量不限，包含全部模块、终身支持和未来免费更新。",
     "points": {
       "p1": "提供源码,一条命令完成安装",
       "p2": "数据永不离开您的服务器",
@@ -566,13 +568,14 @@
     },
     "updateTitle": "版本与更新",
     "installedVersion": "已安装版本",
-    "updateText": "自身安全:脚本会自动备份、迁移、检查健康状态,出现问题时自动回滚。请在安装系统的服务器上运行。",
+    "updateText": "未来的更新永久免费。脚本会先备份、检查健康状态，若有问题会自动回滚。",
     "cmd": {
       "update": "更新(.tar.gz 包)",
       "rollback": "撤销上次更新"
     },
     "updateGuide": "更新指南",
-    "updateTutorial": "查看教程"
+    "updateTutorial": "查看教程",
+    "openUpdates": "打开更新"
   },
   "expired": {
     "titleA": "您的试用",
@@ -2831,7 +2834,40 @@
       "none": "未设置"
     },
     "save": "保存客服信息",
-    "saved": "已保存 ✓"
+    "saved": "已保存 ✓",
+    "pageTitle": "卖方支持",
+    "pageSubtitle": "提交并跟踪支持请求。只发送系统技术信息。",
+    "newTicket": "提交请求",
+    "privacyNotice": "请勿填写会员姓名、联系方式、ID、证件或任何会员数据。doctor 报告仅用于系统技术诊断。",
+    "subject": "主题",
+    "description": "描述",
+    "doctorReport": "doctor 诊断报告（可选）",
+    "doctorReportHint": "附加 doctor 生成的文本文件；最大 64 KB。发送前请先检查。",
+    "reportAttached": "已附加报告（{chars} 个字符）",
+    "removeReport": "移除报告",
+    "reportTooLarge": "报告不能超过 64 KB。",
+    "openTicket": "创建请求",
+    "sending": "正在创建…",
+    "ticketError": "无法创建支持请求。",
+    "ticketCreated": "请求 {id} 已创建。请使用下方渠道发送给卖方。",
+    "ticketMessage": "CAIYUAN 支持请求 {id}",
+    "history": "请求记录",
+    "noTickets": "还没有支持请求。",
+    "status": {
+      "open": "处理中",
+      "closed": "由您关闭"
+    },
+    "downloadReport": "下载报告并附加",
+    "closeTicket": "关闭请求",
+    "channel": {
+      "whatsapp": "通过 WhatsApp 发送",
+      "telegram": "打开 Telegram",
+      "email": "通过电子邮件发送"
+    },
+    "responseDaysLabel": "首次回复时限（工作日）",
+    "responseDaysHint": "尚未设定时请留空。",
+    "responseTime": "首次回复时限：最多 {days} 个工作日。",
+    "responseTimeUnset": "首次回复时限将由卖方告知。"
   },
   "ai": {
     "workflows": {
@@ -4507,5 +4543,18 @@
       "chargeback": "拒付",
       "unknown": "待处理支付"
     }
+  },
+  "updates": {
+    "title": "更新",
+    "subtitle": "使用安全更新脚本更新系统。",
+    "promise": "未来的更新永久免费。",
+    "version": "已安装版本",
+    "news": "此版本的新内容",
+    "run": "复制更新命令",
+    "command": "./infra/update.sh --git",
+    "runHint": "在服务器终端运行此命令。脚本会先备份，再应用迁移并检查健康状态；若有步骤失败，会恢复到之前的版本。",
+    "guide": "打开更新指南",
+    "tutorial": "观看教程",
+    "rollback": "如需撤销更新，请运行 ./infra/update.sh --rollback。"
   }
 }

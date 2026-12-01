@@ -1210,13 +1210,13 @@ export const GUIDES: Record<string, Record<GuideLocale, Guide>> = {
   },
   "license-updates": {
     "pt-BR": {
-      why: "A licença libera o uso no seu servidor, e as atualizações trazem melhorias e correções. A atualização é um script seguro sozinho que faz backup, migra, confere a saúde e volta sozinho se algo der errado.",
-      how: "Configurações > Licença e atualizações, e o script infra/update.sh no servidor.",
+      why: "A licença vitalícia inclui todos os módulos e casas sem limite. Todas as atualizações futuras são grátis; o script faz backup, verifica a saúde e volta sozinho se algo der errado.",
+      how: "Abra Atualizações no menu do painel e execute infra/update.sh no servidor.",
       steps: [
-        "Em Configurações > Licença e atualizações, copie o ID da instalação e envie ao vendedor para receber o arquivo de licença.",
+        "Em Configurações > Licença, copie o ID da instalação e envie ao vendedor para receber o arquivo de licença.",
         "Carregue o arquivo de licença (ou cole o conteúdo). Sem licença, o sistema roda em modo demonstração ou de teste.",
-        "Veja ali a versão instalada e até quando você tem direito a atualizações.",
-        "Para atualizar, baixe o pacote .tar.gz e rode no servidor: ./infra/update.sh pacote.tar.gz",
+        "Abra Atualizações no menu para ver a versão e ler as novidades. Todas as atualizações futuras são grátis.",
+        "Na tela Atualizações, copie e rode no servidor: ./infra/update.sh --git.",
         "O script faz backup, aplica, migra, reinicia e verifica. Se falhar, restaura sozinho. Para desfazer depois: ./infra/update.sh --rollback",
       ],
       tips: [
@@ -1226,13 +1226,13 @@ export const GUIDES: Record<string, Record<GuideLocale, Guide>> = {
       ],
     },
     en: {
-      why: "The license unlocks use on your server, and updates bring improvements and fixes. The update is a script that is safe on its own and that backs up, migrates, checks health and rolls back by itself if something goes wrong.",
-      how: "Settings > License and updates, and the infra/update.sh script on the server.",
+      why: "The lifetime license includes every module and unlimited brands. All future updates are free; the script backs up, checks health and rolls back by itself if anything goes wrong.",
+      how: "Open Updates from the panel menu, then run infra/update.sh on the server.",
       steps: [
-        "In Settings > License and updates, copy the installation ID and send it to the vendor to receive the license file.",
+        "In Settings > License, copy the installation ID and send it to the vendor to receive the license file.",
         "Load the license file (or paste its content). Without a license the system runs in demo or trial mode.",
-        "Check there the installed version and until when you are entitled to updates.",
-        "To update, download the .tar.gz package and run on the server: ./infra/update.sh package.tar.gz",
+        "Open Updates from the menu to see the installed version and read what is new. All future updates are free.",
+        "On the Updates screen, copy and run this command on the server: ./infra/update.sh --git.",
         "The script backs up, applies, migrates, restarts and checks. If it fails it restores by itself. To undo later: ./infra/update.sh --rollback",
       ],
       tips: [
@@ -1242,13 +1242,13 @@ export const GUIDES: Record<string, Record<GuideLocale, Guide>> = {
       ],
     },
     "zh-CN": {
-      why: "授权允许您在自己的服务器上使用系统,更新则带来改进和修复。更新由脚本完成,自身足够安全:自动备份、迁移、检查健康状态,出问题时自动回滚。",
-      how: "设置 > 授权与更新,以及服务器上的 infra/update.sh 脚本。",
+      why: "终身许可证包含全部模块，站点数量不限。未来更新永久免费；脚本会备份、检查健康状态，失败时自动回滚。",
+      how: "从面板菜单打开“更新”，然后在服务器上运行 infra/update.sh。",
       steps: [
-        "在 设置 > 授权与更新 中复制安装 ID,发给卖方以获取授权文件。",
+        "在 设置 > 授权 中复制安装 ID，发给卖方以获取许可证文件。",
         "上传授权文件(或粘贴其内容)。没有授权时,系统以演示或试用模式运行。",
-        "在同一页面查看已安装的版本以及可更新的截止日期。",
-        "更新时下载 .tar.gz 包,在服务器上运行:./infra/update.sh package.tar.gz",
+        "从菜单打开“更新”查看已安装版本和版本说明。未来更新均免费。",
+        "在“更新”页面复制命令，并在服务器上运行：./infra/update.sh --git。",
         "脚本会自动备份、应用、迁移、重启并检查;失败时自动恢复。之后如需撤销:./infra/update.sh --rollback",
       ],
       tips: [
@@ -1258,13 +1258,13 @@ export const GUIDES: Record<string, Record<GuideLocale, Guide>> = {
       ],
     },
     es: {
-      why: "La licencia habilita el uso en su servidor, y las actualizaciones traen mejoras y correcciones. La actualización es un script seguro por sí solo, que hace respaldo, migra, verifica la salud y revierte solo si algo sale mal.",
-      how: "Configuración > Licencia y actualizaciones, y el script infra/update.sh en el servidor.",
+      why: "La licencia vitalicia incluye todos los módulos y casas ilimitadas. Todas las futuras actualizaciones son gratis; el script crea una copia de seguridad, comprueba la salud y revierte solo si algo falla.",
+      how: "Abra Actualizaciones en el menú del panel y ejecute infra/update.sh en el servidor.",
       steps: [
-        "En Configuración > Licencia y actualizaciones, copie el ID de la instalación y envíelo al vendedor para recibir el archivo de licencia.",
+        "En Configuración > Licencia, copie el ID de la instalación y envíelo al vendedor para recibir el archivo de licencia.",
         "Cargue el archivo de licencia (o pegue el contenido). Sin licencia, el sistema corre en modo demostración o de prueba.",
-        "Vea allí la versión instalada y hasta cuándo tiene derecho a actualizaciones.",
-        "Para actualizar, descargue el paquete .tar.gz y ejecute en el servidor: ./infra/update.sh paquete.tar.gz",
+        "Abra Actualizaciones en el menú para ver la versión instalada y las novedades. Todas las futuras actualizaciones son gratis.",
+        "En la pantalla Actualizaciones, copie y ejecute en el servidor: ./infra/update.sh --git.",
         "El script hace respaldo, aplica, migra, reinicia y verifica. Si falla, restaura solo. Para deshacer después: ./infra/update.sh --rollback",
       ],
       tips: ["Ejecute antes con --dry-run para solo revisar el paquete.", "Los respaldos quedan en la carpeta backups/ del servidor: cópielos también fuera de él.", "Lea docs/es/ACTUALIZACION.md para el paso a paso completo y la restauración manual."],

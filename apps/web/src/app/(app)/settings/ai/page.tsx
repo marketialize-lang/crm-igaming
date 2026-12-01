@@ -345,10 +345,10 @@ function SupportCard() {
   const t = useTranslations("support");
   const qc = useQueryClient();
   const q = useQuery({ queryKey: ["support"], queryFn: supportApi.get, retry: false });
-  const [f, setF] = useState({ whatsapp: "", telegram: "", email: "" });
+  const [f, setF] = useState({ whatsapp: "", telegram: "", email: "", firstResponseBusinessDays: null as number | null });
   const [msg, setMsg] = useState<{ ok: boolean; text: string } | null>(null);
   useEffect(() => {
-    if (q.data) setF({ whatsapp: q.data.whatsapp ? `+${q.data.whatsapp}` : "", telegram: q.data.telegram ? `@${q.data.telegram}` : "", email: q.data.email ?? "" });
+    if (q.data) setF({ whatsapp: q.data.whatsapp ? `+${q.data.whatsapp}` : "", telegram: q.data.telegram ? `@${q.data.telegram}` : "", email: q.data.email ?? "", firstResponseBusinessDays: q.data.firstResponseBusinessDays });
   }, [q.data]);
   const save = useMutation({
     mutationFn: () => supportApi.put(f),
@@ -375,6 +375,9 @@ function SupportCard() {
       </Field>
       <Field label={t("emailLabel")}>
         <input className="input" type="email" value={f.email} onChange={(e) => setF({ ...f, email: e.target.value })} placeholder="suporte@exemplo.com" />
+      </Field>
+      <Field label={t("responseDaysLabel")} hint={t("responseDaysHint")}>
+        <input className="input" type="number" min={1} max={30} value={f.firstResponseBusinessDays ?? ""} onChange={(e) => setF({ ...f, firstResponseBusinessDays: e.target.value ? Number(e.target.value) : null })} />
       </Field>
       <p className="text-[11px] text-muted">{t("envNote", { source: t(`source.${q.data.source}`) })}</p>
       <div className="flex items-center gap-3">

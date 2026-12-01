@@ -150,22 +150,22 @@ A clear attribution rule is worth more than any target.
 清晰的归属规则，比任何 KPI 都重要。
 *Imagem: painel do atendente com depósitos atribuídos.*
 
-## 9. Mensalidade eterna vs. sistema próprio
+## 9. Licença vitalícia, suporte e atualizações
 **pt**
-Os CRMs especializados do setor cobram, em geral, de mil e quinhentos a quinze mil dólares por mês, com preço sob cotação, dados no servidor deles e implantação que leva semanas.
-Construir do zero custa centenas de milhares e meses de equipe.
-Existe uma terceira via que quase ninguém oferece: o sistema pronto, com o código-fonte, rodando no seu servidor. Paga uma vez.
-Quem opera várias casas faz essa conta rápido.
+CAIYUAN combina licença vitalícia sem limite de casas, todos os módulos, suporte vitalício e atualizações futuras grátis.
+O sistema roda no servidor do cliente e os dados permanecem sob seu controle.
+O técnico do cliente faz a instalação com a documentação e pode pedir ajuda por mensagem.
+A oferta completa custa US$ 2.997 e aceita Pix ou USDT.
 **en**
-Specialist CRMs in this industry typically charge US$1,500 to 15,000 a month — quote-only pricing, your data on their servers, weeks to go live.
-Building from scratch costs hundreds of thousands and months of engineering.
-There's a third way almost nobody offers: a ready system, with the source code, running on your own server. Paid once.
-Anyone running multiple brands does that math fast.
+CAIYUAN includes a lifetime license for unlimited brands, every module, lifetime product support, and free future updates.
+It runs on the customer’s server, keeping the data under their control.
+The customer’s technician installs it using the documentation and can ask for help by message.
+The complete offer is US$2,997, payable by Pix or USDT.
 **zh**
-行业里的专业 CRM，一般每月收费 1,500 到 15,000 美元，价格靠询价，数据在别人服务器上，上线要几周。
-自己开发要几十万美元和几个月的人力。
-还有第三条路，几乎没人提供：现成的系统，带源码，装在你自己的服务器上，一次付清。
-多站点的老板，这笔账算得很快。
+CAIYUAN 提供终身许可证，包含不限数量的站点、全部模块、终身产品支持和未来免费更新。
+系统运行在客户自己的服务器上，数据由客户掌控。
+客户的技术人员根据文档自行安装，也可以通过消息向卖方咨询。
+完整方案价格为 US$2,997，可使用 Pix 或 USDT 付款。
 *Imagem: tabela de comparação.*
 
 ## 10. Jogo responsável também é gestão de risco do negócio
