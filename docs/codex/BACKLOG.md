@@ -18,8 +18,6 @@ Formato: `- [ ] (gravidade) o que é · onde · por que importa · origem`
 - [x] (média) Ligar qualquer ação de oferta iniciada pela fila VIP ao fluxo auditado de aprovação, com nova conferência de consentimento, jogo responsável e limites imediatamente antes do envio · `apps/api/src/money-queue/vip-service-queue.service.ts`, despachantes de canal e fila VIP · proposta exige aprovação humana e os controles são revalidados na aprovação e no envio · T41
 - [ ] (baixa) Gerar os arquivos visuais do tutorial da fila VIP · `apps/web/public/tutorials/vip-service-queue/**` · pasta reservada para Claude; catálogo e roteiro fonte foram entregues em `apps/web/public/tutorials/catalog.json` e `scripts/tutorials/scripts/vip-service-queue.json` · T41
 
-
-
 - [ ] (baixa) Reavaliar referências de primeiro e segundo depósito quando houver coortes públicas com amostra e janela explícitas · `docs/pesquisa/REFERENCIAS-DIAGNOSTICO.md` · permite contextualizar as taxas por mercado · T21
 
 - [ ] (decisão) Validar contrato de saldo, autenticação, unidade, medição e códigos de erro do provedor de tokens do vendedor · `apps/api/src/ai/ai-http.ts` · habilita saldo real e reconciliação de consumo externo · T14
@@ -32,6 +30,8 @@ Formato: `- [ ] (gravidade) o que é · onde · por que importa · origem`
 - [ ] (média) Definir como a integração identifica afiliados sem misturá-los com influenciadores · `apps/api/src/influencers/linking.ts` e contrato v1 · o painel separa as origens armazenadas, mas o vínculo atual por `ref_id` classifica a indicação como influenciador · T11
 
 ## Feito
+
+- [x] (média) Caixa de mensagens do jogador no site com token assinado, consentimento e gates RG; inbox gratuito em jornadas, custo zero e Prova de lucro · `apps/api/src/channels`, `apps/site-sdk` · T43 (#41) · tutorial `player-inbox` nos quatro idiomas; testes e CI verdes
 
 - [x] (baixa) Integrar imagens versionadas da biblioteca aos cabeçalhos dos modelos WhatsApp/BM · API e gateway WhatsApp · valida casa, aprovação e canal; usa URL HMAC curta no WhatsApp e upload resumível da Meta na BM; referências ficam nos modelos e campanhas BM herdam o template · T44
 

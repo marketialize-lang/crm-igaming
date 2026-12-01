@@ -446,6 +446,8 @@ Ao terminar cada uma, atualize a seção "Estado" no fim deste arquivo com: tare
 | T38 | codex/t38-cascata-lucro → main | [#34](https://github.com/marketialize-lang/crm-igaming/pull/34) | Cascata de lucro com cálculo único, drill-down, alertas, exportação e relatórios multicanal em quatro idiomas; tutorial `ngr-waterfall` |
 | T41 | codex/t41-fila-vip-ofertas-auditadas → main | [#39](https://github.com/marketialize-lang/crm-igaming/pull/39) | Ofertas da fila VIP com aprovação auditada, rechecagem no despacho, revisão e decisão na fila; tutorial nos quatro idiomas |
 | T42 | codex/t42-proxima-melhor-acao → main | [#40](https://github.com/marketialize-lang/crm-igaming/pull/40) | Próxima melhor ação por jogador com prova segmentada, custo e consentimento por canal, bloqueios RG e aprovação auditada; tutorial `next-best-action` |
+| T43 | codex/t43-caixa-mensagens-site → main | [#41](https://github.com/marketialize-lang/crm-igaming/pull/41) | Caixa de entrada autenticada no SDK e API, canal gratuito em jornadas, custo zero, gates RG/consentimento e tutorial `player-inbox`; CI verde e PR integrado em main |
+
 | T43 | codex/t43-caixa-mensagens-site → main | [#41](https://github.com/marketialize-lang/crm-igaming/pull/41) | Caixa de entrada autenticada no SDK e API, canal gratuito em jornadas, custo zero, gates RG/consentimento e tutorial `player-inbox`; CI em andamento |
 | T44 | codex/t44-imagens-modelos-bm → main | [#43](https://github.com/marketialize-lang/crm-igaming/pull/43) | Imagens versionadas aprovadas em modelos WhatsApp/BM, validação por casa/canal, upload Meta e URL assinada |
 
