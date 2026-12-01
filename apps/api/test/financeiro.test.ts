@@ -288,7 +288,9 @@ describe("conciliacao de extrato do provedor", () => {
     assert.deepEqual(JSON.parse(firstBody), { ok: true, accepted: 2, duplicates: 0, issues: 2 });
     const replay = await send();
     assert.deepEqual(await replay.json(), { ok: true, accepted: 0, duplicates: 2, issues: 0 });
-    const items = (await api(ctx.url, owner, `/finance/recon/providers/items?accountId=${accountId}`)).body.items;
+    const itemResponse = await api(ctx.url, owner, `/finance/recon/providers/items?accountId=${accountId}`);
+    assert.equal(itemResponse.status, 200, JSON.stringify(itemResponse.body));
+    const items = itemResponse.body.items;
     assert.equal(items.filter((x: any) => x.issue === "out_of_order").length, 1);
     assert.equal(items.filter((x: any) => x.issue === "fee_difference").length, 1);
     assert.equal(items.find((x: any) => x.issue === "fee_difference").expectedFee, "3.00000000");

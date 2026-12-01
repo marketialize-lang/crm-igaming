@@ -291,7 +291,7 @@ export class FinanceReconService {
 
   private async ingestEvents(tenantId: string, mappingId: string, events: ProviderSettlement[]) {
     return this.fin.db.withTenant(tenantId, async (tx) => {
-      const mapping = await one(tx, sql`select id, tenant_id, brand_id, account_id, provider from fin_provider_mappings where id = ${mappingId}`);
+      const mapping = await one(tx, sql`select id, tenant_id, brand_id, account_id, provider, payment_method from fin_provider_mappings where id = ${mappingId}`);
       if (!mapping) throw notFound("mapeamento");
       let accepted = 0, duplicates = 0, issues = 0;
       for (const [index, e] of events.entries()) {
