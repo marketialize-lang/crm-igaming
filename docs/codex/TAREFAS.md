@@ -370,5 +370,5 @@ Ao terminar cada uma, atualize a seção "Estado" no fim deste arquivo com: tare
 | T30 | codex/t30-fila-vip → main | [#30](https://github.com/marketialize-lang/crm-igaming/pull/30) | Fila VIP por casa com SLA por nível, prioridade pela situação da conta e espera, atribuição, resolução e alertas no Chefe no bolso; oferta direta indisponível e pendências registradas no BACKLOG |
 | T31 | codex/t31-criativos → main | [#29](https://github.com/marketialize-lang/crm-igaming/pull/29) | Criativos versionados e rastreáveis por casa/canal, revisão humana, uso restrito a versões aprovadas e restauração com nova aprovação; tutorial `creative-versions` |
 | T32 | wip/fase-1 → main | (feito por Claude) | Guia de canais grátis em espanhol (assistente e painel apontam para ele), filtro de dados pessoais em texto livre nos 4 idiomas, extrato do influenciador em PDF, prévia pública com cache de 60 s por casa |
-| T33 | | | |
+| T33 | codex/t33-conciliacao → main | [#32](https://github.com/marketialize-lang/crm-igaming/pull/32) | Conciliação CSV por provedor e casa, pareamento e sete divergências com resolução auditada; migração 0038 e tutorial em quatro idiomas |
 | T34 | | | |
