@@ -16,7 +16,7 @@ describe("onboarding", () => {
     const g = await api(ctx.url, c, "/onboarding");
     assert.equal(g.status, 200, JSON.stringify(g.body));
     assert.equal(g.body.completed, false);
-    assert.equal(g.body.progress.total, 9);
+    assert.equal(g.body.progress.total, 10);
     assert.equal(g.body.steps.connection, undefined);
 
     const p1 = await api(ctx.url, c, "/onboarding", { method: "PUT", body: j({ steps: { language: "done" }, current: "company" }) });

@@ -46,7 +46,8 @@ export class AiSupervisorService {
         where ${scope}
         order by v.name, a.id`);
       const settings = await one(tx, sql`select agents_paused_at, agents_paused_by from ai_settings where tenant_id = ${user.tenantId}`);
-      const pending = await one(tx, sql`select count(*)::int as n from ai_actions where status = 'sugerida'`);
+      const pending = await one(tx, sql`select count(*)::int as n from ai_actions where status = 'sugerida'
+        and ${user.brandIds === "all" ? sql`true` : sql`brand_id = any(${arr(user.brandIds)}::uuid[])`}`);
       return {
         paused: !!settings?.agents_paused_at,
         pausedAt: settings?.agents_paused_at ? iso(settings.agents_paused_at) : null,

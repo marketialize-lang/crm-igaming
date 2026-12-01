@@ -2514,6 +2514,7 @@
       "license": "授权",
       "apikey": "API密钥与回调地址",
       "connection": "测试连接",
+      "aiAgents": "启用智能体",
       "whatsapp": "WhatsApp / BM",
       "channels": "免费渠道",
       "team": "邀请团队",
@@ -2566,6 +2567,31 @@
       "last": "最近一次:{date}",
       "rejected": "有 {n} 个事件被拒绝。请检查签名(HMAC)、平台服务器时间和事件契约。",
       "hint": "暂时找不到开发人员?可先继续,稍后回来:向导会保存您的进度。"
+    },
+    "aiAgents": {
+      "text": "粘贴服务商密钥，分别测试文本和图像，并为此站点创建预置智能体。两项测试使用同一密钥和配置。",
+      "vendorMode": "卖家 Tokens",
+      "byokMode": "您自己的密钥（BYOK）",
+      "key": "Token 密钥",
+      "vendorKeyHint": "文本和图像共用一把卖家密钥；安装配置已设置基础 URL。",
+      "byokKeyHint": "您当前服务商的密钥。如需图像，请在 AI 设置中选择兼容 OpenAI 的服务商。",
+      "keySaved": "AI 密钥已配置，测试将使用已保存的密钥。",
+      "keyRequired": "请先粘贴密钥再测试。",
+      "loading": "正在加载 AI 设置…",
+      "settingsUnavailable": "无法加载 AI 设置。",
+      "openSettings": "打开 AI 设置",
+      "activate": "测试并启用智能体",
+      "working": "正在测试和创建…",
+      "textTest": "文本",
+      "imageTest": "图像",
+      "passed": "正常",
+      "failed": "失败",
+      "imageOptional": "文本智能体仍可使用；请检查图像服务商。",
+      "textTestFailed": "文本测试失败，请在启用前检查密钥和模型。",
+      "created": "已为此站点配置智能体。未经批准不会发送消息。",
+      "dailyEstimate": "按各智能体 Token 上限计算的每日估算",
+      "costEstimate": "最高 US$ {amount}/天",
+      "estimateNote": "估算按每百万输出 Tokens US$ {price} 计算；实际费用取决于使用量。"
     },
     "whatsapp": {
       "text": "可选。连接官方 WhatsApp(Business Manager)以进行大规模群发。不连接时,免费渠道照常可用。"
@@ -2760,9 +2786,9 @@
       "mediaLibrary": "图像库",
       "visualIdentity": "站点视觉标识",
       "colors": "颜色",
-      "colorHint": "最多五种十六进制颜色，以逗号分隔。",
+      "colorHint": "默认使用站点已保存的主色和强调色。您可以输入最多五种十六进制颜色覆盖默认值。",
       "logo": "标志",
-      "logoHint": "不超过 120 kB 的 PNG。",
+      "logoHint": "默认使用站点视觉标识中已保存的标志。您也可以上传不超过 120 kB 的 PNG，为图像助手覆盖该标志。",
       "hasLogo": "标志已保存。",
       "removeLogo": "保存时移除标志",
       "save": "保存",
@@ -2774,6 +2800,15 @@
       "post": "社交帖子",
       "generate": "生成图像",
       "imageHint": "使用兼容 OpenAI 的服务商和支持图像审核的模型。",
+      "promptPreset": "基础提示词",
+      "customPrompt": "编写自定义提示词",
+      "imagePromptNames": { "welcome": "欢迎奖金", "reload": "充值", "freeSpins": "免费旋转", "reactivation": "重新激活" },
+      "imagePrompts": {
+        "welcome": "制作介绍欢迎奖金的抽象宣传图。使用站点颜色，构图简洁，并为 CRM 后续添加的文字留出空间。不要出现人物、未成年人、金钱、硬币、奖品承诺或保证赢钱。",
+        "reload": "制作充值活动的抽象宣传图。使用站点颜色，构图简洁，并为 CRM 后续添加的文字留出空间。不要出现人物、未成年人、金钱、硬币、奖品承诺或保证赢钱。",
+        "freeSpins": "制作免费旋转活动的抽象宣传图。使用站点颜色，构图简洁，并为 CRM 后续添加的文字留出空间。不要出现人物、未成年人、金钱、硬币、奖品承诺或保证赢钱。",
+        "reactivation": "制作邀请客户了解站点新内容的抽象宣传图。使用站点颜色，构图简洁，并为 CRM 后续添加的文字留出空间。不要出现虚假紧迫感、未成年人、金钱、硬币、奖品承诺或保证赢钱。"
+      },
       "download": "下载",
       "noImageAgent": "为此站点启用图像智能体。",
       "operations": "运营检查",
@@ -3067,6 +3102,9 @@
       "saved": "已保存 ✓",
       "test": "测试连接",
       "testOk": "连接正常。",
+      "testText": "文本",
+      "testImage": "图像",
+      "testFailed": "失败",
       "noKeyHelp": "没有自己的密钥?联系客服购买 AI 额度。",
       "usage": "本月用量",
       "ofCap": "/ {cap}",
@@ -3081,7 +3119,9 @@
         "pergunte_aos_dados": "向数据提问",
         "redator": "文案撰写",
         "tradutor": "翻译",
-        "teste": "测试"
+        "teste": "测试",
+        "teste_texto": "文本测试",
+        "teste_imagem": "图像测试"
       }
     },
     "supervisor": {

@@ -2514,6 +2514,7 @@
       "license": "Licencia",
       "apikey": "Clave de API y webhook",
       "connection": "Probar la conexión",
+      "aiAgents": "Activar agentes",
       "whatsapp": "WhatsApp / BM",
       "channels": "Canales gratis",
       "team": "Invitar al equipo",
@@ -2566,6 +2567,31 @@
       "last": "último el {date}",
       "rejected": "{n} evento(s) rechazado(s). Revise la firma (HMAC), el reloj del servidor de la plataforma y el contrato de eventos.",
       "hint": "¿Sin programador ahora? Avance y vuelva después: el asistente guarda su progreso."
+    },
+    "aiAgents": {
+      "text": "Pegue la clave del proveedor, pruebe texto e imagen y cree los agentes listos para esta casa. Ambas pruebas usan la misma clave y configuración.",
+      "vendorMode": "Tokens del vendedor",
+      "byokMode": "su propia clave (BYOK)",
+      "key": "Clave de tokens",
+      "vendorKeyHint": "Una sola clave del vendedor para texto e imágenes; la URL base ya está configurada en la instalación.",
+      "byokKeyHint": "La clave de su proveedor actual. Para imágenes, elija un proveedor compatible con OpenAI en la configuración de IA.",
+      "keySaved": "La clave de IA ya está configurada. La prueba usará la clave guardada.",
+      "keyRequired": "Pegue la clave antes de probar.",
+      "loading": "Cargando la configuración de IA…",
+      "settingsUnavailable": "No se pudo cargar la configuración de IA.",
+      "openSettings": "Abrir configuración de IA",
+      "activate": "Probar y activar agentes",
+      "working": "Probando y creando…",
+      "textTest": "Texto",
+      "imageTest": "Imagen",
+      "passed": "OK",
+      "failed": "Falló",
+      "imageOptional": "Los agentes de texto siguen disponibles; revise el proveedor de imágenes.",
+      "textTestFailed": "Falló la prueba de texto. Revise la clave y el modelo antes de activar.",
+      "created": "Agentes configurados para esta casa. No se envía ningún mensaje sin aprobación.",
+      "dailyEstimate": "Estimación diaria según el límite de tokens de cada agente",
+      "costEstimate": "hasta US$ {amount}/día",
+      "estimateNote": "Estimación con US$ {price} por millón de tokens de salida; el costo real depende del uso."
     },
     "whatsapp": {
       "text": "Opcional. Conecte WhatsApp oficial (Business Manager) para enviar en volumen. Sin él, los canales gratis siguen funcionando."
@@ -2760,9 +2786,9 @@
       "mediaLibrary": "Biblioteca de imágenes",
       "visualIdentity": "Identidad visual de la casa",
       "colors": "Colores",
-      "colorHint": "Hasta cinco colores hexadecimales, separados por comas.",
+      "colorHint": "Por defecto se usan los colores principal y de acento guardados en la casa. Puede indicar hasta cinco colores hexadecimales para reemplazarlos.",
       "logo": "Logotipo",
-      "logoHint": "PNG de hasta 120 kB.",
+      "logoHint": "Por defecto se usa el logotipo guardado en la identidad visual de la casa. Puede subir un PNG de hasta 120 kB para reemplazarlo en el agente de imágenes.",
       "hasLogo": "El logotipo está guardado.",
       "removeLogo": "Quitar logotipo al guardar",
       "save": "Guardar",
@@ -2774,6 +2800,15 @@
       "post": "Publicación",
       "generate": "Generar imagen",
       "imageHint": "Use un proveedor compatible con OpenAI y un modelo de revisión con soporte de imagen.",
+      "promptPreset": "Prompt base",
+      "customPrompt": "Escribir un prompt propio",
+      "imagePromptNames": { "welcome": "Bono de bienvenida", "reload": "Recarga", "freeSpins": "Tiradas gratis", "reactivation": "Reactivación" },
+      "imagePrompts": {
+        "welcome": "Cree una imagen promocional abstracta para presentar un bono de bienvenida. Use los colores de la casa y una composición limpia, con espacio para el texto que añadirá el CRM. Sin personas, menores de edad, dinero, monedas, promesas de premios ni ganancias garantizadas.",
+        "reload": "Cree una imagen promocional abstracta para una campaña de recarga. Use los colores de la casa y una composición limpia, con espacio para el texto que añadirá el CRM. Sin personas, menores de edad, dinero, monedas, promesas de premios ni ganancias garantizadas.",
+        "freeSpins": "Cree una imagen promocional abstracta para una campaña de tiradas gratis. Use los colores de la casa y una composición limpia, con espacio para el texto que añadirá el CRM. Sin personas, menores de edad, dinero, monedas, promesas de premios ni ganancias garantizadas.",
+        "reactivation": "Cree una imagen promocional abstracta para invitar a un cliente a conocer las novedades de la casa. Use sus colores y una composición limpia, con espacio para el texto que añadirá el CRM. Sin urgencia falsa, menores de edad, dinero, monedas, promesas de premios ni ganancias garantizadas."
+      },
       "download": "Descargar",
       "noImageAgent": "Active un agente de imágenes para esta casa.",
       "operations": "Revisión de operaciones",
@@ -3067,6 +3102,9 @@
       "saved": "Guardado ✓",
       "test": "Probar conexión",
       "testOk": "Conexión OK.",
+      "testText": "Texto",
+      "testImage": "Imagen",
+      "testFailed": "Falló",
       "noKeyHelp": "¿Sin clave propia? Hable con soporte para comprar créditos de IA.",
       "usage": "Uso este mes",
       "ofCap": "de {cap}",
@@ -3081,7 +3119,9 @@
         "pergunte_aos_dados": "Pregunte a los datos",
         "redator": "Redactor",
         "tradutor": "Traductor",
-        "teste": "Prueba"
+        "teste": "Prueba",
+        "teste_texto": "Prueba de texto",
+        "teste_imagem": "Prueba de imagen"
       }
     },
     "supervisor": {

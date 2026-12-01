@@ -70,7 +70,7 @@ export const aiApi = {
   status: () => req<AiStatus>("GET", "/ai/status"),
   settings: () => req<AiSettings>("GET", "/ai/settings"),
   putSettings: (b: AiSettingsInput) => req<AiSettings>("PUT", "/ai/settings", b),
-  test: () => req<{ ok: boolean }>("POST", "/ai/test"),
+  test: () => req<{ text: { ok: boolean; error?: string }; image: { ok: boolean; error?: string } }>("POST", "/ai/test"),
   tokenAccount: async () => (await req<{ account: TokenAccount | null }>("GET", "/ai/token-account")).account,
   putTokenAccount: (body: { credit?: number; warningPercent: number; criticalPercent: number }) =>
     req<TokenAccount>("PUT", "/ai/token-account", body),

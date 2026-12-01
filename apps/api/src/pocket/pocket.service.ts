@@ -11,6 +11,7 @@ import { ReportsService } from "../money/reports.service.js";
 import { MoneyQueueService } from "../money-queue/money-queue.service.js";
 import { LiquidityService } from "../liquidity/liquidity.service.js";
 import { AiService } from "../ai/ai.service.js";
+import { AiSupervisorService } from "../ai/ai-supervisor.js";
 import { redactPii } from "../ai/rg-guard.js";
 import { ApiException, badRequest, forbidden, notFound } from "../common/http.js";
 import { ROLE_PERMISSIONS, can, allowedBrand, type ApiPermission } from "../auth/permissions.js";
@@ -19,7 +20,7 @@ import { addDaysStr, localDay, localHour, userTimezone } from "../money/common.j
 import {
   ALERT_CATEGORIES, ALERT_KIND_CATEGORY, COMMAND_PERMISSION, CONFIRM_TTL_MS, DEFAULT_ALERTS, LINK_CODE_TTL_MS, POCKET_CHANNELS, POCKET_LOCALES,
   RateLimiter, actionLine, confirmCode, hookId, kindLabel, linkCode, parseCommand, pocketReportText, splitText, timingSafeEqual, tr, withinWaWindow,
-  type AlertCategory, type PocketChannel, type ReportContent,
+  type AgentReport, type AlertCategory, type PocketChannel, type ReportContent,
 } from "./pocket-core.js";
 import { resetSharedCounters, sharedFirstSeen, sharedHit } from "../common/shared-counter.js";
 import { PocketHttpError, assertTtsUrl, ffmpegAvailable, pocketTransport } from "./pocket-transport.js";
@@ -74,6 +75,7 @@ export class PocketService {
   private get queue() { return this.moduleRef.get(MoneyQueueService, { strict: false }); }
   private get liquidity() { return this.moduleRef.get(LiquidityService, { strict: false }); }
   private ai(): AiService | null { try { return this.moduleRef.get(AiService, { strict: false }); } catch { return null; } }
+  private supervisor(): AiSupervisorService | null { try { return this.moduleRef.get(AiSupervisorService, { strict: false }); } catch { return null; } }
 
   // ------------------------------------------------------------------ sessao do usuario vinculado
   private async loadSession(tx: Tx, userId: string): Promise<SessionUser | null> {
@@ -410,7 +412,11 @@ export class PocketService {
       const date = today ? localDay(clockNow(), tz) : addDaysStr(localDay(clockNow(), tz), -1);
       return this.reports.build(tx, { id: user.id, tenantId: user.tenantId, brandIds: user.brandIds, canManage: can(user, "teams.manage") || can(user, "users.manage") }, "all", null, date, L);
     });
-    const t = pocketReportText(content as unknown as ReportContent, L, topActions);
+    let agentReport: AgentReport | undefined;
+    if (can(user, "settings.manage")) {
+      try { agentReport = await this.supervisor()?.overview(user); } catch { /* relatório financeiro continua disponível */ }
+    }
+    const t = pocketReportText(content as unknown as ReportContent, L, topActions, agentReport);
     return today ? `${tr(L, "todayTitle")}\n${t}` : t;
   }
 

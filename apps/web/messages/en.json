@@ -2514,6 +2514,7 @@
       "license": "License",
       "apikey": "API key and webhook",
       "connection": "Test the connection",
+      "aiAgents": "Activate agents",
       "whatsapp": "WhatsApp / BM",
       "channels": "Free channels",
       "team": "Invite your team",
@@ -2566,6 +2567,31 @@
       "last": "latest at {date}",
       "rejected": "{n} event(s) rejected. Check the signature (HMAC), the platform server clock and the event contract.",
       "hint": "No developer available now? Move on and come back later: the assistant keeps your progress."
+    },
+    "aiAgents": {
+      "text": "Paste the provider key, test text and image, and create the ready-made agents for this brand. Both tests use the same key and settings.",
+      "vendorMode": "Seller tokens",
+      "byokMode": "your own key (BYOK)",
+      "key": "Token key",
+      "vendorKeyHint": "One seller key for text and images; the installation has already configured the base URL.",
+      "byokKeyHint": "Your current provider key. For images, choose an OpenAI-compatible provider in AI settings.",
+      "keySaved": "An AI key is already configured. The test will use the saved key.",
+      "keyRequired": "Paste the key before testing.",
+      "loading": "Loading AI settings…",
+      "settingsUnavailable": "Could not load AI settings.",
+      "openSettings": "Open AI settings",
+      "activate": "Test and activate agents",
+      "working": "Testing and creating…",
+      "textTest": "Text",
+      "imageTest": "Image",
+      "passed": "OK",
+      "failed": "Failed",
+      "imageOptional": "Text agents remain available; check the image provider.",
+      "textTestFailed": "The text test failed. Check the key and model before activating.",
+      "created": "Agents are configured for this brand. No message is sent without approval.",
+      "dailyEstimate": "Daily estimate from each agent's token cap",
+      "costEstimate": "up to US$ {amount}/day",
+      "estimateNote": "Estimate uses US$ {price} per million output tokens; actual cost depends on usage."
     },
     "whatsapp": {
       "text": "Optional. Connect official WhatsApp (Business Manager) to send in volume. Without it, the free channels keep working."
@@ -2760,9 +2786,9 @@
       "mediaLibrary": "Image library",
       "visualIdentity": "Operation visual identity",
       "colors": "Colors",
-      "colorHint": "Up to five hex colors, separated by commas.",
+      "colorHint": "The house's saved primary and accent colors are used by default. Enter up to five hex colors to override them.",
       "logo": "Logo",
-      "logoHint": "PNG up to 120 kB.",
+      "logoHint": "The logo saved in the house's visual identity is used by default. You can upload a PNG up to 120 KB to override it for the image agent.",
       "hasLogo": "The logo is saved.",
       "removeLogo": "Remove logo on save",
       "save": "Save",
@@ -2774,6 +2800,15 @@
       "post": "Social post",
       "generate": "Generate image",
       "imageHint": "Use an OpenAI-compatible provider and a review model with image support.",
+      "promptPreset": "Base prompt",
+      "customPrompt": "Write a custom prompt",
+      "imagePromptNames": { "welcome": "Welcome bonus", "reload": "Reload", "freeSpins": "Free spins", "reactivation": "Reactivation" },
+      "imagePrompts": {
+        "welcome": "Create abstract promotional artwork introducing a welcome bonus. Use the house colors and a clean composition, leaving room for text the CRM will add. No people, minors, money, coins, prize promises or guaranteed winnings.",
+        "reload": "Create abstract promotional artwork for a reload campaign. Use the house colors and a clean composition, leaving room for text the CRM will add. No people, minors, money, coins, prize promises or guaranteed winnings.",
+        "freeSpins": "Create abstract promotional artwork for a free spins campaign. Use the house colors and a clean composition, leaving room for text the CRM will add. No people, minors, money, coins, prize promises or guaranteed winnings.",
+        "reactivation": "Create abstract promotional artwork inviting a customer to explore what is new at the house. Use the house colors and a clean composition, leaving room for text the CRM will add. No false urgency, minors, money, coins, prize promises or guaranteed winnings."
+      },
       "download": "Download",
       "noImageAgent": "Enable an image agent for this operation.",
       "operations": "Operations review",
@@ -3067,6 +3102,9 @@
       "saved": "Saved ✓",
       "test": "Test connection",
       "testOk": "Connection OK.",
+      "testText": "Text",
+      "testImage": "Image",
+      "testFailed": "Failed",
       "noKeyHelp": "No key of your own? Talk to support to buy AI credits.",
       "usage": "Usage this month",
       "ofCap": "of {cap}",
@@ -3081,7 +3119,9 @@
         "pergunte_aos_dados": "Ask your data",
         "redator": "Writer",
         "tradutor": "Translator",
-        "teste": "Test"
+        "teste": "Test",
+        "teste_texto": "Text test",
+        "teste_imagem": "Image test"
       }
     },
     "supervisor": {

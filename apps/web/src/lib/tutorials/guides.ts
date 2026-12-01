@@ -1652,6 +1652,52 @@ export const GUIDES: Record<string, Record<GuideLocale, Guide>> = {
       tips: ["El informe respeta las casas a las que puede acceder cada usuario. La pausa de agentes no bloquea las funciones de IA directas del propietario."]
     }
   },
+  "ai-ready-agents": {
+    "pt-BR": {
+      why: "Ative os agentes da casa com uma configuração de IA compartilhada e limites visíveis.",
+      how: "Configure a chave, valide texto e imagem separadamente e instale os agentes de fábrica.",
+      steps: [
+        "Em Configurações > IA, use uma única chave no modo Tokens do vendedor; sem VENDOR_AI_BASE_URL, configure seu provedor BYOK.",
+        "Salve e clique em Testar. Confira os resultados de texto e imagem individualmente.",
+        "Em Agentes de IA, escolha a casa e crie os agentes prontos. Eles começam em Aprovar; revise respostas-modelo do Suporte antes de aprová-las.",
+        "Confira tetos e custo diário estimado por agente nesta etapa do onboarding e veja o consumo em Configurações > IA."
+      ],
+      tips: ["Uma falha no teste de imagem não impede o uso dos agentes de texto; resolva o endpoint de imagem antes de gerar artes."]
+    },
+    en: {
+      why: "Activate the brand agents with shared AI settings and visible caps.",
+      how: "Configure the key, validate text and images separately, and install the factory agents.",
+      steps: [
+        "In Settings > AI, use one key in Seller tokens mode; without VENDOR_AI_BASE_URL, configure your BYOK provider.",
+        "Save and choose Test. Check the text and image results separately.",
+        "In AI agents, choose the brand and create the ready-made agents. They start in Approve mode; review Support sample answers before approving them.",
+        "Review caps and estimated daily cost per agent in this onboarding step, then check usage in Settings > AI."
+      ],
+      tips: ["An image test failure does not prevent text agents from working; fix the image endpoint before generating artwork."]
+    },
+    "zh-CN": {
+      why: "使用共享 AI 配置和清晰的用量上限启用站点智能体。",
+      how: "配置密钥，分别验证文本和图像，然后安装预置智能体。",
+      steps: [
+        "在设置 > AI 的卖家 Tokens 模式中使用一把密钥；未配置 VENDOR_AI_BASE_URL 时，请设置自己的 BYOK 服务商。",
+        "保存后点击测试，分别查看文本和图像结果。",
+        "在 AI 智能体中选择站点并创建预置项。智能体默认处于批准模式；客服示例答复需先审核再批准。",
+        "在引导流程此步骤查看各智能体的用量上限和每日估算费用，然后在设置 > AI 中查看用量。"
+      ],
+      tips: ["图像测试失败不会影响文本智能体；生成图像前请先修复图像接口。"]
+    },
+    es: {
+      why: "Active los agentes de la casa con una configuración de IA compartida y límites visibles.",
+      how: "Configure la clave, valide texto e imágenes por separado e instale los agentes de fábrica.",
+      steps: [
+        "En Configuración > IA, use una sola clave en modo Tokens del vendedor; sin VENDOR_AI_BASE_URL, configure su proveedor BYOK.",
+        "Guarde y pulse Probar. Revise por separado los resultados de texto e imagen.",
+        "En Agentes de IA, elija la casa y cree los agentes listos. Empiezan en modo Aprobar; revise las respuestas de ejemplo de Soporte antes de aprobarlas.",
+        "Consulte los límites y el costo diario estimado por agente en este paso del asistente y luego revise el consumo en Configuración > IA."
+      ],
+      tips: ["Un fallo en la prueba de imagen no impide usar los agentes de texto; corrija el endpoint de imagen antes de generar diseños."]
+    }
+  },
   "ai-image-agent": {
     "pt-BR": {
       "why": "Gere e revise imagens da identidade da casa.",
