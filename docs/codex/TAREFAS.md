@@ -274,6 +274,30 @@ Antes de aprovar uma campanha/régua: quantos recebem e quantos ficam de fora, c
 
 Cada tarefa: PR próprio, CI verde, 4 idiomas, roteiro de tutorial quando for função nova, Estado e BACKLOG atualizados.
 
+# Rodada 6 — diferenciais restantes e pendências do BACKLOG (01/12/2026)
+
+Rodada 5 concluída e no `main`. Agora os diferenciais 3, 6, 7 e 9 da T19 (`docs/pesquisa/CONCORRENTES-2026-11.md`) e itens técnicos do BACKLOG. Mesmas regras: nada pago, nada de chave real, jogo responsável sempre por cima, nunca usar perda/salário do jogador como critério de contato.
+
+## T28 — Relatório do dono com números verificáveis (diferencial 3)
+Toda resposta do Analista do dono (e do Chefe no bolso quando vier da IA) traz: casa, período, nome da consulta aprovada usada, link "ver no painel" que abre a tela com os mesmos filtros, e custo em tokens da execução. O agente só responde números vindos das ferramentas (nunca inventa); quando faltar dado, diz o que falta. Sugestões que virarem ação vão para a fila de aprovação auditada. Teste: número da resposta = número do painel para o mesmo filtro. Roteiro de tutorial `ai-verified-report`.
+
+## T29 — Margem incremental por jornada (diferencial 6)
+Para cada régua/campanha com grupo de controle: receita incremental menos custos (bônus, canal/BM, comissão de parceiro, taxa de gateway, chargeback, royalty) = margem incremental, com janela de medição, intervalo de incerteza e lista de custos que faltam cadastrar. Reaproveite a prova de lucro e o financeiro existentes; não duplique cálculo. Tela em Automação › Resultado e coluna nova na lista de réguas. Roteiro `journey-margin`.
+
+## T30 — VIP com fila de atendimento e prazo (diferencial 7)
+Fila do gerente VIP por casa: pendências de atendimento e de pagamento dos jogadores VIP/baleia ordenadas por prazo (SLA configurável por nível), com responsável, status e alerta de prazo vencendo (Chefe no bolso). Ofertas a partir da fila passam por consentimento, jogo responsável, limites e aprovação. Prioridade por situação da conta e tempo de espera, **nunca** por perda do jogador. Roteiro `vip-service-queue`.
+
+## T31 — Criativos rastreáveis por casa e canal (diferencial 9)
+Na biblioteca de imagens: versão, idioma, formato, modelo/custo de geração, quem aprovou e quando. Checagem antes do uso (logo/cores da casa, texto proibido: ganho garantido, menores, promessa de dinheiro). Só a versão aprovada aparece para escolher em campanha; histórico de versões com restaurar. Feche também o item do BACKLOG de mídia aprovada no cabeçalho dos modelos WhatsApp/BM se couber. Roteiro `creative-versions`.
+
+## T32 — Pendências do BACKLOG (média/baixa)
+- Detecção de dados pessoais em texto livre antes da análise de conversas (`rg-guard.ts`): endereços, telefones em formatos asiáticos, nomes de terceiros quando possível; testes nos 4 idiomas.
+- Traduzir `docs/CANAIS-GRATIS.md` para espanhol (`docs/es/`) e apontar o assistente para ele.
+- Extrato do influenciador: oferecer PDF além do CSV (ou registrar por que não).
+- Medir/limitar o custo da prévia pública de comissão em casas grandes (cache curto por link).
+
+Cada tarefa: PR próprio, CI verde, 4 idiomas, roteiro de tutorial quando for função nova, Estado e BACKLOG atualizados.
+
 ## Depois das tarefas
 
 Ao terminar cada uma, atualize a seção "Estado" no fim deste arquivo com: tarefa · branch · link do PR · resumo de uma linha. Claude revisa e faz o merge.
@@ -323,9 +347,14 @@ Ao terminar cada uma, atualize a seção "Estado" no fim deste arquivo com: tare
 | T19 | codex/t19-concorrentes → main | [#15](https://github.com/marketialize-lang/crm-igaming/pull/15) | Pesquisa de dez fornecedores e dez propostas priorizadas por valor e esforço |
 | T20 | wip/fase-1 → main | (feito por Claude) | Seção 10 · Agentes de IA: 9 cards (supervisor com selo de próxima atualização), bônus de 100 milhões de tokens, calculadora de economia com a conta à vista, 4 idiomas |
 | T21 | codex/t21-diagnostico-ao-vivo → main | [#8](https://github.com/marketialize-lang/crm-igaming/pull/8) | Contador ao vivo, revelação dos vazamentos, PNG e estimativas no WhatsApp |
-| T22 | wip/fase-1 → main | (parcial, Claude) | Feito: itens 2 e 3 — `POST /ai/agents/factory` cria os 8 agentes de fábrica (instruções em `apps/api/src/ai/ai-presets.ts`, “aprovar”, tetos conservadores, nome no idioma de quem configura) e 24 respostas-modelo do Suporte (4 idiomas, não aprovadas); idempotente; teste `ai-factory.test.ts`; botão “Criar agentes prontos” em Configurações › IA › Agentes. **Falta para o Codex:** itens 1 (uma chave para texto e imagem + Testar separado), 4 (prompts-base de imagem e identidade visual), 5 (passo “Ativar agentes” no onboarding, chamando a mesma rota) e o roteiro `ai-ready-agents` |
-| T23 | wip/fase-1 → main | (parcial, Claude) | Teste intermitente resolvido (causa: holdout global sorteia jogadores do teste e a oferta sai sem link — comportamento correto; o teste agora usa quem recebeu) e `<main>` na página (acessibilidade 97). **Falta para o Codex:** alerta de baleia quando só o ranking muda e single-flight do ranking |
-| T24 | | | |
-| T25 | | | |
-| T26 | | | |
-| T27 | | | |
+| T22 | codex/t22-* → main | #17 #18 #19 #20 + Claude | Uma chave para texto e imagem com Testar separado, identidade e prompts de imagem, passo “Ativar agentes” no onboarding, 8 agentes de fábrica e 24 respostas-modelo; tutorial `ai-ready-agents` |
+| T23 | codex/t23-* → main | #23 #24 + Claude | Teste intermitente corrigido na causa, `<main>`, alerta quando só a posição da baleia muda, ranking com consulta compartilhada por casa |
+| T24 | codex/t24 → main | [#21](https://github.com/marketialize-lang/crm-igaming/pull/21) | Fila de exceções de pagamento por casa; tutorial `payment-exceptions` |
+| T25 | codex/t25 → main | [#26](https://github.com/marketialize-lang/crm-igaming/pull/26) | Fechamento do parceiro com divergências e contestação pelo link; tutorial `partner-close` |
+| T26 | codex/t26 → main | [#27](https://github.com/marketialize-lang/crm-igaming/pull/27) | Validar minha integração com nota de prontidão; tutorial `integration-validation` |
+| T27 | codex/t27 → main | [#28](https://github.com/marketialize-lang/crm-igaming/pull/28) | Prévia de alcance e bloqueios com revalidação no envio; tutorial `campaign-reach-preview` |
+| T28 | | | |
+| T29 | | | |
+| T30 | | | |
+| T31 | | | |
+| T32 | | | |
