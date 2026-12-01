@@ -256,6 +256,7 @@ export class AiAgentsService {
   async houseRules(user: SessionUser, brandId: string) {
     if (!allowedBrand(user, brandId)) throw notFound("casa");
     return this.db.withTenant(user.tenantId, async (tx) => {
+      if (!await one(tx, sql`select id from brands where id = ${brandId}`)) throw notFound("casa");
       const row = await one(tx, sql`select brand_id as "brandId", tone, brand_name as "brandName", support_hours as "supportHours", withdrawal_policy as "withdrawalPolicy", bonus_policy as "bonusPolicy" from ai_brand_agent_rules where brand_id = ${brandId}`);
       return row ?? { brandId, tone: "", brandName: "", supportHours: "", withdrawalPolicy: "", bonusPolicy: "" };
     });

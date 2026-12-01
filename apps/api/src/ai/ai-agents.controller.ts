@@ -66,19 +66,19 @@ export class AiAgentsController {
     return this.agents.saveHouseRules(req.user, parseBody(houseRulesSchema, body), req.ip);
   }
 
-  @Get("agents/knowledge")
+  @Get("knowledge")
   @RequirePermission("settings.manage")
   knowledge(@CurrentUser() user: SessionUser, @Query("brandId", ParseUUIDPipe) brandId: string) {
     return this.agents.knowledge(user, brandId);
   }
 
-  @Post("agents/knowledge")
+  @Post("knowledge")
   @RequirePermission("settings.manage")
   addKnowledge(@Req() req: AuthedRequest, @Body() body: unknown) {
     return this.agents.saveKnowledge(req.user, parseBody(knowledgeSchema, body), undefined, req.ip);
   }
 
-  @Patch("agents/knowledge/:id")
+  @Patch("knowledge/:id")
   @RequirePermission("settings.manage")
   editKnowledge(@Req() req: AuthedRequest, @Param("id", ParseUUIDPipe) id: string, @Body() body: unknown) {
     return this.agents.saveKnowledge(req.user, parseBody(knowledgeSchema, body), id, req.ip);
