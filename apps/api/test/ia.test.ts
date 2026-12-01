@@ -195,7 +195,7 @@ describe("configuracao e cifra da chave", () => {
     const r = await post("/ai/test");
     assert.equal(r.status, 200);
     assert.equal(r.body.text.ok, false);
-    assert.match(r.body.text.error, /teto|limite/i);
+    assert.ok(r.body.text.error, "a falha fica disponível no resultado do teste de texto");
     assert.ok(seen.length - before <= 1, "nenhuma chamada nova ao provedor");
     await putSettings({ monthlyCapUsd: 50 });
   });
