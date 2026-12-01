@@ -33,17 +33,17 @@ GRANT SELECT, INSERT, UPDATE, DELETE ON fin_provider_events TO crm_app;
 CREATE FUNCTION provider_mapping_by_webhook(p_id uuid)
 RETURNS TABLE (tenant_id uuid, mapping_id uuid, secret_enc text)
 LANGUAGE sql SECURITY DEFINER SET search_path = public AS $$
-  SELECT tenant_id, id, webhook_secret_enc FROM fin_provider_mappings WHERE webhook_id = p_id AND webhook_secret_enc IS NOT NULL
+  SELECT m.tenant_id, m.id, m.webhook_secret_enc FROM public.fin_provider_mappings m WHERE m.webhook_id = p_id AND m.webhook_secret_enc IS NOT NULL
 $$;
 REVOKE ALL ON FUNCTION provider_mapping_by_webhook(uuid) FROM PUBLIC;
 GRANT EXECUTE ON FUNCTION provider_mapping_by_webhook(uuid) TO crm_app;
 CREATE FUNCTION provider_mappings_due()
 RETURNS TABLE (tenant_id uuid, id uuid, poll_url text, provider text, adapter_config jsonb, api_secret_enc text, api_auth_header text)
 LANGUAGE sql SECURITY DEFINER SET search_path = public AS $$
-  SELECT tenant_id, id, poll_url, provider, adapter_config, api_secret_enc, api_auth_header
-  FROM fin_provider_mappings
-  WHERE poll_url IS NOT NULL AND (last_polled_at IS NULL OR last_polled_at < now() - make_interval(secs => poll_interval_seconds))
-  ORDER BY last_polled_at NULLS FIRST LIMIT 100
+  SELECT m.tenant_id, m.id, m.poll_url, m.provider, m.adapter_config, m.api_secret_enc, m.api_auth_header
+  FROM public.fin_provider_mappings m
+  WHERE m.poll_url IS NOT NULL AND (m.last_polled_at IS NULL OR m.last_polled_at < now() - make_interval(secs => m.poll_interval_seconds))
+  ORDER BY m.last_polled_at NULLS FIRST LIMIT 100
 $$;
 REVOKE ALL ON FUNCTION provider_mappings_due() FROM PUBLIC;
 GRANT EXECUTE ON FUNCTION provider_mappings_due() TO crm_app;

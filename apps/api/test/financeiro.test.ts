@@ -258,6 +258,10 @@ describe("conciliacao de extrato do provedor", () => {
     await api(ctx.url, owner, "/finance/recon/providers", put({ accountId, provider: "gateway-t40", paymentMethod: "pix", columns: { transactionId: "id", date: "date", amount: "amount", currency: "currency", fee: "fee", status: "status" }, webhookSecret: secret }));
     const mapping = (await api(ctx.url, owner, `/finance/recon/providers?accountId=${accountId}`)).body[0];
     assert.equal(mapping.hasWebhookSecret, true);
+    const lookup = await q(`select mapping_id, secret_enc is not null as has_secret from provider_mapping_by_webhook($1::uuid)`, [mapping.webhookId]);
+    assert.equal(lookup.length, 1, "webhookId deve localizar seu mapeamento e segredo via função pública segura");
+    assert.equal(lookup[0].mapping_id, mapping.id);
+    assert.equal(lookup[0].has_secret, true);
     const endpoint = new URL(mapping.webhookPath as string, ctx.url).toString();
     const raw = JSON.stringify({ events: [
       { eventId: "newer-event", transactionId: "t40-tx-new", date: "2026-11-01T10:05:00Z", amount: "100.00", currency: "BRL", fee: "5.00", status: "settled" },
@@ -268,8 +272,9 @@ describe("conciliacao de extrato do provedor", () => {
     assert.equal(bad.status, 401);
     const send = () => fetch(endpoint, { method: "POST", headers: { "content-type": "application/json", "x-signature": sign(raw) }, body: raw });
     const first = await send();
-    assert.equal(first.status, 200);
-    assert.deepEqual(await first.json(), { ok: true, accepted: 2, duplicates: 0, issues: 2 });
+    const firstBody = await first.text();
+    assert.equal(first.status, 200, firstBody);
+    assert.deepEqual(JSON.parse(firstBody), { ok: true, accepted: 2, duplicates: 0, issues: 2 });
     const replay = await send();
     assert.deepEqual(await replay.json(), { ok: true, accepted: 0, duplicates: 2, issues: 0 });
     const items = (await api(ctx.url, owner, `/finance/recon/providers/items?accountId=${accountId}`)).body.items;
