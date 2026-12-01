@@ -626,7 +626,7 @@ describe("campanhas, imagens e tarefas operacionais", () => {
     assert.equal(versionRow.language, "pt-BR");
     assert.equal(versionRow.format, "image/png");
     assert.deepEqual(versionRow.channels, ["email", "popup"]);
-    assert.equal(versionRow.generation_model, "vision-test");
+    assert.equal(versionRow.generation_model, "image-test");
     assert.ok(Number.isFinite(Number(versionRow.generation_cost_usd)));
     const [stored] = await q(`select png from ai_media_assets where id = $1`, [result.body.id]);
     const metadata = await sharp(stored.png).metadata();
