@@ -640,7 +640,8 @@ describe("campanhas, imagens e tarefas operacionais", () => {
     });
     assert.equal(approval.status, 200, JSON.stringify(approval.body));
     assert.equal(approval.body.status, "approved");
-    assert.equal(approval.body.approvedByName, ctx.a.users.find((u) => u.role === "owner")!.name);
+    const [{ id: ownerId }] = await q(`select id from users where role = 'owner' limit 1`);
+    assert.equal(approval.body.approvedBy, ownerId);
     assert.ok(approval.body.approvedAt);
     assert.equal((await api(ctx.url, owner, `${libraryPath}&channels=email`)).body[0].id, result.body.id);
     const restored = await api(ctx.url, owner, `/ai/media/${result.body.id}/restore`, { method: "POST", body: "{}" });

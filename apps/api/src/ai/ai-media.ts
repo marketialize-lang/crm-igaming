@@ -103,7 +103,7 @@ export class AiMediaService {
     const brief = JSON.stringify({ purpose: body.purpose, brief: redactPii(body.prompt), colors, stylePreferences: agent.instructions });
     const context = { user, fn: "image_generation", brandId: body.brandId, agentId, agentVersion: agent.version, ip };
     const estimate = Math.ceil(width * height / 1024);
-    let usage = { model: agent.model ?? "", costUsd: 0 };
+    let usage = { model: "", costUsd: 0 };
     const encoded = await this.ai.complete({ ...context, onUsage: (value) => { usage = value; } }, system, system + "\n" + brief, estimate, (input) => aiTransport.image(input, size), estimate);
     let png: Buffer;
     try {
