@@ -58,7 +58,6 @@ function toLicense(e: Entitlement): LicenseStatus {
     brandsLimit: e.maxBrands,
     modules: PREMIUM_MODULES.map((key) => ({ key, active: e.plan === "trial" || e.modules.includes(key) })),
     validUntil: e.expiresAt,
-    updatesUntil: null,
     licensee: e.customer,
     licenseId: e.licenseId,
     sales: SALES,

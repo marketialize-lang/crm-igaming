@@ -82,3 +82,5 @@ tar -xzf backups/code-AAAAMMDD-HHMMSS-vX.Y.Z.tar.gz        # devuelve el código
 - Copie la carpeta `backups/` **fuera del servidor** (o use el respaldo diario en Cloudflare R2, vea `INSTALACION.md`). Un respaldo solo en el mismo servidor no protege contra la pérdida del servidor.
 - Actualice en un horario de poco movimiento. Pida a la plataforma de la casa que reenvíe los eventos que fallaron mientras el sistema estuvo fuera de línea: reenviar es seguro, el mismo `event_id` nunca se duplica (vea el contrato de eventos).
 - Ante la duda, ejecute antes con `--dry-run`.
+
+Todas las futuras actualizaciones del producto son gratis, para siempre. El soporte de por vida cubre dudas de uso, errores del sistema y ayuda por mensaje al técnico del cliente. Consulte `docs/es/venda/SOPORTE-VITALICIO.md` para conocer el alcance y el plazo configurable de primera respuesta en días hábiles.

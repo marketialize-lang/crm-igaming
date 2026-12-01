@@ -62,6 +62,7 @@ import { PixelService } from "./meta/pixel.service.js";
 import { PixelController } from "./meta/pixel.controller.js";
 import { MoneyService } from "./money/money.service.js";
 import { ProfitService } from "./profit/profit.service.js";
+import { ProfitReportsService } from "./profit/profit-reports.service.js";
 import { CostsService } from "./profit/costs.service.js";
 import { DailyQueueService } from "./money/daily-queue.service.js";
 import { TeamCommissionService } from "./money/team-commission.service.js";
@@ -212,6 +213,7 @@ import { PocketService } from "./pocket/pocket.service.js";
     PixelService,
     MoneyService,
     ProfitService,
+    ProfitReportsService,
     LiquidityService,
     UpliftService,
     ForecastService,

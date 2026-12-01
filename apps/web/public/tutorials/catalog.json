@@ -752,6 +752,37 @@
       }
     },
     {
+      "id": "ngr-waterfall",
+      "icon": "Scale",
+      "routes": [
+        "/profit"
+      ],
+      "title": {
+        "pt-BR": "Do GGR ao lucro líquido",
+        "en": "From GGR to net profit",
+        "zh-CN": "从 GGR 到净利润",
+        "es": "Del GGR a la ganancia neta"
+      },
+      "summary": {
+        "pt-BR": "Entenda cada degrau da cascata, confira os lançamentos e configure os relatórios enviados.",
+        "en": "Review every waterfall step, inspect source entries and configure delivered reports.",
+        "zh-CN": "查看瀑布图的每个阶段、核对来源记录并配置报告发送。",
+        "es": "Revise cada paso de la cascada, consulte los asientos y configure el envío de informes."
+      },
+      "video": {
+        "pt-BR": "/tutorials/ngr-waterfall/pt-BR.mp4",
+        "en": "/tutorials/ngr-waterfall/en.mp4",
+        "zh-CN": "/tutorials/ngr-waterfall/zh-CN.mp4",
+        "es": "/tutorials/ngr-waterfall/es.mp4"
+      },
+      "captions": {
+        "pt-BR": "/tutorials/ngr-waterfall/pt-BR.vtt",
+        "en": "/tutorials/ngr-waterfall/en.vtt",
+        "zh-CN": "/tutorials/ngr-waterfall/zh-CN.vtt",
+        "es": "/tutorials/ngr-waterfall/es.vtt"
+      }
+    },
+    {
       "id": "ai-token-balance",
       "icon": "Bot",
       "routes": [

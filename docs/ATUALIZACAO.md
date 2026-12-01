@@ -82,3 +82,5 @@ tar -xzf backups/code-AAAAMMDD-HHMMSS-vX.Y.Z.tar.gz        # devolve o código a
 - Copie a pasta `backups/` para **fora do servidor** (ou use o backup diário no Cloudflare R2, ver `INSTALACAO.md`). Backup só no mesmo servidor não protege contra perda do servidor.
 - Atualize em um horário de pouco movimento. Peça à plataforma da casa para reenviar eventos que falharem enquanto o sistema esteve fora do ar: reenviar é seguro, o mesmo `event_id` nunca duplica (veja o contrato de eventos).
 - Em caso de dúvida, rode antes com `--dry-run`.
+
+As atualizações futuras do produto são grátis, para sempre. O suporte vitalício cobre dúvidas de uso, erros do sistema e ajuda por mensagem ao técnico do cliente. Consulte `docs/venda/SUPORTE-VITALICIO.md` para o escopo e o prazo configurável da primeira resposta em dias úteis.

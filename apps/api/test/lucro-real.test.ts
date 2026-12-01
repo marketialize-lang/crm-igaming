@@ -8,7 +8,7 @@ import { Dec, type Fx } from "@crm/commission";
 import { crmEventSchema } from "@crm/shared";
 import {
   computePlayerDay, monthlyTaxTopup, prorateMonth, scenarioRoyalty, taxRuleFor, feeFor, providerOf, UNKNOWN_PROVIDER, UNSPECIFIED_GAME,
-  type CostConfig, type PlayerDayInput,
+  netProfitWaterfall, type CostConfig, type PlayerDayInput,
 } from "../src/profit/profit-math.js";
 import { journeyDefinitionSchema } from "../src/automation/journey-def.js";
 import { setup, login, api, sendEvents, ownerQuery, uid, type TestCtx } from "./helpers.js";
@@ -35,6 +35,17 @@ const day = (o: Partial<PlayerDayInput> = {}): PlayerDayInput => ({
 });
 
 describe("matematica do ledger (pura)", () => {
+  test("cascata líquida aplica cada custo uma vez e preserva o saldo entre degraus", () => {
+    const r = netProfitWaterfall({ ggr: "1000", bonus: "100", tax: "50", paymentFees: "25", royalty: "75", affiliateCommissions: "40", chargebacks: "20", messaging: "10", ai: "5", payroll: "200" });
+    assert.deepEqual(r.stages.map((s) => [s.key, s.amount, s.balance]), [
+      ["ggr", "1000.00", "1000.00"], ["bonus", "-100.00", "900.00"], ["ngr", "900.00", "900.00"],
+      ["tax", "-50.00", "850.00"], ["payment", "-25.00", "825.00"], ["royalty", "-75.00", "750.00"],
+      ["commissions", "-40.00", "710.00"], ["chargebacks", "-20.00", "690.00"], ["messaging", "-10.00", "680.00"],
+      ["ai", "-5.00", "675.00"], ["payroll", "-200.00", "475.00"], ["net", "475.00", "475.00"],
+    ]);
+    assert.equal(r.ngr.toFixed(2), "900.00");
+    assert.equal(r.netProfit.toFixed(2), "475.00");
+  });
   test("royalty por provedor, originais 0% e provedor desconhecido usa o padrao do tenant", () => {
     const r = computePlayerDay(day({
       stake: "1000", payout: "700",
@@ -299,7 +310,7 @@ describe("endpoints", () => {
     assert.equal(r.body.currency, "USD");
     assert.deepEqual([t.ggr, t.bonusCost, t.royaltyCost, t.paymentFees, t.tax, t.commissions, t.netProfit], ["40.00", "2.00", "3.60", "2.40", "100.00", "50.00", "-118.00"]);
     assert.equal(t.taxMinimumTopup, "94.00");
-    assert.deepEqual(r.body.cascade.map((c: any) => c.key), ["ggr", "bonus", "royalty", "payment", "tax", "commissions", "net"]);
+    assert.deepEqual(r.body.cascade.map((c: any) => c.key), ["ggr", "bonus", "ngr", "tax", "payment", "royalty", "commissions", "chargebacks", "messaging", "ai", "payroll", "net"]);
     assert.equal(r.body.gain, "0.00");
     assert.equal(r.body.byCountry.length, 1);
     assert.equal(r.body.byCountry[0].country, "BR");

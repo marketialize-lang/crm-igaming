@@ -48,7 +48,9 @@
     "finance": "Finanzas",
     "paymentExceptions": "Excepciones de pago",
     "vipServiceQueue": "Cola VIP",
-    "freeMissions": "Misiones gratis"
+    "freeMissions": "Misiones gratis",
+    "support": "Soporte",
+    "updates": "Actualizaciones"
   },
   "login": {
     "titleA": "Entrar a",
@@ -527,14 +529,14 @@
     "validity": "Vigencia",
     "perpetual": "Vitalicia",
     "trialEnds": "La prueba termina el {date}",
-    "updates": "Actualizaciones hasta",
+    "updates": "Siempre gratis",
     "licenseId": "N.º de licencia",
     "modulesTitle": "Módulos",
     "active": "activo",
     "notIncluded": "no incluido",
     "buyTitleA": "Tenga el sistema",
     "buyTitleB": "para siempre",
-    "buyText": "Pague una vez y úselo para siempre, en su servidor, con su marca. Sin mensualidad.",
+    "buyText": "Licencia vitalicia sin límite de casas, con todos los módulos, soporte de por vida y futuras actualizaciones gratis.",
     "points": {
       "p1": "Código fuente e instalación en 1 comando",
       "p2": "Sus datos nunca salen de su servidor",
@@ -566,13 +568,14 @@
     },
     "updateTitle": "Versión y actualizaciones",
     "installedVersion": "Versión instalada",
-    "updateText": "Seguro por sí solo: el script hace respaldo, migra, verifica la salud y revierte solo si algo falla. Ejecútelo en el servidor donde está instalado el sistema.",
+    "updateText": "Todas las actualizaciones futuras son gratis, para siempre. El script crea una copia de seguridad, comprueba la salud y revierte solo si algo falla.",
     "cmd": {
       "update": "Actualizar (paquete .tar.gz)",
       "rollback": "Deshacer la última actualización"
     },
     "updateGuide": "Guía de actualización",
-    "updateTutorial": "Ver el tutorial"
+    "updateTutorial": "Ver el tutorial",
+    "openUpdates": "Abrir Actualizaciones"
   },
   "expired": {
     "titleA": "Su prueba",
@@ -2675,8 +2678,8 @@
     }
   },
   "profit": {
-    "titleA": "Ganancia",
-    "titleB": "real",
+    "titleA": "Del GGR a la",
+    "titleB": "ganancia neta",
     "subtitle": "Lo que realmente queda después de bonos, regalías de los juegos, comisiones de pago, impuestos y comisiones — por jugador, casa, país y juego.",
     "period": "Período",
     "lastDays": "Últimos {n} días",
@@ -2694,7 +2697,7 @@
     "empty": "Sin datos en el período. La ganancia real se calcula cada día para el día anterior; use \"Recalcular historial\" si la casa acaba de enviar datos.",
     "perMonth": "/mes",
     "waterfall": "Del GGR a la ganancia real",
-    "waterfallHint": "Cada barra quita una parte del GGR: bonos, regalías, comisión de pago, impuestos y comisiones.",
+    "waterfallHint": "Seleccione cualquier barra para ver la consulta y los asientos de origen.",
     "step": {
       "ggr": "GGR",
       "bonus": "Bonos",
@@ -2702,7 +2705,12 @@
       "payment": "Pago",
       "tax": "Impuesto",
       "commissions": "Comisiones",
-      "net": "Ganancia real"
+      "net": "Ganancia real",
+      "ngr": "NGR",
+      "chargebacks": "Contracargos",
+      "messaging": "Envíos por canal",
+      "ai": "Costo de IA",
+      "payroll": "Nómina"
     },
     "card": {
       "ggr": "GGR",
@@ -2753,6 +2761,49 @@
       "prioritize": "Priorizar",
       "prioritized": "Priorizado",
       "transparency": "Transparencia: los juegos del creador de CAIYUAN tienen regalías configurables (estándar 0%). Priorizar solo destaca al proveedor y lo usa en el escenario de migración; el dueño decide y nada cambia solo."
+    },
+    "detail": {
+      "close": "Cerrar",
+      "query": "Consulta utilizada",
+      "date": "Fecha",
+      "origin": "Consulta y origen",
+      "empty": "No se encontraron asientos de origen para este paso en el período."
+    },
+    "export": {
+      "csv": "Descargar CSV",
+      "pdf": "Descargar PDF",
+      "stage": "Paso",
+      "amount": "Importe"
+    },
+    "comparison": {
+      "title": "Período anterior y meta",
+      "previous": "Período anterior",
+      "net": "Ganancia neta anterior",
+      "target": "Meta mensual",
+      "none": "La comparación usa el período inmediatamente anterior."
+    },
+    "alerts": {
+      "title": "Alertas de costos",
+      "ratio": "sobre GGR frente al período anterior",
+      "none": "Ningún costo aumentó un 20% o más respecto a la proporción del GGR anterior."
+    },
+    "reports": {
+      "title": "Envío de informes de ganancias",
+      "hint": "El agente envía la cascada, las mayores ganancias y pérdidas, la actividad registrada y la ganancia incremental medida. Usa la zona horaria de su cuenta.",
+      "frequency": "Frecuencia",
+      "daily": "Diario",
+      "weekly": "Semanal",
+      "monthly": "Mensual",
+      "channels": "Canales autorizados",
+      "telegram": "Telegram",
+      "whatsapp": "WhatsApp",
+      "email": "Correo electrónico",
+      "language": "Idioma del informe",
+      "userLanguage": "Idioma de la cuenta",
+      "hour": "Enviar desde (hora local)",
+      "enabled": "Activar informes",
+      "save": "Guardar preferencias",
+      "saved": "Preferencias guardadas."
     }
   },
   "costs": {
@@ -2831,7 +2882,40 @@
       "none": "no configurado"
     },
     "save": "Guardar soporte",
-    "saved": "Guardado ✓"
+    "saved": "Guardado ✓",
+    "pageTitle": "Soporte del vendedor",
+    "pageSubtitle": "Abra y consulte solicitudes de soporte. Envíe solo datos técnicos del sistema.",
+    "newTicket": "Abrir solicitud",
+    "privacyNotice": "No incluya nombres, contactos, ID, documentos ni ningún dato de jugadores. El informe de doctor está pensado para el diagnóstico técnico.",
+    "subject": "Asunto",
+    "description": "Descripción",
+    "doctorReport": "Informe de doctor (opcional)",
+    "doctorReportHint": "Adjunte el archivo de texto generado por doctor; máximo 64 KB. Revíselo antes de enviarlo.",
+    "reportAttached": "Informe adjunto ({chars} caracteres)",
+    "removeReport": "Quitar informe",
+    "reportTooLarge": "El informe debe tener 64 KB o menos.",
+    "openTicket": "Crear solicitud",
+    "sending": "Creando…",
+    "ticketError": "No se pudo abrir la solicitud.",
+    "ticketCreated": "Solicitud {id} creada. Use un canal de abajo para enviarla al vendedor.",
+    "ticketMessage": "Solicitud CAIYUAN {id}",
+    "history": "Historial de solicitudes",
+    "noTickets": "Aún no hay solicitudes.",
+    "status": {
+      "open": "Abierta",
+      "closed": "Cerrada por usted"
+    },
+    "downloadReport": "Descargar informe para adjuntar",
+    "closeTicket": "Cerrar solicitud",
+    "channel": {
+      "whatsapp": "Enviar por WhatsApp",
+      "telegram": "Abrir Telegram",
+      "email": "Enviar por correo"
+    },
+    "responseDaysLabel": "Plazo de primera respuesta (días hábiles)",
+    "responseDaysHint": "Déjelo vacío si aún no está definido.",
+    "responseTime": "Plazo de primera respuesta: hasta {days} días hábiles.",
+    "responseTimeUnset": "El vendedor le confirmará el plazo de primera respuesta."
   },
   "ai": {
     "workflows": {
@@ -4583,5 +4667,18 @@
       "chargeback": "Contracargo",
       "unknown": "Pago pendiente"
     }
+  },
+  "updates": {
+    "title": "Actualizaciones",
+    "subtitle": "Actualice el sistema con el script seguro de actualización.",
+    "promise": "Todas las actualizaciones futuras son gratis, para siempre.",
+    "version": "Versión instalada",
+    "news": "Novedades de esta versión",
+    "run": "Copiar comando de actualización",
+    "command": "./infra/update.sh --git",
+    "runHint": "Ejecute este comando en la terminal del servidor. El script crea una copia de seguridad, aplica las migraciones, verifica la salud y restaura la versión anterior si algo falla.",
+    "guide": "Abrir guía de actualización",
+    "tutorial": "Ver tutorial",
+    "rollback": "Para deshacer una actualización, ejecute ./infra/update.sh --rollback."
   }
 }

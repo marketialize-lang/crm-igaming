@@ -11,7 +11,7 @@ import { loadFx } from "../influencers/facts.js";
 import { addDaysStr, brandScope, inBrands, localDay, UUID } from "../money/common.js";
 import {
   UNKNOWN_PROVIDER, UNSPECIFIED_GAME, computePlayerDay, monthBounds, monthOf, monthlyTaxTopup, normMethod, normProvider, prorateMonth, scenarioRoyalty,
-  type ByGameIn, type CostConfig, type GameAgg, type PlayerDayInput, type Scenario,
+  type ByGameIn, type CostConfig, type GameAgg, type PlayerDayInput, type Scenario, netProfitWaterfall,
 } from "./profit-math.js";
 
 const DAY_RE = /^\d{4}-\d{2}-\d{2}$/;
@@ -76,21 +76,23 @@ export function rangeOf(q: { from?: string; to?: string }): { from: string; to: 
 const d2 = (x: unknown) => Dec.of(String(x ?? "0")).toFixed(2);
 const sum = (a: Dec[]) => a.reduce((x, y) => x.add(y), Dec.ZERO);
 
-interface Cascade { stake: Dec; payout: Dec; ggr: Dec; bonusCost: Dec; royaltyCost: Dec; paymentFees: Dec; tax: Dec; taxMinimumTopup: Dec; commissions: Dec; netProfit: Dec }
-const zeroCascade = (): Cascade => ({ stake: Dec.ZERO, payout: Dec.ZERO, ggr: Dec.ZERO, bonusCost: Dec.ZERO, royaltyCost: Dec.ZERO, paymentFees: Dec.ZERO, tax: Dec.ZERO, taxMinimumTopup: Dec.ZERO, commissions: Dec.ZERO, netProfit: Dec.ZERO });
-const netOf = (c: Cascade) => c.ggr.sub(c.bonusCost).sub(c.royaltyCost).sub(c.paymentFees).sub(c.tax).sub(c.taxMinimumTopup).sub(c.commissions);
+interface Cascade { stake: Dec; payout: Dec; ggr: Dec; bonusCost: Dec; royaltyCost: Dec; paymentFees: Dec; tax: Dec; taxMinimumTopup: Dec; commissions: Dec; chargebacks: Dec; messagingCost: Dec; aiCost: Dec; payrollCost: Dec; netProfit: Dec }
+const zeroCascade = (): Cascade => ({ stake: Dec.ZERO, payout: Dec.ZERO, ggr: Dec.ZERO, bonusCost: Dec.ZERO, royaltyCost: Dec.ZERO, paymentFees: Dec.ZERO, tax: Dec.ZERO, taxMinimumTopup: Dec.ZERO, commissions: Dec.ZERO, chargebacks: Dec.ZERO, messagingCost: Dec.ZERO, aiCost: Dec.ZERO, payrollCost: Dec.ZERO, netProfit: Dec.ZERO });
+const netOf = (c: Cascade) => netProfitWaterfall({ ggr: c.ggr, bonus: c.bonusCost, royalty: c.royaltyCost, paymentFees: c.paymentFees, tax: c.tax.add(c.taxMinimumTopup), affiliateCommissions: c.commissions, chargebacks: c.chargebacks, messaging: c.messagingCost, ai: c.aiCost, payroll: c.payrollCost }).netProfit;
 const addC = (a: Cascade, b: Cascade): Cascade => ({
   stake: a.stake.add(b.stake), payout: a.payout.add(b.payout), ggr: a.ggr.add(b.ggr), bonusCost: a.bonusCost.add(b.bonusCost), royaltyCost: a.royaltyCost.add(b.royaltyCost),
-  paymentFees: a.paymentFees.add(b.paymentFees), tax: a.tax.add(b.tax), taxMinimumTopup: a.taxMinimumTopup.add(b.taxMinimumTopup), commissions: a.commissions.add(b.commissions), netProfit: a.netProfit.add(b.netProfit),
+  paymentFees: a.paymentFees.add(b.paymentFees), tax: a.tax.add(b.tax), taxMinimumTopup: a.taxMinimumTopup.add(b.taxMinimumTopup), commissions: a.commissions.add(b.commissions), chargebacks: a.chargebacks.add(b.chargebacks),
+  messagingCost: a.messagingCost.add(b.messagingCost), aiCost: a.aiCost.add(b.aiCost), payrollCost: a.payrollCost.add(b.payrollCost), netProfit: a.netProfit.add(b.netProfit),
 });
 const cascadeOut = (c: Cascade) => ({
-  stake: d2(c.stake), payout: d2(c.payout), ggr: d2(c.ggr), bonusCost: d2(c.bonusCost), royaltyCost: d2(c.royaltyCost), paymentFees: d2(c.paymentFees),
-  tax: d2(c.tax.add(c.taxMinimumTopup)), taxMinimumTopup: d2(c.taxMinimumTopup), commissions: d2(c.commissions), netProfit: d2(c.netProfit),
+  stake: d2(c.stake), payout: d2(c.payout), ggr: d2(c.ggr), bonusCost: d2(c.bonusCost), ngr: d2(c.ggr.sub(c.bonusCost)), royaltyCost: d2(c.royaltyCost), paymentFees: d2(c.paymentFees),
+  tax: d2(c.tax.add(c.taxMinimumTopup)), taxMinimumTopup: d2(c.taxMinimumTopup), commissions: d2(c.commissions), chargebacks: d2(c.chargebacks), messagingCost: d2(c.messagingCost), aiCost: d2(c.aiCost), payrollCost: d2(c.payrollCost), netProfit: d2(c.netProfit),
 });
 const rowCascade = (r: Row): Cascade => {
   const c = {
     stake: Dec.of(r.stake ?? "0"), payout: Dec.of(r.payout ?? "0"), ggr: Dec.of(r.ggr ?? "0"), bonusCost: Dec.of(r.bonus_cost ?? "0"), royaltyCost: Dec.of(r.royalty_cost ?? "0"),
-    paymentFees: Dec.of(r.payment_fees ?? "0"), tax: Dec.of(r.tax ?? "0"), taxMinimumTopup: Dec.ZERO, commissions: Dec.of(r.commissions ?? "0"), netProfit: Dec.ZERO,
+    paymentFees: Dec.of(r.payment_fees ?? "0"), tax: Dec.of(r.tax ?? "0"), taxMinimumTopup: Dec.ZERO, commissions: Dec.of(r.commissions ?? "0"),
+    chargebacks: Dec.of(r.chargebacks ?? "0"), messagingCost: Dec.of(r.messaging_cost ?? "0"), aiCost: Dec.of(r.ai_cost ?? "0"), payrollCost: Dec.of(r.payroll_cost ?? "0"), netProfit: Dec.ZERO,
   };
   c.netProfit = netOf(c);
   return c;
@@ -339,7 +341,7 @@ export class ProfitService {
     return (list.find((p) => p.prioritized) ?? list[0])?.royaltyPct ?? Dec.ZERO;
   }
 
-  async summary(user: SessionUser, q: { brandId?: string; country?: string; from?: string; to?: string; scenario?: string; pct?: number }) {
+  async summary(user: SessionUser, q: { brandId?: string; country?: string; from?: string; to?: string; scenario?: string; pct?: number }, includeComparison = true) {
     const { from, to } = rangeOf(q);
     const scenario = (q.scenario ?? "atual") as Scenario;
     if (!SCENARIOS.includes(scenario)) throw badRequest("scenario invalido (atual | sem_royalty | migracao_originais)");
@@ -347,7 +349,7 @@ export class ProfitService {
     if (pct < 0 || pct > 100) throw badRequest("pct deve estar entre 0 e 100");
     const country = q.country ? q.country.toUpperCase() : undefined;
     if (country && !/^[A-Z]{2}$/.test(country)) throw badRequest("country invalido");
-    return this.db.withTenant(user.tenantId, async (tx) => {
+    const result = await this.db.withTenant(user.tenantId, async (tx) => {
       const { ids, brands } = await brandScope(tx, user, q.brandId);
       const { base, cfg } = await this.baseInfo(tx, user.tenantId);
       const cpct = this.creatorPct(cfg);
@@ -360,6 +362,27 @@ export class ProfitService {
       const fixed = await rows(tx, sql`
         select brand_id::text as brand_id, country, month, tax_minimum_topup::text as t from profit_fixed_monthly
         where ${inBrands(sql`brand_id`, ids)} and month between ${from.slice(0, 7)} and ${to.slice(0, 7)} ${country ? sql`and country = ${country}` : sql``}`);
+      const chargebacks = await rows(tx, sql`
+        select t.brand_id::text as brand_id, coalesce(p.country, '') as country, sum(coalesce(t.amount_base, 0))::text as amount
+        from transactions t join players p on p.id = t.player_id
+        where ${inBrands(sql`t.brand_id`, ids)} and t.kind = 'chargeback' and t.status = 'registrado'
+          and t.occurred_at >= ${from}::date and t.occurred_at < (${to}::date + 1) ${country ? sql`and p.country = ${country}` : sql``}
+        group by t.brand_id, p.country`);
+      const operatingCosts = await rows(tx, sql`
+        select e.brand_id::text as brand_id, coalesce(e.country, '') as country, c.system_key, sum(e.amount_base)::text as amount
+        from fin_entries e join fin_categories c on c.id = e.category_id
+        where e.status <> 'canceled' and e.direction = 'out' and e.brand_id is not null
+          and ${inBrands(sql`e.brand_id`, ids)} and e.competence_date between ${from}::date and ${to}::date
+          and c.system_key in ('messages','payroll','team_commission') ${country ? sql`and e.country = ${country}` : sql``}
+        group by e.brand_id, e.country, c.system_key`);
+      const aiUsage = await rows(tx, sql`
+        select u.brand_id::text as brand_id, coalesce(b.settings->>'country', '') as country,
+          to_char(u.created_at at time zone 'UTC', 'YYYY-MM-DD') as day, sum(u.cost_usd)::text as amount
+        from ai_usage u join brands b on b.id = u.brand_id
+        where u.brand_id is not null and ${inBrands(sql`u.brand_id`, ids)}
+          and u.created_at >= ${from}::date and u.created_at < (${to}::date + 1)
+          ${country ? sql`and upper(b.settings->>'country') = ${country}` : sql``}
+        group by u.brand_id, b.settings->>'country', day`);
       const gaggs = await this.gameAggs(tx, { ids, country, from, to }, "brand_country");
 
       type G = { brandId: string; country: string; atual: Cascade; scen: Cascade };
@@ -371,6 +394,22 @@ export class ProfitService {
         return g;
       };
       for (const r of led) get(r.brand_id, r.country).atual = rowCascade(r);
+      for (const r of chargebacks) {
+        const g = get(r.brand_id, r.country);
+        g.atual.chargebacks = g.atual.chargebacks.add(Dec.of(r.amount));
+      }
+      for (const r of operatingCosts) {
+        const g = get(r.brand_id, r.country);
+        const amount = Dec.of(r.amount);
+        if (r.system_key === "messages") g.atual.messagingCost = g.atual.messagingCost.add(amount);
+        else if (r.system_key === "team_commission") g.atual.commissions = g.atual.commissions.add(amount);
+        else g.atual.payrollCost = g.atual.payrollCost.add(amount);
+      }
+      const { fx } = await loadFx(tx, user.tenantId);
+      for (const r of aiUsage) {
+        const g = get(r.brand_id, r.country);
+        g.atual.aiCost = g.atual.aiCost.add(fx.convert(r.amount, "USD", base, r.day));
+      }
       for (const f of fixed) {
         const g = get(f.brand_id, f.country);
         g.atual.taxMinimumTopup = g.atual.taxMinimumTopup.add(prorateMonth(Dec.of(f.t), f.month, from, to));
@@ -401,23 +440,119 @@ export class ProfitService {
           .sort((x, y) => Dec.of(y.netProfit).cmp(x.netProfit));
       };
       const daily = await rows(tx, sql`
-        select to_char(date, 'YYYY-MM-DD') as d, sum(ggr)::text as ggr, sum(net_profit)::text as net from player_profit_daily
-        where ${inBrands(sql`brand_id`, ids)} and date between ${from}::date and ${to}::date ${country ? sql`and country = ${country}` : sql``} group by date order by date`);
-      return {
+        with ledger as (
+          select date, sum(ggr) as ggr, sum(net_profit) as net from player_profit_daily
+          where ${inBrands(sql`brand_id`, ids)} and date between ${from}::date and ${to}::date ${country ? sql`and country = ${country}` : sql``} group by date
+        ), chargeback as (
+          select (t.occurred_at at time zone 'UTC')::date as date, sum(coalesce(t.amount_base,0)) as amount from transactions t join players p on p.id=t.player_id
+          where ${inBrands(sql`t.brand_id`, ids)} and t.kind='chargeback' and t.status='registrado' and t.occurred_at >= ${from}::date and t.occurred_at < (${to}::date+1)
+            ${country ? sql`and p.country=${country}` : sql``} group by 1
+        ), operating as (
+          select e.competence_date as date, sum(e.amount_base) as amount from fin_entries e join fin_categories c on c.id=e.category_id
+          where e.status <> 'canceled' and e.direction='out' and e.brand_id is not null and ${inBrands(sql`e.brand_id`, ids)}
+            and e.competence_date between ${from}::date and ${to}::date and c.system_key in ('messages','payroll','team_commission')
+            ${country ? sql`and e.country=${country}` : sql``} group by e.competence_date
+        ), ai as (
+          select (u.created_at at time zone 'UTC')::date as date, sum(u.cost_usd * coalesce(crm_rate_to_base('USD',(u.created_at at time zone 'UTC')::date),0)) as amount
+          from ai_usage u join brands b on b.id=u.brand_id where u.brand_id is not null and ${inBrands(sql`u.brand_id`, ids)
+            } and u.created_at >= ${from}::date and u.created_at < (${to}::date+1)
+            ${country ? sql`and upper(b.settings->>'country')=${country}` : sql``} group by 1
+        ), dates as (
+          select date from ledger union select date from chargeback union select date from operating union select date from ai
+        )
+        select to_char(d.date,'YYYY-MM-DD') as d, coalesce(l.ggr,0)::text as ggr,
+          (coalesce(l.net,0)-coalesce(c.amount,0)-coalesce(o.amount,0)-coalesce(a.amount,0))::text as net
+        from dates d left join ledger l using(date) left join chargeback c using(date) left join operating o using(date) left join ai a using(date) order by d.date`);
+      const result = {
         currency: base, from, to, scenario, pct, hasCreatorStudio: hasCreator, creatorRoyaltyPct: cpct.toFixed(2),
         totals: cascadeOut(totalScen),
         baseline: { royaltyCost: d2(totalAtual.royaltyCost), netProfit: d2(totalAtual.netProfit) },
         gain: d2(totalScen.netProfit.sub(totalAtual.netProfit)),
         gainPerMonth: d2(totalScen.netProfit.sub(totalAtual.netProfit).mul(30).div(daysBetween(from, to) + 1)),
-        cascade: [
-          { key: "ggr", value: d2(totalScen.ggr) }, { key: "bonus", value: d2(totalScen.bonusCost.neg()) }, { key: "royalty", value: d2(totalScen.royaltyCost.neg()) },
-          { key: "payment", value: d2(totalScen.paymentFees.neg()) }, { key: "tax", value: d2(totalScen.tax.add(totalScen.taxMinimumTopup).neg()) },
-          { key: "commissions", value: d2(totalScen.commissions.neg()) }, { key: "net", value: d2(totalScen.netProfit) },
-        ],
+        cascade: netProfitWaterfall({ ggr: totalScen.ggr, bonus: totalScen.bonusCost, royalty: totalScen.royaltyCost, paymentFees: totalScen.paymentFees,
+          tax: totalScen.tax.add(totalScen.taxMinimumTopup), affiliateCommissions: totalScen.commissions, chargebacks: totalScen.chargebacks,
+          messaging: totalScen.messagingCost, ai: totalScen.aiCost, payroll: totalScen.payrollCost }).stages.map((s) => ({ key: s.key, value: s.amount })),
+        costAlerts: [] as { key: string; currentRatio: string; previousRatio: string; increasePct: string }[],
+        comparison: null as null | { from: string; to: string; totals: ReturnType<typeof cascadeOut> },
+        targetNetProfit: null as string | null,
         byCountry: reduceBy((g) => g.country, (g) => ({ country: g.country })),
         byBrand: reduceBy((g) => g.brandId, (g) => ({ brandId: g.brandId, brandName: brandName.get(g.brandId) ?? "" })),
         daily: daily.map((r) => ({ date: r.d, ggr: d2(r.ggr), netProfit: d2(r.net) })),
       };
+      return result;
+    });
+    if (includeComparison) {
+      const span = daysBetween(from, to) + 1;
+      const previousTo = addDaysStr(from, -1), previousFrom = addDaysStr(previousTo, -(span - 1));
+      const previous = await this.summary(user, { brandId: q.brandId, country, from: previousFrom, to: previousTo, scenario, pct }, false);
+      result.comparison = { from: previousFrom, to: previousTo, totals: previous.totals };
+      const costKeys = ["bonus", "tax", "payment", "royalty", "commissions", "chargebacks", "messaging", "ai", "payroll"] as const;
+      const amountFor = (totals: typeof result.totals, key: typeof costKeys[number]) => Math.abs(Number(key === "bonus" ? totals.bonusCost : key === "tax" ? totals.tax : key === "payment" ? totals.paymentFees : key === "royalty" ? totals.royaltyCost : key === "commissions" ? totals.commissions : key === "chargebacks" ? totals.chargebacks : key === "messaging" ? totals.messagingCost : key === "ai" ? totals.aiCost : totals.payrollCost));
+      result.costAlerts = costKeys.flatMap((key) => {
+        const currentRatio = amountFor(result.totals, key) / Math.max(Math.abs(Number(result.totals.ggr)), 0.01);
+        const previousRatio = amountFor(previous.totals, key) / Math.max(Math.abs(Number(previous.totals.ggr)), 0.01);
+        const increase = previousRatio > 0 ? ((currentRatio - previousRatio) / previousRatio) * 100 : currentRatio > 0 ? 100 : 0;
+        return increase >= 20 ? [{ key, currentRatio: currentRatio.toFixed(4), previousRatio: previousRatio.toFixed(4), increasePct: increase.toFixed(1) }] : [];
+      });
+      if (!q.brandId && !country && from.slice(0, 7) === to.slice(0, 7)) {
+        result.targetNetProfit = await this.db.withTenant(user.tenantId, async (tx) => {
+          const target = await one(tx, sql`select sum(case when c.kind='revenue' then b.amount_base else -b.amount_base end)::text as net
+            from fin_budgets b join fin_categories c on c.id=b.category_id where b.period=${from.slice(0, 7)}`);
+          return target?.net ?? null;
+        });
+      }
+    }
+    return result;
+  }
+
+  /** Evidência de cada degrau: consulta agregada e linhas de origem, sempre sob RLS/escopo de casas do usuário. */
+  async waterfallEntries(user: SessionUser, q: { stage: string; brandId?: string; country?: string; from?: string; to?: string }) {
+    const allowed = ["ggr", "bonus", "ngr", "tax", "payment", "royalty", "commissions", "chargebacks", "messaging", "ai", "payroll", "net"];
+    if (!allowed.includes(q.stage)) throw badRequest("degrau inválido");
+    const { from, to } = rangeOf(q);
+    const country = q.country?.toUpperCase();
+    return this.db.withTenant(user.tenantId, async (tx) => {
+      const { ids } = await brandScope(tx, user, q.brandId);
+      let query = "";
+      let items: Row[] = [];
+      if (q.stage === "chargebacks") {
+        query = "transactions: kind = chargeback, status = registrado, período e casas selecionados";
+        items = await rows(tx, sql`select t.id::text as id, to_char(t.occurred_at at time zone 'UTC','YYYY-MM-DD') as date, t.brand_id::text as brand_id,
+          coalesce(t.amount_base,0)::text as amount, coalesce(t.method,'') as description, jsonb_build_object('table','transactions','id',t.id,'transactionId',t.transaction_id) as origin
+          from transactions t join players p on p.id=t.player_id where ${inBrands(sql`t.brand_id`,ids)} and t.kind='chargeback' and t.status='registrado'
+          and t.occurred_at >= ${from}::date and t.occurred_at < (${to}::date + 1) ${country ? sql`and p.country=${country}` : sql``} order by t.occurred_at desc limit 100`);
+      } else if (q.stage === "messaging" || q.stage === "payroll") {
+        const sys = q.stage === "messaging" ? "messages" : "payroll";
+        query = `fin_entries: direction = out, system_key = ${sys}, competence_date no período, não cancelados`;
+        items = await rows(tx, sql`select e.id::text as id, to_char(e.competence_date,'YYYY-MM-DD') as date, e.brand_id::text as brand_id, e.amount_base::text as amount,
+          e.description, jsonb_build_object('table','fin_entries','id',e.id,'source',e.source,'sourceRef',e.source_ref) as origin
+          from fin_entries e join fin_categories c on c.id=e.category_id where ${inBrands(sql`e.brand_id`,ids)} and e.brand_id is not null
+          and e.direction='out' and e.status <> 'canceled' and c.system_key=${sys} and e.competence_date between ${from}::date and ${to}::date
+          ${country ? sql`and e.country=${country}` : sql``} order by e.competence_date desc limit 100`);
+      } else if (q.stage === "ai") {
+        query = "ai_usage: custo_usd por chamada, associado à casa, no período";
+        items = await rows(tx, sql`select u.id::text as id, to_char(u.created_at at time zone 'UTC','YYYY-MM-DD') as date, u.brand_id::text as brand_id,
+          u.cost_usd::text as amount, u.fn as description, jsonb_build_object('table','ai_usage','id',u.id,'agentId',u.agent_id,'model',u.model) as origin
+          from ai_usage u join brands b on b.id=u.brand_id where ${inBrands(sql`u.brand_id`,ids)}
+          and u.created_at >= ${from}::date and u.created_at < (${to}::date + 1) ${country ? sql`and upper(b.settings->>'country')=${country}` : sql``}
+          order by u.created_at desc limit 100`);
+      } else {
+        const col = q.stage === "bonus" ? "bonus_cost" : q.stage === "royalty" ? "royalty_cost" : q.stage === "payment" ? "payment_fees" : q.stage === "tax" ? "tax" : q.stage === "commissions" ? "commissions" : q.stage === "ggr" ? "ggr" : null;
+        query = q.stage === "net" ? "player_profit_daily: saldo por dia/casa/país; custos adicionais em chargebacks, fin_entries e ai_usage" : q.stage === "ngr" ? "player_profit_daily: ggr - bonus_cost" : `player_profit_daily.${col}: consulta do ledger materializado`;
+        if (q.stage === "net") {
+          items = await rows(tx, sql`select min(date)::text as date, brand_id::text as brand_id, coalesce(country,'') as description,
+            sum(net_profit)::text as amount, jsonb_build_object('table','player_profit_daily','brandId',brand_id,'from',min(date),'to',max(date)) as origin
+            from player_profit_daily where ${inBrands(sql`brand_id`,ids)} and date between ${from}::date and ${to}::date ${country ? sql`and country=${country}` : sql``}
+            group by brand_id,country order by sum(net_profit) desc limit 100`);
+        } else {
+          const amount = q.stage === "ngr" ? sql`sum(ggr-bonus_cost)` : sql.raw(`sum(${col})`);
+          items = await rows(tx, sql`select date::text as date, brand_id::text as brand_id, ${country ? sql`${country}` : sql`country`} as description, ${amount}::text as amount,
+            jsonb_build_object('table','player_profit_daily','brandId',brand_id,'date',date) as origin from player_profit_daily
+            where ${inBrands(sql`brand_id`,ids)} and date between ${from}::date and ${to}::date ${country ? sql`and country=${country}` : sql``}
+            group by date,brand_id,country order by date desc limit 100`);
+        }
+      }
+      return { stage: q.stage, from, to, query, items: items.map((x) => ({ id: x.id ?? `${x.brand_id}:${x.date}`, date: x.date, brandId: x.brand_id, description: x.description ?? "", amount: x.amount, origin: x.origin })) };
     });
   }
 

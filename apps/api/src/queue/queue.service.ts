@@ -225,6 +225,8 @@ export class QueueService implements OnModuleInit, OnModuleDestroy {
     // Motores 2 e 3: prova de lucro / piloto automatico (1x/dia, depois do ledger) e entrega das acoes de saida assinadas (rodadas gratis).
     const { UpliftService } = await import("../uplift/uplift.service.js");
     await this.moduleRef.get(UpliftService, { strict: false }).runDaily().catch((e: Error) => this.log.warn(`prova de lucro: ${e.message}`));
+    const { ProfitReportsService } = await import("../profit/profit-reports.service.js");
+    await this.moduleRef.get(ProfitReportsService, { strict: false }).runDue().catch((e: Error) => this.log.warn(`relatórios de lucro: ${e.message}`));
     const { OutboundActionsService } = await import("../uplift/actions.service.js");
     await this.moduleRef.get(OutboundActionsService, { strict: false }).dispatchAll().catch((e: Error) => this.log.warn(`acoes de saida: ${e.message}`));
   }
