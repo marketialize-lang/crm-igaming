@@ -41,4 +41,3 @@ GRANT SELECT, INSERT, UPDATE, DELETE ON vip_service_sla, vip_service_work TO crm
 
 -- Habilita o novo aviso nos vínculos existentes do Chefe no bolso sem alterar os demais alertas.
 UPDATE pocket_links SET alerts = alerts || '["vip"]'::jsonb WHERE NOT (alerts ? 'vip');
-
