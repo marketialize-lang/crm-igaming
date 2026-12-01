@@ -224,7 +224,8 @@ SCALE=0
 DEMO_MODE=0
 DEMO_CLOCK_SPEED=1440
 
-# WhatsApp: segredo do app da Meta (copie do painel de desenvolvedor da Meta) e token de verificacao do webhook
+# WhatsApp: app ID publico (opcional) e segredo/token de verificacao do app da Meta
+META_APP_ID=
 META_APP_SECRET=
 WA_PLUGINS=
 PLUGIN_ENABLED=0

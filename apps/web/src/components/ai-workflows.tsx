@@ -3,7 +3,7 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useEffect, useState } from "react";
 import { useTranslations } from "next-intl";
-import { aiWorkflowsApi, type AiCampaignDraft, type AiMediaAsset, type CampaignAiChannel, type ImagePurpose, type ImageRatio, type WorkflowKind } from "@/lib/data";
+import { aiWorkflowsApi, type AiCampaignDraft, type AiMediaAsset, type AiMediaChannel, type CampaignAiChannel, type ImagePurpose, type ImageRatio, type WorkflowKind } from "@/lib/data";
 import { useAiError } from "./ai";
 import { Field } from "./p2";
 import { useApp } from "./providers";
@@ -92,19 +92,28 @@ export function AiCampaignComposer({ brandId, applied, onApply }: { brandId: str
   );
 }
 
-export function AiMediaPicker({ brandId, value, onChange, channels }: { brandId: string; value: string; onChange: (id: string) => void; channels: ("email" | "popup")[] }) {
+export function AiMediaPicker({ brandId, value, onChange, channels }: { brandId: string; value: string; onChange: (id: string) => void; channels: AiMediaChannel[] }) {
   const t = useTranslations("ai.workflows");
   const { can } = useApp();
   const q = useQuery({ queryKey: ["ai-media-approved", brandId, channels], queryFn: () => aiWorkflowsApi.library(brandId, channels), enabled: !!brandId && channels.length > 0 && can("settings.manage"), retry: false });
   useEffect(() => { if (value && q.data && !q.data.some((item) => item.id === value)) onChange(""); }, [onChange, q.data, value]);
-  if (!q.data?.length) return null;
+  if (!q.data?.length) return q.isSuccess ? <p className="text-xs text-muted">{t("noApprovedImages")}</p> : null;
   return (
     <div data-tour="creative-approved-picker"><Field label={t("attachImage")}>
       <select className="input" value={value} onChange={(event) => onChange(event.target.value)}>
         <option value="">{t("noImage")}</option>
-        {q.data.map((item) => <option key={item.id} value={item.id}>{t(item.purpose)} · {item.ratio} · {item.createdAt.slice(0, 10)}</option>)}
+        {q.data.map((item) => <option key={item.id} value={item.id}>{t(item.purpose)} · v{item.version} · {item.ratio} · {item.createdAt.slice(0, 10)}</option>)}
       </select>
-    </Field></div>
+    </Field>
+      {value && q.data.find((item) => item.id === value) && (() => {
+        const selected = q.data.find((item) => item.id === value)!;
+        return <div className="mt-2 flex items-center gap-3 rounded-lg border border-line p-2">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={aiWorkflowsApi.imageUrl(selected.id)} alt="" className="h-14 w-14 rounded object-cover" />
+          <span className="text-xs text-muted">{t("approvedVersion", { version: selected.version })} · {t(selected.purpose)} · {selected.ratio}</span>
+        </div>;
+      })()}
+    </div>
   );
 }
 
@@ -130,7 +139,7 @@ export function AiMediaStudio({ brandId }: { brandId: string }) {
   const [ratio, setRatio] = useState<ImageRatio>("1:1");
   const [purpose, setPurpose] = useState<ImagePurpose>("campaign");
   const [prompt, setPrompt] = useState("");
-  const [mediaChannels, setMediaChannels] = useState<("email" | "popup")[]>(["email", "popup"]);
+  const [mediaChannels, setMediaChannels] = useState<AiMediaChannel[]>(["email", "popup"]);
   const [checklists, setChecklists] = useState<Record<string, { brandIdentity: boolean; prohibitedText: boolean; adultSafe: boolean }>>({});
   const [promptPreset, setPromptPreset] = useState("");
   const [colors, setColors] = useState<string | null>(null);
@@ -219,7 +228,7 @@ export function AiMediaStudio({ brandId }: { brandId: string }) {
             <Field label={t("purpose")}><select className="input" value={purpose} onChange={(event) => setPurpose(event.target.value as ImagePurpose)}>{purposes.map((item) => <option key={item} value={item}>{t(item)}</option>)}</select></Field>
           </div>
           <Field label={t("mediaChannels")}>
-            <div className="flex gap-4">{(["email", "popup"] as const).map((channel) => <label key={channel} className="flex items-center gap-2">
+            <div className="flex flex-wrap gap-4">{(["email", "popup", "whatsapp", "bm"] as const).map((channel) => <label key={channel} className="flex items-center gap-2">
               <input type="checkbox" checked={mediaChannels.includes(channel)} onChange={(event) => setMediaChannels((items) => event.target.checked ? [...items, channel] : items.filter((item) => item !== channel))} />
               {t(`mediaChannel.${channel}`)}
             </label>)}</div>

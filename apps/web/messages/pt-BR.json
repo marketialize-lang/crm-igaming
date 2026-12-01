@@ -715,6 +715,8 @@
       "document": "Documento"
     },
     "mediaUrl": "Endereço da mídia",
+    "chooseBrandForMedia": "Selecione uma casa para ver imagens aprovadas da biblioteca.",
+    "clearImage": "Remover imagem anexada",
     "buttonHint": "Para link, use '{link}' no texto: o endereço é definido na régua ou campanha e vira link rastreado.",
     "approvalNote": "Modelos de marketing e aviso passam pela aprovação da Meta antes de serem usados na API oficial.",
     "preview": "Prévia"
@@ -2932,13 +2934,18 @@
       "previousDraft": "Rascunhos aprovados da casa",
       "none": "Nenhum",
       "remove": "Remover",
-      "attachImage": "Imagem da casa para e-mail ou pop-up",
+      "attachImage": "Imagem aprovada da biblioteca",
       "noImage": "Sem imagem",
+      "noApprovedImages": "Nenhuma versão aprovada compatível com este canal.",
+      "approvedVersion": "Versão aprovada v{version}",
+      "templateHeaderImage": "Imagem de cabeçalho herdada do modelo aprovado",
       "mediaLibrary": "Biblioteca de imagens",
       "mediaChannels": "Canais em que a arte pode ser usada",
       "mediaChannel": {
         "email": "E-mail",
-        "popup": "Pop-up"
+        "popup": "Pop-up",
+        "whatsapp": "WhatsApp",
+        "bm": "WhatsApp Business (BM)"
       },
       "mediaStatus": {
         "pending": "Pendente de revisão",

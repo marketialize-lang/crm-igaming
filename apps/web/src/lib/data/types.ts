@@ -276,7 +276,7 @@ export interface MessageTemplate {
   /** approved = ligado a um modelo aprovado da Meta; local = texto interno (simulado/QR e atendimento). */
   status: "approved" | "pending" | "rejected" | "local";
   bodies: LangText;
-  media: { type: "image" | "video" | "document"; url: string } | null;
+  media: { type: "image"; aiMediaId: string } | { type: "image"; url: string } | { type: "video" | "document"; url: string } | null;
   updatedAt: string;
 }
 export const TEMPLATE_VARS = ["nome", "bonus", "codigo_bonus", "valor_ultimo_deposito", "dias_sem_depositar", "link", "casa", "atendente"] as const;

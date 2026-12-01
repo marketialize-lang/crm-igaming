@@ -215,7 +215,7 @@ export class CloudApiProvider implements Provider {
   readonly requiresRiskAcceptance = false;
   private readonly http: typeof fetch;
 
-  constructor(private readonly ctx: ProviderContext, private readonly graphBase = GRAPH_BASE) {
+  constructor(private readonly ctx: ProviderContext, private readonly graphBase = GRAPH_BASE, private readonly appId = process.env.META_APP_ID ?? "") {
     this.http = ctx.fetch ?? fetch;
   }
 
@@ -250,6 +250,33 @@ export class CloudApiProvider implements Provider {
     }
     if (!res.ok) throw classifyCloudError(res.status, json.error as never, res.headers.get("retry-after"));
     return json;
+  }
+
+  private async uploadBmTemplateSample(bm: BmCredentials, png: Buffer): Promise<string> {
+    if (!/^\d{5,30}$/.test(this.appId)) throw new ProviderError("Configure META_APP_ID para enviar o exemplo de imagem à Meta", "meta_app_id_missing", false, "request");
+    if (!png.length || png.length > 550_000 || png.subarray(0, 8).toString("hex") !== "89504e470d0a1a0a") throw new ProviderError("exemplo de imagem PNG inválido", "invalid_media_sample", false, "request");
+    const init = await this.callWith(bm, `${this.appId}/uploads?file_length=${png.length}&file_type=image%2Fpng`, { method: "POST" });
+    const uploadId = typeof init.id === "string" ? init.id : "";
+    if (!uploadId || uploadId.length > 512) throw new ProviderError("Meta não retornou sessão de upload", "media_upload_session_missing", true, "request");
+    const token = this.ctx.decrypt(bm.accessTokenEnc);
+    let response: Response;
+    try {
+      response = await this.http(`${this.graphBase}/${bm.apiVersion}/${uploadId}`, {
+        method: "POST",
+        headers: { authorization: `Bearer ${token}`, "content-type": "application/octet-stream", file_offset: "0", file_size: String(png.length) },
+        body: png as unknown as BodyInit,
+        signal: AbortSignal.timeout(20_000),
+      });
+    } catch (e) {
+      throw new ProviderError(`erro de rede no upload de amostra à Meta: ${(e as Error).message}`, "media_upload_network", true, "request");
+    }
+    const text = await response.text();
+    let json: Json = {};
+    try { json = text ? JSON.parse(text) as Json : {}; } catch { /* resposta não JSON */ }
+    if (!response.ok) throw classifyCloudError(response.status, json.error as never, response.headers.get("retry-after"));
+    const handle = typeof json.h === "string" ? json.h : "";
+    if (!handle || handle.length > 10_000) throw new ProviderError("Meta não retornou handle da imagem", "media_handle_missing", true, "request");
+    return handle;
   }
 
   async connect(account: AccountConfig): Promise<void> {
@@ -339,8 +366,19 @@ export class CloudApiProvider implements Provider {
   }
 
   /** POST /{waba}/message_templates: o modelo nasce PENDING; aprovacao/recusa chega por sync e pelo webhook message_template_status_update. */
-  async bmCreateTemplate(bm: BmCredentials, t: { name: string; language: string; category: string; components: unknown[] }): Promise<{ metaTemplateId: string; status: string }> {
-    const j = await this.callWith(bm, `${bm.wabaId}/message_templates`, { method: "POST", body: { name: t.name, language: t.language, category: t.category, components: t.components } });
+  async bmCreateTemplate(bm: BmCredentials, t: { name: string; language: string; category: string; components: unknown[]; mediaAsset?: { assetId: string; pngBase64: string } }): Promise<{ metaTemplateId: string; status: string }> {
+    let components = t.components;
+    if (t.mediaAsset) {
+      let png: Buffer;
+      try { png = Buffer.from(t.mediaAsset.pngBase64, "base64"); } catch { throw new ProviderError("exemplo de imagem inválido", "invalid_media_sample", false, "request"); }
+      if (png.toString("base64") !== t.mediaAsset.pngBase64) throw new ProviderError("exemplo de imagem inválido", "invalid_media_sample", false, "request");
+      const imageHeaders = components.filter((c) => (c as Json).type === "HEADER" && (c as Json).format === "IMAGE");
+      if (imageHeaders.length !== 1) throw new ProviderError("header IMAGE inválido para o modelo", "invalid_media_header", false, "request");
+      const handle = await this.uploadBmTemplateSample(bm, png);
+      components = components.map((c) => (c as Json).type === "HEADER" && (c as Json).format === "IMAGE"
+        ? { ...(c as Json), example: { header_handle: [handle] } } : c);
+    }
+    const j = await this.callWith(bm, `${bm.wabaId}/message_templates`, { method: "POST", body: { name: t.name, language: t.language, category: t.category, components } });
     if (!j.id) throw new ProviderError("resposta da Meta sem id do modelo", "no_template_id", true, "request");
     return { metaTemplateId: String(j.id), status: String(j.status ?? "PENDING") };
   }

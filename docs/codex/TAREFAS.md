@@ -448,6 +448,8 @@ Ao terminar cada uma, atualize a seção "Estado" no fim deste arquivo com: tare
 | T42 | codex/t42-proxima-melhor-acao → main | [#40](https://github.com/marketialize-lang/crm-igaming/pull/40) | Próxima melhor ação por jogador com prova segmentada, custo e consentimento por canal, bloqueios RG e aprovação auditada; tutorial `next-best-action` |
 | T43 | codex/t43-caixa-mensagens-site → main | [#41](https://github.com/marketialize-lang/crm-igaming/pull/41) | Caixa de entrada autenticada no SDK e API, canal gratuito em jornadas, custo zero, gates RG/consentimento e tutorial `player-inbox`; CI verde e PR integrado em main |
 
+| T44 | codex/t44-imagens-modelos-bm → main | [#43](https://github.com/marketialize-lang/crm-igaming/pull/43) | Imagens versionadas aprovadas em modelos WhatsApp/BM, validação por casa/canal, upload Meta e URL assinada |
+
 | T39 | codex/t39-licenca-suporte → main | [#37](https://github.com/marketialize-lang/crm-igaming/pull/37) | Licença padrão vitalícia e ilimitada com todos os módulos, suporte por chamados e atualizações futuras grátis |
 
 | T35 | | | |

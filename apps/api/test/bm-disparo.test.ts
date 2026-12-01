@@ -151,14 +151,33 @@ describe("BM de disparo", () => {
     assert.equal(cmd.components.find((c: any) => c.type === "BUTTONS").buttons[0].type, "QUICK_REPLY");
     assert.equal((await t()).body.error.code, "template_exists");
 
+    // Imagem de cabeçalho usa somente asset da mesma casa, aprovado e com canal BM; bytes seguem na fila privada do gateway.
+    const [imageAgent] = await q(`insert into ai_agents (tenant_id) values ($1) returning id`, [ctx.a.tenantId]);
+    const [imageOwner] = await q(`select id from users where email=$1`, [ctx.a.users.find((u) => u.role === "owner")!.email]);
+    const imageBytes = Buffer.from("89504e470d0a1a0a01020304", "hex");
+    const [bmImage] = await q(`insert into ai_media_assets (tenant_id,brand_id,agent_id,ratio,purpose,png,language,channels,status,approved_by,approved_at)
+      values ($1,$2,$3,'1:1','campaign',$4,'pt-BR',ARRAY['bm'],'approved',$5,now()) returning id`, [ctx.a.tenantId, brand.id, imageAgent.id, imageBytes, imageOwner.id]);
+    const beforeImage = bus.controls.length;
+    const imageTpl = await t({ name: "novidade_com_imagem", aiMediaId: bmImage.id });
+    assert.equal(imageTpl.status, 201, JSON.stringify(imageTpl.body));
+    assert.equal(imageTpl.body.aiMediaId, bmImage.id);
+    const imageCmd = bus.controls.slice(beforeImage).find((c) => c.type === "bm.template.create") as any;
+    assert.deepEqual(imageCmd.components[0], { type: "HEADER", format: "IMAGE" });
+    assert.deepEqual(imageCmd.mediaAsset, { assetId: bmImage.id, pngBase64: imageBytes.toString("base64") });
+    const [wrongChannel] = await q(`insert into ai_media_assets (tenant_id,brand_id,agent_id,ratio,purpose,png,language,channels,status,approved_by,approved_at)
+      values ($1,$2,$3,'1:1','campaign',$4,'pt-BR',ARRAY['whatsapp'],'approved',$5,now()) returning id`, [ctx.a.tenantId, brand.id, imageAgent.id, imageBytes, imageOwner.id]);
+    assert.equal((await t({ name: "bm_canal_errado", aiMediaId: wrongChannel.id })).body.error.code, "media_channel_mismatch");
+    assert.equal((await api(ctx.url, owner, `/wa/bms/${bmId}/templates`, { method: "POST", body: JSON.stringify({ name: "sem_header", language: "pt_BR", category: "MARKETING", body: "Texto longo e válido para confirmar que não se aceita uma imagem sem header compatível.", aiMediaId: bmImage.id, header: "texto" }) })).status, 400);
+
     await events.handle(ev("bm.template_submitted", { bmId, templateId: tplId, ok: true, metaTemplateId: "9001", status: "PENDING" }));
     let list = (await api(ctx.url, owner, `/wa/bms/${bmId}/templates`)).body;
-    assert.deepEqual([list[0].status, list[0].metaTemplateId], ["pending", "9001"]);
+    const originalTemplate = () => list.find((x: any) => x.id === tplId)!;
+    assert.deepEqual([originalTemplate().status, originalTemplate().metaTemplateId], ["pending", "9001"]);
 
     // webhook: recusado com motivo -> pode recriar
     await events.handle(ev("bm.template_status", { wabaId: "1234567890", name: "novidade_casa", language: "pt_BR", metaTemplateId: "9001", status: "REJECTED", reason: "INVALID_FORMAT" }));
     list = (await api(ctx.url, owner, `/wa/bms/${bmId}/templates`)).body;
-    assert.deepEqual([list[0].status, list[0].reason], ["rejected", "INVALID_FORMAT"]);
+    assert.deepEqual([originalTemplate().status, originalTemplate().reason], ["rejected", "INVALID_FORMAT"]);
     const dash = (await api(ctx.url, owner, `/wa/bms/${bmId}/dashboard`)).body;
     assert.ok(dash.alerts.some((a: any) => a.code === "template_rejected" && /INVALID_FORMAT/.test(a.message)));
     assert.equal(dash.templates.rejected, 1);
@@ -166,7 +185,7 @@ describe("BM de disparo", () => {
 
     // recusado na hora pela Graph API (erro no envio)
     await events.handle(ev("bm.template_submitted", { bmId, templateId: tplId, ok: false, error: "O corpo termina com variavel", errorCode: "100" }));
-    assert.equal((await api(ctx.url, owner, `/wa/bms/${bmId}/templates`)).body[0].reason, "O corpo termina com variavel");
+    assert.equal((await api(ctx.url, owner, `/wa/bms/${bmId}/templates`)).body.find((x: any) => x.id === tplId).reason, "O corpo termina com variavel");
     assert.equal((await t()).status, 201);
     await events.handle(ev("bm.template_submitted", { bmId, templateId: tplId, ok: true, metaTemplateId: "9002", status: "PENDING" }));
 

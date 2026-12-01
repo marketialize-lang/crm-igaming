@@ -95,7 +95,7 @@ export interface Provider {
   /** BM de disparo: valida o token, lista os numeros e os modelos da WABA. */
   bmSync?(bm: BmCredentials): Promise<BmSyncResult>;
   /** BM de disparo: envia um modelo novo para aprovacao da Meta. */
-  bmCreateTemplate?(bm: BmCredentials, t: { name: string; language: string; category: string; components: unknown[] }): Promise<{ metaTemplateId: string; status: string }>;
+  bmCreateTemplate?(bm: BmCredentials, t: { name: string; language: string; category: string; components: unknown[]; mediaAsset?: { assetId: string; pngBase64: string } }): Promise<{ metaTemplateId: string; status: string }>;
   /** Qualidade/limite atuais (Cloud API). */
   refreshInfo?(account: AccountConfig): Promise<{ quality?: QualityRating; messagingTier?: string | null; status?: AccountStatus }>;
   close(): Promise<void>;

@@ -14,6 +14,7 @@ import { now as clockNow } from "../common/clock.js";
 import { WaBusService } from "./wa-bus.service.js";
 import { WaService } from "./wa.service.js";
 import { defaultWaPricing } from "./default-pricing.js";
+import { approvedMediaAsset } from "../ai/ai-media-links.js";
 
 const UUID = /^[0-9a-f-]{36}$/i;
 
@@ -40,6 +41,7 @@ export const bmTemplateCreateSchema = z.object({
   category: z.enum(BM_TEMPLATE_CATEGORIES),
   body: z.string().trim().min(1).max(1024),
   header: z.string().trim().max(60).optional(),
+  aiMediaId: z.string().uuid().optional(),
   footer: z.string().trim().max(60).optional(),
   /** Exemplo por variavel (a Meta exige). */
   examples: z.record(z.enum(BM_VARIABLES), z.string().max(100)).optional(),
@@ -56,7 +58,7 @@ export const bmView = (r: Row, extra: Record<string, unknown> = {}) => ({
 
 export const bmTemplateView = (r: Row) => ({
   id: r.id, bmId: r.bm_id, name: r.name, language: r.language, category: r.category, status: r.status, reason: r.reason ?? null, variables: r.variables ?? [],
-  components: r.components, metaTemplateId: r.meta_template_id ?? null, origin: r.origin, submittedAt: iso(r.submitted_at), statusAt: iso(r.status_at), createdAt: iso(r.created_at),
+  components: r.components, aiMediaId: r.ai_media_id ?? null, metaTemplateId: r.meta_template_id ?? null, origin: r.origin, submittedAt: iso(r.submitted_at), statusAt: iso(r.status_at), createdAt: iso(r.created_at),
 });
 
 /** Velocidade padrao de uma campanha de BM (mensagens/segundo); igual a BM_DEFAULT_PER_SECOND de bm-campaigns.service (nao importado: evita ciclo). */
@@ -258,6 +260,7 @@ export class BmService {
 
   /** Cria o modelo no CRM e envia para aprovacao da Meta (nasce "pending"; aprovado/recusado chega por sync e webhook). */
   async createTemplate(user: SessionUser, id: string, b: z.infer<typeof bmTemplateCreateSchema>, ip?: string) {
+    if (b.aiMediaId && b.header?.trim()) throw badRequest("imagem e cabeçalho de texto são mutuamente exclusivos");
     let built;
     try {
       built = buildBmTemplate({ body: b.body, header: b.header, footer: b.footer, examples: b.examples, buttons: b.buttons });
@@ -268,21 +271,24 @@ export class BmService {
     const { cmd, view } = await this.db.withTenant(user.tenantId, async (tx) => {
       const bm = await this.loadBm(tx, user, id);
       if (bm.status === "error") throw new ApiException(HttpStatus.CONFLICT, "bm_error", "a BM esta com erro (token invalido?): re-sincronize antes de criar modelos");
+      const media = b.aiMediaId ? await approvedMediaAsset(tx, user.tenantId, bm.brand_id, b.aiMediaId, "bm") : null;
+      const components = media ? [{ type: "HEADER", format: "IMAGE" }, ...built.components] : built.components;
       const dup = await one(tx, sql`select status from wa_bm_templates where bm_id = ${id} and name = ${b.name} and language = ${b.language}`);
       if (dup && dup.status !== "rejected") throw new ApiException(HttpStatus.CONFLICT, "template_exists", "ja existe um modelo com este nome e idioma nesta BM");
       const r = await one(tx, sql`
-        insert into wa_bm_templates (tenant_id, brand_id, bm_id, name, language, category, components, variables, url_button_var, status, origin, submitted_by, submitted_at, status_at)
-        values (${user.tenantId}, ${bm.brand_id}, ${id}, ${b.name}, ${b.language}, ${b.category}, ${JSON.stringify(built.components)}::jsonb, ${arr(built.variables)}::text[],
-                ${built.urlButtonVar}, 'pending', 'crm', ${user.id}, now(), now())
+        insert into wa_bm_templates (tenant_id, brand_id, bm_id, name, language, category, components, variables, url_button_var, ai_media_id, status, origin, submitted_by, submitted_at, status_at)
+        values (${user.tenantId}, ${bm.brand_id}, ${id}, ${b.name}, ${b.language}, ${b.category}, ${JSON.stringify(components)}::jsonb, ${arr(built.variables)}::text[],
+                ${built.urlButtonVar}, ${media?.id ?? null}, 'pending', 'crm', ${user.id}, now(), now())
         on conflict (bm_id, name, language) do update set category = excluded.category, components = excluded.components, variables = excluded.variables,
-          url_button_var = excluded.url_button_var, status = 'pending', reason = null, submitted_by = excluded.submitted_by, submitted_at = now(), status_at = now(), updated_at = now()
+          url_button_var = excluded.url_button_var, ai_media_id = excluded.ai_media_id, status = 'pending', reason = null, submitted_by = excluded.submitted_by, submitted_at = now(), status_at = now(), updated_at = now()
         returning *`);
-      await this.audit.log(tx, user.tenantId, user, "wa.bm_template_create", { type: "wa_bm_template", id: r!.id }, { bmId: id, name: b.name, language: b.language, category: b.category }, ip);
+      await this.audit.log(tx, user.tenantId, user, "wa.bm_template_create", { type: "wa_bm_template", id: r!.id }, { bmId: id, name: b.name, language: b.language, category: b.category, aiMediaId: media?.id ?? null }, ip);
       return {
-        view: bmTemplateView(r!),
+          view: bmTemplateView(r!),
         cmd: {
           type: "bm.template.create" as const, tenantId: user.tenantId, brandId: bm.brand_id as string, bmId: id, wabaId: bm.waba_id as string, accessTokenEnc: bm.access_token_enc as string,
-          apiVersion: bm.api_version as string, simulated: !!bm.simulated, templateId: r!.id as string, name: b.name, language: b.language, category: b.category, components: built.components,
+          apiVersion: bm.api_version as string, simulated: !!bm.simulated, templateId: r!.id as string, name: b.name, language: b.language, category: b.category, components,
+          ...(media ? { mediaAsset: { assetId: media.id as string, pngBase64: (media.png as Buffer).toString("base64") } } : {}),
         },
       };
     });

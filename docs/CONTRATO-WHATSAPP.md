@@ -162,7 +162,7 @@ Com `TRIAL_MODE=1` o gateway só registra o provedor **simulado**: a instância 
 
 ## 11. Variáveis do gateway
 
-`REDIS_URL`, `APP_ENCRYPTION_KEY`, `GATEWAY_PORT` (4100), `META_APP_SECRET`, `META_VERIFY_TOKEN`, `GATEWAY_INTERNAL_TOKEN` (≥32), `WA_ENABLE_SIMULATED`, `DEMO_MODE`, `TRIAL_MODE`, `WA_PLUGINS`, `WA_PLUGIN_<NOME>_URL`, `WA_PLUGIN_<NOME>_SECRET`.
+`REDIS_URL`, `APP_ENCRYPTION_KEY`, `GATEWAY_PORT` (4100), `META_APP_ID` (opcional; ID público para upload resumível da amostra de imagem de modelo BM; sem ele, o upload é recusado), `META_APP_SECRET`, `META_VERIFY_TOKEN`, `GATEWAY_INTERNAL_TOKEN` (≥32), `WA_ENABLE_SIMULATED`, `DEMO_MODE`, `TRIAL_MODE`, `WA_PLUGINS`, `WA_PLUGIN_<NOME>_URL`, `WA_PLUGIN_<NOME>_SECRET`.
 
 ## 12. Checklist do A1 (fase2-a1-whatsapp.md §4)
 

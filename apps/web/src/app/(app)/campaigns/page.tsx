@@ -1,6 +1,6 @@
 "use client";
 import { AiCampaignComposer, AiMediaPicker } from "@/components/ai-workflows";
-import { aiWorkflowsApi, type AiCampaignDraft } from "@/lib/data";
+import { aiWorkflowsApi, type AiCampaignDraft, type AiMediaChannel } from "@/lib/data";
 import { ForecastPanel, DeliveredView } from "@/components/forecast";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useTranslations } from "next-intl";
@@ -255,6 +255,9 @@ function CampaignWizard({ initialTemps, defaultBrand, onClose }: { initialTemps:
   const [smart, setSmart] = useState(DEFAULT_SMART);
   const [multi, setMulti] = useState<ChannelsFormValue>(EMPTY_CHANNELS);
   const supportsImage = draft ? draft.channel === "email" || draft.channel === "popup" : multi.channels.includes("email") || multi.channels.includes("popup");
+  const mediaChannels: AiMediaChannel[] = draft
+    ? [draft.channel as "email" | "popup"]
+    : multi.channels.filter((channel): channel is "email" | "popup" => channel === "email" || channel === "popup");
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const [pendingSend, setPendingSend] = useState<{ id: string; preview: CampaignReachPreview; est: SmsEstimate | null } | null>(null);
@@ -452,7 +455,7 @@ function CampaignWizard({ initialTemps, defaultBrand, onClose }: { initialTemps:
           </div>
           {brandId && <AiCampaignComposer key={brandId} brandId={brandId} applied={draft} onApply={(value) => { setAiDraft(value); setAiMediaId(""); }} />}
           {!draft && <ChannelPicker brandId={brandId} value={multi} onChange={setMulti} bodyMode="optional" />}
-          {supportsImage && <AiMediaPicker brandId={brandId} value={aiMediaId} onChange={setAiMediaId} channels={draft ? [draft.channel as "email" | "popup"] : multi.channels.filter((channel): channel is "email" | "popup" => channel === "email" || channel === "popup")} />}
+          {supportsImage && <AiMediaPicker brandId={brandId} value={aiMediaId} onChange={setAiMediaId} channels={mediaChannels} />}
           <SmartOptionsField value={smart} onChange={setSmart} />
           {missingVars.length > 0 && <p className="rounded-xl border border-yellow-500/40 bg-yellow-500/10 p-3 text-[11px] text-yellow-100">{t("missingVars", { vars: missingVars.map((v) => `{${v}}`).join(", ") })}</p>}
           <p className="flex items-start gap-2 rounded-xl border border-line p-3 text-[11px] text-muted">
@@ -468,7 +471,7 @@ function CampaignWizard({ initialTemps, defaultBrand, onClose }: { initialTemps:
                 // eslint-disable-next-line @next/next/no-img-element
                 <img src={aiWorkflowsApi.imageUrl(aiMediaId)} alt="" className="max-h-64 w-full object-contain" />
               )}
-              {!aiMediaId && tpl?.media?.type === "image" && (
+              {!aiMediaId && tpl?.media?.type === "image" && "url" in tpl.media && tpl.media.url && (
                 // eslint-disable-next-line @next/next/no-img-element
                 <img src={tpl.media.url} alt="" className="h-24 w-full object-cover" />
               )}

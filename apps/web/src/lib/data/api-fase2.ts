@@ -88,11 +88,14 @@ function toAccount(a: ApiAccount): WaAccount {
 }
 
 // ---------------------------------------------------------------- modelos
-interface ApiTemplate { id: string; brandId: string; name: string; category: MessageTemplate["category"]; body: LangText; media: { type: "image" | "video" | "document"; link: string } | null; meta: Record<string, unknown>; active: boolean; updatedAt: string }
+interface ApiTemplate { id: string; brandId: string; name: string; category: MessageTemplate["category"]; body: LangText; media: { type: "image"; aiMediaId?: string; link?: string } | { type: "video" | "document"; link: string } | null; meta: Record<string, unknown>; active: boolean; updatedAt: string }
 const tplMeta = new Map<string, Record<string, unknown>>();
 function toTemplate(t: ApiTemplate): MessageTemplate {
   tplMeta.set(t.id, t.meta ?? {});
-  return { id: t.id, brandId: t.brandId, name: t.name, category: t.category, status: Object.keys(t.meta ?? {}).length ? "approved" : "local", bodies: t.body ?? {}, media: t.media ? { type: t.media.type, url: t.media.link } : null, updatedAt: t.updatedAt };
+  let media: MessageTemplate["media"] = null;
+  if (t.media?.type === "image") media = t.media.aiMediaId ? { type: "image", aiMediaId: t.media.aiMediaId } : { type: "image", url: t.media.link ?? "" };
+  else if (t.media) media = { type: t.media.type, url: t.media.link };
+  return { id: t.id, brandId: t.brandId, name: t.name, category: t.category, status: Object.keys(t.meta ?? {}).length ? "approved" : "local", bodies: t.body ?? {}, media, updatedAt: t.updatedAt };
 }
 
 // ---------------------------------------------------------------- bonus
@@ -232,7 +235,7 @@ export const fase2Api: F2 = {
   // ---------- modelos
   listTemplates: (brandId) => perBrand(brandId, async (id) => (await req<ApiTemplate[]>("GET", `/brands/${id}/templates`)).filter((t) => t.active).map(toTemplate)),
   async saveTemplate(t) {
-    const body = { name: t.name, category: t.category, body: t.bodies, media: t.media ? { type: t.media.type, link: t.media.url } : null };
+    const body = { name: t.name, category: t.category, body: t.bodies, media: t.media ? t.media.type === "image" && "aiMediaId" in t.media ? { type: "image" as const, aiMediaId: t.media.aiMediaId } : { type: t.media.type, link: t.media.url } : null };
     if (t.id) return toTemplate(await req<ApiTemplate>("PATCH", `/templates/${t.id}`, { ...body, meta: tplMeta.get(t.id) ?? {}, active: true }));
     // "Todas as casas": a API guarda modelos por casa, entao cria um em cada.
     const ids = t.brandId ? [t.brandId] : await brandIds();

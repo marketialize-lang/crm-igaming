@@ -715,6 +715,8 @@
       "document": "文件"
     },
     "mediaUrl": "媒体地址",
+    "chooseBrandForMedia": "选择一个站点以查看其媒体库中的已批准图片。",
+    "clearImage": "移除已附加的图片",
     "buttonHint": "如需链接，请在内容中写 '{link}'：链接地址在流程或营销活动中设置，并自动变为可追踪链接。",
     "approvalNote": "营销和通知模板需经 Meta 审核后才能在官方 API 上使用。",
     "preview": "预览"
@@ -2932,13 +2934,18 @@
       "previousDraft": "站点已批准的草稿",
       "none": "无",
       "remove": "移除",
-      "attachImage": "用于邮件或弹窗的站点图片",
+      "attachImage": "媒体库中的已批准图片",
       "noImage": "无图片",
+      "noApprovedImages": "没有适用于此渠道的已批准版本。",
+      "approvedVersion": "已批准版本 v{version}",
+      "templateHeaderImage": "从已批准模板继承的页眉图片",
       "mediaLibrary": "图像库",
       "mediaChannels": "此创意可使用的渠道",
       "mediaChannel": {
         "email": "邮件",
-        "popup": "弹窗"
+        "popup": "弹窗",
+        "whatsapp": "WhatsApp",
+        "bm": "WhatsApp Business (BM)"
       },
       "mediaStatus": {
         "pending": "待审核",

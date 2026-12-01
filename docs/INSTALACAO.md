@@ -229,6 +229,7 @@ Cada serviço recebe só o que o código dele lê. Depois de mudar o compose, o 
 | `RUN_WORKERS` | api | `0` quando o processador de filas roda separado (`--scale`) |
 | `DEMO_MODE`, `DEMO_CLOCK_SPEED` | api, gateway, meta-capi | Só demonstração: relógio acelerado e provedores simulados |
 | `TRIAL_MODE` | whatsapp-gateway, meta-capi | `1` = só provedor simulado (nada sai para WhatsApp/Meta na instância do vendedor) |
+| `META_APP_ID` | whatsapp-gateway | ID público do app da Meta; opcional, usado no upload de amostra de imagem para modelos BM. Sem ele, esse upload falha fechado; envio normal continua disponível |
 | `META_APP_SECRET`, `META_VERIFY_TOKEN` | whatsapp-gateway | Assinatura e verificação do webhook da Meta |
 | `GATEWAY_INTERNAL_TOKEN` | whatsapp-gateway | Autentica a chamada interna da API ao gateway |
 | `WA_ENABLE_SIMULATED`, `WA_PLUGINS`, `WA_PLUGIN_QR_SECRET` | whatsapp-gateway | Provedor simulado e plugin opcional de QR Code |

@@ -11,7 +11,7 @@ function mockGraph(routes: (url: URL, method: string, body: any) => { status?: n
   const calls: Call[] = [];
   const fn = (async (input: string | URL | Request, init?: RequestInit) => {
     const url = new URL(String(input));
-    const body = init?.body ? JSON.parse(String(init.body)) : undefined;
+    const body = init?.body ? typeof init.body === "string" ? JSON.parse(init.body) : Buffer.from(init.body as ArrayBuffer) : undefined;
     calls.push({ url: String(input), method: init?.method ?? "GET", auth: (init?.headers as Record<string, string>)?.authorization ?? null, body });
     const r = routes(url, init?.method ?? "GET", body) ?? { status: 404, json: { error: { message: "rota nao mockada", code: 100 } } };
     return new Response(JSON.stringify(r.json), { status: r.status ?? 200, headers: r.headers });
@@ -21,10 +21,10 @@ function mockGraph(routes: (url: URL, method: string, body: any) => { status?: n
 
 const BM = { tenantId: TENANT, brandId: BRAND, bmId: "bm-1", wabaId: "1234567890", accessTokenEnc: "TOKEN-DA-BM", apiVersion: "v23.0", simulated: false };
 
-function cloudHarness(routes: Parameters<typeof mockGraph>[0]) {
+function cloudHarness(routes: Parameters<typeof mockGraph>[0], appId = "") {
   const h = harness();
   const g = mockGraph(routes);
-  h.providers.set("cloud", new CloudApiProvider({ ...h.ctx, fetch: g.fn }));
+  h.providers.set("cloud", new CloudApiProvider({ ...h.ctx, fetch: g.fn }, undefined, appId));
   return { ...h, ...g };
 }
 
@@ -103,6 +103,38 @@ test("bm.template.create: POST /{waba}/message_templates com categoria/idioma/co
   const e2 = rej.events.find((e) => e.type === "bm.template_submitted") as any;
   assert.equal(e2.ok, false);
   assert.match(e2.error, /O corpo termina com variavel/);
+});
+
+test("BM template HEADER IMAGE: faz upload resumível autenticado e troca bytes privados por header_handle", async () => {
+  const routes = (url: URL, method: string, body: any) => {
+    if (method === "POST" && url.pathname === "/v23.0/12345/uploads") return { json: { id: "upload:session-1" } };
+    if (method === "POST" && url.pathname === "/v23.0/upload:session-1") return { json: { h: "4::meta-handle" } };
+    return graphOk(url, method, body);
+  };
+  const h = cloudHarness(routes, "12345");
+  const png = Buffer.from("89504e470d0a1a0a01020304", "hex");
+  const command = { type: "bm.template.create" as const, ...BM, templateId: "t-img", name: "imagem_casa", language: "pt_BR" as const, category: "MARKETING" as const,
+    components: [{ type: "HEADER", format: "IMAGE" }, { type: "BODY", text: "Oi {{1}}", example: { body_text: [["Maria"]] } }],
+    mediaAsset: { assetId: "11111111-1111-4111-8111-111111111111", pngBase64: png.toString("base64") } };
+  await h.gw.handleControl(command);
+  const init = h.calls.find((c) => c.url.includes("/uploads?"))!;
+  assert.match(init.url, /\/v23\.0\/12345\/uploads\?file_length=12&file_type=image%2Fpng$/);
+  assert.equal(init.method, "POST");
+  assert.equal(init.auth, "Bearer TOKEN-DA-BM");
+  const upload = h.calls.find((c) => c.url.endsWith("/upload:session-1"))!;
+  assert.ok(Buffer.isBuffer(upload.body));
+  assert.equal(upload.body.length, png.length);
+  const post = h.calls.find((c) => c.url.endsWith("/1234567890/message_templates"))!;
+  assert.deepEqual(post.body.components[0], { type: "HEADER", format: "IMAGE", example: { header_handle: ["4::meta-handle"] } });
+  assert.ok(!JSON.stringify(post.body).includes("https://"), "o template recebe o handle Meta, nunca uma URL fornecida pelo cliente");
+  assert.equal((h.events.find((e) => e.type === "bm.template_submitted") as any).ok, true);
+
+  const noApp = cloudHarness(routes);
+  await noApp.gw.handleControl(command);
+  const blocked = noApp.events.find((e) => e.type === "bm.template_submitted") as any;
+  assert.equal(blocked.ok, false);
+  assert.equal(blocked.errorCode, "meta_app_id_missing");
+  assert.equal(noApp.calls.length, 0, "sem app id não chama a Graph API");
 });
 
 test("bm.template.create: valida o contrato (nome, idioma e categoria)", async () => {

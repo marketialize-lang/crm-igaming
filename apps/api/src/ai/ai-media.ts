@@ -6,12 +6,14 @@ import type { SessionUser } from "@crm/shared";
 import { AuditService } from "../audit/audit.service.js";
 import { allowedBrand } from "../auth/permissions.js";
 import { ApiException, badRequest, notFound, iso } from "../common/http.js";
-import { DbService, one, rows, arr } from "../db/db.service.js";
+import { DbService, one, rows, arr, type Tx } from "../db/db.service.js";
 import { safeRequest } from "../common/safe-fetch.js";
 import { AiAgentsService } from "./ai-agents.js";
 import { aiTransport } from "./ai-http.js";
 import { AI_LANGS, AiService } from "./ai.service.js";
 import { redactPii, rgViolations } from "./rg-guard.js";
+import { isPngBytes, verifyMediaLink } from "./ai-media-links.js";
+export { approvedMediaAsset, publicMediaUrl, signMediaLink, verifyMediaLink, MEDIA_LINK_TTL_SECONDS } from "./ai-media-links.js";
 
 const ratios = {
   "1:1": { width: 800, height: 800, size: "1024x1024" },
@@ -25,14 +27,14 @@ export const imageSchema = z.object({
   prompt: z.string().trim().min(4).max(600),
   ratio: z.enum(["1:1", "4:5", "9:16", "16:9"]),
   purpose: z.enum(["bonus", "campaign", "popup", "post"]),
-  channels: z.array(z.enum(["email", "popup"])).min(1).max(2).default(["email", "popup"]),
+  channels: z.array(z.enum(["email", "popup", "whatsapp", "bm"])).min(1).max(4).default(["email", "popup"]),
 });
 export const mediaDecisionSchema = z.object({
   approve: z.boolean(),
   checklist: z.object({ brandIdentity: z.boolean(), prohibitedText: z.boolean(), adultSafe: z.boolean() }).optional(),
 });
-const mediaChannelSchema = z.enum(["email", "popup"]);
-const mediaChannelsSchema = z.array(mediaChannelSchema).min(1).max(2);
+const mediaChannelSchema = z.enum(["email", "popup", "whatsapp", "bm"]);
+const mediaChannelsSchema = z.array(mediaChannelSchema).min(1).max(4);
 export const brandVisualSchema = z.object({
   colors: z.array(z.string().regex(/^#[0-9a-f]{6}$/i)).max(5),
   logo: z.string().max(160_000).regex(/^[A-Za-z0-9+/]+={0,2}$/).nullish(),
@@ -226,6 +228,18 @@ export class AiMediaService {
     return this.db.withTenant(user.tenantId, async (tx) => {
       const asset = await one(tx, sql`select brand_id, png from ai_media_assets where id = ${id}`);
       if (!asset || !allowedBrand(user, asset.brand_id)) throw notFound("imagem");
+      return asset.png;
+    });
+  }
+
+  /** Endpoint do Cloud API: URL HMAC curta, sem URL pública permanente nem redirects. */
+  async publicMediaFile(id: string, token: string | undefined): Promise<Buffer> {
+    const c = verifyMediaLink(token);
+    if (!c || c.assetId !== id) throw notFound("imagem");
+    return this.db.withTenant(c.tenantId, async (tx) => {
+      const asset = await one(tx, sql`select png, brand_id, status, format, channels from ai_media_assets where id = ${id} and tenant_id = ${c.tenantId} for share`);
+      if (!asset || asset.brand_id !== c.brandId || asset.status !== "approved" || asset.format !== "image/png" || !(asset.channels as string[]).includes(c.channel)) throw notFound("imagem");
+      if (!isPngBytes(asset.png)) throw notFound("imagem");
       return asset.png;
     });
   }
