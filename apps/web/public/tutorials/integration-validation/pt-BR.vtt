@@ -1,0 +1,34 @@
+WEBVTT
+
+1
+00:00:00.450 --> 00:00:02.795
+Validar minha integração.
+
+2
+00:00:03.075 --> 00:00:10.390
+Encontre eventos faltantes, rejeitados, duplicados, atrasados e problemas de moeda ou fuso.
+
+3
+00:00:11.817 --> 00:00:15.184
+Escolha a casa e execute Validar minha integração.
+
+4
+00:00:15.464 --> 00:00:20.177
+O relatório analisa os últimos 30 dias sem alterar os eventos.
+
+5
+00:00:21.617 --> 00:00:29.175
+Confira a nota de prontidão e a lista de eventos faltantes, rejeitados, duplicados e atrasados.
+
+6
+00:00:29.455 --> 00:00:33.576
+Revise também moeda, campos e timestamps com fuso.
+
+7
+00:00:35.017 --> 00:00:39.405
+Corrija o mapeamento ou o emissor na plataforma e valide novamente.
+
+8
+00:00:39.685 --> 00:00:45.421
+O relatório traz contagens agregadas; ele não expõe dados pessoais de jogadores.
+
