@@ -25,7 +25,14 @@ export const imageSchema = z.object({
   prompt: z.string().trim().min(4).max(600),
   ratio: z.enum(["1:1", "4:5", "9:16", "16:9"]),
   purpose: z.enum(["bonus", "campaign", "popup", "post"]),
+  channels: z.array(z.enum(["email", "popup"])).min(1).max(2).default(["email", "popup"]),
 });
+export const mediaDecisionSchema = z.object({
+  approve: z.boolean(),
+  checklist: z.object({ brandIdentity: z.boolean(), prohibitedText: z.boolean(), adultSafe: z.boolean() }).optional(),
+});
+const mediaChannelSchema = z.enum(["email", "popup"]);
+const mediaChannelsSchema = z.array(mediaChannelSchema).min(1).max(2);
 export const brandVisualSchema = z.object({
   colors: z.array(z.string().regex(/^#[0-9a-f]{6}$/i)).max(5),
   logo: z.string().max(160_000).regex(/^[A-Za-z0-9+/]+={0,2}$/).nullish(),
@@ -96,7 +103,8 @@ export class AiMediaService {
     const brief = JSON.stringify({ purpose: body.purpose, brief: redactPii(body.prompt), colors, stylePreferences: agent.instructions });
     const context = { user, fn: "image_generation", brandId: body.brandId, agentId, agentVersion: agent.version, ip };
     const estimate = Math.ceil(width * height / 1024);
-    const encoded = await this.ai.complete(context, system, system + "\n" + brief, estimate, (input) => aiTransport.image(input, size), estimate);
+    let usage = { model: "", costUsd: 0 };
+    const encoded = await this.ai.complete({ ...context, onUsage: (value) => { usage = value; } }, system, system + "\n" + brief, estimate, (input) => aiTransport.image(input, size), estimate);
     let png: Buffer;
     try {
       let image = sharp(Buffer.from(encoded, "base64"), { limitInputPixels: 4_000_000 }).resize(width, height, { fit: "cover" });
@@ -117,19 +125,101 @@ export class AiMediaService {
     if (!reviews.allowed) throw new ApiException(422, "ai_image_blocked", "imagem retida pela revisão de conteúdo");
     return this.db.withTenant(user.tenantId, async (tx) => {
       const image = await one(tx, sql`
-        insert into ai_media_assets (tenant_id, brand_id, agent_id, ratio, purpose, png)
-        values (${user.tenantId}, ${body.brandId}, ${agentId}, ${body.ratio}, ${body.purpose}, ${png})
-        returning id, ratio, purpose, created_at`);
-      await this.audit.log(tx, user.tenantId, user, "ai.media_saved", { type: "ai_media", id: image!.id }, { brandId: body.brandId, agentId, ratio: body.ratio, purpose: body.purpose }, ip);
-      return { id: image!.id, ratio: image!.ratio, purpose: image!.purpose, createdAt: iso(image!.created_at) };
+        insert into ai_media_assets (tenant_id, brand_id, agent_id, ratio, purpose, png, language, channels, generation_model, generation_cost_usd)
+        values (${user.tenantId}, ${body.brandId}, ${agentId}, ${body.ratio}, ${body.purpose}, ${png}, ${body.language}, ${arr(body.channels)}::text[], ${usage.model}, ${usage.costUsd})
+        returning id, creative_id, version, ratio, purpose, language, format, channels, generation_model, generation_cost_usd, status, created_at`);
+      await this.audit.log(tx, user.tenantId, user, "ai.media_saved", { type: "ai_media", id: image!.id }, { brandId: body.brandId, agentId, ratio: body.ratio, purpose: body.purpose, language: body.language, model: usage.model, generationCostUsd: usage.costUsd }, ip);
+      return this.mediaDto(image!);
     });
   }
 
-  async list(user: SessionUser, brandId: string) {
+  private mediaDto(r: Record<string, any>) {
+    return { id: r.id, creativeId: r.creative_id, version: r.version, ratio: r.ratio, purpose: r.purpose, language: r.language,
+      format: r.format, channels: r.channels, model: r.generation_model, generationCostUsd: Number(r.generation_cost_usd),
+      status: r.status, approvedBy: r.approved_by ?? null, approvedAt: r.approved_at ? iso(r.approved_at) : null,
+      approvedByName: r.approved_by_name ?? null, rejectedBy: r.rejected_by ?? null, rejectedAt: r.rejected_at ? iso(r.rejected_at) : null,
+      rejectedByName: r.rejected_by_name ?? null,
+      reviewChecklist: r.review_checklist ?? null, restoredFrom: r.restored_from ?? null, createdAt: iso(r.created_at) };
+  }
+
+  async list(user: SessionUser, brandId: string, rawChannels?: string) {
     if (!allowedBrand(user, brandId)) throw notFound("casa");
+    const parsedChannels = rawChannels ? mediaChannelsSchema.safeParse(rawChannels.split(",")) : null;
+    if (parsedChannels && !parsedChannels.success) throw badRequest("canal de imagem inválido");
+    const channels = parsedChannels?.data ?? null;
     return this.db.withTenant(user.tenantId, async (tx) => (await rows(tx, sql`
-      select id, ratio, purpose, created_at from ai_media_assets where brand_id = ${brandId} order by created_at desc limit 80`
-    )).map((r) => ({ id: r.id, ratio: r.ratio, purpose: r.purpose, createdAt: iso(r.created_at) })));
+      select a.id, a.creative_id, a.version, a.ratio, a.purpose, a.language, a.format, a.channels, a.generation_model, a.generation_cost_usd, a.status,
+        a.approved_by, a.approved_at, au.name as approved_by_name, a.rejected_by, a.rejected_at, ru.name as rejected_by_name,
+        a.review_checklist, a.restored_from, a.created_at
+      from ai_media_assets a left join users au on au.id = a.approved_by left join users ru on ru.id = a.rejected_by where a.brand_id = ${brandId}
+        and (${channels === null} or (status = 'approved' and channels @> ${channels ? arr(channels) : arr([])}::text[]))
+      order by a.created_at desc limit 80`
+    )).map((r) => this.mediaDto(r)));
+  }
+
+  async versions(user: SessionUser, id: string) {
+    return this.db.withTenant(user.tenantId, async (tx) => {
+      const asset = await one(tx, sql`select creative_id, brand_id from ai_media_assets where id = ${id}`);
+      if (!asset || !allowedBrand(user, asset.brand_id)) throw notFound("imagem");
+      return (await rows(tx, sql`select a.id, a.creative_id, a.version, a.ratio, a.purpose, a.language, a.format, a.channels, a.generation_model,
+        a.generation_cost_usd, a.status, a.approved_by, a.approved_at, au.name as approved_by_name, a.rejected_by, a.rejected_at,
+        ru.name as rejected_by_name, a.review_checklist, a.restored_from, a.created_at
+        from ai_media_assets a left join users au on au.id = a.approved_by left join users ru on ru.id = a.rejected_by
+        where a.creative_id = ${asset.creative_id} order by a.version desc`)).map((r) => this.mediaDto(r));
+    });
+  }
+
+  async decide(user: SessionUser, id: string, body: z.infer<typeof mediaDecisionSchema>, ip?: string) {
+    if (body.approve && (!body.checklist?.brandIdentity || !body.checklist.prohibitedText || !body.checklist.adultSafe)) {
+      throw badRequest("confirme a identidade visual, o texto e a segurança para adultos antes de aprovar");
+    }
+    return this.db.withTenant(user.tenantId, async (tx) => {
+      let asset = await one(tx, sql`select id, creative_id, brand_id, status from ai_media_assets where id = ${id}`);
+      if (!asset || !allowedBrand(user, asset.brand_id)) throw notFound("imagem");
+      await tx.execute(sql`select pg_advisory_xact_lock(hashtextextended(${asset.creative_id}::text, 0))`);
+      asset = await one(tx, sql`select id, creative_id, brand_id, status from ai_media_assets where id = ${id} for update`);
+      if (!asset) throw notFound("imagem");
+      if (asset.status !== "pending") throw new ApiException(409, "ai_media_decided", "esta versão já foi revisada");
+      if (body.approve) {
+        await tx.execute(sql`update ai_media_assets set status = 'superseded' where creative_id = ${asset.creative_id} and status = 'approved'`);
+      }
+      const row = await one(tx, sql`update ai_media_assets set status = ${body.approve ? "approved" : "rejected"},
+        approved_by = ${body.approve ? user.id : null}, approved_at = ${body.approve ? new Date() : null},
+        rejected_by = ${body.approve ? null : user.id}, rejected_at = ${body.approve ? null : new Date()},
+        review_checklist = ${body.approve ? JSON.stringify(body.checklist) : null}::jsonb
+        where id = ${id} returning id, creative_id, version, ratio, purpose, language, format, channels, generation_model,
+          generation_cost_usd, status, approved_by, approved_at, rejected_by, rejected_at, review_checklist, restored_from, created_at`);
+      const approvedByName = body.approve ? user.name : null;
+      const rejectedByName = body.approve ? null : user.name;
+      row!.approved_by_name = approvedByName;
+      row!.rejected_by_name = rejectedByName;
+      await this.audit.log(tx, user.tenantId, user, body.approve ? "ai.media_approved" : "ai.media_rejected",
+        { type: "ai_media", id }, { brandId: asset.brand_id, creativeId: asset.creative_id, version: asset.version }, ip);
+      return this.mediaDto(row!);
+    });
+  }
+
+  async restore(user: SessionUser, id: string, ip?: string) {
+    return this.db.withTenant(user.tenantId, async (tx) => {
+      let source = await one(tx, sql`select * from ai_media_assets where id = ${id}`);
+      if (!source || !allowedBrand(user, source.brand_id)) throw notFound("imagem");
+      await tx.execute(sql`select pg_advisory_xact_lock(hashtextextended(${source.creative_id}::text, 0))`);
+      source = await one(tx, sql`select * from ai_media_assets where id = ${id} for share`);
+      if (!source) throw notFound("imagem");
+      const next = await one(tx, sql`select coalesce(max(version), 0)::int + 1 as version from ai_media_assets where creative_id = ${source.creative_id}`);
+      const row = await one(tx, sql`insert into ai_media_assets (tenant_id, brand_id, agent_id, creative_id, version, ratio, purpose, png,
+        language, format, channels, generation_model, generation_cost_usd, status, restored_from)
+        values (${source.tenant_id}, ${source.brand_id}, ${source.agent_id}, ${source.creative_id}, ${next!.version}, ${source.ratio},
+          ${source.purpose}, ${source.png}, ${source.language}, ${source.format}, ${arr(source.channels)}::text[], ${source.generation_model},
+          ${source.generation_cost_usd}, 'pending', ${source.id})
+        returning id, creative_id, version, ratio, purpose, language, format, channels, generation_model, generation_cost_usd, status,
+          approved_by, approved_at, rejected_by, rejected_at, review_checklist, restored_from, created_at`);
+      row!.approved_by_name = null;
+      row!.rejected_by_name = null;
+      await this.audit.log(tx, user.tenantId, user, "ai.media_restored", { type: "ai_media", id: row!.id },
+        { brandId: source.brand_id, creativeId: source.creative_id, sourceId: source.id, version: row!.version }, ip);
+      return this.mediaDto(row!);
+    });
   }
 
   async file(user: SessionUser, id: string): Promise<Buffer> {

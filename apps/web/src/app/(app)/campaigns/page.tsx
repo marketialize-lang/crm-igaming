@@ -452,7 +452,7 @@ function CampaignWizard({ initialTemps, defaultBrand, onClose }: { initialTemps:
           </div>
           {brandId && <AiCampaignComposer key={brandId} brandId={brandId} applied={draft} onApply={(value) => { setAiDraft(value); setAiMediaId(""); }} />}
           {!draft && <ChannelPicker brandId={brandId} value={multi} onChange={setMulti} bodyMode="optional" />}
-          {supportsImage && <AiMediaPicker brandId={brandId} value={aiMediaId} onChange={setAiMediaId} />}
+          {supportsImage && <AiMediaPicker brandId={brandId} value={aiMediaId} onChange={setAiMediaId} channels={draft ? [draft.channel as "email" | "popup"] : multi.channels.filter((channel): channel is "email" | "popup" => channel === "email" || channel === "popup")} />}
           <SmartOptionsField value={smart} onChange={setSmart} />
           {missingVars.length > 0 && <p className="rounded-xl border border-yellow-500/40 bg-yellow-500/10 p-3 text-[11px] text-yellow-100">{t("missingVars", { vars: missingVars.map((v) => `{${v}}`).join(", ") })}</p>}
           <p className="flex items-start gap-2 rounded-xl border border-line p-3 text-[11px] text-muted">
