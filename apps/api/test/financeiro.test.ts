@@ -244,6 +244,10 @@ describe("conciliacao de extrato do provedor", () => {
       from pg_class c where c.relname in ('fin_provider_mappings','fin_provider_recon_items','fin_provider_events') order by c.relname`);
     assert.equal(rls.length, 3);
     for (const table of rls) { assert.equal(table.relrowsecurity, true); assert.equal(table.relforcerowsecurity, true); assert.equal(table.policy, true); }
+    const routeRls = await q(`select c.relname, c.relrowsecurity, c.relforcerowsecurity, exists (select 1 from pg_policies p where p.schemaname='public' and p.tablename=c.relname and p.policyname='tenant_isolation') as policy
+      from pg_class c where c.relname in ('fin_provider_webhook_routes','fin_provider_poll_routes') order by c.relname`);
+    assert.equal(routeRls.length, 2);
+    for (const table of routeRls) { assert.equal(table.relrowsecurity, true); assert.equal(table.relforcerowsecurity, false); assert.equal(table.policy, true); }
   });
 
   test("webhook assinado rejeita assinatura inválida, é idempotente e aponta evento fora de ordem", async () => {
@@ -258,10 +262,17 @@ describe("conciliacao de extrato do provedor", () => {
     await api(ctx.url, owner, "/finance/recon/providers", put({ accountId, provider: "gateway-t40", paymentMethod: "pix", columns: { transactionId: "id", date: "date", amount: "amount", currency: "currency", fee: "fee", status: "status" }, webhookSecret: secret }));
     const mapping = (await api(ctx.url, owner, `/finance/recon/providers?accountId=${accountId}`)).body[0];
     assert.equal(mapping.hasWebhookSecret, true);
-    const lookup = await q(`select mapping_id, secret_enc is not null as has_secret from provider_mapping_by_webhook($1::uuid)`, [mapping.webhookId]);
-    assert.equal(lookup.length, 1, "webhookId deve localizar seu mapeamento e segredo via função pública segura");
-    assert.equal(lookup[0].mapping_id, mapping.id);
-    assert.equal(lookup[0].has_secret, true);
+    const { default: pg } = await import("pg");
+    const appDb = new pg.Client({ connectionString: process.env.DATABASE_URL });
+    await appDb.connect();
+    try {
+      // A rota pública não tem contexto tenant; só a função reduzida, SECURITY DEFINER, resolve os IDs.
+      const lookup = await appDb.query(`select tenant_id, mapping_id from provider_mapping_by_webhook($1::uuid)`, [mapping.webhookId]);
+      assert.equal(lookup.rows.length, 1, "webhookId deve localizar o mapeamento pelo papel app sem tenant configurado");
+      assert.equal(lookup.rows[0].mapping_id, mapping.id);
+      assert.equal(lookup.rows[0].tenant_id, T());
+      assert.deepEqual(Object.keys(lookup.rows[0]).sort(), ["mapping_id", "tenant_id"]);
+    } finally { await appDb.end(); }
     const endpoint = new URL(mapping.webhookPath as string, ctx.url).toString();
     const raw = JSON.stringify({ events: [
       { eventId: "newer-event", transactionId: "t40-tx-new", date: "2026-11-01T10:05:00Z", amount: "100.00", currency: "BRL", fee: "5.00", status: "settled" },

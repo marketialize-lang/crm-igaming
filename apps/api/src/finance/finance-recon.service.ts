@@ -189,6 +189,13 @@ export class FinanceReconService {
           webhook_secret_enc = coalesce(excluded.webhook_secret_enc, fin_provider_mappings.webhook_secret_enc), poll_url = excluded.poll_url,
           api_secret_enc = coalesce(excluded.api_secret_enc, fin_provider_mappings.api_secret_enc), api_auth_header = excluded.api_auth_header,
           poll_interval_seconds = excluded.poll_interval_seconds, adapter_config = excluded.adapter_config, updated_at = now() returning id, webhook_id`);
+      if (b.webhookSecret) await tx.execute(sql`insert into fin_provider_webhook_routes (webhook_id, tenant_id, mapping_id)
+        values (${saved!.webhook_id}, ${user.tenantId}, ${saved!.id})
+        on conflict (mapping_id) do update set webhook_id = excluded.webhook_id, tenant_id = excluded.tenant_id`);
+      if (b.pollUrl) await tx.execute(sql`insert into fin_provider_poll_routes (mapping_id, tenant_id, poll_interval_seconds)
+        values (${saved!.id}, ${user.tenantId}, ${b.pollIntervalSeconds})
+        on conflict (mapping_id) do update set tenant_id = excluded.tenant_id, poll_interval_seconds = excluded.poll_interval_seconds`);
+      else await tx.execute(sql`delete from fin_provider_poll_routes where mapping_id = ${saved!.id}`);
       await this.fin.audit.log(tx, user.tenantId, user, "finance.provider-recon.mapping", { type: "fin_provider_mapping", id: saved!.id }, { accountId: b.accountId, provider: b.provider, columns: b.columns, toleranceMinutes: b.toleranceMinutes }, ip);
       return { id: saved!.id, webhookSecret: b.webhookSecret, apiSecret: b.apiSecret,
         webhookPath: `/api/v1/public/finance/recon/providers/${saved!.webhook_id}` };
@@ -332,32 +339,39 @@ export class FinanceReconService {
 
   async webhook(webhookId: string, rawBody: Buffer | undefined, signature: string | undefined) {
     if (!rawBody || !signature || !/^sha256=[0-9a-f]{64}$/i.test(signature)) throw new ApiException(401, "invalid_signature", "assinatura inválida");
-    const found = await this.fin.db.rawRows(sql`select tenant_id, mapping_id, secret_enc from provider_mapping_by_webhook(${webhookId}::uuid)`);
+    const found = await this.fin.db.rawRows(sql`select tenant_id, mapping_id from provider_mapping_by_webhook(${webhookId}::uuid)`);
     const row = found[0];
     if (!row) throw new ApiException(401, "invalid_signature", "assinatura inválida");
-    const expected = createHmac("sha256", this.crypto.decrypt(row.secret_enc)).update(rawBody).digest();
+    const mapping = await this.fin.db.withTenant(row.tenant_id, (tx) => one(tx, sql`select webhook_secret_enc, provider, adapter_config
+      from fin_provider_mappings where id = ${row.mapping_id}`));
+    if (!mapping?.webhook_secret_enc) throw new ApiException(401, "invalid_signature", "assinatura inválida");
+    const expected = createHmac("sha256", this.crypto.decrypt(mapping.webhook_secret_enc)).update(rawBody).digest();
     const supplied = Buffer.from(signature.slice(7), "hex");
     if (supplied.length !== expected.length || !timingSafeEqual(supplied, expected)) throw new ApiException(401, "invalid_signature", "assinatura inválida");
     let parsed: unknown;
     try { parsed = JSON.parse(rawBody.toString("utf8")); } catch { throw badRequest("JSON inválido"); }
-    const mapping = await this.fin.db.withTenant(row.tenant_id, (tx) => one(tx, sql`select provider, adapter_config from fin_provider_mappings where id = ${row.mapping_id}`));
-    if (!mapping) throw notFound("mapeamento");
     const events = providerAdapter(mapping.provider, mapping.adapter_config).normalize(parsed);
     return this.ingestEvents(row.tenant_id, row.mapping_id, events);
   }
 
   async pollDue() {
     const candidates = await this.fin.db.rawRows(sql`select * from provider_mappings_due()`);
-    for (const m of candidates) {
+    for (const candidate of candidates) {
+      const m = await this.fin.db.withTenant(candidate.tenant_id, (tx) => one(tx, sql`select poll_url, provider, adapter_config, api_secret_enc, api_auth_header
+        from fin_provider_mappings where id = ${candidate.id} and poll_url is not null`));
+      if (!m) continue;
       try {
         await this.validatePollUrl(m.poll_url);
         const headers: Record<string, string> = { accept: "application/json" };
         if (m.api_secret_enc) headers[m.api_auth_header] = m.api_auth_header.toLowerCase() === "authorization" ? `Bearer ${this.crypto.decrypt(m.api_secret_enc)}` : this.crypto.decrypt(m.api_secret_enc);
         const json = await requestPinnedProviderJson(m.poll_url, headers);
         const events = providerAdapter(m.provider, m.adapter_config).normalize(json);
-        await this.ingestEvents(m.tenant_id, m.id, events);
+        await this.ingestEvents(candidate.tenant_id, candidate.id, events);
       } catch { /* uma falha de provedor não interrompe o lote de polling */ }
-      finally { await this.fin.db.withTenant(m.tenant_id, (tx) => tx.execute(sql`update fin_provider_mappings set last_polled_at = now() where id = ${m.id}`)).catch(() => undefined); }
+      finally { await this.fin.db.withTenant(candidate.tenant_id, async (tx) => {
+        await tx.execute(sql`update fin_provider_mappings set last_polled_at = now() where id = ${candidate.id}`);
+        await tx.execute(sql`update fin_provider_poll_routes set last_polled_at = now() where mapping_id = ${candidate.id}`);
+      }).catch(() => undefined); }
     }
     return { checked: candidates.length };
   }
