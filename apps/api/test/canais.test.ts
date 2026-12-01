@@ -692,7 +692,9 @@ describe("V11: regressoes de seguranca dos canais", () => {
     const path = `/missions/${mission.body.id}/complete`;
     const first = await site(path, { method: "POST", headers: hdr(signed), body: JSON.stringify({}) });
     const repeat = await site(path, { method: "POST", headers: hdr(signed), body: JSON.stringify({}) });
-    assert.equal((await first.json() as any).status, "granted");
+    const firstResult = await first.json() as any;
+    assert.equal(first.status, 200, JSON.stringify(firstResult));
+    assert.equal(firstResult.status, "granted", JSON.stringify(firstResult));
     assert.equal((await repeat.json() as any).duplicate, true);
     assert.equal((await q(`select count(*)::int as n from bonus_grants where brand_id=$1 and player_id=$2 and bonus_grant_id like 'mission:%'`, [brand.id, p.id]))[0].n, 1);
 
