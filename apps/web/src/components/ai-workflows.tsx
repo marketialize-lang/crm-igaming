@@ -172,7 +172,10 @@ export function AiMediaStudio({ brandId }: { brandId: string }) {
           <a className="underline" href={aiWorkflowsApi.imageUrl(asset.id)} download="caiyuan.png">{t("download")}</a>
           {asset.status === "pending" && <>
             {(["brandIdentity", "prohibitedText", "adultSafe"] as const).map((key) => <label key={key} className="flex items-center gap-1">
-              <input type="checkbox" checked={checklists[asset.id]?.[key] ?? false} onChange={(event) => setChecklists((all) => ({ ...all, [asset.id]: { brandIdentity: false, prohibitedText: false, adultSafe: false, ...all[asset.id], [key]: event.target.checked } }))} />
+              <input type="checkbox" checked={checklists[asset.id]?.[key] ?? false} onChange={(event) => setChecklists((all) => {
+                const current = all[asset.id] ?? { brandIdentity: false, prohibitedText: false, adultSafe: false };
+                return { ...all, [asset.id]: { ...current, [key]: event.target.checked } };
+              })} />
               {t(`mediaChecks.${key}`)}
             </label>)}
             <button type="button" className="btn-ghost" disabled={readOnly || decideMedia.isPending || !Object.values(checklists[asset.id] ?? {}).every(Boolean)} onClick={() => decideMedia.mutate({ id: asset.id, approve: true })}>{t("approveMedia")}</button>
