@@ -98,6 +98,13 @@ Prefixo `/api/v1/public/site`, CORS aberto, sem cookie. Cabeçalhos: `X-Brand-Ke
 | `GET /popup/next` | — | `{ message: { id, title, body, url, lang, expiresAt, token } \| null }` |
 | `GET /missions` | — | Missões ativas, progresso e grupo atribuído do jogador. |
 | `POST /missions/:id/complete` | `{ readConfirmed?: true }` | Conclui a orientação de jogo responsável ou devolve bloqueio/atribuição de controle; a concessão é idempotente. |
+| `GET /gamification` | — | Mecânicas elegíveis, progresso, saldo, ranking e probabilidades publicadas da roleta. |
+| `POST /gamification/events` | `{ event, eventId, value?, seconds? }` | Registra evento idempotente; envie apenas fatos verificados pelo servidor da casa. Eventos de perda não são aceitos. |
+| `POST /gamification/roulette/spin` | — | Sorteia um prêmio elegível dentro do orçamento e do limite diário. |
+| `POST /gamification/shop/:itemId/buy` | — | Resgata um item com moedas, sujeito a estoque e teto por jogador. |
+| `POST /gamification/gift` | `{ recipient, amount, idempotencyKey }` | Presente opcional entre contas elegíveis, apenas quando a casa o habilita. |
 
 Para exibir as missões, coloque um container na página e chame `await CrmSite.renderMissions("#missoes")`. O widget mantém o estilo isolado; para criar a sua própria interface, use `await CrmSite.missions()` e `CrmSite.completeMission(id, { readConfirmed: true })` para a orientação de jogo responsável.
+
+Para os widgets de gamificação, use `await CrmSite.renderGamification("#gamificacao")`. Ele mostra desafios e progresso, nível, saldo de moedas, ranking, probabilidades da roleta e loja. Também há `CrmSite.gamification()`, `CrmSite.trackGamificationEvent(event, eventId, value, seconds)`, `CrmSite.spinRoulette()` e `CrmSite.buyShopItem(id)`. O `eventId` é UUID idempotente gerado pelo servidor da casa. Não envie eventos fabricados no navegador nem dados de perdas.
 | `POST /track` | `{ token, event:"shown"\|"clicked" }` (token da mensagem) | `{ ok }` |

@@ -1208,15 +1208,21 @@ export const GUIDES: Record<string, Record<GuideLocale, Guide>> = {
       tips: ["Priorizar un proveedor es decisión suya: el panel solo destaca; nada se cambia solo.", "Después de cambiar un costo, use \"Aplicar al historial\" para recalcular los últimos 90 días.", "En los flujos, la condición \"ganancia real 30d\" omite a quien está en pérdida."],
     },
   },
+  "ngr-waterfall": {
+    "pt-BR": { why: "A cascata reúne GGR, NGR e os principais custos para explicar o lucro líquido com dados do próprio ledger e do Financeiro.", how: "Abra Lucro real, escolha período e país e selecione uma barra para consultar os lançamentos de origem.", steps: ["Confira os custos configurados antes de interpretar os valores.", "Leia o GGR, bônus e NGR; depois percorra imposto, taxas, royalties, comissões, chargebacks, mensagens, IA e folha.", "Clique em cada degrau para ver a consulta e a origem dos lançamentos.", "Compare com o período imediatamente anterior e com a meta mensal disponível.", "Configure a frequência, o idioma e os canais dos relatórios enviados."], tips: ["Mensagens e folha usam os lançamentos de competência do Financeiro.", "O WhatsApp e o Telegram precisam estar vinculados ao seu usuário; o e-mail usa o endereço da conta.", "Baixe CSV ou use Imprimir > Salvar como PDF no navegador."] },
+    en: { why: "The waterfall combines GGR, NGR and the main costs to explain net profit using the profit ledger and Finance records.", how: "Open Real profit, choose a period and country, then select a bar to inspect source entries.", steps: ["Check configured costs before interpreting the figures.", "Read GGR, bonuses and NGR, then tax, fees, royalties, commissions, chargebacks, messaging, AI and payroll.", "Select each step to see its query and source entries.", "Compare it with the immediately previous period and the available monthly target.", "Configure delivery frequency, language and channels."], tips: ["Messaging and payroll use Finance competence entries.", "WhatsApp and Telegram must be linked to your user; email uses your account address.", "Download CSV or use Print > Save as PDF in your browser."] },
+    "zh-CN": { why: "瀑布图汇总 GGR、NGR 和主要成本，使用利润台账与财务记录说明净利润。", how: "打开「真实利润」，选择周期和国家，再点击柱形查看来源记录。", steps: ["解读数字前先确认已配置的成本。", "依次查看 GGR、红利、NGR，以及税费、手续费、版税、佣金、拒付、消息、AI 和工资。", "点击各阶段查看查询和来源记录。", "与紧邻的上一期间和可用的月度目标比较。", "配置报告发送频率、语言和渠道。"], tips: ["消息与工资采用财务模块的应计记录。", "WhatsApp 和 Telegram 必须关联到您的用户；电子邮件使用账户邮箱。", "下载 CSV，或在浏览器中选择打印并另存为 PDF。"] },
+    es: { why: "La cascada reúne GGR, NGR y los costos principales para explicar la ganancia neta con datos del ledger de ganancias y Finanzas.", how: "Abra Ganancia real, elija un período y país y seleccione una barra para consultar los asientos de origen.", steps: ["Revise los costos configurados antes de interpretar las cifras.", "Lea GGR, bonos y NGR; luego impuestos, pagos, regalías, comisiones, contracargos, mensajes, IA y nómina.", "Seleccione cada paso para ver su consulta y los asientos de origen.", "Compare con el período inmediatamente anterior y con la meta mensual disponible.", "Configure la frecuencia, el idioma y los canales de envío."], tips: ["Mensajes y nómina usan asientos de competencia de Finanzas.", "WhatsApp y Telegram deben estar vinculados a su usuario; el correo usa la dirección de su cuenta.", "Descargue CSV o use Imprimir > Guardar como PDF en el navegador."] },
+  },
   "license-updates": {
     "pt-BR": {
-      why: "A licença libera o uso no seu servidor, e as atualizações trazem melhorias e correções. A atualização é um script seguro sozinho que faz backup, migra, confere a saúde e volta sozinho se algo der errado.",
-      how: "Configurações > Licença e atualizações, e o script infra/update.sh no servidor.",
+      why: "A licença vitalícia inclui todos os módulos e casas sem limite. Todas as atualizações futuras são grátis; o script faz backup, verifica a saúde e volta sozinho se algo der errado.",
+      how: "Abra Atualizações no menu do painel e execute infra/update.sh no servidor.",
       steps: [
-        "Em Configurações > Licença e atualizações, copie o ID da instalação e envie ao vendedor para receber o arquivo de licença.",
+        "Em Configurações > Licença, copie o ID da instalação e envie ao vendedor para receber o arquivo de licença.",
         "Carregue o arquivo de licença (ou cole o conteúdo). Sem licença, o sistema roda em modo demonstração ou de teste.",
-        "Veja ali a versão instalada e até quando você tem direito a atualizações.",
-        "Para atualizar, baixe o pacote .tar.gz e rode no servidor: ./infra/update.sh pacote.tar.gz",
+        "Abra Atualizações no menu para ver a versão e ler as novidades. Todas as atualizações futuras são grátis.",
+        "Na tela Atualizações, copie e rode no servidor: ./infra/update.sh --git.",
         "O script faz backup, aplica, migra, reinicia e verifica. Se falhar, restaura sozinho. Para desfazer depois: ./infra/update.sh --rollback",
       ],
       tips: [
@@ -1226,13 +1232,13 @@ export const GUIDES: Record<string, Record<GuideLocale, Guide>> = {
       ],
     },
     en: {
-      why: "The license unlocks use on your server, and updates bring improvements and fixes. The update is a script that is safe on its own and that backs up, migrates, checks health and rolls back by itself if something goes wrong.",
-      how: "Settings > License and updates, and the infra/update.sh script on the server.",
+      why: "The lifetime license includes every module and unlimited brands. All future updates are free; the script backs up, checks health and rolls back by itself if anything goes wrong.",
+      how: "Open Updates from the panel menu, then run infra/update.sh on the server.",
       steps: [
-        "In Settings > License and updates, copy the installation ID and send it to the vendor to receive the license file.",
+        "In Settings > License, copy the installation ID and send it to the vendor to receive the license file.",
         "Load the license file (or paste its content). Without a license the system runs in demo or trial mode.",
-        "Check there the installed version and until when you are entitled to updates.",
-        "To update, download the .tar.gz package and run on the server: ./infra/update.sh package.tar.gz",
+        "Open Updates from the menu to see the installed version and read what is new. All future updates are free.",
+        "On the Updates screen, copy and run this command on the server: ./infra/update.sh --git.",
         "The script backs up, applies, migrates, restarts and checks. If it fails it restores by itself. To undo later: ./infra/update.sh --rollback",
       ],
       tips: [
@@ -1242,13 +1248,13 @@ export const GUIDES: Record<string, Record<GuideLocale, Guide>> = {
       ],
     },
     "zh-CN": {
-      why: "授权允许您在自己的服务器上使用系统,更新则带来改进和修复。更新由脚本完成,自身足够安全:自动备份、迁移、检查健康状态,出问题时自动回滚。",
-      how: "设置 > 授权与更新,以及服务器上的 infra/update.sh 脚本。",
+      why: "终身许可证包含全部模块，站点数量不限。未来更新永久免费；脚本会备份、检查健康状态，失败时自动回滚。",
+      how: "从面板菜单打开“更新”，然后在服务器上运行 infra/update.sh。",
       steps: [
-        "在 设置 > 授权与更新 中复制安装 ID,发给卖方以获取授权文件。",
+        "在 设置 > 授权 中复制安装 ID，发给卖方以获取许可证文件。",
         "上传授权文件(或粘贴其内容)。没有授权时,系统以演示或试用模式运行。",
-        "在同一页面查看已安装的版本以及可更新的截止日期。",
-        "更新时下载 .tar.gz 包,在服务器上运行:./infra/update.sh package.tar.gz",
+        "从菜单打开“更新”查看已安装版本和版本说明。未来更新均免费。",
+        "在“更新”页面复制命令，并在服务器上运行：./infra/update.sh --git。",
         "脚本会自动备份、应用、迁移、重启并检查;失败时自动恢复。之后如需撤销:./infra/update.sh --rollback",
       ],
       tips: [
@@ -1258,13 +1264,13 @@ export const GUIDES: Record<string, Record<GuideLocale, Guide>> = {
       ],
     },
     es: {
-      why: "La licencia habilita el uso en su servidor, y las actualizaciones traen mejoras y correcciones. La actualización es un script seguro por sí solo, que hace respaldo, migra, verifica la salud y revierte solo si algo sale mal.",
-      how: "Configuración > Licencia y actualizaciones, y el script infra/update.sh en el servidor.",
+      why: "La licencia vitalicia incluye todos los módulos y casas ilimitadas. Todas las futuras actualizaciones son gratis; el script crea una copia de seguridad, comprueba la salud y revierte solo si algo falla.",
+      how: "Abra Actualizaciones en el menú del panel y ejecute infra/update.sh en el servidor.",
       steps: [
-        "En Configuración > Licencia y actualizaciones, copie el ID de la instalación y envíelo al vendedor para recibir el archivo de licencia.",
+        "En Configuración > Licencia, copie el ID de la instalación y envíelo al vendedor para recibir el archivo de licencia.",
         "Cargue el archivo de licencia (o pegue el contenido). Sin licencia, el sistema corre en modo demostración o de prueba.",
-        "Vea allí la versión instalada y hasta cuándo tiene derecho a actualizaciones.",
-        "Para actualizar, descargue el paquete .tar.gz y ejecute en el servidor: ./infra/update.sh paquete.tar.gz",
+        "Abra Actualizaciones en el menú para ver la versión instalada y las novedades. Todas las futuras actualizaciones son gratis.",
+        "En la pantalla Actualizaciones, copie y ejecute en el servidor: ./infra/update.sh --git.",
         "El script hace respaldo, aplica, migra, reinicia y verifica. Si falla, restaura solo. Para deshacer después: ./infra/update.sh --rollback",
       ],
       tips: ["Ejecute antes con --dry-run para solo revisar el paquete.", "Los respaldos quedan en la carpeta backups/ del servidor: cópielos también fuera de él.", "Lea docs/es/ACTUALIZACION.md para el paso a paso completo y la restauración manual."],

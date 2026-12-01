@@ -234,6 +234,17 @@ export class ProcessorService {
             and (self_excluded_false_at is null or self_excluded_true_at >= self_excluded_false_at))
           where id = ${playerId}`);
         return;
+      case "responsible_pause":
+        await tx.execute(sql`update players set
+          responsible_pause_active=${ev.active},
+          responsible_pause_until=${ev.active ? ev.until ?? null : null}::timestamptz,
+          responsible_pause_at=${at}
+          where id=${playerId} and (responsible_pause_at is null or responsible_pause_at<=${at})`);
+        return;
+      case "deposit_limit":
+        await tx.execute(sql`update players set deposit_limit_active=${ev.active},deposit_limit_at=${at}
+          where id=${playerId} and (deposit_limit_at is null or deposit_limit_at<=${at})`);
+        return;
       case "kyc":
         await tx.execute(sql`
           update players set kyc_status = ${ev.status}, kyc_at = ${at}

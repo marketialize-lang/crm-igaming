@@ -2,7 +2,7 @@
 
 > Público: **dono / sócio / diretor de operação** de casas de apostas que opera várias marcas. Página B2B: nada de promessa de ganho para jogador, nada de linguagem de anúncio de aposta.
 > `[NOME]` = nome do produto (a definir). `[PRINT: …]` e `[VÍDEO: …]` indicam onde entra cada imagem (capturas do painel com dados do **simulador**, nunca dados reais).
-> Estrutura: Hero → Problema → Agitação → Mecanismo único → Demonstração por telas → Comparação → Pacotes → Garantias → FAQ → CTA final. Ordem das línguas: Português → English → 中文 (a página terá seletor de idioma; 中文 é a versão principal para o público chinês).
+> Estrutura: Hero → Problema → Agitação → Mecanismo único → Demonstração por telas → Comparação → Oferta → Suporte → FAQ → CTA final. Idiomas: Português, English, 中文 e Español.
 
 ---
 
@@ -11,10 +11,10 @@
 ### 1. Hero
 **Sobretítulo:** CRM para quem opera várias casas de apostas
 **Título:** Veja quanto dinheiro está indo embora — **antes** de ir.
-**Subtítulo:** Cada jogador numa coluna de temperatura que se move sozinha, com o valor em risco calculado e o WhatsApp agindo na hora certa. Licença vitalícia, código-fonte, dados no seu servidor.
+**Subtítulo:** Cada jogador numa coluna de temperatura que se move sozinha, com o valor em risco calculado e o WhatsApp agindo na hora certa. Licença vitalícia, todos os módulos, suporte vitalício e atualizações futuras grátis.
 **CTA principal:** Agendar demo de 5 minutos
 **CTA secundário:** Pedir ambiente de teste com chave de API
-**Prova abaixo do botão:** Conectado em 24h · Português, English, 中文 · Sem mensalidade
+**Prova abaixo do botão:** Instalação pelo técnico do cliente · PT · EN · 中文 · ES
 `[VÍDEO: loop de 10 s — cadastro aparece em "Novo", depósito faz o card voar para "Pegando fogo", cabeçalho da coluna soma o dinheiro]`
 
 ### 2. Problema
@@ -31,7 +31,7 @@ Mais marcas, mais influenciadores, mais números de WhatsApp, mais atendentes em
 **Título:** Três ideias simples que nenhum outro CRM junta.
 1. **Kanban de temperatura** — Novo · Pegando fogo · Quente · Morno · Frio · Congelado. O jogador muda de coluna **sozinho**, pelo próprio comportamento de depósito. As regras são suas: você decide quantos dias é "morno".
 2. **Receita em risco** — cada jogador tem o próprio ritmo ("deposita a cada 3 dias"). Atrasou, o sistema calcula **quanto valor está escapando** e mostra no card, na coluna e no topo do painel.
-3. **Seu para sempre, no seu servidor** — licença vitalícia com código-fonte. Os dados dos jogadores nunca saem da sua infraestrutura. Sem mensalidade, sem depender do fornecedor.
+3. **Seu para sempre, no seu servidor** — licença sem validade e sem limite de casas, com todos os módulos. Os dados ficam na infraestrutura do cliente.
 `[PRINT: Kanban completo com as 6 colunas e a soma em dinheiro no cabeçalho]`
 
 ### 5. Demonstração por telas
@@ -49,29 +49,20 @@ Mais marcas, mais influenciadores, mais números de WhatsApp, mais atendentes em
 **Título:** Faça a conta.
 | | CRM SaaS de iGaming | Sistema sob medida | **[NOME]** |
 |---|---|---|---|
-| Custo | US$ 1.500–15.000 **por mês**, para sempre | US$ 100–400 mil + manutenção | **Licença única** |
-| Tempo até funcionar | Semanas a meses | Meses | **Conectado em 24h** |
+| Licença | Consulte as condições comerciais de cada fornecedor | Sob escopo | **US$ 2.997, paga uma vez** |
+| Instalação | Varia por fornecedor | Projeto sob medida | **Técnico do cliente instala seguindo a documentação** |
 | Onde ficam os dados | No servidor do fornecedor | Seu | **Seu** |
 | Kanban de temperatura + receita em risco | — | Se alguém construir | **Pronto** |
 | Influenciadores com comissão e antifraude | Módulo à parte | Se alguém construir | **Incluso** |
 | Chinês nativo (首充, 复充, 流水, 万) | Raro | Se alguém construir | **Incluso** |
 | Código-fonte | Não | Sim | **Sim** |
-*(Preços de mercado: referências públicas de 2026; os CRMs especializados não publicam tabela.)*
 
-### 7. Pacotes
-- **Starter — 1 casa:** tudo do núcleo.
-- **Group — até 5 casas:** + multimarca, clonar casa, visão consolidada.
-- **Enterprise — ilimitado:** + 2 módulos premium, instalação, 90 dias de suporte prioritário em chinês.
-Módulos premium: Equipe & 提成 · Influenciadores avançado · Inteligência · Tradução & IA · Qualidade (质检).
-**CTA:** Ver preços na demo
-*(Valores: `precos-e-pacotes.md` — exibir na página só "a partir de" depois de validar com os 3 primeiros clientes.)*
 
-### 8. Garantias (sem prometer resultado)
-- **Teste antes de pagar:** 14 dias de ambiente de teste com o simulador e a sua chave de API.
-- **Funciona como descrito:** 90 dias de garantia de funcionamento conforme a documentação, com correção dos defeitos.
-- **Instalação acompanhada:** você só paga a segunda parcela quando o sistema estiver instalado e recebendo eventos.
-- **Sem amarras:** código-fonte e documentação completos; você não depende de nós para continuar usando.
-*(Não garantimos aumento de depósito ou receita: isso depende da sua operação.)*
+### 7. Oferta
+Licença vitalícia de US$ 2.997, paga via Pix ou USDT. Todos os módulos e casas estão incluídos. O técnico do cliente faz a instalação. Suporte vitalício ao produto e atualizações futuras grátis. Teste de 2 dias com dados de exemplo antes da compra. Não há garantia de devolução. Consulte `SUPORTE-VITALICIO.md` para o escopo do suporte.
+
+### 8. Suporte e atualizações
+O suporte vitalício cobre dúvidas de uso, erros do sistema, ajuda por mensagem ao técnico do cliente na instalação e atualizações. O prazo de primeira resposta em dias úteis é configurável. Desenvolvimento sob medida, operação da casa e administração do servidor não estão incluídos. O script de atualização faz backup e tenta restaurar a versão anterior quando falha.
 
 ### 9. FAQ
 *(Usar as 15 perguntas de `faq-objecoes.md`; na página, mostrar estas 6 primeiro.)*
@@ -80,11 +71,11 @@ Módulos premium: Equipe & 提成 · Influenciadores avançado · Inteligência 
 3. E se o atendente quiser levar a base? — Ele não vê o celular completo, e exportar exige permissão e deixa rastro.
 4. Tenho muitas casas. — Clone em um clique e veja todas numa tela.
 5. Meus números de WhatsApp vão cair? — O núcleo usa a API oficial, com opt-out, horário de silêncio e limite por pessoa para reduzir denúncias.
-6. Quanto tempo para usar? — Instala em um dia; os dados aparecem assim que o seu programador envia os eventos.
+6. Quem instala? — O técnico de TI do cliente instala seguindo a documentação; o vendedor pode ajudar por mensagem.
 
 ### 10. CTA final
 **Título:** Seus jogadores já estão esfriando. A diferença é se você vê.
-**Texto:** Em 5 minutos você vê o sistema funcionando com dados de demonstração. Em 24 horas, com os seus.
+**Texto:** Teste por 2 dias com dados de exemplo. Seu técnico instala e integra a plataforma com apoio da documentação e do suporte.
 **Botões:** Agendar demo · Pedir ambiente de teste
 **Rodapé:** Produto B2B para operadores. O cliente é responsável por operar com as licenças e autorizações exigidas em cada país.
 
@@ -95,10 +86,10 @@ Módulos premium: Equipe & 提成 · Influenciadores avançado · Inteligência 
 ### 1. Hero
 **Eyebrow:** The CRM for operators running multiple betting brands
 **Headline:** See the money walking away — **before** it leaves.
-**Sub:** Every player on a temperature board that moves on its own, with revenue at risk calculated and WhatsApp acting at the right moment. Lifetime license, full source code, your data on your own server.
+**Sub:** Every player on a temperature board that moves on its own, with revenue at risk calculated and WhatsApp acting at the right moment. Lifetime license with every module included, lifetime support and free future updates. The customer’s technician installs it on the customer’s server.
 **Primary CTA:** Book a 5-minute demo
 **Secondary CTA:** Request a test environment with an API key
-**Proof line:** Connected in 24h · Português, English, 中文 · No monthly fee
+**Proof line:** Customer technician installs · PT · EN · 中文 · ES
 `[VIDEO: 10 s loop — sign-up appears in "New", deposit flies the card to "On fire", column header sums the money]`
 
 ### 2. Problem
@@ -115,7 +106,7 @@ More brands, more influencers, more WhatsApp numbers, more agents in more langua
 **Headline:** Three simple ideas no other CRM puts together.
 1. **Temperature board** — New · On fire · Hot · Warm · Cold · Frozen. Players move **on their own**, driven by their deposit behavior. Your rules: you decide how many days is "warm".
 2. **Revenue at risk** — every player has a personal rhythm ("deposits every 3 days"). When they're late, the system calculates **how much value is slipping away** and shows it on the card, the column and the dashboard.
-3. **Yours forever, on your server** — lifetime license with source code. Player data never leaves your infrastructure. No monthly fee, no vendor lock-in.
+3. **Yours forever, on your server** — lifetime license with unlimited brands and every module. Player data stays in your infrastructure.
 `[SCREENSHOT: full board, 6 columns, money in each header]`
 
 ### 5. Screen-by-screen
@@ -132,8 +123,8 @@ More brands, more influencers, more WhatsApp numbers, more agents in more langua
 **Headline:** Do the math.
 | | iGaming SaaS CRM | Custom build | **[NOME]** |
 |---|---|---|---|
-| Cost | US$1,500–15,000 **per month**, forever | US$100–400k + maintenance | **One-time license** |
-| Time to value | Weeks to months | Months | **Connected in 24h** |
+| License | Check each provider’s commercial terms | Scoped project | **US$2,997, paid once** |
+| Installation | Depends on the provider | Custom project | **Customer’s technician installs with the documentation** |
 | Where data lives | Vendor's servers | Yours | **Yours** |
 | Temperature board + revenue at risk | — | If someone builds it | **Ready** |
 | Influencers with commission and anti-fraud | Separate module | If someone builds it | **Included** |
@@ -141,21 +132,17 @@ More brands, more influencers, more WhatsApp numbers, more agents in more langua
 | Source code | No | Yes | **Yes** |
 
 ### 7. Packages
-Starter (1 brand) · Group (up to 5) · Enterprise (unlimited + 2 premium modules + installation + 90 days priority support in Chinese). Premium modules: Team & Commission (提成) · Advanced Influencers · Intelligence · Translation & AI · Quality (质检). **CTA:** See pricing in the demo.
+Lifetime license: US$2,997, payable by Pix or USDT. All modules and brands included. The customer’s own technician installs it. Includes lifetime product support and free future updates. A 2-day trial with sample data is available before purchase. No refund guarantee.
 
-### 8. Guarantees (no outcome promises)
-- **Try before you pay:** 14-day test environment with the simulator and your own API key.
-- **Works as described:** 90-day functional warranty against the documentation.
-- **Assisted installation:** the second installment is due only once the system is installed and receiving events.
-- **No lock-in:** full source code and documentation.
-*(We don't guarantee higher deposits or revenue — that depends on your operation.)*
+### 8. Support and updates
+Lifetime support covers questions about product use, system errors, message-based help for the customer’s technician during installation, and updates. The first-response target is configurable in business days. Custom development, operating the customer’s business, and server administration are not included. The update script backs up and attempts to restore the previous version if a step fails.
 
 ### 9. FAQ
 Use the first 6 from `faq-objecoes.md` (in-house platform · do you see our players · staff stealing the list · many brands · WhatsApp bans · time to go live).
 
 ### 10. Final CTA
 **Headline:** Your players are already cooling down. The only question is whether you can see it.
-**Text:** In 5 minutes you see it running on demo data. In 24 hours, on yours.
+**Text:** Try the product with sample data for 2 days. Your technician installs and integrates it using the documentation and support.
 **Buttons:** Book a demo · Request a test environment
 **Footer:** B2B software for operators. Clients are responsible for holding the licenses and authorizations required in each jurisdiction.
 
@@ -166,10 +153,10 @@ Use the first 6 from `faq-objecoes.md` (in-house platform · do you see our play
 ### 1. 首屏
 **眉标：** 为多站点运营者打造的会员运营系统
 **主标题：** 在钱流走**之前**，先看见它。
-**副标题：** 每个会员都在一块会自己移动的热度看板上，风险金额实时算出，WhatsApp 在对的时间自动触达。买断授权，源码交付，数据只在你自己的服务器。
+**副标题：** 每个会员都在一块会自己移动的热度看板上，风险金额实时算出，WhatsApp 在对的时间自动触达。终身许可证包含所有模块、终身支持和未来免费更新，由客户自己的技术人员安装在客户服务器上。
 **主按钮：** 预约 5 分钟演示
 **次按钮：** 申请测试环境和 API 密钥
-**按钮下方：** 24 小时接通 · 中文 / English / Português · 无月费
+**按钮下方：** 客户技术人员安装 · PT · EN · 中文 · ES
 `[视频：10 秒循环——新注册出现在"注册未充值"，首充后卡片飞到"火爆"，列头金额自动累加]`
 
 ### 2. 问题
@@ -186,7 +173,7 @@ Use the first 6 from `faq-objecoes.md` (in-house platform · do you see our play
 **标题：** 三个简单的想法，别的 CRM 没有放在一起。
 1. **热度看板** —— 注册未充值 · 火爆 · 热 · 温 · 冷 · 沉睡。会员按自己的充值行为**自动**换列。规则你定：几天算"温"，你说了算。
 2. **风险金额** —— 每个会员都有自己的充值节奏（"每 3 天充一次"）。一旦晚了，系统算出**正在流失多少钱**，显示在卡片、列头和首页。
-3. **永久是你的，装在你的服务器** —— 买断授权，源码交付。会员数据从不离开你的服务器。没有月费，不被供应商绑定。
+3. **永久是你的，装在你的服务器** —— 终身许可证没有有效期，站点数量不限，并包含全部模块、终身支持和未来免费更新。会员数据保存在你的服务器上。
 
 ### 5. 逐屏演示
 **5.1 所有站点一屏看完** —— 充值、首充、二充、风险金额，全部站点汇总，按你的基准币种换算，万为单位，红涨绿跌。
@@ -202,8 +189,8 @@ Use the first 6 from `faq-objecoes.md` (in-house platform · do you see our play
 **标题：** 算一笔账。
 | | 海外 iGaming SaaS CRM | 自己开发 | **[NOME]** |
 |---|---|---|---|
-| 费用 | 每月 1,500–15,000 美元，永远要付 | 10–40 万美元 + 维护 | **一次买断** |
-| 上线时间 | 几周到几个月 | 几个月 | **24 小时接通** |
+| 许可证 | 请直接咨询各供应商的商务条款 | 按项目范围报价 | **US$2,997，一次付清** |
+| 安装 | 由供应商安排 | 定制项目 | **客户技术人员根据文档安装** |
 | 数据在哪 | 供应商服务器 | 你自己 | **你自己** |
 | 热度看板 + 风险金额 | 无 | 要自己做 | **现成** |
 | 主播佣金 + 风控 | 另购模块 | 要自己做 | **内置** |
@@ -211,21 +198,17 @@ Use the first 6 from `faq-objecoes.md` (in-house platform · do you see our play
 | 源码 | 无 | 有 | **有** |
 
 ### 7. 套餐
-入门版（1 个站点）· 集团版（最多 5 个站点）· 企业版（不限站点 + 2 个高级模块 + 安装 + 90 天中文优先支持）。高级模块：团队与提成 · 主播进阶 · 智能分析 · 翻译与 AI · 质检。**按钮：** 演示时查看报价
+终身许可证：US$2,997，可通过 Pix 或 USDT 付款。所有模块和站点均包含在内。由客户自己的技术人员安装。包含终身产品支持和未来免费更新。购买前可用示例数据试用 2 天。不提供退款保证。
 
-### 8. 保障（不承诺业绩）
-- **先试后买：** 14 天测试环境，用模拟器和你自己的 API 密钥。
-- **按文档可用：** 90 天功能保修，缺陷免费修复。
-- **陪同安装：** 系统装好并收到事件后，才付第二笔款。
-- **不绑定：** 完整源码和文档。
-（我们不承诺充值或收入增长——这取决于你的运营。）
+### 8. 支持和更新
+终身支持包括现有功能使用问题、系统错误、通过消息帮助客户技术人员安装，以及更新。工作日首次回复时限可配置。定制开发、代运营和服务器管理不在范围内。更新脚本会先备份；步骤失败时会尝试恢复之前的版本。
 
 ### 9. 常见问题
 使用 `faq-objecoes.md` 前 6 条（自研平台能否对接 · 你们能否看到会员 · 客服带走会员库 · 多站点 · WhatsApp 封号 · 上线时间）。
 
 ### 10. 结尾
 **标题：** 你的会员已经在变冷。区别只在于你看不看得见。
-**正文：** 5 分钟，用演示数据看它运转；24 小时，用你自己的数据。
+**正文：** 可先用示例数据试用 2 天。客户的技术人员根据文档完成安装和集成，并可联系支持。
 **按钮：** 预约演示 · 申请测试环境
 **页脚：** 面向运营方的 B2B 软件。客户需自行持有各地区所要求的牌照与许可。
 

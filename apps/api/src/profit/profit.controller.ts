@@ -6,6 +6,7 @@ import { parseBody } from "../common/http.js";
 import { ProfitService } from "./profit.service.js";
 import { CostsService } from "./costs.service.js";
 import { QueueService } from "../queue/queue.service.js";
+import { ProfitReportsService, profitReportPreferenceSchema } from "./profit-reports.service.js";
 
 const str = (v: unknown) => (typeof v === "string" && v ? v : undefined);
 const num = (v: unknown) => (typeof v === "string" && v !== "" ? Number(v) : undefined);
@@ -15,12 +16,28 @@ const tagSchema = z.object({ playerIds: z.array(z.string().uuid()).min(1).max(10
 /** Motor 1 — Lucro real. Ler: profit.read (dono, admin e gestor). Editar custos, recalcular e aplicar tag: profit.manage (dono/admin). */
 @Controller()
 export class ProfitController {
-  constructor(private readonly profit: ProfitService, private readonly costs: CostsService, private readonly queue: QueueService) {}
+  constructor(private readonly profit: ProfitService, private readonly costs: CostsService, private readonly queue: QueueService, private readonly reports: ProfitReportsService) {}
+
+  @Get("profit/reports/preferences")
+  @RequirePermission("profit.read")
+  reportPreferences(@CurrentUser() u: SessionUser) { return this.reports.preferences(u); }
+
+  @Put("profit/reports/preferences")
+  @RequirePermission("profit.read")
+  reportPreferencesSave(@Req() req: AuthedRequest, @Body() body: unknown) {
+    return this.reports.savePreferences(req.user, parseBody(profitReportPreferenceSchema, body), req.ip);
+  }
 
   @Get("profit/summary")
   @RequirePermission("profit.read")
   summary(@CurrentUser() u: SessionUser, @Query() q: Record<string, unknown>) {
     return this.profit.summary(u, { brandId: str(q.brandId ?? q.brand), country: str(q.country), from: str(q.from), to: str(q.to), scenario: str(q.scenario), pct: num(q.pct) });
+  }
+
+  @Get("profit/waterfall/entries")
+  @RequirePermission("profit.read")
+  waterfallEntries(@CurrentUser() u: SessionUser, @Query() q: Record<string, unknown>) {
+    return this.profit.waterfallEntries(u, { stage: str(q.stage) ?? "", brandId: str(q.brandId ?? q.brand), country: str(q.country), from: str(q.from), to: str(q.to) });
   }
 
   @Get("profit/players")

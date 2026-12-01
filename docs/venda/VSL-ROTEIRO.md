@@ -38,8 +38,8 @@ Números marcados como exemplo são ilustrativos e aparecem com o selo "valores 
 
 ## Parte 4 · Como você começa (~67 s)
 
-22. E o CAIYUAN é seu. Você recebe o código-fonte com licença vitalícia, sem mensalidade, e instala no seu servidor. Os dados dos seus jogadores ficam com você e não passam pelo servidor de ninguém.
-23. A instalação leva cerca de trinta minutos num servidor simples. A plataforma da casa envia os eventos usando o contrato e os exemplos que já vêm prontos. Várias casas cabem num painel só, cada uma isolada, com moeda, fuso e idioma próprios.
+22. E o CAIYUAN é seu. A licença vitalícia inclui todos os módulos e casas. Seu técnico instala no próprio servidor, onde os dados permanecem sob seu controle.
+23. O técnico do cliente instala e integra a plataforma seguindo os guias. O suporte vitalício ajuda por mensagem com dúvidas de uso, erros do sistema e instalação. Atualizações futuras são gratuitas e aplicadas pelo script seguro.
 24. O painel funciona em português, inglês, chinês e espanhol. Cada função tem vídeo tutorial nos quatro idiomas. E o suporte é comigo, direto, no WhatsApp e no Telegram.
 25. Para começar, você testa por dois dias. Com trinta dias de dados da sua casa, eu te entrego um diagnóstico de onde o dinheiro está escapando. E na compra você ganha cem milhões de tokens de bônus, para os agentes trabalharem desde o primeiro dia.
 26. Cada mês sem enxergar isso é dinheiro que não volta. Clica no botão abaixo do vídeo, fala comigo, e vamos descobrir quanto a sua casa está deixando na mesa.

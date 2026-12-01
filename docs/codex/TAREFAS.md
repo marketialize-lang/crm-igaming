@@ -438,8 +438,18 @@ Ao terminar cada uma, atualize a seção "Estado" no fim deste arquivo com: tare
 | T31 | codex/t31-criativos → main | [#29](https://github.com/marketialize-lang/crm-igaming/pull/29) | Criativos versionados e rastreáveis por casa/canal, revisão humana, uso restrito a versões aprovadas e restauração com nova aprovação; tutorial `creative-versions` |
 | T32 | wip/fase-1 → main | (feito por Claude) | Guia de canais grátis em espanhol (assistente e painel apontam para ele), filtro de dados pessoais em texto livre nos 4 idiomas, extrato do influenciador em PDF, prévia pública com cache de 60 s por casa |
 | T33 | codex/t33-conciliacao → main | [#32](https://github.com/marketialize-lang/crm-igaming/pull/32) | Conciliação CSV por provedor e casa, pareamento e sete divergências com resolução auditada; migração 0038 e tutorial em quatro idiomas |
-
 | T34 | codex/t34-missoes → main | [#31](https://github.com/marketialize-lang/crm-igaming/pull/31) | Missões com orçamento, controle, concessão idempotente e bloqueios de jogo responsável; SDK e tutorial em 4 idiomas; torneios no BACKLOG |
-| T35 | | | |
+
+| T35 | codex/t35-gamificacao → main | [#38](https://github.com/marketialize-lang/crm-igaming/pull/38) | Gamificação estendendo T34: desafios, níveis/pontos, moedas/loja, roleta, torneio, SDK e Prova de lucro; migração 0040, eventos responsáveis assinados e tutorial em 4 idiomas; CI #252 verde |
+
 | T36 | codex/t36-agentes-treinados → main | [#33](https://github.com/marketialize-lang/crm-igaming/pull/33) | Nove agentes com manuais e exemplos em quatro idiomas, regras por casa com RLS, base revisável, avaliação simulada e Saúde dos agentes |
+| T38 | codex/t38-cascata-lucro → main | [#34](https://github.com/marketialize-lang/crm-igaming/pull/34) | Cascata de lucro com cálculo único, drill-down, alertas, exportação e relatórios multicanal em quatro idiomas; tutorial `ngr-waterfall` |
+
+| T39 | codex/t39-licenca-suporte → main | [#37](https://github.com/marketialize-lang/crm-igaming/pull/37) | Licença padrão vitalícia e ilimitada com todos os módulos, suporte por chamados e atualizações futuras grátis |
+
+| T35 | | | |
+| T36 | | | |
+| T37 | codex/t37-instalacao → main | [#35](https://github.com/marketialize-lang/crm-igaming/pull/35) | Instalação guiada multiplataforma, doctor.sh/doctor.ps1, documentação em 4 idiomas e 6 roteiros de tutorial |
+
 | T40 | codex/t40-conciliacao-api-webhook → main | [#36](https://github.com/marketialize-lang/crm-igaming/pull/36) | Webhook HMAC e polling API com adaptadores, proteção contra replay e divergências na tela da T33 |
+

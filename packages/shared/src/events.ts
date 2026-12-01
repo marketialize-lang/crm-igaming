@@ -49,6 +49,8 @@ export const EVENT_TYPES = [
   "aposta",
   "login",
   "autoexclusao",
+  "responsible_pause",
+  "deposit_limit",
   "kyc",
   "chargeback",
   "ticket_aberto",
@@ -175,6 +177,13 @@ export const loginSchema = z
 export const autoexclusaoSchema = z
   .object({ ...envelope, type: z.literal("autoexclusao"), active: z.boolean(), until: isoDateTime.optional(), scope: z.string().max(64).optional() })
   .passthrough();
+/** Verified operator account state. A pause without `until` remains active until a later inactive event. */
+export const responsiblePauseSchema = z
+  .object({ ...envelope, type: z.literal("responsible_pause"), active: z.boolean(), until: isoDateTime.optional() })
+  .passthrough();
+export const depositLimitSchema = z
+  .object({ ...envelope, type: z.literal("deposit_limit"), active: z.boolean() })
+  .passthrough();
 export const kycSchema = z
   .object({ ...envelope, type: z.literal("kyc"), status: z.enum(["pendente", "aprovado", "rejeitado"]) })
   .passthrough();
@@ -223,6 +232,8 @@ export const crmEventSchema = z.discriminatedUnion("type", [
   apostaSchema,
   loginSchema,
   autoexclusaoSchema,
+  responsiblePauseSchema,
+  depositLimitSchema,
   kycSchema,
   chargebackSchema,
   ticketAbertoSchema,

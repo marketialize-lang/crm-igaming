@@ -52,6 +52,15 @@ describe("licenca offline", () => {
     assert.deepEqual(fmt.verifyLicense(ok, other.publicKey, installationId), { ok: false, reason: "bad_signature" });
     assert.deepEqual(fmt.verifyLicense("lixo", pub, installationId), { ok: false, reason: "malformed" });
     assert.throws(() => lic({ plan: "trial", expiresAt: null }));
+    const issued = new Date("2026-12-01T12:00:00.000Z");
+    const standard = fmt.defaultLicenseTerms("unlimited", issued);
+    assert.equal(standard.expiresAt, null);
+    assert.equal(standard.maxBrands, null);
+    assert.deepEqual(standard.modules, fmt.PREMIUM_MODULES);
+    assert.equal(fmt.defaultLicenseTerms("single", issued).maxBrands, 1);
+    assert.equal(fmt.defaultLicenseTerms("multi5", issued).maxBrands, 5);
+    assert.equal(fmt.defaultLicenseTerms("trial", issued).expiresAt, "2026-12-03T12:00:00.000Z");
+    assert.equal(fmt.defaultLicenseTerms("trial", issued).maxBrands, 3);
   });
 
   test("sem licenca: modo demonstracao (casa demo, limite de jogadores)", async () => {
@@ -110,12 +119,30 @@ describe("licenca offline", () => {
     await assert.rejects(svc.assertModule(ctx.a.tenantId, "money_layer"), (e: any) => e.getResponse().error.code === "module_not_licensed");
   });
 
-  test("licenca de teste (7 dias) mostra dias restantes; modulos liberados", async () => {
-    const exp = new Date(Date.now() + 7 * 86_400_000).toISOString();
+  test("licenca vitalicia padrao: sem validade, casas ilimitadas e todos os modulos", async () => {
+    const defaults = fmt.defaultLicenseTerms("unlimited");
+    const r = await api(ctx.url, owner, `/license`, { method: "POST", body: JSON.stringify({ key: lic({ plan: "unlimited", ...defaults }) }) });
+    assert.equal(r.status, 201);
+    assert.equal(r.body.expiresAt, null);
+    assert.equal(r.body.maxBrands, null);
+    assert.deepEqual(r.body.modules, fmt.PREMIUM_MODULES);
+    for (const name of ["Casa Ilimitada A", "Casa Ilimitada B"]) {
+      const b = await api(ctx.url, owner, `/brands`, { method: "POST", body: JSON.stringify({ name }) });
+      assert.equal(b.status, 201, JSON.stringify(b.body));
+      assert.equal(b.body.isDemo, false);
+    }
+    const st = await api(ctx.url, owner, `/plan/status`);
+    assert.equal(st.body.expiresAt, null);
+    assert.equal(st.body.maxBrands, null);
+    assert.deepEqual(st.body.modules, fmt.PREMIUM_MODULES);
+  });
+
+  test("licenca de teste (2 dias) mostra dias restantes; modulos liberados", async () => {
+    const exp = new Date(Date.now() + 2 * 86_400_000).toISOString();
     const r = await api(ctx.url, owner, `/license`, { method: "POST", body: JSON.stringify({ key: lic({ plan: "trial", maxBrands: 3, expiresAt: exp, modules: ["money_layer", "ai_assist"] }) }) });
     assert.equal(r.status, 201);
     assert.equal(r.body.plan, "trial");
-    assert.equal(r.body.daysLeft, 7);
+    assert.equal(r.body.daysLeft, 2);
     assert.equal(r.body.readOnly, false);
     const { LicenseService } = await import("../src/license/license.service.js");
     await ctx.app.get(LicenseService).assertModule(ctx.a.tenantId, "money_layer");

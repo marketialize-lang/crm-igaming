@@ -30,6 +30,8 @@ TUNNEL=""
 HOST=""
 DOMAIN=""
 EMAIL=""
+ADMIN_EMAIL=""
+LANGUAGE=""
 SCALE=""
 DEMO=""
 WAQR=""
@@ -65,10 +67,6 @@ ok()  { printf '\033[1;32m✔ %s\033[0m\n' "$*"; }
 warn() { printf '\033[1;31m! %s\033[0m\n' "$*"; }
 die() { printf '\033[1;31m✖ %s\033[0m\n' "$*" >&2; exit 1; }
 
-command -v docker >/dev/null || die "Docker nao encontrado. Instale com: curl -fsSL https://get.docker.com | sh"
-docker compose version >/dev/null 2>&1 || die "Docker Compose v2 nao encontrado (docker compose)."
-command -v openssl >/dev/null || die "openssl nao encontrado (apt install openssl)."
-
 rand() { openssl rand -base64 "$1" | tr -d '\n'; }
 randpw() { openssl rand -hex "$1"; }
 getenv() { grep "^$1=" "$ENV_FILE" 2>/dev/null | head -n1 | cut -d= -f2- || true; }
@@ -81,8 +79,108 @@ setenv() { # setenv CHAVE VALOR  (cria ou substitui no .env)
 }
 is_ip_or_local() { [[ "$1" =~ ^[0-9.]+$ || "$1" =~ ^\[?[0-9a-fA-F:]+\]?$ || "$1" == localhost* ]]; }
 
+# Idioma e mensagens de preflight (pt-BR, en, zh-CN, es).
+LANGUAGE="${LANGUAGE:-$(getenv INSTALL_LANGUAGE)}"
+[ -n "$LANGUAGE" ] || LANGUAGE="${LC_ALL:-${LANG:-pt-BR}}"
+case "$LANGUAGE" in en*) LANGUAGE=en ;; zh*) LANGUAGE=zh-CN ;; es*) LANGUAGE=es ;; *) LANGUAGE=pt-BR ;; esac
+msg() {
+  case "$LANGUAGE:$1" in
+    pt-BR:choose_mode) echo "Como você quer acessar o painel? 1) Tunnel (recomendado) 2) HTTPS direto 3) Local (teste)";;
+    en:choose_mode) echo "How should the panel be accessed? 1) Tunnel (recommended) 2) Direct HTTPS 3) Local (test)";;
+    zh-CN:choose_mode) echo "如何访问面板？1) Tunnel（推荐）2) 直接 HTTPS 3) 本地（测试）";;
+    es:choose_mode) echo "¿Cómo desea acceder al panel? 1) Tunnel (recomendado) 2) HTTPS directo 3) Local (prueba)";;
+    pt-BR:os) echo "Sistema operacional não reconhecido. O instalador funciona em Ubuntu/Debian/Rocky/Alma/Amazon Linux e aaPanel. macOS/WSL2 são apenas para teste.";;
+    en:os) echo "Unrecognized operating system. Supported: Ubuntu/Debian/Rocky/Alma/Amazon Linux and aaPanel. macOS/WSL2 are test only.";;
+    zh-CN:os) echo "无法识别的操作系统。支持 Ubuntu/Debian/Rocky/Alma/Amazon Linux 和 aaPanel。macOS/WSL2 仅用于测试。";;
+    es:os) echo "Sistema operativo no reconocido. Compatible: Ubuntu/Debian/Rocky/Alma/Amazon Linux y aaPanel. macOS/WSL2 solo para pruebas.";;
+    pt-BR:cpu) echo "Falha: são necessários pelo menos 2 vCPU (recomendado: use um servidor maior).";;
+    en:cpu) echo "Failed: at least 2 vCPU are required (recommended: use a larger server).";;
+    zh-CN:cpu) echo "检查失败：至少需要 2 个 vCPU（建议升级服务器）。";;
+    es:cpu) echo "Error: se requieren al menos 2 vCPU (se recomienda un servidor mayor).";;
+    pt-BR:ram) echo "Falha: são necessários pelo menos 4 GB de RAM.";;
+    en:ram) echo "Failed: at least 4 GB RAM are required.";;
+    zh-CN:ram) echo "检查失败：至少需要 4 GB 内存。";;
+    es:ram) echo "Error: se requieren al menos 4 GB de RAM.";;
+    pt-BR:disk) echo "Falha: são necessários pelo menos 40 GB livres em disco.";;
+    en:disk) echo "Failed: at least 40 GB of free disk space are required.";;
+    zh-CN:disk) echo "检查失败：磁盘至少需要 40 GB 可用空间。";;
+    es:disk) echo "Error: se requieren al menos 40 GB libres en disco.";;
+    pt-BR:docker) echo "Falha: Docker e o plugin Compose v2 são necessários. Instale Docker Desktop ou Docker Engine e tente novamente.";;
+    en:docker) echo "Failed: Docker and the Compose v2 plugin are required. Install Docker Desktop or Docker Engine and try again.";;
+    zh-CN:docker) echo "检查失败：需要 Docker 和 Compose v2 插件。请安装 Docker Desktop 或 Docker Engine 后重试。";;
+    es:docker) echo "Error: se requieren Docker y el plugin Compose v2. Instale Docker Desktop o Docker Engine y vuelva a intentarlo.";;
+    pt-BR:openssl) echo "Falha: openssl é necessário para gerar os segredos.";;
+    en:openssl) echo "Failed: openssl is required to generate secrets.";;
+    zh-CN:openssl) echo "检查失败：生成密钥需要 openssl。";;
+    es:openssl) echo "Error: se necesita openssl para generar secretos.";;
+    pt-BR:need_tty) echo "Use --local, --tunnel TOKEN --host HOST ou --domain HOST --email E-MAIL em execução sem terminal.";;
+    pt-BR:email) echo "E-mail do administrador inválido. Use --admin-email nome@empresa.com.";;
+    en:email) echo "Invalid administrator email. Use --admin-email name@example.com.";;
+    zh-CN:email) echo "管理员邮箱无效。请使用 --admin-email name@example.com。";;
+    es:email) echo "Correo de administrador no válido. Use --admin-email nombre@example.com.";;
+    pt-BR:tunnel_token) echo "Modo Tunnel exige o token de acesso do Cloudflare.";;
+    en:tunnel_token) echo "Tunnel mode requires the Cloudflare access token.";;
+    zh-CN:tunnel_token) echo "Tunnel 模式需要 Cloudflare 访问 token。";;
+    es:tunnel_token) echo "El modo Tunnel requiere el token de acceso de Cloudflare.";;
+    pt-BR:tunnel_host) echo "Informe o hostname público do Tunnel, por exemplo crm.empresa.com.";;
+    en:tunnel_host) echo "Enter the public Tunnel hostname, for example crm.example.com.";;
+    zh-CN:tunnel_host) echo "请输入 Tunnel 公共主机名，例如 crm.example.com。";;
+    es:tunnel_host) echo "Indique el hostname público del Tunnel, por ejemplo crm.example.com.";;
+    pt-BR:https_domain) echo "Modo HTTPS exige --domain nome.empresa.com.";;
+    en:https_domain) echo "HTTPS mode requires --domain name.example.com.";;
+    zh-CN:https_domain) echo "HTTPS 模式需要 --domain name.example.com。";;
+    es:https_domain) echo "El modo HTTPS requiere --domain nombre.example.com.";;
+    pt-BR:https_ip) echo "Use um domínio, não um IP: o certificado HTTPS exige nome DNS.";;
+    en:https_ip) echo "Use a domain, not an IP address: HTTPS certificates require a DNS name.";;
+    zh-CN:https_ip) echo "请使用域名而不是 IP 地址：HTTPS 证书需要 DNS 名称。";;
+    es:https_ip) echo "Use un dominio, no una IP: los certificados HTTPS requieren un nombre DNS.";;
+    pt-BR:https_email) echo "Modo HTTPS exige --email para avisos do certificado.";;
+    en:https_email) echo "HTTPS mode requires --email for certificate notices.";;
+    zh-CN:https_email) echo "HTTPS 模式需要 --email 接收证书通知。";;
+    es:https_email) echo "El modo HTTPS requiere --email para avisos del certificado.";;
+    pt-BR:port) echo "A porta $2 já está em uso. Libere-a ou escolha Tunnel/local; no aaPanel, use Tunnel para manter o Nginx ativo.";;
+    en:port) echo "Port $2 is already in use. Free it or choose Tunnel/local; on aaPanel use Tunnel to keep Nginx running.";;
+    zh-CN:port) echo "端口 $2 已被占用。请释放端口或选择 Tunnel/local；aaPanel 建议使用 Tunnel 并保留 Nginx。";;
+    es:port) echo "El puerto $2 ya está ocupado. Libérelo o elija Tunnel/local; en aaPanel use Tunnel para mantener Nginx activo.";;
+    en:need_tty) echo "Use --local, --tunnel TOKEN --host HOST or --domain HOST --email EMAIL when running without a terminal.";;
+    zh-CN:need_tty) echo "无交互终端时请使用 --local、--tunnel TOKEN --host HOST 或 --domain HOST --email EMAIL。";;
+    es:need_tty) echo "Sin terminal interactivo, use --local, --tunnel TOKEN --host HOST o --domain HOST --email EMAIL.";;
+    *) echo "$1";;
+  esac
+}
+preflight() {
+  local os=unknown cpu=1 ram=0 disk=0
+  if [ -r /etc/os-release ]; then . /etc/os-release; os="${ID:-unknown} ${VERSION_ID:-}"; fi
+  case "${ID:-}" in ubuntu|debian|rocky|almalinux|amzn) ok "Sistema detectado: $os";; *)
+    if [ "$(uname -s)" = Darwin ]; then warn "macOS: modo de teste; Docker Desktop deve estar ativo";
+    elif grep -qi microsoft /proc/version 2>/dev/null; then warn "WSL2 detectado: use Docker Desktop com integração WSL ativada";
+    elif [ -f /www/server/panel/BT-Panel ]; then ok "aaPanel detectado";
+    else warn "$(msg os)"; fi;;
+  esac
+  cpu="$(getconf _NPROCESSORS_ONLN 2>/dev/null || echo 1)"
+  if [ -r /proc/meminfo ]; then ram="$(awk '/MemTotal:/ {printf "%d", $2/1024/1024}' /proc/meminfo)"; elif [ "$(uname -s)" = Darwin ]; then ram="$(sysctl -n hw.memsize | awk '{printf "%d", $1/1024/1024/1024}')"; else ram=0; fi
+  disk="$(df -Pk "$ROOT" 2>/dev/null | awk 'NR==2 {printf "%d", $4/1024/1024}')"; disk="${disk:-0}"
+  say "Preflight: ${cpu} vCPU · ${ram} GB RAM · ${disk} GB livres"
+  [ "$cpu" -ge 2 ] || die "$(msg cpu)"
+  [ "$ram" -ge 4 ] || die "$(msg ram)"
+  [ "$disk" -ge 40 ] || die "$(msg disk)"
+  command -v docker >/dev/null || die "$(msg docker)"
+  docker compose version >/dev/null 2>&1 || die "$(msg docker)"
+  command -v openssl >/dev/null || die "$(msg openssl)"
+  ok "Docker, Compose v2 e OpenSSL encontrados"
+}
+
+if [ -z "${INSTALL_LANGUAGE_ARG:-}" ] && [ -z "$(getenv INSTALL_LANGUAGE)" ] && [ -t 0 ]; then
+  read -r -p "Idioma / Language / 语言 / Idioma [pt-BR, en, zh-CN, es]: " selected_language || true
+  [ -z "${selected_language:-}" ] || LANGUAGE="$selected_language"
+  case "$LANGUAGE" in en*) LANGUAGE=en ;; zh*) LANGUAGE=zh-CN ;; es*) LANGUAGE=es ;; *) LANGUAGE=pt-BR ;; esac
+fi
+preflight
+
 # ---------------------------------------------------------------- segredos (uma unica vez)
+FIRST_INSTALL=0
 if [ ! -f "$ENV_FILE" ]; then
+  FIRST_INSTALL=1
   say "Gerando .env com segredos aleatorios (guarde uma copia em local seguro)"
   umask 077
   cat > "$ENV_FILE" <<ENV
@@ -95,6 +193,9 @@ APP_DB_PASSWORD=$(randpw 24)
 REDIS_PASSWORD=$(randpw 24)
 APP_ENCRYPTION_KEY=$(rand 32)
 SESSION_SECRET=$(rand 64)
+BOOTSTRAP_ADMIN_PASSWORD=$(randpw 20)
+BOOTSTRAP_ADMIN_EMAIL=
+INSTALL_LANGUAGE=pt-BR
 
 # Acesso (install.sh grava conforme o modo escolhido)
 CRM_PROXY_MODE=
@@ -159,30 +260,37 @@ ensure_secret PLUGIN_SESSION_KEY "$(rand 32)"
 ensure_secret TRIAL_FEEDER_TOKEN "$(randpw 32)"
 
 # ---------------------------------------------------------------- modo de acesso
+[ -n "$ADMIN_EMAIL" ] || ADMIN_EMAIL="$(getenv BOOTSTRAP_ADMIN_EMAIL)"
+if [ -z "$ADMIN_EMAIL" ] && [ -t 0 ]; then
+  read -r -p "$(case "$LANGUAGE" in en) echo Administrator email ;; zh-CN) echo 管理员邮箱 ;; es) echo Correo del administrador ;; *) echo E-mail do administrador ;; esac): " ADMIN_EMAIL
+fi
+[[ "$ADMIN_EMAIL" =~ ^[^[:space:]@]+@[^[:space:]@]+\.[^[:space:]@]+$ ]] || die "$(msg email)"
+setenv BOOTSTRAP_ADMIN_EMAIL "$ADMIN_EMAIL"
+setenv INSTALL_LANGUAGE "$LANGUAGE"
+
 [ -n "$MODE" ] || MODE="$(getenv CRM_PROXY_MODE)"
 if [ -z "$MODE" ] && [ -n "$(getenv TUNNEL_TOKEN)" ]; then MODE=tunnel; fi
 if [ -z "$MODE" ]; then
   if [ -t 0 ]; then
-    echo "Como o painel sera acessado?"
-    echo "  1) Cloudflare Tunnel (recomendado)  2) HTTPS direto no meu dominio  3) Local, so para testes"
+    echo "$(msg choose_mode)"
     read -r -p "Escolha [1]: " opt || true
     case "${opt:-1}" in
-      1) MODE=tunnel; read -r -p "Token do Cloudflare Tunnel: " TUNNEL; read -r -p "Hostname publico configurado no tunel (ex.: crm.suacasa.com): " HOST ;;
-      2) MODE=https; read -r -p "Dominio (ex.: crm.suacasa.com): " DOMAIN; read -r -p "E-mail para o certificado: " EMAIL ;;
+      1) MODE=tunnel; read -r -p "Cloudflare Tunnel token: " TUNNEL; read -r -p "Public hostname configured in the Tunnel (e.g. crm.example.com): " HOST ;;
+      2) MODE=https; read -r -p "Domain (e.g. crm.example.com): " DOMAIN; read -r -p "Email for certificate notices: " EMAIL ;;
       3) MODE=local ;;
       *) die "opcao invalida" ;;
     esac
   else
-    die "Escolha o modo de acesso: --tunnel TOKEN --host HOST, --domain DOMINIO --email EMAIL, ou --local (veja --help)"
+    die "$(msg need_tty)"
   fi
 fi
 
 case "$MODE" in
   tunnel)
     [ -n "$TUNNEL" ] && setenv TUNNEL_TOKEN "$TUNNEL"
-    [ -n "$(getenv TUNNEL_TOKEN)" ] || die "Modo tunnel exige o token: --tunnel TOKEN"
+    [ -n "$(getenv TUNNEL_TOKEN)" ] || die "$(msg tunnel_token)"
     [ -n "$HOST" ] && setenv PUBLIC_BASE_URL "https://${HOST#https://}"
-    [ -n "$(getenv PUBLIC_BASE_URL)" ] || die "Informe o hostname publico do tunel: --host crm.suacasa.com"
+    [ -n "$(getenv PUBLIC_BASE_URL)" ] || die "$(msg tunnel_host)"
     # So o tunel entra: nada publicado na internet.
     setenv HTTP_BIND 127.0.0.1; setenv HTTPS_BIND 127.0.0.1; setenv HTTP_PORT 8080; setenv HTTPS_PORT 8443
     ;;
@@ -190,9 +298,9 @@ case "$MODE" in
     [ -n "$DOMAIN" ] || DOMAIN="$(getenv CRM_DOMAIN)"
     [ -n "$EMAIL" ] || EMAIL="$(getenv ACME_EMAIL)"
     DOMAIN="${DOMAIN#https://}"; DOMAIN="${DOMAIN%%/*}"
-    [ -n "$DOMAIN" ] || die "Modo HTTPS exige --domain"
-    is_ip_or_local "$DOMAIN" && die "Use um dominio (ex.: crm.suacasa.com), nao um IP: o certificado HTTPS precisa de dominio."
-    [ -n "$EMAIL" ] || die "Modo HTTPS exige --email (avisos do certificado)"
+    [ -n "$DOMAIN" ] || die "$(msg https_domain)"
+    is_ip_or_local "$DOMAIN" && die "$(msg https_ip)"
+    [ -n "$EMAIL" ] || die "$(msg https_email)"
     setenv CRM_DOMAIN "$DOMAIN"; setenv ACME_EMAIL "$EMAIL"; setenv PUBLIC_BASE_URL "https://$DOMAIN"
     setenv HTTP_BIND 0.0.0.0; setenv HTTP_PORT 80; setenv HTTPS_BIND 0.0.0.0; setenv HTTPS_PORT 443
     ;;
@@ -204,6 +312,17 @@ case "$MODE" in
   *) die "modo desconhecido: $MODE" ;;
 esac
 setenv CRM_PROXY_MODE "$MODE"
+port_in_use() {
+  local port="$1"
+  if command -v ss >/dev/null 2>&1; then ss -ltn "sport = :$port" 2>/dev/null | tail -n +2 | grep -q .
+  elif command -v lsof >/dev/null 2>&1; then lsof -nP -iTCP:"$port" -sTCP:LISTEN >/dev/null 2>&1
+  else return 1; fi
+}
+if [ "$MODE" = https ]; then
+  for port in 80 443; do port_in_use "$port" && die "$(msg port "$port")"; done
+elif [ "$MODE" = local ]; then
+  port_in_use 8080 && die "$(msg port 8080)"
+fi
 
 [ "$SCALE" = 1 ] && { setenv SCALE 1; setenv RUN_WORKERS 0; ok "Processador de filas separado ligado"; }
 if [ "$DEMO" = 1 ]; then
@@ -265,6 +384,13 @@ for i in $(seq 1 60); do
   sleep 5
 done
 
+bootstrap_result="$("${COMPOSE[@]}" run --rm --no-deps migrate node dist/src/scripts/bootstrap-owner.js)"
+initial_admin_password=""
+if echo "$bootstrap_result" | grep -q BOOTSTRAP_OWNER_CREATED; then
+  initial_admin_password="$(getenv BOOTSTRAP_ADMIN_PASSWORD)"
+  setenv BOOTSTRAP_ADMIN_PASSWORD ""
+fi
+echo "$bootstrap_result"
 if [ "$(getenv DEMO_MODE)" = 1 ]; then
   say "Criando dados de demonstracao"
   "${COMPOSE[@]}" run --rm --no-deps migrate node dist/src/scripts/seed.js
@@ -276,10 +402,16 @@ ok "Pronto!"
 case "$MODE" in
   tunnel) echo "   Painel:          $(getenv PUBLIC_BASE_URL)   (pela Cloudflare; nenhuma porta aberta no servidor)" ;;
   https)  echo "   Painel:          $(getenv PUBLIC_BASE_URL)   (HTTPS automatico; HTTP so redireciona)" ;;
-  local)  echo "   Painel (teste):  ssh -L 8080:127.0.0.1:8080 usuario@servidor  e abra http://localhost:8080" ;;
+  local)  echo "   Painel (teste):  http://localhost:8080 (ou túnel SSH: ssh -L 8080:127.0.0.1:8080 usuario@servidor)" ;;
 esac
 [ "$MODE" != local ] && echo "   Webhook da casa: $(getenv PUBLIC_BASE_URL)/api/v1/events"
 [ "$MODE" != local ] && echo "   WhatsApp (Meta): URL $(getenv PUBLIC_BASE_URL)/wa/webhooks/meta  ·  token de verificacao no .env (META_VERIFY_TOKEN)"
 [ -z "$(getenv META_APP_SECRET)" ] && warn "META_APP_SECRET vazio: o webhook da Meta recusa tudo ate voce preencher (painel de desenvolvedor da Meta > App > Configuracoes basicas)."
 [ "$(getenv TRIAL_MODE)" = 1 ] && echo "   Teste gratis:    $(getenv PUBLIC_BASE_URL)/teste-gratis   (operacao: docs/OPERACAO-TRIAL.md)"
+if echo "$bootstrap_result" | grep -q BOOTSTRAP_OWNER_CREATED; then
+  echo "   Admin:           $(getenv BOOTSTRAP_ADMIN_EMAIL)"
+  echo "   Senha inicial:   $initial_admin_password (troque no primeiro acesso)"
+fi
+unset initial_admin_password
+echo "   Próximo passo:   abra a URL, entre e troque a senha; consulte docs/INSTALACAO.md e rode ./scripts/doctor.sh"
 echo "   Logs:            docker compose -f infra/docker-compose.yml --env-file .env logs -f api"

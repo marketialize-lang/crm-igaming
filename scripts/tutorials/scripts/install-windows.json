@@ -1,0 +1,141 @@
+{
+  "id": "install-windows",
+  "scenes": [
+    {
+      "kind": "title",
+      "narration": {
+        "pt-BR": "Instalar no Windows com WSL2. Configure Windows 11 ou Server 2022, Docker Desktop e o ambiente Linux WSL2.",
+        "en": "Install on Windows with WSL2. Set up Windows 11 or Server 2022, Docker Desktop and a Linux WSL2 environment.",
+        "zh-CN": "在 Windows 上通过 WSL2 安装. 配置 Windows 11 或 Server 2022、Docker Desktop 与 Linux WSL2 环境。",
+        "es": "Instalar en Windows con WSL2. Configure Windows 11 o Server 2022, Docker Desktop y Linux WSL2."
+      }
+    },
+    {
+      "kind": "code",
+      "caption": {
+        "pt-BR": "Pré-requisitos",
+        "en": "Prerequisites",
+        "zh-CN": "准备工作",
+        "es": "Requisitos"
+      },
+      "code": {
+        "pt-BR": [
+          "Windows 11 ou Server 2022 atualizado",
+          "PowerShell como administrador: wsl --install -d Ubuntu-24.04",
+          "Reinicie quando solicitado; instale Docker Desktop usando backend WSL2"
+        ],
+        "en": [
+          "Updated Windows 11 or Server 2022",
+          "Administrator PowerShell: wsl --install -d Ubuntu-24.04",
+          "Restart when asked; install Docker Desktop with WSL2 backend"
+        ],
+        "zh-CN": [
+          "更新后的 Windows 11 或 Server 2022",
+          "管理员 PowerShell：wsl --install -d Ubuntu-24.04",
+          "按提示重启；Docker Desktop 使用 WSL2 后端"
+        ],
+        "es": [
+          "Windows 11 o Server 2022 actualizado",
+          "PowerShell como administrador: wsl --install -d Ubuntu-24.04",
+          "Reinicie cuando se solicite; instale Docker Desktop con backend WSL2"
+        ]
+      },
+      "narration": {
+        "pt-BR": "Em Docker Desktop, Settings → Resources → WSL Integration: ative Ubuntu-24.04.",
+        "en": "In Docker Desktop, Settings → Resources → WSL Integration: enable Ubuntu-24.04.",
+        "zh-CN": "在 Docker Desktop 中进入 Settings → Resources → WSL Integration，启用 Ubuntu-24.04。",
+        "es": "En Docker Desktop, Settings → Resources → WSL Integration: active Ubuntu-24.04."
+      }
+    },
+    {
+      "kind": "code",
+      "caption": {
+        "pt-BR": "Abrir Ubuntu WSL",
+        "en": "Open Ubuntu WSL",
+        "zh-CN": "打开 Ubuntu WSL",
+        "es": "Abrir Ubuntu WSL"
+      },
+      "code": {
+        "pt-BR": [
+          "# dentro do Ubuntu (WSL), não no PowerShell",
+          "sudo apt-get update",
+          "sudo apt-get install -y ca-certificates curl openssl",
+          "docker version",
+          "docker compose version"
+        ],
+        "en": [
+          "# inside Ubuntu (WSL), not PowerShell",
+          "sudo apt-get update",
+          "sudo apt-get install -y ca-certificates curl openssl",
+          "docker version",
+          "docker compose version"
+        ],
+        "zh-CN": [
+          "# 在 Ubuntu (WSL) 中执行，不是在 PowerShell 中",
+          "sudo apt-get update",
+          "sudo apt-get install -y ca-certificates curl openssl",
+          "docker version",
+          "docker compose version"
+        ],
+        "es": [
+          "# dentro de Ubuntu (WSL), no PowerShell",
+          "sudo apt-get update",
+          "sudo apt-get install -y ca-certificates curl openssl",
+          "docker version",
+          "docker compose version"
+        ]
+      },
+      "narration": {
+        "pt-BR": "O comando docker precisa conectar ao Docker Desktop antes de continuar.",
+        "en": "The docker command must connect to Docker Desktop before continuing.",
+        "zh-CN": "继续前，docker 命令必须能连接 Docker Desktop。",
+        "es": "El comando docker debe conectar con Docker Desktop antes de continuar."
+      }
+    },
+    {
+      "kind": "code",
+      "caption": {
+        "pt-BR": "Instalar e diagnosticar",
+        "en": "Install and diagnose",
+        "zh-CN": "安装与诊断",
+        "es": "Instalar y diagnosticar"
+      },
+      "code": {
+        "pt-BR": [
+          "# extraia o pacote dentro do filesystem Linux, por exemplo ~/crm",
+          "cd ~/crm",
+          "./infra/install.sh --local --lang pt-BR --admin-email admin@empresa.com",
+          "./scripts/doctor.sh",
+          "# não use dados reais: Windows aqui é ambiente de avaliação"
+        ],
+        "en": [
+          "# extract the package in the Linux filesystem, e.g. ~/crm",
+          "cd ~/crm",
+          "./infra/install.sh --local --lang en --admin-email admin@example.com",
+          "./scripts/doctor.sh",
+          "# do not use real data: Windows here is for evaluation"
+        ],
+        "zh-CN": [
+          "# 将代码包解压到 Linux 文件系统中，例如 ~/crm",
+          "cd ~/crm",
+          "./infra/install.sh --local --lang zh-CN --admin-email admin@example.com",
+          "./scripts/doctor.sh",
+          "# Windows 部署仅用于测试，请勿使用真实数据"
+        ],
+        "es": [
+          "# extraiga el paquete en el sistema Linux, por ejemplo ~/crm",
+          "cd ~/crm",
+          "./infra/install.sh --local --lang es --admin-email admin@example.com",
+          "./scripts/doctor.sh",
+          "# no use datos reales: Windows se admite para pruebas"
+        ]
+      },
+      "narration": {
+        "pt-BR": "Abra o painel local no navegador do Windows em http://localhost:8080. Para dados reais, escolha uma VPS Linux.",
+        "en": "Open the local panel in the Windows browser at http://localhost:8080. Use a Linux VPS for real data.",
+        "zh-CN": "在 Windows 浏览器打开 http://localhost:8080。真实业务请使用 Linux VPS。",
+        "es": "Abra el panel local en el navegador de Windows en http://localhost:8080. Para datos reales, use una VPS Linux."
+      }
+    }
+  ]
+}

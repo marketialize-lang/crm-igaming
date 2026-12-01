@@ -1654,6 +1654,242 @@
       }
     },
     {
+      "id": "install-ubuntu",
+      "icon": "Server",
+      "routes": [],
+      "title": {
+        "pt-BR": "Instalar no Ubuntu 22.04/24.04",
+        "en": "Install on Ubuntu 22.04/24.04",
+        "zh-CN": "在 Ubuntu 22.04/24.04 上安装",
+        "es": "Instalar en Ubuntu 22.04/24.04"
+      },
+      "summary": {
+        "pt-BR": "Prepare uma VPS Ubuntu, instale Docker e conclua a instalação guiada.",
+        "en": "Prepare an Ubuntu VPS, install Docker and finish the guided setup.",
+        "zh-CN": "准备 Ubuntu VPS，安装 Docker 并完成引导安装。",
+        "es": "Prepare una VPS Ubuntu, instale Docker y complete la instalación guiada."
+      },
+      "video": {
+        "pt-BR": "/tutorials/install-ubuntu/pt-BR.mp4",
+        "en": "/tutorials/install-ubuntu/en.mp4",
+        "zh-CN": "/tutorials/install-ubuntu/zh-CN.mp4",
+        "es": "/tutorials/install-ubuntu/es.mp4"
+      },
+      "captions": {
+        "pt-BR": "/tutorials/install-ubuntu/pt-BR.vtt",
+        "en": "/tutorials/install-ubuntu/en.vtt",
+        "zh-CN": "/tutorials/install-ubuntu/zh-CN.vtt",
+        "es": "/tutorials/install-ubuntu/es.vtt"
+      }
+    },
+    {
+      "id": "install-baota",
+      "icon": "Server",
+      "routes": [],
+      "title": {
+        "pt-BR": "Instalar com 宝塔面板 (aaPanel)",
+        "en": "Install with 宝塔面板 (aaPanel)",
+        "zh-CN": "使用 宝塔面板 (aaPanel) 安装",
+        "es": "Instalar con 宝塔面板 (aaPanel)"
+      },
+      "summary": {
+        "pt-BR": "Evite conflito entre Nginx do painel e as portas do CRM usando Cloudflare Tunnel.",
+        "en": "Avoid conflicts between panel Nginx and CRM ports by using Cloudflare Tunnel.",
+        "zh-CN": "使用 Cloudflare Tunnel，避免面板 Nginx 与 CRM 端口冲突。",
+        "es": "Evite conflictos entre Nginx del panel y los puertos del CRM con Cloudflare Tunnel."
+      },
+      "video": {
+        "pt-BR": "/tutorials/install-baota/pt-BR.mp4",
+        "en": "/tutorials/install-baota/en.mp4",
+        "zh-CN": "/tutorials/install-baota/zh-CN.mp4",
+        "es": "/tutorials/install-baota/es.mp4"
+      },
+      "captions": {
+        "pt-BR": "/tutorials/install-baota/pt-BR.vtt",
+        "en": "/tutorials/install-baota/en.vtt",
+        "zh-CN": "/tutorials/install-baota/zh-CN.vtt",
+        "es": "/tutorials/install-baota/es.vtt"
+      }
+    },
+    {
+      "id": "install-windows",
+      "icon": "Server",
+      "routes": [],
+      "title": {
+        "pt-BR": "Instalar no Windows com WSL2",
+        "en": "Install on Windows with WSL2",
+        "zh-CN": "在 Windows 上通过 WSL2 安装",
+        "es": "Instalar en Windows con WSL2"
+      },
+      "summary": {
+        "pt-BR": "Configure Windows 11 ou Server 2022, Docker Desktop e o ambiente Linux WSL2.",
+        "en": "Set up Windows 11 or Server 2022, Docker Desktop and a Linux WSL2 environment.",
+        "zh-CN": "配置 Windows 11 或 Server 2022、Docker Desktop 与 Linux WSL2 环境。",
+        "es": "Configure Windows 11 o Server 2022, Docker Desktop y Linux WSL2."
+      },
+      "video": {
+        "pt-BR": "/tutorials/install-windows/pt-BR.mp4",
+        "en": "/tutorials/install-windows/en.mp4",
+        "zh-CN": "/tutorials/install-windows/zh-CN.mp4",
+        "es": "/tutorials/install-windows/es.mp4"
+      },
+      "captions": {
+        "pt-BR": "/tutorials/install-windows/pt-BR.vtt",
+        "en": "/tutorials/install-windows/en.vtt",
+        "zh-CN": "/tutorials/install-windows/zh-CN.vtt",
+        "es": "/tutorials/install-windows/es.vtt"
+      }
+    },
+    {
+      "id": "install-cloud",
+      "icon": "Cloud",
+      "routes": [],
+      "title": {
+        "pt-BR": "Criar VPS e instalar na nuvem",
+        "en": "Create a VPS and install in the cloud",
+        "zh-CN": "创建云 VPS 并安装",
+        "es": "Crear VPS e instalar en la nube"
+      },
+      "summary": {
+        "pt-BR": "Crie uma VPS em AWS, Aliyun, Tencent Cloud ou Hetzner e prepare acesso seguro.",
+        "en": "Create a VPS on AWS, Aliyun, Tencent Cloud or Hetzner and prepare secure access.",
+        "zh-CN": "在 AWS、阿里云、腾讯云或 Hetzner 创建 VPS 并配置安全访问。",
+        "es": "Cree una VPS en AWS, Aliyun, Tencent Cloud o Hetzner y prepare el acceso seguro."
+      },
+      "video": {
+        "pt-BR": "/tutorials/install-cloud/pt-BR.mp4",
+        "en": "/tutorials/install-cloud/en.mp4",
+        "zh-CN": "/tutorials/install-cloud/zh-CN.mp4",
+        "es": "/tutorials/install-cloud/es.mp4"
+      },
+      "captions": {
+        "pt-BR": "/tutorials/install-cloud/pt-BR.vtt",
+        "en": "/tutorials/install-cloud/en.vtt",
+        "zh-CN": "/tutorials/install-cloud/zh-CN.vtt",
+        "es": "/tutorials/install-cloud/es.vtt"
+      }
+    },
+    {
+      "id": "connect-platform",
+      "icon": "Plug",
+      "routes": [],
+      "title": {
+        "pt-BR": "Conectar a plataforma e receber o primeiro evento",
+        "en": "Connect the platform and receive the first event",
+        "zh-CN": "连接平台并接收首个事件",
+        "es": "Conectar la plataforma y recibir el primer evento"
+      },
+      "summary": {
+        "pt-BR": "Crie uma chave por casa, configure o contrato de eventos e confira a chegada com teste.",
+        "en": "Create a key per brand, configure the event contract and verify delivery with a test.",
+        "zh-CN": "为每个站点创建独立密钥，配置事件契约并测试接收。",
+        "es": "Cree una clave por marca, configure el contrato de eventos y confirme la recepción."
+      },
+      "video": {
+        "pt-BR": "/tutorials/connect-platform/pt-BR.mp4",
+        "en": "/tutorials/connect-platform/en.mp4",
+        "zh-CN": "/tutorials/connect-platform/zh-CN.mp4",
+        "es": "/tutorials/connect-platform/es.mp4"
+      },
+      "captions": {
+        "pt-BR": "/tutorials/connect-platform/pt-BR.vtt",
+        "en": "/tutorials/connect-platform/en.vtt",
+        "zh-CN": "/tutorials/connect-platform/zh-CN.vtt",
+        "es": "/tutorials/connect-platform/es.vtt"
+      }
+    },
+    {
+      "id": "update-and-backup",
+      "icon": "HardDrive",
+      "routes": [],
+      "title": {
+        "pt-BR": "Atualizar e restaurar backup",
+        "en": "Update and restore a backup",
+        "zh-CN": "更新与恢复备份",
+        "es": "Actualizar y restaurar una copia"
+      },
+      "summary": {
+        "pt-BR": "Crie um backup verificável antes da atualização e saiba como reverter com segurança.",
+        "en": "Create a verifiable backup before updating and learn how to roll back safely.",
+        "zh-CN": "更新前创建可验证备份，并学习安全回滚。",
+        "es": "Cree una copia verificable antes de actualizar y aprenda a revertir con seguridad."
+      },
+      "video": {
+        "pt-BR": "/tutorials/update-and-backup/pt-BR.mp4",
+        "en": "/tutorials/update-and-backup/en.mp4",
+        "zh-CN": "/tutorials/update-and-backup/zh-CN.mp4",
+        "es": "/tutorials/update-and-backup/es.mp4"
+      },
+      "captions": {
+        "pt-BR": "/tutorials/update-and-backup/pt-BR.vtt",
+        "en": "/tutorials/update-and-backup/en.vtt",
+        "zh-CN": "/tutorials/update-and-backup/zh-CN.vtt",
+        "es": "/tutorials/update-and-backup/es.vtt"
+      }
+    },
+    {
+      "id": "ngr-waterfall",
+      "icon": "Scale",
+      "routes": [
+        "/profit"
+      ],
+      "title": {
+        "pt-BR": "Do GGR ao lucro líquido",
+        "en": "From GGR to net profit",
+        "zh-CN": "从 GGR 到净利润",
+        "es": "Del GGR a la ganancia neta"
+      },
+      "summary": {
+        "pt-BR": "Entenda cada degrau da cascata, confira os lançamentos e configure os relatórios enviados.",
+        "en": "Review every waterfall step, inspect source entries and configure delivered reports.",
+        "zh-CN": "查看瀑布图的每个阶段、核对来源记录并配置报告发送。",
+        "es": "Revise cada paso de la cascada, consulte los asientos y configure el envío de informes."
+      },
+      "video": {
+        "pt-BR": "/tutorials/ngr-waterfall/pt-BR.mp4",
+        "en": "/tutorials/ngr-waterfall/en.mp4",
+        "zh-CN": "/tutorials/ngr-waterfall/zh-CN.mp4",
+        "es": "/tutorials/ngr-waterfall/es.mp4"
+      },
+      "captions": {
+        "pt-BR": "/tutorials/ngr-waterfall/pt-BR.vtt",
+        "en": "/tutorials/ngr-waterfall/en.vtt",
+        "zh-CN": "/tutorials/ngr-waterfall/zh-CN.vtt",
+        "es": "/tutorials/ngr-waterfall/es.vtt"
+      }
+    },
+    {
+      "id": "gamification",
+      "icon": "Gift",
+      "routes": [
+        "/gamification"
+      ],
+      "title": {
+        "pt-BR": "Gamificação",
+        "en": "Gamification",
+        "zh-CN": "游戏化",
+        "es": "Gamificación"
+      },
+      "summary": {
+        "pt-BR": "Desafios, níveis, moedas, loja, torneios e roleta com proteção responsável e prova de lucro.",
+        "en": "Challenges, levels, coins, shop, tournaments and roulette with responsible-gaming safeguards and profit measurement.",
+        "zh-CN": "挑战、等级、平台货币、商店、锦标赛和转盘，配有负责任游戏保护及利润衡量。",
+        "es": "Desafíos, niveles, monedas, tienda, torneos y ruleta con protección responsable y medición del lucro."
+      },
+      "video": {
+        "pt-BR": "/tutorials/gamification/pt-BR.mp4",
+        "en": "/tutorials/gamification/en.mp4",
+        "zh-CN": "/tutorials/gamification/zh-CN.mp4",
+        "es": "/tutorials/gamification/es.mp4"
+      },
+      "captions": {
+        "pt-BR": "/tutorials/gamification/pt-BR.vtt",
+        "en": "/tutorials/gamification/en.vtt",
+        "zh-CN": "/tutorials/gamification/zh-CN.vtt",
+        "es": "/tutorials/gamification/es.vtt"
+      }
+    },
+    {
       "id": "ai-agents-trained",
       "icon": "Bot",
       "routes": [

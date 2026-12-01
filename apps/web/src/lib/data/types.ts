@@ -215,7 +215,6 @@ export interface LicenseStatus {
   brandsLimit: number | null; // null = ilimitado
   modules: LicenseModule[];
   validUntil: string | null; // null = vitalicia
-  updatesUntil: string | null;
   licensee: string | null;
   licenseId: string | null;
   sales: { email?: string; whatsapp?: string; url?: string };

@@ -62,6 +62,7 @@ import { PixelService } from "./meta/pixel.service.js";
 import { PixelController } from "./meta/pixel.controller.js";
 import { MoneyService } from "./money/money.service.js";
 import { ProfitService } from "./profit/profit.service.js";
+import { ProfitReportsService } from "./profit/profit-reports.service.js";
 import { CostsService } from "./profit/costs.service.js";
 import { DailyQueueService } from "./money/daily-queue.service.js";
 import { TeamCommissionService } from "./money/team-commission.service.js";
@@ -90,6 +91,7 @@ import { MoneyQueueController, MoneyQueueService } from "./money-queue/money-que
 import { PaymentExceptionsController, PaymentExceptionsService } from "./money-queue/payment-exceptions.service.js";
 import { VipServiceQueueController, VipServiceQueueService } from "./money-queue/vip-service-queue.service.js";
 import { FreeMissionsController, FreeMissionsService } from "./missions/free-missions.service.js";
+import { GamificationController, GamificationService } from "./missions/gamification.service.js";
 import { ChannelsService } from "./channels/channels.service.js";
 import { ChannelsController } from "./channels/channels.controller.js";
 import { SiteController } from "./channels/site.controller.js";
@@ -165,6 +167,7 @@ import { PocketService } from "./pocket/pocket.service.js";
     PaymentExceptionsController,
     VipServiceQueueController,
     FreeMissionsController,
+    GamificationController,
     GamesController,
   ],
   providers: [
@@ -211,6 +214,7 @@ import { PocketService } from "./pocket/pocket.service.js";
     PixelService,
     MoneyService,
     ProfitService,
+    ProfitReportsService,
     LiquidityService,
     UpliftService,
     ForecastService,
@@ -218,6 +222,7 @@ import { PocketService } from "./pocket/pocket.service.js";
     PaymentExceptionsService,
     VipServiceQueueService,
     FreeMissionsService,
+    GamificationService,
     AutomationCopyService,
     GamesService,
     FreeRoundsService,

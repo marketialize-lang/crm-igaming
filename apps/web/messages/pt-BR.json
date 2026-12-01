@@ -48,7 +48,9 @@
     "finance": "Financeiro",
     "paymentExceptions": "Exceções de pagamento",
     "vipServiceQueue": "Fila VIP",
-    "freeMissions": "Missões grátis"
+    "freeMissions": "Missões grátis",
+    "support": "Suporte",
+    "updates": "Atualizações"
   },
   "login": {
     "titleA": "Entrar no",
@@ -527,14 +529,14 @@
     "validity": "Validade",
     "perpetual": "Vitalícia",
     "trialEnds": "Teste termina em {date}",
-    "updates": "Atualizações até",
+    "updates": "Sempre grátis",
     "licenseId": "Nº da licença",
     "modulesTitle": "Módulos",
     "active": "ativo",
     "notIncluded": "não incluso",
     "buyTitleA": "Tenha o sistema",
     "buyTitleB": "para sempre",
-    "buyText": "Pague uma vez e use para sempre, no seu servidor, com a sua marca. Sem mensalidade.",
+    "buyText": "Licença vitalícia, sem limite de casas, com todos os módulos, suporte vitalício e atualizações futuras grátis.",
     "points": {
       "p1": "Código-fonte e instalação em 1 comando",
       "p2": "Seus dados nunca saem do seu servidor",
@@ -566,13 +568,14 @@
     },
     "updateTitle": "Versão e atualizações",
     "installedVersion": "Versão instalada",
-    "updateText": "Seguro sozinho: o script faz backup, migra, confere a saúde e volta sozinho se algo falhar. Rode no servidor onde o sistema está instalado.",
+    "updateText": "Atualizações futuras grátis, para sempre. O script faz backup, verifica a saúde e volta sozinho se algo falhar.",
     "cmd": {
       "update": "Atualizar (pacote .tar.gz)",
       "rollback": "Desfazer a última atualização"
     },
     "updateGuide": "Guia de atualização",
-    "updateTutorial": "Ver o tutorial"
+    "updateTutorial": "Ver o tutorial",
+    "openUpdates": "Abrir Atualizações"
   },
   "expired": {
     "titleA": "Seu teste",
@@ -2675,8 +2678,8 @@
     }
   },
   "profit": {
-    "titleA": "Lucro",
-    "titleB": "real",
+    "titleA": "Do GGR ao",
+    "titleB": "lucro líquido",
     "subtitle": "O que sobra de verdade depois de bônus, royalty dos jogos, taxas de pagamento, imposto e comissões — por jogador, casa, país e jogo.",
     "period": "Período",
     "lastDays": "Últimos {n} dias",
@@ -2694,7 +2697,7 @@
     "empty": "Sem dados no período. O lucro real é calculado todo dia para o dia anterior; use \"Recalcular histórico\" se a casa acabou de enviar dados.",
     "perMonth": "/mês",
     "waterfall": "Do GGR ao lucro real",
-    "waterfallHint": "Cada barra tira uma parte do GGR: bônus, royalty, taxa de pagamento, imposto e comissões.",
+    "waterfallHint": "Clique em qualquer barra para ver a consulta e os lançamentos de origem.",
     "step": {
       "ggr": "GGR",
       "bonus": "Bônus",
@@ -2702,7 +2705,12 @@
       "payment": "Pagamento",
       "tax": "Imposto",
       "commissions": "Comissões",
-      "net": "Lucro real"
+      "net": "Lucro real",
+      "ngr": "NGR",
+      "chargebacks": "Chargebacks",
+      "messaging": "Envio por canal",
+      "ai": "Custo de IA",
+      "payroll": "Folha"
     },
     "card": {
       "ggr": "GGR",
@@ -2753,6 +2761,49 @@
       "prioritize": "Priorizar",
       "prioritized": "Priorizado",
       "transparency": "Transparência: os jogos do criador do CAIYUAN têm royalty configurável (padrão 0%). Priorizar apenas destaca o provedor e o usa no cenário de migração; o dono decide e nada muda sozinho."
+    },
+    "detail": {
+      "close": "Fechar",
+      "query": "Consulta usada",
+      "date": "Data",
+      "origin": "Consulta e origem",
+      "empty": "Nenhum lançamento encontrado para este degrau no período."
+    },
+    "export": {
+      "csv": "Baixar CSV",
+      "pdf": "Baixar PDF",
+      "stage": "Degrau",
+      "amount": "Valor"
+    },
+    "comparison": {
+      "title": "Período anterior e meta",
+      "previous": "Período anterior",
+      "net": "Lucro líquido anterior",
+      "target": "Meta do mês",
+      "none": "A comparação usa o período imediatamente anterior."
+    },
+    "alerts": {
+      "title": "Alertas de custo",
+      "ratio": "sobre GGR no período anterior",
+      "none": "Nenhum custo subiu 20% ou mais em relação à proporção do GGR anterior."
+    },
+    "reports": {
+      "title": "Relatórios de lucro enviados",
+      "hint": "O agente envia a cascata, maiores ganhos e perdas, atividade registrada e lucro incremental medido. O horário usa o fuso da sua conta.",
+      "frequency": "Frequência",
+      "daily": "Diário",
+      "weekly": "Semanal",
+      "monthly": "Mensal",
+      "channels": "Canais autorizados",
+      "telegram": "Telegram",
+      "whatsapp": "WhatsApp",
+      "email": "E-mail",
+      "language": "Idioma do relatório",
+      "userLanguage": "Idioma da conta",
+      "hour": "Enviar a partir das (hora local)",
+      "enabled": "Ativar relatórios",
+      "save": "Salvar preferências",
+      "saved": "Preferências salvas."
     }
   },
   "costs": {
@@ -2831,7 +2882,40 @@
       "none": "não configurado"
     },
     "save": "Salvar suporte",
-    "saved": "Salvo ✓"
+    "saved": "Salvo ✓",
+    "pageTitle": "Suporte ao vendedor",
+    "pageSubtitle": "Abra e acompanhe chamados. Envie apenas dados técnicos do sistema.",
+    "newTicket": "Abrir chamado",
+    "privacyNotice": "Não inclua nomes, contatos, IDs, documentos ou qualquer dado de jogador. O relatório do doctor foi feito para diagnóstico técnico.",
+    "subject": "Assunto",
+    "description": "Descrição",
+    "doctorReport": "Relatório do doctor (opcional)",
+    "doctorReportHint": "Anexe o arquivo de texto gerado pelo doctor; máximo de 64 KB. Confira antes de enviar.",
+    "reportAttached": "Relatório anexado ({chars} caracteres)",
+    "removeReport": "Remover relatório",
+    "reportTooLarge": "O relatório deve ter no máximo 64 KB.",
+    "openTicket": "Registrar chamado",
+    "sending": "Registrando…",
+    "ticketError": "Não foi possível abrir o chamado.",
+    "ticketCreated": "Chamado {id} registrado. Use um canal abaixo para enviar ao vendedor.",
+    "ticketMessage": "Chamado CAIYUAN {id}",
+    "history": "Histórico de chamados",
+    "noTickets": "Nenhum chamado ainda.",
+    "status": {
+      "open": "Aberto",
+      "closed": "Encerrado por você"
+    },
+    "downloadReport": "Baixar relatório para anexar",
+    "closeTicket": "Encerrar chamado",
+    "channel": {
+      "whatsapp": "Enviar por WhatsApp",
+      "telegram": "Abrir Telegram",
+      "email": "Enviar por e-mail"
+    },
+    "responseDaysLabel": "Prazo para primeira resposta (dias úteis)",
+    "responseDaysHint": "Deixe vazio se ainda não estiver definido.",
+    "responseTime": "Prazo de primeira resposta: até {days} dias úteis.",
+    "responseTimeUnset": "O prazo de primeira resposta será informado pelo vendedor."
   },
   "ai": {
     "workflows": {
@@ -3295,6 +3379,82 @@
       "stOff": "desligado",
       "never": "nunca"
     }
+  },
+  "gamification": {
+    "title": "Gamificação",
+    "subtitle": "Desafios, níveis, moedas, loja, torneios e roleta com orçamento, controle e medição de lucro.",
+    "new": "Nova mecânica",
+    "mechanics": "Mecânicas",
+    "participants": "Participantes elegíveis",
+    "controlParticipants": "No controle",
+    "spent": "Orçamento utilizado",
+    "rgNote": "Autoexclusão, risco de dano, pausa responsável e limite ativo suprimem qualquer participação e removem a conta do ranking. Pontos e prêmios nunca dependem de perdas.",
+    "existingMissions": "Ver missões existentes da T34",
+    "kind": {
+      "challenge": "Desafios",
+      "levels": "Níveis e pontos",
+      "coins": "Moeda da casa",
+      "shop": "Loja",
+      "tournament": "Torneio e ranking",
+      "roulette": "Roleta"
+    },
+    "titleField": "Nome",
+    "startsAt": "Início",
+    "endsAt": "Fim",
+    "totalBudget": "Orçamento total",
+    "playerBudget": "Teto por jogador",
+    "controlPct": "Grupo de controle (%)",
+    "config": "Configuração JSON da mecânica",
+    "active": "Ativar agora",
+    "depositOptIn": "Permitir deposite e ganhe (opcional)",
+    "depositWarning": "Desligado por padrão. Depósitos não são necessários para jogar e não garantem prêmio. Revise as regras da casa e do jogo responsável antes de ativar.",
+    "save": "Salvar",
+    "error": "Não foi possível salvar. Confira os campos e a configuração JSON.",
+    "empty": "Nenhuma mecânica cadastrada para esta casa.",
+    "pause": "Pausar",
+    "resume": "Ativar",
+    "progress": "Objetivo:",
+    "target": "meta",
+    "treated": "Grupo tratado",
+    "control": "Grupo de controle",
+    "suppressed": "Suprimidos",
+    "budget": "Gasto / total",
+    "profitTitle": "Resultado na Prova de lucro",
+    "proof": {
+      "mechanic": "Mecânica",
+      "arms": "Tratado / controle",
+      "incremental": "Lucro incremental",
+      "cost": "Custo",
+      "net": "Líquido após custo",
+      "empty": "Sem dados de participantes para comparar com a Prova de lucro."
+    },
+    "locale": {
+      "pt-BR": "Português",
+      "en": "Inglês",
+      "zh-CN": "Chinês",
+      "es": "Espanhol"
+    },
+    "historyTitle": "Histórico auditável de pontos e moedas",
+    "history": "Lançamentos",
+    "date": "Data",
+    "player": "Jogador",
+    "unit": "Unidade",
+    "amount": "Valor",
+    "reason": {
+      "challenge": "desafio",
+      "coins": "moeda da casa",
+      "level": "nível e pontos",
+      "tournament": "torneio",
+      "roulette": "roleta",
+      "purchase": "resgate na loja",
+      "gift": "presente",
+      "expiry": "expiração",
+      "adjustment": "ajuste"
+    },
+    "expires": "Expira",
+    "costCoverageWarning": "Há resgates sem custo-base cadastrado; o líquido pode estar incompleto.",
+    "settle": "Fechar torneio e creditar faixas",
+    "emptyHistory": "Nenhum lançamento encontrado."
   },
   "freeMissions": {
     "title": "Missões grátis",
@@ -4522,5 +4682,18 @@
       "chargeback": "Chargeback",
       "unknown": "Pagamento pendente"
     }
+  },
+  "updates": {
+    "title": "Atualizações",
+    "subtitle": "Atualize o sistema com o script seguro de atualização.",
+    "promise": "Atualizações futuras grátis, para sempre.",
+    "version": "Versão instalada",
+    "news": "Novidades desta versão",
+    "run": "Copiar comando de atualização",
+    "command": "./infra/update.sh --git",
+    "runHint": "Execute o comando no terminal do servidor. O script faz backup, aplica as migrações, verifica a saúde e restaura a versão anterior se algo falhar.",
+    "guide": "Abrir guia de atualização",
+    "tutorial": "Ver tutorial",
+    "rollback": "Se precisar desfazer, execute ./infra/update.sh --rollback."
   }
 }

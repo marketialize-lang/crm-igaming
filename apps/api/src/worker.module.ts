@@ -28,6 +28,7 @@ import { CapiBusService } from "./meta/capi-bus.service.js";
 import { PixelService } from "./meta/pixel.service.js";
 import { MoneyService } from "./money/money.service.js";
 import { ProfitService } from "./profit/profit.service.js";
+import { ProfitReportsService } from "./profit/profit-reports.service.js";
 import { LiquidityService } from "./liquidity/liquidity.service.js";
 import { UpliftService } from "./uplift/uplift.service.js";
 import { OutboundActionsService } from "./uplift/actions.service.js";
@@ -41,10 +42,15 @@ import { MoneyQueueService } from "./money-queue/money-queue.service.js";
 import { PocketService } from "./pocket/pocket.service.js";
 import { FinanceService } from "./finance/finance.service.js";
 import { FinanceAutoService } from "./finance/finance-auto.service.js";
-import { FinanceReconService } from "./finance/finance-recon.service.js";
+import { MailService } from "./common/mail.service.js";
 
 /** Modulo do processo worker: so filas e agendador (sem HTTP nem WebSocket). */
 @Module({
+  providers: [DbService, CryptoService, AuditService, MailService, BrandsService, StatsService, ProcessorService, QueueService, RealtimeService, PlayersService, SecurityService, LinksService, OutboundService, LicenseService, WaBusService, WaEventsService, WaService, BmService, BmCampaignsService, CostService, WalletService, FreeWindowsService, JourneysService, TeamsService, CampaignsService, CommissionService, CapiBusService, PixelService, MoneyService, ProfitService, ProfitReportsService, LiquidityService, UpliftService, OutboundActionsService, CostsService, DailyQueueService, TeamCommissionService, ReportsService, ChannelsService, SmsService, FinanceService, FinanceAutoService, MoneyQueueService, PocketService],
+
+import { FinanceReconService } from "./finance/finance-recon.service.js";
+
   providers: [DbService, CryptoService, AuditService, BrandsService, StatsService, ProcessorService, QueueService, RealtimeService, PlayersService, SecurityService, LinksService, OutboundService, LicenseService, WaBusService, WaEventsService, WaService, BmService, BmCampaignsService, CostService, WalletService, FreeWindowsService, JourneysService, TeamsService, CampaignsService, CommissionService, CapiBusService, PixelService, MoneyService, ProfitService, LiquidityService, UpliftService, OutboundActionsService, CostsService, DailyQueueService, TeamCommissionService, ReportsService, ChannelsService, SmsService, FinanceService, FinanceAutoService, FinanceReconService, MoneyQueueService, PocketService],
+
 })
 export class WorkerModule {}

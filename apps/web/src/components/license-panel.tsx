@@ -2,7 +2,7 @@
 import { useQueryClient } from "@tanstack/react-query";
 import { useTranslations } from "next-intl";
 import { useRef, useState } from "react";
-import { AlertTriangle, ArrowUpCircle, BadgeCheck, BookOpen, Building2, CalendarClock, Clock, FileKey2, Fingerprint, MessageCircle, Package, RefreshCw, Trash2, Upload } from "lucide-react";
+import { AlertTriangle, BadgeCheck, Building2, CalendarClock, Clock, FileKey2, Fingerprint, MessageCircle, Package, Trash2, Upload } from "lucide-react";
 import Link from "next/link";
 import { CopyButton } from "./ui";
 import { ds } from "@/lib/data";
@@ -94,8 +94,8 @@ export function LicensePanel() {
             <div className="text-sm font-semibold">{license.validUntil === null ? t("perpetual") : dateTime(license.validUntil, locale)}</div>
             {license.plan === "trial" && license.trialEndsAt && <div className="text-xs text-muted">{t("trialEnds", { date: dateTime(license.trialEndsAt, locale) })}</div>}
           </Info>
-          <Info icon={RefreshCw} label={t("updates")}>
-            <div className="text-sm font-semibold">{license.updatesUntil ? dateTime(license.updatesUntil, locale) : "—"}</div>
+          <Info icon={CalendarClock} label={t("updates")}>
+            <div className="text-sm font-semibold">{t("updateText")}</div>
           </Info>
           <Info icon={FileKey2} label={t("licenseId")}>
             <div className="font-mono text-sm">{license.licenseId ?? "—"}</div>
@@ -180,31 +180,9 @@ export function LicensePanel() {
         </div>
 
         <div className="card space-y-3 p-5">
-          <div className="flex items-center gap-2 font-semibold">
-            <ArrowUpCircle size={16} className="text-accent" /> {t("updateTitle")}
-          </div>
-          <div className="flex items-baseline gap-2">
-            <span className="text-xs uppercase tracking-wide text-muted">{t("installedVersion")}</span>
-            <span className="font-mono text-2xl leading-none" data-testid="app-version">{license.version ? `v${license.version}` : "—"}</span>
-          </div>
+          <div className="flex items-center gap-2 font-semibold"><Package size={16} className="text-accent" /> {t("updateTitle")}</div>
           <p className="text-xs text-muted">{t("updateText")}</p>
-          {(["update", "rollback"] as const).map((k) => (
-            <div key={k} className="rounded-xl border border-line p-3">
-              <div className="mb-1 text-[11px] uppercase tracking-wide text-muted">{t(`cmd.${k}`)}</div>
-              <div className="flex items-center gap-2">
-                <code className="flex-1 break-all font-mono text-xs">{k === "update" ? "./infra/update.sh pacote.tar.gz" : "./infra/update.sh --rollback"}</code>
-                <CopyButton text={k === "update" ? "./infra/update.sh pacote.tar.gz" : "./infra/update.sh --rollback"} />
-              </div>
-            </div>
-          ))}
-          <div className="flex flex-wrap gap-2">
-            <a className="btn-ghost" href={`/docs/update.${locale}.md`} target="_blank" rel="noopener noreferrer">
-              <BookOpen size={15} /> {t("updateGuide")}
-            </a>
-            <Link className="btn-ghost" href="/tutorials?open=license-updates">
-              {t("updateTutorial")}
-            </Link>
-          </div>
+          <Link className="btn-ghost" href="/updates">{t("openUpdates")}</Link>
         </div>
       </section>
     </div>
