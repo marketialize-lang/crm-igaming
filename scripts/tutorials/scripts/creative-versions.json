@@ -1,0 +1,94 @@
+{
+  "id": "creative-versions",
+  "scenes": [
+    { "kind": "title" },
+    {
+      "kind": "why",
+      "text": {
+        "pt-BR": "Acompanhe as versões das artes por casa e canal, com aprovação registrada.",
+        "en": "Track creative versions by operation and channel, with recorded approvals.",
+        "zh-CN": "按站点和渠道追踪创意版本，并记录审批信息。",
+        "es": "Siga las versiones creativas por casa y canal, con aprobaciones registradas."
+      },
+      "where": {
+        "pt-BR": "Abra Configurações > IA > Biblioteca de imagens.",
+        "en": "Open Settings > AI > Image library.",
+        "zh-CN": "打开 设置 > AI > 图像库。",
+        "es": "Abra Configuración > IA > Biblioteca de imágenes."
+      },
+      "narration": {
+        "pt-BR": "Cada arte pertence à casa selecionada. A biblioteca registra idioma, formato, proporção, modelo e custo estimado da geração.",
+        "en": "Each creative belongs to the selected operation. The library records language, format, ratio, model, and estimated generation cost.",
+        "zh-CN": "每项创意都属于所选站点。图像库会记录语言、格式、比例、模型和估算生成费用。",
+        "es": "Cada creatividad pertenece a la casa seleccionada. La biblioteca registra idioma, formato, proporción, modelo y costo estimado de generación."
+      }
+    },
+    {
+      "kind": "screen",
+      "route": "/settings/ai/media",
+      "actions": [{ "wait": 800 }],
+      "highlight": "[data-tour=ai-media-studio]",
+      "narration": {
+        "pt-BR": "Defina os canais permitidos, o idioma e a proporção. Gere a imagem com o agente configurado para esta casa.",
+        "en": "Choose allowed channels, language, and ratio. Generate the image with the agent configured for this operation.",
+        "zh-CN": "选择允许的渠道、语言和比例。使用为此站点配置的智能体生成图像。",
+        "es": "Elija los canales permitidos, el idioma y la proporción. Genere la imagen con el agente configurado para esta casa."
+      }
+    },
+    {
+      "kind": "screen",
+      "route": "/settings/ai/media",
+      "actions": [{ "wait": 800 }],
+      "highlight": "[data-tour=ai-media-studio]",
+      "narration": {
+        "pt-BR": "A nova versão fica pendente. Confira a identidade visual e confirme que não há texto de ganho garantido, promessa de dinheiro ou menores. A revisão automática também bloqueia conteúdo inseguro.",
+        "en": "The new version starts pending. Check the visual identity and confirm there is no guaranteed-win copy, money promise, or minor. Automated review also blocks unsafe content.",
+        "zh-CN": "新版本初始状态为待审核。请检查视觉标识，并确认没有保证获胜、赚钱承诺或未成年人。自动审核也会拦截不安全内容。",
+        "es": "La nueva versión queda pendiente. Revise la identidad visual y confirme que no haya ganancias garantizadas, promesas de dinero ni menores. La revisión automática también bloquea contenido inseguro."
+      }
+    },
+    {
+      "kind": "screen",
+      "route": "/campaigns",
+      "actions": [{ "wait": 800 }],
+      "highlight": "[data-tour=creative-approved-picker]",
+      "narration": {
+        "pt-BR": "Depois da aprovação, somente versões aprovadas e compatíveis com os canais selecionados aparecem na campanha. A API confere novamente antes de aceitar o uso e no envio.",
+        "en": "After approval, campaigns show only approved versions compatible with the selected channels. The API checks again when the campaign is saved and sent.",
+        "zh-CN": "批准后，活动中只会显示与所选渠道兼容的已批准版本。保存活动和发送时，API 都会重新检查。",
+        "es": "Tras la aprobación, la campaña muestra solo las versiones aprobadas compatibles con los canales elegidos. La API vuelve a comprobarlo al guardar y al enviar."
+      }
+    },
+    {
+      "kind": "steps",
+      "bullets": {
+        "pt-BR": [
+          "Gere a arte e confira casa, idioma, formato, modelo e custo estimado.",
+          "Marque as verificações de identidade visual, texto e público adulto antes de aprovar.",
+          "Use a versão aprovada na campanha. Para recuperar uma versão anterior, restaure-a; o sistema cria uma nova versão pendente para nova aprovação."
+        ],
+        "en": [
+          "Generate the creative and check its operation, language, format, model, and estimated cost.",
+          "Complete the visual identity, copy, and adult-audience checks before approving.",
+          "Use the approved version in a campaign. To recover an earlier version, restore it; the system creates a new pending version for approval."
+        ],
+        "zh-CN": [
+          "生成创意并检查站点、语言、格式、模型和估算费用。",
+          "批准前完成视觉标识、文案和成年受众检查。",
+          "在活动中使用已批准的版本。恢复旧版本时，系统会创建一个新的待审核版本。"
+        ],
+        "es": [
+          "Genere la creatividad y revise la casa, el idioma, el formato, el modelo y el costo estimado.",
+          "Complete las verificaciones de identidad visual, texto y público adulto antes de aprobar.",
+          "Use la versión aprobada en una campaña. Al restaurar una versión anterior, el sistema crea una nueva versión pendiente de aprobación."
+        ]
+      },
+      "narration": {
+        "pt-BR": "O histórico preserva quem aprovou cada versão e quando. Restaurar nunca publica uma arte automaticamente.",
+        "en": "The history keeps who approved each version and when. Restoring never publishes artwork automatically.",
+        "zh-CN": "历史记录会保留每个版本的审批人和时间。恢复不会自动发布图像。",
+        "es": "El historial conserva quién aprobó cada versión y cuándo. Restaurar nunca publica una imagen automáticamente."
+      }
+    }
+  ]
+}

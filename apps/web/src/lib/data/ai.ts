@@ -174,7 +174,13 @@ export type AiCampaignDraft = {
 };
 export type ImageRatio = "1:1" | "4:5" | "9:16" | "16:9";
 export type ImagePurpose = "bonus" | "campaign" | "popup" | "post";
-export type AiMediaAsset = { id: string; ratio: ImageRatio; purpose: ImagePurpose; createdAt: string };
+export type AiMediaAsset = {
+  id: string; creativeId: string; version: number; ratio: ImageRatio; purpose: ImagePurpose; language: AiLocale;
+  format: "image/png"; channels: ("email" | "popup")[]; model: string | null; generationCostUsd: number;
+  status: "pending" | "approved" | "rejected" | "superseded"; approvedBy: string | null; approvedByName: string | null; approvedAt: string | null;
+  rejectedBy: string | null; rejectedByName: string | null; rejectedAt: string | null; reviewChecklist: { brandIdentity: boolean; prohibitedText: boolean; adultSafe: boolean } | null;
+  restoredFrom: string | null; createdAt: string;
+};
 export type OperationKind = "queue" | "deposits" | "withdrawals" | "events";
 export type AiOperationTask = { id: string; kind: OperationKind; evidence: number; status: string; day: string };
 export type OperationReview = { summary: string; checkedAt: string; facts: Record<OperationKind, number>; tasks: { id: string; kind: OperationKind; evidence: number; status: string }[] };
@@ -186,9 +192,13 @@ export const aiWorkflowsApi = {
   tasks: (brandId: string) => req<AiOperationTask[]>("GET", `/ai/operations/tasks?brandId=${encodeURIComponent(brandId)}`),
   approveDraft: (id: string, approve: boolean) => req<AiCampaignDraft>("POST", `/ai/campaign-drafts/${id}/decision`, { approve }),
   operation: (id: string, body: AnalysisScope) => req<OperationReview>("POST", `/ai/agents/${id}/operations-review`, body),
-  library: (brandId: string) => req<AiMediaAsset[]>("GET", `/ai/media?brandId=${encodeURIComponent(brandId)}`),
+  library: (brandId: string, channels?: string[]) => req<AiMediaAsset[]>("GET", `/ai/media?brandId=${encodeURIComponent(brandId)}${channels?.length ? `&channels=${encodeURIComponent(channels.join(","))}` : ""}`),
+  decideMedia: (id: string, approve: boolean, checklist?: { brandIdentity: boolean; prohibitedText: boolean; adultSafe: boolean }) =>
+    req<AiMediaAsset>("POST", `/ai/media/${encodeURIComponent(id)}/decision`, { approve, checklist }),
+  versions: (id: string) => req<AiMediaAsset[]>("GET", `/ai/media/${encodeURIComponent(id)}/versions`),
+  restoreMedia: (id: string) => req<AiMediaAsset>("POST", `/ai/media/${encodeURIComponent(id)}/restore`, {}),
   imageUrl: (id: string) => `/api/v1/ai/media/${encodeURIComponent(id)}`,
-  generate: (id: string, body: AnalysisScope & { ratio: ImageRatio; purpose: ImagePurpose; prompt: string }) =>
+  generate: (id: string, body: AnalysisScope & { ratio: ImageRatio; purpose: ImagePurpose; prompt: string; channels: ("email" | "popup")[] }) =>
     req<AiMediaAsset>("POST", `/ai/agents/${id}/images`, body),
   visuals: (brandId: string) => req<{ colors: string[]; hasLogo: boolean }>("GET", `/ai/visuals/${brandId}`),
   saveVisuals: (brandId: string, body: { colors: string[]; logo?: string | null }) =>

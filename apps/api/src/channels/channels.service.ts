@@ -681,14 +681,19 @@ export class ChannelsService {
     return this.sendPush(tenantId, m, p, cfg, settings, brandName, now);
   }
 
-  private async sendEmail(tenantId: string, m: Row, p: Row, cfg: BrandCfg, brandName: string, now: Date): Promise<"sent" | "failed"> {
+  private async sendEmail(tenantId: string, m: Row, p: Row, cfg: BrandCfg, brandName: string, now: Date): Promise<"sent" | "failed" | "suppressed"> {
     const body = JSON.parse(this.crypto.decrypt(m.body_enc)) as { text: string; html: string };
     const base = config.publicBaseUrl.replace(/\/$/, "");
     const unsub = `${base}/e/u/${signEventToken("unsub", tenantId, m.id)}`;
     try {
       const image = m.ai_media_id ? await this.db.withTenant(tenantId, async (tx) => (
-        await one(tx, sql`select png from ai_media_assets where id = ${m.ai_media_id} and brand_id = ${m.brand_id}`)
+        await one(tx, sql`select png from ai_media_assets where id = ${m.ai_media_id} and brand_id = ${m.brand_id}
+          and status = 'approved' and channels @> ARRAY['email']::text[]`)
       )?.png as Buffer | undefined) : undefined;
+      if (m.ai_media_id && !image) {
+        await this.db.withTenant(tenantId, (tx) => tx.execute(sql`update channel_messages set status = 'suprimida', suppression_reason = 'midia_nao_aprovada' where id = ${m.id}`));
+        return "suppressed";
+      }
       const html = image ? body.html.replace(/<body(?:\s[^>]*)?>/i, '$&<img src="cid:caiyuan-media" alt="" style="max-width:100%;height:auto">') : body.html;
       const r = await channelTransports.sendMail({
         from: this.fromHeader(cfg.email, brandName), to: this.crypto.decrypt(p.email_enc), subject: this.crypto.decrypt(m.title_enc), text: body.text, html, image,
@@ -914,7 +919,12 @@ export class ChannelsService {
         await tx.execute(sql`update channel_messages set status = 'enviada', dispatched_at = ${now}, sent_at = ${now} where id = ${m.id}`);
         const vars = JSON.parse(this.crypto.decrypt(m.variables_enc)) as Record<string, string>;
         const image = m.ai_media_id ? await one(tx, sql`
-          select png from ai_media_assets where id = ${m.ai_media_id} and brand_id = ${a.brandId}`) : undefined;
+          select png from ai_media_assets where id = ${m.ai_media_id} and brand_id = ${a.brandId}
+            and status = 'approved' and channels @> ARRAY['popup']::text[]`) : undefined;
+        if (m.ai_media_id && !image) {
+          await tx.execute(sql`update channel_messages set status = 'suprimida', suppression_reason = 'midia_nao_aprovada' where id = ${m.id}`);
+          continue;
+        }
         return {
           message: {
             ...(image ? { image: "data:image/png;base64," + (image.png as Buffer).toString("base64") } : {}),
