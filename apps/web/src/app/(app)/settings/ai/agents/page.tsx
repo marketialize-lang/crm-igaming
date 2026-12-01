@@ -3,12 +3,12 @@
 import Link from "next/link";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useTranslations } from "next-intl";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { AI_LOCALES, useAiError } from "@/components/ai";
 import { useApp } from "@/components/providers";
 import { Field, QueryError } from "@/components/p2";
 import { PageTitle, Skeleton } from "@/components/ui";
-import { AGENT_TOOLS, aiAgentsApi, aiApi, type CampaignAiChannel, type CustomAgent, type CustomAgentInput, type KnowledgeEntry, type KnowledgeInput } from "@/lib/data";
+import { AGENT_TOOLS, aiAgentsApi, aiApi, aiWorkflowsApi, type CampaignAiChannel, type CustomAgent, type CustomAgentInput, type KnowledgeEntry, type KnowledgeInput } from "@/lib/data";
 
 export default function AgentsPage() {
   const t = useTranslations("ai.agents");
@@ -18,11 +18,13 @@ export default function AgentsPage() {
   const [selected, select] = useState<CustomAgent | null>(null);
   return (
     <div className="space-y-5">
-      <PageTitle title={t("title")} subtitle={t("subtitle")} actions={<div className="flex gap-2"><Link className="btn-ghost" href="/settings/ai/supervisor">{t("supervisorLink")}</Link><Link className="btn-ghost" href="/settings/ai">{t("back")}</Link></div>} />
+      <PageTitle title={t("title")} subtitle={t("subtitle")} actions={<div className="flex gap-2"><Link className="btn-ghost" href="/settings/ai/agents/health">{t("healthLink")}</Link><Link className="btn-ghost" href="/settings/ai/supervisor">{t("supervisorLink")}</Link><Link className="btn-ghost" href="/settings/ai">{t("back")}</Link></div>} />
       {!mayManage ? <p className="text-muted">{t("permission")}</p> : (
         <div className="grid gap-5 xl:grid-cols-2">
           <div className="space-y-4">
             <FactoryAgents />
+            <HouseRulesEditor />
+            <AgentTrainingPanel />
             <section className="card space-y-3 p-5" data-tour="ai-agent-list">
               <h2 className="font-display text-xl">{t("existing")}</h2>
               {list.isLoading && <Skeleton className="h-16" />}
@@ -221,4 +223,85 @@ function FactoryAgents() {
       {install.error && <p role="alert" className="text-sm text-red-300">{error(install.error)}</p>}
     </section>
   );
+}
+
+function HouseRulesEditor() {
+  const t = useTranslations("ai.agents");
+  const { brands, brand, readOnly } = useApp();
+  const qc = useQueryClient();
+  const [brandId, setBrandId] = useState(brand?.id || brands[0]?.id || "");
+  const rules = useQuery({ queryKey: ["ai-house-rules", brandId], queryFn: () => aiAgentsApi.houseRules(brandId), enabled: !!brandId });
+  const [form, setForm] = useState({ tone: "", brandName: "", supportHours: "", withdrawalPolicy: "", bonusPolicy: "" });
+  const [loaded, setLoaded] = useState("");
+  useEffect(() => {
+    if (!rules.data || loaded === brandId) return;
+    setForm({ tone: rules.data.tone, brandName: rules.data.brandName, supportHours: rules.data.supportHours, withdrawalPolicy: rules.data.withdrawalPolicy, bonusPolicy: rules.data.bonusPolicy });
+    setLoaded(brandId);
+  }, [brandId, loaded, rules.data]);
+  const save = useMutation({ mutationFn: () => aiAgentsApi.saveHouseRules({ brandId, ...form }), onSuccess: () => qc.invalidateQueries({ queryKey: ["ai-house-rules", brandId] }) });
+  return <section className="card space-y-3 p-5" data-tour="ai-house-rules">
+    <h2 className="font-display text-xl">{t("rulesTitle")}</h2>
+    <Field label={t("brands")}><select className="input" value={brandId} onChange={(event) => { setBrandId(event.target.value); setLoaded(""); }}>
+      {brands.map((item) => <option key={item.id} value={item.id}>{item.name}</option>)}
+    </select></Field>
+    <Field label={t("ruleTone")}><input className="input" maxLength={300} value={form.tone} onChange={(e) => setForm({ ...form, tone: e.target.value })} /></Field>
+    <Field label={t("ruleBrand")}><input className="input" maxLength={120} value={form.brandName} onChange={(e) => setForm({ ...form, brandName: e.target.value })} /></Field>
+    <Field label={t("ruleHours")}><input className="input" maxLength={300} value={form.supportHours} onChange={(e) => setForm({ ...form, supportHours: e.target.value })} /></Field>
+    <Field label={t("ruleWithdrawal")}><textarea className="input min-h-16" maxLength={1000} value={form.withdrawalPolicy} onChange={(e) => setForm({ ...form, withdrawalPolicy: e.target.value })} /></Field>
+    <Field label={t("ruleBonus")}><textarea className="input min-h-16" maxLength={1000} value={form.bonusPolicy} onChange={(e) => setForm({ ...form, bonusPolicy: e.target.value })} /></Field>
+    <button className="btn-primary" disabled={!brandId || readOnly || save.isPending} onClick={() => save.mutate()}>{t("saveRules")}</button>
+    {save.isSuccess && <p role="status" className="text-sm text-up">{t("saved")}</p>}
+  </section>;
+}
+
+function AgentTrainingPanel() {
+  const t = useTranslations("ai.agents");
+  const { locale } = useApp();
+  const guides = useQuery({ queryKey: ["ai-agent-guides"], queryFn: aiAgentsApi.guides });
+  return <><section className="card space-y-3 p-5" data-tour="ai-agent-training">
+    <h2 className="font-display text-xl">{t("manualsTitle")}</h2>
+    <p className="text-sm text-muted">{t("examplesCoverage")}</p>
+    {guides.data && Object.entries(guides.data.manuals).map(([kind, manual]) => <details key={kind} className="rounded border border-line p-3">
+      <summary className="cursor-pointer font-semibold">{t(kind)}</summary>
+      <dl className="mt-3 space-y-2 text-sm">
+        {(["objective", "may", "mustNot", "handoff", "format"] as const).map((key) => <div key={key}><dt className="font-semibold">{t(key)}</dt><dd className="text-muted">{manual[key][locale as keyof typeof manual.objective]}</dd></div>)}
+      </dl>
+      <h3 className="mt-3 font-semibold">{t("examplesTitle")}</h3>
+      <ol className="mt-2 space-y-2 text-sm">{guides.data.examples[kind as keyof typeof guides.data.examples][locale as keyof typeof guides.data.examples.copilot].map((example, index) => <li key={index} className="rounded bg-panel p-2"><p><strong>{t("exampleInput")}:</strong> {example.input}</p><p><strong>{t("exampleOutput")}:</strong> {example.output}</p></li>)}</ol>
+    </details>)}
+  </section><GamificationPlanner /></>;
+}
+
+function GamificationPlanner() {
+  const t = useTranslations("ai.agents");
+  const { brands, brand, locale, readOnly } = useApp();
+  const [brandId, setBrandId] = useState(brand?.id || brands[0]?.id || "");
+  const [goal, setGoal] = useState("");
+  const [mechanic, setMechanic] = useState<"secure_account" | "read_responsible_play" | "tutorial_completion" | "consecutive_logins">("secure_account");
+  const [kind, setKind] = useState<"challenge" | "tournament">("challenge");
+  const [eligiblePlayers, setEligible] = useState(100);
+  const [rewardUnitCost, setUnitCost] = useState(0);
+  const [budget, setBudget] = useState(0);
+  const [durationDays, setDays] = useState(7);
+  const [result, setResult] = useState<Awaited<ReturnType<typeof aiWorkflowsApi.gamificationPlan>> | null>(null);
+  const agents = useQuery({ queryKey: ["ai-agents"], queryFn: aiAgentsApi.list });
+  const choices = agents.data?.filter((agent) => agent.kind === "gamification" && agent.enabled && agent.brandIds.includes(brandId)) ?? [];
+  const plan = useMutation({ mutationFn: (agentId: string) => aiWorkflowsApi.gamificationPlan(agentId, { brandId, language: locale as typeof AI_LOCALES[number], goal, kind, mechanic, eligiblePlayers, rewardUnitCost, budget, durationDays }), onSuccess: setResult });
+  return <section className="card space-y-3 p-5" data-tour="ai-gamification-agent">
+    <h2 className="font-display text-xl">{t("gamificationPlanner")}</h2>
+    <Field label={t("brands")}><select className="input" value={brandId} onChange={(e) => setBrandId(e.target.value)}>{brands.map((item) => <option key={item.id} value={item.id}>{item.name}</option>)}</select></Field>
+    <Field label={t("gamificationGoal")}><input className="input" maxLength={500} value={goal} onChange={(e) => setGoal(e.target.value)} /></Field>
+    <div className="grid gap-3 sm:grid-cols-2">
+      <Field label={t("gamificationKind")}><select className="input" value={kind} onChange={(e) => setKind(e.target.value as typeof kind)}><option value="challenge">{t("challenge")}</option><option value="tournament">{t("tournament")}</option></select></Field>
+      <Field label={t("gamificationMechanic")}><select className="input" value={mechanic} onChange={(e) => setMechanic(e.target.value as typeof mechanic)}><option value="secure_account">{t("secureAccount")}</option><option value="read_responsible_play">{t("readResponsible")}</option><option value="tutorial_completion">{t("tutorialCompletion")}</option><option value="consecutive_logins">{t("consecutiveLogins")}</option></select></Field>
+      <Field label={t("eligiblePlayers")}><input className="input" type="number" min={0} max={1000000} value={eligiblePlayers} onChange={(e) => setEligible(Number(e.target.value))} /></Field>
+      <Field label={t("rewardUnitCost")}><input className="input" type="number" min={0} step="any" value={rewardUnitCost} onChange={(e) => setUnitCost(Number(e.target.value))} /></Field>
+      <Field label={t("gamificationBudget")}><input className="input" type="number" min={0} step="any" value={budget} onChange={(e) => setBudget(Number(e.target.value))} /></Field>
+      <Field label={t("gamificationDays")}><input className="input" type="number" min={1} max={90} value={durationDays} onChange={(e) => setDays(Number(e.target.value))} /></Field>
+    </div>
+    <button className="btn-primary" disabled={readOnly || !goal.trim() || !choices.length || plan.isPending} onClick={() => plan.mutate(choices[0]!.id)}>{t("suggestPlan")}</button>
+    {!choices.length && <p className="text-sm text-muted">{t("installGamificationAgent")}</p>}
+    {plan.error && <p role="alert" className="text-sm text-red-300">{String(plan.error)}</p>}
+    {result && <div role="status" className="rounded border border-line p-3"><strong>{result.title}</strong><p>{result.description}</p><p className={result.withinBudget ? "text-up" : "text-red-300"}>{t("gamificationCost", { cost: result.maximumCost, budget: result.budget, remaining: result.remainingBudget })}</p><p className="text-sm text-muted">{t("humanApprovalRequired")}</p></div>}
+  </section>;
 }
