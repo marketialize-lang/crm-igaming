@@ -33,6 +33,8 @@ Formato: `- [ ] (gravidade) o que é · onde · por que importa · origem`
 
 ## Feito
 
+- [x] (média) Caixa de mensagens do jogador no site com token assinado, consentimento e gates RG; inbox gratuito em jornadas, custo zero e Prova de lucro · `apps/api/src/channels`, `apps/site-sdk` · T43 · tutorial `player-inbox` nos quatro idiomas; testes e CI verdes (#41)
+
 - [x] (média) Recomendar a próxima ação por jogador com controle, lucro incremental, custo e bloqueios de jogo responsável; enviar somente para aprovação humana · T42 · prova segmentada, público validado, custos multicanal e FX conhecidos, consentimento/contato revalidados por canal e aprovação auditada; tutorial em 4 idiomas
 
 - [x] (média) Automatizar a ingestão de conciliações por API/webhook dos provedores de pagamento · `apps/api/src/finance/finance-recon.service.ts` · T40 · feito: webhook HMAC raw body com idempotência, adaptador JSON e exemplo dedicado, polling periódico com credenciais cifradas e SSRF básico, divergências fora de ordem na tela da T33
