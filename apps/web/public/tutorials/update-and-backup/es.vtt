@@ -1,0 +1,30 @@
+WEBVTT
+
+1
+00:00:00.450 --> 00:00:03.306
+Actualizar y restaurar una copia.
+
+2
+00:00:03.586 --> 00:00:09.275
+Cree una copia verificable antes de actualizar y aprenda a revertir con seguridad.
+
+3
+00:00:10.717 --> 00:00:14.293
+Guarde la clave privada de la copia fuera del servidor.
+
+4
+00:00:14.573 --> 00:00:17.765
+Pruebe la restauración antes de confiar en ella.
+
+5
+00:00:19.183 --> 00:00:23.189
+La actualización realiza copia y verificaciones.
+
+6
+00:00:23.469 --> 00:00:26.731
+No interrumpa el terminal durante las migraciones.
+
+7
+00:00:28.150 --> 00:00:34.094
+Envíe a soporte solo el informe doctor y el mensaje de error, nunca .env ni secretos.
+

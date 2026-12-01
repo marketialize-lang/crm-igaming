@@ -1,0 +1,30 @@
+WEBVTT
+
+1
+00:00:00.450 --> 00:00:02.900
+Atualizar e restaurar backup.
+
+2
+00:00:03.180 --> 00:00:08.474
+Crie um backup verificável antes da atualização e saiba como reverter com segurança.
+
+3
+00:00:09.917 --> 00:00:13.551
+A chave privada de backup deve ficar fora do servidor.
+
+4
+00:00:13.831 --> 00:00:16.907
+Teste a restauração antes de depender do backup.
+
+5
+00:00:18.350 --> 00:00:21.287
+A atualização faz backup e checagens.
+
+6
+00:00:21.567 --> 00:00:24.737
+Não interrompa o terminal durante migrações.
+
+7
+00:00:26.183 --> 00:00:32.801
+Envie ao suporte somente o relatório do doctor e a mensagem de erro, sem .env ou segredos.
+

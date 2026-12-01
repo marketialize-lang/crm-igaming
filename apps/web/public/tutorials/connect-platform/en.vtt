@@ -1,0 +1,46 @@
+WEBVTT
+
+1
+00:00:00.450 --> 00:00:03.458
+Connect the platform and receive the first event.
+
+2
+00:00:03.738 --> 00:00:09.647
+Create a key per brand, configure the event contract and verify delivery with a test.
+
+3
+00:00:11.083 --> 00:00:13.665
+The secret is shown only when created.
+
+4
+00:00:13.945 --> 00:00:17.849
+Do not send it in public chat or include it in the recording.
+
+5
+00:00:19.283 --> 00:00:22.505
+Use a test brand with no production automations.
+
+6
+00:00:22.785 --> 00:00:26.369
+This command sends a fictional ID with no name or phone.
+
+7
+00:00:26.649 --> 00:00:31.470
+It signs the timestamp and exact body as required by the contract.
+
+8
+00:00:31.750 --> 00:00:35.398
+HTTP 202 confirms acceptance.
+
+9
+00:00:35.678 --> 00:00:38.366
+Clear the secret from the terminal when done.
+
+10
+00:00:39.783 --> 00:00:42.471
+Verify a test event in the correct brand.
+
+11
+00:00:42.751 --> 00:00:45.738
+Never put player personal data in test payloads.
+

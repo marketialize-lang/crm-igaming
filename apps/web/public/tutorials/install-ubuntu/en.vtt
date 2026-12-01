@@ -1,0 +1,34 @@
+WEBVTT
+
+1
+00:00:00.450 --> 00:00:06.295
+Install on Ubuntu 22.04/24.04.
+
+2
+00:00:06.575 --> 00:00:11.589
+Prepare an Ubuntu VPS, install Docker and finish the guided setup.
+
+3
+00:00:13.017 --> 00:00:17.923
+Check CPU, memory, disk and source access before changing the server.
+
+4
+00:00:19.350 --> 00:00:21.739
+Use a technician account with sudo.
+
+5
+00:00:22.019 --> 00:00:25.049
+Never show a Tunnel token in a public recording.
+
+6
+00:00:26.483 --> 00:00:32.478
+The terminal shows preflight checks, asks for domain/access mode and starts containers.
+
+7
+00:00:32.758 --> 00:00:37.131
+Keep the initial password out of the video and change it at first login.
+
+8
+00:00:38.550 --> 00:00:42.177
+Run doctor and send its secret-free report to support.
+

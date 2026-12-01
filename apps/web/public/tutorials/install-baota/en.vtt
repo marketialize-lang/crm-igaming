@@ -1,0 +1,26 @@
+WEBVTT
+
+1
+00:00:00.450 --> 00:00:05.570
+Install with 宝塔面板 (aaPanel).
+
+2
+00:00:05.850 --> 00:00:12.079
+Avoid conflicts between panel Nginx and CRM ports by using Cloudflare Tunnel.
+
+3
+00:00:13.517 --> 00:00:16.973
+Menu names vary with aaPanel version and language.
+
+4
+00:00:18.417 --> 00:00:23.217
+Create the Tunnel and public route to HTTP service proxy:80.
+
+5
+00:00:23.497 --> 00:00:25.161
+Keep the token off screen.
+
+6
+00:00:26.583 --> 00:00:31.618
+The Tunnel avoids publishing ports and lets aaPanel keep serving its sites.
+

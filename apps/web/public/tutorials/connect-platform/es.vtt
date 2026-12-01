@@ -1,0 +1,46 @@
+WEBVTT
+
+1
+00:00:00.450 --> 00:00:04.037
+Conectar la plataforma y recibir el primer evento.
+
+2
+00:00:04.318 --> 00:00:10.192
+Cree una clave por marca, configure el contrato de eventos y confirme la recepción.
+
+3
+00:00:11.617 --> 00:00:13.939
+El secreto solo aparece al crearlo.
+
+4
+00:00:14.219 --> 00:00:17.795
+No lo envíe en chats públicos ni lo muestre en el vídeo.
+
+5
+00:00:19.217 --> 00:00:23.025
+Use una marca de prueba sin automatizaciones de producción.
+
+6
+00:00:23.305 --> 00:00:26.892
+El comando envía un ID ficticio sin nombre ni teléfono.
+
+7
+00:00:27.172 --> 00:00:30.899
+Firma la fecha y el cuerpo exacto según el contrato.
+
+8
+00:00:31.179 --> 00:00:34.616
+HTTP 202 confirma la recepción.
+
+9
+00:00:34.896 --> 00:00:37.369
+Borre el secreto del terminal al terminar.
+
+10
+00:00:38.783 --> 00:00:42.382
+Compruebe el evento de prueba en la marca correcta.
+
+11
+00:00:42.662 --> 00:00:45.565
+No incluya datos personales de jugadores.
+

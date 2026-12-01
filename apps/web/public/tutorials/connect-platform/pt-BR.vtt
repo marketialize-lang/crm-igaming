@@ -1,0 +1,46 @@
+WEBVTT
+
+1
+00:00:00.450 --> 00:00:03.643
+Conectar a plataforma e receber o primeiro evento.
+
+2
+00:00:03.923 --> 00:00:09.588
+Crie uma chave por casa, configure o contrato de eventos e confira a chegada com teste.
+
+3
+00:00:11.017 --> 00:00:13.501
+O segredo só é mostrado na criação.
+
+4
+00:00:13.781 --> 00:00:17.136
+Não o envie por chat aberto nem o inclua na gravação.
+
+5
+00:00:18.550 --> 00:00:21.836
+Use uma casa de teste sem automações de produção.
+
+6
+00:00:22.116 --> 00:00:25.947
+O comando cria um identificador fictício sem nome nem telefone.
+
+7
+00:00:26.227 --> 00:00:30.209
+Ele assina timestamp e corpo exato conforme o contrato.
+
+8
+00:00:30.489 --> 00:00:34.680
+HTTP 202 confirma que o evento foi aceito.
+
+9
+00:00:34.960 --> 00:00:37.863
+Remova a chave do terminal ao terminar.
+
+10
+00:00:39.283 --> 00:00:42.290
+Confira um evento de teste na casa correta.
+
+11
+00:00:42.570 --> 00:00:45.821
+Nunca inclua dados pessoais de jogador em teste.
+

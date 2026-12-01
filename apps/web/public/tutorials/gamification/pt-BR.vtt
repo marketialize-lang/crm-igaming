@@ -1,0 +1,46 @@
+WEBVTT
+
+1
+00:00:00.450 --> 00:00:02.226
+Gamificação.
+
+2
+00:00:02.506 --> 00:00:11.121
+Desafios, níveis, moedas, loja, torneios e roleta com proteção responsável e prova de lucro.
+
+3
+00:00:12.550 --> 00:00:20.143
+Cada mecânica funciona por casa, com meta, período, limite total, limite por jogador e percentual de controle.
+
+4
+00:00:20.423 --> 00:00:24.649
+O painel registra participantes, bloqueios e custos.
+
+5
+00:00:26.083 --> 00:00:31.482
+Escolha desafios, níveis, moeda, loja, torneio ou roleta.
+
+6
+00:00:31.762 --> 00:00:39.378
+Preencha os nomes nos quatro idiomas e configure metas, prêmios, estoque e limites no JSON da mecânica.
+
+7
+00:00:40.817 --> 00:00:48.363
+Autoexcluídos, risco de dano, pausa responsável, limite ativo e contas ligadas não pontuam.
+
+8
+00:00:48.643 --> 00:00:54.460
+Desafios de depósito começam desligados; perdas não são um evento premiável.
+
+9
+00:00:55.883 --> 00:01:01.096
+Envie apenas eventos verificados pelo servidor da casa e mantenha eventId idempotente.
+
+10
+00:01:01.376 --> 00:01:04.116
+O endpoint não aceita eventos de perda.
+
+11
+00:01:04.396 --> 00:01:09.725
+A Prova de lucro compara o lucro real dos grupos e desconta o custo da mecânica.
+

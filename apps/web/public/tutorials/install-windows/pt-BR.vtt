@@ -1,0 +1,26 @@
+WEBVTT
+
+1
+00:00:00.450 --> 00:00:03.376
+Instalar no Windows com WSL2.
+
+2
+00:00:03.656 --> 00:00:11.702
+Configure Windows 11 ou Server 2022, Docker Desktop e o ambiente Linux WSL2.
+
+3
+00:00:13.117 --> 00:00:22.962
+Em Docker Desktop, Settings → Resources → WSL Integration: ative Ubuntu-24.04.
+
+4
+00:00:24.383 --> 00:00:28.691
+O comando docker precisa conectar ao Docker Desktop antes de continuar.
+
+5
+00:00:30.117 --> 00:00:35.539
+Abra o painel local no navegador do Windows em http://localhost:8080.
+
+6
+00:00:35.819 --> 00:00:39.511
+Para dados reais, escolha uma VPS Linux.
+

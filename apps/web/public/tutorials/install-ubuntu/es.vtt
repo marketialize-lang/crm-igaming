@@ -1,0 +1,34 @@
+WEBVTT
+
+1
+00:00:00.450 --> 00:00:05.616
+Instalar en Ubuntu 22.04/24.04.
+
+2
+00:00:05.896 --> 00:00:10.552
+Prepare una VPS Ubuntu, instale Docker y complete la instalación guiada.
+
+3
+00:00:11.983 --> 00:00:18.729
+Antes de cambiar el servidor, confirme CPU, memoria, disco y acceso al código.
+
+4
+00:00:20.150 --> 00:00:22.751
+Use una cuenta técnica con sudo.
+
+5
+00:00:23.031 --> 00:00:26.305
+No muestre el token del Tunnel en grabaciones públicas.
+
+6
+00:00:27.750 --> 00:00:34.530
+El terminal muestra las verificaciones, pregunta por dominio/modo de acceso y arranca los contenedores.
+
+7
+00:00:34.810 --> 00:00:38.514
+Oculte la contraseña inicial y cámbiela al entrar.
+
+8
+00:00:39.950 --> 00:00:44.269
+Ejecute doctor y envíe a soporte el informe sin secretos.
+

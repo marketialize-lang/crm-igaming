@@ -1,0 +1,26 @@
+WEBVTT
+
+1
+00:00:00.450 --> 00:00:02.911
+Crear VPS e instalar en la nube.
+
+2
+00:00:03.191 --> 00:00:09.472
+Cree una VPS en AWS, Aliyun, Tencent Cloud o Hetzner y prepare el acceso seguro.
+
+3
+00:00:10.917 --> 00:00:15.839
+AWS, Aliyun, Tencent y Hetzner son ejemplos de proveedores.
+
+4
+00:00:16.119 --> 00:00:18.465
+El vídeo no crea recursos de pago.
+
+5
+00:00:19.883 --> 00:00:29.856
+En el firewall del proveedor, limite SSH a la IP técnica; sin Tunnel, permita solo TCP 80/443 para HTTPS.
+
+6
+00:00:31.283 --> 00:00:35.800
+No grabe claves de acceso, tokens ni pantallas con contraseñas.
+

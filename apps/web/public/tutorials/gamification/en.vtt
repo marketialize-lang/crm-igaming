@@ -1,0 +1,46 @@
+WEBVTT
+
+1
+00:00:00.450 --> 00:00:01.687
+Gamification.
+
+2
+00:00:01.967 --> 00:00:09.754
+Challenges, levels, coins, shop, tournaments and roulette with responsible-gaming safeguards and profit measurement.
+
+3
+00:00:11.183 --> 00:00:18.543
+Each mechanic runs per brand with a goal, period, total cap, per-player cap and control percentage.
+
+4
+00:00:18.823 --> 00:00:22.322
+The panel records participants, suppressions and costs.
+
+5
+00:00:23.750 --> 00:00:27.953
+Choose challenges, levels, coins, shop, tournament or roulette.
+
+6
+00:00:28.233 --> 00:00:36.190
+Add names in all four languages and configure goals, prizes, inventory and limits in the mechanic JSON.
+
+7
+00:00:37.617 --> 00:00:44.998
+Self-excluded players, harm risk, responsible-gaming breaks, active limits and linked accounts do not score.
+
+8
+00:00:45.278 --> 00:00:49.673
+Deposit challenges start off; losses are never a reward event.
+
+9
+00:00:51.117 --> 00:00:56.599
+Send only events verified by the brand server and keep eventId idempotent.
+
+10
+00:00:56.879 --> 00:00:59.013
+The endpoint rejects loss events.
+
+11
+00:00:59.293 --> 00:01:04.391
+Profit Proof compares real profit between groups and deducts mechanic cost.
+
