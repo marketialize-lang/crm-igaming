@@ -113,6 +113,8 @@ import { AiController } from "./ai/ai.controller.js";
 import { SupportController, SupportService } from "./support/support.service.js";
 import { PocketController } from "./pocket/pocket.controller.js";
 import { PocketService } from "./pocket/pocket.service.js";
+import { NextBestActionController } from "./next-best-action/next-best-action.controller.js";
+import { NextBestActionService } from "./next-best-action/next-best-action.service.js";
 
 @Module({
   imports: [ThrottlerModule.forRoot([{ name: "default", ttl: 60_000, limit: Number(process.env.API_RATE_PER_MINUTE ?? 1200) }])],
@@ -169,6 +171,7 @@ import { PocketService } from "./pocket/pocket.service.js";
     FreeMissionsController,
     GamificationController,
     GamesController,
+    NextBestActionController,
   ],
   providers: [
     AiSupervisorService,
@@ -246,6 +249,7 @@ import { PocketService } from "./pocket/pocket.service.js";
     AiMediaService,
     AiToolsService,
     PocketService,
+    NextBestActionService,
     SupportService,
     { provide: APP_GUARD, useClass: ThrottlerGuard },
     { provide: APP_GUARD, useClass: AuthGuard },

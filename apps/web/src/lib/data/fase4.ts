@@ -31,6 +31,47 @@ export interface DailyQueue {
   sections: QueueSection[];
 }
 
+export type NextBestActionKind = "message" | "offer" | "vip_call" | "none";
+export type NextBestActionReason = "self_excluded" | "at_risk" | "negative_incremental" | "no_proof" | "positive_proof" | "no_consent";
+export interface NextBestActionRecommendation {
+  action: NextBestActionKind;
+  expectedIncrementalProfit: string;
+  currency: string | null;
+  cost: string;
+  reason: string;
+  reasonCode: NextBestActionReason;
+  reasonParams?: Record<string, unknown>;
+  blockedReason: "self_excluded" | "at_risk" | null;
+  evidence: {
+    source: "profit_proof";
+    automationId: string;
+    state: string;
+    treated: number;
+    control: number;
+    daysObserved: number;
+    computedDay?: string;
+  } | null;
+}
+export interface PlayerNextBestAction {
+  playerId: string;
+  recommendation: NextBestActionRecommendation;
+}
+export interface NextBestActionApproval {
+  id: string;
+  brandId: string;
+  playerId: string;
+  action: Exclude<NextBestActionKind, "none">;
+  expectedIncrementalProfit: string;
+  cost: string;
+  currency: string | null;
+  reason: string;
+  evidence: NextBestActionRecommendation["evidence"];
+  status: "pending" | "approved" | "rejected";
+  createdAt: string;
+  createdBy: string;
+  playerName: string | null;
+}
+
 export interface TopStat {
   players: number;
   /** Fração 0–1 do total de depósitos. */
@@ -248,6 +289,11 @@ export interface Chargebacks {
 export const api4 = {
   chargebacks: (brandId?: string, days?: number) => req<Chargebacks>("GET", "/money/chargebacks" + qs({ brandId, days })),
   queue: (userId?: string, day?: string) => req<DailyQueue>("GET", "/queue" + qs({ userId, day })),
+  nextBestAction: (playerId: string) => req<PlayerNextBestAction>("GET", `/players/${encodeURIComponent(playerId)}/next-best-action`),
+  nextBestActions: (brandId?: string, limit?: number, playerIds?: string[]) => req<{ items: PlayerNextBestAction[] }>("GET", "/next-best-actions" + qs({ brandId, limit, playerIds })),
+  nextBestActionApproval: (playerId: string) => req<{ id: string; status: "pending"; reused: boolean }>("POST", `/players/${encodeURIComponent(playerId)}/next-best-action/approval`, {}),
+  nextBestActionApprovals: (status = "pending") => req<{ items: NextBestActionApproval[] }>("GET", "/next-best-action-approvals" + qs({ status })),
+  decideNextBestActionApproval: (id: string, decision: "approved" | "rejected") => req<{ id: string; status: "approved" | "rejected" }>("PATCH", `/next-best-action-approvals/${encodeURIComponent(id)}`, { decision }),
   queueOutcome: (id: string, status: QueueOutcome, note?: string) => req("POST", `/queue/items/${id}/outcome`, { status, note: note || undefined }),
   queueReassign: (id: string, userId: string) => req("POST", `/queue/items/${id}/reassign`, { userId }),
   concentration: (brandId: string | undefined, days: number) => req<Concentration>("GET", "/money/concentration" + qs({ brandId, days })),

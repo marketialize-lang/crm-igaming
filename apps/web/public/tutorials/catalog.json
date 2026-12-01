@@ -1207,6 +1207,38 @@
       }
     },
     {
+      "id": "next-best-action",
+      "icon": "Sparkles",
+      "routes": [
+        "/queue",
+        "/board"
+      ],
+      "title": {
+        "pt-BR": "Próxima melhor ação",
+        "en": "Next best action",
+        "zh-CN": "下一最佳行动",
+        "es": "Próxima mejor acción"
+      },
+      "summary": {
+        "pt-BR": "Compare lucro incremental e custo, considere não agir e encaminhe propostas para aprovação humana.",
+        "en": "Compare incremental profit and cost, consider taking no action, and submit proposals for human approval.",
+        "zh-CN": "比较增量利润与成本，考虑不采取行动，并将提案提交人工审批。",
+        "es": "Compare la ganancia incremental y el costo, considere no actuar y envíe propuestas a aprobación humana."
+      },
+      "video": {
+        "pt-BR": "/tutorials/next-best-action/pt-BR.mp4",
+        "en": "/tutorials/next-best-action/en.mp4",
+        "zh-CN": "/tutorials/next-best-action/zh-CN.mp4",
+        "es": "/tutorials/next-best-action/es.mp4"
+      },
+      "captions": {
+        "pt-BR": "/tutorials/next-best-action/pt-BR.vtt",
+        "en": "/tutorials/next-best-action/en.vtt",
+        "zh-CN": "/tutorials/next-best-action/zh-CN.vtt",
+        "es": "/tutorials/next-best-action/es.vtt"
+      }
+    },
+    {
       "id": "profit-proof",
       "icon": "ShieldCheck",
       "routes": [

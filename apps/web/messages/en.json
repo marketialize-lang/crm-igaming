@@ -4747,5 +4747,46 @@
     "guide": "Open update guide",
     "tutorial": "Watch tutorial",
     "rollback": "To undo an update, run ./infra/update.sh --rollback."
+  },
+  "nextBestAction": {
+    "title": "Next best action",
+    "loading": "Loading recommendation",
+    "unavailable": "Recommendation is unavailable right now.",
+    "incremental": "Expected incremental profit",
+    "cost": "Estimated cost",
+    "evidence": "Profit proof: {treated} treated × {control} control · {days} days observed · calculated {date}.",
+    "submit": "Submit for approval",
+    "submitting": "Submitting…",
+    "submitted": "Action submitted for human approval. Nothing was sent to the player.",
+    "readOnly": "You need permission to propose this action.",
+    "callUnavailable": "There is no call-specific proof yet, so approval cannot be requested.",
+    "action": {
+      "message": "Message",
+      "offer": "Offer",
+      "vip_call": "VIP call",
+      "none": "Do nothing"
+    },
+    "blocked": {
+      "self_excluded": "Blocked: this player is self-excluded. Do not contact or send offers.",
+      "at_risk": "Blocked by responsible-gaming safeguards. Do not contact or send offers."
+    },
+    "reason": {
+      "self_excluded": "Self-exclusion prevents promotional contact.",
+      "at_risk": "Responsible-gaming signals prevent a promotional action.",
+      "negative_incremental": "The control group indicates negative incremental profit; doing nothing avoids an action without proven return.",
+      "no_proof": "There is not enough Profit Proof data to recommend an action yet.",
+      "positive_proof": "Profit Proof and the control group indicate positive incremental profit after this cost.",
+      "no_consent": "There is no active marketing consent for this message, so no action is recommended."
+    },
+    "approval": {
+      "title": "Pending approvals · next best action",
+      "hint": "Review the incremental profit and cost. Approval records the decision; it does not send a message or offer.",
+      "empty": "No recommendations awaiting approval.",
+      "player": "Player",
+      "summary": "Expected incremental: {expected} · cost: {cost}",
+      "cannotApproveOwn": "The submitter cannot approve.",
+      "approve": "Approve",
+      "reject": "Reject"
+    }
   }
 }
