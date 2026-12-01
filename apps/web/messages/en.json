@@ -2851,9 +2851,21 @@
       "noImage": "No image",
       "mediaLibrary": "Image library",
       "mediaChannels": "Channels where this creative can be used",
-      "mediaChannel": { "email": "Email", "popup": "Pop-up" },
-      "mediaStatus": { "pending": "Pending review", "approved": "Approved", "rejected": "Rejected", "superseded": "Superseded" },
-      "mediaChecks": { "brandIdentity": "Check the house logo and colors", "prohibitedText": "No guaranteed wins or money promises", "adultSafe": "No minors; adult audience" },
+      "mediaChannel": {
+        "email": "Email",
+        "popup": "Pop-up"
+      },
+      "mediaStatus": {
+        "pending": "Pending review",
+        "approved": "Approved",
+        "rejected": "Rejected",
+        "superseded": "Superseded"
+      },
+      "mediaChecks": {
+        "brandIdentity": "Check the house logo and colors",
+        "prohibitedText": "No guaranteed wins or money promises",
+        "adultSafe": "No minors; adult audience"
+      },
       "approveMedia": "Approve version",
       "approvedBy": "Approved by {name} on {date}",
       "rejectedBy": "Rejected by {name} on {date}",
@@ -4250,7 +4262,50 @@
         "pending": "Pending",
         "matched": "Reconciled",
         "ignored": "Ignored"
-      }
+      },
+      "providerTitle": "Payment provider statement",
+      "providerNote": "Reconcile by brand. The CSV is read during import; the original file is not stored.",
+      "mappingTitle": "Provider column mapping",
+      "savedMapping": "Saved mappings",
+      "newMapping": "New mapping",
+      "provider": "Provider",
+      "providerPlaceholder": "For example: pix-gateway",
+      "paymentMethod": "Payment method in costs",
+      "column": {
+        "transactionId": "Column: transaction ID",
+        "date": "Column: date",
+        "amount": "Column: amount",
+        "currency": "Column: currency",
+        "fee": "Column: fee",
+        "status": "Column: status"
+      },
+      "delimiter": "CSV delimiter",
+      "tab": "Tab",
+      "tolerance": "Date tolerance (minutes)",
+      "saveMapping": "Save mapping",
+      "providerImport": "Import and reconcile file",
+      "csvPlaceholder": "Paste CSV here; the file is processed on your installation server.",
+      "importProvider": "Import file",
+      "providerImported": "Imported rows: {imported}; rejected: {rejected}; discrepancies: {issues}.",
+      "issueStatus": "Discrepancy status",
+      "open": "Open",
+      "resolvedStatus": "Resolved",
+      "noIssues": "No discrepancies for this filter.",
+      "issue": {
+        "unmatched_crm": "No matching CRM transaction",
+        "unmatched_statement": "No matching statement row",
+        "duplicate": "Duplicate transaction in file",
+        "amount_difference": "Amount difference",
+        "fee_difference": "Fee difference",
+        "fx_difference": "Currency difference",
+        "payout_pending": "Payout pending"
+      },
+      "row": "Row {row}",
+      "fee": "Fee",
+      "resolve": "Mark as resolved",
+      "resolvePrompt": "Required resolution note:",
+      "resolved": "Discrepancy resolved and audited.",
+      "mappingSaved": "Mapping saved."
     },
     "set": {
       "sources": "Automatic entries",

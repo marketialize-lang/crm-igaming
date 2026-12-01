@@ -2851,9 +2851,21 @@
       "noImage": "无图片",
       "mediaLibrary": "图像库",
       "mediaChannels": "此创意可使用的渠道",
-      "mediaChannel": { "email": "邮件", "popup": "弹窗" },
-      "mediaStatus": { "pending": "待审核", "approved": "已批准", "rejected": "已拒绝", "superseded": "已被替代" },
-      "mediaChecks": { "brandIdentity": "确认站点标志和颜色", "prohibitedText": "无保证获胜或赚钱承诺", "adultSafe": "无未成年人；仅限成年人" },
+      "mediaChannel": {
+        "email": "邮件",
+        "popup": "弹窗"
+      },
+      "mediaStatus": {
+        "pending": "待审核",
+        "approved": "已批准",
+        "rejected": "已拒绝",
+        "superseded": "已被替代"
+      },
+      "mediaChecks": {
+        "brandIdentity": "确认站点标志和颜色",
+        "prohibitedText": "无保证获胜或赚钱承诺",
+        "adultSafe": "无未成年人；仅限成年人"
+      },
       "approveMedia": "批准此版本",
       "approvedBy": "批准人：{name}；时间：{date}",
       "rejectedBy": "拒绝人：{name}；时间：{date}",
@@ -4250,7 +4262,50 @@
         "pending": "待处理",
         "matched": "已对账",
         "ignored": "已忽略"
-      }
+      },
+      "providerTitle": "支付服务商对账单",
+      "providerNote": "按品牌对账。导入时读取 CSV；不会保存原始文件。",
+      "mappingTitle": "按服务商保存列映射",
+      "savedMapping": "已保存的映射",
+      "newMapping": "新建映射",
+      "provider": "服务商",
+      "providerPlaceholder": "例如：pix-gateway",
+      "paymentMethod": "成本中的支付方式",
+      "column": {
+        "transactionId": "列：交易 ID",
+        "date": "列：日期",
+        "amount": "列：金额",
+        "currency": "列：币种",
+        "fee": "列：手续费",
+        "status": "列：状态"
+      },
+      "delimiter": "CSV 分隔符",
+      "tab": "制表符",
+      "tolerance": "日期容差（分钟）",
+      "saveMapping": "保存映射",
+      "providerImport": "导入并对账文件",
+      "csvPlaceholder": "在此粘贴 CSV；文件由您安装的服务器处理。",
+      "importProvider": "导入文件",
+      "providerImported": "已导入行数：{imported}；拒绝：{rejected}；差异：{issues}。",
+      "issueStatus": "差异状态",
+      "open": "未解决",
+      "resolvedStatus": "已解决",
+      "noIssues": "此筛选条件下没有差异。",
+      "issue": {
+        "unmatched_crm": "CRM 中无匹配记录",
+        "unmatched_statement": "对账单中无匹配行",
+        "duplicate": "文件中存在重复交易",
+        "amount_difference": "金额差异",
+        "fee_difference": "手续费差异",
+        "fx_difference": "币种差异",
+        "payout_pending": "待结算"
+      },
+      "row": "第 {row} 行",
+      "fee": "手续费",
+      "resolve": "标记为已解决",
+      "resolvePrompt": "请填写解决说明：",
+      "resolved": "差异已解决并记录审计。",
+      "mappingSaved": "映射已保存。"
     },
     "set": {
       "sources": "自动记账",

@@ -6,6 +6,8 @@ Formato: `- [ ] (gravidade) o que é · onde · por que importa · origem`
 
 ## Aberto
 
+- [ ] (média) Automatizar a ingestão de conciliações por API/webhook dos provedores de pagamento · `apps/api/src/finance/finance-recon.service.ts` · a T33 processa arquivos CSV enviados pelo usuário e não conecta contas externas nem agenda sincronizações · T33
+
 - [ ] (baixa) Implementar torneios com regras próprias de inscrição, classificação, prêmio e prevenção de abuso · `apps/api` + `apps/web` · a T34 entrega missões individuais gratuitas; torneios exigem ranking e mecânica de competição fora desse escopo · T34
 
 - [ ] (média) Ligar qualquer ação futura de oferta iniciada pela fila VIP ao fluxo auditado de aprovação, com nova conferência de consentimento, jogo responsável e limites imediatamente antes do envio · `apps/api/src/money-queue/vip-service-queue.service.ts` · esta entrega mantém ofertas indisponíveis na fila para impedir envio sem esses controles · T30

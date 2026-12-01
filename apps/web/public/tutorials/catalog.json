@@ -1619,6 +1619,37 @@
         "zh-CN": "/tutorials/free-missions/zh-CN.vtt",
         "es": "/tutorials/free-missions/es.vtt"
       }
+    },
+    {
+      "id": "payment-reconciliation",
+      "icon": "Scale",
+      "routes": [
+        "/finance/recon"
+      ],
+      "title": {
+        "pt-BR": "Conciliação de pagamentos",
+        "en": "Payment reconciliation",
+        "zh-CN": "支付对账",
+        "es": "Conciliación de pagos"
+      },
+      "summary": {
+        "pt-BR": "Compare o extrato do provedor com as transações do CRM e resolva divergências com registro de auditoria.",
+        "en": "Compare provider statements with CRM transactions and resolve discrepancies with an audit trail.",
+        "zh-CN": "将服务商对账单与 CRM 交易进行比较，并通过审计记录处理差异。",
+        "es": "Compare el extracto del proveedor con las transacciones del CRM y resuelva divergencias con registro de auditoría."
+      },
+      "video": {
+        "pt-BR": "/tutorials/payment-reconciliation/pt-BR.mp4",
+        "en": "/tutorials/payment-reconciliation/en.mp4",
+        "zh-CN": "/tutorials/payment-reconciliation/zh-CN.mp4",
+        "es": "/tutorials/payment-reconciliation/es.mp4"
+      },
+      "captions": {
+        "pt-BR": "/tutorials/payment-reconciliation/pt-BR.vtt",
+        "en": "/tutorials/payment-reconciliation/en.vtt",
+        "zh-CN": "/tutorials/payment-reconciliation/zh-CN.vtt",
+        "es": "/tutorials/payment-reconciliation/es.vtt"
+      }
     }
   ]
 }

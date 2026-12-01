@@ -8,7 +8,7 @@ import { setup, login, api, ownerQuery, type TestCtx } from "./helpers.js";
 import {
   addMonthsClamped, buildDre, csvEscape, displayStatus, installmentDates, recurrenceDates, splitInstallments, toCents,
 } from "../src/finance/fin-math.js";
-import { parseAmount, parseDate, parseStatementCsv, scoreMatch } from "../src/finance/fin-recon.js";
+import { parseAmount, parseDate, parseProviderStatement, parseStatementCsv, scoreMatch } from "../src/finance/fin-recon.js";
 
 describe("matematica pura", () => {
   test("parcelas: soma exata, sobra na ultima; datas mantem o dia (31 -> fim de mes -> 31)", () => {
@@ -63,6 +63,16 @@ describe("matematica pura", () => {
     assert.ok(scoreMatch(line, { ...c, date: "2026-11-20", text: "outra coisa" }) < scoreMatch(line, c));
     assert.equal(scoreMatch(line, { ...c, amountCents: 8001 }), 0);
     assert.equal(scoreMatch(line, { ...c, date: "2027-01-01" }), 0);
+  });
+  test("CSV de provedor: cabecalhos mapeados, virgula decimal e ponto decimal", () => {
+    const mapping = { transactionId: "ID", date: "Data", amount: "Valor", currency: "Moeda", fee: "Taxa", status: "Status" };
+    const pt = parseProviderStatement("ID;Data;Valor;Moeda;Taxa;Status\nTX-1;01/11/2026;1.234,56;BRL;12,34;Pago", mapping, ";");
+    assert.equal(pt.lines[0]!.amount, "1234.56");
+    assert.equal(pt.lines[0]!.fee, "12.34");
+    assert.equal(pt.lines[0]!.currency, "BRL");
+    const en = parseProviderStatement("ID,Date,Amount,Currency,Fee,Status\nTX-2,2026-11-01,1234.56,USD,12.34,paid", { transactionId: "ID", date: "Date", amount: "Amount", currency: "Currency", fee: "Fee", status: "Status" }, ",");
+    assert.equal(en.lines[0]!.amount, "1234.56");
+    assert.equal(en.lines[0]!.fee, "12.34");
   });
 });
 
@@ -166,6 +176,45 @@ describe("contas a pagar/receber: parcelas, baixa parcial e moeda", () => {
     assert.equal(n[0].n, 4);
     const open = await api(ctx.url, owner, "/finance/entries?q=Aluguel&dateField=competence&from=2026-07-01&to=2026-10-31");
     assert.deepEqual(open.body.items.map((i: any) => i.competenceDate), ["2026-07-05", "2026-08-05", "2026-09-05", "2026-10-05"]);
+  });
+});
+
+describe("conciliacao de extrato do provedor", () => {
+  test("mapeamento por casa, pareamento e resolucao auditada sob RLS", async () => {
+    const brandId = ctx.a.brands[0]!.id;
+    const accountId = (await api(ctx.url, owner, "/finance/accounts", json({ name: "Conta conciliação T33", currency: "BRL", brandId, openingDate: "2026-01-01" }))).body.id as string;
+    const playerId = (await q(`insert into players (tenant_id, brand_id, external_id) values ($1,$2,'t33-player') returning id`, [T(), brandId]))[0].id as string;
+    await q(`insert into transactions (tenant_id, brand_id, player_id, kind, transaction_id, status, state_rank, amount, currency, occurred_at, first_seen_at)
+      values ($1,$2,$3,'deposit','provider-tx-1','confirmado',1,100,'BRL','2026-11-01T10:00:00Z','2026-11-01T10:00:00Z'),
+             ($1,$2,$3,'deposit','crm-only-tx','confirmado',1,200,'BRL','2026-11-01T11:00:00Z','2026-11-01T11:00:00Z'),
+             ($1,$2,$3,'deposit','fx-tx','confirmado',1,75,'BRL','2026-11-01T12:00:00Z','2026-11-01T12:00:00Z'),
+             ($1,$2,$3,'deposit','payout-tx','iniciado',0,30,'BRL','2026-11-01T13:00:00Z','2026-11-01T13:00:00Z')`, [T(), brandId, playerId]);
+    await q(`insert into cost_payment_fees (tenant_id, method, direction, pct, fixed, currency) values ($1,'pix','deposit',2,1,'BRL')`, [T()]);
+    const mapping = { accountId, provider: "gateway-x", paymentMethod: "pix", columns: { transactionId: "id", date: "date", amount: "amount", currency: "currency", fee: "fee", status: "status" }, delimiter: ",", toleranceMinutes: 1440 };
+    assert.equal((await api(ctx.url, owner, "/finance/recon/providers", put(mapping))).status, 200);
+    assert.equal((await api(ctx.url, owner, `/finance/recon/providers?accountId=${accountId}`)).body.length, 1);
+    const csv = "id,date,amount,currency,fee,status\nprovider-tx-1,2026-11-01T10:00:00Z,101.00,BRL,2.00,paid\nmissing-tx,2026-11-01T10:30:00Z,50.00,BRL,1.00,settled\nprovider-tx-1,2026-11-01T10:05:00Z,100.00,BRL,3.00,paid\nfx-tx,2026-11-01T12:00:00Z,75.00,USD,1.00,paid\npayout-tx,2026-11-01T13:00:00Z,30.00,BRL,1.60,pending";
+    const imported = await api(ctx.url, owner, "/finance/recon/providers/import", json({ accountId, provider: "gateway-x", csv }));
+    assert.equal(imported.status, 200, JSON.stringify(imported.body));
+    assert.equal(imported.body.imported, 5);
+    assert.equal(imported.body.byType.amount_difference, 1);
+    assert.equal(imported.body.byType.fee_difference, 1);
+    assert.equal(imported.body.byType.unmatched_crm, 1);
+    assert.equal(imported.body.byType.unmatched_statement, 1);
+    assert.equal(imported.body.byType.duplicate, 2);
+    assert.equal(imported.body.byType.fx_difference, 1);
+    assert.equal(imported.body.byType.payout_pending, 1);
+    const open = await api(ctx.url, owner, `/finance/recon/providers/items?accountId=${accountId}&status=open`);
+    assert.equal(open.body.items.length, 8);
+    const missing = open.body.items.find((item: any) => item.issue === "unmatched_crm");
+    assert.equal((await api(ctx.url, owner, `/finance/recon/providers/items/${missing.id}/resolve`, json({ note: "Conferido no portal do provedor" }))).status, 200);
+    assert.equal((await api(ctx.url, owner, `/finance/recon/providers/items?accountId=${accountId}&status=resolved`)).body.items.length, 1);
+    assert.equal((await api(ctx.url, ownerB, `/finance/recon/providers/items?accountId=${accountId}`)).body.items.length, 0);
+    assert.equal((await q(`select count(*)::int as n from fin_provider_recon_items`))[0].n, 8);
+    const rls = await q(`select c.relrowsecurity, c.relforcerowsecurity, exists (select 1 from pg_policies p where p.schemaname='public' and p.tablename=c.relname and p.policyname='tenant_isolation') as policy
+      from pg_class c where c.relname in ('fin_provider_mappings','fin_provider_recon_items') order by c.relname`);
+    assert.equal(rls.length, 2);
+    for (const table of rls) { assert.equal(table.relrowsecurity, true); assert.equal(table.relforcerowsecurity, true); assert.equal(table.policy, true); }
   });
 });
 
