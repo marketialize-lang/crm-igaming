@@ -1147,6 +1147,12 @@
     "players": "Jugadores referidos",
     "depositors": "Jugadores referidos que depositaron en el período",
     "commission": "Comisión",
+    "contestTitle": "Reclamación del cierre",
+    "contestHelp": "Describa la discrepancia de este período. El motivo quedará en el historial; no se envían datos personales de jugadores.",
+    "contestReason": "Motivo de la discrepancia",
+    "contestSubmit": "Registrar reclamación",
+    "contestSending": "Registrando…",
+    "contestError": "No se pudo registrar. Compruebe si aún se puede reclamar este extracto.",
     "noCommission": "Sin comisión para este período",
     "codes": "Códigos de jugadores",
     "noPlayers": "Ningún jugador referido en este período.",
@@ -1157,7 +1163,8 @@
     "commissionStatus": {
       "pending": "Pendiente",
       "approved": "Aprobada",
-      "paid": "Pagada"
+      "paid": "Pagada",
+      "contested": "Reclamada"
     }
   },
   "inf": {

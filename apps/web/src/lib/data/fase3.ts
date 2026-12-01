@@ -168,7 +168,7 @@ export interface SharedInfluencerStatement {
   latestPeriod: string;
   players: number;
   depositors: number;
-  commission: { amount: string; currency: string; status: "pending" | "approved" | "paid" } | null;
+  commission: { amount: string; currency: string; status: "pending" | "approved" | "paid" | "contested" } | null;
   playerCodes: string[];
   pageSize: number;
 }
@@ -213,6 +213,7 @@ export const f3 = {
   pay: (id: string, b: { method: string; reference: string; amount?: string; paidAt?: string; attachmentUrl?: string }) => req<CommissionStatement>("POST", `/commission/statements/${id}/pay`, b),
   contest: (id: string, comment: string) => req<CommissionStatement>("POST", `/commission/statements/${id}/contest`, { comment }),
   resolve: (id: string, comment: string) => req<CommissionStatement>("POST", `/commission/statements/${id}/resolve`, { comment }),
+  contestSharedStatement: (token: string, period: string, comment: string) => req<{ ok: true; status: "contestado" }>("POST", "/shared/influencer-statement/contest", { token, period, comment }),
 
   // ---------- Pixel da Meta
   pixel: (brandId: string) => req<MetaPixelConfig>("GET", `/brands/${brandId}/pixel`),

@@ -1147,6 +1147,12 @@
     "players": "Jogadores trazidos",
     "depositors": "Jogadores trazidos que depositaram no período",
     "commission": "Comissão",
+    "contestTitle": "Contestação do fechamento",
+    "contestHelp": "Descreva a divergência deste período. O motivo ficará registrado no histórico; nenhum dado pessoal de jogador será enviado.",
+    "contestReason": "Motivo da divergência",
+    "contestSubmit": "Registrar contestação",
+    "contestSending": "Registrando…",
+    "contestError": "Não foi possível registrar. Verifique se o extrato ainda pode ser contestado.",
     "noCommission": "Sem comissão para este período",
     "codes": "Códigos dos jogadores",
     "noPlayers": "Nenhum jogador trazido neste período.",
@@ -1157,7 +1163,8 @@
     "commissionStatus": {
       "pending": "Pendente",
       "approved": "Aprovada",
-      "paid": "Paga"
+      "paid": "Paga",
+      "contested": "Contestada"
     }
   },
   "inf": {

@@ -1147,6 +1147,12 @@
     "players": "Referred players",
     "depositors": "Referred players who deposited this period",
     "commission": "Commission",
+    "contestTitle": "Statement dispute",
+    "contestHelp": "Describe the discrepancy for this period. The reason is recorded in the history; no personal player data is sent.",
+    "contestReason": "Reason for the discrepancy",
+    "contestSubmit": "Record dispute",
+    "contestSending": "Recording…",
+    "contestError": "Could not record the dispute. Check whether this statement can still be disputed.",
     "noCommission": "No commission for this period",
     "codes": "Player codes",
     "noPlayers": "No players referred this period.",
@@ -1157,7 +1163,8 @@
     "commissionStatus": {
       "pending": "Pending",
       "approved": "Approved",
-      "paid": "Paid"
+      "paid": "Paid",
+      "contested": "Disputed"
     }
   },
   "inf": {
