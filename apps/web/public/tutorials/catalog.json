@@ -719,6 +719,35 @@
       }
     },
     {
+      "id": "ai-ready-agents",
+      "icon": "Bot",
+      "routes": ["/settings/ai", "/settings/ai/agents"],
+      "title": {
+        "pt-BR": "Agentes prontos de fábrica",
+        "en": "Ready-made AI agents",
+        "zh-CN": "预置 AI 智能体",
+        "es": "Agentes de IA listos"
+      },
+      "summary": {
+        "pt-BR": "Configure uma chave, teste texto e imagem e instale os agentes da casa.",
+        "en": "Set one key, test text and images, and install the agents for the brand.",
+        "zh-CN": "配置一把密钥，测试文本和图像，并安装站点智能体。",
+        "es": "Configure una clave, pruebe texto e imágenes e instale los agentes de la casa."
+      },
+      "video": {
+        "pt-BR": "/tutorials/ai-ready-agents/pt-BR.mp4",
+        "en": "/tutorials/ai-ready-agents/en.mp4",
+        "zh-CN": "/tutorials/ai-ready-agents/zh-CN.mp4",
+        "es": "/tutorials/ai-ready-agents/es.mp4"
+      },
+      "captions": {
+        "pt-BR": "/tutorials/ai-ready-agents/pt-BR.vtt",
+        "en": "/tutorials/ai-ready-agents/en.vtt",
+        "zh-CN": "/tutorials/ai-ready-agents/zh-CN.vtt",
+        "es": "/tutorials/ai-ready-agents/es.vtt"
+      }
+    },
+    {
       "id": "ai-attendant-copilot",
       "icon": "Bot",
       "routes": [

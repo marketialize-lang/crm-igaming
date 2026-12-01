@@ -1,0 +1,116 @@
+{
+  "id": "ai-ready-agents",
+  "scenes": [
+    { "kind": "title" },
+    {
+      "kind": "why",
+      "text": {
+        "pt-BR": "Configure uma chave, teste texto e imagem e instale os agentes prontos da casa.",
+        "en": "Set one key, test text and images, and install the ready-made agents for the brand.",
+        "zh-CN": "配置一把密钥，测试文本和图像，并安装站点的预置智能体。",
+        "es": "Configure una clave, pruebe texto e imágenes e instale los agentes listos de la casa."
+      },
+      "where": {
+        "pt-BR": "Configurações > IA e Agentes de IA.",
+        "en": "Settings > AI and AI agents.",
+        "zh-CN": "设置 > AI 和 AI 智能体。",
+        "es": "Configuración > IA y Agentes de IA."
+      },
+      "narration": {
+        "pt-BR": "Configure uma chave, teste texto e imagem e instale os agentes prontos da casa.",
+        "en": "Set one key, test text and images, and install the ready-made agents for the brand.",
+        "zh-CN": "配置一把密钥，测试文本和图像，并安装站点的预置智能体。",
+        "es": "Configure una clave, pruebe texto e imágenes e instale los agentes listos de la casa."
+      }
+    },
+    {
+      "kind": "screen",
+      "route": "/settings/ai",
+      "actions": [{ "wait": 800 }],
+      "highlight": "[data-tour=ai-settings]",
+      "narration": {
+        "pt-BR": "No modo Tokens do vendedor, cole uma única chave. Texto e imagem usam a mesma chave e base URL. Sem VENDOR_AI_BASE_URL, configure o seu provedor BYOK. Salve e use Testar para ver cada resultado separadamente.",
+        "en": "In Seller tokens mode, paste one key. Text and image use the same key and base URL. Without VENDOR_AI_BASE_URL, configure your own BYOK provider. Save, then use Test to see each result separately.",
+        "zh-CN": "在卖家 Tokens 模式下，只需粘贴一把密钥。文本和图像共用密钥与基础 URL。未配置 VENDOR_AI_BASE_URL 时，请设置自己的 BYOK 服务商。保存后点击测试，分别查看结果。",
+        "es": "En el modo Tokens del vendedor, pegue una sola clave. Texto e imágenes usan la misma clave y URL base. Sin VENDOR_AI_BASE_URL, configure su proveedor BYOK. Guarde y use Probar para ver cada resultado por separado."
+      }
+    },
+    {
+      "kind": "screen",
+      "route": "/settings/ai/agents",
+      "actions": [{ "wait": 800 }],
+      "highlight": "[data-tour=ai-agent-factory]",
+      "narration": {
+        "pt-BR": "Escolha a casa e crie os agentes prontos. A rota POST /ai/agents/factory é idempotente; executar de novo não duplica os agentes. Eles começam em Aprovar, e os modelos de resposta do Suporte precisam ser revisados e aprovados antes do uso.",
+        "en": "Choose the brand and create the ready-made agents. POST /ai/agents/factory is idempotent, so running it again does not duplicate agents. They start in Approve mode, and Support sample answers must be reviewed and approved before use.",
+        "zh-CN": "选择站点并创建预置智能体。POST /ai/agents/factory 具有幂等性，重复运行不会创建重复项。智能体默认处于批准模式；客服示例答复需先审核并批准才能使用。",
+        "es": "Elija la casa y cree los agentes listos. POST /ai/agents/factory es idempotente: repetirlo no duplica agentes. Empiezan en modo Aprobar y las respuestas de ejemplo de Soporte deben revisarse y aprobarse antes de usarlas."
+      }
+    },
+    {
+      "kind": "code",
+      "_ex": 1,
+      "caption": {
+        "pt-BR": "Exemplo · ativar os agentes da casa",
+        "en": "Example · install the brand agents",
+        "zh-CN": "示例 · 安装站点智能体",
+        "es": "Ejemplo · instalar los agentes de la casa"
+      },
+      "code": {
+        "pt-BR": ["POST /ai/agents/factory", "{", "  \"brandId\": \"<id-da-casa>\"", "}", "Autonomia inicial: aprovar · nenhuma mensagem sai sem aprovação"],
+        "en": ["POST /ai/agents/factory", "{", "  \"brandId\": \"<brand-id>\"", "}", "Initial autonomy: approve · no message goes out without approval"],
+        "zh-CN": ["POST /ai/agents/factory", "{", "  \"brandId\": \"<站点 ID>\"", "}", "初始自主模式：批准 · 未经批准不会发送消息"],
+        "es": ["POST /ai/agents/factory", "{", "  \"brandId\": \"<id-de-casa>\"", "}", "Autonomía inicial: aprobar · ningún mensaje sale sin aprobación"]
+      },
+      "narration": {
+        "pt-BR": "A mesma rota pode ser chamada pelo passo Ativar agentes no onboarding. A chamada cria apenas o que falta para a casa informada.",
+        "en": "The Activate agents onboarding step calls the same route. It creates only what is missing for the selected brand.",
+        "zh-CN": "引导流程中的启用智能体步骤也会调用此接口。它只会为所选站点创建尚缺少的智能体。",
+        "es": "El paso Activar agentes del asistente usa la misma ruta. Solo crea lo que falta para la casa seleccionada."
+      }
+    },
+    {
+      "kind": "screen",
+      "route": "/settings/ai",
+      "actions": [{ "wait": 800 }],
+      "highlight": "[data-tour=ai-token-account]",
+      "narration": {
+        "pt-BR": "Confira o custo estimado por agente e o consumo no painel de IA. Os limites diário e mensal continuam valendo; se a imagem falhar, o teste mostra essa falha separadamente.",
+        "en": "Review estimated cost per agent and usage in the AI panel. Daily and monthly caps still apply; if image generation fails, its test reports that separately.",
+        "zh-CN": "在 AI 面板查看每个智能体的估算费用和用量。每日与每月上限仍然有效；图像测试失败时会单独显示。",
+        "es": "Revise el costo estimado por agente y el consumo en el panel de IA. Siguen vigentes los límites diarios y mensuales; si falla la imagen, la prueba lo indica por separado."
+      }
+    },
+    {
+      "kind": "steps",
+      "bullets": {
+        "pt-BR": [
+          "Cole a chave do vendedor em Configurações > IA; texto e imagem usam uma chave só. Se não houver base do vendedor, configure seu provedor BYOK.",
+          "Salve e teste texto e imagem separadamente. Corrija o endpoint que falhou antes de depender daquela função.",
+          "Em Agentes de IA, escolha a casa e crie os agentes prontos. Confira os tetos e o custo diário estimado; respostas do Suporte só ficam ativas depois de revisão e aprovação."
+        ],
+        "en": [
+          "Paste the seller key in Settings > AI; text and images use one key. If the seller base URL is unavailable, configure your BYOK provider.",
+          "Save and test text and images separately. Fix the endpoint that failed before relying on that capability.",
+          "In AI agents, choose the brand and create the ready-made agents. Review caps and estimated daily cost; Support answers stay inactive until reviewed and approved."
+        ],
+        "zh-CN": [
+          "在设置 > AI 中粘贴卖家密钥；文本和图像共用一把密钥。未配置卖家基础 URL 时，请设置自己的 BYOK 服务商。",
+          "保存后分别测试文本和图像。依赖某项能力前，请先修复失败的接口。",
+          "在 AI 智能体中选择站点并创建预置智能体。查看用量上限和每日估算费用；客服答复需审核批准后才能启用。"
+        ],
+        "es": [
+          "Pegue la clave del vendedor en Configuración > IA; texto e imágenes usan una sola clave. Si no hay URL base del vendedor, configure su proveedor BYOK.",
+          "Guarde y pruebe texto e imagen por separado. Corrija el endpoint que falló antes de depender de esa función.",
+          "En Agentes de IA, elija la casa y cree los agentes listos. Revise los límites y el costo diario estimado; las respuestas de Soporte requieren revisión y aprobación."
+        ]
+      },
+      "narration": {
+        "pt-BR": "Os agentes começam em Aprovar. Revise os limites e as respostas-modelo do Suporte antes de usar.",
+        "en": "Agents start in Approve mode. Review the caps and Support sample answers before use.",
+        "zh-CN": "智能体默认处于批准模式。使用前请检查上限和客服示例答复。",
+        "es": "Los agentes empiezan en modo Aprobar. Revise los límites y las respuestas de ejemplo de Soporte antes de usarlas."
+      }
+    }
+  ]
+}
