@@ -1,0 +1,42 @@
+WEBVTT
+
+1
+00:00:00.450 --> 00:00:01.730
+Player inbox.
+
+2
+00:00:02.010 --> 00:00:09.733
+Show messages and offers on the site with read status and expiration, respecting consent and responsible gaming.
+
+3
+00:00:11.150 --> 00:00:13.305
+The inbox lives on the brand site.
+
+4
+00:00:13.585 --> 00:00:20.817
+Integration uses a signed token; the signing secret must stay on the server, never in the player's browser.
+
+5
+00:00:22.250 --> 00:00:28.501
+When setting up a flow, choose inbox as the channel when the message can remain available on the site.
+
+6
+00:00:28.781 --> 00:00:35.522
+The channel has zero cost; Profit proof can still measure incremental results against a control group.
+
+7
+00:00:36.950 --> 00:00:41.494
+Test the integration with the technical team before activating the flow.
+
+8
+00:00:41.774 --> 00:00:49.070
+Do not include promotional messages for anyone without consent or blocked by responsible gaming rules.
+
+9
+00:00:50.483 --> 00:00:56.499
+The inbox is a zero-cost site channel, but consent and responsible gaming still apply.
+
+10
+00:00:56.779 --> 00:01:00.278
+Measure the result and respect the configured expiration.
+

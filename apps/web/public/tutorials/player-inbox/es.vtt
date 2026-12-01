@@ -1,0 +1,42 @@
+WEBVTT
+
+1
+00:00:00.450 --> 00:00:01.948
+Bandeja del jugador.
+
+2
+00:00:02.228 --> 00:00:11.016
+Muestre mensajes y ofertas en el sitio con estado de lectura y vencimiento, respetando el consentimiento y el juego responsable.
+
+3
+00:00:12.450 --> 00:00:15.144
+La bandeja está en el sitio de la casa.
+
+4
+00:00:15.424 --> 00:00:23.864
+La integración usa un token firmado; el secreto de firma debe permanecer en el servidor, nunca en el navegador del jugador.
+
+5
+00:00:25.283 --> 00:00:31.739
+Al configurar un flujo, elija inbox como canal cuando el mensaje pueda quedar disponible en el sitio.
+
+6
+00:00:32.019 --> 00:00:39.809
+El canal no tiene costo; la Prueba de ganancia aún puede medir el resultado incremental frente a un grupo de control.
+
+7
+00:00:41.250 --> 00:00:45.917
+Pruebe la integración con el equipo técnico antes de activar el flujo.
+
+8
+00:00:46.197 --> 00:00:54.092
+No incluya mensajes promocionales para quien no haya dado su consentimiento o esté bloqueado por las reglas de juego responsable.
+
+9
+00:00:55.517 --> 00:01:02.216
+La bandeja es un canal del sitio sin costo, pero el consentimiento y el juego responsable siguen vigentes.
+
+10
+00:01:02.496 --> 00:01:06.594
+Mida el resultado y respete el vencimiento configurado.
+

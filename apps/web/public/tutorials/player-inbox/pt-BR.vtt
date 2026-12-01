@@ -1,0 +1,42 @@
+WEBVTT
+
+1
+00:00:00.450 --> 00:00:02.969
+Caixa de mensagens do jogador.
+
+2
+00:00:03.249 --> 00:00:11.818
+Exiba mensagens e ofertas no site com estados de leitura e expiração, respeitando consentimento e jogo responsável.
+
+3
+00:00:13.250 --> 00:00:16.466
+A caixa de mensagens fica no site da casa.
+
+4
+00:00:16.746 --> 00:00:24.757
+A integração usa um token assinado; o segredo de assinatura deve ficar no servidor, nunca no navegador do jogador.
+
+5
+00:00:26.183 --> 00:00:33.242
+Ao configurar uma régua, escolha inbox como canal quando a mensagem puder ficar disponível para consulta no site.
+
+6
+00:00:33.522 --> 00:00:40.836
+O canal tem custo zero; a Prova de lucro ainda pode medir o resultado incremental em comparação com o grupo de controle.
+
+7
+00:00:42.250 --> 00:00:46.128
+Teste a integração com a equipe técnica antes de ativar a régua.
+
+8
+00:00:46.408 --> 00:00:52.271
+Não inclua mensagens promocionais para quem não consentiu ou está bloqueado por jogo responsável.
+
+9
+00:00:53.717 --> 00:01:01.391
+A caixa de mensagens é um canal do site com custo zero, mas consentimento e jogo responsável continuam valendo.
+
+10
+00:01:01.671 --> 00:01:05.073
+Meça o resultado e respeite a expiração configurada.
+
