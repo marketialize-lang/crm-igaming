@@ -257,6 +257,10 @@ export class OutboundService {
     if (p.self_excluded) return { reason: "autoexcluido", deferUntil: null };
     if (isMinor(p, now)) return { reason: "menor_de_idade", deferUntil: null };
     if (riskLocked(p, now) && (category === "service" || !input.informational)) return { reason: "trava_de_risco", deferUntil: null };
+    if (category === "marketing" && input.sourceType === "manual" && input.sourceId && Number(p.rg_level) >= 2
+      && await one(tx, sql`select 1 from vip_service_work where id = ${input.sourceId} and player_id = ${p.id} and brand_id = ${p.brand_id}`)) {
+      return { reason: "trava_de_risco", deferUntil: null };
+    }
     // Fase 4 §2.6: risco de dano nivel 2 -> ofertas AUTOMATICAS (regua) pausadas.
     if (input.sourceType === "journey" && Number(p.rg_level) >= 2 && (!input.informational || input.bonusId)) return { reason: "trava_de_risco", deferUntil: null };
     if (input.sourceType === "journey" && p.bonus_hunter && input.bonusId) return { reason: "cacador_bonus", deferUntil: null };
@@ -347,6 +351,10 @@ export class OutboundService {
     if (p.self_excluded) return "autoexcluido";
     if (isMinor(p, now)) return "menor_de_idade";
     if (riskLocked(p, now) && (category === "service" || m.is_offer)) return "trava_de_risco";
+    if (category === "marketing" && m.source_type === "manual" && m.source_id && Number(p.rg_level) >= 2
+      && await one(tx, sql`select 1 from vip_service_work where id = ${m.source_id} and player_id = ${p.id} and brand_id = ${p.brand_id}`)) {
+      return "trava_de_risco";
+    }
     if (m.source_type === "journey" && Number(p.rg_level) >= 2 && (m.is_offer || m.bonus_id)) return "trava_de_risco";
     if (m.source_type === "journey" && p.bonus_hunter && m.bonus_id) return "cacador_bonus";
     if (category !== "service") {

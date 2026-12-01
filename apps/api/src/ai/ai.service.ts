@@ -479,28 +479,47 @@ export class AiService {
         await this.audit.log(tx, user.tenantId, user, "ai.action_rejected", { type: "ai_action", id }, {}, ip);
         return { id, status: "rejeitada" };
       }
+      const payload = JSON.parse(this.crypto.decrypt(a.payload_enc)) as { channel: "whatsapp" | "email" | "sms"; text: string; language: string; sourceType?: string; vipWorkId?: string };
+      const vipQueueOffer = payload.sourceType === "vip_service_queue" && !!payload.vipWorkId;
       const gate = sendGate(settings.autonomy, { approved: how === "approve", autoToday: how === "auto" ? await this.autoToday(tx) : 0, pilotCap: settings.pilotDailyCap });
-      if (gate === "suggest_only") throw new ApiException(409, "autonomy_suggest_only", "nivel 'sugerir': a IA so sugere; envie pelo fluxo normal do CRM");
+      // Ofertas da fila VIP sempre aguardam uma pessoa; a aprovação humana continua válida mesmo no modo "sugerir".
+      if (gate === "suggest_only" && !(vipQueueOffer && how === "approve")) throw new ApiException(409, "autonomy_suggest_only", "nivel 'sugerir': a IA so sugere; envie pelo fluxo normal do CRM");
       if (gate === "needs_approval" || gate === "cap_reached") throw new ApiException(409, "approval_required", "envio precisa de aprovacao humana");
-      const payload = JSON.parse(this.crypto.decrypt(a.payload_enc)) as { channel: "whatsapp" | "email" | "sms"; text: string; language: string };
+      if (vipQueueOffer) {
+        // A fila VIP bloqueia RG nível 2+, além dos bloqueios gerais do queueMulti. Relê e trava o jogador
+        // dentro da transação de aprovação para fechar a janela entre conferência e enfileiramento.
+        const player = await one(tx, sql`select self_excluded, coalesce(rg_level, 0)::int as rg_level, rg_hold_until
+          from players where id = ${a.player_id} and brand_id = ${a.brand_id} for update`);
+        const blockedReason = player?.self_excluded ? "autoexcluido"
+          : Number(player?.rg_level ?? 0) >= 2 || (player?.rg_hold_until && new Date(player.rg_hold_until) > clockNow()) ? "jogo_responsavel" : null;
+        if (blockedReason) {
+          await tx.execute(sql`update ai_actions set status = 'bloqueada', decided_by = ${user.id}, decided_at = now(), result = ${JSON.stringify({ reason: blockedReason })}::jsonb where id = ${id}`);
+          await this.audit.log(tx, user.tenantId, user, "ai.action_blocked", { type: "ai_action", id },
+            { reason: blockedReason, sourceType: "vip_service_queue", vipWorkId: payload.vipWorkId }, ip);
+          return { id, status: "bloqueada", result: { reason: blockedReason } };
+        }
+      }
       // Defesa em profundidade: o filtro roda de novo na hora do envio.
       const viol = rgViolations(payload.text);
       const automatic = how === "auto";
       if (viol.length) {
         await tx.execute(sql`update ai_actions set status = 'bloqueada', automatic = ${automatic}, decided_by = ${user.id}, decided_at = now(), result = ${JSON.stringify({ reason: "jogo_responsavel", violations: viol })}::jsonb where id = ${id}`);
-        await this.audit.log(tx, user.tenantId, user, "ai.action_blocked", { type: "ai_action", id }, { violations: viol }, ip);
+        await this.audit.log(tx, user.tenantId, user, "ai.action_blocked", { type: "ai_action", id }, { violations: viol, ...(vipQueueOffer ? { sourceType: "vip_service_queue", vipWorkId: payload.vipWorkId } : {}) }, ip);
         return { id, status: "bloqueada", result: { violations: viol } };
       }
       const brand = await one(tx, sql`select name, settings from brands where id = ${a.brand_id}`);
       const loc = langOf(payload.language, "pt-BR");
       const r = await this.channels.queueMulti(tx, {
         tenantId: user.tenantId, brandId: a.brand_id, settings: brand!.settings, playerId: a.player_id, channels: [payload.channel], body: { [loc]: payload.text },
-        subject: { [loc]: String(brand!.name ?? "") }, sourceType: "manual", category: "marketing", deferrable: true, informational: false,
+        subject: { [loc]: String(brand!.name ?? "") }, sourceType: "manual", sourceId: payload.vipWorkId ?? null, category: "marketing", deferrable: true, informational: false,
       });
       const sent = r.status !== "suprimida";
       const status = sent ? "executada" : "bloqueada";
       await tx.execute(sql`update ai_actions set status = ${status}, automatic = ${automatic}, decided_by = ${user.id}, decided_at = now(), result = ${JSON.stringify({ messageStatus: r.status, reason: r.reason ?? null, channel: r.channel })}::jsonb where id = ${id}`);
-      await this.audit.log(tx, user.tenantId, user, sent ? "ai.action_executed" : "ai.action_blocked", { type: "ai_action", id }, { automatic, channel: r.channel, status: r.status, reason: r.reason ?? null }, ip);
+      await this.audit.log(tx, user.tenantId, user, sent ? "ai.action_executed" : "ai.action_blocked", { type: "ai_action", id }, {
+        automatic, channel: r.channel, status: r.status, reason: r.reason ?? null,
+        ...(vipQueueOffer ? { sourceType: "vip_service_queue", vipWorkId: payload.vipWorkId } : {}),
+      }, ip);
       return { id, status, result: { messageStatus: r.status, reason: r.reason ?? null } };
     });
   }

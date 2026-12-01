@@ -4,17 +4,23 @@ import { z } from "zod";
 import type { SessionUser } from "@crm/shared";
 import { AuditService } from "../audit/audit.service.js";
 import { allowedBrand, CurrentUser, RequirePermission, type AuthedRequest } from "../auth/permissions.js";
-import { badRequest, forbidden, notFound, parseBody } from "../common/http.js";
+import { ApiException, badRequest, forbidden, notFound, parseBody } from "../common/http.js";
+import { CryptoService } from "../common/crypto.service.js";
 import { arr, DbService, one, rows } from "../db/db.service.js";
 
 const uuid = z.string().uuid();
 const workSchema = z.object({ status: z.enum(["open", "in_progress", "resolved", "dismissed"]).optional(), owner: z.string().trim().max(120).nullable().optional(), resolution: z.string().trim().max(1000).nullable().optional() }).refine((x) => Object.keys(x).length > 0);
 const ticketSchema = z.object({ brandId: uuid, playerId: uuid, title: z.string().trim().min(1).max(240) });
+const offerSchema = z.object({
+  channel: z.enum(["whatsapp", "email", "sms"]),
+  text: z.string().trim().min(1).max(2000),
+  title: z.string().trim().min(1).max(160),
+});
 const slaSchema = z.object({ ouro: z.number().int().min(1).max(720), diamante: z.number().int().min(1).max(720) });
 
 @Injectable()
 export class VipServiceQueueService {
-  constructor(private readonly db: DbService, private readonly audit: AuditService) {}
+  constructor(private readonly db: DbService, private readonly audit: AuditService, private readonly crypto: CryptoService) {}
 
   private checkBrand(user: SessionUser, brandId: string) {
     if (!uuid.safeParse(brandId).success) throw badRequest("casa inválida");
@@ -53,6 +59,7 @@ export class VipServiceQueueService {
           case when p.self_excluded then 'self_excluded' when coalesce(p.rg_level, 0) >= 2 then 'responsible_gaming' when w.kind = 'payment' then 'payment_pending' else 'service_request' end as "accountSituation",
           (coalesce(p.marketing_consent->>'whatsapp','false') = 'true' and p.opted_out_at is null) as "whatsappConsent",
           (coalesce(p.marketing_consent->>'email','false') = 'true') as "emailConsent",
+          (coalesce(p.marketing_consent->>'sms','false') = 'true' and p.opted_out_at is null) as "smsConsent",
           (p.self_excluded or coalesce(p.rg_level,0) >= 2 or coalesce(p.rg_hold_until > now(), false)) as "offerBlockedByResponsibleGaming",
           case when p.self_excluded then 0 when coalesce(p.rg_level,0) >= 2 then 1 when w.kind = 'payment' then 2 else 3 end as priority
         from vip_service_work w join players p on p.id = w.player_id join brands b on b.id = w.brand_id
@@ -91,6 +98,50 @@ export class VipServiceQueueService {
     });
   }
 
+  /** Oferta iniciada na fila VIP vira ação auditada pendente; nunca envia diretamente. */
+  async proposeOffer(user: SessionUser, id: string, body: z.infer<typeof offerSchema>, ip?: string) {
+    if (!uuid.safeParse(id).success) throw badRequest("item inválido");
+    return this.db.withTenant(user.tenantId, async (tx) => {
+      const work = await one(tx, sql`
+        select w.id, w.brand_id, w.player_id, p.language, p.self_excluded, coalesce(p.rg_level, 0)::int as rg_level,
+          p.rg_hold_until, p.opted_out_at, p.marketing_consent, p.phone_enc, p.phone_hash, p.email_enc,
+          (p.value_tier in ('ouro','diamante') or p.early_whale_at is not null) as is_vip
+        from vip_service_work w join players p on p.id = w.player_id
+        where w.id = ${id}`);
+      if (!work) throw notFound("item da fila VIP");
+      this.checkBrand(user, work.brand_id);
+      if (!work.is_vip) throw notFound("jogador VIP desta casa");
+
+      // Elegibilidade muda enquanto um item fica na fila. Recuse já a proposta para os bloqueios conhecidos;
+      // a aprovação volta a passar pelo queueMulti, que revalida consentimento, RG, opt-out e limites no envio.
+      const now = new Date();
+      if (work.self_excluded || Number(work.rg_level) >= 2 || (work.rg_hold_until && new Date(work.rg_hold_until) > now)) {
+        throw new ApiException(409, "vip_offer_blocked", "oferta indisponível por jogo responsável", { reason: "responsible_gaming" });
+      }
+      const consentKey = body.channel === "whatsapp" ? "whatsapp" : body.channel;
+      const consent = (work.marketing_consent as Record<string, unknown> | null)?.[consentKey] === true;
+      const hasAddress = body.channel === "whatsapp" || body.channel === "sms" ? !!work.phone_enc && !!work.phone_hash : !!work.email_enc;
+      const optedOut = body.channel === "whatsapp"
+        ? !!work.opted_out_at || !!(await one(tx, sql`select 1 from contact_opt_outs where phone_hash = ${work.phone_hash} and opted_out`))
+        : !!(await one(tx, sql`select 1 from channel_opt_outs where player_id = ${work.player_id} and channel = ${body.channel}`));
+      if (!consent || !hasAddress || optedOut) {
+        throw new ApiException(409, "vip_offer_blocked", "canal sem consentimento ou endereço disponível", { reason: "consent" });
+      }
+
+      const payload = {
+        channel: body.channel, text: body.text, language: work.language ?? user.locale ?? "pt-BR",
+        sourceType: "vip_service_queue", vipWorkId: id,
+      };
+      const action = await one(tx, sql`
+        insert into ai_actions (tenant_id, brand_id, player_id, kind, status, title, payload_enc, created_by)
+        values (${user.tenantId}, ${work.brand_id}, ${work.player_id}, 'send_message', 'sugerida', ${body.title}, ${this.crypto.encrypt(JSON.stringify(payload))}, ${user.id})
+        returning id`);
+      await this.audit.log(tx, user.tenantId, user, "ai.action_proposed", { type: "ai_action", id: action!.id },
+        { channel: body.channel, sourceType: "vip_service_queue", vipWorkId: id }, ip);
+      return { id: action!.id, status: "sugerida" as const };
+    });
+  }
+
   async settings(user: SessionUser, brandId: string) {
     this.checkBrand(user, brandId);
     return this.db.withTenant(user.tenantId, async (tx) => {
@@ -119,6 +170,8 @@ export class VipServiceQueueController {
   create(@Req() req: AuthedRequest, @Body() body: unknown) { return this.service.create(req.user, parseBody(ticketSchema, body), req.ip); }
   @Patch(":id") @RequirePermission("players.write") @HttpCode(200)
   update(@Req() req: AuthedRequest, @Param("id") id: string, @Body() body: unknown) { return this.service.update(req.user, id, parseBody(workSchema, body), req.ip); }
+  @Post(":id/offer") @RequirePermission("players.write") @HttpCode(201)
+  offer(@Req() req: AuthedRequest, @Param("id") id: string, @Body() body: unknown) { return this.service.proposeOffer(req.user, id, parseBody(offerSchema, body), req.ip); }
   @Get(":brandId/settings") @RequirePermission("queue.read")
   settings(@CurrentUser() user: SessionUser, @Param("brandId") brandId: string) { return this.service.settings(user, brandId); }
   @Patch(":brandId/settings") @RequirePermission("settings.manage") @HttpCode(200)

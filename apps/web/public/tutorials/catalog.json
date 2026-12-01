@@ -1542,10 +1542,10 @@
         "es": "Cola de atención VIP"
       },
       "summary": {
-        "pt-BR": "Atenda jogadores VIP no prazo, com prioridade pela situação da conta e tempo de espera.",
-        "en": "Serve VIP players on time, prioritized by account situation and waiting time.",
-        "zh-CN": "按账户状况和等待时间排序，按时服务 VIP 玩家。",
-        "es": "Atienda a los jugadores VIP a tiempo, con prioridad por la situación de la cuenta y el tiempo de espera."
+        "pt-BR": "Organize atendimentos VIP e encaminhe ofertas em rascunho para aprovação humana auditada, com novas verificações de consentimento, jogo responsável e limites ao aprovar e antes do envio.",
+        "en": "Organize VIP service and submit offer drafts for audited human approval, with fresh consent, responsible gaming, and limits checks at approval and before sending.",
+        "zh-CN": "管理 VIP 客服，并将优惠草稿提交人工审批并记录审计；审批时及发送前重新检查同意状态、负责任博彩和限额。",
+        "es": "Organice la atención VIP y envíe borradores de ofertas a aprobación humana auditada, con nuevas comprobaciones de consentimiento, juego responsable y límites al aprobar y antes del envío."
       },
       "video": {
         "pt-BR": "/tutorials/vip-service-queue/pt-BR.mp4",

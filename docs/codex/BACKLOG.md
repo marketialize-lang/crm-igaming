@@ -15,8 +15,8 @@ Formato: `- [ ] (gravidade) o que é · onde · por que importa · origem`
 
 - [ ] (baixa) Implementar torneios com regras próprias de inscrição, classificação, prêmio e prevenção de abuso · `apps/api` + `apps/web` · a T34 entrega missões individuais gratuitas; torneios exigem ranking e mecânica de competição fora desse escopo · T34
 
-- [ ] (média) Ligar qualquer ação futura de oferta iniciada pela fila VIP ao fluxo auditado de aprovação, com nova conferência de consentimento, jogo responsável e limites imediatamente antes do envio · `apps/api/src/money-queue/vip-service-queue.service.ts` · esta entrega mantém ofertas indisponíveis na fila para impedir envio sem esses controles · T30
-- [ ] (baixa) Registrar `vip-service-queue` no catálogo e gerar os arquivos visuais do tutorial · `apps/web/public/tutorials/catalog.json` e `apps/web/public/tutorials/vip-service-queue/**` · os diretórios de saída são reservados para Claude; o roteiro fonte foi entregue em `scripts/tutorials/scripts/vip-service-queue.json` · T30
+- [x] (média) Ligar qualquer ação de oferta iniciada pela fila VIP ao fluxo auditado de aprovação, com nova conferência de consentimento, jogo responsável e limites imediatamente antes do envio · `apps/api/src/money-queue/vip-service-queue.service.ts`, despachantes de canal e fila VIP · proposta exige aprovação humana e os controles são revalidados na aprovação e no envio · T41
+- [ ] (baixa) Gerar os arquivos visuais do tutorial da fila VIP · `apps/web/public/tutorials/vip-service-queue/**` · pasta reservada para Claude; catálogo e roteiro fonte foram entregues em `apps/web/public/tutorials/catalog.json` e `scripts/tutorials/scripts/vip-service-queue.json` · T41
 
 - [ ] (baixa) Integrar imagens da biblioteca ao cabeçalho de mídia dos modelos WhatsApp/BM · `apps/api/src/automation/bm-campaigns.service.ts` · a T31 cobre e-mail e pop-up; integração BM exige o fluxo próprio de upload/aprovação do provedor e não foi incluída · T17/T31
 

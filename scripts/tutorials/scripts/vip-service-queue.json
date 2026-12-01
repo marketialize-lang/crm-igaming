@@ -5,10 +5,10 @@
     {
       "kind": "why",
       "text": {
-        "pt-BR": "Acompanhe atendimentos e pagamentos pendentes VIP por casa, com responsável e prazo.",
-        "en": "Track VIP service requests and pending payments by brand, with an owner and deadline.",
-        "zh-CN": "按站点跟进 VIP 客服请求和待处理支付，并记录负责人和截止时间。",
-        "es": "Dé seguimiento a solicitudes de atención y pagos VIP pendientes por casa, con responsable y plazo."
+        "pt-BR": "Acompanhe atendimentos e pagamentos pendentes VIP e encaminhe ofertas como rascunhos para aprovação humana auditada.",
+        "en": "Track VIP service requests and pending payments, and submit offer drafts for audited human approval.",
+        "zh-CN": "跟进 VIP 客服请求和待处理支付，并将优惠草稿提交人工审核，留下审计记录。",
+        "es": "Dé seguimiento a solicitudes de atención y pagos VIP, y envíe borradores de ofertas a aprobación humana auditada."
       },
       "where": {
         "pt-BR": "Dinheiro > Fila VIP.",
@@ -17,10 +17,10 @@
         "es": "Dinero > Cola VIP."
       },
       "narration": {
-        "pt-BR": "A fila do gerente VIP reúne solicitações de atendimento e pagamentos pendentes por casa.",
-        "en": "The VIP manager queue groups service requests and pending payments by brand.",
-        "zh-CN": "VIP 经理队列按站点汇总客服请求和待处理支付。",
-        "es": "La cola del gerente VIP reúne solicitudes de atención y pagos pendientes por casa."
+        "pt-BR": "A fila do gerente VIP reúne solicitações de atendimento e pagamentos pendentes por casa. Quando apropriado, uma oferta pode ser preparada como rascunho e enviada para aprovação humana, sem disparo direto.",
+        "en": "The VIP manager queue groups service requests and pending payments by brand. When appropriate, an offer can be prepared as a draft and submitted for human approval, without sending it directly.",
+        "zh-CN": "VIP 经理队列按站点汇总客服请求和待处理支付。适当时可将优惠保存为草稿并提交人工审批，不会直接发送。",
+        "es": "La cola del gerente VIP reúne solicitudes de atención y pagos pendientes por casa. Cuando corresponda, se puede preparar una oferta como borrador y enviarla a aprobación humana, sin enviarla directamente."
       }
     },
     {
@@ -70,26 +70,26 @@
       "bullets": {
         "pt-BR": [
           "Autoexclusão e restrições de jogo responsável pedem atendimento humano, sem oferta.",
-          "Esta fila não envia ofertas. Qualquer oferta deve passar por consentimento, jogo responsável, limites e aprovação humana."
+          "Uma oferta criada na fila fica como rascunho para aprovação humana auditada. Consentimento e jogo responsável são conferidos ao criar a proposta; na aprovação, o servidor verifica consentimento, jogo responsável e limites novamente, e repete as verificações antes do envio."
         ],
         "en": [
           "Self-exclusion and responsible gaming restrictions require human support, without offers.",
-          "This queue does not send offers. Any offer must pass consent, responsible gaming, limits, and human approval."
+          "An offer created from the queue remains a draft for audited human approval. Consent and responsible gaming are checked when creating the proposal; at approval, the server checks consent, responsible gaming, and limits again, then repeats the checks before sending."
         ],
         "zh-CN": [
           "自我排除和负责任博彩限制需要人工客服，不提供优惠。",
-          "此队列不会发送优惠。任何优惠都必须通过同意、负责任博彩、限额和人工审批。"
+          "从队列创建的优惠会保留为草稿，供人工审批并记录审计。创建提案时会检查同意状态和负责任博彩；审批时服务器会再次检查同意状态、负责任博彩和限额，并在发送前重复检查。"
         ],
         "es": [
           "La autoexclusión y las restricciones de juego responsable requieren atención humana, sin ofertas.",
-          "Esta cola no envía ofertas. Cualquier oferta debe pasar por consentimiento, juego responsable, límites y aprobación humana."
+          "Una oferta creada desde la cola queda como borrador para aprobación humana auditada. Al crear la propuesta se comprueban el consentimiento y el juego responsable; al aprobarla, el servidor vuelve a comprobar el consentimiento, el juego responsable y los límites, y repite las comprobaciones antes del envío."
         ]
       },
       "narration": {
-        "pt-BR": "A fila organiza o trabalho e os prazos. Ela não decide nem envia ofertas aos jogadores.",
-        "en": "The queue organizes work and deadlines. It does not decide on or send player offers.",
-        "zh-CN": "队列用于整理工作和时限，不会决定或发送玩家优惠。",
-        "es": "La cola organiza el trabajo y los plazos. No decide ni envía ofertas a los jugadores."
+        "pt-BR": "A fila organiza o trabalho e os prazos. Após a aprovação humana auditada, consentimento, jogo responsável e limites são conferidos novamente antes do envio da oferta.",
+        "en": "The queue organizes work and deadlines. After audited human approval, consent, responsible gaming, and limits are checked again before the offer is sent.",
+        "zh-CN": "队列用于整理工作和时限。人工审批并记录审计后，发送优惠前会再次检查同意状态、负责任博彩和限额。",
+        "es": "La cola organiza el trabajo y los plazos. Tras la aprobación humana auditada, se vuelven a comprobar el consentimiento, el juego responsable y los límites antes de enviar la oferta."
       }
     }
   ]
