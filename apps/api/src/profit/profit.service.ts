@@ -349,7 +349,7 @@ export class ProfitService {
     if (pct < 0 || pct > 100) throw badRequest("pct deve estar entre 0 e 100");
     const country = q.country ? q.country.toUpperCase() : undefined;
     if (country && !/^[A-Z]{2}$/.test(country)) throw badRequest("country invalido");
-    return this.db.withTenant(user.tenantId, async (tx) => {
+    const result = await this.db.withTenant(user.tenantId, async (tx) => {
       const { ids, brands } = await brandScope(tx, user, q.brandId);
       const { base, cfg } = await this.baseInfo(tx, user.tenantId);
       const cpct = this.creatorPct(cfg);
@@ -479,27 +479,30 @@ export class ProfitService {
         byBrand: reduceBy((g) => g.brandId, (g) => ({ brandId: g.brandId, brandName: brandName.get(g.brandId) ?? "" })),
         daily: daily.map((r) => ({ date: r.d, ggr: d2(r.ggr), netProfit: d2(r.net) })),
       };
-      if (includeComparison) {
-        const span = daysBetween(from, to) + 1;
-        const previousTo = addDaysStr(from, -1), previousFrom = addDaysStr(previousTo, -(span - 1));
-        const previous = await this.summary(user, { brandId: q.brandId, country, from: previousFrom, to: previousTo, scenario, pct }, false);
-        result.comparison = { from: previousFrom, to: previousTo, totals: previous.totals };
-        const costKeys = ["bonus", "tax", "payment", "royalty", "commissions", "chargebacks", "messaging", "ai", "payroll"] as const;
-        const amountFor = (totals: typeof result.totals, key: typeof costKeys[number]) => Math.abs(Number(key === "bonus" ? totals.bonusCost : key === "tax" ? totals.tax : key === "payment" ? totals.paymentFees : key === "royalty" ? totals.royaltyCost : key === "commissions" ? totals.commissions : key === "chargebacks" ? totals.chargebacks : key === "messaging" ? totals.messagingCost : key === "ai" ? totals.aiCost : totals.payrollCost));
-        result.costAlerts = costKeys.flatMap((key) => {
-          const currentRatio = amountFor(result.totals, key) / Math.max(Math.abs(Number(result.totals.ggr)), 0.01);
-          const previousRatio = amountFor(previous.totals, key) / Math.max(Math.abs(Number(previous.totals.ggr)), 0.01);
-          const increase = previousRatio > 0 ? ((currentRatio - previousRatio) / previousRatio) * 100 : currentRatio > 0 ? 100 : 0;
-          return increase >= 20 ? [{ key, currentRatio: currentRatio.toFixed(4), previousRatio: previousRatio.toFixed(4), increasePct: increase.toFixed(1) }] : [];
-        });
-        if (!q.brandId && !country && from.slice(0, 7) === to.slice(0, 7)) {
-          const target = await one(tx, sql`select sum(case when c.kind='revenue' then b.amount_base else -b.amount_base end)::text as net
-            from fin_budgets b join fin_categories c on c.id=b.category_id where b.period=${from.slice(0, 7)}`);
-          result.targetNetProfit = target?.net ?? null;
-        }
-      }
       return result;
     });
+    if (includeComparison) {
+      const span = daysBetween(from, to) + 1;
+      const previousTo = addDaysStr(from, -1), previousFrom = addDaysStr(previousTo, -(span - 1));
+      const previous = await this.summary(user, { brandId: q.brandId, country, from: previousFrom, to: previousTo, scenario, pct }, false);
+      result.comparison = { from: previousFrom, to: previousTo, totals: previous.totals };
+      const costKeys = ["bonus", "tax", "payment", "royalty", "commissions", "chargebacks", "messaging", "ai", "payroll"] as const;
+      const amountFor = (totals: typeof result.totals, key: typeof costKeys[number]) => Math.abs(Number(key === "bonus" ? totals.bonusCost : key === "tax" ? totals.tax : key === "payment" ? totals.paymentFees : key === "royalty" ? totals.royaltyCost : key === "commissions" ? totals.commissions : key === "chargebacks" ? totals.chargebacks : key === "messaging" ? totals.messagingCost : key === "ai" ? totals.aiCost : totals.payrollCost));
+      result.costAlerts = costKeys.flatMap((key) => {
+        const currentRatio = amountFor(result.totals, key) / Math.max(Math.abs(Number(result.totals.ggr)), 0.01);
+        const previousRatio = amountFor(previous.totals, key) / Math.max(Math.abs(Number(previous.totals.ggr)), 0.01);
+        const increase = previousRatio > 0 ? ((currentRatio - previousRatio) / previousRatio) * 100 : currentRatio > 0 ? 100 : 0;
+        return increase >= 20 ? [{ key, currentRatio: currentRatio.toFixed(4), previousRatio: previousRatio.toFixed(4), increasePct: increase.toFixed(1) }] : [];
+      });
+      if (!q.brandId && !country && from.slice(0, 7) === to.slice(0, 7)) {
+        result.targetNetProfit = await this.db.withTenant(user.tenantId, async (tx) => {
+          const target = await one(tx, sql`select sum(case when c.kind='revenue' then b.amount_base else -b.amount_base end)::text as net
+            from fin_budgets b join fin_categories c on c.id=b.category_id where b.period=${from.slice(0, 7)}`);
+          return target?.net ?? null;
+        });
+      }
+    }
+    return result;
   }
 
   /** Evidência de cada degrau: consulta agregada e linhas de origem, sempre sob RLS/escopo de casas do usuário. */
