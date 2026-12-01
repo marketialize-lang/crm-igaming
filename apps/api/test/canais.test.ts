@@ -685,10 +685,10 @@ describe("V11: regressoes de seguranca dos canais", () => {
     }) });
     assert.equal(mission.status, 201, JSON.stringify(mission.body));
     const p = await mk();
+    const before = await site("/missions", { headers: hdr(tokenFor(p.external_id)) });
+    assert.equal(before.status, 200);
+    assert.equal((await before.json() as any[]).find((x) => x.id === mission.body.id).status, "started");
     const signed = signPlayerToken(brand.secret, brand.publicKey, p.external_id, Math.floor(Date.now() / 1000) + 3600, 0, ["secure_account"]);
-    const listed = await site("/missions", { headers: hdr(signed) });
-    assert.equal(listed.status, 200);
-    assert.equal((await listed.json() as any[]).find((x) => x.id === mission.body.id).task, "secure_account");
     const path = `/missions/${mission.body.id}/complete`;
     const first = await site(path, { method: "POST", headers: hdr(signed), body: JSON.stringify({}) });
     const repeat = await site(path, { method: "POST", headers: hdr(signed), body: JSON.stringify({}) });
@@ -700,6 +700,7 @@ describe("V11: regressoes de seguranca dos canais", () => {
 
     const excluded = await mk();
     await q(`update players set self_excluded=true,rg_level=3 where id=$1`, [excluded.id]);
+    await site("/missions", { headers: hdr(tokenFor(excluded.external_id)) });
     const excludedToken = signPlayerToken(brand.secret, brand.publicKey, excluded.external_id, Math.floor(Date.now() / 1000) + 3600, 0, ["secure_account"]);
     const denied = await site(path, { method: "POST", headers: hdr(excludedToken), body: JSON.stringify({}) });
     assert.deepEqual(await denied.json(), { status: "blocked", reason: "autoexcluido", granted: false });
