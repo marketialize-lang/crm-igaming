@@ -171,12 +171,13 @@ describe("BM de disparo", () => {
 
     await events.handle(ev("bm.template_submitted", { bmId, templateId: tplId, ok: true, metaTemplateId: "9001", status: "PENDING" }));
     let list = (await api(ctx.url, owner, `/wa/bms/${bmId}/templates`)).body;
-    assert.deepEqual([list[0].status, list[0].metaTemplateId], ["pending", "9001"]);
+    const originalTemplate = () => list.find((x: any) => x.id === tplId)!;
+    assert.deepEqual([originalTemplate().status, originalTemplate().metaTemplateId], ["pending", "9001"]);
 
     // webhook: recusado com motivo -> pode recriar
     await events.handle(ev("bm.template_status", { wabaId: "1234567890", name: "novidade_casa", language: "pt_BR", metaTemplateId: "9001", status: "REJECTED", reason: "INVALID_FORMAT" }));
     list = (await api(ctx.url, owner, `/wa/bms/${bmId}/templates`)).body;
-    assert.deepEqual([list[0].status, list[0].reason], ["rejected", "INVALID_FORMAT"]);
+    assert.deepEqual([originalTemplate().status, originalTemplate().reason], ["rejected", "INVALID_FORMAT"]);
     const dash = (await api(ctx.url, owner, `/wa/bms/${bmId}/dashboard`)).body;
     assert.ok(dash.alerts.some((a: any) => a.code === "template_rejected" && /INVALID_FORMAT/.test(a.message)));
     assert.equal(dash.templates.rejected, 1);
@@ -184,7 +185,7 @@ describe("BM de disparo", () => {
 
     // recusado na hora pela Graph API (erro no envio)
     await events.handle(ev("bm.template_submitted", { bmId, templateId: tplId, ok: false, error: "O corpo termina com variavel", errorCode: "100" }));
-    assert.equal((await api(ctx.url, owner, `/wa/bms/${bmId}/templates`)).body[0].reason, "O corpo termina com variavel");
+    assert.equal((await api(ctx.url, owner, `/wa/bms/${bmId}/templates`)).body.find((x: any) => x.id === tplId).reason, "O corpo termina com variavel");
     assert.equal((await t()).status, 201);
     await events.handle(ev("bm.template_submitted", { bmId, templateId: tplId, ok: true, metaTemplateId: "9002", status: "PENDING" }));
 
