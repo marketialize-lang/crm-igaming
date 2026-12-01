@@ -15,8 +15,8 @@ test("extrato público limita dados, expiração, revogação, auditoria e acess
   const m = await login(ctx.url, manager.email, manager.password);
   const brandA = ctx.a.brands[2]!;
   const brandB = ctx.b.brands[0]!;
-  const d = new Date();
-  const period = new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth() - 1, 1)).toISOString().slice(0, 7);
+  // Este teste precisa de um período encerrado em qualquer fuso e horário de execução.
+  const period = "2020-01";
   const post = (cookie: string, path: string, payload: unknown) => api(ctx.url, cookie, path, {
     method: "POST", body: JSON.stringify(payload),
   });
