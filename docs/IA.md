@@ -42,7 +42,17 @@ O instalador pode disponibilizar **Tokens do vendedor** configurando `VENDOR_AI_
 
 ## Agentes por casa e atendimento
 
-Em Configurações > IA > Agentes de IA, quem tem permissão de configurações pode criar vários agentes, escolher as casas, os idiomas, a função, o modelo e os tetos de tokens. Cada alteração gera uma versão consultável e um registro de auditoria.
+Em Configurações > IA > Agentes de IA, quem tem permissão de configurações pode instalar nove agentes prontos por casa ou criar agentes próprios, escolher idiomas, função, modelo e tetos de tokens. Cada alteração gera uma versão consultável e um registro de auditoria. Os nove agentes são Suporte, Copiloto, Analista do dono, Analista de influenciadores, Configuração, Campanhas, Imagens, Operação e Gamificação. Todos começam com aprovação humana.
+
+### Manuais, regras da casa e Saúde dos agentes
+
+Cada agente tem manual com objetivo, permissões, proibições, encaminhamento humano e formato de saída, além de seis exemplos localizados em pt-BR, en, zh-CN e es. O agente de Gamificação prepara somente rascunhos: lê as missões pela API de leitura do serviço, não altera missões e calcula custo máximo (`pessoas elegíveis × custo unitário`) contra o orçamento informado. Depósitos, apostas, perdas, perseguição de perdas, autoexclusão e risco de dano não podem ser critérios ou recompensas. O plano requer revisão humana.
+
+Em **Regras da casa**, informe tom, marca, horário de atendimento e políticas confirmadas de saque e bônus. Não coloque credenciais nem dados de jogadores nesses campos. As regras ficam isoladas por casa e são incluídas na configuração dos agentes.
+
+Ao instalar os agentes, a base recebe respostas-modelo ampliadas do Suporte e trechos dos guias oficiais de instalação, contrato de eventos, canais e tutorial de agentes, nos quatro idiomas. Todo conteúdo novo entra **para revisar** e só é usado pelo Suporte depois de aprovação explícita. Revise os artigos importados antes de aprová-los.
+
+**Saúde dos agentes** executa casos locais com provedor simulado: verifica seis respostas esperadas por agente e seis saídas proibidas (ganho prometido, pedido de senha/cartão, incentivo para recuperar perdas, urgência promocional e número não fornecido). Não envia chamadas ao provedor nem consome tokens. A tela apresenta aprovação e horário da última verificação por agente.
 
 Na caixa de entrada do WhatsApp, o copiloto apresenta resumo, assunto e resposta sugerida. O suporte seleciona um artigo aprovado da base de conhecimento da casa e exibe a resposta e a fonte. Quando a pergunta requer investigação ou não há conteúdo aprovado, a conversa volta à fila humana. Em **Aprovação humana**, o atendente transfere o rascunho para o campo de resposta, revisa e envia pelo fluxo normal do canal. **Somente sugerir** exibe o rascunho sem preencher a caixa de resposta.
 

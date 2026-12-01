@@ -1,107 +1,107 @@
 {
-  "id": "payment-reconciliation",
-  "scenes": [
+ "id": "payment-reconciliation",
+ "scenes": [
+  {
+   "kind": "title"
+  },
+  {
+   "kind": "why",
+   "text": {
+    "pt-BR": "Compare os pagamentos registrados no CRM com o extrato do provedor para encontrar diferenças e acompanhar a resolução.",
+    "en": "Compare payments recorded in the CRM with the provider statement to find differences and track their resolution.",
+    "zh-CN": "将 CRM 中记录的付款与服务商对账单进行比较，发现差异并跟踪处理。",
+    "es": "Compare los pagos registrados en el CRM con el extracto del proveedor para encontrar diferencias y seguir su resolución."
+   },
+   "where": {
+    "pt-BR": "Financeiro > Conciliação.",
+    "en": "Finance > Reconciliation.",
+    "zh-CN": "财务 > 对账。",
+    "es": "Finanzas > Conciliación."
+   },
+   "narration": {
+    "pt-BR": "Compare os pagamentos registrados no CRM com o extrato do provedor para encontrar diferenças e acompanhar a resolução.",
+    "en": "Compare payments recorded in the CRM with the provider statement to find differences and track their resolution.",
+    "zh-CN": "将 CRM 中记录的付款与服务商对账单进行比较，发现差异并跟踪处理。",
+    "es": "Compare los pagos registrados en el CRM con el extracto del proveedor para encontrar diferencias y seguir su resolución."
+   }
+  },
+  {
+   "kind": "screen",
+   "route": "/finance/recon",
+   "actions": [
     {
-      "kind": "title"
-    },
-    {
-      "kind": "why",
-      "text": {
-        "pt-BR": "Compare os pagamentos registrados no CRM com o extrato do provedor para encontrar diferenças e acompanhar a resolução.",
-        "en": "Compare payments recorded in the CRM with the provider statement to find differences and track their resolution.",
-        "zh-CN": "将 CRM 中记录的付款与服务商对账单进行比较，发现差异并跟踪处理。",
-        "es": "Compare los pagos registrados en el CRM con el extracto del proveedor para encontrar diferencias y seguir su resolución."
-      },
-      "where": {
-        "pt-BR": "Financeiro > Conciliação.",
-        "en": "Finance > Reconciliation.",
-        "zh-CN": "财务 > 对账。",
-        "es": "Finanzas > Conciliación."
-      },
-      "narration": {
-        "pt-BR": "Compare os pagamentos registrados no CRM com o extrato do provedor para encontrar diferenças e acompanhar a resolução.",
-        "en": "Compare payments recorded in the CRM with the provider statement to find differences and track their resolution.",
-        "zh-CN": "将 CRM 中记录的付款与服务商对账单进行比较，发现差异并跟踪处理。",
-        "es": "Compare los pagos registrados en el CRM con el extracto del proveedor para encontrar diferencias y seguir su resolución."
-      }
-    },
-    {
-      "kind": "screen",
-      "route": "/finance/recon",
-      "actions": [
-        {
-          "wait": 800
-        }
-      ],
-      "highlight": "[data-tour=provider-reconciliation]",
-      "narration": {
-        "pt-BR": "Escolha uma conta vinculada à casa. Salve o provedor, o método usado em Custos e os nomes das colunas do CSV. Defina também a tolerância de data para a busca por valor.",
-        "en": "Choose an account linked to the brand. Save the provider, the method used in Costs, and the CSV column names. Set the date tolerance for matching by amount.",
-        "zh-CN": "选择已关联品牌的账户。保存服务商、成本中使用的支付方式和 CSV 列名，并设置按金额匹配时的日期容差。",
-        "es": "Elija una cuenta vinculada a la casa. Guarde el proveedor, el método usado en Costos y los nombres de las columnas CSV. Defina la tolerancia de fecha para buscar por importe."
-      }
-    },
-    {
-      "kind": "steps",
-      "bullets": {
-        "pt-BR": [
-          "Mapeie ID, data, valor, moeda, taxa e status do cabeçalho do arquivo.",
-          "Importe o CSV; ele é processado no servidor da instalação e o original não fica armazenado.",
-          "Confira divergências por tipo e marque cada uma como resolvida com uma nota."
-        ],
-        "en": [
-          "Map the file headers for ID, date, amount, currency, fee, and status.",
-          "Import the CSV; it is processed on the installation server and the original is not stored.",
-          "Review discrepancies by type and mark each one resolved with a note."
-        ],
-        "zh-CN": [
-          "映射文件中的交易 ID、日期、金额、币种、手续费和状态列。",
-          "导入 CSV；文件由安装服务器处理，不会保存原始文件。",
-          "按类型查看差异，并填写说明后逐项标记为已解决。"
-        ],
-        "es": [
-          "Mapee los encabezados de ID, fecha, importe, moneda, comisión y estado.",
-          "Importe el CSV; se procesa en el servidor de la instalación y el original no se almacena.",
-          "Revise las divergencias por tipo y marque cada una como resuelta con una nota."
-        ]
-      },
-      "narration": {
-        "pt-BR": "Mapeie as seis colunas, importe o arquivo e revise os resultados. O pareamento prioriza o ID externo e depois tenta valor e data dentro da tolerância. Cada resolução é registrada na auditoria.",
-        "en": "Map the six columns, import the file, and review the results. Matching prioritizes the external ID, then tries amount and date within the tolerance. Each resolution is recorded in the audit log.",
-        "zh-CN": "映射六列并导入文件，然后查看结果。系统优先按外部 ID 匹配，再在容差范围内按金额和日期匹配。每次解决都会记录在审计日志中。",
-        "es": "Mapee las seis columnas, importe el archivo y revise los resultados. Primero se usa el ID externo y después se busca por importe y fecha dentro de la tolerancia. Cada resolución queda en la auditoría."
-      }
-    },
-    {
-      "kind": "code",
-      "caption": {
-        "pt-BR": "Conferências realizadas",
-        "en": "Checks performed",
-        "zh-CN": "对账检查",
-        "es": "Comprobaciones realizadas"
-      },
-      "code": {
-        "pt-BR": [
-          "ID externo → transação do CRM",
-          "Sem par, duplicada, valor, taxa, câmbio e repasse pendente",
-          "CSV em memória → sem armazenamento do arquivo"
-        ],
-        "en": [
-          "External ID → CRM transaction",
-          "Missing match, duplicate, amount, fee, currency, and pending payout",
-          "CSV in memory → no file storage"
-        ],
-        "zh-CN": [
-          "外部 ID → CRM 交易",
-          "无匹配、重复、金额、手续费、币种及待结算",
-          "CSV 在内存中处理 → 不保存文件"
-        ],
-        "es": [
-          "ID externo → transacción del CRM",
-          "Sin coincidencia, duplicado, importe, comisión, moneda y liquidación pendiente",
-          "CSV en memoria → sin almacenar el archivo"
-        ]
-      }
+     "wait": 800
     }
-  ]
+   ],
+   "highlight": "[data-tour=provider-reconciliation]",
+   "narration": {
+    "pt-BR": "Escolha uma conta vinculada à casa. Salve o provedor, o método usado em Custos e os nomes das colunas do CSV. Defina também a tolerância de data para a busca por valor.",
+    "en": "Choose an account linked to the brand. Save the provider, the method used in Costs, and the CSV column names. Set the date tolerance for matching by amount.",
+    "zh-CN": "选择已关联品牌的账户。保存服务商、成本中使用的支付方式和 CSV 列名，并设置按金额匹配时的日期容差。",
+    "es": "Elija una cuenta vinculada a la casa. Guarde el proveedor, el método usado en Costos y los nombres de las columnas CSV. Defina la tolerancia de fecha para buscar por importe."
+   }
+  },
+  {
+   "kind": "steps",
+   "bullets": {
+    "pt-BR": [
+     "Mapeie ID, data, valor, moeda, taxa e status do cabeçalho do arquivo.",
+     "Importe o CSV; ele é processado no servidor da instalação e o original não fica armazenado.",
+     "Confira divergências por tipo e marque cada uma como resolvida com uma nota."
+    ],
+    "en": [
+     "Map the file headers for ID, date, amount, currency, fee, and status.",
+     "Import the CSV; it is processed on the installation server and the original is not stored.",
+     "Review discrepancies by type and mark each one resolved with a note."
+    ],
+    "zh-CN": [
+     "映射文件中的交易 ID、日期、金额、币种、手续费和状态列。",
+     "导入 CSV；文件由安装服务器处理，不会保存原始文件。",
+     "按类型查看差异，并填写说明后逐项标记为已解决。"
+    ],
+    "es": [
+     "Mapee los encabezados de ID, fecha, importe, moneda, comisión y estado.",
+     "Importe el CSV; se procesa en el servidor de la instalación y el original no se almacena.",
+     "Revise las divergencias por tipo y marque cada una como resuelta con una nota."
+    ]
+   },
+   "narration": {
+    "pt-BR": "Mapeie as seis colunas, importe o arquivo e revise os resultados. O pareamento prioriza o ID externo e depois tenta valor e data dentro da tolerância. Cada resolução é registrada na auditoria.",
+    "en": "Map the six columns, import the file, and review the results. Matching prioritizes the external ID, then tries amount and date within the tolerance. Each resolution is recorded in the audit log.",
+    "zh-CN": "映射六列并导入文件，然后查看结果。系统优先按外部 ID 匹配，再在容差范围内按金额和日期匹配。每次解决都会记录在审计日志中。",
+    "es": "Mapee las seis columnas, importe el archivo y revise los resultados. Primero se usa el ID externo y después se busca por importe y fecha dentro de la tolerancia. Cada resolución queda en la auditoría."
+   }
+  },
+  {
+   "kind": "steps",
+   "bullets": {
+    "pt-BR": [
+     "ID externo → transação do CRM",
+     "Sem par, duplicada, valor, taxa, câmbio e repasse pendente",
+     "CSV em memória → sem armazenamento do arquivo"
+    ],
+    "en": [
+     "External ID → CRM transaction",
+     "Missing match, duplicate, amount, fee, currency, and pending payout",
+     "CSV in memory → no file storage"
+    ],
+    "zh-CN": [
+     "外部 ID → CRM 交易",
+     "无匹配、重复、金额、手续费、币种及待结算",
+     "CSV 在内存中处理 → 不保存文件"
+    ],
+    "es": [
+     "ID externo → transacción del CRM",
+     "Sin coincidencia, duplicado, importe, comisión, moneda y liquidación pendiente",
+     "CSV en memoria → sin almacenar el archivo"
+    ]
+   },
+   "narration": {
+    "pt-BR": "Conferências realizadas: ID externo → transação do CRM. Sem par, duplicada, valor, taxa, câmbio e repasse pendente. CSV em memória → sem armazenamento do arquivo.",
+    "en": "Checks performed: External ID → CRM transaction. Missing match, duplicate, amount, fee, currency, and pending payout. CSV in memory → no file storage.",
+    "zh-CN": "对账检查：外部 ID → CRM 交易。无匹配、重复、金额、手续费、币种及待结算。CSV 在内存中处理 → 不保存文件。",
+    "es": "Comprobaciones realizadas: ID externo → transacción del CRM. Sin coincidencia, duplicado, importe, comisión, moneda y liquidación pendiente. CSV en memoria → sin almacenar el archivo."
+   }
+  }
+ ]
 }

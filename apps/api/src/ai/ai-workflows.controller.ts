@@ -6,9 +6,9 @@ import { CurrentUser, RequirePermission, type AuthedRequest } from "../auth/perm
 import { badRequest, parseBody } from "../common/http.js";
 import { AiAgentsService } from "./ai-agents.js";
 import { AiMediaService, brandVisualSchema, imageSchema, mediaDecisionSchema } from "./ai-media.js";
-import { AiWorkflowsService, campaignDraftSchema, decisionSchema, operationReviewSchema } from "./ai-workflows.js";
+import { AiWorkflowsService, campaignDraftSchema, decisionSchema, gamificationPlanSchema, operationReviewSchema } from "./ai-workflows.js";
 
-const workflowKinds = ["campaign", "image", "operation"] as const;
+const workflowKinds = ["campaign", "image", "operation", "gamification"] as const;
 const limit = { default: { limit: 10, ttl: 60_000 } };
 
 @Controller("ai")
@@ -50,6 +50,13 @@ export class AiWorkflowsController {
   @Throttle(limit)
   operations(@Req() req: AuthedRequest, @Param("id", ParseUUIDPipe) id: string, @Body() body: unknown) {
     return this.workflows.reviewOperations(req.user, id, parseBody(operationReviewSchema, body), req.ip);
+  }
+
+  @Post("agents/:id/gamification-plan")
+  @HttpCode(200)
+  @Throttle(limit)
+  gamification(@Req() req: AuthedRequest, @Param("id", ParseUUIDPipe) id: string, @Body() body: unknown) {
+    return this.workflows.gamificationPlan(req.user, id, parseBody(gamificationPlanSchema, body), req.ip);
   }
 
   @Get("media")

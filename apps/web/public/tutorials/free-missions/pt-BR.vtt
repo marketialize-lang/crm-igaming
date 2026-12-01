@@ -1,0 +1,54 @@
+WEBVTT
+
+1
+00:00:00.450 --> 00:00:02.261
+Missões grátis.
+
+2
+00:00:02.541 --> 00:00:09.565
+Configure tarefas com bônus, orçamento e grupo de controle; acompanhe as concessões e bloqueios.
+
+3
+00:00:10.983 --> 00:00:13.944
+As missões são gratuitas para o jogador.
+
+4
+00:00:14.224 --> 00:00:23.941
+Cada casa configura o período, um bônus já cadastrado, o orçamento, o limite por jogador, o máximo de concessões e o grupo de controle.
+
+5
+00:00:25.383 --> 00:00:33.174
+Escolha a tarefa, escreva o título e a orientação nos quatro idiomas e vincule um bônus de valor fixo.
+
+6
+00:00:33.454 --> 00:00:38.968
+Para missão de primeiro depósito, confirme antes que a regra da casa permite recompensá-lo.
+
+7
+00:00:40.383 --> 00:00:48.731
+Defina início, fim, orçamento total, limite por jogador, número máximo de concessões e percentual de controle.
+
+8
+00:00:49.011 --> 00:00:53.225
+Verifique se o orçamento total cobre os limites planejados.
+
+9
+00:00:54.650 --> 00:01:01.036
+Acompanhe orçamento gasto, concessões, bloqueios e conclusão nos grupos tratado e controle.
+
+10
+00:01:01.316 --> 00:01:03.881
+A concessão repetida é idempotente.
+
+11
+00:01:05.317 --> 00:01:12.306
+As verificações de segurança e contato precisam vir como comprovantes assinados pelo servidor da casa.
+
+12
+00:01:12.586 --> 00:01:16.777
+Depósitos são conferidos pelos eventos confirmados do CRM.
+
+13
+00:01:17.057 --> 00:01:21.179
+Autoexcluídos e jogadores com risco nunca recebem bônus.
+

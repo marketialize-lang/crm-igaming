@@ -8,7 +8,7 @@
 
 **Sem garantia de devolução** (decisão do Rafael). No lugar: suporte vitalício + atualizações grátis. O suporte cobre dúvidas de uso, correção de erros do sistema e ajuda ao técnico por mensagem; não cobre desenvolvimento sob medida nem operar a casa.
 
-**Atenção (Claude):** os 100 milhões de tokens de bônus têm custo real para o Rafael a cada venda. Com o preço em US$ 2.997, vale decidir se continuam na oferta.
+**Bônus de 100 milhões de tokens mantido** (decisão do Rafael, 01/12 14h38), sabendo que tem custo real a cada venda.
 
 **Por que esses valores (âncora com fonte, pesquisa de 01/12/2026):**
 - Optimove, o CRM de iGaming mais conhecido, aparece "a partir de US$ 4.000 por mês" nos diretórios G2/Capterra/GetApp: US$ 48.000 por ano. Consultoria do setor cita €8.000–25.000/mês. Os dados ficam na nuvem do fornecedor (AWS, GCP, Azure, segundo a própria Optimove).

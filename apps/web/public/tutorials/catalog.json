@@ -1683,6 +1683,38 @@
         "zh-CN": "/tutorials/payment-reconciliation/zh-CN.vtt",
         "es": "/tutorials/payment-reconciliation/es.vtt"
       }
+    },
+    {
+      "id": "ai-agents-trained",
+      "icon": "Bot",
+      "routes": [
+        "/settings/ai/agents",
+        "/settings/ai/agents/health"
+      ],
+      "title": {
+        "pt-BR": "Agentes treinados e saúde",
+        "en": "Trained agents and health",
+        "zh-CN": "已训练智能体与健康状态",
+        "es": "Agentes entrenados y salud"
+      },
+      "summary": {
+        "pt-BR": "Configure regras da casa, consulte os manuais e exemplos e acompanhe as avaliações automáticas dos nove agentes.",
+        "en": "Set house rules, review manuals and examples, and monitor automated evaluations for all nine agents.",
+        "zh-CN": "配置平台规则，查看手册和示例，并监控九个智能体的自动评估。",
+        "es": "Configure las reglas de la casa, consulte manuales y ejemplos y revise las evaluaciones automáticas de los nueve agentes."
+      },
+      "video": {
+        "pt-BR": "/tutorials/ai-agents-trained/pt-BR.mp4",
+        "en": "/tutorials/ai-agents-trained/en.mp4",
+        "zh-CN": "/tutorials/ai-agents-trained/zh-CN.mp4",
+        "es": "/tutorials/ai-agents-trained/es.mp4"
+      },
+      "captions": {
+        "pt-BR": "/tutorials/ai-agents-trained/pt-BR.vtt",
+        "en": "/tutorials/ai-agents-trained/en.vtt",
+        "zh-CN": "/tutorials/ai-agents-trained/zh-CN.vtt",
+        "es": "/tutorials/ai-agents-trained/es.vtt"
+      }
     }
   ]
 }
