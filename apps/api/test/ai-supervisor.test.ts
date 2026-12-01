@@ -23,7 +23,7 @@ describe("supervisor de agentes", () => {
   test("lista os agentes da casa com consumo e não mostra agentes de outro cliente", async () => {
     const a = (await api(ctx.url, ownerA, "/ai/supervisor")).body;
     assert.equal(a.paused, false);
-    assert.equal(a.agents.length, 8);
+    assert.equal(a.agents.length, 9);
     assert.ok(a.agents.every((x: any) => x.dayTokens === 0 && x.calls === 0 && x.lastActivityAt === null));
     const b = (await api(ctx.url, ownerB, "/ai/supervisor")).body;
     assert.equal(b.agents.length, 0);

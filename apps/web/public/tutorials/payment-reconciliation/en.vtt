@@ -1,0 +1,50 @@
+WEBVTT
+
+1
+00:00:00.450 --> 00:00:02.242
+Payment reconciliation.
+
+2
+00:00:02.522 --> 00:00:09.157
+Compare provider statements with CRM transactions and resolve discrepancies with an audit trail.
+
+3
+00:00:10.583 --> 00:00:18.093
+Compare payments recorded in the CRM with the provider statement to find differences and track their resolution.
+
+4
+00:00:19.517 --> 00:00:21.757
+Choose an account linked to the brand.
+
+5
+00:00:22.037 --> 00:00:27.114
+Save the provider, the method used in Costs, and the CSV column names.
+
+6
+00:00:27.394 --> 00:00:29.997
+Set the date tolerance for matching by amount.
+
+7
+00:00:31.417 --> 00:00:35.321
+Map the six columns, import the file, and review the results.
+
+8
+00:00:35.601 --> 00:00:41.489
+Matching prioritizes the external ID, then tries amount and date within the tolerance.
+
+9
+00:00:41.769 --> 00:00:44.990
+Each resolution is recorded in the audit log.
+
+10
+00:00:46.417 --> 00:00:51.195
+Checks performed: External ID → CRM transaction.
+
+11
+00:00:51.475 --> 00:00:56.062
+Missing match, duplicate, amount, fee, currency, and pending payout.
+
+12
+00:00:56.342 --> 00:00:59.883
+CSV in memory → no file storage.
+

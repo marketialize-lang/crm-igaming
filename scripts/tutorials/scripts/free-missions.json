@@ -1,77 +1,91 @@
 {
-  "id": "free-missions",
-  "scenes": [
-    { "kind": "title" },
+ "id": "free-missions",
+ "scenes": [
+  {
+   "kind": "title"
+  },
+  {
+   "kind": "why",
+   "text": {
+    "pt-BR": "Ofereça tarefas simples com bônus dentro de limites definidos e compare a conclusão com um grupo de controle.",
+    "en": "Offer simple tasks with bonuses within set limits and compare completion against a control group.",
+    "zh-CN": "在设定的限制内为简单任务提供彩金，并与对照组比较完成情况。",
+    "es": "Ofrezca tareas sencillas con bonos dentro de límites definidos y compare su finalización con un grupo de control."
+   },
+   "where": {
+    "pt-BR": "Abra Missões grátis no menu do painel.",
+    "en": "Open Free missions from the dashboard menu.",
+    "zh-CN": "从面板菜单打开「免费任务」。",
+    "es": "Abra Misiones gratis desde el menú del panel."
+   },
+   "narration": {
+    "pt-BR": "As missões são gratuitas para o jogador. Cada casa configura o período, um bônus já cadastrado, o orçamento, o limite por jogador, o máximo de concessões e o grupo de controle.",
+    "en": "Missions are free for the player. Each brand sets the period, an existing bonus, the budget, per-player limit, grant cap, and control group.",
+    "zh-CN": "玩家免费参与任务。每个站点都可以设置活动期限、已创建的彩金、预算、每位玩家上限、发放数量上限和对照组。",
+    "es": "Las misiones son gratuitas para el jugador. Cada casa configura el período, un bono ya creado, el presupuesto, el límite por jugador, el máximo de concesiones y el grupo de control."
+   }
+  },
+  {
+   "kind": "screen",
+   "route": "/free-missions",
+   "actions": [
     {
-      "kind": "why",
-      "text": {
-        "pt-BR": "Ofereça tarefas simples com bônus dentro de limites definidos e compare a conclusão com um grupo de controle.",
-        "en": "Offer simple tasks with bonuses within set limits and compare completion against a control group.",
-        "zh-CN": "在设定的限制内为简单任务提供彩金，并与对照组比较完成情况。",
-        "es": "Ofrezca tareas sencillas con bonos dentro de límites definidos y compare su finalización con un grupo de control."
-      },
-      "where": {
-        "pt-BR": "Abra Missões grátis no menu do painel.",
-        "en": "Open Free missions from the dashboard menu.",
-        "zh-CN": "从面板菜单打开「免费任务」。",
-        "es": "Abra Misiones gratis desde el menú del panel."
-      },
-      "narration": {
-        "pt-BR": "As missões são gratuitas para o jogador. Cada casa configura o período, um bônus já cadastrado, o orçamento, o limite por jogador, o máximo de concessões e o grupo de controle.",
-        "en": "Missions are free for the player. Each brand sets the period, an existing bonus, the budget, per-player limit, grant cap, and control group.",
-        "zh-CN": "玩家免费参与任务。每个站点都可以设置活动期限、已创建的彩金、预算、每位玩家上限、发放数量上限和对照组。",
-        "es": "Las misiones son gratuitas para el jugador. Cada casa configura el período, un bono ya creado, el presupuesto, el límite por jugador, el máximo de concesiones y el grupo de control."
-      }
-    },
-    {
-      "kind": "screen",
-      "route": "/free-missions",
-      "actions": [{ "wait": 800 }],
-      "highlight": "[data-tour=free-missions-create]",
-      "narration": {
-        "pt-BR": "Escolha a tarefa, escreva o título e a orientação nos quatro idiomas e vincule um bônus de valor fixo. Para missão de primeiro depósito, confirme antes que a regra da casa permite recompensá-lo.",
-        "en": "Choose a task, add its title and guidance in all four languages, and link a fixed-value bonus. For a first-deposit mission, first confirm the house rules allow a reward.",
-        "zh-CN": "选择任务，以四种语言填写标题和说明，并关联固定金额的彩金。对于首次充值任务，请先确认站点规则允许奖励。",
-        "es": "Elija una tarea, escriba el título y las instrucciones en los cuatro idiomas y vincule un bono de valor fijo. Para una misión de primer depósito, confirme primero que las reglas de la casa permiten conceder el bono."
-      }
-    },
-    {
-      "kind": "screen",
-      "route": "/free-missions",
-      "actions": [{ "wait": 800 }],
-      "highlight": "[data-tour=free-missions-limits]",
-      "narration": {
-        "pt-BR": "Defina início, fim, orçamento total, limite por jogador, número máximo de concessões e percentual de controle. Verifique se o orçamento total cobre os limites planejados.",
-        "en": "Set the start and end, total budget, per-player limit, grant cap, and control percentage. Check that the total budget covers the planned limits.",
-        "zh-CN": "设置开始和结束时间、总预算、每位玩家上限、发放数量上限和对照比例。确认总预算足以覆盖计划的额度。",
-        "es": "Defina el inicio y el fin, el presupuesto total, el límite por jugador, el máximo de concesiones y el porcentaje de control. Compruebe que el presupuesto total cubra los límites previstos."
-      }
-    },
-    {
-      "kind": "screen",
-      "route": "/free-missions",
-      "actions": [{ "wait": 800 }],
-      "narration": {
-        "pt-BR": "Acompanhe orçamento gasto, concessões, bloqueios e conclusão nos grupos tratado e controle. A concessão repetida é idempotente.",
-        "en": "Track spent budget, grants, blocks, and completion in the treated and control groups. Repeated completion does not issue another grant.",
-        "zh-CN": "查看实验组和对照组的已用预算、彩金发放、拦截和完成情况。重复提交不会重复发放彩金。",
-        "es": "Siga el presupuesto gastado, las concesiones, los bloqueos y la finalización en los grupos tratado y de control. Una solicitud repetida no vuelve a conceder el bono."
-      }
-    },
-    {
-      "kind": "code",
-      "text": {
-        "pt-BR": "No site da casa, coloque um container e chame CrmSite.renderMissions('#missoes') para exibir as tarefas e o progresso. Se preferir uma interface própria, use CrmSite.missions() e completeMission().",
-        "en": "On the brand site, add a container and call CrmSite.renderMissions('#missions') to show tasks and progress. For a custom interface, use CrmSite.missions() and completeMission().",
-        "zh-CN": "在站点页面中添加容器并调用 CrmSite.renderMissions('#missions') 显示任务和进度。若使用自定义界面，请使用 CrmSite.missions() 和 completeMission()。",
-        "es": "En el sitio de la casa, añada un contenedor y llame CrmSite.renderMissions('#misiones') para mostrar las tareas y el progreso. Para una interfaz propia, use CrmSite.missions() y completeMission()."
-      },
-      "narration": {
-        "pt-BR": "As verificações de segurança e contato precisam vir como comprovantes assinados pelo servidor da casa. Depósitos são conferidos pelos eventos confirmados do CRM. Autoexcluídos e jogadores com risco nunca recebem bônus.",
-        "en": "Security and contact checks must come from claims signed by the brand server. Deposits are checked against confirmed CRM events. Self-excluded and at-risk players never receive a bonus.",
-        "zh-CN": "安全和联系方式验证必须由站点服务器签名确认。充值依据 CRM 中已确认的事件核验。自我排除和有风险的玩家不会收到彩金。",
-        "es": "Las verificaciones de seguridad y contacto deben llegar como comprobantes firmados por el servidor de la casa. Los depósitos se verifican con eventos confirmados del CRM. Los jugadores autoexcluidos y en riesgo nunca reciben bonos."
-      }
+     "wait": 800
     }
-  ]
+   ],
+   "highlight": "[data-tour=free-missions-create]",
+   "narration": {
+    "pt-BR": "Escolha a tarefa, escreva o título e a orientação nos quatro idiomas e vincule um bônus de valor fixo. Para missão de primeiro depósito, confirme antes que a regra da casa permite recompensá-lo.",
+    "en": "Choose a task, add its title and guidance in all four languages, and link a fixed-value bonus. For a first-deposit mission, first confirm the house rules allow a reward.",
+    "zh-CN": "选择任务，以四种语言填写标题和说明，并关联固定金额的彩金。对于首次充值任务，请先确认站点规则允许奖励。",
+    "es": "Elija una tarea, escriba el título y las instrucciones en los cuatro idiomas y vincule un bono de valor fijo. Para una misión de primer depósito, confirme primero que las reglas de la casa permiten conceder el bono."
+   }
+  },
+  {
+   "kind": "screen",
+   "route": "/free-missions",
+   "actions": [
+    {
+     "wait": 800
+    }
+   ],
+   "highlight": "[data-tour=free-missions-limits]",
+   "narration": {
+    "pt-BR": "Defina início, fim, orçamento total, limite por jogador, número máximo de concessões e percentual de controle. Verifique se o orçamento total cobre os limites planejados.",
+    "en": "Set the start and end, total budget, per-player limit, grant cap, and control percentage. Check that the total budget covers the planned limits.",
+    "zh-CN": "设置开始和结束时间、总预算、每位玩家上限、发放数量上限和对照比例。确认总预算足以覆盖计划的额度。",
+    "es": "Defina el inicio y el fin, el presupuesto total, el límite por jugador, el máximo de concesiones y el porcentaje de control. Compruebe que el presupuesto total cubra los límites previstos."
+   }
+  },
+  {
+   "kind": "screen",
+   "route": "/free-missions",
+   "actions": [
+    {
+     "wait": 800
+    }
+   ],
+   "narration": {
+    "pt-BR": "Acompanhe orçamento gasto, concessões, bloqueios e conclusão nos grupos tratado e controle. A concessão repetida é idempotente.",
+    "en": "Track spent budget, grants, blocks, and completion in the treated and control groups. Repeated completion does not issue another grant.",
+    "zh-CN": "查看实验组和对照组的已用预算、彩金发放、拦截和完成情况。重复提交不会重复发放彩金。",
+    "es": "Siga el presupuesto gastado, las concesiones, los bloqueos y la finalización en los grupos tratado y de control. Una solicitud repetida no vuelve a conceder el bono."
+   }
+  },
+  {
+   "kind": "why",
+   "text": {
+    "pt-BR": "No site da casa, coloque um container e chame CrmSite.renderMissions('#missoes') para exibir as tarefas e o progresso. Se preferir uma interface própria, use CrmSite.missions() e completeMission().",
+    "en": "On the brand site, add a container and call CrmSite.renderMissions('#missions') to show tasks and progress. For a custom interface, use CrmSite.missions() and completeMission().",
+    "zh-CN": "在站点页面中添加容器并调用 CrmSite.renderMissions('#missions') 显示任务和进度。若使用自定义界面，请使用 CrmSite.missions() 和 completeMission()。",
+    "es": "En el sitio de la casa, añada un contenedor y llame CrmSite.renderMissions('#misiones') para mostrar las tareas y el progreso. Para una interfaz propia, use CrmSite.missions() y completeMission()."
+   },
+   "narration": {
+    "pt-BR": "As verificações de segurança e contato precisam vir como comprovantes assinados pelo servidor da casa. Depósitos são conferidos pelos eventos confirmados do CRM. Autoexcluídos e jogadores com risco nunca recebem bônus.",
+    "en": "Security and contact checks must come from claims signed by the brand server. Deposits are checked against confirmed CRM events. Self-excluded and at-risk players never receive a bonus.",
+    "zh-CN": "安全和联系方式验证必须由站点服务器签名确认。充值依据 CRM 中已确认的事件核验。自我排除和有风险的玩家不会收到彩金。",
+    "es": "Las verificaciones de seguridad y contacto deben llegar como comprobantes firmados por el servidor de la casa. Los depósitos se verifican con eventos confirmados del CRM. Los jugadores autoexcluidos y en riesgo nunca reciben bonos."
+   }
+  }
+ ]
 }
