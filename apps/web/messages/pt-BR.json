@@ -2301,7 +2301,7 @@
   "channels": {
     "titleA": "Canais de",
     "titleB": "envio",
-    "subtitle": "E-mail, notificação web e pop-up de {brand}: canais grátis, sem custo de mensagem.",
+    "subtitle": "E-mail, notificação web, pop-up e caixa de entrada de {brand}: canais grátis, sem custo de mensagem.",
     "tabs": {
       "email": "E-mail",
       "push": "Notificação web",
@@ -2313,6 +2313,7 @@
       "webpush": "Notificação web",
       "email": "E-mail",
       "popup": "Pop-up no site",
+      "inbox": "Caixa de entrada no site",
       "whatsapp": "WhatsApp",
       "sms": "SMS"
     },
@@ -2434,7 +2435,7 @@
     "picker": {
       "title": "Canais de envio",
       "freeOnly": "Somente canais grátis",
-      "freeOnlyHint": "O WhatsApp pago fica de fora: só e-mail, notificação web e pop-up.",
+      "freeOnlyHint": "O WhatsApp pago fica de fora: só e-mail, notificação web, pop-up e caixa de entrada.",
       "hint": "Vale o primeiro canal que servir para o jogador. Arraste ou use as setas para ordenar.",
       "legacy": "Nenhum canal escolhido: o envio usa só o WhatsApp.",
       "paid": "pago",

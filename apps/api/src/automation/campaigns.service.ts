@@ -16,7 +16,7 @@ import { now as clockNow } from "../common/clock.js";
 import { buildWhere } from "../players/players.service.js";
 import { OutboundService } from "./outbound.service.js";
 import { ChannelsService } from "../channels/channels.service.js";
-import { multiChannelFields, refineChannels } from "./journey-def.js";
+import { campaignMultiChannelFields, refineChannels } from "./journey-def.js";
 import { smartSchema } from "./smart.js";
 import { CostService } from "../whatsapp/cost.service.js";
 import { BM_DEFAULT_PER_SECOND, BM_MESSAGE_TTL_MINUTES, BmCampaignsService, campaignBmSchema, priceFor } from "./bm-campaigns.service.js";
@@ -54,12 +54,12 @@ const messageSchema = z.object({
   templateId: z.string().uuid().nullable().optional(),
   aiDraftId: z.string().uuid().nullable().optional(),
   aiMediaId: z.string().uuid().nullable().optional(),
-  ...multiChannelFields,
+  ...campaignMultiChannelFields,
   channelBody: channelBodySchema,
 }).superRefine(refineChannels);
 
 /** Campanha por BM: o texto vem do modelo aprovado; so bonus e link opcionais (e o texto dos canais gratis, se houver). */
-const bmMessageSchema = z.object({ bonusId: z.string().uuid().nullable().optional(), linkUrl: z.string().url().max(2000).nullable().optional(), ...multiChannelFields, channelBody: channelBodySchema }).superRefine(refineChannels);
+const bmMessageSchema = z.object({ bonusId: z.string().uuid().nullable().optional(), linkUrl: z.string().url().max(2000).nullable().optional(), ...campaignMultiChannelFields, channelBody: channelBodySchema }).superRefine(refineChannels);
 
 const createBase = z.object({
   smart: smartSchema.default({}),

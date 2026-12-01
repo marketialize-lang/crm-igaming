@@ -640,7 +640,7 @@ function MessageEditor({ step, brandId, onChange }: { step: Extract<JourneyStep,
   const setMulti = (v: ChannelsFormValue) => {
     const rest: Record<string, unknown> = { ...step };
     for (const k of ["channels", "freeOnly", "subject", "emailTemplateId"]) delete rest[k];
-    onChange({ ...(rest as unknown as typeof step), ...channelsPayload(v) });
+    onChange({ ...(rest as unknown as typeof step), ...channelsPayload(v, { allowInbox: true }) });
   };
   const missing = [...(/\{(bonus|codigo_bonus)\}/.test(all) && !step.bonusId ? ["{bonus}"] : []), ...(/\{link\}/.test(all) && !step.linkUrl ? ["{link}"] : [])];
   return (
@@ -694,7 +694,7 @@ function MessageEditor({ step, brandId, onChange }: { step: Extract<JourneyStep,
       <label className="flex items-center gap-2 text-[11px] text-muted">
         <input type="checkbox" checked={!!step.informational} onChange={(e) => onChange({ ...step, informational: e.target.checked || undefined })} /> {t("informational")}
       </label>
-      <ChannelPicker brandId={brandId} value={multi} onChange={setMulti} />
+      <ChannelPicker brandId={brandId} value={multi} onChange={setMulti} includeInbox />
     </div>
   );
 }

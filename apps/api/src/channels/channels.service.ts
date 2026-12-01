@@ -38,7 +38,7 @@ const HOUR = 3_600_000;
 const UUID = /^[0-9a-f-]{36}$/i;
 
 export { CHANNEL_NAMES, channelsSchema, type Channel, type FreeChannel } from "./channel-names.js";
-export const FREE_CHANNELS: readonly FreeChannel[] = ["webpush", "popup", "email"];
+export const FREE_CHANNELS: readonly FreeChannel[] = ["webpush", "popup", "email", "inbox"];
 export { smsConfigSchema };
 
 /** Pop-up so e candidato a quem foi visto no site nestes dias. */
@@ -191,7 +191,7 @@ export interface MultiInput {
   /** Ajustes so da perna WhatsApp (modelo da BM, ritmo da campanha, supressao extra, texto proprio...). */
   wa?: Partial<QueueMessageInput>;
 }
-export type MultiResult = QueueMessageResult & { channel: Channel };
+export type MultiResult = Omit<QueueMessageResult, "status"> & { status: QueueMessageResult["status"] | "entregue"; channel: Channel };
 
 type PlanInput = Omit<MultiInput, "tenantId" | "brandId" | "settings" | "playerId" | "now" | "channels">;
 
@@ -456,6 +456,14 @@ export class ChannelsService {
 
   /** O canal gratis serve para esta pessoa agora? (consentimento, opt-out por canal, endereco/inscricao/presenca, canal ligado). */
   async availability(tx: Tx, p: Row, ch: FreeChannel, cfg: BrandCfg, now: Date): Promise<SuppressionReason | null> {
+    if (ch === "inbox") {
+      if (p.self_excluded) return "autoexcluido";
+      if (Number(p.rg_level) >= 2 || riskLocked(p, now)) return "trava_de_risco";
+      if (p.marketing_consent?.inbox === false) return "opt_out";
+      if (p.marketing_consent?.inbox !== true) return "sem_opt_in";
+      if (await one(tx, sql`select 1 from channel_opt_outs where player_id = ${p.id} and channel = 'inbox'`)) return "opt_out";
+      return null;
+    }
     const conf = ch === "email" ? cfg.email : ch === "webpush" ? cfg.push : ch === "sms" ? cfg.sms : cfg.popup;
     if (!conf.enabled || (ch === "email" && !this.emailUsable(cfg.email)) || (ch === "sms" && !this.sms.usable(cfg.sms))) return "canal_desativado";
     if (await one(tx, sql`select 1 from channel_opt_outs where player_id = ${p.id} and channel = ${ch}`)) return "opt_out";
@@ -517,7 +525,7 @@ export class ChannelsService {
       if (reason) { firstReason ??= reason; continue; }
       const tz = playerTimezone(p.country, input.settings);
       // Pop-up aparece enquanto a pessoa navega: nao entra no silencio. Os demais respeitam o silencio da casa.
-      const until = ch === "popup" ? null : quietUntil(now, tz, automationOf(input.settings).quietHours);
+      const until = ch === "popup" || ch === "inbox" ? null : quietUntil(now, tz, automationOf(input.settings).quietHours);
       if (until && !input.deferrable) return this.insertSuppressed(tx, p, ch, input, "silencio", category, now);
       return this.enqueue(tx, p, ch, input, cfg, rest, category, now, until);
     }
@@ -588,22 +596,23 @@ export class ChannelsService {
     const tz = playerTimezone(p.country, input.settings);
     const popupTtl = (cfg.popup.ttlHours ?? 72) * HOUR;
     const expiresAt = input.expiresInMinutes ? new Date(scheduledFor.getTime() + input.expiresInMinutes * 60_000)
-      : ch === "popup" ? new Date(scheduledFor.getTime() + popupTtl) : endOfLocalDay(scheduledFor, tz);
+      : ch === "inbox" ? new Date(scheduledFor.getTime() + 30 * 24 * HOUR) : ch === "popup" ? new Date(scheduledFor.getTime() + popupTtl) : endOfLocalDay(scheduledFor, tz);
     const plan = ch === "webpush" && rest.length ? { rest, freeOnly: !!input.freeOnly, input: planOf(input) } : null;
     await tx.execute(sql`
       insert into channel_messages (id, tenant_id, brand_id, player_id, channel, locale, status, source_type, source_id, run_id, campaign_id, bonus_id, category, is_offer,
                                     email_template_id, title_enc, body_enc, variables_enc, plan, scheduled_for, expires_at, created_at, segments, encoding, currency, cost, ai_media_id)
-      values (${msgId}, ${input.tenantId}, ${input.brandId}, ${p.id}, ${ch}, ${locale}, 'na_fila', ${input.sourceType}, ${input.sourceId ?? input.campaignId ?? null}, ${input.runId ?? null},
+      values (${msgId}, ${input.tenantId}, ${input.brandId}, ${p.id}, ${ch}, ${locale}, ${ch === "inbox" ? "entregue" : "na_fila"}, ${input.sourceType}, ${input.sourceId ?? input.campaignId ?? null}, ${input.runId ?? null},
               ${input.campaignId ?? null}, ${input.bonusId ?? null}, ${category}, ${!input.informational && category === "marketing"}, ${input.emailTemplateId ?? null},
               ${this.crypto.encrypt(title)}, ${this.crypto.encrypt(body)}, ${this.crypto.encrypt(JSON.stringify(vars))}, ${plan ? JSON.stringify(plan) : null}::jsonb,
               ${scheduledFor}, ${expiresAt}, ${now}, ${smsInfo?.segments ?? null}, ${smsInfo?.encoding ?? null}, ${smsInfo?.currency ?? null}, ${smsInfo?.cost ?? 0}, ${ch === "email" || ch === "popup" ? input.aiMediaId ?? null : null})`);
+    if (ch === "inbox") await tx.execute(sql`update channel_messages set sent_at = ${now}, delivered_at = ${now} where id = ${msgId}`);
     if (input.bonusId && input.sourceType !== "system") {
       await tx.execute(sql`
         insert into bonus_offers (tenant_id, brand_id, bonus_id, player_id, source_type, source_id, message_id, offered_at)
         values (${input.tenantId}, ${input.brandId}, ${input.bonusId}, ${p.id}, ${input.sourceType === "manual" ? "manual" : input.sourceType}, ${input.sourceId ?? input.campaignId ?? null}, ${msgId}, ${now})`);
       await enqueueFreeRoundsForOffer(tx, { tenantId: input.tenantId, brandId: input.brandId, playerId: p.id, bonusId: input.bonusId, messageId: msgId });
     }
-    return { messageId: msgId, status: "na_fila", reason: null, scheduledFor, channel: ch };
+    return { messageId: msgId, status: ch === "inbox" ? "entregue" : "na_fila", reason: null, scheduledFor, channel: ch };
   }
 
   // ---------------------------------------------------------------- envio (agendador)
@@ -891,6 +900,44 @@ export class ChannelsService {
     });
   }
 
+  /** Caixa do site: conteúdo é revalidado em cada leitura para revogar consentimento ou RG ocultar mensagens antigas. */
+  async siteInbox(a: { tenantId: string; brandId: string; tokenVersion?: number }, externalId: string) {
+    const now = clockNow();
+    return this.db.withTenant(a.tenantId, async (tx) => {
+      const p = await this.sitePlayer(tx, a.brandId, externalId, a.tokenVersion);
+      await this.touchPresence(tx, a.tenantId, a.brandId, p.id, now);
+      if (!(await this.siteInboxAllowed(tx, p, now))) return { items: [] };
+      const messages = await rows(tx, sql`select id, title_enc, body_enc, is_offer, created_at, expires_at, opened_at
+        from channel_messages where tenant_id = ${a.tenantId} and brand_id = ${a.brandId} and player_id = ${p.id} and channel = 'inbox'
+          and status in ('entregue','lida') and (expires_at is null or expires_at > ${now}) order by created_at desc limit 100`);
+      return { items: messages.map((m) => ({
+        id: m.id, title: this.crypto.decrypt(m.title_enc), body: this.crypto.decrypt(m.body_enc), isOffer: !!m.is_offer,
+        createdAt: iso(m.created_at), expiresAt: m.expires_at ? iso(m.expires_at) : null, readAt: m.opened_at ? iso(m.opened_at) : null, isRead: !!m.opened_at,
+      })) };
+    });
+  }
+
+  async siteInboxRead(a: { tenantId: string; brandId: string; tokenVersion?: number }, externalId: string, messageId: string) {
+    const now = clockNow();
+    return this.db.withTenant(a.tenantId, async (tx) => {
+      const p = await this.sitePlayer(tx, a.brandId, externalId, a.tokenVersion);
+      if (!(await this.siteInboxAllowed(tx, p, now))) throw new ApiException(HttpStatus.FORBIDDEN, "inbox_blocked", "caixa indisponivel");
+      const m = await one(tx, sql`update channel_messages set opened_at = coalesce(opened_at, ${now})
+        where id = ${messageId} and tenant_id = ${a.tenantId} and brand_id = ${a.brandId} and player_id = ${p.id} and channel = 'inbox'
+          and status in ('entregue','lida') and (expires_at is null or expires_at > ${now}) returning opened_at`);
+      if (!m) throw notFound("mensagem indisponivel");
+      return { ok: true, readAt: iso(m.opened_at) };
+    });
+  }
+
+  private async siteInboxAllowed(tx: Tx, p: Row, now: Date): Promise<boolean> {
+    if (p.marketing_consent?.inbox !== true) return false;
+    if (await one(tx, sql`select 1 from channel_opt_outs where player_id = ${p.id} and channel = 'inbox'`)) return false;
+    if (p.self_excluded) return false;
+    if (Number(p.rg_level) >= 2 || riskLocked(p, now)) return false;
+    return true;
+  }
+
   async optOut(tx: Tx, tenantId: string, brandId: string, playerId: string, channel: FreeChannel, source: string): Promise<void> {
     await tx.execute(sql`
       insert into channel_opt_outs (tenant_id, brand_id, player_id, channel, source) values (${tenantId}, ${brandId}, ${playerId}, ${channel}, ${source})
@@ -1025,7 +1072,7 @@ export class ChannelsService {
     const dep = (c: string) => deps.find((r) => r.channel === c);
     return {
       windowDays: days,
-      channels: (["webpush", "popup", "email", "sms", "whatsapp"] as Channel[]).filter((c) => by(c)).map((c) => {
+      channels: (["webpush", "popup", "email", "sms", "whatsapp", "inbox"] as Channel[]).filter((c) => by(c)).map((c) => {
         const r = by(c)!;
         return {
           channel: c, paid: isPaidChannel(c), total: r.total, queued: r.queued, sent: r.sent, delivered: r.delivered, opened: r.opened, clicked: r.clicked,

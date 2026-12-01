@@ -2301,7 +2301,7 @@
   "channels": {
     "titleA": "Sending",
     "titleB": "channels",
-    "subtitle": "Email, web notification and on-site pop-up for {brand}: free channels, no message cost.",
+    "subtitle": "Email, web notification, on-site pop-up and inbox for {brand}: free channels, no message cost.",
     "tabs": {
       "email": "Email",
       "push": "Web notification",
@@ -2313,6 +2313,7 @@
       "webpush": "Web notification",
       "email": "Email",
       "popup": "On-site pop-up",
+      "inbox": "On-site inbox",
       "whatsapp": "WhatsApp",
       "sms": "SMS"
     },
@@ -2434,7 +2435,7 @@
     "picker": {
       "title": "Sending channels",
       "freeOnly": "Free channels only",
-      "freeOnlyHint": "Paid WhatsApp is left out: only email, web notification and pop-up.",
+      "freeOnlyHint": "Paid WhatsApp is left out: only email, web notification, pop-up and inbox.",
       "hint": "The first channel that works for the player is used. Drag or use the arrows to reorder.",
       "legacy": "No channel chosen: sending uses WhatsApp only.",
       "paid": "paid",

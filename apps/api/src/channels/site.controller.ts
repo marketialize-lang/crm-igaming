@@ -65,7 +65,24 @@ export class SiteController {
   @HttpCode(200)
   async optOut(@Req() req: Request, @Body() body: unknown) {
     const a = await this.auth(req, true);
-    return this.ch.siteOptOut(a, a.externalId, parseBody(z.object({ channel: z.enum(["email", "webpush", "popup"]) }), body).channel);
+    return this.ch.siteOptOut(a, a.externalId, parseBody(z.object({ channel: z.enum(["email", "webpush", "popup", "inbox"]) }), body).channel);
+  }
+
+  /** Caixa de mensagens do jogador, autenticada pelo token assinado da casa. */
+  @Public()
+  @Get("inbox")
+  async inbox(@Req() req: Request) {
+    const a = await this.auth(req, true);
+    return this.ch.siteInbox(a, a.externalId);
+  }
+
+  @Public()
+  @Post("inbox/:id/read")
+  @HttpCode(200)
+  async inboxRead(@Req() req: Request, @Param("id") id: string) {
+    const a = await this.auth(req, true);
+    const messageId = z.string().uuid().parse(id);
+    return this.ch.siteInboxRead(a, a.externalId, messageId);
   }
 
   /** Vitrine/pop-up de jogos: ranking por afinidade do jogador logado, com RTP e selo "jogo do criador do CAIYUAN". Sem royalty/margem. */

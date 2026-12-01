@@ -1,0 +1,108 @@
+{
+  "id": "player-inbox",
+  "scenes": [
+    { "kind": "title" },
+    {
+      "kind": "why",
+      "text": {
+        "pt-BR": "A caixa de mensagens coloca mensagens e ofertas na área do jogador no site da casa, onde ele pode consultar o que está lido ou não lido e a data de expiração. O canal inbox não tem custo e pode ser medido na Prova de lucro.",
+        "en": "The player inbox puts messages and offers in the player's area on the brand site, where they can see read and unread items and expiration dates. The inbox channel has no cost and can be measured with Profit proof.",
+        "zh-CN": "会员消息箱会在站点的会员区域显示消息和优惠，会员可查看已读、未读项目及过期时间。inbox 渠道零成本，并可在「利润验证」中衡量效果。",
+        "es": "La bandeja del jugador muestra mensajes y ofertas en el área del jugador del sitio de la casa, donde puede ver cuáles están leídos o sin leer y su fecha de vencimiento. El canal inbox no tiene costo y puede medirse en la Prueba de ganancia."
+      },
+      "where": {
+        "pt-BR": "Configure a régua em Réguas e peça ao programador da casa para integrar o SDK do site.",
+        "en": "Set up the flow under Flows and ask the brand's developer to integrate the site SDK.",
+        "zh-CN": "在自动化流程中配置流程，并请站点开发人员集成站点 SDK。",
+        "es": "Configure el flujo en Flujos y pida al programador de la casa que integre el SDK del sitio."
+      },
+      "narration": {
+        "pt-BR": "A caixa de mensagens fica no site da casa. A integração usa um token assinado; o segredo de assinatura deve ficar no servidor, nunca no navegador do jogador.",
+        "en": "The inbox lives on the brand site. Integration uses a signed token; the signing secret must stay on the server, never in the player's browser.",
+        "zh-CN": "消息箱位于站点中。集成使用签名令牌；签名密钥必须保存在服务器上，不能放进会员的浏览器。",
+        "es": "La bandeja está en el sitio de la casa. La integración usa un token firmado; el secreto de firma debe permanecer en el servidor, nunca en el navegador del jugador."
+      }
+    },
+    {
+      "kind": "screen",
+      "route": "/journeys",
+      "actions": [{ "wait": 800 }],
+      "narration": {
+        "pt-BR": "Ao configurar uma régua, escolha inbox como canal quando a mensagem puder ficar disponível para consulta no site. O canal tem custo zero; a Prova de lucro ainda pode medir o resultado incremental em comparação com o grupo de controle.",
+        "en": "When setting up a flow, choose inbox as the channel when the message can remain available on the site. The channel has zero cost; Profit proof can still measure incremental results against a control group.",
+        "zh-CN": "配置流程时，如果消息适合留在站点供会员查看，就选择 inbox 渠道。该渠道零成本；「利润验证」仍可与对照组比较，衡量增量效果。",
+        "es": "Al configurar un flujo, elija inbox como canal cuando el mensaje pueda quedar disponible en el sitio. El canal no tiene costo; la Prueba de ganancia aún puede medir el resultado incremental frente a un grupo de control."
+      }
+    },
+    {
+      "kind": "steps",
+      "bullets": {
+        "pt-BR": [
+          "Na régua, adicione o canal inbox e prepare a mensagem ou oferta nos idiomas usados pela casa.",
+          "Peça ao programador para integrar o SDK do site e obter o token assinado por um serviço do servidor da casa; não exponha o segredo no código do navegador.",
+          "Faça uma verificação no site da casa: confira se a mensagem aparece e se o estado de leitura e a expiração estão claros.",
+          "Confira as regras de consentimento e jogo responsável. O jogador autoexcluído ou em risco não deve receber comunicação promocional.",
+          "Acompanhe a Prova de lucro para comparar o resultado incremental com o grupo de controle; o custo do canal inbox é zero."
+        ],
+        "en": [
+          "Add the inbox channel to the flow and prepare the message or offer in the languages used by the brand.",
+          "Ask the developer to integrate the site SDK and obtain the signed token from a service on the brand server; do not expose the secret in browser code.",
+          "Check the brand site: confirm the message appears and that its read status and expiration are clear.",
+          "Review consent and responsible gaming rules. A self-excluded or at-risk player must not receive promotional communication.",
+          "Follow Profit proof to compare incremental results with the control group; the inbox channel costs zero."
+        ],
+        "zh-CN": [
+          "在流程中添加 inbox 渠道，并使用站点所需的语言准备消息或优惠。",
+          "请开发人员集成站点 SDK，并从站点服务器上的服务获取签名令牌；不要在浏览器代码中暴露密钥。",
+          "在站点上检查：确认消息能够显示，且已读状态和过期时间清楚可见。",
+          "核对同意状态和负责任博彩规则。自我排除或有风险的会员不得收到促销信息。",
+          "在「利润验证」中与对照组比较增量效果；inbox 渠道成本为零。"
+        ],
+        "es": [
+          "Añada el canal inbox al flujo y prepare el mensaje o la oferta en los idiomas que usa la casa.",
+          "Pida al programador que integre el SDK del sitio y obtenga el token firmado desde un servicio del servidor de la casa; no exponga el secreto en el código del navegador.",
+          "Revise el sitio de la casa: confirme que el mensaje aparezca y que el estado de lectura y el vencimiento estén claros.",
+          "Compruebe las reglas de consentimiento y juego responsable. Un jugador autoexcluido o en riesgo no debe recibir comunicaciones promocionales.",
+          "Consulte la Prueba de ganancia para comparar el resultado incremental con el grupo de control; el canal inbox no tiene costo."
+        ]
+      },
+      "narration": {
+        "pt-BR": "Teste a integração com a equipe técnica antes de ativar a régua. Não inclua mensagens promocionais para quem não consentiu ou está bloqueado por jogo responsável.",
+        "en": "Test the integration with the technical team before activating the flow. Do not include promotional messages for anyone without consent or blocked by responsible gaming rules.",
+        "zh-CN": "启用流程前，请与技术团队一起测试集成。不要向未同意或被负责任博彩规则拦截的会员发送促销消息。",
+        "es": "Pruebe la integración con el equipo técnico antes de activar el flujo. No incluya mensajes promocionales para quien no haya dado su consentimiento o esté bloqueado por las reglas de juego responsable."
+      }
+    },
+    {
+      "kind": "tips",
+      "bullets": {
+        "pt-BR": [
+          "O token é assinado e não deve conter um segredo disponível ao navegador.",
+          "A caixa informa mensagens e ofertas disponíveis, estado de leitura e expiração; não prometa entrega fora dessas condições.",
+          "Consentimento e jogo responsável se aplicam também ao canal inbox."
+        ],
+        "en": [
+          "The token is signed and must not contain a secret available to the browser.",
+          "The inbox shows available messages and offers, read status, and expiration; do not promise delivery beyond those conditions.",
+          "Consent and responsible gaming rules also apply to the inbox channel."
+        ],
+        "zh-CN": [
+          "令牌需签名，不能让浏览器接触到密钥。",
+          "消息箱显示可用消息和优惠、已读状态及过期时间；不要承诺超出这些条件的送达。",
+          "同意状态和负责任博彩规则同样适用于 inbox 渠道。"
+        ],
+        "es": [
+          "El token debe estar firmado y no debe incluir un secreto accesible desde el navegador.",
+          "La bandeja muestra mensajes y ofertas disponibles, el estado de lectura y el vencimiento; no prometa una entrega fuera de esas condiciones.",
+          "El consentimiento y las reglas de juego responsable también se aplican al canal inbox."
+        ]
+      },
+      "narration": {
+        "pt-BR": "A caixa de mensagens é um canal do site com custo zero, mas consentimento e jogo responsável continuam valendo. Meça o resultado e respeite a expiração configurada.",
+        "en": "The inbox is a zero-cost site channel, but consent and responsible gaming still apply. Measure the result and respect the configured expiration.",
+        "zh-CN": "消息箱是零成本的站点渠道，但仍须遵守同意状态和负责任博彩规则。请衡量效果并遵守设定的过期时间。",
+        "es": "La bandeja es un canal del sitio sin costo, pero el consentimiento y el juego responsable siguen vigentes. Mida el resultado y respete el vencimiento configurado."
+      }
+    }
+  ]
+}

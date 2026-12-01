@@ -357,9 +357,14 @@ export class UpliftService {
         from automation_assignments a where a.automation_id = ${id}
       ) x`);
     const ch = await one(tx, sql`
-      select coalesce(sum(coalesce(w.actual_cost, w.expected_cost)), 0)::float8 as cost, count(*) filter (where w.unpriced)::int as unpriced,
-        array_remove(array_agg(distinct w.currency), null) as currencies
-      from wa_message_costs w join outbound_messages o on o.id = w.message_id where o.source_id = ${id}`);
+      select coalesce(sum(cost), 0)::float8 as cost, count(*) filter (where unpriced)::int as unpriced,
+        array_remove(array_agg(distinct currency), null) as currencies from (
+          select coalesce(w.actual_cost, w.expected_cost) as cost, w.unpriced, w.currency
+            from wa_message_costs w join outbound_messages o on o.id = w.message_id where o.source_id = ${id}
+          union all
+          select cm.cost, (cm.channel = 'sms' and cm.cost > 0 and cm.currency is null) as unpriced, cm.currency
+            from channel_messages cm where cm.source_type = 'journey' and cm.source_id = ${id} and cm.status in ('enviada','entregue','lida')
+        ) costs`);
     const missing = [...base.missing];
     if (Number(ch?.unpriced ?? 0) > 0) missing.push("channel_prices");
     const currencies = (ch?.currencies ?? []) as string[];

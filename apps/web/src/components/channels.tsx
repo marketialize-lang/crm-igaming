@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useQuery } from "@tanstack/react-query";
 import { useTranslations } from "next-intl";
 import { useState, type ComponentType } from "react";
-import { AppWindow, ArrowDown, ArrowUp, Bell, GripVertical, Mail, MessageCircle, Plus, Smartphone, X } from "lucide-react";
+import { AppWindow, ArrowDown, ArrowUp, Bell, GripVertical, Inbox, Mail, MessageCircle, Plus, Smartphone, X } from "lucide-react";
 import { CHANNELS, TEMPLATE_LANGS, channelsApi, type Channel, type ChannelsReport, type LangText, type MultiChannelFields, type TemplateLang } from "@/lib/data";
 import { useApp } from "@/components/providers";
 import { Skeleton, Toggle } from "@/components/ui";
@@ -13,8 +13,8 @@ import { AiWriteButton } from "@/components/ai";
 import { money, num } from "@/lib/format";
 import { cn } from "@/lib/cn";
 
-export const CHANNEL_ICON: Record<Channel, ComponentType<{ size?: number; className?: string }>> = { webpush: Bell, email: Mail, popup: AppWindow, sms: Smartphone, whatsapp: MessageCircle };
-const CHANNEL_COLOR: Record<Channel, string> = { webpush: "text-sky-300", email: "text-accent", popup: "text-violet-300", sms: "text-orange-300", whatsapp: "text-emerald-300" };
+export const CHANNEL_ICON: Record<Channel, ComponentType<{ size?: number; className?: string }>> = { webpush: Bell, email: Mail, popup: AppWindow, inbox: Inbox, sms: Smartphone, whatsapp: MessageCircle };
+const CHANNEL_COLOR: Record<Channel, string> = { webpush: "text-sky-300", email: "text-accent", popup: "text-violet-300", inbox: "text-cyan-300", sms: "text-orange-300", whatsapp: "text-emerald-300" };
 
 export function ChannelBadge({ channel }: { channel: Channel }) {
   const t = useTranslations("channels.names");
@@ -42,13 +42,14 @@ export function channelsFrom(f?: MultiChannelFields & { channelBody?: LangText }
 const clean = (o: LangText) => Object.fromEntries(Object.entries(o).filter(([, v]) => v?.trim())) as LangText;
 
 /** Campos para a API. Sem canais escolhidos = comportamento antigo (so WhatsApp), nada e enviado. */
-export function channelsPayload(v: ChannelsFormValue, opts: { body?: boolean } = {}): MultiChannelFields & { channelBody?: LangText } {
-  if (!v.channels.length) return {};
-  const hasEmail = v.channels.includes("email");
+export function channelsPayload(v: ChannelsFormValue, opts: { body?: boolean; allowInbox?: boolean } = {}): MultiChannelFields & { channelBody?: LangText } {
+  const channels = opts.allowInbox ? v.channels : v.channels.filter((channel) => channel !== "inbox");
+  if (!channels.length) return {};
+  const hasEmail = channels.includes("email");
   const subject = clean(v.subject);
   const body = clean(v.channelBody);
   return {
-    channels: v.channels,
+    channels,
     freeOnly: v.freeOnly || undefined,
     ...(Object.keys(subject).length ? { subject } : {}),
     ...(hasEmail && v.emailTemplateId ? { emailTemplateId: v.emailTemplateId } : {}),
@@ -72,7 +73,7 @@ export function channelsError(v: ChannelsFormValue, opts: { bodyRequired?: boole
  * Seletor de canais em ordem de preferencia (arrastar ou setas). O primeiro canal que serve para a pessoa envia.
  * bodyMode: "none" (regua: o texto do passo vale para todos), "optional" ou "required" (campanha de BM: o WhatsApp usa o modelo da BM).
  */
-export function ChannelPicker({ brandId, value, onChange, bodyMode = "none" }: { brandId: string; value: ChannelsFormValue; onChange: (v: ChannelsFormValue) => void; bodyMode?: "none" | "optional" | "required" }) {
+export function ChannelPicker({ brandId, value, onChange, bodyMode = "none", includeInbox = false }: { brandId: string; value: ChannelsFormValue; onChange: (v: ChannelsFormValue) => void; bodyMode?: "none" | "optional" | "required"; includeInbox?: boolean }) {
   const t = useTranslations("channels.picker");
   const tn = useTranslations("channels.names");
   const [lang, setLang] = useState<TemplateLang>("pt-BR");
@@ -80,9 +81,9 @@ export function ChannelPicker({ brandId, value, onChange, bodyMode = "none" }: {
   const cfgQ = useQuery({ queryKey: ["channels-config", brandId], queryFn: () => channelsApi.config(brandId), enabled: !!brandId, retry: false, staleTime: 60_000 });
   const tplQ = useQuery({ queryKey: ["email-templates", brandId], queryFn: () => channelsApi.templates(brandId), enabled: !!brandId && value.channels.includes("email"), retry: false });
   const set = (patch: Partial<ChannelsFormValue>) => onChange({ ...value, ...patch });
-  const list = value.channels;
-  const available = CHANNELS.filter((c) => !list.includes(c) && !(value.freeOnly && isPaid(c)));
-  const off = (c: Channel) => (c === "whatsapp" || !cfgQ.data ? false : c === "webpush" ? !cfgQ.data.push.enabled : c === "popup" ? !cfgQ.data.popup.enabled : c === "sms" ? !cfgQ.data.sms.usable : !cfgQ.data.email.enabled);
+  const list = value.channels.filter((c) => includeInbox || c !== "inbox");
+  const available = CHANNELS.filter((c) => (includeInbox || c !== "inbox") && !list.includes(c) && !(value.freeOnly && isPaid(c)));
+  const off = (c: Channel) => (c === "whatsapp" || c === "inbox" || !cfgQ.data ? false : c === "webpush" ? !cfgQ.data.push.enabled : c === "popup" ? !cfgQ.data.popup.enabled : c === "sms" ? !cfgQ.data.sms.usable : !cfgQ.data.email.enabled);
   const move = (from: number, to: number) => {
     if (to < 0 || to >= list.length || from === to) return;
     const n = [...list];
@@ -92,7 +93,7 @@ export function ChannelPicker({ brandId, value, onChange, bodyMode = "none" }: {
   };
   const hasEmail = list.includes("email");
   const hasFree = list.some((c) => c !== "whatsapp");
-  const aiChannel = list.includes("email") ? "email" : list.includes("sms") ? "sms" : list.includes("webpush") ? "push" : list.includes("popup") ? "popup" : "whatsapp";
+  const aiChannel = list.includes("email") ? "email" : list.includes("sms") ? "sms" : list.includes("webpush") ? "push" : list.includes("popup") || list.includes("inbox") ? "popup" : "whatsapp";
   const showText = bodyMode !== "none" && hasFree;
   const tpl = tplQ.data?.find((x) => x.id === value.emailTemplateId);
 

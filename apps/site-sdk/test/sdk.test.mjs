@@ -173,3 +173,118 @@ test("gamificação: widgets usam token assinado, eventos idempotentes, roleta e
   assert.match(shopCall.body.idempotencyKey,/^[0-9a-f-]{36}$/i);
   await assert.rejects(CrmSite.trackGamificationEvent("loss",eventId),/perdas nunca/);
 });
+
+test("inbox: lista com token, renderiza texto sem HTML, informa expiração e permite marcar como lida", async () => {
+  const id = "123e4567-e89b-42d3-a456-426614174000";
+  const calls = [];
+  const message = {
+    id, title: "<script>título</script>", body: "<img src=x onerror=alert(1)>", isOffer: true,
+    createdAt: "2026-12-01T10:00:00.000Z", expiresAt: "2027-01-01T10:00:00.000Z", readAt: null, isRead: false,
+  };
+  const fetch = fakeApi({
+    "GET /config": { push: { enabled: false }, popup: { enabled: false }, vapidPublicKey: null },
+    "GET /inbox": { items: [message] },
+    [`POST /inbox/${id}/read`]: { ok: true, readAt: "2026-12-01T12:00:00.000Z" },
+  }, calls);
+  function element(tag) {
+    const node = {
+      tag, children: [], attributes: {}, handlers: {}, parentNode: null,
+      appendChild(child) { child.parentNode = this; this.children.push(child); return child; },
+      removeChild(child) { this.children = this.children.filter((x) => x !== child); child.parentNode = null; return child; },
+      setAttribute(name, value) { this.attributes[name] = value; },
+      addEventListener(name, fn) { this.handlers[name] = fn; },
+      querySelector(selector) { return this.children.find((x) => x.attributes[selector.slice(1, -1)] !== undefined) ?? null; },
+      attachShadow() { this.shadowRoot = element("shadow"); return this.shadowRoot; },
+    };
+    Object.defineProperty(node, "firstChild", { get() { return this.children[0] ?? null; } });
+    return node;
+  }
+  const mount = element("mount");
+  const doc = { documentElement: { lang: "pt-BR" }, querySelector: (selector) => selector === "#inbox" ? mount : null, createElement: element };
+  await CrmSite.init({ apiUrl: "https://crm.test/api/v1", brandKey: "pk", playerToken: "signed-player", lang: "pt-BR", popup: false, fetch, env: { document: doc, navigator: { language: "pt-BR" } } });
+  assert.deepEqual(await CrmSite.getInbox(), [message]);
+  await CrmSite.renderInbox("#inbox");
+  const host = mount.children[0];
+  const all = (node) => [node, ...(node.children ?? []).flatMap(all)];
+  let nodes = all(host.shadowRoot);
+  assert.ok(nodes.some((n) => n.textContent === "<script>título</script>"), "untrusted title is assigned as text, not interpreted as markup");
+  assert.ok(nodes.some((n) => n.textContent === "<img src=x onerror=alert(1)>"), "untrusted body is assigned as text, not interpreted as markup");
+  assert.ok(nodes.some((n) => n.textContent === "Oferta"));
+  assert.ok(nodes.some((n) => typeof n.textContent === "string" && n.textContent.startsWith("Expira em:")));
+  const markRead = nodes.find((n) => n.tag === "button" && n.textContent === "Marcar como lida");
+  assert.ok(markRead);
+  await markRead.handlers.click();
+  nodes = all(host.shadowRoot);
+  assert.ok(nodes.some((n) => n.textContent === "Lida"));
+  assert.equal(nodes.some((n) => n.textContent === "Marcar como lida"), false);
+  assert.deepEqual(calls.filter((c) => c.path === "/inbox").map((c) => c.headers.authorization), ["Bearer signed-player", "Bearer signed-player"]);
+  assert.equal(calls.at(-1).method, "POST");
+  assert.equal(calls.at(-1).path, `/inbox/${id}/read`);
+  assert.equal(calls.at(-1).body && Object.keys(calls.at(-1).body).length, 0);
+});
+
+test("inbox descarta GET e erro atrasados quando troca a conta ou faz logout", async () => {
+  const calls = [];
+  let resolveAccountA;
+  let rejectAfterLogout;
+  let signalAccountA;
+  let signalAfterLogout;
+  const accountAStarted = new Promise((resolve) => { signalAccountA = resolve; });
+  const afterLogoutStarted = new Promise((resolve) => { signalAfterLogout = resolve; });
+  let inboxGets = 0;
+  const response = (body) => ({ ok: true, status: 200, json: async () => body });
+  const fetch = async (url, init) => {
+    const path = new URL(url).pathname.replace("/api/v1/public/site", "");
+    calls.push({ path, method: init.method, headers: init.headers });
+    if (path === "/config") return response({ push: { enabled: false }, popup: { enabled: false }, vapidPublicKey: null });
+    if (path === "/inbox") {
+      inboxGets++;
+      if (inboxGets === 1) {
+        signalAccountA();
+        return new Promise((resolve) => { resolveAccountA = () => resolve(response({ items: [{ id: "a", title: "Account A private message", body: "A", isRead: true, readAt: "2026-01-01", isOffer: false, expiresAt: "2027-01-01" }] })); });
+      }
+      if (inboxGets === 2) return response({ items: [{ id: "b", title: "Account B private message", body: "B", isRead: true, readAt: "2026-01-01", isOffer: false, expiresAt: "2027-01-01" }] });
+      signalAfterLogout();
+      return new Promise((_, reject) => { rejectAfterLogout = () => reject(new Error("stale request failed")); });
+    }
+    throw new Error(`unexpected route ${init.method} ${path}`);
+  };
+  function element(tag) {
+    const node = {
+      tag, children: [], attributes: {}, handlers: {}, parentNode: null,
+      appendChild(child) { child.parentNode = this; this.children.push(child); return child; },
+      removeChild(child) { this.children = this.children.filter((x) => x !== child); child.parentNode = null; return child; },
+      setAttribute(name, value) { this.attributes[name] = value; },
+      addEventListener(name, fn) { this.handlers[name] = fn; },
+      querySelector(selector) { return this.children.find((x) => x.attributes[selector.slice(1, -1)] !== undefined) ?? null; },
+      attachShadow() { this.shadowRoot = element("shadow"); return this.shadowRoot; },
+    };
+    Object.defineProperty(node, "firstChild", { get() { return this.children[0] ?? null; } });
+    return node;
+  }
+  const mount = element("mount");
+  const doc = { documentElement: { lang: "en" }, querySelector: (selector) => selector === "#inbox" ? mount : null, createElement: element };
+  await CrmSite.init({ apiUrl: "https://crm.test/api/v1", brandKey: "pk", playerToken: "token-A", lang: "en", popup: false, fetch, env: { document: doc, navigator: { language: "en" } } });
+  const staleA = CrmSite.renderInbox("#inbox");
+  await accountAStarted;
+  CrmSite.setPlayerToken("token-B");
+  const freshB = await CrmSite.renderInbox("#inbox");
+  assert.equal(freshB[0].title, "Account B private message");
+  resolveAccountA();
+  assert.deepEqual(await staleA, [], "stale account response is discarded");
+  const all = (node) => [node, ...(node.children ?? []).flatMap(all)];
+  let nodes = all(mount.children[0].shadowRoot);
+  assert.ok(nodes.some((n) => n.textContent === "Account B private message"));
+  assert.equal(nodes.some((n) => n.textContent === "Account A private message"), false);
+
+  const staleOnLogout = CrmSite.renderInbox("#inbox");
+  await afterLogoutStarted;
+  CrmSite.setPlayerToken(null);
+  nodes = all(mount.children[0].shadowRoot);
+  assert.equal(mount.children[0].shadowRoot.children.length, 0, "logout clears content already rendered");
+  rejectAfterLogout();
+  assert.deepEqual(await staleOnLogout, [], "stale request failure is also discarded");
+  nodes = all(mount.children[0].shadowRoot);
+  assert.equal(mount.children[0].shadowRoot.children.length, 0, "a stale error does not render into the logged-out page");
+  assert.deepEqual(calls.filter((c) => c.path === "/inbox").map((c) => c.headers.authorization), ["Bearer token-A", "Bearer token-B", "Bearer token-B"]);
+});

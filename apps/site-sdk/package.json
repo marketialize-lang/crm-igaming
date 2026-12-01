@@ -3,7 +3,8 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "Script (sem dependencias) que a casa de apostas coloca no site: Web Push, pop-up e opt-out, ligado ao CRM",
+  "description": "Script sem dependências para Web Push, pop-up, caixa de entrada e opt-out no site da casa, ligado ao CRM",
+  "types": "dist/crm-site.d.ts",
   "scripts": {
     "build": "node scripts/build.mjs",
     "test": "node --test \"test/*.test.mjs\""

@@ -3,10 +3,10 @@
 import { req, qs } from "./http";
 import type { LangText } from "./types";
 
-/** Ordem de preferencia padrao; a lista de um passo/campanha define a ordem real. */
-export const CHANNELS = ["webpush", "email", "popup", "sms", "whatsapp"] as const;
+/** Ordem de preferência padrão; inbox só é elegível em réguas/jornadas. */
+export const CHANNELS = ["webpush", "email", "popup", "inbox", "sms", "whatsapp"] as const;
 export type Channel = (typeof CHANNELS)[number];
-export const FREE_CHANNELS = ["webpush", "email", "popup"] as const;
+export const FREE_CHANNELS = ["webpush", "email", "popup", "inbox"] as const;
 
 /** Campos multicanal aceitos pelo passo de regua e pela campanha. */
 export interface MultiChannelFields {
