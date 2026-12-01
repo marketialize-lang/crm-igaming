@@ -14,6 +14,8 @@ def norm(t): return re.sub(r'\s+', ' ', t).strip()
 for code, k, lang, loc in LANGS:
     M = {src[i]: v[k] for i, v in T.items() if i < len(src) and v[k] != src[i]}
     M.update({p: v[k] for p, v in X.EXTRA.items()})
+    # página em US$ desde 01/12/2026 (Brasil fora dos exemplos): as traduções antigas em R$ valem também para US$
+    M.update({a.replace('R$', 'US$'): b.replace('R$', 'US$') for a, b in list(M.items()) if 'R$' in a})
     s = html
     for a, b in X.RAW.get(code, []):
         if a in s: s = s.replace(a, b)

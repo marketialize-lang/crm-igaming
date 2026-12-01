@@ -192,7 +192,7 @@ background:transparent;box-shadow:none;color:#cbd5e1;font:600 13px/1 var(--upw-f
       </div>
       <div class="upw-gl-proof upw-gl-rv" style="--upw-d:.85s">
         <div class="upw-gl-avatars" aria-hidden="true"><span class="upw-gl-av">BRL</span><span class="upw-gl-av">PHP</span><span class="upw-gl-av">MXN</span><span class="upw-gl-av">NGN</span></div>
-        <p class="upw-gl-count"><strong class="upw-gl-num">12.847</strong> depósitos recuperados en esta simulación<br><b class="upw-gl-week">+<span>214</span></b> jugadores reactivados esta semana</p>
+        <p class="upw-gl-count"><strong class="upw-gl-num">12.847</strong> depósitos recuperados en esta simulación<br><b class="upw-gl-week">+<span>214</span></b> jugadores reactivados en esta simulación</p>
       </div>
     </div>
     <div class="upw-gl-visual">
@@ -206,7 +206,7 @@ background:transparent;box-shadow:none;color:#cbd5e1;font:600 13px/1 var(--upw-f
       </div>
       <div class="upw-gl-bar">
         <div class="upw-gl-cities" role="group" aria-label="Ver moneda e idiomas de un mercado">
-          <button class="upw-gl-city" type="button" aria-pressed="false" data-lat="-23.55" data-lon="-46.63" data-pais="Brasil" data-alunos="BRL" data-hoje="PT">São Paulo</button>
+          <button class="upw-gl-city" type="button" aria-pressed="false" data-lat="4.71" data-lon="-74.07" data-pais="Colombia" data-alunos="COP" data-hoje="ES">Bogotá</button>
           <button class="upw-gl-city" type="button" aria-pressed="false" data-lat="19.43" data-lon="-99.13" data-pais="México" data-alunos="MXN" data-hoje="ES">Ciudad de México</button>
           <button class="upw-gl-city" type="button" aria-pressed="false" data-lat="-12.05" data-lon="-77.04" data-pais="Perú" data-alunos="PEN" data-hoje="ES">Lima</button>
           <button class="upw-gl-city" type="button" aria-pressed="false" data-lat="6.52" data-lon="3.38" data-pais="Nigeria" data-alunos="NGN" data-hoje="EN">Lagos</button>
@@ -1176,9 +1176,9 @@ document.addEventListener('visibilitychange', function () { if (document.hidden)
   <div class="upw-bento__grid">
     <article class="upw-bento__c is-a" data-start="128430">
       <div style="display:flex;justify-content:space-between;gap:12px"><h3>Depósitos de hoy</h3><span class="upw-bento__live">En vivo</span></div>
-      <div class="upw-bento__num"><b class="upw-bento__val">R$ 128.430</b><span class="upw-bento__badge">+12,4%</span></div>
+      <div class="upw-bento__num"><b class="upw-bento__val">US$ 128.430</b><span class="upw-bento__badge">+12,4%</span></div>
       <p>Cada depósito entra al instante, con el jugador, el origen y el influencer que lo trajo. Ilustración del panel.</p>
-      <div class="upw-bento__vis"><svg class="upw-bento__chart" aria-hidden="true"></svg><span class="upw-bento__tip">R$ 0</span></div>
+      <div class="upw-bento__vis"><svg class="upw-bento__chart" aria-hidden="true"></svg><span class="upw-bento__tip">US$ 0</span></div>
     </article>
     <article class="upw-bento__c is-b">
       <h3>Se conecta con lo que usas</h3><p>Tu plataforma, tu BM de Meta, Pixel, SMS, e-mail, push, pop-up en el sitio y Telegram.</p>
@@ -1223,7 +1223,7 @@ document.addEventListener('visibilitychange', function () { if (document.hidden)
 <script>
   (function () {
     var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches, NS = 'http://www.w3.org/2000/svg';
-    var brl = new Intl.NumberFormat('es-ES', { style: 'currency', currency: 'BRL', maximumFractionDigits: 0 });
+    var brl = new Intl.NumberFormat('es-ES', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 });
     document.querySelectorAll('.upw-bento').forEach(function (root) {
       if (root.dataset.upwOn) return; root.dataset.upwOn = '1';
       var visible = false, raf = 0, lastT = 0, tickAt = 0, pingAt = 0, barAt = 0;
@@ -1292,19 +1292,19 @@ document.addEventListener('visibilitychange', function () { if (document.hidden)
     <div>
       <span class="cf-index">03 / A dónde va el dinero</span>
       <h2 id="cf-t" data-anot-box><span data-anot="riscado" data-nota="Quedan 445 mil">Un millón</span> de GGR <em>llega menor</em> a tu bolsillo.</h2>
-      <p class="cf-lead">Sigue un mes de una casa con R$ 1 millón de GGR. Cada línea que se enciende es un descuento que el panel de GGR esconde y que CAIYUAN muestra por jugador.</p>
-      <div class="cf-big"><small id="cf-lbl">GGR del mes</small><span class="cf-num" id="cf-num">R$ 1.000.000</span></div>
+      <p class="cf-lead">Sigue un mes de una casa con US$ 1 millón de GGR. Cada línea que se enciende es un descuento que el panel de GGR esconde y que CAIYUAN muestra por jugador.</p>
+      <div class="cf-big"><small id="cf-lbl">GGR del mes</small><span class="cf-num" id="cf-num">US$ 1.000.000</span></div>
     </div>
     <div>
       <div class="cf-rows">
-        <div class="cf-row" data-v="1000000"><b>GGR del mes</b><span>El número que todo dueño mira primero</span><i>R$ 1.000.000</i><div class="cf-bar"><s></s></div></div>
-        <div class="cf-row cost" data-v="-140000"><b>Royalty de proveedores</b><span>Cada estudio cobra una parte del GGR de sus juegos</span><i>− R$ 140.000</i><div class="cf-bar"><s></s></div></div>
-        <div class="cf-row cost" data-v="-120000"><b>Impuesto del país</b><span>Una tasa distinta en cada licencia, con fecha de vigencia</span><i>− R$ 120.000</i><div class="cf-bar"><s></s></div></div>
-        <div class="cf-row cost" data-v="-45000"><b>Comisiones de pago</b><span>PIX, billeteras y tarjetas, en depósitos y retiros</span><i>− R$ 45.000</i><div class="cf-bar"><s></s></div></div>
-        <div class="cf-row cost" data-v="-100000"><b>Bonos</b><span>Parte fue para quien iba a depositar de todos modos</span><i>− R$ 100.000</i><div class="cf-bar"><s></s></div></div>
-        <div class="cf-row cost" data-v="-150000"><b>Afiliados e influencers</b><span>CPA y RevShare, incluso de depositantes que nunca volvieron</span><i>− R$ 150.000</i><div class="cf-bar"><s></s></div></div>
-        <div class="cf-row total" data-v="445000" data-total="1"><b>Ganancia real</b><span>Lo que queda antes de equipo, medios y servidores</span><i>R$ 445.000</i><div class="cf-bar"><s></s></div></div>
-        <div class="cf-row own" data-v="140000" data-own="1"><b>Con juegos sin royalty</b><span>El mismo volumen en los juegos originales de CAIYUAN devuelve la línea del royalty</span><i>+ R$ 140.000</i><div class="cf-bar"><s></s></div></div>
+        <div class="cf-row" data-v="1000000"><b>GGR del mes</b><span>El número que todo dueño mira primero</span><i>US$ 1.000.000</i><div class="cf-bar"><s></s></div></div>
+        <div class="cf-row cost" data-v="-140000"><b>Royalty de proveedores</b><span>Cada estudio cobra una parte del GGR de sus juegos</span><i>− US$ 140.000</i><div class="cf-bar"><s></s></div></div>
+        <div class="cf-row cost" data-v="-120000"><b>Impuesto del país</b><span>Una tasa distinta en cada licencia, con fecha de vigencia</span><i>− US$ 120.000</i><div class="cf-bar"><s></s></div></div>
+        <div class="cf-row cost" data-v="-45000"><b>Comisiones de pago</b><span>Billeteras locales, tarjetas y cripto, en el depósito y en el retiro</span><i>− US$ 45.000</i><div class="cf-bar"><s></s></div></div>
+        <div class="cf-row cost" data-v="-100000"><b>Bonos</b><span>Parte fue para quien iba a depositar de todos modos</span><i>− US$ 100.000</i><div class="cf-bar"><s></s></div></div>
+        <div class="cf-row cost" data-v="-150000"><b>Afiliados e influencers</b><span>CPA y RevShare, incluso de depositantes que nunca volvieron</span><i>− US$ 150.000</i><div class="cf-bar"><s></s></div></div>
+        <div class="cf-row total" data-v="445000" data-total="1"><b>Ganancia real</b><span>Lo que queda antes de equipo, medios y servidores</span><i>US$ 445.000</i><div class="cf-bar"><s></s></div></div>
+        <div class="cf-row own" data-v="140000" data-own="1"><b>Con juegos propios</b><span>Si ese volumen corriera en juegos propios, sin royalty, esta línea volvería a la casa</span><i>+ US$ 140.000</i><div class="cf-bar"><s></s></div></div>
       </div>
       <p class="cf-note">Ejemplo ilustrativo con porcentajes dentro de los rangos del mercado. Los números de tu casa salen en el diagnóstico gratuito.</p>
     </div>
@@ -1315,7 +1315,7 @@ document.addEventListener('visibilitychange', function () { if (document.hidden)
   var sec=document.querySelector('.cf'); if(!sec) return;
   var rows=[].slice.call(sec.querySelectorAll('.cf-row')), num=document.getElementById('cf-num'), lbl=document.getElementById('cf-lbl'),
       still=matchMedia('(prefers-reduced-motion: reduce)').matches, shown=-1, cur=1000000, target=1000000, raf=0;
-  function fmt(n){return 'R$ '+Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g,'.');}
+  function fmt(n){return 'US$ '+Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g,'.');}
   function tick(){ cur+= (target-cur)*.12; if(Math.abs(target-cur)<500) cur=target; num.textContent=fmt(cur); raf=cur!==target?requestAnimationFrame(tick):0; }
   function show(k){
     if(k===shown) return; shown=k; var total=1000000;
@@ -1378,7 +1378,7 @@ document.addEventListener('visibilitychange', function () { if (document.hidden)
 (function(){
   var board=document.querySelector('.kb-board'); if(!board) return;
   var COLS=[['novo','Nuevo','#9a9996'],['fogo','On fire','#ff3b30'],['quente','Caliente','#ff6a00'],['morno','Tibio','#f5b041'],['frio','Frío','#6cb4ff'],['gelo','Congelado','#a9d8ff']];
-  var ORIG=['Influencer Fonseca','Link de la bio','Influencer Lia','Pixel de Meta','Referido','Influencer Neto'], C=['BR','PH','MX','PE','NG'];
+  var ORIG=['Influencer Fonseca','Link de la bio','Influencer Lia','Pixel de Meta','Referido','Influencer Neto'], C=['CO','PH','MX','PE','NG'];
   var seed=11; function r(){seed=(seed*16807)%2147483647;return seed/2147483647;}
   var cols={}, n=0;
   COLS.forEach(function(c){var el=document.createElement('div');el.className='kb-col';el.dataset.col=c[0];el.style.setProperty('--c',c[2]);
@@ -1387,7 +1387,7 @@ document.addEventListener('visibilitychange', function () { if (document.hidden)
   function card(col){ var el=document.createElement('div'); el.className='kb-card'; el.draggable=true; el.dataset.v=(20+Math.floor(r()*48)*10); el.dataset.c=C[Math.floor(r()*C.length)];
     el.innerHTML='<p>#'+(48000+Math.floor(r()*9000))+' · '+el.dataset.c+'</p><small></small><small>'+ORIG[Math.floor(r()*ORIG.length)]+'</small><em></em>';
     place(el,col,true); return el; }
-  function paint(el,col){ el.style.setProperty('--c',cols[col].style.getPropertyValue('--c')); el.querySelector('small').textContent=info(col); el.querySelector('em').textContent=({BR:'R$ ',PH:'₱ ',MX:'MX$ ',PE:'S/ ',NG:'₦ '})[el.dataset.c]+el.dataset.v; }
+  function paint(el,col){ el.style.setProperty('--c',cols[col].style.getPropertyValue('--c')); el.querySelector('small').textContent=info(col); el.querySelector('em').textContent=({BR:'US$ ',PH:'₱ ',MX:'MX$ ',PE:'S/ ',NG:'₦ '})[el.dataset.c]+el.dataset.v; }
   function count(){ COLS.forEach(function(c){cols[c[0]].querySelector('b').textContent=cols[c[0]].querySelectorAll('.kb-card').length;}); }
   function place(el,col,first){ // FLIP: anima do lugar antigo até o novo
     var a=first?null:el.getBoundingClientRect(); paint(el,col);
@@ -1473,7 +1473,7 @@ document.addEventListener('visibilitychange', function () { if (document.hidden)
   <header class="ds-head">
     <p class="ds-idx">05 / Envíos y canales</p>
     <h2 id="ds-t" data-anot-box>El flujo insiste por ti. Y se <span data-anot="marca-texto">detiene</span> cuando deposita.</h2>
-    <p class="ds-lead">Armas el flujo una vez. El WhatsApp sale por tu propia BM, el SMS por el proveedor que elijas, y además hay e-mail, push y popup en el sitio. Cada jugador lo recibe en su idioma, con su nombre y su bono. Si deposita a mitad de camino, el flujo se aparta al instante. Y como todo sale por la BM de la casa, la conversación y el contacto del jugador siguen contigo cuando un agente se va.</p>
+    <p class="ds-lead">Armas el flujo (la secuencia automática de mensajes) una vez. Cada mensaje sale por el canal que tu licencia y las reglas de cada plataforma permiten: WhatsApp oficial donde Meta autorizó a tu casa, SMS por el proveedor que elijas, e-mail, push y pop-up en el sitio. Cada jugador lo recibe en su idioma, con su nombre y su bono. Si deposita a mitad de camino, el flujo se aparta al instante. Y como las conversaciones quedan en tu base, el contacto del jugador sigue con la casa cuando un agente se va.</p>
   </header>
   <div class="ds-grid">
     <ol class="ds-flow" aria-label="Ejemplo de flujo de reactivación"><span class="ds-fill" aria-hidden="true"></span></ol>
@@ -1488,7 +1488,7 @@ document.addEventListener('visibilitychange', function () { if (document.hidden)
   var flow=document.querySelector('.ds-flow'); if(!flow) return;
   var fill=flow.querySelector('.ds-fill'), stack=document.querySelector('.ds-stack'), clock=document.querySelector('.ds-clock'), date=document.querySelector('.ds-date'), lang=document.querySelector('.ds-lang');
   var STEPS=[['⏱','Disparador','3 días sin depositar','automático'],['W','WhatsApp por tu BM','con el nombre y el bono del jugador','canal pago'],['⌛','Esperar 2 horas','',''],['?','¿Todavía no depositó?','el flujo verifica antes de cada envío','condición'],['S','SMS por tu proveedor','recordatorio corto con link','canal pago'],['✓','Depositó','flujo cerrado para este jugador',''],['@','E-mail mañana a las 10 h','no hizo falta enviarlo','cancelado']];
-  var SC=[{who:'Marina',d:'Quarta, 25 de novembro',l:'Portugués',dep:'R$ 120',wa:'Oi Marina, separei 50 rodadas grátis para você hoje. Toque para pegar.',sms:'Marina, suas 50 rodadas vencem às 23h. Toque no link para usar.'},
+  var SC=[{who:'Marina',d:'Quarta, 25 de novembro',l:'Portugués',dep:'US$ 120',wa:'Oi Marina, separei 50 rodadas grátis para você hoje. Toque para pegar.',sms:'Marina, suas 50 rodadas vencem às 23h. Toque no link para usar.'},
           {who:'Diego',d:'Miércoles, 25 de noviembre',l:'Español',dep:'MX$ 300',wa:'Hola Diego, te guardé 50 giros gratis para hoy. Toca para activarlos.',sms:'Diego, tus giros vencen a las 23h. Toca el enlace para usarlos.'},
           {who:'Joy',d:'Wednesday, November 25',l:'Inglés',dep:'₱ 500',wa:'Hi Joy, we saved 50 free spins for you today. Tap to claim them.',sms:'Joy, your free spins expire at 11pm. Tap the link to use them.'}];
   var li=STEPS.map(function(s){var el=document.createElement('li');el.className='ds-step';
@@ -1612,7 +1612,7 @@ document.addEventListener('visibilitychange', function () { if (document.hidden)
     for(k=d;k>=1;k--) lo+='L'+X(k).toFixed(1)+' '+Y(est[k-1]-hw(k)).toFixed(1);
     if(d>=1){ o+='<path d="'+up+lo+'Z" fill="rgba(255,106,0,.18)"/><path d="'+ln+'" fill="none" stroke="#ff6a00" stroke-width="2.5" stroke-linejoin="round"/>';
       o+='<circle cx="'+X(d).toFixed(1)+'" cy="'+Y(est[d-1]).toFixed(1)+'" r="5" fill="#0b0b0b" stroke="#ff6a00" stroke-width="2.5"/>'; }
-    o+='<text x="40" y="14">ganancia real extra por jugador (R$), con la franja de incertidumbre</text>';
+    o+='<text x="40" y="14">ganancia real extra por jugador (US$), con la franja de incertidumbre</text>';
     [1,7,14].forEach(function(k){o+='<text x="'+X(k)+'" y="178" text-anchor="middle">dia '+k+'</text>';});
     svg.innerHTML=o; }
   function render(d){
@@ -1623,7 +1623,7 @@ document.addEventListener('visibilitychange', function () { if (document.hidden)
     ra.textContent=Math.round(pt/N*100)+'% depositó'; rc.textContent=Math.round(pc/N*100)+'% depositó';
     chart(d);
     var low=est[d-1]-hw(d);
-    if(low>0){ vbox.classList.add('ok'); vt.textContent='Probado: el flujo da ganancia.'; vv.textContent='+R$ '+est[d-1].toFixed(2).replace('.',',')+' por jugador'; }
+    if(low>0){ vbox.classList.add('ok'); vt.textContent='Probado: el flujo da ganancia.'; vv.textContent='+US$ '+est[d-1].toFixed(2).replace('.',',')+' por jugador'; }
     else { vbox.classList.remove('ok'); vt.textContent='Midiendo. Todavía no se puede afirmar.'; vv.textContent=''; }
     items.forEach(function(li){ var at=+li.dataset.at, st=li.querySelector('.pv-st'); var on=d>=at; st.className='pv-st'+(on?' '+li.dataset.st:''); st.textContent=on?li.dataset.txt:(at===99?'Midiendo · día 6':'Midiendo'); li.classList.toggle('cut',on&&li.dataset.st==='bad'); });
     var a=Math.min(80,50+Math.max(0,d-3)*3); arms[0].querySelector('i').style.width=a+'%'; arms[0].querySelector('b').textContent=a+'%'; arms[1].querySelector('i').style.width=(100-a)+'%'; arms[1].querySelector('b').textContent=(100-a)+'%';
@@ -1711,7 +1711,7 @@ document.addEventListener('visibilitychange', function () { if (document.hidden)
   <header class="mt-head">
     <p class="mt-idx">07 / Motores de ganancia</p>
     <h2 id="mt-t" data-anot-box>Donde el dinero <span data-anot="marca-texto">se escapa</span>, hay un motor <em>cerrando la llave</em>.</h2>
-    <p class="mt-lead">Seis motores corren solos sobre la ganancia real de cada jugador y de cada juego. Cuando uno encuentra dinero, la acción aparece en la fila con el valor esperado. Apruebas con un clic o lo dejas en automático.</p>
+    <p class="mt-lead">Seis motores funcionan solos sobre la ganancia real de cada jugador y de cada juego. Cuando uno encuentra dinero, la acción aparece en la cola con el valor esperado. Apruebas con un clic o lo dejas en automático. Los valores de abajo son simulaciones.</p>
   </header>
   <div class="mt-grid">
     <div class="mt-tabs" role="tablist" aria-label="Motores de ganancia"></div>
@@ -1723,29 +1723,29 @@ document.addEventListener('visibilitychange', function () { if (document.hidden)
 (function(){
   var sec=document.querySelector('.mt'); if(!sec) return;
   var tabs=sec.querySelector('.mt-tabs'), stage=sec.querySelector('.mt-stage'), T=[];
-  function brl(v,c){return (v<0?'−':'')+(c||'R$ ')+Math.abs(Math.round(v)).toLocaleString('es-ES');}
+  function brl(v,c){return (v<0?'−':'')+(c||'US$ ')+Math.abs(Math.round(v)).toLocaleString('es-ES');}
   function later(ms,f){T.push(setTimeout(f,ms));}
   function count(el,to,ms,c){var s=performance.now();(function st(n){var k=Math.min(1,(n-s)/ms),e=1-Math.pow(1-k,3);el.textContent=brl(to*e,c);if(k<1)T.push(requestAnimationFrame(st));})(s);}
   var M=[
    {n:'Bono desperdiciado',d:'Encuentra los grupos donde el bono no cambia nada, porque el jugador iba a depositar igual, y lo corta ahí.',run:function(){
      var R=[['VIP que deposita cada semana','efecto del bono cerca de cero',2,'bad','cortar'],['Recarga del viernes por la noche','efecto del bono cerca de cero',-3,'bad','cortar'],['Se registró y no depositó','el bono hace depositar',38,'ok','manter'],['Tibio, de 3 a 7 días','el bono hace volver',24,'ok','manter'],['Congelado, más de 30 días','el bono hace volver poco',9,'ok','manter']];
-     stage.innerHTML='<p class="mt-cap"><span>Efecto del bono por grupo · medido con grupo de control</span><b>en vivo</b></p>'+R.map(function(r){return '<div class="mt-row"><span class="nm">'+r[0]+'<small>'+r[1]+'</small></span><span class="mt-bar"><i></i></span><span class="mt-tag">midiendo</span></div>';}).join('')+'<div class="mt-big"><span>Bono que deja de salir por mes</span><b class="v">R$ 0</b></div>';
+     stage.innerHTML='<p class="mt-cap"><span>Efecto del bono por grupo · medido con grupo de control</span><b>en vivo</b></p>'+R.map(function(r){return '<div class="mt-row"><span class="nm">'+r[0]+'<small>'+r[1]+'</small></span><span class="mt-bar"><i></i></span><span class="mt-tag">midiendo</span></div>';}).join('')+'<div class="mt-big"><span>Bono que deja de salir por mes</span><b class="v">US$ 0</b></div>';
      var rows=stage.querySelectorAll('.mt-row');
      R.forEach(function(r,i){later(300+i*250,function(){var b=rows[i].querySelector('i'),w=Math.abs(r[2])*1.1;b.style.background=r[2]>10?'#5be3a6':'#ffb27a';b.style.left=(r[2]>=0?50:50-w)+'%';b.style.width=w+'%';});
        later(2000+i*350,function(){var t=rows[i].querySelector('.mt-tag');t.className='mt-tag '+r[3];t.textContent=r[3]==='bad'?'bono cortado':'bono mantenido';if(r[3]==='bad')rows[i].classList.add('cut');});});
      later(2900,function(){count(stage.querySelector('.v'),31200,1400);});}},
-   {n:'Giros gratis en lugar de dinero',d:'Cuando los giros gratis cuestan menos que un bono en dinero, CAIYUAN envía la orden para que tu plataforma los otorgue.',run:function(){
-     stage.innerHTML='<p class="mt-cap"><span>Misma oferta, dos costos</span><b>jugador: #51325</b></p><div class="mt-vs"><div class="mt-box a"><p>R$ 20 de bono en dinero</p><dl><dt>Valor entregado</dt><dd>R$ 20,00</dd><dt>Royalty del proveedor</dt><dd>—</dd><div class="tot"><span>Costo para la casa</span><span>R$ 20,00</span></div></dl></div><div class="mt-box b"><p>20 giros de R$ 1 en el juego del creador</p><dl><dt>Retorno esperado por el RTP</dt><dd>R$ 19,30</dd><dt>Parte que vuelve en apuestas</dt><dd>−R$ 11,60</dd><dt>Tarifa de giro al proveedor</dt><dd>R$ 0,00</dd><div class="tot"><span>Costo para la casa</span><span>R$ 7,70</span></div></dl></div></div><div class="mt-term"></div><p class="mt-note2">Valores ilustrativos. El costo real sale del RTP y la apuesta de cada juego registrado, y el juego del creador no paga tarifa de giro al proveedor.</p>';
+   {n:'Giros gratis en lugar de dinero',d:'Cuando los giros gratis traen más ganancia real que el bono en dinero en un grupo de jugadores, CAIYUAN manda la orden para que tu plataforma los otorgue.',run:function(){
+     stage.innerHTML='<p class="mt-cap"><span>Misma oferta, dos costos</span><b>jugador: #51325</b></p><div class="mt-vs"><div class="mt-box a"><p>US$ 20 de bono en dinero</p><dl><dt>Costo para la casa</dt><dd>US$ 20,00</dd><div class="tot"><span>Ganancia real extra vs. control</span><span>US$ 4,10</span></div></dl></div><div class="mt-box b"><p>20 giros de US$ 1</p><dl><dt>Costo por el RTP del juego</dt><dd>US$ 19,30</dd><div class="tot"><span>Ganancia real extra vs. control</span><span>US$ 9,80</span></div></dl></div></div><div class="mt-term"></div><p class="mt-note2">Valores ilustrativos. La elección usa la ganancia real medida con grupo de control en cada grupo de jugadores.</p>';
      later(1600,function(){stage.querySelector('.b').classList.add('win');});
-     var term=stage.querySelector('.mt-term'), L=['→ acción: conceder_rodadas_gratis','  jugador #51325 · 20 giros · juego del creador','  firma HMAC verificada por tu plataforma','<span class="g">✓ giros otorgados. Ahorro en esta oferta: R$ 12,30</span>'];
+     var term=stage.querySelector('.mt-term'), L=['→ acción: conceder_rodadas_gratis','  jugador #51325 · 20 giros','  firma HMAC verificada por tu plataforma','<span class="g">✓ giros otorgados. Esta oferta dio más ganancia real en el grupo de control</span>'];
      L.forEach(function(l,i){later(2400+i*650,function(){term.innerHTML+=(i?'<br>':'')+l;});});}},
    {n:'Fila de dinero de 1 clic',d:'Cada mañana, las acciones que valen dinero ordenadas por valor. Cada una dice cuánto debe rendir.',run:function(){
      var Q=[['Recargar el canal GCash antes de las 18 h','radar de retiros',null],['Llevar el flujo probado a la casa 2','la reactivación de 7 días probó ganancia en la casa 1',18400],['Detener el bono del grupo VIP semanal','bono desperdiciado',12600],['Contactar 3 ballenas paradas hace 9 días','por el gerente VIP',9800],['Pausar el bono de recarga 50%','daba pérdida en el control',4200]];
-     stage.innerHTML='<p class="mt-cap"><span>Fila de dinero · hoy</span><b>aprobado hoy <span class="ap">R$ 0</span></b></p><div class="mt-q">'+Q.map(function(q){return '<div class="mt-qi"><span>'+q[0]+'<small>'+q[1]+'</small></span><b>'+(q[2]?'+'+brl(q[2])+'/mes':'evita retiros trabados')+'</b><u>Aprobar</u></div>';}).join('')+'</div>';
+     stage.innerHTML='<p class="mt-cap"><span>Fila de dinero · hoy</span><b>aprobado hoy <span class="ap">US$ 0</span></b></p><div class="mt-q">'+Q.map(function(q){return '<div class="mt-qi"><span>'+q[0]+'<small>'+q[1]+'</small></span><b>'+(q[2]?'+'+brl(q[2])+'/mes':'evita retiros trabados')+'</b><u>Aprobar</u></div>';}).join('')+'</div>';
      var items=stage.querySelectorAll('.mt-qi'), ap=stage.querySelector('.ap'), tot=0;
      [1,2,3].forEach(function(i,k){later(1300+k*1500,function(){var u=items[i].querySelector('u');u.classList.add('press');later(220,function(){u.classList.remove('press');items[i].classList.add('out');tot+=Q[i][2];ap.textContent=brl(tot);});});});}},
    {n:'Radar de retiros',d:'Prevé los retiros de las próximas horas por canal de pago y avisa antes de que se acabe el saldo del canal.',run:function(){
-     var C=[['PIX','R$ 420 mil','prev. 24 h: R$ 190 mil',82,40],['GCash','₱ 260 mil','prev. 24 h: ₱ 440 mil',30,58],['USDT','US$ 61 mil','prev. 24 h: US$ 22 mil',74,30]];
+     var C=[['VISA','US$ 420 mil','prev. 24 h: US$ 190 mil',82,40],['GCash','₱ 260 mil','prev. 24 h: ₱ 440 mil',30,58],['USDT','US$ 61 mil','prev. 24 h: US$ 22 mil',74,30]];
      stage.innerHTML='<p class="mt-cap"><span>Saldo del canal vs. retiros previstos para 24 h</span><b>se actualiza con cada retiro</b></p>'+C.map(function(c){return '<div class="mt-ch"><b>'+c[0]+'</b><span class="tr"><i style="width:0"></i><em style="left:'+c[4]+'%"></em></span><small>'+c[1]+'<br>'+c[2]+'</small></div>';}).join('')+'<p class="mt-note2">La línea blanca es el total de retiros previstos para las próximas 24 horas.</p><div class="mt-alert">GCash: el saldo cruza el piso cerca de las 18 h. Recarga sugerida: ₱ 200 mil. El radar solo avisa: ningún retiro se retiene ni se atrasa.</div>';
      var rows=stage.querySelectorAll('.mt-ch');
      C.forEach(function(c,i){later(300+i*200,function(){rows[i].querySelector('i').style.width=c[3]+'%';});});
@@ -1754,12 +1754,12 @@ document.addEventListener('visibilitychange', function () { if (document.hidden)
    {n:'Ganancia por juego',d:'El juego que más factura no siempre es el que más dinero deja. El ranking cambia cuando entra el royalty.',run:function(){
      var G=[['Fortune Slot X',410,18],['Ruleta en vivo',380,25],['Crash Rocket',300,14],['Fruta Dorada',290,0,1],['Mines Pro',150,10]];
      G.forEach(function(g){g.lr=g[1]*(1-g[2]/100);});
-     stage.innerHTML='<p class="mt-cap"><span>Juegos del mes · en miles de R$</span><b class="lbl">ordenado por GGR</b></p><div class="mt-tbl"><div class="mt-gr hd"><span>Juego</span><span>GGR</span><span>Royalty</span><span>Ganancia real</span></div></div><p class="mt-note2">Valores ilustrativos. Aquí la ganancia real es el GGR menos el royalty del proveedor. En tu casa entran también bonos, comisiones e impuestos.</p>';
+     stage.innerHTML='<p class="mt-cap"><span>Juegos del mes · en miles de US$</span><b class="lbl">ordenado por GGR</b></p><div class="mt-tbl"><div class="mt-gr hd"><span>Juego</span><span>GGR</span><span>Royalty</span><span>Ganancia real</span></div></div><p class="mt-note2">Valores ilustrativos. Aquí la ganancia real es el GGR menos el royalty del proveedor. En tu casa entran también bonos, comisiones e impuestos.</p>';
      var tbl=stage.querySelector('.mt-tbl'), el=G.map(function(g,i){var d=document.createElement('div');d.className='mt-gr';d.style.top=(30+i*52)+'px';d.innerHTML='<span>'+g[0]+(g[3]?'<span class="mt-badge">creador</span>':'')+'</span><span>'+g[1]+'</span><span>'+g[2]+'%</span><span class="lr">'+Math.round(g.lr)+'</span>';tbl.appendChild(d);return d;});
      tbl.style.height=(30+G.length*52)+'px';
      later(2000,function(){stage.querySelector('.lbl').textContent='ordenado por ganancia real';var o=G.map(function(g,i){return i;}).sort(function(a,b){return G[b].lr-G[a].lr;});o.forEach(function(gi,pos){el[gi].style.top=(30+pos*52)+'px';});});}},
-   {n:'Juegos del creador sin royalty',d:'En la recomendación de juegos, el gusto del jugador va primero. El juego sin royalty solo gana en el empate, y nunca con un RTP menor.',run:function(){
-     stage.innerHTML='<p class="mt-cap"><span>Próximo juego sugerido para #50030</span><b>le gustan los slots de frutas</b></p><div class="mt-sw"><span class="on">Con royalty</span><span>Sin royalty</span></div><div class="mt-vs"><div class="mt-box a"><p>Fruit Party de proveedor</p><dl><dt>Afinidad con el jugador</dt><dd>0,82</dd><dt>RTP</dt><dd>96,5%</dd><dt>Royalty</dt><dd>14%</dd></dl></div><div class="mt-box b"><p>Fruta Dorada <span class="mt-badge">Juego del creador de CAIYUAN</span></p><dl><dt>Afinidad con el jugador</dt><dd>0,81</dd><dt>RTP</dt><dd>96,5%</dd><dt>Royalty</dt><dd>0%</dd></dl></div></div><div class="mt-big"><span>Ganancia real extra por mes con la prioridad activada</span><b class="v">R$ 0</b></div><p class="mt-note2">Regla fija en el código: nunca sugiere un juego con RTP menor que el de una alternativa equivalente. El sello es visible y la prioridad se activa y desactiva por casa.</p>';
+   {n:'Juegos propios sin royalty',d:'Si tu casa tiene juegos propios, CAIYUAN muestra su ganancia real. En la recomendación, el gusto del jugador va primero: el juego propio solo gana en empate, y nunca con RTP menor.',run:function(){
+     stage.innerHTML='<p class="mt-cap"><span>Próximo juego sugerido para #50030</span><b>le gustan los slots de frutas</b></p><div class="mt-sw"><span class="on">Con royalty</span><span>Sin royalty</span></div><div class="mt-vs"><div class="mt-box a"><p>Fruit Party de proveedor</p><dl><dt>Afinidad con el jugador</dt><dd>0,82</dd><dt>RTP</dt><dd>96,5%</dd><dt>Royalty</dt><dd>14%</dd></dl></div><div class="mt-box b"><p>Fruta Dorada <span class="mt-badge">Juego del creador de CAIYUAN</span></p><dl><dt>Afinidad con el jugador</dt><dd>0,81</dd><dt>RTP</dt><dd>96,5%</dd><dt>Royalty</dt><dd>0%</dd></dl></div></div><div class="mt-big"><span>Ganancia real extra por mes con la prioridad activada</span><b class="v">US$ 0</b></div><p class="mt-note2">Regla fija en el código: nunca sugiere un juego con RTP menor que el de una alternativa equivalente. El sello es visible y la prioridad se activa y desactiva por casa.</p>';
      var sw=stage.querySelectorAll('.mt-sw span');
      later(1500,function(){sw[0].classList.remove('on');sw[1].classList.add('on');stage.querySelector('.b').classList.add('win');});
      later(2100,function(){count(stage.querySelector('.v'),21000,1300);});}}];
@@ -1830,12 +1830,12 @@ document.addEventListener('visibilitychange', function () { if (document.hidden)
   <div class="sim-in">
     <div>
       <p class="sim-idx">08 / Simulador de ganancia</p>
-      <h2 id="sim-t" data-anot-box>¿Cuánto deja tu casa <span data-anot="marca-texto">sobre la mesa</span> por mes? <span class="dim">Arrastra y mira.</span></h2>
+      <h2 id="sim-t" data-anot-box>Arrastra y mira cuánto deja tu casa <span data-anot="marca-texto">sobre la mesa</span> <span class="dim">por mes.</span></h2>
       <p class="sim-lead">Pon el GGR del mes, el royalty que pagas y cuánto del bono va a quien iba a depositar de todos modos. La cuenta muestra lo que vuelve a la caja en 12 meses. Adentro, CAIYUAN mide estos números con grupo de control; aquí usas los tuyos.</p>
       <div class="sim-ctl">
-        <div class="sim-row"><label for="sim-ggr">GGR de la casa por mes</label><output class="sim-o-ggr" for="sim-ggr">R$ 1.000.000</output></div>
+        <div class="sim-row"><label for="sim-ggr">GGR de la casa por mes</label><output class="sim-o-ggr" for="sim-ggr">US$ 1.000.000</output></div>
         <input class="sim-range" id="sim-ggr" type="range" min="100000" max="10000000" step="50000" value="1000000" data-f="ggr">
-        <div class="sim-scale" aria-hidden="true"><span>R$ 100 mil</span><span>R$ 10 millones</span></div>
+        <div class="sim-scale" aria-hidden="true"><span>US$ 100 mil</span><span>US$ 10 millones</span></div>
       </div>
       <fieldset class="sim-reg">
         <legend>Royalty promedio de tus proveedores</legend>
@@ -1857,11 +1857,11 @@ document.addEventListener('visibilitychange', function () { if (document.hidden)
       </div>
     </div>
     <div class="sim-card" aria-live="polite">
-      <p class="sim-top"><span>Vuelve a la caja en 12 meses</span><span>Por mes <b class="sim-mes">R$ 51.000</b></span></p>
-      <p class="sim-total"><small>R$</small><span class="sim-tv">0</span></p>
+      <p class="sim-top"><span>Vuelve a la caja en 12 meses</span><span>Por mes <b class="sim-mes">US$ 51.000</b></span></p>
+      <p class="sim-total"><small>US$</small><span class="sim-tv">0</span></p>
       <div class="sim-stats">
-        <div class="sim-stat"><small>Royalty que queda contigo</small><b class="sim-r">R$ 21.000</b></div>
-        <div class="sim-stat"><small>Bono que deja de salir</small><b class="sim-b">R$ 30.000</b></div>
+        <div class="sim-stat"><small>Royalty que queda contigo</small><b class="sim-r">US$ 21.000</b></div>
+        <div class="sim-stat"><small>Bono que deja de salir</small><b class="sim-b">US$ 30.000</b></div>
         <div class="sim-stat"><small>Margen extra sobre el GGR</small><b class="sim-m">5,1 p.p.</b></div>
       </div>
       <svg class="sim-chart" viewBox="0 0 520 168" aria-hidden="true"></svg>
@@ -1895,16 +1895,16 @@ document.addEventListener('visibilitychange', function () { if (document.hidden)
     svg.innerHTML=o;}
   function update(instant){
     var s=calc(), fa=shown.a||s.a.map(function(){return 0;}), fc=shown.b||s.c.map(function(){return 0;}), ft=shown.t, t0=performance.now(), dur=instant||reduce?0:520;
-    q('.sim-o-ggr').textContent='R$ '+brl(s.G); q('.sim-o-own').textContent=own.value+'%'; q('.sim-o-bon').textContent=String(+bon.value).replace('.',',')+'%';
+    q('.sim-o-ggr').textContent='US$ '+brl(s.G); q('.sim-o-own').textContent=own.value+'%'; q('.sim-o-bon').textContent=String(+bon.value).replace('.',',')+'%';
     [ggr,own,bon].forEach(function(el){el.style.setProperty('--p',((el.value-el.min)/(el.max-el.min)*100).toFixed(2)+'%');});
-    q('.sim-mes').textContent='R$ '+brl(s.mes); q('.sim-r').textContent='R$ '+brl(s.r); q('.sim-b').textContent='R$ '+brl(s.b);
+    q('.sim-mes').textContent='US$ '+brl(s.mes); q('.sim-r').textContent='US$ '+brl(s.r); q('.sim-b').textContent='US$ '+brl(s.b);
     q('.sim-m').textContent=(s.mes/s.G*100).toFixed(1).replace('.',',')+' p.p.';
     root.style.setProperty('--s',Math.min(1.25,.75+s.mes/s.G*6).toFixed(3));
     cancelAnimationFrame(raf);
     (function step(now){var k=dur?Math.min(1,(now-t0)/dur):1, e=1-Math.pow(1-k,3);
       var ca=s.a.map(function(v,i){return fa[i]+(v-fa[i])*e;}), cc=s.c.map(function(v,i){return fc[i]+(v-fc[i])*e;});
       shown.a=ca; shown.b=cc; shown.t=ft+(s.total-ft)*e; q('.sim-tv').textContent=brl(shown.t); draw(ca,cc); if(k<1) raf=requestAnimationFrame(step);})(t0);
-    clearTimeout(root.say); root.say=setTimeout(function(){q('.sim-say').textContent='Con GGR de R$ '+brl(s.G)+' por mes, vuelven R$ '+brl(s.total)+' a la caja en 12 meses.';},700);
+    clearTimeout(root.say); root.say=setTimeout(function(){q('.sim-say').textContent='Con GGR de US$ '+brl(s.G)+' por mes, vuelven US$ '+brl(s.total)+' a la caja en 12 meses.';},700);
   }
   root.querySelectorAll('input').forEach(function(el){['input','change'].forEach(function(ev){el.addEventListener(ev,function(e){if(e.isTrusted)touched=true;update();});});});
   function hint(){ if(intro||touched||reduce) return; intro=true; var v0=+ggr.value, path=[v0,4000000,500000,v0], i=0;
@@ -1951,10 +1951,10 @@ document.addEventListener('visibilitychange', function () { if (document.hidden)
         <div class="diag-field">
           <div class="sim-row"><label for="diag-currency">Moneda</label></div>
           <select id="diag-currency">
-            <option value="BRL">BRL (R$)</option>
+            
             <option value="USD">USD ($)</option>
             <option value="PHP">PHP (₱)</option>
-            <option value="INR">INR (₹)</option>
+            
             <option value="MXN">MXN (MX$)</option>
           </select>
         </div>
@@ -2004,8 +2004,8 @@ document.addEventListener('visibilitychange', function () { if (document.hidden)
     </div>
     <div class="sim-card">
       <div class="diag-estimates" role="status">
-        <p class="diag-month"><span class="diag-badge">Estimación por mes</span> <b class="sim-total" id="diag-month">R$ 0,00</b></p>
-        <p class="sim-top diag-year"><span>Estimación por año <b id="diag-year">R$ 0,00</b></span></p>
+        <p class="diag-month"><span class="diag-badge">Estimación por mes</span> <b class="sim-total" id="diag-month">US$ 0,00</b></p>
+        <p class="sim-top diag-year"><span>Estimación por año <b id="diag-year">US$ 0,00</b></span></p>
       </div>
       <div class="diag-live" id="diag-live" hidden>
         <div><span>Desde que abrió esta página, su casa ha dejado sobre la mesa un importe estimado de</span> <strong id="diag-elapsed"></strong></div>
@@ -2017,7 +2017,7 @@ document.addEventListener('visibilitychange', function () { if (document.hidden)
           <strong>Registros que nunca depositaron</strong>
           <p><span data-pool></span><br><span data-formula></span> = <b data-amount></b></p>
           <span data-bar aria-hidden="true"></span>
-          <span>Recuperación de PIX</span>
+          <span>Recuperación de pago pendiente</span>
         </li>
         <li class="sim-stat" data-scenario="s">
           <strong>Jugadores que no hicieron un segundo depósito</strong>
@@ -2053,7 +2053,7 @@ document.addEventListener('visibilitychange', function () { if (document.hidden)
   const percent = new Intl.NumberFormat(locale, {style: 'percent', maximumFractionDigits: 6});
   const fields = ['signup', 'first', 'deposit', 'second', 'bonus', 'inactive'];
   const scenarios = [...root.querySelectorAll('[data-scenario]')];
-  const symbols = {BRL: 'R$', USD: '$', PHP: '₱', INR: '₹', MXN: 'MX$'};
+  const symbols = {BRL: 'US$', USD: '$', PHP: '₱', INR: '₹', MXN: 'MX$'};
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
   const elapsed = field('elapsed');
   const monthlyLabel = field('month').previousElementSibling.textContent;
@@ -2184,9 +2184,9 @@ document.addEventListener('visibilitychange', function () { if (document.hidden)
         const label = root.querySelector('label[for="diag-' + key + '"]').textContent;
         const formatted = key === 'deposit' || key === 'bonus' ? format(amount)
           : key === 'first' || key === 'second' ? percent.format(amount / 100) : number.format(amount);
-        message.push(label + ' — ' + formatted);
+        message.push(label + ': ' + formatted);
       });
-      message.push(monthlyLabel + ' — ' + format(total), annualLabel + ' — ' + format(total * 12));
+      message.push(monthlyLabel + ': ' + format(total), annualLabel + ': ' + format(total * 12));
       url.searchParams.set('text', message.join(String.fromCharCode(10)));
       field('contact').href = url.href;
     }
@@ -2244,7 +2244,7 @@ document.addEventListener('visibilitychange', function () { if (document.hidden)
     <div>
       <p class="sim-idx">10 / Agentes de IA</p>
       <h2 id="ag-title">8 agentes de IA y un supervisor trabajando para tu casa</h2>
-      <p class="sim-lead">Cada agente hace un trabajo que hoy le quita horas a su equipo. Usted crea cuantos quiera, cada uno con límite de gasto, y nada llega al jugador sin su aprobación.</p>
+      <p class="sim-lead">Cada agente hace un trabajo que hoy le toma horas a tu equipo. Creas cuantos quieras, cada uno con tope de gasto. Lo que la IA escribe o diseña solo llega al jugador después de que lo apruebas.</p>
       <p class="ag-bonus"><strong>100 millones de tokens de bono con la compra</strong><span>Los tokens son el combustible de los agentes. El panel muestra el consumo de cada uno y avisa antes de que se acaben.</span></p>
       <ol class="ag-grid">
         <li class="sim-stat ag-card"><small>01</small><b>Soporte</b><span>Responde las dudas de los jugadores con el contenido aprobado por la casa y pasa a un humano lo que se sale de la regla.</span></li>
@@ -2284,7 +2284,7 @@ document.addEventListener('visibilitychange', function () { if (document.hidden)
 (function(){
   var r=document.getElementById('agentes');if(!r)return;
   var L=document.documentElement.lang||'es-ES',cur='USD';
-  function cc(){var d=document.getElementById('diag-currency');cur=d&&d.value?d.value:(/^pt/.test(L)?'BRL':'USD');}
+  function cc(){var d=document.getElementById('diag-currency');cur=d&&d.value?d.value:'USD';}
   function v(id){var x=parseFloat(document.getElementById(id).value);if(!(isFinite(x)&&x>0)){x=parseFloat(document.getElementById(id).placeholder)||0;}return x;}
   function m(x){try{return new Intl.NumberFormat(L,{style:'currency',currency:cur,maximumFractionDigits:0}).format(x)}catch(e){return String(Math.round(x))}}
   function n(x){return new Intl.NumberFormat(L,{maximumFractionDigits:1}).format(x)}
@@ -2339,11 +2339,11 @@ document.addEventListener('visibilitychange', function () { if (document.hidden)
 (function(){
   var sk=document.querySelector('.tf-sk'); if(!sk) return;
   var svg=sk.querySelector('svg'), cv=sk.querySelector('canvas'), ctx=cv.getContext('2d'), NS='http://www.w3.org/2000/svg';
-  var SRC=[{n:'Meta Ads',c:'#6cb4ff',v:[260,150,10],cpa:'R$ 85 por depositante',lr:41200},
-           {n:'Google',c:'#f5b041',v:[120,55,5],cpa:'R$ 120 por depositante',lr:18900},
+  var SRC=[{n:'Meta Ads',c:'#6cb4ff',v:[260,150,10],cpa:'US$ 85 por depositante',lr:41200},
+           {n:'Google',c:'#f5b041',v:[120,55,5],cpa:'US$ 120 por depositante',lr:18900},
            {n:'Afiliada Lia',c:'#c792ea',v:[110,45,5],cpa:'RevShare 30%',lr:15300},
            {n:'Orgánico',c:'#9a9996',v:[100,40,0],cpa:'sin costo de medios',lr:12600},
-           {n:'Influencer Fonseca',c:'#ff6a00',v:[60,150,90],cpa:'CPA de R$ 10',lr:-6800,flag:'90 depositantes con señal de fraude. CPA detenido en revisión.'}];
+           {n:'Influencer Fonseca',c:'#ff6a00',v:[60,150,90],cpa:'CPA de US$ 10',lr:-6800,flag:'90 depositantes con señal de fraude. CPA detenido en revisión.'}];
   var DST=[{n:'Da ganancia',c:'#5be3a6'},{n:'Da pérdida',c:'#ff8a80'},{n:'Fraude bloqueado',c:'#ff3b30'}];
   var W=900,H=470,NW=14,GAP=14,LX=150,RX=W-150, tot=0; SRC.forEach(function(s){s.t=s.v[0]+s.v[1]+s.v[2];tot+=s.t;});
   var k=(H-GAP*(SRC.length-1))/tot, y=0;
@@ -2363,7 +2363,7 @@ document.addEventListener('visibilitychange', function () { if (document.hidden)
   // ranking
   var rank=document.querySelector('.tf-rank'), order=SRC.map(function(s,i){return i;}).sort(function(a,b){return SRC[b].lr-SRC[a].lr;});
   order.forEach(function(i){var s=SRC[i],li=document.createElement('li');li.dataset.s=i;li.className=s.lr<0?'neg':'pos';
-    li.innerHTML='<b><i style="background:'+s.c+'"></i>'+s.n+'</b><small>'+s.cpa+' · '+s.t+' depositantes</small><strong><span>ganancia real</span>'+(s.lr<0?'−':'+')+'R$ '+Math.abs(s.lr).toLocaleString('es-ES')+'</strong>'+(s.flag?'<span class="flag">'+s.flag+'</span>':'');rank.appendChild(li);});
+    li.innerHTML='<b><i style="background:'+s.c+'"></i>'+s.n+'</b><small>'+s.cpa+' · '+s.t+' depositantes</small><strong><span>ganancia real</span>'+(s.lr<0?'−':'+')+'US$ '+Math.abs(s.lr).toLocaleString('es-ES')+'</strong>'+(s.flag?'<span class="flag">'+s.flag+'</span>':'');rank.appendChild(li);});
   // partículas
   var P=[], still=matchMedia('(prefers-reduced-motion: reduce)').matches, sel=-1;
   links.forEach(function(l,i){var n=Math.max(1,Math.round(l.v/9));for(var j=0;j<n;j++)P.push({l:l,t:Math.random(),sp:.0018+Math.random()*.0022,off:(Math.random()-.5)*l.h*.8,r:1.3+Math.random()*1.4});});
@@ -2465,20 +2465,20 @@ document.addEventListener('visibilitychange', function () { if (document.hidden)
     </div>
     <div class="eq-card eq-pay" aria-live="polite">
       <p class="eq-cap"><span>Nómina de noviembre · 6 personas</span><b>vista previa en vivo</b></p>
-      <div class="eq-ln" data-k="base"><span>Salarios base</span><b>R$ 0</b></div>
-      <div class="eq-ln" data-k="he"><span>Horas extra</span><b>R$ 0</b></div>
-      <div class="eq-ln cm" data-k="cm"><span>Comisión 提成 por meta</span><b>R$ 0</b></div>
-      <div class="eq-ln neg" data-k="ds"><span>Atrasos, faltas y adelantos</span><b>R$ 0</b></div>
-      <div class="eq-tot"><span>Total a pagar</span><b class="eq-total">R$ 0</b></div>
+      <div class="eq-ln" data-k="base"><span>Salarios base</span><b>US$ 0</b></div>
+      <div class="eq-ln" data-k="he"><span>Horas extra</span><b>US$ 0</b></div>
+      <div class="eq-ln cm" data-k="cm"><span>Comisión 提成 por meta</span><b>US$ 0</b></div>
+      <div class="eq-ln neg" data-k="ds"><span>Atrasos, faltas y adelantos</span><b>US$ 0</b></div>
+      <div class="eq-tot"><span>Total a pagar</span><b class="eq-total">US$ 0</b></div>
       <div class="eq-docs"><span>Recibo de sueldo y registro de fichaje</span><span>PT · EN · 中文 · ES</span><span>PDF y CSV para el contador</span></div>
       <span class="eq-stamp" aria-hidden="true">Nómina cerrada</span>
     </div>
   </div>
   <div class="eq-dre" aria-label="Resultado del mes">
-    <div><small>Ganancia real de la operación</small><b data-v="445000">R$ 0</b><div class="bar"><i data-w="100"></i></div></div>
-    <div><small>Nómina del equipo</small><b data-v="-38400">R$ 0</b><div class="bar"><i data-w="9"></i></div></div>
-    <div><small>Servidor, SMS y proveedores</small><b data-v="-21600">R$ 0</b><div class="bar"><i data-w="5"></i></div></div>
-    <div><small>Resultado del mes</small><b data-v="385000">R$ 0</b><div class="bar"><i data-w="86"></i></div></div>
+    <div><small>Ganancia real de la operación</small><b data-v="445000">US$ 0</b><div class="bar"><i data-w="100"></i></div></div>
+    <div><small>Nómina del equipo</small><b data-v="-38400">US$ 0</b><div class="bar"><i data-w="9"></i></div></div>
+    <div><small>Servidor, SMS y proveedores</small><b data-v="-21600">US$ 0</b><div class="bar"><i data-w="5"></i></div></div>
+    <div><small>Resultado del mes</small><b data-v="385000">US$ 0</b><div class="bar"><i data-w="86"></i></div></div>
   </div>
   <div class="eq-chips"><span>Turno por día de la semana</span><span>Turno que cruza la noche</span><span>Banco de horas</span><span>Tolerancia y multiplicador definidos por ti</span><span>Comisión 提成 por meta</span><span>Conciliación del extracto bancario</span><span>Cuentas con cuotas y recurrencia</span><span>Estado de resultados del mes comparado</span></div>
   <p class="eq-note">Simulación con equipo y valores ficticios. Ninguna regla laboral viene incorporada: cada parámetro lo defines tú, según el país de la operación.</p>
@@ -2491,12 +2491,12 @@ document.addEventListener('visibilitychange', function () { if (document.hidden)
   var D0=8*60, D1=20*60;
   function fmt(m){var h=Math.floor(m/60),mm=Math.round(m%60);return (h<10?'0':'')+h+':'+(mm<10?'0':'')+mm;}
   // in, lanche ini, lanche fim, saída, escala ini/fim, cor, nome, função, fuso
-  var P=[{n:'Ana Souza',f:'Soporte · São Paulo',c:'#6cb4ff',e:[540,720,780,1080],s:[540,1080]},
+  var P=[{n:'Ana Souza',f:'Soporte · Manila',c:'#6cb4ff',e:[540,720,780,1080],s:[540,1080]},
          {n:'Wei Chen',f:'VIP · Manila',c:'#c792ea',e:[480,690,720,1020],s:[480,1020]},
-         {n:'Rafael Lima',f:'Retención · São Paulo',c:'#f5b041',e:[612,780,840,1140],s:[600,1140],late:'atraso 12 min'},
+         {n:'Rafael Lima',f:'Retención · Manila',c:'#f5b041',e:[612,780,840,1140],s:[600,1140],late:'atraso 12 min'},
          {n:'María Torres',f:'Afiliados · Lima',c:'#5be3a6',e:[600,810,840,1200],s:[600,1140],ot:'+1 h extra'},
          {n:'Joy Santos',f:'Atención · Manila',c:'#ff8a80',e:[720,900,930,1200],s:[720,1200]},
-         {n:'Lucas Prado',f:'Finanzas · São Paulo',c:'#9a9996',e:[540,750,810,1050],s:[540,1080],early:'salió 30 min antes'}];
+         {n:'Lucas Prado',f:'Finanzas · Manila',c:'#9a9996',e:[540,750,810,1050],s:[540,1080],early:'salió 30 min antes'}];
   var lanes=P.map(function(p){
     var r=document.createElement('div'); r.className='eq-row';
     r.innerHTML='<div class="eq-who"><span class="eq-av" style="background:'+p.c+'">'+p.n.split(' ').map(function(w){return w[0];}).join('')+'</span><p>'+p.n+'<small>'+p.f+'</small></p></div><div class="eq-lane"></div>';
@@ -2515,7 +2515,7 @@ document.addEventListener('visibilitychange', function () { if (document.hidden)
   function w(a,b){return ((b-a)/(D1-D0)*100).toFixed(2)+'%';}
   // folha
   var PAY={base:24600,he:3150,cm:12400,ds:-1750}, lines=sec.querySelectorAll('.eq-ln'), tot=sec.querySelector('.eq-total'), stamp=sec.querySelector('.eq-stamp');
-  function brl(v){return (v<0?'−':'')+'R$ '+Math.abs(Math.round(v)).toLocaleString('es-ES');}
+  function brl(v){return (v<0?'−':'')+'US$ '+Math.abs(Math.round(v)).toLocaleString('es-ES');}
   function setPay(k){ var sum=0; lines.forEach(function(l){var key=l.dataset.k, v=PAY[key]*k; l.querySelector('b').textContent=brl(v); l.classList.toggle('on',k>0); sum+=v;}); tot.textContent=brl(sum); }
   function render(m){ var x=(m-D0)/(D1-D0); now.style.left='calc(162px + (100% - 162px) * '+x.toFixed(4)+')'; clock.textContent=fmt(m);
     lanes.forEach(function(L){ L.segs.forEach(function(s){ s[2].style.width=m<=s[0]?'0':w(s[0],Math.min(m,s[1])); }); L.pins.forEach(function(p){p[1].classList.toggle('on',m>=p[0]);}); });
@@ -2580,7 +2580,7 @@ document.addEventListener('visibilitychange', function () { if (document.hidden)
       <div><b>Tokens con tope</b><span>Los agentes funcionan con tokens. Tú defines el tope de gasto por mes y por agente, y el panel avisa antes de que se acaben.</span></div>
       <div><b>Solo quien tú vinculas</b><span>El celular solo recibe después de vincularlo con un código del panel. Quien no está vinculado no recibe respuesta.</span></div>
     </div>
-    <a class="cb-buy" data-contato="whatsapp" href="#contato">Quiero comprar créditos de IA <span aria-hidden="true">→</span></a>
+    
   </div>
   <div class="cb-ph" aria-hidden="true"><div class="cb-sc">
     <div class="cb-top"><span class="cb-av">财</span><p>CAIYUAN 财源<small>bot de tu casa</small></p><span class="cb-lg">ES</span></div>
@@ -2592,8 +2592,8 @@ document.addEventListener('visibilitychange', function () { if (document.hidden)
 (function(){
   var sec=document.querySelector('.cb'); if(!sec) return;
   var box=sec.querySelector('.cb-msgs'), typing=sec.querySelector('.cb-typing'), lg=sec.querySelector('.cb-lg');
-  var S={pt:[['bot','<b>日报 · ayer</b>\nDepósitos: R$ 486.200 (+8%)\nGanancia real: R$ 92.400\nAlerta: el saldo de GCash se acaba a las 18 h'],['voice','0:24'],['me','fila'],['bot','1. Recargar GCash · <code>K7Q2M</code>\n2. Detener bono del grupo VIP · <code>P4X9T</code>\n3. Llevar flujo probado a la casa 2 · <code>R2B8N</code>'],['me','P4X9T'],['ok','✓ Bono del grupo VIP detenido. Ahorro esperado: R$ 12.600/mes']],
-         zh:[['bot','<b>日报 · 昨日</b>\n充值:R$ 486,200(+8%)\n真实利润:R$ 92,400\n提醒:GCash 余额预计 18 点用完'],['voice','0:21'],['me','队列'],['bot','1. 给 GCash 补充余额 · <code>K7Q2M</code>\n2. 停止 VIP 组的彩金 · <code>P4X9T</code>\n3. 把已验证的流程复制到 2 号站 · <code>R2B8N</code>'],['me','P4X9T'],['ok','✓ 已停止 VIP 组彩金。预计每月节省 R$ 12,600']]};
+  var S={pt:[['bot','<b>日报 · ayer</b>\nDepósitos: US$ 486.200 (+8%)\nGanancia real: US$ 92.400\nAlerta: el saldo de GCash se acaba a las 18 h'],['voice','0:24'],['me','fila'],['bot','1. Recargar GCash · <code>K7Q2M</code>\n2. Detener bono del grupo VIP · <code>P4X9T</code>\n3. Llevar flujo probado a la casa 2 · <code>R2B8N</code>'],['me','P4X9T'],['ok','✓ Bono del grupo VIP detenido. Ahorro esperado: US$ 12.600/mes']],
+         zh:[['bot','<b>日报 · 昨日</b>\n充值:US$ 486,200(+8%)\n真实利润:US$ 92,400\n提醒:GCash 余额预计 18 点用完'],['voice','0:21'],['me','队列'],['bot','1. 给 GCash 补充余额 · <code>K7Q2M</code>\n2. 停止 VIP 组的彩金 · <code>P4X9T</code>\n3. 把已验证的流程复制到 2 号站 · <code>R2B8N</code>'],['me','P4X9T'],['ok','✓ 已停止 VIP 组彩金。预计每月节省 US$ 12,600']]};
   var T=[], lang='pt', vis=false, running=false;
   function later(ms,f){T.push(setTimeout(f,ms));}
   function add(m){ var d=document.createElement('div');
@@ -2636,11 +2636,11 @@ document.addEventListener('visibilitychange', function () { if (document.hidden)
     <div class="cc-prog" aria-hidden="true"><i></i></div>
   </header>
   <div class="cc-track">
-    <article class="cc-step"><span class="n">01</span><h3>Prueba de 2 días</h3><p>Entra con datos de ejemplo de tu moneda y tu país, funcionando en vivo, o conecta tu casa real. Ningún mensaje real sale durante la prueba.</p><ul><li>Kanban en vivo</li><li>Flujos</li><li>Ganancia real</li></ul><span class="t">Hoy</span></article>
+    <article class="cc-step"><span class="n">01</span><h3>Prueba de 2 días</h3><p>Entras a un panel con datos de ejemplo de tu moneda y tu país, funcionando en vivo. Ningún mensaje real sale durante la prueba.</p><ul><li>Kanban en vivo</li><li>Flujos</li><li>Ganancia real</li></ul><span class="t">Hoy</span></article>
     <article class="cc-step"><span class="n">02</span><h3>Instálalo en tu servidor</h3><p>Un servidor Linux simple y una cuenta gratis en Cloudflare. Yo hago la instalación contigo, en unos 30 minutos, sin abrir ningún puerto del servidor.</p><pre><b>$</b> curl -fsSL https://get.docker.com | sh
 <b>$</b> ./infra/install.sh --tunnel TU_TOKEN --host crm.tucasa.com ✓ panel en línea con HTTPS</pre><span class="t">Día 1 · 30 minutos</span></article>
     <article class="cc-step"><span class="n">03</span><h3>Conecta los eventos de la casa</h3><p>La plataforma de la casa envía registros, depósitos, retiros y apuestas a CAIYUAN. El contrato de eventos y el SDK del sitio vienen listos, con ejemplos, para el técnico de la plataforma.</p><ul><li>Registro</li><li>Depósito</li><li>Retiro</li><li>Apuesta</li><li>Saldo del canal</li></ul><span class="t">Día 1 a 3</span></article>
-    <article class="cc-step"><span class="n">04</span><h3>Diagnóstico de 30 días</h3><p>Con el historial de la casa, CAIYUAN muestra dónde se escapa el dinero: bono desperdiciado, juego que factura y no da ganancia, fuente de tráfico que da pérdida.</p><ul><li>Informe en 4 idiomas</li><li>Sin datos personales</li></ul><span class="t">Primera semana</span></article>
+    <article class="cc-step"><span class="n">04</span><h3>Diagnóstico de 30 días</h3><p>Con el historial de la casa, CAIYUAN muestra dónde se escapa el dinero: bono desperdiciado, juego que factura y no da ganancia, fuente de tráfico que da pérdida.</p><ul><li>Informe en PT, EN y 中文</li><li>Sin datos personales</li></ul><span class="t">Primera semana</span></article>
     <article class="cc-step"><span class="n">05</span><h3>Enciende los motores</h3><p>Flujos con grupo de control, fila de dinero y jefe en el bolsillo. Cada función tiene video tutorial en 4 idiomas, y doy soporte por WhatsApp y Telegram.</p><ul><li>51 tutoriales</li><li>PT · EN · 中文 · ES</li><li>Soporte directo</li></ul><span class="t">De ahí en adelante</span></article>
   </div>
  </div>
@@ -2723,15 +2723,15 @@ document.addEventListener('visibilitychange', function () { if (document.hidden)
    <thead><tr><th scope="col"><span class="sr">Criterio</span></th><th scope="col">CRM de apuestas por suscripción</th><th scope="col" class="us">CAIYUAN</th></tr></thead>
    <tbody>
     <tr><th scope="row">Cómo pagas</th><td><span class="cp-m">Suscripción</span>Mensualidad mientras lo uses. Smartico y Xtremepush cobran por jugadores activos; Optimove, por volumen de datos y módulos.</td><td class="us"><span class="cp-m">CAIYUAN</span>Una compra. Licencia vitalicia.</td></tr>
-    <tr><th scope="row">Precio de entrada</th><td><span class="cp-m">Suscripción</span>Optimove desde US$ 4.000 al mes según el precio listado, lo que suma US$ 48.000 al año.<small>Los demás no publican precio; el valor sale por contrato.</small></td><td class="us"><span class="cp-m">CAIYUAN</span>Desde US$ 7.900, una sola vez.</td></tr>
+    <tr><th scope="row">Precio de entrada</th><td><span class="cp-m">Suscripción</span>Optimove desde US$ 4.000 al mes según el precio listado en G2 y Capterra, lo que suma US$ 48.000 al año.<small>Fast Track no publica precio; RaftLabs estima de US$ 3.000 a 8.000 al mes para casas con menos de 50 mil jugadores activos.</small></td><td class="us"><span class="cp-m">CAIYUAN</span>Desde US$ 7.900, una sola vez.</td></tr>
     <tr><th scope="row">Dónde quedan los datos</th><td><span class="cp-m">Suscripción</span>En la nube del proveedor. Optimove informa que sus aplicaciones y datos están en datacenters de AWS, Google Cloud y Microsoft Azure.</td><td class="us"><span class="cp-m">CAIYUAN</span>En tu servidor, en tu base de datos.</td></tr>
-    <tr><th scope="row">Si dejas de pagar</th><td><span class="cp-m">Suscripción</span>La plataforma se detiene junto con la suscripción, y el historial tiene que exportarse antes.</td><td class="us"><span class="cp-m">CAIYUAN</span>Sigue funcionando. Después de 12 meses, solo las actualizaciones son opcionales.</td></tr>
-    <tr><th scope="row">Ganancia real por jugador</th><td><span class="cp-m">Suscripción</span>El royalty por proveedor, el impuesto por país y la comisión por método de pago no aparecen en las páginas y la documentación consultadas.</td><td class="us"><span class="cp-m">CAIYUAN</span>Por jugador, por país, por juego y por fuente de tráfico.</td></tr>
-    <tr><th scope="row">Equipo, fichaje, nómina y finanzas</th><td><span class="cp-m">Suscripción</span>Fuera de la oferta publicada.</td><td class="us"><span class="cp-m">CAIYUAN</span>Incluidos en el mismo panel.</td></tr>
+    <tr><th scope="row">Si dejas de pagar</th><td><span class="cp-m">Suscripción</span>El acceso depende de la suscripción. La propia Smartico recomienda al operador confirmar qué datos del jugador conserva al elegir un proveedor.</td><td class="us"><span class="cp-m">CAIYUAN</span>Sigue funcionando. Después de 12 meses, solo las actualizaciones son opcionales.</td></tr>
+    <tr><th scope="row">Ganancia real por jugador</th><td><span class="cp-m">Suscripción</span>Revisa en el contrato si el panel descuenta royalty por proveedor, impuesto por país y comisión por método de pago.</td><td class="us"><span class="cp-m">CAIYUAN</span>Por jugador, por país, por juego y por fuente de tráfico.</td></tr>
+    <tr><th scope="row">En 3 años, 1 casa</th><td><span class="cp-m">Suscripción</span>Optimove al precio de entrada listado: US$ 144.000.</td><td class="us"><span class="cp-m">CAIYUAN</span>US$ 7.900 + 2 años de actualizaciones opcionales de US$ 1.185 = US$ 10.270.</td></tr>
    </tbody>
   </table>
   <p class="cp-punch">Una suscripción es un alquiler. Pagas cada mes por un inmueble que nunca será tuyo.</p>
-  <p class="cp-src">Investigación en páginas públicas hecha el 1/12/2026. Los precios de suscripción varían por contrato; el valor citado es el precio de entrada listado. Fuentes: <a href="https://www.capterra.com/p/131771/Optimove/" target="_blank" rel="noopener">Optimove en Capterra</a>, <a href="https://www.g2.com/products/optimove/reviews" target="_blank" rel="noopener">Optimove en G2</a>, <a href="https://academy.optimove.com/hc/en-us/articles/8662764625309-Optimove-GDPR-CCPA-Compliance" target="_blank" rel="noopener">Optimove: dónde quedan los datos</a>, <a href="https://www.smartico.ai/blog-post/crm-services-for-igaming" target="_blank" rel="noopener">Smartico: precio por jugadores activos</a>, <a href="https://www.ipost.com/compare/igaming-crm" target="_blank" rel="noopener">Xtremepush y otros: precio a consultar</a>.</p>
+  <p class="cp-src">Investigación en páginas públicas hecha el 1/12/2026. Los precios de suscripción varían por contrato; el valor citado es el precio de entrada listado. Fuentes: <a href="https://www.capterra.com/p/131771/Optimove/" target="_blank" rel="noopener">Optimove en Capterra</a>, <a href="https://www.g2.com/products/optimove/reviews" target="_blank" rel="noopener">Optimove en G2</a>, <a href="https://academy.optimove.com/hc/en-us/articles/8662764625309-Optimove-GDPR-CCPA-Compliance" target="_blank" rel="noopener">Optimove: dónde quedan los datos</a>, <a href="https://www.smartico.ai/blog-post/crm-services-for-igaming" target="_blank" rel="noopener">Smartico: precio por jugadores activos</a>, <a href="https://www.smartico.ai/blog-post/best-white-label-casino-solution-providers" target="_blank" rel="noopener">Smartico: confirma qué datos conservas</a>, <a href="https://www.raftlabs.com/blog/top-igaming-crm-platforms" target="_blank" rel="noopener">RaftLabs: estimación de Fast Track</a>, <a href="https://www.itqlick.com/optimove/pricing" target="_blank" rel="noopener">ITQlick: cómo cobra Optimove</a>.</p>
  </div>
 </section>
 <section class="ls" id="licenca" aria-labelledby="ls-t">
@@ -2739,7 +2739,7 @@ document.addEventListener('visibilitychange', function () { if (document.hidden)
   <header class="ls-head">
     <p class="ls-idx">16 / Licencia y seguridad</p>
     <h2 id="ls-t" data-anot-box>El sistema es tuyo. <span data-anot="marca-texto">Los datos</span> también.</h2>
-    <p class="ls-lead">Recibes el código fuente y lo instalas en tu servidor. No hay mensualidad, y los datos de tus jugadores no pasan por el servidor de nadie. Ni por el mío.</p>
+    <p class="ls-lead">Recibes el código fuente y lo instalas en tu servidor. No hay mensualidad. Los datos de los jugadores quedan en tu base, y yo no tengo acceso a ellos.</p>
   </header>
   <div class="ls-grid">
     <div class="ls-card">
@@ -2768,7 +2768,7 @@ document.addEventListener('visibilitychange', function () { if (document.hidden)
       <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h7v7H4zM13 13h7v7h-7zM13 4h7v7h-7zM4 13h7v7H4z"/></svg></span><b>Cada casa aislada en la base de datos</b><span>El aislamiento lo hace la propia base de datos, fila por fila. Una casa nunca ve los jugadores de otra.</span></li>
       <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/><path d="M9 12l2 2 4-4"/></svg></span><b>Sin puertos abiertos</b><span>En la instalación recomendada, el acceso pasa por el túnel de Cloudflare, con HTTPS y protección contra ataques. El servidor no expone ningún puerto a internet.</span></li>
       <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg></span><b>Claves cifradas</b><span>Los tokens de la BM, del SMS y de la IA quedan cifrados y nunca vuelven a la pantalla. El historial registra quién cambió qué.</span></li>
-      <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><b>Datos personales filtrados</b><span>Antes de que cualquier texto vaya a la IA, el sistema elimina nombre, teléfono, e-mail, documento y dirección. Cada cifra que la IA escribe se comprueba con el panel.</span></li>
+      <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><b>Datos personales filtrados</b><span>Antes de que un texto vaya a la IA, el sistema cambia al jugador por un código y elimina teléfono, e-mail, documento y dirección. Cada cifra que la IA escribe se comprueba con el panel.</span></li>
     </ul>
   </div>
  </div>
@@ -2808,16 +2808,22 @@ document.addEventListener('visibilitychange', function () { if (document.hidden)
 </style>
 <section class="fq" id="faq" aria-labelledby="fq-t">
  <div class="fq-in">
-  <div class="fq-side"><p class="fq-idx">17 / Preguntas</p><h2 id="fq-t">Antes de que <em>preguntes</em>.</h2><p>¿No encontraste la tuya? Escríbeme por WhatsApp o Telegram y respondo personalmente.</p></div>
+  <div class="fq-side"><p class="fq-idx">17 / Preguntas</p><h2 id="fq-t">Antes de que <em>preguntes</em>.</h2><p>Si tu pregunta no está aquí, escríbeme por WhatsApp o Telegram y te respondo personalmente.</p></div>
   <div class="fq-list">
    <div class="fq-it"><button class="fq-q" type="button" aria-expanded="false">¿Cuánto cuesta?<i aria-hidden="true"></i></button><div class="fq-a"><div><p>US$ 7.900 para 1 casa, US$ 19.900 para hasta 5 casas y US$ 39.900 para casas ilimitadas, en pago único. Incluye la instalación conmigo, 12 meses de actualizaciones, los 8 agentes con 100 millones de tokens de bono y el soporte directo. Después de 12 meses, las actualizaciones son opcionales, por el 15% del valor de la licencia al año.</p></div></div></div>
    <div class="fq-it"><button class="fq-q" type="button" aria-expanded="false">¿Por qué comprar en vez de suscribirse a un CRM de apuestas?<i aria-hidden="true"></i></button><div class="fq-a"><div><p>Porque la suscripción nunca termina y crece junto con tu base. El precio de entrada listado de Optimove es de US$ 4.000 al mes, US$ 48.000 al año, y los datos quedan en la nube del proveedor. La licencia de 1 casa de CAIYUAN cuesta menos que dos meses de ese valor, una sola vez, y los datos quedan en tu servidor.</p></div></div></div>
    <div class="fq-it"><button class="fq-q" type="button" aria-expanded="false">¿Y si no me gusta?<i aria-hidden="true"></i></button><div class="fq-a"><div><p>Por eso la prueba viene antes de la compra. Durante 2 días usas CAIYUAN con datos de ejemplo de tu moneda o con tu casa conectada, y decides después de verlo funcionar.</p></div></div></div>
    <div class="fq-it"><button class="fq-q" type="button" aria-expanded="false">¿Necesito un programador?<i aria-hidden="true"></i></button><div class="fq-a"><div><p>Para el día a día, no: todo se hace en el panel, y cada función tiene video en 4 idiomas. Para instalar, lo hago contigo, en unos 30 minutos. Para conectar la casa, el técnico de tu plataforma envía los eventos usando el contrato y los ejemplos que vienen listos. Si te trabas en algún punto, te ayudo.</p></div></div></div>
-   <div class="fq-it"><button class="fq-q" type="button" aria-expanded="false">¿Funciona con mi plataforma?<i aria-hidden="true"></i></button><div class="fq-a"><div><p>Funciona con cualquier plataforma que pueda avisar a CAIYUAN cuando ocurre un registro, un depósito, un retiro o una apuesta. Vale para plataforma propia, white label y 包网. Antes de comprar, puedes probar la conexión durante los 2 días.</p></div></div></div>
-   <div class="fq-it"><button class="fq-q" type="button" aria-expanded="false">¿Mis datos pasan por ustedes?<i aria-hidden="true"></i></button><div class="fq-a"><div><p>No. El sistema corre en tu servidor y los datos quedan en tu base. No tengo acceso a nada que no me muestres.</p></div></div></div>
+   <div class="fq-it"><button class="fq-q" type="button" aria-expanded="false">¿Funciona con mi plataforma?<i aria-hidden="true"></i></button><div class="fq-a"><div><p>Funciona con cualquier plataforma que pueda avisar a CAIYUAN cuando ocurre un registro, un depósito, un retiro o una apuesta. Vale para plataforma propia, white label y plataforma alquilada (包网). Antes de comprar, el técnico de tu plataforma recibe el contrato de eventos para confirmar que puede enviar los datos. Si la plataforma es alquilada, envío el contrato al proveedor para que lo confirme.</p></div></div></div>
+   <div class="fq-it"><button class="fq-q" type="button" aria-expanded="false">¿Mis datos pasan por ustedes?<i aria-hidden="true"></i></button><div class="fq-a"><div><p>En tu instalación, no: el sistema corre en tu servidor y yo solo veo lo que me muestres. La prueba de 2 días corre en un servidor mío, solo con datos de ejemplo. Los textos que van a la IA pasan por el proveedor de IA, con el jugador cambiado por un código y teléfono, e-mail, documento y dirección eliminados.</p></div></div></div>
    <div class="fq-it"><button class="fq-q" type="button" aria-expanded="false">¿Hay mensualidad?<i aria-hidden="true"></i></button><div class="fq-a"><div><p>No. La licencia es vitalicia. Los costos que siguen son tuyos: el servidor, los mensajes de Meta en WhatsApp, el SMS del proveedor que elijas y los tokens de IA cuando se acabe el bono. Ves y controlas cada uno.</p></div></div></div>
    <div class="fq-it"><button class="fq-q" type="button" aria-expanded="false">¿Y la IA, cuánto cuesta?<i aria-hidden="true"></i></button><div class="fq-a"><div><p>Con la compra recibes 100 millones de tokens de bono, el combustible de los agentes. El panel muestra cuánto gastó cada agente y avisa antes de que se acaben. Después, recargas conmigo o usas una clave propia compatible. Sin tokens, todo el CRM sigue funcionando; solo se detienen los agentes.</p></div></div></div>
+   <div class="fq-it"><button class="fq-q" type="button" aria-expanded="false">¿Funciona para quien operaba en Brasil?<i aria-hidden="true"></i></button><div class="fq-a"><div><p>Desde la Medida Provisoria 1.394/2026, ofrecer apuestas a personas en Brasil está prohibido, incluso por empresas del exterior. CAIYUAN no se vende para operar en ese mercado. Si eres brasileño y operas en países donde tu licencia lo permite, CAIYUAN funciona con la moneda, la zona horaria y el idioma de cada casa.</p></div></div></div>
+   <div class="fq-it"><button class="fq-q" type="button" aria-expanded="false">¿Y si Meta bloquea mi WhatsApp?<i aria-hidden="true"></i></button><div class="fq-a"><div><p>Meta solo permite WhatsApp para juegos con dinero real con autorización previa y en algunos países. CAIYUAN usa la API oficial y no evade esa regla. Donde WhatsApp no está permitido, el flujo usa SMS, e-mail, push y pop-up, y las conversaciones y el historial siguen en tu base.</p></div></div></div>
+   <div class="fq-it"><button class="fq-q" type="button" aria-expanded="false">¿Qué cuenta como una casa?<i aria-hidden="true"></i></button><div class="fq-a"><div><p>Cada marca con dominio y base de jugadores propios. Si abres una marca nueva, pasa a un plan con más casas.</p></div></div></div>
+   <div class="fq-it"><button class="fq-q" type="button" aria-expanded="false">¿Qué cubre el 15% de actualización?<i aria-hidden="true"></i></button><div class="fq-a"><div><p>Nuevas versiones, correcciones y ajustes de seguridad publicados en el período. Sin renovar, el sistema sigue funcionando en la última versión que recibiste.</p></div></div></div>
+   <div class="fq-it"><button class="fq-q" type="button" aria-expanded="false">¿Y si me quedo sin tu soporte?<i aria-hidden="true"></i></button><div class="fq-a"><div><p>El sistema corre en tu servidor y no depende de mí para funcionar. Te quedas con el código fuente completo, la documentación, los 51 tutoriales en 4 idiomas y el script de actualización, y cualquier programador que contrates puede mantenerlo.</p></div></div></div>
+   <div class="fq-it"><button class="fq-q" type="button" aria-expanded="false">¿Qué servidor necesito?<i aria-hidden="true"></i></button><div class="fq-a"><div><p>Un servidor Linux con 2 vCPU, 4 GB de RAM y 40 GB de disco (Ubuntu 22.04 o 24.04). Para muchas casas y mucho volumen, 4 vCPU y 8 GB. Corre en Docker, con PostgreSQL y Redis.</p></div></div></div>
    <div class="fq-it"><button class="fq-q" type="button" aria-expanded="false">¿Puedo tener varias casas?<i aria-hidden="true"></i></button><div class="fq-a"><div><p>Sí. Varias casas en el mismo panel, cada una aislada en la base de datos, con moneda, huso horario e idioma propios. Un flujo que probó ganancia en una casa se copia a otra con un clic.</p></div></div></div>
    <div class="fq-it"><button class="fq-q" type="button" aria-expanded="false">¿En qué idiomas?<i aria-hidden="true"></i></button><div class="fq-a"><div><p>El panel, los informes y los tutoriales están en portugués, inglés, chino y español. Cada usuario elige su idioma, y cada jugador recibe los mensajes en el suyo.</p></div></div></div>
    <div class="fq-it"><button class="fq-q" type="button" aria-expanded="false">¿Cómo llegan las actualizaciones?<i aria-hidden="true"></i></button><div class="fq-a"><div><p>Recibes el paquete de la nueva versión y corres un comando. El script hace backup antes y, si algo falla, vuelve solo a la versión anterior.</p></div></div></div>
