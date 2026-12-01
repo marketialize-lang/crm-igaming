@@ -78,6 +78,42 @@ export function parseStatementCsv(text: string): { lines: BankLineIn[]; rejected
   return { lines, rejected };
 }
 
+export interface ProviderCsvMapping { transactionId: string; date: string; amount: string; currency: string; fee: string; status: string }
+export interface ProviderLine { row: number; transactionId: string; date: string; amount: string; currency: string; fee: string | null; status: string }
+
+/** Le arquivo do provedor em memoria usando os nomes de cabecalho salvos para aquele provedor. */
+export function parseProviderStatement(text: string, mapping: ProviderCsvMapping, delimiter: string): { lines: ProviderLine[]; rejected: number } {
+  if (text.length > 1_800_000) throw new Error("arquivo CSV excede o limite de importacao de 1,8 MB");
+  const rawRows = text.replace(/^\uFEFF/, "").split(/\r?\n/).filter((line) => line.trim());
+  if (rawRows.length < 2) return { lines: [], rejected: 0 };
+  const header = splitLine(rawRows[0]!, delimiter).map(norm);
+  const column = (name: string) => header.findIndex((h) => h === norm(name));
+  const ix = {
+    transactionId: column(mapping.transactionId), date: column(mapping.date), amount: column(mapping.amount),
+    currency: column(mapping.currency), fee: column(mapping.fee), status: column(mapping.status),
+  };
+  if (ix.transactionId < 0 || ix.date < 0 || ix.amount < 0 || ix.currency < 0 || ix.fee < 0 || ix.status < 0) {
+    throw new Error("o cabecalho do CSV nao corresponde ao mapeamento salvo");
+  }
+  const lines: ProviderLine[] = [];
+  let rejected = 0;
+  for (let i = 1; i < rawRows.length; i++) {
+    const cells = splitLine(rawRows[i]!, delimiter);
+    const rawDate = cells[ix.date] ?? "";
+    const date = parseDate(rawDate);
+    const time = /^\d{4}-\d{2}-\d{2}[T ]\d{2}:\d{2}/.test(rawDate) ? new Date(rawDate).toISOString() : (date ? `${date}T00:00:00.000Z` : null);
+    const amount = parseAmount(cells[ix.amount] ?? "");
+    const feeRaw = cells[ix.fee] ?? "";
+    const fee = feeRaw.trim() ? parseAmount(feeRaw) : null;
+    const transactionId = (cells[ix.transactionId] ?? "").trim().slice(0, 200);
+    const currency = (cells[ix.currency] ?? "").trim().toUpperCase().slice(0, 10);
+    const status = (cells[ix.status] ?? "").trim().slice(0, 80);
+    if (!time || !Number.isFinite(Date.parse(time)) || amount === null || feeRaw.trim() && fee === null || !transactionId || !/^[A-Z0-9]{3,10}$/.test(currency)) { rejected++; continue; }
+    lines.push({ row: i + 1, transactionId, date: time, amount: fromCents(toCents(amount)), currency, fee: fee === null ? null : fromCents(toCents(fee)), status });
+  }
+  return { lines, rejected };
+}
+
 /** Hash estavel da linha; repeticoes identicas no mesmo arquivo ganham o numero da ocorrencia (nao colidem; reimportar o mesmo arquivo nao duplica). */
 export function lineHashes(lines: BankLineIn[]): string[] {
   const seen = new Map<string, number>();

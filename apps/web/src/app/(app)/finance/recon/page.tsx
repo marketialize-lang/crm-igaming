@@ -49,6 +49,72 @@ export default function ReconPage() {
               </div>)}
             {status !== "pending" && has("finance.manage") && <button className="btn-ghost px-2 py-1 text-xs" onClick={() => run(fin.reconSet(l.id, "unmatch"))}>{t("rec.unmatch")}</button>}
           </div>))}</div>))}
+      <ProviderRecon accountId={acc} />
     </div>
+  );
+}
+
+function ProviderRecon({ accountId }: { accountId: string }) {
+  const t = useTranslations("finance.rec");
+  const err = useErrText();
+  const has = useHas();
+  const refresh = useRefresh();
+  const [provider, setProvider] = useState("");
+  const [paymentMethod, setPaymentMethod] = useState("pix");
+  const [columns, setColumns] = useState({ transactionId: "transaction_id", date: "date", amount: "amount", currency: "currency", fee: "fee", status: "status" });
+  const [delimiter, setDelimiter] = useState(",");
+  const [toleranceMinutes, setToleranceMinutes] = useState(1440);
+  const [csv, setCsv] = useState("");
+  const [status, setStatus] = useState("open");
+  const [msg, setMsg] = useState("");
+  const maps = useQuery({ queryKey: ["fin-provider-mappings", accountId], queryFn: () => fin.providerMappings(accountId), enabled: !!accountId });
+  const items = useQuery({ queryKey: ["fin-provider-recon", accountId, status], queryFn: () => fin.providerReconItems(accountId, status), enabled: !!accountId });
+  const run = (p: Promise<unknown>, ok?: (r: never) => string) => { setMsg(""); p.then((r) => { if (ok) setMsg((ok as (x: unknown) => string)(r)); refresh(); }).catch((e) => setMsg(err(e))); };
+  const save = () => run(fin.saveProviderMapping({ accountId, provider, paymentMethod, columns, delimiter, toleranceMinutes }), () => t("mappingSaved"));
+  const importFile = () => run(fin.importProvider({ accountId, provider, csv }).then((r) => { setCsv(""); return r; }), (raw) => {
+    const r = raw as { imported: number; rejected: number; issues: number };
+    return t("providerImported", r);
+  });
+  const resolve = (id: string) => {
+    const note = window.prompt(t("resolvePrompt"));
+    if (note?.trim()) run(fin.resolveProviderRecon(id, note.trim()), () => t("resolved"));
+  };
+  const pickMapping = (id: string) => {
+    const m = maps.data?.find((x) => x.id === id);
+    if (!m) return;
+    setProvider(m.provider); setPaymentMethod(m.paymentMethod); setColumns(m.columns as typeof columns); setDelimiter(m.delimiter); setToleranceMinutes(m.toleranceMinutes);
+  };
+  const fields = ["transactionId", "date", "amount", "currency", "fee", "status"] as const;
+  return (
+    <section className="space-y-3 border-t border-line/50 pt-4" data-tour="provider-reconciliation">
+      <div><h3 className="font-display text-xl">{t("providerTitle")}</h3><p className="text-sm text-muted">{t("providerNote")}</p></div>
+      {has("finance.manage") && <div className="card space-y-3 p-4">
+        <h4 className="font-display text-lg">{t("mappingTitle")}</h4>
+        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          {maps.data && maps.data.length > 0 && <Field label={t("savedMapping")}><select className="input" defaultValue="" onChange={(e) => pickMapping(e.target.value)}><option value="">{t("newMapping")}</option>{maps.data.map((m) => <option key={m.id} value={m.id}>{m.provider}</option>)}</select></Field>}
+          <Field label={t("provider")}><input className="input" value={provider} maxLength={80} onChange={(e) => setProvider(e.target.value)} placeholder={t("providerPlaceholder")} /></Field>
+          <Field label={t("paymentMethod")}><input className="input" value={paymentMethod} maxLength={64} onChange={(e) => setPaymentMethod(e.target.value)} placeholder="pix" /></Field>
+          {fields.map((key) => <Field key={key} label={t(`column.${key}`)}><input className="input" value={columns[key]} onChange={(e) => setColumns({ ...columns, [key]: e.target.value })} /></Field>)}
+          <Field label={t("delimiter")}><select className="input" value={delimiter} onChange={(e) => setDelimiter(e.target.value)}><option value=",">,</option><option value=";">;</option><option value="\t">{t("tab")}</option></select></Field>
+          <Field label={t("tolerance")}><input className="input" type="number" min={0} max={10080} value={toleranceMinutes} onChange={(e) => setToleranceMinutes(Number(e.target.value))} /></Field>
+        </div>
+        <button className="btn-ghost" disabled={!accountId || !provider.trim()} onClick={save}>{t("saveMapping")}</button>
+        <div className="space-y-2 border-t border-line/40 pt-3"><h4 className="font-display">{t("providerImport")}</h4>
+          <input type="file" accept=".csv,text/csv,text/plain" className="text-sm" onChange={(e) => e.target.files?.[0]?.text().then(setCsv)} />
+          <textarea className="input h-24 font-mono text-xs" placeholder={t("csvPlaceholder")} value={csv} onChange={(e) => setCsv(e.target.value)} />
+          <button className="btn-primary" disabled={!csv || !provider.trim() || !accountId} onClick={importFile}><Upload size={14} /> {t("importProvider")}</button>
+        </div>
+      </div>}
+      <div className="flex flex-wrap items-end gap-2"><Field label={t("issueStatus")}><select className="input" value={status} onChange={(e) => setStatus(e.target.value)}><option value="open">{t("open")}</option><option value="resolved">{t("resolvedStatus")}</option></select></Field></div>
+      {msg && <p className="text-sm text-muted">{msg}</p>}
+      {maps.error && <QueryError error={maps.error} />}{items.error && <QueryError error={items.error} />}
+      {items.data?.items.length === 0 ? <Empty>{t("noIssues")}</Empty> : <div className="card divide-y divide-line/40">{items.data?.items.map((item) => (
+        <div key={item.id} className="space-y-1 p-3 text-sm">
+          <div className="flex flex-wrap items-center justify-between gap-2"><span className="font-medium">{t(`issue.${item.issue}`)} · {item.provider} · {t("row", { row: item.rowNumber })}</span><Pill tone={item.status === "resolved" ? "green" : "yellow"}>{item.status === "resolved" ? t("resolvedStatus") : t("open")}</Pill></div>
+          <div className="text-muted">{item.providerTransactionId ?? item.transactionId ?? "—"} · {item.statementDate ? new Date(item.statementDate).toLocaleString() : "—"} · {item.statementAmount ? `${n2(item.statementAmount)} ${item.statementCurrency ?? ""}` : "—"}{item.crmAmount ? ` · CRM ${n2(item.crmAmount)} ${item.crmCurrency ?? ""}` : ""}{item.statementFee ? ` · ${t("fee")}: ${n2(item.statementFee)}${item.expectedFee ? ` / ${n2(item.expectedFee)}` : ""}` : ""}</div>
+          {item.resolutionNote && <p>{item.resolutionNote}</p>}
+          {item.status === "open" && has("finance.manage") && <button className="btn-ghost px-2 py-1 text-xs" onClick={() => resolve(item.id)}>{t("resolve")}</button>}
+        </div>))}</div>}
+    </section>
   );
 }
