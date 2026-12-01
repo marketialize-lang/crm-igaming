@@ -315,6 +315,19 @@ describe("prova de lucro, piloto automatico e bonus desperdicado (simulador)", (
     assert.equal(a.status, "pausada");
     assert.equal(b.state, "prejuizo_provado");
     assert.equal(b.status, "ativa", "auto-pausa desligada nesta regua");
+    // T29: margem incremental = lucro incremental − chargebacks incrementais − canal pago; intervalo deslocado pelos custos; custos faltantes listados
+    assert.equal(a.margin.windowDays > 0, true);
+    assert.equal(a.margin.incrementalProfit, a.incrementalTotal);
+    assert.ok(Math.abs(a.margin.margin - (a.margin.incrementalProfit - a.margin.chargebacks - a.margin.channelCost)) < 1e-6, JSON.stringify(a.margin));
+    assert.ok(a.margin.low <= a.margin.margin + 1e-6 && a.margin.margin <= a.margin.high + 1e-6 || a.margin.low === null, JSON.stringify(a.margin));
+    assert.ok(Array.isArray(a.margin.missing));
+    const [cbPlayer] = await q(`select a.player_id, a.brand_id, a.assigned_on from automation_assignments a where a.automation_id = $1 and a.grp = 'tratado' limit 1`, [j1]);
+    await q(`insert into transactions (tenant_id, brand_id, player_id, transaction_id, kind, status, state_rank, amount, currency, amount_base, occurred_at, first_seen_at)
+      select p.tenant_id, p.brand_id, p.id, 'cb-t29', 'chargeback', 'registrado', 1, 500, 'USD', 500, $2::date + interval '1 day', now()
+      from players p where p.id = $1`, [cbPlayer.player_id, cbPlayer.assigned_on]);
+    const a2 = (await api(ctx.url, owner, "/uplift/proof")).body.items.find((x: any) => x.automationId === j1);
+    assert.ok(a2.margin.chargebacks > a.margin.chargebacks, "chargeback de um tratado aumenta o custo incremental");
+    assert.ok(a2.margin.margin < a.margin.margin);
     assert.equal((await q(`select status from journeys where id = $1`, [j1]))[0].status, "pausada");
     const [al] = await q(`select details from money_alerts where kind = 'auto_pausa'`);
     assert.ok(al, "notificacao no painel (money_alerts)");

@@ -15,6 +15,9 @@ export interface ProofItem {
   diff: number | null; ciLow: number | null; ciHigh: number | null; incrementalTotal: number; bonusCost: number; roi: number | null; daysObserved: number;
   belowMinReturn: boolean; autoPause: boolean; autoPauseOverride: boolean | null; pausedByAutopilot: boolean; controlPct: number; effectiveControlPct: number;
   history: { day: string; diff: number; lo: number | null; hi: number | null }[]; variants: Variant[];
+  /** T29: margem incremental (lucro incremental − chargebacks incrementais − canal pago), intervalo e custos que faltam cadastrar. */
+  margin?: { currency: string | null; windowDays: number; incrementalProfit: number; chargebacks: number; channelCost: number;
+    channelCostOtherCurrency: { amount: number; currencies: string[] } | null; margin: number; low: number | null; high: number | null; missing: string[] };
 }
 export interface WasteItem {
   key: string; brandId: string; temperature: string; valueBand: string; country: string; nTreated: number; nControl: number; bonusCost: string; klass: SegmentClass;

@@ -3271,7 +3271,17 @@
       "days": "{n} 天",
       "pausedByAutopilot": "已被自动驾驶暂停",
       "belowMin": "低于最低回报",
-      "reallocate": "立即重新分配"
+      "reallocate": "立即重新分配",
+      "margin": "增量利润率",
+      "marginHint": "增量利润 {profit} − 增量拒付 {cb} − 付费渠道 {channel}，{days} 天窗口",
+      "marginMissing": "缺少：{list}",
+      "missing": {
+        "royalty": "供应商分成",
+        "payment_fees": "支付手续费",
+        "taxes": "税费",
+        "channel_prices": "WhatsApp 价格",
+        "channel_currency": "渠道汇率"
+      }
     },
     "settings": {
       "title": "对照组、预算与自动驾驶",

@@ -109,7 +109,7 @@ export function ProofView({ brandId }: { brandId?: string }) {
         {notice && <span className="text-xs text-muted">{notice}</span>}
       </div>
       {d.items.length === 0 ? <Empty>{t("proof.empty")}</Empty> : (
-        <Table tour="proof-table" min={1000} head={[t("proof.automation"), t("proof.state"), t("proof.arms"), t("proof.diff"), t("proof.total"), t("proof.cost"), t("proof.roi"), t("proof.autoPause"), t("proof.control")]}>
+        <Table tour="proof-table" min={1120} head={[t("proof.automation"), t("proof.state"), t("proof.arms"), t("proof.diff"), t("proof.total"), t("proof.margin"), t("proof.cost"), t("proof.roi"), t("proof.autoPause"), t("proof.control")]}>
           {d.items.map((i) => (
             <tr key={i.automationId}>
               <Td right={false}>
@@ -128,6 +128,15 @@ export function ProofView({ brandId }: { brandId?: string }) {
               <Td>{i.nTreated} / {i.nControl}<div className="text-[10px] text-muted">{t("proof.days", { n: i.daysObserved })}</div></Td>
               <Td className="font-mono text-xs">{ci(i)}</Td>
               <Td className={cn(i.incrementalTotal < 0 ? "text-red-300" : "text-emerald-300")}>{fmt.money(i.incrementalTotal)}</Td>
+              <Td>
+                {i.margin ? (
+                  <div title={t("proof.marginHint", { profit: fmt.money(i.margin.incrementalProfit), cb: fmt.money(i.margin.chargebacks), channel: fmt.money(i.margin.channelCost), days: i.margin.windowDays })}>
+                    <div className={cn(i.margin.margin < 0 ? "text-red-300" : "text-emerald-300")}>{fmt.money(i.margin.margin)}</div>
+                    {i.margin.low !== null && i.margin.high !== null && <div className="font-mono text-[10px] text-muted">[{fmt.money(i.margin.low)} · {fmt.money(i.margin.high)}]</div>}
+                    {i.margin.missing.length > 0 && <div className="text-[10px] text-yellow-300">{t("proof.marginMissing", { list: i.margin.missing.map((m) => t(`proof.missing.${m}`)).join(", ") })}</div>}
+                  </div>
+                ) : "—"}
+              </Td>
               <Td>{fmt.money(i.bonusCost)}</Td>
               <Td>{i.roi === null ? "—" : `${i.roi.toFixed(2)}x`}</Td>
               <Td><Toggle checked={i.autoPause} onChange={(v) => manage && ctl.mutate({ id: i.automationId, autoPause: v, controlPct: i.controlPct })} /></Td>

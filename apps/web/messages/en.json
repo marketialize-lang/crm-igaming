@@ -3271,7 +3271,17 @@
       "days": "{n} days",
       "pausedByAutopilot": "paused by autopilot",
       "belowMin": "below minimum return",
-      "reallocate": "reallocate now"
+      "reallocate": "reallocate now",
+      "margin": "Incremental margin",
+      "marginHint": "Incremental profit {profit} − incremental chargebacks {cb} − paid channel {channel}, {days}-day window",
+      "marginMissing": "missing: {list}",
+      "missing": {
+        "royalty": "provider royalties",
+        "payment_fees": "payment fees",
+        "taxes": "taxes",
+        "channel_prices": "WhatsApp prices",
+        "channel_currency": "channel exchange rate"
+      }
     },
     "settings": {
       "title": "Holdout, budget and autopilot",

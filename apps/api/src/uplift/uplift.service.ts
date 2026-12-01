@@ -296,6 +296,7 @@ export class UpliftService {
   async proof(user: SessionUser, brandId?: string) {
     return this.db.withTenant(user.tenantId, async (tx) => {
       const S = await loadUpliftSettings(tx, user.tenantId);
+      const base = await this.marginBase(tx);
       const list = await rows(tx, sql`
         select 'journey' as kind, j.id, j.brand_id, j.name, j.status from journeys j where j.status in ('ativa','pausada')
         union all select 'campaign', c.id, c.brand_id, c.name, c.status from campaigns c where c.status in ('enviando','concluida','agendada')
@@ -309,6 +310,7 @@ export class UpliftService {
         const hist = await rows(tx, sql`select day::text as day, diff::float8 as diff, ci_low::float8 as lo, ci_high::float8 as hi from automation_proof where automation_id = ${a.id} order by day desc limit 30`);
         const variants = a.kind === "campaign" ? await this.variantsOf(tx, a.id) : [];
         const roi = p?.roi == null ? null : Number(p.roi);
+        const margin = await this.journeyMargin(tx, a.id, S.windowDays, p, base);
         out.push({
           automationId: a.id, kind: a.kind, brandId: a.brand_id, name: a.name, status: a.status,
           state: (p?.state ?? "aprendendo") as ProofState, nTreated: p ? p.n_treated : cnt!.t, nControl: p ? p.n_control : cnt!.c,
@@ -318,11 +320,65 @@ export class UpliftService {
           belowMinReturn: p?.state === "provado_lucro" && roi !== null && roi < S.minReturn,
           autoPause: ctl?.auto_pause ?? S.autoPause, autoPauseOverride: ctl?.auto_pause ?? null, pausedByAutopilot: !!ctl?.paused_by_autopilot,
           controlPct: ctl?.control_pct ?? S.defaultControlPct, effectiveControlPct: Math.max(S.minControlPct, ctl?.control_pct ?? S.defaultControlPct),
-          history: hist.reverse(), variants,
+          history: hist.reverse(), variants, margin,
         });
       }
       return { currency: (await one(tx, sql`select currency from player_profit_daily limit 1`))?.currency ?? null, settings: S, items: out };
     });
+  }
+
+  // ------------------------------------------------------------------ T29: margem incremental por jornada
+  /** Custos que o dono ainda não cadastrou (a margem sai sem eles e a tela avisa). */
+  private async marginBase(tx: Tx) {
+    const c = await one(tx, sql`
+      select (select currency from player_profit_daily limit 1) as currency,
+        coalesce((select default_royalty_pct > 0 from cost_settings limit 1), false) or exists (select 1 from cost_providers where royalty_pct > 0) as royalty,
+        coalesce((select default_payment_pct > 0 or default_payment_fixed > 0 from cost_settings limit 1), false) or exists (select 1 from cost_payment_fees) as fees,
+        exists (select 1 from cost_country_taxes) as taxes`);
+    const missing: string[] = [];
+    if (!c?.royalty) missing.push("royalty");
+    if (!c?.fees) missing.push("payment_fees");
+    if (!c?.taxes) missing.push("taxes");
+    return { currency: (c?.currency ?? null) as string | null, missing };
+  }
+
+  /**
+   * Margem incremental = lucro real incremental (já sem bônus, royalty, taxas de pagamento, imposto e comissões; vem da prova de lucro)
+   * − chargebacks incrementais (tratados × controle, mesma janela) − custo de canal pago (WhatsApp/BM) da automação.
+   * Intervalo: o mesmo da prova, deslocado pelos custos. Nunca inventa custo: o que falta aparece em `missing`.
+   */
+  private async journeyMargin(tx: Tx, id: string, W: number, p: Row | null | undefined, base: { currency: string | null; missing: string[] }) {
+    const cb = await one(tx, sql`
+      select count(*) filter (where grp = 'tratado')::int as nt, count(*) filter (where grp <> 'tratado')::int as nc,
+        coalesce(sum(cb) filter (where grp = 'tratado'), 0)::float8 as cbt, coalesce(sum(cb) filter (where grp <> 'tratado'), 0)::float8 as cbc
+      from (
+        select a.grp, (select coalesce(sum(t.amount_base), 0) from transactions t where t.player_id = a.player_id and t.kind = 'chargeback'
+          and t.occurred_at >= a.assigned_on and t.occurred_at < a.assigned_on + ${W}::int) as cb
+        from automation_assignments a where a.automation_id = ${id}
+      ) x`);
+    const ch = await one(tx, sql`
+      select coalesce(sum(coalesce(w.actual_cost, w.expected_cost)), 0)::float8 as cost, count(*) filter (where w.unpriced)::int as unpriced,
+        array_remove(array_agg(distinct w.currency), null) as currencies
+      from wa_message_costs w join outbound_messages o on o.id = w.message_id where o.source_id = ${id}`);
+    const missing = [...base.missing];
+    if (Number(ch?.unpriced ?? 0) > 0) missing.push("channel_prices");
+    const currencies = (ch?.currencies ?? []) as string[];
+    const channelComparable = currencies.every((c) => !base.currency || c === base.currency);
+    if (!channelComparable) missing.push("channel_currency");
+    const nT = Number(cb?.nt ?? 0), nC = Number(cb?.nc ?? 0);
+    const chargebacks = nT > 0 && nC > 0 ? (Number(cb!.cbt) / nT - Number(cb!.cbc) / nC) * nT : 0;
+    const channelCost = channelComparable ? Number(ch?.cost ?? 0) : 0;
+    const costs = chargebacks + channelCost;
+    const incremental = p ? Number(p.incremental_total) : 0;
+    const nProof = p ? Number(p.n_treated) : 0;
+    return {
+      currency: base.currency, windowDays: W, incrementalProfit: incremental, chargebacks, channelCost,
+      channelCostOtherCurrency: channelComparable ? null : { amount: Number(ch?.cost ?? 0), currencies },
+      margin: incremental - costs,
+      low: p?.ci_low == null ? null : Number(p.ci_low) * nProof - costs,
+      high: p?.ci_high == null ? null : Number(p.ci_high) * nProof - costs,
+      missing,
+    };
   }
 
   // ------------------------------------------------------------------ relatorio "Bonus desperdicado"

@@ -354,7 +354,7 @@ Ao terminar cada uma, atualize a seção "Estado" no fim deste arquivo com: tare
 | T26 | codex/t26 → main | [#27](https://github.com/marketialize-lang/crm-igaming/pull/27) | Validar minha integração com nota de prontidão; tutorial `integration-validation` |
 | T27 | codex/t27 → main | [#28](https://github.com/marketialize-lang/crm-igaming/pull/28) | Prévia de alcance e bloqueios com revalidação no envio; tutorial `campaign-reach-preview` |
 | T28 | wip/fase-1 → main | (feito por Claude) | Análises do dono e de parceiros: conferência de cada número contra as evidências (aviso na tela quando não bate), consulta nomeada, casa, link "ver no painel" no mesmo período e custo em tokens da execução. **Falta:** mesma conferência no Chefe no bolso e roteiro `ai-verified-report` |
-| T29 | | | |
+| T29 | wip/fase-1 → main | (feito por Claude) | Coluna “Margem incremental” na Prova de lucro: lucro incremental (já sem bônus, royalty, taxas, imposto e comissões) − chargebacks incrementais (tratados × controle na janela) − custo do WhatsApp pago da automação, com intervalo e aviso dos custos não cadastrados. **Falta:** roteiro `journey-margin` |
 | T30 | | | |
 | T31 | | | |
 | T32 | wip/fase-1 → main | (feito por Claude) | Guia de canais grátis em espanhol (assistente e painel apontam para ele), filtro de dados pessoais em texto livre nos 4 idiomas, extrato do influenciador em PDF, prévia pública com cache de 60 s por casa |

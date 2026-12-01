@@ -3271,7 +3271,17 @@
       "days": "{n} dias",
       "pausedByAutopilot": "pausada pelo piloto",
       "belowMin": "abaixo do retorno mínimo",
-      "reallocate": "realocar agora"
+      "reallocate": "realocar agora",
+      "margin": "Margem incremental",
+      "marginHint": "Lucro incremental {profit} − chargebacks incrementais {cb} − canal pago {channel}, janela de {days} dias",
+      "marginMissing": "sem: {list}",
+      "missing": {
+        "royalty": "royalty dos provedores",
+        "payment_fees": "taxas de pagamento",
+        "taxes": "impostos",
+        "channel_prices": "preço do WhatsApp",
+        "channel_currency": "câmbio do canal"
+      }
     },
     "settings": {
       "title": "Controle, orçamento e piloto automático",
