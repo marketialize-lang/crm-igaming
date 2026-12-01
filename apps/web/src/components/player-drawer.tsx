@@ -13,6 +13,7 @@ import { SourceIcon, useUnits } from "./player-card";
 import { PlayerWindows } from "./wa-economy";
 import { money, duration, dateTime, sinceSeconds } from "@/lib/format";
 import { cn } from "@/lib/cn";
+import { NextBestAction } from "./next-best-action";
 
 export function PlayerDrawer({ playerId, onClose }: { playerId: string | null; onClose: () => void }) {
   const t = useTranslations("player");
@@ -146,6 +147,8 @@ function Detail({ p, onClose }: { p: PlayerDetail; onClose: () => void }) {
           <Big label={t("ttfd")} value={duration(p.timeToFirstDepositSec, units)} />
           <Big label={t("daysWithout")} value={p.daysSinceLastDeposit === null ? "—" : String(p.daysSinceLastDeposit)} />
         </div>
+
+        <NextBestAction playerId={p.id} />
 
         {/* Motor 1: lucro real do jogador (so quem tem permissao recebe o campo) */}
         {p.profit && p.profit.currency && (

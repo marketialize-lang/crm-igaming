@@ -4747,5 +4747,46 @@
     "guide": "Abrir guía de actualización",
     "tutorial": "Ver tutorial",
     "rollback": "Para deshacer una actualización, ejecute ./infra/update.sh --rollback."
+  },
+  "nextBestAction": {
+    "title": "Siguiente mejor acción",
+    "loading": "Cargando recomendación",
+    "unavailable": "La recomendación no está disponible ahora.",
+    "incremental": "Ganancia incremental esperada",
+    "cost": "Costo estimado",
+    "evidence": "Prueba de lucro: {treated} tratados × {control} de control · {days} días observados · calculado el {date}.",
+    "submit": "Enviar para aprobación",
+    "submitting": "Enviando…",
+    "submitted": "Acción enviada para aprobación humana. No se envió nada al jugador.",
+    "readOnly": "Necesitas permiso para proponer esta acción.",
+    "callUnavailable": "Aún no hay una prueba específica para llamadas, así que no se puede solicitar aprobación.",
+    "action": {
+      "message": "Mensaje",
+      "offer": "Oferta",
+      "vip_call": "Llamada VIP",
+      "none": "No hacer nada"
+    },
+    "blocked": {
+      "self_excluded": "Bloqueado: el jugador tiene autoexclusión activa. No contactar ni enviar ofertas.",
+      "at_risk": "Bloqueado por las protecciones de juego responsable. No contactar ni enviar ofertas."
+    },
+    "reason": {
+      "self_excluded": "La autoexclusión impide el contacto promocional.",
+      "at_risk": "Las señales de juego responsable impiden una acción promocional.",
+      "negative_incremental": "El grupo de control indica una ganancia incremental negativa; no actuar evita una acción sin retorno probado.",
+      "no_proof": "Todavía no hay suficientes datos de la Prueba de lucro para recomendar una acción.",
+      "positive_proof": "La Prueba de lucro y el grupo de control indican una ganancia incremental positiva después de este costo.",
+      "no_consent": "No hay consentimiento promocional activo para este mensaje, así que no se recomienda ninguna acción."
+    },
+    "approval": {
+      "title": "Aprobaciones pendientes · siguiente mejor acción",
+      "hint": "Revisa la ganancia incremental y el costo. Aprobar registra la decisión; no envía mensajes ni ofertas.",
+      "empty": "No hay recomendaciones pendientes de aprobación.",
+      "player": "Jugador",
+      "summary": "Incremental esperado: {expected} · costo: {cost}",
+      "cannotApproveOwn": "Quien la envió no puede aprobarla.",
+      "approve": "Aprobar",
+      "reject": "Rechazar"
+    }
   }
 }

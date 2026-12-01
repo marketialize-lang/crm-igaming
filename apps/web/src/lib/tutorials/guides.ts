@@ -1992,6 +1992,32 @@ export const GUIDES: Record<string, Record<GuideLocale, Guide>> = {
       tips: ["Quien responda PARAR o STOP entra en la lista de bloqueo y nunca más recibe SMS.", "El horario silencioso y el límite diario valen también para SMS.", "Los acentos y emojis hacen que el mensaje use UCS-2 (70 caracteres por segmento) y cueste más."],
     },
   },
+  "next-best-action": {
+    "pt-BR": {
+      why: "A próxima melhor ação usa a Prova de lucro e grupos de controle para estimar o lucro incremental de uma mensagem, oferta ou ligação VIP, já descontando o custo. Não fazer nada também é uma opção válida.",
+      how: "Abra a recomendação no perfil do jogador ou na Fila do dia. Confira o motivo em linguagem simples, o lucro incremental esperado e o custo, depois encaminhe a proposta para aprovação humana.",
+      steps: ["Abra a recomendação no perfil ou na Fila do dia.", "Leia o motivo, o incremental esperado e o custo; considere a incerteza e a base da Prova de lucro.", "Escolha uma ação se fizer sentido ou mantenha não fazer nada, especialmente quando o incremental esperado for negativo.", "Envie a proposta para aprovação humana; a recomendação não dispara mensagens nem concede ofertas."],
+      tips: ["Jogadores autoexcluídos ou em risco não recebem recomendações de ação.", "A estimativa compara resultados com grupos de controle e não garante resultado futuro.", "Jogo responsável vem primeiro; não use a recomendação para incentivar mais atividade de jogo."],
+    },
+    en: {
+      why: "Next best action uses Profit proof and control groups to estimate the incremental profit of a message, offer, or VIP call after subtracting its cost. Doing nothing is also a valid option.",
+      how: "Open the recommendation in the player profile or Daily queue. Review the plain-language reason, expected incremental profit, and cost, then submit the proposal for human approval.",
+      steps: ["Open the recommendation in the profile or Daily queue.", "Read the reason, expected incremental profit, and cost; consider uncertainty and the Profit proof basis.", "Choose an action if it makes sense, or keep no action selected, especially when expected incremental profit is negative.", "Submit the proposal for human approval; the recommendation does not send messages or grant offers."],
+      tips: ["Self-excluded or at-risk players receive no action recommendations.", "The estimate compares results with control groups and does not guarantee future results.", "Responsible gaming comes first; do not use a recommendation to encourage more gambling activity."],
+    },
+    "zh-CN": {
+      why: "下一最佳行动使用「利润验证」和对照组，估算消息、优惠或 VIP 回访的增量利润，并扣除成本。不采取行动也是有效选项。",
+      how: "在会员档案或今日待办中打开建议。查看简单明了的原因、预期增量利润和成本，然后将提案提交人工审批。",
+      steps: ["在档案或今日待办中打开建议。", "阅读原因、预期增量利润和成本，并考虑估算的不确定性及「利润验证」依据。", "合适时再选择行动；也可以不采取行动，尤其是预期增量利润为负时。", "将提案提交人工审批；建议不会自行发送消息或发放优惠。"],
+      tips: ["自我排除或被判定为有风险的会员不会收到行动建议。", "估算通过对照组比较结果，不保证未来结果。", "负责任博彩优先；不要利用建议鼓励增加博彩活动。"],
+    },
+    es: {
+      why: "La próxima mejor acción usa la Prueba de ganancia y grupos de control para estimar la ganancia incremental de un mensaje, una oferta o una llamada VIP, descontando su costo. No hacer nada también es una opción válida.",
+      how: "Abra la recomendación en el perfil del jugador o en la Cola del día. Revise el motivo en lenguaje sencillo, la ganancia incremental esperada y el costo; después envíe la propuesta a aprobación humana.",
+      steps: ["Abra la recomendación en el perfil o en la Cola del día.", "Lea el motivo, la ganancia incremental esperada y el costo; considere la incertidumbre y la base de la Prueba de ganancia.", "Elija una acción si tiene sentido o mantenga la opción de no actuar, especialmente si la ganancia incremental esperada es negativa.", "Envíe la propuesta a aprobación humana; la recomendación no envía mensajes ni concede ofertas."],
+      tips: ["Los jugadores autoexcluidos o en riesgo no reciben recomendaciones de acción.", "La estimación compara resultados con grupos de control y no garantiza resultados futuros.", "El juego responsable es lo primero; no use una recomendación para fomentar más actividad de juego."],
+    },
+  },
   "profit-proof": {
     "pt-BR": {
       why: "Bônus que só parece lucrativo custa caro. A Prova de lucro compara quem recebeu a automação com um grupo de controle sorteado e mostra o lucro incremental real, com intervalo de confiança válido para olhar todo dia.",

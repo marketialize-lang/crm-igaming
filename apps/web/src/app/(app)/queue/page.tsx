@@ -11,6 +11,8 @@ import { Empty, Modal, PageTitle, Skeleton, TempBadge } from "@/components/ui";
 import { QueryError, ReadOnlyNote, Stat, Pill } from "@/components/p2";
 import { useErrText, useFmt, useHas } from "@/components/money-common";
 import { usePlayerDrawer } from "@/components/shell";
+import { NextBestAction } from "@/components/next-best-action";
+import { NextBestActionApprovals } from "@/components/next-best-action-approvals";
 
 const OUTCOMES: QueueOutcome[] = ["contatado", "sem_resposta", "nao_quis", "depositou", "nao_contatar_hoje"];
 
@@ -23,6 +25,10 @@ export default function QueuePage() {
   const [agentId, setAgentId] = useState("");
   const userId = agentId || user.id;
   const q = useQuery({ queryKey: ["queue", userId], queryFn: () => api4.queue(agentId || undefined) });
+  const queuePlayerIds = [...new Set(q.data?.sections.flatMap((section) => section.items.map((item) => item.player.id)) ?? [])];
+  const playerIdsKey = queuePlayerIds.join(",");
+  const nba = useQuery({ queryKey: ["next-best-actions", brandId, playerIdsKey], queryFn: () => api4.nextBestActions(brandId, 200, queuePlayerIds), enabled: !!q.data && queuePlayerIds.length > 0 });
+  const recommendations = new Map((nba.data?.items ?? []).map((entry) => [entry.playerId, entry.recommendation]));
   const agents = useQuery({ queryKey: ["agents"], queryFn: () => ds.listAgents(), enabled: manager });
   const [outcomeFor, setOutcomeFor] = useState<QueueItem | null>(null);
   const [reassignFor, setReassignFor] = useState<QueueItem | null>(null);
@@ -47,8 +53,10 @@ export default function QueuePage() {
       />
       <ReadOnlyNote />
       {brandId && <div className="mb-5"><AiOperationsPanel key={brandId} brandId={brandId} /></div>}
+      <NextBestActionApprovals />
       {q.isLoading && <Skeleton className="h-60" />}
       {q.error && <QueryError error={q.error} />}
+      {nba.error && <QueryError error={nba.error} />}
       {d && (
         <>
           <div className="mb-5 grid grid-cols-2 gap-3 lg:grid-cols-3">
@@ -70,7 +78,7 @@ export default function QueuePage() {
                 ) : (
                   <ul className="divide-y divide-line/40">
                     {s.items.map((it) => (
-                      <ItemRow key={it.id} it={it} canReassign={manager} onOutcome={() => setOutcomeFor(it)} onReassign={() => setReassignFor(it)} />
+                      <ItemRow key={it.id} it={it} canReassign={manager} recommendation={recommendations.get(it.player.id)} onOutcome={() => setOutcomeFor(it)} onReassign={() => setReassignFor(it)} />
                     ))}
                   </ul>
                 )}
@@ -94,7 +102,7 @@ function reasonDetail(args: Record<string, unknown>): string {
   return parts.join(" · ");
 }
 
-function ItemRow({ it, canReassign, onOutcome, onReassign }: { it: QueueItem; canReassign: boolean; onOutcome: () => void; onReassign: () => void }) {
+function ItemRow({ it, canReassign, recommendation, onOutcome, onReassign }: { it: QueueItem; canReassign: boolean; recommendation?: import("@/lib/data").NextBestActionRecommendation; onOutcome: () => void; onReassign: () => void }) {
   const t = useTranslations("queue");
   const has = useHas();
   const fmt = useFmt();
@@ -138,6 +146,7 @@ function ItemRow({ it, canReassign, onOutcome, onReassign }: { it: QueueItem; ca
           </button>
         )}
       </div>
+      {recommendation && <div className="w-full"><NextBestAction playerId={it.player.id} recommendation={recommendation} compact /></div>}
     </li>
   );
 }

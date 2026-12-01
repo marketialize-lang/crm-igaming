@@ -1,0 +1,104 @@
+{
+  "id": "next-best-action",
+  "scenes": [
+    { "kind": "title" },
+    {
+      "kind": "why",
+      "text": {
+        "pt-BR": "A próxima melhor ação sugere uma mensagem, oferta, ligação VIP ou não fazer nada. A estimativa usa o lucro incremental observado na Prova de lucro contra grupos de controle e desconta o custo da ação.",
+        "en": "Next best action suggests a message, offer, VIP call, or doing nothing. Its estimate uses incremental profit measured by Profit proof against control groups and subtracts the action's cost.",
+        "zh-CN": "下一最佳行动会建议发送消息、提供优惠、VIP 回访，或不采取行动。估算依据「利润验证」中与对照组比较得出的增量利润，并扣除行动成本。",
+        "es": "La próxima mejor acción sugiere un mensaje, una oferta, una llamada VIP o no hacer nada. La estimación usa la ganancia incremental medida en la Prueba de ganancia frente a grupos de control y resta el costo de la acción."
+      },
+      "where": {
+        "pt-BR": "Abra um jogador no perfil ou consulte a Fila do dia.",
+        "en": "Open a player profile or check the Daily queue.",
+        "zh-CN": "打开会员档案或查看今日待办。",
+        "es": "Abra el perfil de un jugador o consulte la Cola del día."
+      },
+      "narration": {
+        "pt-BR": "A estimativa é incremental: compara o resultado esperado da ação com o grupo de controle, desconta o custo e mostra o motivo em linguagem simples. Ela não é promessa de resultado.",
+        "en": "The estimate is incremental: it compares the expected result of the action with the control group, subtracts the cost, and gives a plain-language reason. It is not a promise of results.",
+        "zh-CN": "这是增量估算：将行动的预期结果与对照组比较，扣除成本，并用简单语言说明原因。它不保证结果。",
+        "es": "La estimación es incremental: compara el resultado esperado de la acción con el grupo de control, resta el costo y explica el motivo en lenguaje sencillo. No garantiza resultados."
+      }
+    },
+    {
+      "kind": "screen",
+      "route": "/queue",
+      "actions": [{ "wait": 800 }],
+      "narration": {
+        "pt-BR": "Na fila do dia, confira a ação sugerida, o lucro incremental esperado após custos e o motivo. A comparação com o grupo de controle ajuda a separar o efeito da ação do que poderia acontecer sem ela.",
+        "en": "In the Daily queue, review the suggested action, expected incremental profit after costs, and the reason. Comparing with the control group helps separate the action's effect from what might happen without it.",
+        "zh-CN": "在今日待办中查看建议行动、扣除成本后的预期增量利润和原因。与对照组比较，有助于区分行动的影响与不采取行动时可能发生的情况。",
+        "es": "En la Cola del día, revise la acción sugerida, la ganancia incremental esperada después de costos y el motivo. La comparación con el grupo de control ayuda a distinguir el efecto de la acción de lo que podría ocurrir sin ella."
+      }
+    },
+    {
+      "kind": "steps",
+      "bullets": {
+        "pt-BR": [
+          "Abra a recomendação no perfil do jogador ou na Fila do dia.",
+          "Leia o motivo, o lucro incremental esperado e o custo; considere a incerteza da estimativa e os dados da Prova de lucro.",
+          "Escolha a ação somente se fizer sentido. Não fazer nada é uma opção válida, especialmente quando o incremental esperado é negativo.",
+          "Encaminhe a proposta para aprovação humana. A recomendação não envia mensagem nem concede oferta por conta própria."
+        ],
+        "en": [
+          "Open the recommendation in the player profile or Daily queue.",
+          "Read the reason, expected incremental profit, and cost; consider estimate uncertainty and the Profit proof data.",
+          "Choose an action only if it makes sense. Doing nothing is a valid option, especially when expected incremental profit is negative.",
+          "Send the proposal for human approval. The recommendation does not send a message or grant an offer on its own."
+        ],
+        "zh-CN": [
+          "在会员档案或今日待办中打开建议。",
+          "查看原因、预期增量利润和成本，并考虑估算的不确定性及「利润验证」数据。",
+          "只有在合适时才选择行动。不采取行动也是有效选项，尤其是预期增量利润为负时。",
+          "将提案提交人工审批。建议不会自行发送消息或发放优惠。"
+        ],
+        "es": [
+          "Abra la recomendación en el perfil del jugador o en la Cola del día.",
+          "Lea el motivo, la ganancia incremental esperada y el costo; tenga en cuenta la incertidumbre de la estimación y los datos de la Prueba de ganancia.",
+          "Elija una acción solo si tiene sentido. No hacer nada es una opción válida, especialmente si la ganancia incremental esperada es negativa.",
+          "Envíe la propuesta a aprobación humana. La recomendación no envía mensajes ni concede ofertas por su cuenta."
+        ]
+      },
+      "narration": {
+        "pt-BR": "A decisão continua com a equipe. Encaminhar para aprovação não é o mesmo que enviar: uma pessoa revisa a proposta antes de qualquer ação.",
+        "en": "The team still makes the decision. Sending for approval is not the same as sending to a player: a person reviews the proposal before any action.",
+        "zh-CN": "决定权仍在团队。提交审批不等于发送给会员：任何行动前都由人员审核提案。",
+        "es": "La decisión sigue en manos del equipo. Enviar a aprobación no es lo mismo que enviar al jugador: una persona revisa la propuesta antes de cualquier acción."
+      }
+    },
+    {
+      "kind": "tips",
+      "bullets": {
+        "pt-BR": [
+          "Jogadores autoexcluídos ou classificados em risco não recebem recomendações de ação.",
+          "Confira se o grupo de controle e os custos relevantes estão representados; sem uma base adequada, a estimativa pode não ser confiável.",
+          "Não trate a estimativa como certeza nem como incentivo para aumentar atividade de jogo."
+        ],
+        "en": [
+          "Self-excluded or at-risk players receive no action recommendations.",
+          "Check that the control group and relevant costs are represented; without a sound basis, the estimate may not be reliable.",
+          "Do not treat the estimate as certainty or as a reason to increase gambling activity."
+        ],
+        "zh-CN": [
+          "自我排除或被判定为有风险的会员不会收到行动建议。",
+          "确认已纳入对照组和相关成本；依据不足时，估算可能不可靠。",
+          "不要把估算当作确定结果，也不要据此鼓励增加博彩活动。"
+        ],
+        "es": [
+          "Los jugadores autoexcluidos o clasificados en riesgo no reciben recomendaciones de acción.",
+          "Compruebe que se incluyan el grupo de control y los costos relevantes; sin una base adecuada, la estimación puede no ser confiable.",
+          "No trate la estimación como una certeza ni como motivo para aumentar la actividad de juego."
+        ]
+      },
+      "narration": {
+        "pt-BR": "Jogo responsável vem primeiro: não há recomendação para autoexcluídos ou pessoas em risco. Toda ação proposta passa por aprovação humana.",
+        "en": "Responsible gaming comes first: there is no recommendation for self-excluded or at-risk players. Every proposed action goes through human approval.",
+        "zh-CN": "负责任博彩优先：不会向自我排除或有风险的会员提供建议。每项拟议行动都要经过人工审批。",
+        "es": "El juego responsable es lo primero: no hay recomendaciones para jugadores autoexcluidos o en riesgo. Toda acción propuesta pasa por aprobación humana."
+      }
+    }
+  ]
+}

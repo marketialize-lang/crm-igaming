@@ -4747,5 +4747,46 @@
     "guide": "打开更新指南",
     "tutorial": "观看教程",
     "rollback": "如需撤销更新，请运行 ./infra/update.sh --rollback。"
+  },
+  "nextBestAction": {
+    "title": "下一步建议",
+    "loading": "正在加载建议",
+    "unavailable": "暂时无法获取建议。",
+    "incremental": "预期增量利润",
+    "cost": "预估成本",
+    "evidence": "利润验证：处理组 {treated} 人 × 对照组 {control} 人 · 观察 {days} 天 · 计算日期 {date}。",
+    "submit": "提交审批",
+    "submitting": "正在提交…",
+    "submitted": "已提交人工审批。尚未向会员发送任何内容。",
+    "readOnly": "您需要相应权限才能提交此建议。",
+    "callUnavailable": "目前没有电话联系的专属验证数据，无法提交审批。",
+    "action": {
+      "message": "消息",
+      "offer": "优惠",
+      "vip_call": "VIP 电话",
+      "none": "暂不行动"
+    },
+    "blocked": {
+      "self_excluded": "已阻止：该会员已自我排除。请勿联系或发送优惠。",
+      "at_risk": "已触发负责任博彩保护。请勿联系或发送优惠。"
+    },
+    "reason": {
+      "self_excluded": "自我排除状态禁止营销联系。",
+      "at_risk": "负责任博彩信号禁止营销行动。",
+      "negative_incremental": "对照组显示增量利润为负；暂不行动可避免缺乏验证回报的操作。",
+      "no_proof": "利润验证数据不足，暂时无法推荐行动。",
+      "positive_proof": "利润验证和对照组显示，扣除该成本后增量利润仍为正。",
+      "no_consent": "此消息没有有效的营销许可，因此不会推荐任何操作。"
+    },
+    "approval": {
+      "title": "待审批 · 下一步建议",
+      "hint": "请检查增量利润和成本。批准只记录决定，不会发送消息或优惠。",
+      "empty": "没有待审批的建议。",
+      "player": "会员",
+      "summary": "预期增量：{expected} · 成本：{cost}",
+      "cannotApproveOwn": "提交者不能批准自己的建议。",
+      "approve": "批准",
+      "reject": "拒绝"
+    }
   }
 }

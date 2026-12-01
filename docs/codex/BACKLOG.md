@@ -33,6 +33,8 @@ Formato: `- [ ] (gravidade) o que é · onde · por que importa · origem`
 
 ## Feito
 
+- [x] (média) Recomendar a próxima ação por jogador com controle, lucro incremental, custo e bloqueios de jogo responsável; enviar somente para aprovação humana · T42 · prova segmentada, público validado, custos multicanal e FX conhecidos, consentimento/contato revalidados por canal e aprovação auditada; tutorial em 4 idiomas
+
 - [x] (média) Automatizar a ingestão de conciliações por API/webhook dos provedores de pagamento · `apps/api/src/finance/finance-recon.service.ts` · T40 · feito: webhook HMAC raw body com idempotência, adaptador JSON e exemplo dedicado, polling periódico com credenciais cifradas e SSRF básico, divergências fora de ordem na tela da T33
 
 - [x] (média) Teste `influencers › fechamento automatico no dia D+N` falha nas horas da virada do mês entre a meia-noite de São Paulo e a de Nova York (o teste calcula os meses no fuso de NY e a Casa Brasil já virou o mês) · `apps/api/test/influencers.test.ts` · congelar o relógio do teste em meio de mês ou calcular os meses no fuso de cada casa · Claude 01/12 · corrigido: o teste confere os meses até P0
