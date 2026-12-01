@@ -332,6 +332,45 @@
     return list;
   }
 
+  async function gamification() { return api("GET", "/gamification"); }
+  async function trackGamificationEvent(event, eventId, value, seconds) {
+    if (["loss", "loss_amount", "net_loss"].includes(String(event))) throw new Error("perdas nunca podem gerar pontos ou prêmios");
+    return api("POST", "/gamification/events", { event: event, eventId: eventId, value: value === undefined ? 1 : value, seconds: seconds || 0 });
+  }
+  async function spinRoulette() { return api("POST", "/gamification/roulette/spin", {}); }
+  function makeIdempotencyKey() { var c=cfg&&cfg.env&&cfg.env.crypto; if(c&&typeof c.randomUUID==="function")return c.randomUUID();return "xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g,function(ch){var r=Math.random()*16|0;return(ch==="x"?r:(r&3|8)).toString(16);}); }
+  async function buyShopItem(itemId, idempotencyKey) { return api("POST", "/gamification/shop/" + encodeURIComponent(itemId) + "/buy", { idempotencyKey: idempotencyKey || makeIdempotencyKey() }); }
+  async function renderGamification(target) {
+    var items = await gamification(); var c = need(); var doc = c.env && c.env.document;
+    if (!target || !doc) return items;
+    var mount = typeof target === "string" ? doc.querySelector(target) : target;
+    if (!mount || !mount.appendChild) throw new Error("container de gamificação não encontrado");
+    var host = mount.querySelector && mount.querySelector("[data-crm-gamification-widget]");
+    if (!host) { host = doc.createElement("div"); host.setAttribute("data-crm-gamification-widget", ""); mount.appendChild(host); }
+    var shadow = host.shadowRoot || (host.attachShadow ? host.attachShadow({ mode: "open" }) : host);
+    var lang=String(c.lang||(doc.documentElement&&doc.documentElement.lang)||"en").toLowerCase();
+    var locale=lang.indexOf("zh")===0?"zh-CN":lang.indexOf("es")===0?"es":lang.indexOf("pt")===0?"pt-BR":"en";
+    var labels={
+      "pt-BR":{title:"Gamificação",challenge:"Desafios",levels:"Níveis",coins:"Moedas",shop:"Loja",tournament:"Ranking",roulette:"Roleta",spin:"Girar",buy:"Resgatar",progress:"Progresso",blocked:"Indisponível",responsible:"As atividades respeitam seus limites. Faça pausas; pontos não dependem de perdas.",empty:"Nenhuma atividade disponível.",error:"Não foi possível concluir. Tente novamente."},
+      en:{title:"Gamification",challenge:"Challenges",levels:"Levels",coins:"Coins",shop:"Shop",tournament:"Ranking",roulette:"Roulette",spin:"Spin",buy:"Redeem",progress:"Progress",blocked:"Unavailable",responsible:"Activities respect your limits. Take breaks; points never depend on losses.",empty:"No activities available.",error:"Could not complete. Please try again."},
+      "zh-CN":{title:"游戏化",challenge:"挑战",levels:"等级",coins:"金币",shop:"商店",tournament:"排行榜",roulette:"转盘",spin:"开始",buy:"兑换",progress:"进度",blocked:"暂不可用",responsible:"活动遵守您的限额。请适时休息；积分绝不取决于损失。",empty:"暂无可用活动。",error:"操作失败，请重试。"},
+      es:{title:"Gamificación",challenge:"Desafíos",levels:"Niveles",coins:"Monedas",shop:"Tienda",tournament:"Clasificación",roulette:"Ruleta",spin:"Girar",buy:"Canjear",progress:"Progreso",blocked:"No disponible",responsible:"Las actividades respetan tus límites. Haz pausas; los puntos nunca dependen de pérdidas.",empty:"No hay actividades disponibles.",error:"No se pudo completar. Inténtalo de nuevo."}
+    }[locale];
+    function textOf(map){return map&&(map[locale]||map["pt-BR"]||map.en)||"";}
+    var style=doc.createElement("style");style.textContent=":host{all:initial;display:block;font:14px/1.45 system-ui,sans-serif;color:#17212b}.panel{border:1px solid #d7dee6;border-radius:14px;padding:16px;background:#fff}.title{font-size:18px;font-weight:700;margin:0 0 12px}.card{border-top:1px solid #e8edf2;padding:12px 0}.row{display:flex;justify-content:space-between;gap:12px}.muted{color:#475569;font-size:12px}.safe{border-radius:8px;background:#eff8f2;color:#176b43;padding:9px;font-size:12px;margin:8px 0}button{border:0;border-radius:8px;padding:7px 11px;background:#176b43;color:#fff;font:inherit;font-weight:600;cursor:pointer}button:disabled{opacity:.5}.err{color:#b42318;font-size:12px}";
+    function paint(){while(shadow.firstChild)shadow.removeChild(shadow.firstChild);shadow.appendChild(style);var panel=doc.createElement("section");panel.className="panel";var h=doc.createElement("h2");h.className="title";h.textContent=labels.title;panel.appendChild(h);var safe=doc.createElement("p");safe.className="safe";safe.textContent=labels.responsible;panel.appendChild(safe);
+      if(!items.length){var empty=doc.createElement("p");empty.textContent=labels.empty;panel.appendChild(empty);}
+      items.forEach(function(m){var row=doc.createElement("article");row.className="card";var title=doc.createElement("h3");title.textContent=textOf(m.title)||labels[m.kind]||m.kind;row.appendChild(title);var meta=doc.createElement("div");meta.className="muted";meta.textContent=labels[m.kind]||m.kind;if(!m.eligible)meta.textContent+=" · "+labels.blocked;row.appendChild(meta);
+        if(m.kind==="challenge"){var p=doc.createElement("p");p.textContent=labels.progress+": "+m.progress+" / "+Number(m.config.target||1);row.appendChild(p);}
+        if(m.kind==="levels"){var level=m.currentLevel;if(level){var p2=doc.createElement("p");p2.textContent=textOf(level.name)||textOf(level.title);row.appendChild(p2);}var pts=doc.createElement("p");pts.textContent=labels.progress+": "+Number(m.score||0);row.appendChild(pts);}
+        if(m.kind==="coins"||m.kind==="shop"){var bal=doc.createElement("p");bal.textContent=labels.coins+": "+Number(m.balance||0);row.appendChild(bal);}
+        if(m.kind==="tournament"){(m.ranking||[]).slice(0,5).forEach(function(x){var r=doc.createElement("div");r.className="row muted";var a=doc.createElement("span");a.textContent="#"+x.rank+" "+x.player;var b=doc.createElement("span");b.textContent=String(x.score);r.appendChild(a);r.appendChild(b);row.appendChild(r);});}
+        if(m.kind==="shop"){(m.config.items||[]).forEach(function(item){var r=doc.createElement("div");r.className="row";var nm=doc.createElement("span");nm.textContent=textOf(item.title)+" · "+item.costCoins;var btn=doc.createElement("button");btn.textContent=labels.buy;btn.disabled=!m.eligible;btn.addEventListener("click",async function(){btn.disabled=true;try{await buyShopItem(item.id);items=await gamification();paint();}catch(_){var e=doc.createElement("div");e.className="err";e.textContent=labels.error;row.appendChild(e);btn.disabled=false;}});r.appendChild(nm);r.appendChild(btn);row.appendChild(r);});}
+        if(m.kind==="roulette"){(m.probability||[]).forEach(function(p){var odds=doc.createElement("div");odds.className="row muted";var nm=doc.createElement("span");var prize=(m.config.prizes||[]).find(function(x){return x.id===p.id;});nm.textContent=textOf(prize&&prize.title)||p.id;var pct=doc.createElement("span");pct.textContent=(Number(p.probability||0)*100).toFixed(1)+"%";odds.appendChild(nm);odds.appendChild(pct);row.appendChild(odds);});var btn2=doc.createElement("button");btn2.textContent=labels.spin;btn2.disabled=!m.eligible;btn2.addEventListener("click",async function(){btn2.disabled=true;try{var result=await spinRoulette();var rr=doc.createElement("p");rr.textContent=result.prize?textOf(result.prize.title):labels.blocked;row.appendChild(rr);items=await gamification();}catch(_){var e=doc.createElement("div");e.className="err";e.textContent=labels.error;row.appendChild(e);btn2.disabled=false;}});row.appendChild(btn2);}
+        panel.appendChild(row);});shadow.appendChild(panel);}
+    paint();return items;
+  }
+
   var CrmSite = {
     version: VERSION,
     init: init,
@@ -344,6 +383,11 @@
     missions: missions,
     completeMission: completeMission,
     renderMissions: renderMissions,
+    gamification: gamification,
+    trackGamificationEvent: trackGamificationEvent,
+    spinRoulette: spinRoulette,
+    buyShopItem: buyShopItem,
+    renderGamification: renderGamification,
     _internal: { urlBase64ToUint8Array: urlBase64ToUint8Array },
   };
   root.CrmSite = CrmSite;

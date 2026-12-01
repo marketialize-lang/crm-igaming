@@ -75,7 +75,7 @@ export class FreeMissionsService {
   }
 
   private async player(tx: Tx, tenantId: string, brandId: string, externalId: string) {
-    const p = await one(tx, sql`select id, self_excluded, self_excluded_until, rg_level, rg_hold_until from players where tenant_id=${tenantId} and brand_id=${brandId} and external_id=${externalId}`);
+    const p = await one(tx, sql`select id, self_excluded, self_excluded_until, rg_level, rg_hold_until, responsible_pause_until, deposit_limit_active from players where tenant_id=${tenantId} and brand_id=${brandId} and external_id=${externalId}`);
     if (!p) throw notFound("jogador");
     return p;
   }
@@ -85,6 +85,8 @@ export class FreeMissionsService {
     const rg = responsibleGameFilter({ self_excluded: p.self_excluded, rg_level: p.rg_level });
     if (rg === "autoexcluido") return "autoexcluido";
     if (rg === "risco_de_dano" || (p.rg_hold_until && new Date(p.rg_hold_until) > new Date())) return "risco";
+    if (p.responsible_pause_until && new Date(p.responsible_pause_until) > new Date()) return "pausa_responsavel";
+    if (p.deposit_limit_active) return "limite_ativo";
     return null;
   }
 
@@ -96,6 +98,7 @@ export class FreeMissionsService {
     return this.db.withTenant(a.tenantId, async (tx) => {
       const p = await this.player(tx, a.tenantId, a.brandId, externalId);
       const block = this.blocked(p);
+      if (block) return [];
       const missions = await rows(tx, sql`select m.*, b.value as bonus_value, b.code as bonus_code, e.status as entry_status, e.arm, e.blocked_reason,
         not exists(select 1 from transactions prior where prior.player_id=${playerId} and prior.brand_id=m.brand_id and prior.kind='deposit' and prior.status='confirmado' and prior.occurred_at < m.starts_at) as first_deposit_eligible,
         exists(select 1 from transactions t where t.player_id=${playerId} and t.brand_id=m.brand_id and t.kind='deposit' and t.status='confirmado'
@@ -137,6 +140,8 @@ export class FreeMissionsService {
         from free_missions m join bonus_catalog b on b.id=m.bonus_id and b.brand_id=m.brand_id where m.id=${id} and m.brand_id=${a.brandId} and m.tenant_id=${a.tenantId} for update of m`);
       if (!m) throw notFound("missão");
       const p = await this.player(tx, a.tenantId, a.brandId, externalId);
+      const playerBlock = this.blocked(p);
+      if (playerBlock) return { status: "blocked", reason: playerBlock, granted: false };
       const prior = await one(tx, sql`select * from free_mission_entries where mission_id=${id} and player_id=${playerId}`);
       if (!prior) throw badRequest("abra a missão no site antes de concluir a tarefa");
       if (prior?.status === "granted" || prior?.status === "completed" || prior?.status === "blocked") return { status: prior.status, reason: prior.blocked_reason ?? null, duplicate: true };

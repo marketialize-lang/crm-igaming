@@ -1623,6 +1623,37 @@
       }
     },
     {
+      "id": "gamification",
+      "icon": "Gift",
+      "routes": [
+        "/gamification"
+      ],
+      "title": {
+        "pt-BR": "Gamificação",
+        "en": "Gamification",
+        "zh-CN": "游戏化",
+        "es": "Gamificación"
+      },
+      "summary": {
+        "pt-BR": "Desafios, níveis, moedas, loja, torneios e roleta com proteção responsável e prova de lucro.",
+        "en": "Challenges, levels, coins, shop, tournaments and roulette with responsible-gaming safeguards and profit measurement.",
+        "zh-CN": "挑战、等级、平台货币、商店、锦标赛和转盘，配有负责任游戏保护及利润衡量。",
+        "es": "Desafíos, niveles, monedas, tienda, torneos y ruleta con protección responsable y medición del lucro."
+      },
+      "video": {
+        "pt-BR": "/tutorials/gamification/pt-BR.mp4",
+        "en": "/tutorials/gamification/en.mp4",
+        "zh-CN": "/tutorials/gamification/zh-CN.mp4",
+        "es": "/tutorials/gamification/es.mp4"
+      },
+      "captions": {
+        "pt-BR": "/tutorials/gamification/pt-BR.vtt",
+        "en": "/tutorials/gamification/en.vtt",
+        "zh-CN": "/tutorials/gamification/zh-CN.vtt",
+        "es": "/tutorials/gamification/es.vtt"
+      }
+    },
+    {
       "id": "payment-reconciliation",
       "icon": "Scale",
       "routes": [
