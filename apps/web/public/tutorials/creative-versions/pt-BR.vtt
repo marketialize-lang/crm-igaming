@@ -1,0 +1,54 @@
+WEBVTT
+
+1
+00:00:00.450 --> 00:00:03.190
+Versões e aprovação de imagens.
+
+2
+00:00:03.470 --> 00:00:10.239
+Cada imagem com versão, idioma, custo e quem aprovou; só a versão aprovada entra na campanha.
+
+3
+00:00:11.683 --> 00:00:14.760
+Cada arte pertence à casa selecionada.
+
+4
+00:00:15.040 --> 00:00:21.983
+A biblioteca registra idioma, formato, proporção, modelo e custo estimado da geração.
+
+5
+00:00:23.417 --> 00:00:27.399
+Defina os canais permitidos, o idioma e a proporção.
+
+6
+00:00:27.679 --> 00:00:31.011
+Gere a imagem com o agente configurado para esta casa.
+
+7
+00:00:32.450 --> 00:00:34.853
+A nova versão fica pendente.
+
+8
+00:00:35.133 --> 00:00:41.832
+Confira a identidade visual e confirme que não há texto de ganho garantido, promessa de dinheiro ou menores.
+
+9
+00:00:42.112 --> 00:00:45.758
+A revisão automática também bloqueia conteúdo inseguro.
+
+10
+00:00:47.183 --> 00:00:54.707
+Depois da aprovação, somente versões aprovadas e compatíveis com os canais selecionados aparecem na campanha.
+
+11
+00:00:54.987 --> 00:00:58.946
+A API confere novamente antes de aceitar o uso e no envio.
+
+12
+00:01:00.383 --> 00:01:04.087
+O histórico preserva quem aprovou cada versão e quando.
+
+13
+00:01:04.367 --> 00:01:07.583
+Restaurar nunca publica uma arte automaticamente.
+

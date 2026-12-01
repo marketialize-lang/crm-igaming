@@ -1,0 +1,54 @@
+WEBVTT
+
+1
+00:00:00.450 --> 00:00:02.413
+Image versions and approval.
+
+2
+00:00:02.693 --> 00:00:09.647
+Every image with version, language, cost and approver; only the approved version goes into campaigns.
+
+3
+00:00:11.083 --> 00:00:14.219
+Each creative belongs to the selected operation.
+
+4
+00:00:14.499 --> 00:00:20.707
+The library records language, format, ratio, model, and estimated generation cost.
+
+5
+00:00:22.150 --> 00:00:25.222
+Choose allowed channels, language, and ratio.
+
+6
+00:00:25.502 --> 00:00:29.513
+Generate the image with the agent configured for this operation.
+
+7
+00:00:30.950 --> 00:00:32.785
+The new version starts pending.
+
+8
+00:00:33.065 --> 00:00:39.721
+Check the visual identity and confirm there is no guaranteed-win copy, money promise, or minor.
+
+9
+00:00:40.001 --> 00:00:43.435
+Automated review also blocks unsafe content.
+
+10
+00:00:44.850 --> 00:00:50.845
+After approval, campaigns show only approved versions compatible with the selected channels.
+
+11
+00:00:51.125 --> 00:00:54.837
+The API checks again when the campaign is saved and sent.
+
+12
+00:00:56.250 --> 00:00:59.151
+The history keeps who approved each version and when.
+
+13
+00:00:59.431 --> 00:01:02.759
+Restoring never publishes artwork automatically.
+

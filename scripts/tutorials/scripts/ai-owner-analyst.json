@@ -79,21 +79,25 @@
     "pt-BR": [
      "Com permissão de configurações, crie o agente Analista do dono para a casa de demonstração. Selecione o idioma e defina os tetos de tokens.",
      "Selecione uma casa e gere a análise de sete dias completos. Confira as datas, a moeda e a fonte. As sugestões ficam no painel para o gestor avaliar.",
+     "Cada número da análise é conferido com os dados do painel. Se a IA citar um número que não existe nos dados, aparece um aviso amarelo: não use sem conferir. Abaixo ficam a consulta usada, o link Ver no painel e quantos tokens a análise gastou.",
      "A análise usa tokens. Confira o saldo e o consumo em Configurações > IA. Recarregar tokens abre o contato de suporte."
     ],
     "en": [
      "With settings permission, create the Owner analyst agent for the demo operation. Select the language and set token caps.",
      "Select an operation and analyze seven full days. Check the dates, currency and source. Suggestions stay on the dashboard for the manager to review.",
+     "Every figure in the analysis is checked against the panel data. If the AI cites a figure that is not in the data, a yellow warning appears: do not use it without checking. Below you see the query used, the View in panel link and how many tokens the analysis spent.",
      "The analysis uses tokens. Check balance and usage in Settings > AI. Top up tokens opens the support contact."
     ],
     "zh-CN": [
      "使用有设置权限的账户为演示站点创建所有者分析助手。选择语言并设定令牌上限。",
      "选择站点并分析七个完整日。核对日期、币种和来源。建议保留在面板中供管理人员审核。",
+     "分析中的每个数字都会与面板数据核对。如果 AI 引用了数据中不存在的数字，会出现黄色提醒：核对前不要使用。下方显示所用查询、“在面板中查看”链接和本次分析消耗的令牌数。",
      "分析会消耗令牌。在设置 > AI 中查看余额与用量。点击充值令牌可联系支持。"
     ],
     "es": [
      "Con permiso de configuración, cree el agente Analista del propietario para la casa de demostración. Seleccione el idioma y fije los límites de tokens.",
      "Seleccione una casa y analice siete días completos. Compruebe fechas, moneda y fuente. Las sugerencias quedan en el panel para que las revise el gestor.",
+     "Cada cifra del análisis se comprueba con los datos del panel. Si la IA cita una cifra que no está en los datos, aparece un aviso amarillo: no la use sin comprobar. Abajo están la consulta usada, el enlace Ver en el panel y cuántos tokens gastó el análisis.",
      "El análisis usa tokens. Consulte saldo y consumo en Configuración > IA. Recargar tokens abre el contacto de soporte."
     ]
    },

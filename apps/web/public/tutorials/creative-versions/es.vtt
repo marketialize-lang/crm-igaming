@@ -1,0 +1,54 @@
+WEBVTT
+
+1
+00:00:00.450 --> 00:00:02.935
+Versiones y aprobación de imágenes.
+
+2
+00:00:03.215 --> 00:00:09.879
+Cada imagen con versión, idioma, costo y quién aprobó; solo la versión aprobada entra en la campaña.
+
+3
+00:00:11.317 --> 00:00:14.858
+Cada creatividad pertenece a la casa seleccionada.
+
+4
+00:00:15.138 --> 00:00:21.825
+La biblioteca registra idioma, formato, proporción, modelo y costo estimado de generación.
+
+5
+00:00:23.250 --> 00:00:27.279
+Elija los canales permitidos, el idioma y la proporción.
+
+6
+00:00:27.559 --> 00:00:31.448
+Genere la imagen con el agente configurado para esta casa.
+
+7
+00:00:32.883 --> 00:00:35.136
+La nueva versión queda pendiente.
+
+8
+00:00:35.416 --> 00:00:42.068
+Revise la identidad visual y confirme que no haya ganancias garantizadas, promesas de dinero ni menores.
+
+9
+00:00:42.348 --> 00:00:46.249
+La revisión automática también bloquea contenido inseguro.
+
+10
+00:00:47.683 --> 00:00:54.673
+Tras la aprobación, la campaña muestra solo las versiones aprobadas compatibles con los canales elegidos.
+
+11
+00:00:54.953 --> 00:00:58.645
+La API vuelve a comprobarlo al guardar y al enviar.
+
+12
+00:01:00.083 --> 00:01:03.903
+El historial conserva quién aprobó cada versión y cuándo.
+
+13
+00:01:04.183 --> 00:01:07.817
+Restaurar nunca publica una imagen automáticamente.
+

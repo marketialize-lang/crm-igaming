@@ -1,0 +1,34 @@
+WEBVTT
+
+1
+00:00:00.450 --> 00:00:02.157
+VIP service queue.
+
+2
+00:00:02.437 --> 00:00:08.410
+Serve VIP players on time, prioritized by account situation and waiting time.
+
+3
+00:00:09.850 --> 00:00:15.055
+The VIP manager queue groups service requests and pending payments by brand.
+
+4
+00:00:16.483 --> 00:00:19.939
+Priority uses account situation and waiting time.
+
+5
+00:00:20.219 --> 00:00:23.483
+Losses, balance, and revenue never affect the order.
+
+6
+00:00:24.917 --> 00:00:33.557
+Address account situations that need care and the longest-waiting items first, without using losses or revenue to decide.
+
+7
+00:00:34.983 --> 00:00:37.629
+The queue organizes work and deadlines.
+
+8
+00:00:37.909 --> 00:00:41.002
+It does not decide on or send player offers.
+

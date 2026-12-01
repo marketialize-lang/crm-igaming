@@ -143,7 +143,8 @@
      "Acompanhe a tabela: lucro incremental por jogador com intervalo, custo de bônus e retorno.",
      "Se uma automação for pausada pelo piloto, veja o registro e use Desfazer para reativar.",
      "Em campanhas com variantes de oferta, o piloto realoca o tráfego todo dia (Thompson sampling) mantendo exploração mínima de 5%.",
-     "Quando uma automação estiver com \"provado lucro\", use \"Levar para outras casas\": escolha as casas, veja a prévia (idioma, moeda do bônus, teto da casa, canais) e crie os rascunhos. Cada cópia mede de novo, com holdout próprio."
+     "Quando uma automação estiver com \"provado lucro\", use \"Levar para outras casas\": escolha as casas, veja a prévia (idioma, moeda do bônus, teto da casa, canais) e crie os rascunhos. Cada cópia mede de novo, com holdout próprio.",
+     "A coluna Margem incremental mostra o lucro extra da automação depois de descontar também os chargebacks a mais do grupo tratado e o custo do WhatsApp pago. Se aparecer “sem:” em amarelo, falta cadastrar aquele custo em Custos."
     ],
     "en": [
      "In the page's Settings, set the global holdout (default 5%, 0 to 20%) and the control per automation (default 10%, minimum 2%).",
@@ -151,7 +152,8 @@
      "Read the table: incremental profit per player with interval, bonus cost and return.",
      "If the autopilot pauses an automation, check the log and use Undo to reactivate it.",
      "In campaigns with offer variants, the autopilot reallocates traffic daily (Thompson sampling) keeping at least 5% exploration.",
-     "When an automation is \"profit proven\", use \"Take to other brands\": pick the brands, check the preview (language, bonus currency, brand cap, channels) and create the drafts. Each copy is measured again with its own holdout."
+     "When an automation is \"profit proven\", use \"Take to other brands\": pick the brands, check the preview (language, bonus currency, brand cap, channels) and create the drafts. Each copy is measured again with its own holdout.",
+     "The Incremental margin column shows the automation's extra profit after also subtracting the treated group's extra chargebacks and the paid WhatsApp cost. If a yellow “missing:” appears, register that cost in Costs."
     ],
     "zh-CN": [
      "在本页设置中设定全局对照组（默认 5%，0 到 20%）和每个自动化的对照组（默认 10%，最低 2%）。",
@@ -159,7 +161,8 @@
      "查看表格：每位玩家的增量利润及区间、红利成本和回报。",
      "若自动驾驶暂停了某个自动化，查看记录并用「撤销」重新启用。",
      "对有优惠变体的活动，自动驾驶每天重新分配流量（汤普森采样），并保持至少 5% 探索。",
-     "当某个自动化达到「已证明盈利」时,点击「复制到其他站点」:选择站点,查看预览(语言、红利币种、站点上限、渠道)并创建草稿。每个副本使用自己的对照组重新测量。"
+     "当某个自动化达到「已证明盈利」时,点击「复制到其他站点」:选择站点,查看预览(语言、红利币种、站点上限、渠道)并创建草稿。每个副本使用自己的对照组重新测量。",
+     "“增量利润率”列显示自动化的额外利润，已同时扣除处理组多出的拒付和付费 WhatsApp 成本。如果出现黄色“缺少：”，请在“成本”中登记该项成本。"
     ],
     "es": [
      "En Configuración de la propia página, defina el control global (estándar 5%, de 0 a 20%) y el control por automatización (estándar 10%, mínimo 2%).",
@@ -167,7 +170,8 @@
      "Siga la tabla: ganancia incremental por jugador con intervalo, costo de bono y retorno.",
      "Si el piloto pausa una automatización, vea el registro y use Deshacer para reactivarla.",
      "En campañas con variantes de oferta, el piloto reasigna el tráfico todos los días (Thompson sampling) manteniendo una exploración mínima de 5%.",
-     "Cuando una automatización esté con \"ganancia probada\", use \"Llevar a otras casas\": elija las casas, vea la vista previa (idioma, moneda del bono, tope de la casa, canales) y cree los borradores. Cada copia mide de nuevo, con su propio holdout."
+     "Cuando una automatización esté con \"ganancia probada\", use \"Llevar a otras casas\": elija las casas, vea la vista previa (idioma, moneda del bono, tope de la casa, canales) y cree los borradores. Cada copia mide de nuevo, con su propio holdout.",
+     "La columna Margen incremental muestra la ganancia extra de la automatización después de descontar también los contracargos adicionales del grupo tratado y el costo de WhatsApp pago. Si aparece “falta:” en amarillo, registre ese costo en Costos."
     ]
    },
    "narration": {
