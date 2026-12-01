@@ -442,3 +442,4 @@ Ao terminar cada uma, atualize a seção "Estado" no fim deste arquivo com: tare
 | T34 | codex/t34-missoes → main | [#31](https://github.com/marketialize-lang/crm-igaming/pull/31) | Missões com orçamento, controle, concessão idempotente e bloqueios de jogo responsável; SDK e tutorial em 4 idiomas; torneios no BACKLOG |
 | T35 | | | |
 | T36 | codex/t36-agentes-treinados → main | [#33](https://github.com/marketialize-lang/crm-igaming/pull/33) | Nove agentes com manuais e exemplos em quatro idiomas, regras por casa com RLS, base revisável, avaliação simulada e Saúde dos agentes |
+| T39 | codex/t39-licenca-suporte → main | [#37](https://github.com/marketialize-lang/crm-igaming/pull/37) | Licença padrão vitalícia e ilimitada com todos os módulos, suporte por chamados e atualizações futuras grátis |
