@@ -709,8 +709,9 @@ describe("V11: regressoes de seguranca dos canais", () => {
 
   test("T43: inbox de regua usa token do jogador, consentimento, RG, leitura, expiração e custo zero", async () => {
     const p = await mk({ marketing_consent: { whatsapp: true, email: true, inbox: true } });
+    assert.equal(p.marketing_consent.inbox, true, "o evento de cadastro deve persistir consentimento do inbox");
     const queued = await multi(p.id, { channels: ["inbox"], sourceType: "journey", body: { "pt-BR": "Mensagem da regua", en: "Journey message" }, subject: { "pt-BR": "Aviso", en: "Notice" } });
-    assert.deepEqual([queued.channel, queued.status], ["inbox", "entregue"]);
+    assert.deepEqual([queued.channel, queued.status], ["inbox", "entregue"], JSON.stringify(queued));
     const row = await cm(queued.messageId);
     assert.equal(row.cost, "0.000000");
     assert.equal(row.currency, null);

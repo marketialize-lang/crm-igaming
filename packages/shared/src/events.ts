@@ -97,7 +97,7 @@ const playerProfile = {
   document_hash: z.string().max(256).optional(),
   birth_year: z.number().int().min(1900).max(2100).optional(),
   marketing_consent: z
-    .object({ whatsapp: z.boolean().optional(), email: z.boolean().optional(), sms: z.boolean().optional(), ads: z.boolean().optional() })
+    .object({ whatsapp: z.boolean().optional(), email: z.boolean().optional(), sms: z.boolean().optional(), inbox: z.boolean().optional(), ads: z.boolean().optional() })
     .optional(),
 };
 
