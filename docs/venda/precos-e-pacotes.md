@@ -1,12 +1,14 @@
 # Preços e pacotes
 
-## Preço oficial (decisão do Rafael, 01/12/2026, publicado na página)
+## Preço oficial (decisão do Rafael, 01/12/2026 14h, publicado na página e na VSL)
 
-**US$ 19.900, pagamento único, casas ilimitadas.** O comprador recebe o código-fonte e faz o que quiser com ele (usar e modificar, em quantas casas quiser). Sem mensalidade, sem renovação e sem cobrança por casa ou por jogador. Não existe taxa de 15% de atualização.
+**US$ 2.997, pagamento único por Pix ou USDT, casas ilimitadas.** Preço baixo de propósito, para não criar barreira de entrada. O comprador recebe o código-fonte e faz o que quiser com ele (usar e modificar, em quantas casas quiser). Sem mensalidade, sem renovação, sem 15% e sem cobrança por casa ou por jogador.
 
-**Incluído:** código-fonte completo; instalação feita com o comprador; todas as funções; 8 agentes de IA + supervisor; 100 milhões de tokens de bônus; 12 meses de atualizações; tutoriais em PT/EN/中文/ES; suporte direto no WhatsApp e no Telegram; teste de 2 dias antes da compra.
+**Incluído:** código-fonte completo; vídeos de instalação por sistema (o técnico de TI do comprador instala, não o Rafael); todas as funções; 8 agentes de IA + supervisor; 100 milhões de tokens de bônus; **atualizações futuras grátis para sempre**; tutoriais em PT/EN/中文/ES; **suporte vitalício** no WhatsApp e no Telegram; teste de 2 dias antes da compra.
 
-**Garantia de 30 dias (proposta do Claude, publicada):** se em até 30 dias depois do pagamento o CAIYUAN não estiver instalado no servidor do comprador e recebendo os eventos da plataforma dele, ou se uma função mostrada na página não funcionar como descrito e não for corrigida em até 7 dias, devolução de 100% do valor.
+**Sem garantia de devolução** (decisão do Rafael). No lugar: suporte vitalício + atualizações grátis. O suporte cobre dúvidas de uso, correção de erros do sistema e ajuda ao técnico por mensagem; não cobre desenvolvimento sob medida nem operar a casa.
+
+**Atenção (Claude):** os 100 milhões de tokens de bônus têm custo real para o Rafael a cada venda. Com o preço em US$ 2.997, vale decidir se continuam na oferta.
 
 **Por que esses valores (âncora com fonte, pesquisa de 01/12/2026):**
 - Optimove, o CRM de iGaming mais conhecido, aparece "a partir de US$ 4.000 por mês" nos diretórios G2/Capterra/GetApp: US$ 48.000 por ano. Consultoria do setor cita €8.000–25.000/mês. Os dados ficam na nuvem do fornecedor (AWS, GCP, Azure, segundo a própria Optimove).
