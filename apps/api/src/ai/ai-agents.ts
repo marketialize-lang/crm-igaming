@@ -199,7 +199,7 @@ export class AiAgentsService {
           values (${user.tenantId}, ${brandId}, ${t.lang}, ${t.title}, ${t.answer}, ${t.approved})`);
         added++;
       }
-      await this.audit.log(tx, user.tenantId, user, "ai.factory", { type: "brand", id: brandId }, { agents: created, knowledge: SUPPORT_TEMPLATES.length }, ip);
+      await this.audit.log(tx, user.tenantId, user, "ai.factory", { type: "brand", id: brandId }, { agents: created, knowledge: added }, ip);
       return added;
     });
     return { created, skipped: [...have], knowledgeTemplates: knowledge };
