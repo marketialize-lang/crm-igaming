@@ -1,4 +1,4 @@
-import { Body, Controller, Delete, Get, Param, Post, Put, Query, Req } from "@nestjs/common";
+import { Body, Controller, Delete, Get, HttpCode, Param, Post, Put, Query, Req } from "@nestjs/common";
 import { z } from "zod";
 import type { ApiKeyCreated, ApiKeySummary, Paginated, SessionUser } from "@crm/shared";
 import { IntegrationsService, type EventLogItem } from "./integrations.service.js";
@@ -51,6 +51,13 @@ export class IntegrationsController {
   test(@CurrentUser() user: SessionUser, @Param("brandId") brandId: string, @Body() body: unknown) {
     const b = parseBody(testSchema, body);
     return this.svc.connectionTest(user, brandId, b.sample, b.rules);
+  }
+
+  @Post("integration-validation")
+  @HttpCode(200)
+  @RequirePermission("settings.manage")
+  validateIntegration(@CurrentUser() user: SessionUser, @Param("brandId") brandId: string) {
+    return this.svc.validateIntegration(user, brandId);
   }
 
   @Get("events")

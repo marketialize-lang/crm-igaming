@@ -33,9 +33,68 @@ export default function IntegrationsPage() {
         <Mapping brandId={brandId} />
         <ConnectionTest brandId={brandId} />
       </div>
+      <IntegrationValidation brandId={brandId} />
       <EventsLog brandId={brandId} />
       <Examples brandId={brandId} />
     </div>
+  );
+}
+
+function IntegrationValidation({ brandId }: { brandId: string }) {
+  const t = useTranslations("integrations.validation");
+  const { can } = useApp();
+  const validate = useMutation({ mutationFn: () => ds.validateIntegration(brandId) });
+  const report = validate.data;
+  const missing = [...(report?.missingRequiredEvents ?? []), ...(report?.missingRecommendedEvents ?? [])];
+  return (
+    <section className="card space-y-4 p-5" data-tour="integration-validation">
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 className="font-display text-2xl">{t("title")}</h2>
+          <p className="mt-1 text-xs text-muted">{t("description")}</p>
+        </div>
+        <button className="btn-primary" onClick={() => validate.mutate()} disabled={validate.isPending || !can("settings.manage")}>
+          <Play size={14} /> {validate.isPending ? t("running") : t("run")}
+        </button>
+      </div>
+      {validate.error && <p role="alert" className="text-sm text-red-300">{t("error")}</p>}
+      {report && (
+        <div className="space-y-4" aria-live="polite">
+          <div className="flex flex-wrap items-center gap-3 rounded-xl border border-line bg-panel2 p-4">
+            <div className="grid size-16 place-items-center rounded-full border-2 border-accent text-2xl font-semibold tabular-nums">{report.score}</div>
+            <div>
+              <p className="font-medium">{t("score", { score: report.score })}</p>
+              <p className="text-xs text-muted">{t("window", { days: report.windowDays })} · {report.timezone} · {report.currency}</p>
+            </div>
+          </div>
+          <div className="grid gap-2 sm:grid-cols-3">
+            <div className="rounded-lg border border-line p-3"><p className="text-xs text-muted">{t("events")}</p><p className="text-xl tabular-nums">{report.totals.events}</p></div>
+            <div className="rounded-lg border border-line p-3"><p className="text-xs text-muted">{t("delayed")}</p><p className="text-xl tabular-nums">{report.delayedEvents}</p></div>
+            <div className="rounded-lg border border-line p-3"><p className="text-xs text-muted">{t("duplicates")}</p><p className="text-xl tabular-nums">{report.duplicates.eventIds + report.duplicates.transactions}</p></div>
+          </div>
+          <div className="grid gap-4 lg:grid-cols-2">
+            <div>
+              <h3 className="mb-2 text-sm font-medium">{t("missing")}</h3>
+              {missing.length ? <ul className="space-y-1 text-xs text-amber-200">{missing.map((type) => <li key={type}>• {type}</li>)}</ul> : <p className="text-xs text-muted">{t("none")}</p>}
+            </div>
+            <div>
+              <h3 className="mb-2 text-sm font-medium">{t("checks")}</h3>
+              <ul className="space-y-1 text-xs text-muted">
+                <li>{t("currencyIssues", { n: report.currencyIssues.mismatched + report.currencyIssues.missing })}</li>
+                <li>{t("timezoneIssues", { n: report.timezoneIssues.rejectedTimestamp + report.timezoneIssues.acceptedWithoutOffset })}</li>
+                <li>{t("rejected", { n: report.totals.rejected })}</li>
+                {report.requiredFields.map((field) => <li key={field.field}>{field.field}: {field.count}</li>)}
+              </ul>
+            </div>
+          </div>
+          <details>
+            <summary className="cursor-pointer text-xs text-muted">{t("byType")}</summary>
+            <ul className="mt-2 grid gap-1 text-xs sm:grid-cols-2">{report.eventTypes.map((item) => <li key={item.type}>{item.type}: {item.count} ({t("rejected", { n: item.rejected })})</li>)}</ul>
+          </details>
+          <p className="text-[11px] text-muted">{t("privacy")}</p>
+        </div>
+      )}
+    </section>
   );
 }
 
@@ -225,7 +284,7 @@ function Mapping({ brandId }: { brandId: string }) {
     setTimeout(() => setSaved(false), 2000);
   }
   return (
-    <div className="card p-5">
+    <div className="card p-5" data-tour="field-mapping">
       <h2 className="font-display text-2xl leading-none">{t("mapping")}</h2>
       <p className="mb-4 mt-1 text-xs text-muted">{t("mappingDesc")}</p>
       <div className="space-y-2">

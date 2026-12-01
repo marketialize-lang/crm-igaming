@@ -1,0 +1,43 @@
+{
+  "id": "integration-validation",
+  "scenes": [
+    { "kind": "title" },
+    {
+      "kind": "screen",
+      "route": "/integrations",
+      "actions": [{ "wait": 900 }],
+      "highlight": "[data-tour=integration-validation]",
+      "narration": {
+        "pt-BR": "Escolha a casa e execute Validar minha integração. O relatório analisa os últimos 30 dias sem alterar os eventos.",
+        "en": "Choose a brand and run Validate my integration. The report analyzes the last 30 days without changing events.",
+        "zh-CN": "选择站点并运行「验证我的集成」。报告分析过去 30 天的数据，不会修改事件。",
+        "es": "Elija la casa y ejecute Validar mi integración. El informe analiza los últimos 30 días sin modificar eventos."
+      }
+    },
+    {
+      "kind": "screen",
+      "route": "/integrations",
+      "actions": [{ "wait": 900 }],
+      "highlight": "[data-tour=integration-validation]",
+      "narration": {
+        "pt-BR": "Confira a nota de prontidão e a lista de eventos faltantes, rejeitados, duplicados e atrasados. Revise também moeda, campos e timestamps com fuso.",
+        "en": "Review the readiness score and the list of missing, rejected, duplicated and delayed events. Check currency, fields and time-zone timestamps too.",
+        "zh-CN": "查看就绪度评分以及缺失、拒绝、重复和延迟事件列表。还要检查币种、字段和带时区的时间戳。",
+        "es": "Revise la nota de preparación y la lista de eventos faltantes, rechazados, duplicados y atrasados. Compruebe también moneda, campos y marcas de tiempo con zona horaria."
+      }
+    },
+    {
+      "kind": "screen",
+      "route": "/integrations",
+      "actions": [{ "wait": 900 }],
+      "highlight": "[data-tour=field-mapping]",
+      "narration": {
+        "pt-BR": "Corrija o mapeamento ou o emissor na plataforma e valide novamente. O relatório traz contagens agregadas; ele não expõe dados pessoais de jogadores.",
+        "en": "Fix the platform mapping or sender and validate again. The report contains aggregated counts and does not expose players' personal data.",
+        "zh-CN": "修正平台映射或发送端后重新验证。报告仅包含汇总数量，不会暴露玩家个人数据。",
+        "es": "Corrija el mapeo o el emisor de la plataforma y vuelva a validar. El informe contiene conteos agregados y no expone datos personales de jugadores."
+      }
+    },
+    { "kind": "end" }
+  ]
+}
