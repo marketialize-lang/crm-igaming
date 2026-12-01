@@ -310,7 +310,7 @@ describe("endpoints", () => {
     assert.equal(r.body.currency, "USD");
     assert.deepEqual([t.ggr, t.bonusCost, t.royaltyCost, t.paymentFees, t.tax, t.commissions, t.netProfit], ["40.00", "2.00", "3.60", "2.40", "100.00", "50.00", "-118.00"]);
     assert.equal(t.taxMinimumTopup, "94.00");
-    assert.deepEqual(r.body.cascade.map((c: any) => c.key), ["ggr", "bonus", "royalty", "payment", "tax", "commissions", "net"]);
+    assert.deepEqual(r.body.cascade.map((c: any) => c.key), ["ggr", "bonus", "ngr", "tax", "payment", "royalty", "commissions", "chargebacks", "messaging", "ai", "payroll", "net"]);
     assert.equal(r.body.gain, "0.00");
     assert.equal(r.body.byCountry.length, 1);
     assert.equal(r.body.byCountry[0].country, "BR");
