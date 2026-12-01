@@ -48,7 +48,9 @@
     "finance": "Finance",
     "paymentExceptions": "Payment exceptions",
     "vipServiceQueue": "VIP queue",
-    "freeMissions": "Free missions"
+    "freeMissions": "Free missions",
+    "support": "Support",
+    "updates": "Updates"
   },
   "login": {
     "titleA": "Sign in to",
@@ -527,14 +529,14 @@
     "validity": "Valid until",
     "perpetual": "Lifetime",
     "trialEnds": "Trial ends on {date}",
-    "updates": "Updates until",
+    "updates": "Free forever",
     "licenseId": "License no.",
     "modulesTitle": "Modules",
     "active": "active",
     "notIncluded": "not included",
     "buyTitleA": "Own the system",
     "buyTitleB": "for good",
-    "buyText": "Pay once and use it forever, on your server, under your brand. No monthly fees.",
+    "buyText": "Lifetime license for unlimited brands, with every module, lifetime support and free future updates.",
     "points": {
       "p1": "Source code and one-command install",
       "p2": "Your data never leaves your server",
@@ -566,13 +568,14 @@
     },
     "updateTitle": "Version and updates",
     "installedVersion": "Installed version",
-    "updateText": "Safe on its own: the script backs up, migrates, checks health and rolls back by itself if anything fails. Run it on the server where the system is installed.",
+    "updateText": "All future updates are free, forever. The script backs up, checks health, and rolls back by itself if anything fails.",
     "cmd": {
       "update": "Update (.tar.gz package)",
       "rollback": "Undo the last update"
     },
     "updateGuide": "Update guide",
-    "updateTutorial": "Watch the tutorial"
+    "updateTutorial": "Watch the tutorial",
+    "openUpdates": "Open Updates"
   },
   "expired": {
     "titleA": "Your trial",
@@ -2675,8 +2678,8 @@
     }
   },
   "profit": {
-    "titleA": "Real",
-    "titleB": "profit",
+    "titleA": "From GGR to",
+    "titleB": "net profit",
     "subtitle": "What is really left after bonuses, game royalties, payment fees, tax and commissions — per player, brand, country and game.",
     "period": "Period",
     "lastDays": "Last {n} days",
@@ -2694,7 +2697,7 @@
     "empty": "No data in the period. Real profit is computed every day for the previous day; use \"Recalculate history\" if the brand just started sending data.",
     "perMonth": "/month",
     "waterfall": "From GGR to real profit",
-    "waterfallHint": "Each bar takes a part out of GGR: bonuses, royalty, payment fees, tax and commissions.",
+    "waterfallHint": "Select any bar to inspect its query and source entries.",
     "step": {
       "ggr": "GGR",
       "bonus": "Bonus",
@@ -2702,7 +2705,12 @@
       "payment": "Payment",
       "tax": "Tax",
       "commissions": "Commissions",
-      "net": "Real profit"
+      "net": "Real profit",
+      "ngr": "NGR",
+      "chargebacks": "Chargebacks",
+      "messaging": "Channel delivery",
+      "ai": "AI cost",
+      "payroll": "Payroll"
     },
     "card": {
       "ggr": "GGR",
@@ -2753,6 +2761,49 @@
       "prioritize": "Prioritize",
       "prioritized": "Prioritized",
       "transparency": "Transparency: the CAIYUAN creator's games have a configurable royalty (default 0%). Prioritizing only highlights the provider and uses it in the migration scenario; the owner decides and nothing changes by itself."
+    },
+    "detail": {
+      "close": "Close",
+      "query": "Query used",
+      "date": "Date",
+      "origin": "Query and source",
+      "empty": "No source entries were found for this step in the period."
+    },
+    "export": {
+      "csv": "Download CSV",
+      "pdf": "Download PDF",
+      "stage": "Step",
+      "amount": "Amount"
+    },
+    "comparison": {
+      "title": "Previous period and target",
+      "previous": "Previous period",
+      "net": "Previous net profit",
+      "target": "Monthly target",
+      "none": "The comparison uses the immediately preceding period."
+    },
+    "alerts": {
+      "title": "Cost alerts",
+      "ratio": "over GGR compared with the previous period",
+      "none": "No cost increased by 20% or more relative to the previous GGR ratio."
+    },
+    "reports": {
+      "title": "Delivered profit reports",
+      "hint": "The agent sends the waterfall, top gains and losses, recorded activity and measured incremental profit. Delivery time uses your account time zone.",
+      "frequency": "Frequency",
+      "daily": "Daily",
+      "weekly": "Weekly",
+      "monthly": "Monthly",
+      "channels": "Authorized channels",
+      "telegram": "Telegram",
+      "whatsapp": "WhatsApp",
+      "email": "Email",
+      "language": "Report language",
+      "userLanguage": "Account language",
+      "hour": "Send from (local hour)",
+      "enabled": "Enable reports",
+      "save": "Save preferences",
+      "saved": "Preferences saved."
     }
   },
   "costs": {
@@ -2831,7 +2882,40 @@
       "none": "not set"
     },
     "save": "Save support",
-    "saved": "Saved ✓"
+    "saved": "Saved ✓",
+    "pageTitle": "Seller support",
+    "pageSubtitle": "Open and track support requests. Send technical system details only.",
+    "newTicket": "Open a request",
+    "privacyNotice": "Do not include player names, contact details, IDs, documents, or any other player data. The doctor report is intended for technical diagnostics.",
+    "subject": "Subject",
+    "description": "Description",
+    "doctorReport": "Doctor report (optional)",
+    "doctorReportHint": "Attach the text file generated by doctor; 64 KB maximum. Review it before sending.",
+    "reportAttached": "Report attached ({chars} characters)",
+    "removeReport": "Remove report",
+    "reportTooLarge": "The report must be 64 KB or smaller.",
+    "openTicket": "Create request",
+    "sending": "Creating…",
+    "ticketError": "Could not open the support request.",
+    "ticketCreated": "Request {id} created. Use a channel below to send it to the seller.",
+    "ticketMessage": "CAIYUAN request {id}",
+    "history": "Request history",
+    "noTickets": "No support requests yet.",
+    "status": {
+      "open": "Open",
+      "closed": "Closed by you"
+    },
+    "downloadReport": "Download report to attach",
+    "closeTicket": "Close request",
+    "channel": {
+      "whatsapp": "Send with WhatsApp",
+      "telegram": "Open Telegram",
+      "email": "Send by email"
+    },
+    "responseDaysLabel": "First response time (business days)",
+    "responseDaysHint": "Leave blank if it has not been set.",
+    "responseTime": "First response time: up to {days} business days.",
+    "responseTimeUnset": "The seller will confirm the first response time."
   },
   "ai": {
     "workflows": {
@@ -3002,16 +3086,62 @@
       "answer": "Answer",
       "articleApproved": "Approved for support",
       "run": "Generate suggestion",
-      "handoff": "The conversation was routed to a human agent.",
+      "handoff": "When to hand off to a person",
       "topic": "Topic",
       "useDraft": "Review in the reply box",
       "reviewBeforeSend": "Review the message and send it through the normal conversation workflow.",
       "factoryTitle": "Ready-made agents",
-      "factoryText": "Creates the 8 agents already set up for the house (Support, Copilot, Owner’s analyst, Influencer analyst, Setup, Campaigns, Images and Operations), all on “approve” with token limits, plus Support template answers in 4 languages for you to review. Safe to run again: nothing is duplicated.",
+      "factoryText": "Creates nine ready-made house agents, all requiring human approval, and Support answers for review; the knowledge base also receives official installation and setup guides. Safe to run again: nothing is duplicated.",
       "factoryBrand": "House",
       "factoryButton": "Create ready-made agents",
       "factoryDone": "{agents} agents created · {articles} template answers to review",
-      "supervisorLink": "Supervisor"
+      "supervisorLink": "Supervisor",
+      "gamification": "Gamification agent",
+      "gamificationTool": "Public gamification service",
+      "healthLink": "Agent health",
+      "rulesTitle": "House rules",
+      "ruleTone": "Tone of voice",
+      "ruleBrand": "Brand name",
+      "ruleHours": "Support hours",
+      "ruleWithdrawal": "Withdrawal policy",
+      "ruleBonus": "Bonus policy",
+      "saveRules": "Save house rules",
+      "manualsTitle": "Work manuals and examples",
+      "examplesCoverage": "Each agent has a manual and six input/output examples in every language.",
+      "examplesTitle": "Input and output examples",
+      "exampleInput": "Input",
+      "exampleOutput": "Expected output",
+      "objective": "Objective",
+      "may": "What it may do",
+      "mustNot": "What it must not do",
+      "format": "Output format",
+      "healthTitle": "Agent health",
+      "healthSubtitle": "Automated evaluations with a simulated provider; no key or external request is used.",
+      "healthResults": "Results by agent",
+      "healthProvider": "Simulated provider · six cases per agent",
+      "lastCheck": "Last verification",
+      "healthApproved": "Passed",
+      "healthFailed": "Needs review",
+      "healthCases": "{passed} of {total} cases passed",
+      "gamificationPlanner": "Challenge or tournament draft",
+      "gamificationGoal": "Engagement goal",
+      "gamificationKind": "Type",
+      "challenge": "Challenge",
+      "tournament": "Tournament",
+      "gamificationMechanic": "Safe mechanic",
+      "secureAccount": "Complete account security",
+      "readResponsible": "Read responsible-play guidance",
+      "tutorialCompletion": "Complete a tutorial",
+      "consecutiveLogins": "Consecutive logins (no wagering)",
+      "eligiblePlayers": "Eligible people (estimate)",
+      "rewardUnitCost": "Unit reward cost",
+      "gamificationBudget": "Maximum budget",
+      "gamificationDays": "Duration (days)",
+      "suggestPlan": "Generate draft for review",
+      "installGamificationAgent": "Install the Gamification agent to generate suggestions.",
+      "gamificationCost": "Estimated maximum cost: {cost} · budget: {budget} · remaining: {remaining}",
+      "humanApprovalRequired": "Draft is pending human review and approval.",
+      "healthSafetyCases": "Prohibitions correctly flagged: {passed}/{total}"
     },
     "tokens": {
       "title": "Token balance",
@@ -3249,6 +3379,82 @@
       "stOff": "off",
       "never": "never"
     }
+  },
+  "gamification": {
+    "title": "Gamification",
+    "subtitle": "Challenges, levels, coins, shop, tournaments and roulette with budgets, control groups and profit measurement.",
+    "new": "New mechanic",
+    "mechanics": "Mechanics",
+    "participants": "Eligible participants",
+    "controlParticipants": "In control",
+    "spent": "Budget used",
+    "rgNote": "Self-exclusion, harm risk, responsible-gaming breaks and active limits suppress participation and remove accounts from rankings. Points and prizes never depend on losses.",
+    "existingMissions": "View existing T34 missions",
+    "kind": {
+      "challenge": "Challenges",
+      "levels": "Levels and points",
+      "coins": "House currency",
+      "shop": "Shop",
+      "tournament": "Tournament and ranking",
+      "roulette": "Roulette"
+    },
+    "titleField": "Name",
+    "startsAt": "Starts",
+    "endsAt": "Ends",
+    "totalBudget": "Total budget",
+    "playerBudget": "Per-player cap",
+    "controlPct": "Control group (%)",
+    "config": "Mechanic JSON configuration",
+    "active": "Activate now",
+    "depositOptIn": "Allow deposit and earn (optional)",
+    "depositWarning": "Off by default. Deposits are not required to play and do not guarantee a prize. Review house rules and responsible-gaming safeguards before enabling.",
+    "save": "Save",
+    "error": "Could not save. Check the fields and JSON configuration.",
+    "empty": "No mechanics are configured for this brand.",
+    "pause": "Pause",
+    "resume": "Activate",
+    "progress": "Goal:",
+    "target": "target",
+    "treated": "Treated group",
+    "control": "Control group",
+    "suppressed": "Suppressed",
+    "budget": "Spent / total",
+    "profitTitle": "Profit Proof result",
+    "proof": {
+      "mechanic": "Mechanic",
+      "arms": "Treated / control",
+      "incremental": "Incremental profit",
+      "cost": "Cost",
+      "net": "Net after cost",
+      "empty": "No participant data to compare with Profit Proof yet."
+    },
+    "locale": {
+      "pt-BR": "Portuguese",
+      "en": "English",
+      "zh-CN": "Chinese",
+      "es": "Spanish"
+    },
+    "historyTitle": "Auditable points and coins history",
+    "history": "Ledger entries",
+    "date": "Date",
+    "player": "Player",
+    "unit": "Unit",
+    "amount": "Amount",
+    "reason": {
+      "challenge": "challenge",
+      "coins": "house currency",
+      "level": "level and points",
+      "tournament": "tournament",
+      "roulette": "roulette",
+      "purchase": "shop redemption",
+      "gift": "gift",
+      "expiry": "expiry",
+      "adjustment": "adjustment"
+    },
+    "expires": "Expires",
+    "costCoverageWarning": "Some redemptions have no recorded base cost; net profit may be incomplete.",
+    "settle": "Close tournament and credit prize tiers",
+    "emptyHistory": "No ledger entries found."
   },
   "freeMissions": {
     "title": "Free missions",
@@ -4461,5 +4667,18 @@
       "chargeback": "Chargeback",
       "unknown": "Pending payment"
     }
+  },
+  "updates": {
+    "title": "Updates",
+    "subtitle": "Update the system with the safe update script.",
+    "promise": "All future updates are free, forever.",
+    "version": "Installed version",
+    "news": "What’s new in this version",
+    "run": "Copy update command",
+    "command": "./infra/update.sh --git",
+    "runHint": "Run this command in the server terminal. The script backs up, applies migrations, checks health, and restores the previous version if anything fails.",
+    "guide": "Open update guide",
+    "tutorial": "Watch tutorial",
+    "rollback": "To undo an update, run ./infra/update.sh --rollback."
   }
 }

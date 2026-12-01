@@ -48,7 +48,9 @@
     "finance": "财务",
     "paymentExceptions": "支付异常",
     "vipServiceQueue": "VIP 队列",
-    "freeMissions": "免费任务"
+    "freeMissions": "免费任务",
+    "support": "支持",
+    "updates": "更新"
   },
   "login": {
     "titleA": "登录",
@@ -527,14 +529,14 @@
     "validity": "有效期",
     "perpetual": "永久",
     "trialEnds": "试用到期:{date}",
-    "updates": "更新服务至",
+    "updates": "永久免费",
     "licenseId": "授权编号",
     "modulesTitle": "功能模块",
     "active": "已启用",
     "notIncluded": "未包含",
     "buyTitleA": "系统买断,",
     "buyTitleB": "永久归您",
-    "buyText": "一次付费,永久使用,部署在您的服务器上,使用您自己的品牌。无月费。",
+    "buyText": "终身许可证，站点数量不限，包含全部模块、终身支持和未来免费更新。",
     "points": {
       "p1": "提供源码,一条命令完成安装",
       "p2": "数据永不离开您的服务器",
@@ -566,13 +568,14 @@
     },
     "updateTitle": "版本与更新",
     "installedVersion": "已安装版本",
-    "updateText": "自身安全:脚本会自动备份、迁移、检查健康状态,出现问题时自动回滚。请在安装系统的服务器上运行。",
+    "updateText": "未来的更新永久免费。脚本会先备份、检查健康状态，若有问题会自动回滚。",
     "cmd": {
       "update": "更新(.tar.gz 包)",
       "rollback": "撤销上次更新"
     },
     "updateGuide": "更新指南",
-    "updateTutorial": "查看教程"
+    "updateTutorial": "查看教程",
+    "openUpdates": "打开更新"
   },
   "expired": {
     "titleA": "您的试用",
@@ -2675,8 +2678,8 @@
     }
   },
   "profit": {
-    "titleA": "真实",
-    "titleB": "利润",
+    "titleA": "从 GGR 到",
+    "titleB": "净利润",
     "subtitle": "扣除红利、游戏版税、支付手续费、税费和佣金之后真正剩下的钱——按会员、站点、国家和游戏统计。",
     "period": "周期",
     "lastDays": "最近 {n} 天",
@@ -2694,7 +2697,7 @@
     "empty": "该周期没有数据。真实利润每天按前一天计算;站点刚开始推送数据时,请点击「重新计算历史」。",
     "perMonth": "/月",
     "waterfall": "从公司输赢(GGR)到真实利润",
-    "waterfallHint": "每根柱子从 GGR 中扣掉一部分:红利、版税、支付手续费、税费和佣金。",
+    "waterfallHint": "点击任意柱形可查看查询及来源记录。",
     "step": {
       "ggr": "GGR",
       "bonus": "红利",
@@ -2702,7 +2705,12 @@
       "payment": "支付",
       "tax": "税费",
       "commissions": "佣金",
-      "net": "真实利润"
+      "net": "真实利润",
+      "ngr": "NGR",
+      "chargebacks": "拒付",
+      "messaging": "各渠道发送",
+      "ai": "AI 成本",
+      "payroll": "工资"
     },
     "card": {
       "ggr": "公司输赢(GGR)",
@@ -2753,6 +2761,49 @@
       "prioritize": "优先",
       "prioritized": "已优先",
       "transparency": "透明说明:CAIYUAN 创始人的游戏版税可配置(默认 0%)。「优先」只是突出该服务商并用于迁移情景;由老板决定,系统不会自动更改。"
+    },
+    "detail": {
+      "close": "关闭",
+      "query": "使用的查询",
+      "date": "日期",
+      "origin": "查询与来源",
+      "empty": "此期间未找到该阶段的来源记录。"
+    },
+    "export": {
+      "csv": "下载 CSV",
+      "pdf": "下载 PDF",
+      "stage": "阶段",
+      "amount": "金额"
+    },
+    "comparison": {
+      "title": "上期与目标",
+      "previous": "上期",
+      "net": "上期净利润",
+      "target": "月度目标",
+      "none": "对比区间为紧邻的上一个期间。"
+    },
+    "alerts": {
+      "title": "成本提醒",
+      "ratio": "占 GGR 的比例，高于上一期间",
+      "none": "没有成本相较上一期间的 GGR 比例上升 20% 或以上。"
+    },
+    "reports": {
+      "title": "利润报告发送",
+      "hint": "智能体会发送瀑布图、主要收益与亏损、已记录活动和测得的增量利润。发送时间使用账户时区。",
+      "frequency": "频率",
+      "daily": "每日",
+      "weekly": "每周",
+      "monthly": "每月",
+      "channels": "已授权渠道",
+      "telegram": "Telegram",
+      "whatsapp": "WhatsApp",
+      "email": "电子邮件",
+      "language": "报告语言",
+      "userLanguage": "账户语言",
+      "hour": "本地发送时间",
+      "enabled": "启用报告",
+      "save": "保存设置",
+      "saved": "设置已保存。"
     }
   },
   "costs": {
@@ -2831,7 +2882,40 @@
       "none": "未设置"
     },
     "save": "保存客服信息",
-    "saved": "已保存 ✓"
+    "saved": "已保存 ✓",
+    "pageTitle": "卖方支持",
+    "pageSubtitle": "提交并跟踪支持请求。只发送系统技术信息。",
+    "newTicket": "提交请求",
+    "privacyNotice": "请勿填写会员姓名、联系方式、ID、证件或任何会员数据。doctor 报告仅用于系统技术诊断。",
+    "subject": "主题",
+    "description": "描述",
+    "doctorReport": "doctor 诊断报告（可选）",
+    "doctorReportHint": "附加 doctor 生成的文本文件；最大 64 KB。发送前请先检查。",
+    "reportAttached": "已附加报告（{chars} 个字符）",
+    "removeReport": "移除报告",
+    "reportTooLarge": "报告不能超过 64 KB。",
+    "openTicket": "创建请求",
+    "sending": "正在创建…",
+    "ticketError": "无法创建支持请求。",
+    "ticketCreated": "请求 {id} 已创建。请使用下方渠道发送给卖方。",
+    "ticketMessage": "CAIYUAN 支持请求 {id}",
+    "history": "请求记录",
+    "noTickets": "还没有支持请求。",
+    "status": {
+      "open": "处理中",
+      "closed": "由您关闭"
+    },
+    "downloadReport": "下载报告并附加",
+    "closeTicket": "关闭请求",
+    "channel": {
+      "whatsapp": "通过 WhatsApp 发送",
+      "telegram": "打开 Telegram",
+      "email": "通过电子邮件发送"
+    },
+    "responseDaysLabel": "首次回复时限（工作日）",
+    "responseDaysHint": "尚未设定时请留空。",
+    "responseTime": "首次回复时限：最多 {days} 个工作日。",
+    "responseTimeUnset": "首次回复时限将由卖方告知。"
   },
   "ai": {
     "workflows": {
@@ -3002,16 +3086,62 @@
       "answer": "答复",
       "articleApproved": "已批准用于客服",
       "run": "生成建议",
-      "handoff": "会话已转交人工客服。",
+      "handoff": "转人工时机",
       "topic": "主题",
       "useDraft": "在回复框中审核",
       "reviewBeforeSend": "审核消息后，按常规客服流程发送。",
       "factoryTitle": "出厂预设助手",
-      "factoryText": "为该平台创建 8 个已配置好的助手（客服、客服副驾、老板数据分析、主播代理分析、配置向导、营销文案、活动图片和运营监控），全部设为“需批准”并带 Token 上限，同时生成四种语言的客服模板回答供你审核。可重复执行，不会重复创建。",
+      "factoryText": "创建九个预置智能体，全部要求人工批准，并提供待审核的客服答复；知识库还会加入官方安装和配置指南。可安全重复运行，不会重复创建。",
       "factoryBrand": "平台",
       "factoryButton": "创建预设助手",
       "factoryDone": "已创建 {agents} 个助手 · {articles} 条模板回答待审核",
-      "supervisorLink": "总管"
+      "supervisorLink": "总管",
+      "gamification": "游戏化智能体",
+      "gamificationTool": "游戏化公共服务",
+      "healthLink": "智能体健康状态",
+      "rulesTitle": "平台规则",
+      "ruleTone": "语气风格",
+      "ruleBrand": "品牌名称",
+      "ruleHours": "客服时间",
+      "ruleWithdrawal": "提现政策",
+      "ruleBonus": "奖金政策",
+      "saveRules": "保存平台规则",
+      "manualsTitle": "工作手册与示例",
+      "examplesCoverage": "每个智能体均有工作手册，并在每种语言中提供六组输入和输出示例。",
+      "examplesTitle": "输入和输出示例",
+      "exampleInput": "输入",
+      "exampleOutput": "预期输出",
+      "objective": "目标",
+      "may": "允许的操作",
+      "mustNot": "禁止的操作",
+      "format": "输出格式",
+      "healthTitle": "智能体健康状态",
+      "healthSubtitle": "使用模拟服务进行自动评估；不会使用密钥或发起外部请求。",
+      "healthResults": "各智能体结果",
+      "healthProvider": "模拟服务 · 每个智能体六个案例",
+      "lastCheck": "最近检查",
+      "healthApproved": "通过",
+      "healthFailed": "需要复核",
+      "healthCases": "{passed}/{total} 个案例通过",
+      "gamificationPlanner": "挑战或锦标赛草稿",
+      "gamificationGoal": "参与目标",
+      "gamificationKind": "类型",
+      "challenge": "挑战",
+      "tournament": "锦标赛",
+      "gamificationMechanic": "安全机制",
+      "secureAccount": "完成账户安全设置",
+      "readResponsible": "阅读负责任游戏指引",
+      "tutorialCompletion": "完成教程",
+      "consecutiveLogins": "连续登录（不涉及投注）",
+      "eligiblePlayers": "合资格人数（估算）",
+      "rewardUnitCost": "单份奖励成本",
+      "gamificationBudget": "预算上限",
+      "gamificationDays": "持续天数",
+      "suggestPlan": "生成待审核草稿",
+      "installGamificationAgent": "请先安装游戏化智能体以生成建议。",
+      "gamificationCost": "估算最高成本：{cost} · 预算：{budget} · 剩余：{remaining}",
+      "humanApprovalRequired": "草稿等待人工审核和批准。",
+      "healthSafetyCases": "正确拦截的违规输出：{passed}/{total}"
     },
     "tokens": {
       "title": "令牌余额",
@@ -3249,6 +3379,82 @@
       "stOff": "已关闭",
       "never": "从未"
     }
+  },
+  "gamification": {
+    "title": "游戏化",
+    "subtitle": "挑战、等级、积分、商店、锦标赛和转盘，均含预算、对照组与利润衡量。",
+    "new": "新建机制",
+    "mechanics": "机制",
+    "participants": "符合条件的参与者",
+    "controlParticipants": "对照组",
+    "spent": "已用预算",
+    "rgNote": "自我排除、伤害风险、负责任游戏暂停和生效中的限额都会阻止参与，并从排行榜中移除账户。积分和奖励绝不取决于损失。",
+    "existingMissions": "查看 T34 现有任务",
+    "kind": {
+      "challenge": "挑战",
+      "levels": "等级与积分",
+      "coins": "平台货币",
+      "shop": "商店",
+      "tournament": "锦标赛与排名",
+      "roulette": "转盘"
+    },
+    "titleField": "名称",
+    "startsAt": "开始",
+    "endsAt": "结束",
+    "totalBudget": "总预算",
+    "playerBudget": "每位玩家上限",
+    "controlPct": "对照组 (%)",
+    "config": "机制 JSON 配置",
+    "active": "立即启用",
+    "depositOptIn": "允许存款赢奖励（可选）",
+    "depositWarning": "默认关闭。无需存款即可参与，存款也不保证获得奖励。启用前请检查平台规则和负责任游戏保护措施。",
+    "save": "保存",
+    "error": "保存失败，请检查字段和 JSON 配置。",
+    "empty": "此品牌尚未配置机制。",
+    "pause": "暂停",
+    "resume": "启用",
+    "progress": "目标：",
+    "target": "目标值",
+    "treated": "实验组",
+    "control": "对照组",
+    "suppressed": "已排除",
+    "budget": "已用 / 总额",
+    "profitTitle": "利润证明结果",
+    "proof": {
+      "mechanic": "机制",
+      "arms": "实验组 / 对照组",
+      "incremental": "增量利润",
+      "cost": "成本",
+      "net": "扣除成本后净额",
+      "empty": "暂无可与利润证明进行比较的参与者数据。"
+    },
+    "locale": {
+      "pt-BR": "葡萄牙语",
+      "en": "英语",
+      "zh-CN": "中文",
+      "es": "西班牙语"
+    },
+    "historyTitle": "可审计的积分与平台货币记录",
+    "history": "账目记录",
+    "date": "日期",
+    "player": "玩家",
+    "unit": "单位",
+    "amount": "数量",
+    "reason": {
+      "challenge": "挑战",
+      "coins": "平台货币",
+      "level": "等级与积分",
+      "tournament": "锦标赛",
+      "roulette": "转盘",
+      "purchase": "商店兑换",
+      "gift": "赠送",
+      "expiry": "过期",
+      "adjustment": "调整"
+    },
+    "expires": "到期",
+    "costCoverageWarning": "部分兑换没有记录基础成本，净利润可能不完整。",
+    "settle": "结束锦标赛并发放奖励",
+    "emptyHistory": "没有账目记录。"
   },
   "freeMissions": {
     "title": "免费任务",
@@ -4461,5 +4667,18 @@
       "chargeback": "拒付",
       "unknown": "待处理支付"
     }
+  },
+  "updates": {
+    "title": "更新",
+    "subtitle": "使用安全更新脚本更新系统。",
+    "promise": "未来的更新永久免费。",
+    "version": "已安装版本",
+    "news": "此版本的新内容",
+    "run": "复制更新命令",
+    "command": "./infra/update.sh --git",
+    "runHint": "在服务器终端运行此命令。脚本会先备份，再应用迁移并检查健康状态；若有步骤失败，会恢复到之前的版本。",
+    "guide": "打开更新指南",
+    "tutorial": "观看教程",
+    "rollback": "如需撤销更新，请运行 ./infra/update.sh --rollback。"
   }
 }

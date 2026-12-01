@@ -90,22 +90,35 @@ export interface SupportInfo {
   whatsappUrl: string | null;
   telegramUrl: string | null;
   emailUrl: string | null;
+  firstResponseBusinessDays: number | null;
   source: "env" | "panel" | "mixed" | "none";
   canEdit: boolean;
 }
+export interface SupportTicket {
+  id: string;
+  subject: string;
+  description: string;
+  doctorReport: string;
+  status: "open" | "closed";
+  createdAt: string;
+  updatedAt: string;
+}
 export const supportApi = {
   get: () => req<SupportInfo>("GET", "/support"),
-  put: (b: { whatsapp: string; telegram: string; email: string }) => req<SupportInfo>("PUT", "/support", b),
+  put: (b: { whatsapp: string; telegram: string; email: string; firstResponseBusinessDays: number | null }) => req<SupportInfo>("PUT", "/support", b),
+  tickets: () => req<{ tickets: SupportTicket[] }>("GET", "/support/tickets"),
+  createTicket: (b: { subject: string; description: string; doctorReport: string }) => req<SupportTicket>("POST", "/support/tickets", b),
+  closeTicket: (id: string) => req<SupportTicket>("PATCH", `/support/tickets/${id}/close`),
 };
 
 export type AnalysisKind = "owner_analysis" | "partner_analysis" | "setup_assistance";
 export type WorkflowKind = "campaign" | "image" | "operation";
 export type CampaignAiChannel = "email" | "webpush" | "popup" | "whatsapp";
-export type CustomAgentKind = "copilot" | "support" | AnalysisKind | WorkflowKind;
+export type CustomAgentKind = "copilot" | "support" | AnalysisKind | WorkflowKind | "gamification";
 export const AGENT_TOOLS = {
   copilot: ["conversation"], support: ["conversation", "knowledge"],
   owner_analysis: ["dashboard"], partner_analysis: ["influencers"], setup_assistance: ["documentation"],
-  campaign: ["campaigns"], image: ["media"], operation: ["operations"],
+  campaign: ["campaigns"], image: ["media"], operation: ["operations"], gamification: ["gamification"],
 } satisfies Record<CustomAgentKind, string[]>;
 export interface CustomAgentInput {
   name: string;
@@ -145,7 +158,18 @@ export const aiAgentsApi = {
   saveKnowledge: (body: KnowledgeInput, id?: string) => req<KnowledgeEntry>(id ? "PATCH" : "POST", id ? `/ai/knowledge/${id}` : "/ai/knowledge", body),
   conversation: (agentId: string, conversationId: string, language: AiLocale) =>
     req<ConversationAgentResult>("POST", `/ai/agents/${agentId}/conversation`, { conversationId, language }),
+  guides: () => req<AgentGuides>("GET", "/ai/agents/guides"),
+  health: () => req<AgentHealth>("GET", "/ai/agents/health"),
+  houseRules: (brandId: string) => req<HouseRules>("GET", `/ai/agents/house-rules?brandId=${encodeURIComponent(brandId)}`),
+  saveHouseRules: (rules: HouseRules) => req<HouseRules>("PUT", "/ai/agents/house-rules", rules),
 };
+
+export interface HouseRules { brandId: string; tone: string; brandName: string; supportHours: string; withdrawalPolicy: string; bonusPolicy: string }
+export interface AgentGuides {
+  manuals: Record<CustomAgentKind, Record<"objective" | "may" | "mustNot" | "handoff" | "format", Record<AiLocale, string>>>;
+  examples: Record<CustomAgentKind, Record<AiLocale, { input: string; output: string }[]>>;
+}
+export interface AgentHealth { provider: "simulated"; agents: { id: string; name: string; kind: CustomAgentKind; passed: number; total: number; guardCasesPassed: number; guardCasesTotal: number; approved: boolean; failedCases: string[]; checkedAt: string }[] }
 
 export type AnalysisResult = {
   summary: string;
@@ -192,6 +216,8 @@ export const aiWorkflowsApi = {
   tasks: (brandId: string) => req<AiOperationTask[]>("GET", `/ai/operations/tasks?brandId=${encodeURIComponent(brandId)}`),
   approveDraft: (id: string, approve: boolean) => req<AiCampaignDraft>("POST", `/ai/campaign-drafts/${id}/decision`, { approve }),
   operation: (id: string, body: AnalysisScope) => req<OperationReview>("POST", `/ai/agents/${id}/operations-review`, body),
+  gamificationPlan: (id: string, body: AnalysisScope & { goal: string; kind: "challenge" | "tournament"; mechanic: "secure_account" | "read_responsible_play" | "tutorial_completion" | "consecutive_logins"; eligiblePlayers: number; rewardUnitCost: number; budget: number; durationDays: number }) =>
+    req<{ title: string; description: string; maximumCost: number; budget: number; remainingBudget: number; withinBudget: boolean; status: "pending_review"; activeMissions: { title: unknown; task: string; budget: string; spent: string; endsAt: string }[] }>("POST", `/ai/agents/${id}/gamification-plan`, body),
   library: (brandId: string, channels?: string[]) => req<AiMediaAsset[]>("GET", `/ai/media?brandId=${encodeURIComponent(brandId)}${channels?.length ? `&channels=${encodeURIComponent(channels.join(","))}` : ""}`),
   decideMedia: (id: string, approve: boolean, checklist?: { brandIdentity: boolean; prohibitedText: boolean; adultSafe: boolean }) =>
     req<AiMediaAsset>("POST", `/ai/media/${encodeURIComponent(id)}/decision`, { approve, checklist }),

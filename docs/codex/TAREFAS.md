@@ -358,6 +358,25 @@ Decisão do dono: **sem garantia de devolução, sem instalação feita pelo ven
 
 Cada tarefa: PR próprio, CI verde, 4 idiomas, Estado e BACKLOG atualizados. Migrações: próximo número livre depois das que existirem em main.
 
+## Rodada 10 — fila do Chefe de obra (plugin CAIYUAN Dev Team)
+
+Fila para o Chefe de obra puxar quando T35 a T39 estiverem em PR. Uma tarefa por vez por sessão, PR próprio, CI verde, 4 idiomas, Estado e BACKLOG atualizados. Não começar uma tarefa que já tenha branch `codex/tNN-*` aberta.
+
+## T40 — Conciliação de pagamentos por API e webhook
+- Item do BACKLOG (média): além dos arquivos da T33, receber as liquidações por webhook assinado e por consulta periódica à API dos provedores (adaptadores com contrato comum; implementar um genérico configurável por JSON e deixar os específicos como exemplo). Mesma tela e mesmas divergências da T33. Testes com assinatura inválida, repetição e fora de ordem.
+
+## T41 — Fila VIP com ofertas auditadas e tutorial
+- Itens do BACKLOG: qualquer oferta iniciada pela fila VIP passa pelo fluxo de aprovação auditado, com nova conferência de consentimento, jogo responsável e limite; registrar `vip-service-queue` no `catalog.json` e gerar o roteiro do tutorial.
+
+## T42 — Próxima melhor ação por jogador
+- No perfil do jogador e na fila do dia: uma recomendação de ação (mensagem, oferta, ligação VIP, nada) com o lucro incremental esperado vindo da Prova de lucro e dos grupos de controle, o motivo em linguagem simples e o custo. Nunca recomenda nada para autoexcluído ou em risco; "não fazer nada" é opção válida quando o incremental é negativo. Botão que manda para aprovação. Testes e tutorial `next-best-action.json`.
+
+## T43 — Caixa de mensagens do jogador no site
+- Widget do SDK: caixa de entrada no site da casa com as mensagens e ofertas do jogador (lidas/não lidas, expiração), nos 4 idiomas, token assinado, respeitando consentimento e jogo responsável. Canal novo "inbox" nas réguas, com custo zero e medição na Prova de lucro. Tutorial `player-inbox.json`.
+
+## T44 — Imagens da biblioteca nos modelos de WhatsApp/BM
+- Item do BACKLOG (baixa): usar as imagens versionadas da T31 no cabeçalho de mídia dos modelos WhatsApp/BM, com rastreio por casa e canal.
+
 ## Depois das tarefas
 
 Ao terminar cada uma, atualize a seção "Estado" no fim deste arquivo com: tarefa · branch · link do PR · resumo de uma linha. Claude revisa e faz o merge.
@@ -419,8 +438,16 @@ Ao terminar cada uma, atualize a seção "Estado" no fim deste arquivo com: tare
 | T31 | codex/t31-criativos → main | [#29](https://github.com/marketialize-lang/crm-igaming/pull/29) | Criativos versionados e rastreáveis por casa/canal, revisão humana, uso restrito a versões aprovadas e restauração com nova aprovação; tutorial `creative-versions` |
 | T32 | wip/fase-1 → main | (feito por Claude) | Guia de canais grátis em espanhol (assistente e painel apontam para ele), filtro de dados pessoais em texto livre nos 4 idiomas, extrato do influenciador em PDF, prévia pública com cache de 60 s por casa |
 | T33 | codex/t33-conciliacao → main | [#32](https://github.com/marketialize-lang/crm-igaming/pull/32) | Conciliação CSV por provedor e casa, pareamento e sete divergências com resolução auditada; migração 0038 e tutorial em quatro idiomas |
-
 | T34 | codex/t34-missoes → main | [#31](https://github.com/marketialize-lang/crm-igaming/pull/31) | Missões com orçamento, controle, concessão idempotente e bloqueios de jogo responsável; SDK e tutorial em 4 idiomas; torneios no BACKLOG |
+
+| T35 | codex/t35-gamificacao → main | [#38](https://github.com/marketialize-lang/crm-igaming/pull/38) | Gamificação estendendo T34: desafios, níveis/pontos, moedas/loja, roleta, torneio, SDK e Prova de lucro; migração 0040, eventos responsáveis assinados e tutorial em 4 idiomas; CI #252 verde |
+
+| T36 | codex/t36-agentes-treinados → main | [#33](https://github.com/marketialize-lang/crm-igaming/pull/33) | Nove agentes com manuais e exemplos em quatro idiomas, regras por casa com RLS, base revisável, avaliação simulada e Saúde dos agentes |
+| T38 | codex/t38-cascata-lucro → main | [#34](https://github.com/marketialize-lang/crm-igaming/pull/34) | Cascata de lucro com cálculo único, drill-down, alertas, exportação e relatórios multicanal em quatro idiomas; tutorial `ngr-waterfall` |
+
+| T39 | codex/t39-licenca-suporte → main | [#37](https://github.com/marketialize-lang/crm-igaming/pull/37) | Licença padrão vitalícia e ilimitada com todos os módulos, suporte por chamados e atualizações futuras grátis |
+
 | T35 | | | |
 | T36 | | | |
 | T37 | codex/t37-instalacao → main | [#35](https://github.com/marketialize-lang/crm-igaming/pull/35) | Instalação guiada multiplataforma, doctor.sh/doctor.ps1, documentação em 4 idiomas e 6 roteiros de tutorial |
+

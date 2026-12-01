@@ -1826,6 +1826,100 @@
         "zh-CN": "/tutorials/update-and-backup/zh-CN.vtt",
         "es": "/tutorials/update-and-backup/es.vtt"
       }
+    },
+    {
+      "id": "ngr-waterfall",
+      "icon": "Scale",
+      "routes": [
+        "/profit"
+      ],
+      "title": {
+        "pt-BR": "Do GGR ao lucro líquido",
+        "en": "From GGR to net profit",
+        "zh-CN": "从 GGR 到净利润",
+        "es": "Del GGR a la ganancia neta"
+      },
+      "summary": {
+        "pt-BR": "Entenda cada degrau da cascata, confira os lançamentos e configure os relatórios enviados.",
+        "en": "Review every waterfall step, inspect source entries and configure delivered reports.",
+        "zh-CN": "查看瀑布图的每个阶段、核对来源记录并配置报告发送。",
+        "es": "Revise cada paso de la cascada, consulte los asientos y configure el envío de informes."
+      },
+      "video": {
+        "pt-BR": "/tutorials/ngr-waterfall/pt-BR.mp4",
+        "en": "/tutorials/ngr-waterfall/en.mp4",
+        "zh-CN": "/tutorials/ngr-waterfall/zh-CN.mp4",
+        "es": "/tutorials/ngr-waterfall/es.mp4"
+      },
+      "captions": {
+        "pt-BR": "/tutorials/ngr-waterfall/pt-BR.vtt",
+        "en": "/tutorials/ngr-waterfall/en.vtt",
+        "zh-CN": "/tutorials/ngr-waterfall/zh-CN.vtt",
+        "es": "/tutorials/ngr-waterfall/es.vtt"
+      }
+    },
+    {
+      "id": "gamification",
+      "icon": "Gift",
+      "routes": [
+        "/gamification"
+      ],
+      "title": {
+        "pt-BR": "Gamificação",
+        "en": "Gamification",
+        "zh-CN": "游戏化",
+        "es": "Gamificación"
+      },
+      "summary": {
+        "pt-BR": "Desafios, níveis, moedas, loja, torneios e roleta com proteção responsável e prova de lucro.",
+        "en": "Challenges, levels, coins, shop, tournaments and roulette with responsible-gaming safeguards and profit measurement.",
+        "zh-CN": "挑战、等级、平台货币、商店、锦标赛和转盘，配有负责任游戏保护及利润衡量。",
+        "es": "Desafíos, niveles, monedas, tienda, torneos y ruleta con protección responsable y medición del lucro."
+      },
+      "video": {
+        "pt-BR": "/tutorials/gamification/pt-BR.mp4",
+        "en": "/tutorials/gamification/en.mp4",
+        "zh-CN": "/tutorials/gamification/zh-CN.mp4",
+        "es": "/tutorials/gamification/es.mp4"
+      },
+      "captions": {
+        "pt-BR": "/tutorials/gamification/pt-BR.vtt",
+        "en": "/tutorials/gamification/en.vtt",
+        "zh-CN": "/tutorials/gamification/zh-CN.vtt",
+        "es": "/tutorials/gamification/es.vtt"
+      }
+    },
+    {
+      "id": "ai-agents-trained",
+      "icon": "Bot",
+      "routes": [
+        "/settings/ai/agents",
+        "/settings/ai/agents/health"
+      ],
+      "title": {
+        "pt-BR": "Agentes treinados e saúde",
+        "en": "Trained agents and health",
+        "zh-CN": "已训练智能体与健康状态",
+        "es": "Agentes entrenados y salud"
+      },
+      "summary": {
+        "pt-BR": "Configure regras da casa, consulte os manuais e exemplos e acompanhe as avaliações automáticas dos nove agentes.",
+        "en": "Set house rules, review manuals and examples, and monitor automated evaluations for all nine agents.",
+        "zh-CN": "配置平台规则，查看手册和示例，并监控九个智能体的自动评估。",
+        "es": "Configure las reglas de la casa, consulte manuales y ejemplos y revise las evaluaciones automáticas de los nueve agentes."
+      },
+      "video": {
+        "pt-BR": "/tutorials/ai-agents-trained/pt-BR.mp4",
+        "en": "/tutorials/ai-agents-trained/en.mp4",
+        "zh-CN": "/tutorials/ai-agents-trained/zh-CN.mp4",
+        "es": "/tutorials/ai-agents-trained/es.mp4"
+      },
+      "captions": {
+        "pt-BR": "/tutorials/ai-agents-trained/pt-BR.vtt",
+        "en": "/tutorials/ai-agents-trained/en.vtt",
+        "zh-CN": "/tutorials/ai-agents-trained/zh-CN.vtt",
+        "es": "/tutorials/ai-agents-trained/es.vtt"
+      }
     }
   ]
 }

@@ -6,9 +6,8 @@
  * Uso (Node 22+):
  *   node --experimental-strip-types scripts/license-sign.ts keygen --out ~/crm-licencas
  *   node --experimental-strip-types scripts/license-sign.ts sign --key ~/crm-licencas/vendor-private.pem \
- *        --customer "Empresa X" --email dono@x.com --plan trial --days 2 --installation <ID>
- *   node --experimental-strip-types scripts/license-sign.ts sign --key ... --plan multi5 --lifetime \
- *        --modules influencers_advanced,money_layer --installation <ID>
+ *        --customer "Empresa X" --email dono@x.com --installation <ID>
+ *   node --experimental-strip-types scripts/license-sign.ts sign --key ... --customer "Empresa X" --plan trial --installation <ID>
  *   node --experimental-strip-types scripts/license-sign.ts inspect <arquivo-ou-texto-da-licenca>
  *
  * O ID da instalacao aparece no painel (Configuracoes > Licenca) ou em GET /api/v1/license/installation.
@@ -16,7 +15,7 @@
 import { createPrivateKey, generateKeyPairSync, randomUUID } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { PLAN_MAX_BRANDS, PLANS, PREMIUM_MODULES, loadPublicKey, signLicense, verifyLicense, type LicensePayload, type Plan } from "../src/license/license-format.ts";
+import { defaultLicenseTerms, PLANS, PREMIUM_MODULES, loadPublicKey, signLicense, verifyLicense, type LicensePayload, type Plan } from "../src/license/license-format.ts";
 import { VENDOR_PUBLIC_KEY_PEM } from "../src/license/public-key.ts";
 
 function args(argv: string[]): Record<string, string | true> {
@@ -54,15 +53,16 @@ if (cmd === "keygen") {
   console.log(publicKey.export({ type: "spki", format: "pem" }));
 } else if (cmd === "sign") {
   const keyFile = typeof o.key === "string" ? o.key : die("--key <vendor-private.pem> obrigatorio");
-  const plan = (typeof o.plan === "string" ? o.plan : die(`--plan obrigatorio (${PLANS.join("|")})`)) as Plan;
+  const plan = (typeof o.plan === "string" ? o.plan : "unlimited") as Plan;
   if (!PLANS.includes(plan)) die(`plano invalido: ${plan}`);
   const installationId = typeof o.installation === "string" ? o.installation : die("--installation <ID> obrigatorio");
   const customer = typeof o.customer === "string" ? o.customer : die("--customer obrigatorio");
   const days = typeof o.days === "string" ? Number(o.days) : plan === "trial" ? 2 : null;
   if (o.lifetime && plan === "trial") die("licenca de teste nao pode ser vitalicia");
-  const modules = typeof o.modules === "string" ? o.modules.split(",").map((m) => m.trim()).filter(Boolean) : plan === "trial" ? [...PREMIUM_MODULES] : [];
+  const defaults = defaultLicenseTerms(plan);
+  const modules = typeof o.modules === "string" ? o.modules.split(",").map((m) => m.trim()).filter(Boolean) : defaults.modules;
   for (const m of modules) if (!(PREMIUM_MODULES as readonly string[]).includes(m)) die(`modulo desconhecido: ${m} (validos: ${PREMIUM_MODULES.join(", ")})`);
-  const maxBrands = typeof o["max-brands"] === "string" ? Number(o["max-brands"]) : PLAN_MAX_BRANDS[plan];
+  const maxBrands = typeof o["max-brands"] === "string" ? Number(o["max-brands"]) : defaults.maxBrands;
   const now = new Date();
   const payload: LicensePayload = {
     v: 1,
@@ -72,7 +72,7 @@ if (cmd === "keygen") {
     maxBrands,
     modules: modules as LicensePayload["modules"],
     issuedAt: now.toISOString(),
-    expiresAt: o.lifetime || days === null ? null : new Date(now.getTime() + days * 86_400_000).toISOString(),
+    expiresAt: o.lifetime ? null : days === null ? defaults.expiresAt : new Date(now.getTime() + days * 86_400_000).toISOString(),
     installationId,
   };
   const text = signLicense(payload, createPrivateKey(readFileSync(keyFile)));

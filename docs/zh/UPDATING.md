@@ -82,3 +82,5 @@ tar -xzf backups/code-YYYYMMDD-HHMMSS-vX.Y.Z.tar.gz        # 恢复之前的代�
 - 把 `backups/` 文件夹复制到**服务器之外**(或使用 Cloudflare R2 每日备份,见 `INSTALLATION.md`)。只存在同一台服务器上的备份,无法在服务器丢失时保护您。
 - 选择业务低谷时段更新。请让站点平台重发系统中断期间发送失败的事件:重发是安全的,相同的 `event_id` 不会重复入库(见事件契约)。
 - 拿不准时,先加 `--dry-run` 运行。
+
+产品未来更新永久免费。终身支持包括使用问题、系统错误，以及通过消息帮助客户的技术人员。支持范围和可配置的工作日首次回复时限请见 `docs/zh/venda/LIFETIME-SUPPORT.md`。

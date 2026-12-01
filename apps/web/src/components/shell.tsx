@@ -3,7 +3,7 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { createContext, useCallback, useContext, useEffect, useState, type ReactNode } from "react";
-import { Columns3, LayoutDashboard, LogOut, Plug, Search, Settings2, Users, ChevronDown, Check, Building2, MessageCircle, MessagesSquare, Gift, Workflow, Megaphone, UsersRound, FlaskConical, Star, Receipt, ListChecks, Banknote, FileBarChart, Coins, Radio, GraduationCap, Scale, ShieldCheck, Ban, Droplets, Gamepad2, BadgeDollarSign, UserCog, Landmark } from "lucide-react";
+import { Columns3, LayoutDashboard, LogOut, Plug, Search, Settings2, Users, ChevronDown, Check, Building2, MessageCircle, MessagesSquare, Gift, Workflow, Megaphone, UsersRound, FlaskConical, Star, Receipt, ListChecks, Banknote, FileBarChart, Coins, Radio, GraduationCap, Scale, ShieldCheck, Ban, Droplets, Gamepad2, BadgeDollarSign, UserCog, Landmark, LifeBuoy, RefreshCw } from "lucide-react";
 import { TrialBanner } from "./trial-banner";
 import { OnboardingBanner, OnboardingHost } from "./onboarding-wizard";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
@@ -35,6 +35,7 @@ const NAV = [
   { href: "/profit-games", icon: Gamepad2, key: "profitGames" },
   { href: "/profit-proof", icon: ShieldCheck, key: "profitProof" },
   { href: "/free-missions", icon: Gift, key: "freeMissions" },
+  { href: "/gamification", icon: Gift, key: "gamification" },
   { href: "/money-queue", icon: BadgeDollarSign, key: "moneyQueue" },
   { href: "/money/payment-exceptions", icon: ListChecks, key: "paymentExceptions" },
   { href: "/money/vip-service-queue", icon: Star, key: "vipServiceQueue" },
@@ -48,6 +49,8 @@ const NAV = [
   { href: "/finance", icon: Landmark, key: "finance" },
   { href: "/integrations", icon: Plug, key: "integrations" },
   { href: "/tutorials", icon: GraduationCap, key: "tutorials" },
+  { href: "/support", icon: LifeBuoy, key: "support" },
+  { href: "/updates", icon: RefreshCw, key: "updates" },
   { href: "/settings", icon: Settings2, key: "settings" },
   { href: "/users", icon: Users, key: "users" },
 ] as const;
@@ -62,7 +65,7 @@ export function Shell({ children }: { children: ReactNode }) {
   const vendorQ = useQuery({ queryKey: ["vendor-trials"], queryFn: () => ds.vendorTrials(), enabled: user.role === "owner" && !!license && license.hosted === true, retry: false, staleTime: 5 * 60_000 });
   const allNav = vendorQ.isSuccess ? [...NAV, { href: "/trials", icon: FlaskConical, key: "trials" } as const] : NAV;
   // "Lucro real" mostra custos e royalties: so para quem tem a permissao (dono, admin e gestor).
-  const nav = allNav.filter((i) => i.key !== "finance" || (user.permissions as string[]).includes("finance.read")).filter((i) => (i.key !== "profit" && i.key !== "profitProof" && i.key !== "profitGames" && i.key !== "wastedBonus" && i.key !== "moneyQueue" && i.key !== "freeMissions") || (user.permissions as string[]).includes("profit.read"));
+  const nav = allNav.filter((i) => i.key !== "finance" || (user.permissions as string[]).includes("finance.read")).filter((i) => (i.key !== "profit" && i.key !== "profitProof" && i.key !== "profitGames" && i.key !== "wastedBonus" && i.key !== "moneyQueue" && i.key !== "freeMissions" && i.key !== "gamification") || (user.permissions as string[]).includes("profit.read"));
   const [playerId, setPlayerId] = useState<string | null>(null);
   const [paletteOpen, setPaletteOpen] = useState(false);
   const openPlayer = useCallback((id: string) => setPlayerId(id), []);

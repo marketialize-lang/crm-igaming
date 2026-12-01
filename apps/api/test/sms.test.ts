@@ -425,14 +425,37 @@ describe("suporte do vendedor", () => {
     assert.equal((await put("/support", { whatsapp: "123", telegram: "", email: "" })).status, 400);
     assert.equal((await put("/support", { whatsapp: "", telegram: "ab", email: "" })).status, 400);
     assert.equal((await put("/support", { whatsapp: "", telegram: "", email: "x" })).status, 400);
-    const r = await put("/support", { whatsapp: "+55 21 98888-7777", telegram: "https://t.me/meu_suporte", email: "ajuda@vendedor.test" });
+    const r = await put("/support", { whatsapp: "+55 21 98888-7777", telegram: "https://t.me/meu_suporte", email: "ajuda@vendedor.test", firstResponseBusinessDays: 2 });
     assert.equal(r.status, 200, JSON.stringify(r.body));
     assert.equal(r.body.whatsappUrl, "https://wa.me/5521988887777");
     assert.equal(r.body.telegram, "meu_suporte");
     assert.equal(r.body.emailUrl, "mailto:ajuda@vendedor.test");
+    assert.equal(r.body.firstResponseBusinessDays, 2);
     assert.equal(r.body.canEdit, true);
     assert.equal((await api(ctx.url, agent, "/support")).body.whatsapp, "5521988887777");
+    assert.equal((await api(ctx.url, agent, "/support")).body.firstResponseBusinessDays, 2);
     delete process.env.SUPPORT_WHATSAPP;
     delete process.env.SUPPORT_TELEGRAM;
+  });
+
+  test("abre historico de chamados com relatorio tecnico, rejeita dados pessoais e respeita tenant", async () => {
+    const created = await api(ctx.url, owner, "/support/tickets", { method: "POST", body: JSON.stringify({
+      subject: "Falha ao iniciar fila", description: "A fila permanece parada depois de reiniciar o servico.", doctorReport: "database: ok\nredis: ok\nlicense: valid",
+    }) });
+    assert.equal(created.status, 201, JSON.stringify(created.body));
+    assert.equal(created.body.status, "open");
+    assert.equal(created.body.doctorReport, "database: ok\nredis: ok\nlicense: valid");
+    const history = await api(ctx.url, agent, "/support/tickets");
+    assert.equal(history.status, 200);
+    assert.equal(history.body.tickets[0].id, created.body.id);
+    const personal = await api(ctx.url, owner, "/support/tickets", { method: "POST", body: JSON.stringify({ subject: "Ajuda", description: "Jogador contact me at player@example.com about his account." }) });
+    assert.equal(personal.status, 400);
+    assert.equal(personal.body.error.code, "support_personal_data");
+    const otherOwner = ctx.b.users.find((u) => u.role === "owner")!;
+    const other = await login(ctx.url, otherOwner.email, otherOwner.password);
+    assert.equal((await api(ctx.url, other, "/support/tickets")).body.tickets.length, 0);
+    const closed = await api(ctx.url, owner, `/support/tickets/${created.body.id}/close`, { method: "PATCH" });
+    assert.equal(closed.status, 200, JSON.stringify(closed.body));
+    assert.equal(closed.body.status, "closed");
   });
 });

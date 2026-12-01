@@ -111,10 +111,10 @@ function licenseStatus(brandsUsed: number): LicenseStatus {
     sales: { email: "vendas@crm.example", whatsapp: "+5511999990000", url: "https://crm.example/comprar" },
   };
   if (plan === "licensed")
-    return { ...base, plan, trialEndsAt: null, daysLeft: null, readOnly: false, brandsLimit: 5, modules: ALL_MODULES.map((k, i) => ({ key: k, active: i < 3 })), validUntil: null, updatesUntil: iso(Date.now() + 340 * DAY), licensee: "Golden Group Ltd.", licenseId: "LIC-2026-00017" };
+    return { ...base, plan, trialEndsAt: null, daysLeft: null, readOnly: false, brandsLimit: null, modules: ALL_MODULES.map((k) => ({ key: k, active: true })), validUntil: null, licensee: "Golden Group Ltd.", licenseId: "LIC-2026-00017" };
   if (plan === "expired")
-    return { ...base, plan, trialEndsAt: iso(Date.now() - DAY), daysLeft: 0, readOnly: true, brandsLimit: 3, modules: ALL_MODULES.map((k) => ({ key: k, active: true })), validUntil: iso(Date.now() - DAY), updatesUntil: null, licensee: null, licenseId: null, purgeAt: iso(Date.now() + 6 * DAY) };
-  return { ...base, plan, trialEndsAt: iso(ends), daysLeft: Math.max(1, daysLeft), readOnly: false, brandsLimit: 3, modules: ALL_MODULES.map((k) => ({ key: k, active: true })), validUntil: iso(ends), updatesUntil: null, licensee: null, licenseId: null, purgeAt: null };
+    return { ...base, plan, trialEndsAt: iso(Date.now() - DAY), daysLeft: 0, readOnly: true, brandsLimit: 3, modules: ALL_MODULES.map((k) => ({ key: k, active: true })), validUntil: iso(Date.now() - DAY), licensee: null, licenseId: null, purgeAt: iso(Date.now() + 6 * DAY) };
+  return { ...base, plan, trialEndsAt: iso(ends), daysLeft: Math.max(1, daysLeft), readOnly: false, brandsLimit: 3, modules: ALL_MODULES.map((k) => ({ key: k, active: true })), validUntil: iso(ends), licensee: null, licenseId: null, purgeAt: null };
 }
 
 // QR ficticio (so demonstracao): padrao em SVG, nao e um QR valido.

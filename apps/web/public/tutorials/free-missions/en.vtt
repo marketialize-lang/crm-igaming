@@ -1,0 +1,54 @@
+WEBVTT
+
+1
+00:00:00.450 --> 00:00:01.623
+Free missions.
+
+2
+00:00:01.903 --> 00:00:07.322
+Set up tasks with bonuses, a budget, and a control group; track grants and blocks.
+
+3
+00:00:08.750 --> 00:00:10.777
+Missions are free for the player.
+
+4
+00:00:11.057 --> 00:00:18.097
+Each brand sets the period, an existing bonus, the budget, per-player limit, grant cap, and control group.
+
+5
+00:00:19.517 --> 00:00:26.173
+Choose a task, add its title and guidance in all four languages, and link a fixed-value bonus.
+
+6
+00:00:26.453 --> 00:00:31.381
+For a first-deposit mission, first confirm the house rules allow a reward.
+
+7
+00:00:32.817 --> 00:00:38.747
+Set the start and end, total budget, per-player limit, grant cap, and control percentage.
+
+8
+00:00:39.027 --> 00:00:42.099
+Check that the total budget covers the planned limits.
+
+9
+00:00:43.517 --> 00:00:48.701
+Track spent budget, grants, blocks, and completion in the treated and control groups.
+
+10
+00:00:48.981 --> 00:00:52.223
+Repeated completion does not issue another grant.
+
+11
+00:00:53.650 --> 00:00:58.599
+Security and contact checks must come from claims signed by the brand server.
+
+12
+00:00:58.879 --> 00:01:02.229
+Deposits are checked against confirmed CRM events.
+
+13
+00:01:02.509 --> 00:01:06.349
+Self-excluded and at-risk players never receive a bonus.
+

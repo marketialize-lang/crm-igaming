@@ -4,6 +4,7 @@ import { PageTitle } from "@/components/ui";
 import { useBrandFilter } from "@/components/p2";
 import { DeliveredView } from "@/components/forecast";
 import { ProofView } from "@/components/uplift";
+import { GamificationProof } from "@/components/gamification-proof";
 
 export default function ProfitProofPage() {
   const t = useTranslations("uplift");
@@ -13,6 +14,7 @@ export default function ProfitProofPage() {
       <PageTitle title={t("proof.titleA")} accent={t("proof.titleB")} subtitle={t("proof.subtitle")} />
       <ProofView brandId={brandId} />
       <DeliveredView brandId={brandId ?? ""} />
+      <GamificationProof brandId={brandId ?? null} />
     </div>
   );
 }
