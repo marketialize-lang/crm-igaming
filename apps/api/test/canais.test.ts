@@ -310,7 +310,7 @@ describe("e-mail", () => {
     assert.deepEqual([first.status, second.status], ["na_fila", "na_fila"]);
     const original = (await q(`select settings from brands where id = $1`, [brand.id]))[0].settings;
     try {
-      await q(`update brands set settings = jsonb_set(coalesce(settings, '{}'::jsonb), '{whatsappPolicy,dailyCapPerPerson}', '1'::jsonb, true) where id = $1`, [brand.id]);
+      await q(`update brands set settings = jsonb_set(coalesce(settings, '{}'::jsonb), '{whatsappPolicy}', coalesce(settings->'whatsappPolicy', '{}'::jsonb) || '{"dailyCapPerPerson":1}'::jsonb, true) where id = $1`, [brand.id]);
       // A primeira mensagem já consumiu a cota enquanto a segunda aguardava na fila.
       await q(`update channel_messages set status = 'entregue', delivered_at = now() where id = $1`, [first.messageId]);
       const dispatchOne = (ch as unknown as { dispatchOne: (tenantId: string, id: string, now: Date) => Promise<string> }).dispatchOne.bind(ch);
