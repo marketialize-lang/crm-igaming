@@ -1,0 +1,50 @@
+WEBVTT
+
+1
+00:00:00.450 --> 00:00:02.354
+Conciliación de pagos.
+
+2
+00:00:02.634 --> 00:00:10.749
+Compare el extracto del proveedor con las transacciones del CRM y resuelva divergencias con registro de auditoría.
+
+3
+00:00:12.183 --> 00:00:19.939
+Compare los pagos registrados en el CRM con el extracto del proveedor para encontrar diferencias y seguir su resolución.
+
+4
+00:00:21.383 --> 00:00:24.344
+Elija una cuenta vinculada a la casa.
+
+5
+00:00:24.624 --> 00:00:30.069
+Guarde el proveedor, el método usado en Costos y los nombres de las columnas CSV.
+
+6
+00:00:30.349 --> 00:00:34.157
+Defina la tolerancia de fecha para buscar por importe.
+
+7
+00:00:35.583 --> 00:00:40.785
+Mapee las seis columnas, importe el archivo y revise los resultados.
+
+8
+00:00:41.065 --> 00:00:46.974
+Primero se usa el ID externo y después se busca por importe y fecha dentro de la tolerancia.
+
+9
+00:00:47.254 --> 00:00:49.866
+Cada resolución queda en la auditoría.
+
+10
+00:00:51.283 --> 00:00:55.869
+Comprobaciones realizadas: ID externo → transacción del CRM.
+
+11
+00:00:56.149 --> 00:01:02.291
+Sin coincidencia, duplicado, importe, comisión, moneda y liquidación pendiente.
+
+12
+00:01:02.571 --> 00:01:06.135
+CSV en memoria → sin almacenar el archivo.
+
