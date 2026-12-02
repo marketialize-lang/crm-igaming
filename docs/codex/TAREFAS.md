@@ -394,6 +394,15 @@ Pedido do dono: deixar tudo corrigido. Uma tarefa por PR, CI verde, sem mexer em
 ## T48 — Dados de demonstração sem Brasil (instalacao-devops)
 - Em `apps/api/src/scripts/seed*.ts`, `scripts/tutorials/demo-*.py`, `demo-up.sh`, `capture.py` e `scripts/qa/v1-ui.py`: trocar a casa "Casa Brasil" por "Casa Colômbia" (moeda COP, fuso America/Bogota, bancos e métodos de pagamento colombianos, nomes de jogadores latino-americanos), mantendo as outras casas de exemplo. Nenhum BRL, PIX, Itaú, CPF ou CEP nos dados de exemplo. Ajustar os testes que dependem desses nomes. Não regravar vídeos (o Claude regrava).
 
+## Rodada 12 — instalação testada antes da VPS real (02/12)
+
+## T49 — Teste de ponta a ponta do instalador
+- Num container Ubuntu 24.04 limpo (Docker dentro do ambiente, ou o próprio ambiente se não houver Docker), rodar `infra/install.sh` no modo local, sem domínio, como faria um técnico seguindo `docs/INSTALACAO.md`.
+- Depois rodar `scripts/doctor.sh` e mandar um evento de teste (cadastro e depósito) pelo contrato de eventos. Conferir que o jogador aparece no painel (por API).
+- Corrigir tudo o que falhar no instalador, no doctor e na documentação, com o passo exato que travou. Registrar em `docs/codex/TESTE-INSTALADOR.md` o que foi rodado, o tempo total e o que foi corrigido.
+- Rodar `scripts/update.sh` em seguida e confirmar que a volta automática funciona se a atualização falhar de propósito.
+- PR próprio `codex/t49-teste-instalador`, CI verde. Seja econômico: sem refatorações fora do necessário.
+
 ## Depois das tarefas
 
 Ao terminar cada uma, atualize a seção "Estado" no fim deste arquivo com: tarefa · branch · link do PR · resumo de uma linha. Claude revisa e faz o merge.
