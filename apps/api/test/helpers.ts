@@ -36,7 +36,11 @@ export async function setup(opts: { keepControlMin?: boolean } = {}): Promise<Te
     writeFile: false,
     tenantName: "Tenant A",
     emailDomain: "a.test",
-    brands: [{ name: "Casa Teste", currency: "BRL", timezone: "America/Sao_Paulo", country: "BR", locale: "pt-BR" }],
+    brands: [
+      { name: "Casa Teste", currency: "BRL", timezone: "America/Sao_Paulo", country: "BR", locale: "pt-BR" },
+      { name: "Lucky Manila", currency: "PHP", timezone: "Asia/Manila", country: "PH", locale: "en" },
+      { name: "Golden Vegas", currency: "USD", timezone: "America/New_York", country: "US", locale: "en" },
+    ],
   });
   const b = await seed(owner, {
     quiet: true,

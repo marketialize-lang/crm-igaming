@@ -353,16 +353,16 @@ describe("prova de lucro, piloto automatico e bonus desperdicado (simulador)", (
     const by = (k: string) => r.body.items.find((i: any) => i.key.endsWith(`|${k}`));
     const brand = ctx.a.brands[0]!.id;
     const seg = (t: string, b: string, c: string) => r.body.items.find((i: any) => i.key === `${brand}|${t}|${b}|${c}`);
-    assert.equal(seg("quente", "alto", "BR")?.klass, "persuadivel", JSON.stringify(r.body.items.map((i: any) => [i.key, i.klass, i.nTreated, i.nControl])));
-    assert.equal(seg("quente", "medio", "BR")?.klass, "compraria_igual");
-    assert.equal(seg("morno", "baixo", "BR")?.klass, "nao_responde");
+    assert.equal(seg("quente", "alto", "CO")?.klass, "persuadivel", JSON.stringify(r.body.items.map((i: any) => [i.key, i.klass, i.nTreated, i.nControl])));
+    assert.equal(seg("quente", "medio", "CO")?.klass, "compraria_igual");
+    assert.equal(seg("morno", "baixo", "CO")?.klass, "nao_responde");
     assert.equal(seg("frio", "medio", "PH")?.klass, "reage_mal");
     assert.equal(seg("novo", "baixo", "PH")?.klass, "sem_dados");
-    assert.ok(by("BR"));
-    const waste = seg("quente", "medio", "BR");
+    assert.ok(by("CO"));
+    const waste = seg("quente", "medio", "CO");
     assert.ok(Number(waste.wasted) > 0);
     assert.equal(r.body.totals.wastedBuyAnyway, waste.wasted, "o desperdicio em dinheiro = custo de bonus dos que comprariam igual");
-    assert.ok(Number(seg("quente", "alto", "BR").incrementalLow) > 0);
+    assert.ok(Number(seg("quente", "alto", "CO").incrementalLow) > 0);
     // o jogo responsavel vem antes do modelo: ninguem sem atribuicao entra no relatorio
     assert.ok(r.body.items.every((i: any) => i.nTreated + i.nControl > 0));
   });
@@ -378,7 +378,7 @@ describe("prova de lucro, piloto automatico e bonus desperdicado (simulador)", (
     assert.equal(after.body.items.filter((i: any) => i.alreadySuppressed).length, 3);
     assert.equal((await post("/uplift/waste/suppress", {})).body.created, 0, "idempotente");
 
-    // enforcement: jogador do segmento "quente x medio x BR" nao recebe bonus; persuadivel continua
+    // enforcement: jogador do segmento "quente x medio x CO" nao recebe bonus; persuadivel continua
     await run(); // atualiza os cortes dos decis
     const brand = ctx.a.brands[0]!.id;
     const [bn] = await q(`insert into bonus_catalog (tenant_id, brand_id, name, type, value) values ($1, $2, 'B', 'deposito', '100%') returning id`, [A(), brand]);
@@ -389,14 +389,14 @@ describe("prova de lucro, piloto automatico e bonus desperdicado (simulador)", (
       assert.ok(p, `jogador ${temp}/${country}/${band}`);
       return tx((t) => decideOffer(t, p, { tenantId: A(), brandId: brand, sourceType: "journey", sourceId: jid, bonusId: bn.id }, new Date()));
     };
-    assert.equal(await one("quente", "BR", "medio", j2), "supressao_segmento");
-    assert.notEqual(await one("quente", "BR", "alto", j2), "supressao_segmento");
+    assert.equal(await one("quente", "CO", "medio", j2), "supressao_segmento");
+    assert.notEqual(await one("quente", "CO", "alto", j2), "supressao_segmento");
 
     // desfazer: regras desativadas e dinheiro volta a poder ser ofertado
     const log = (await api(ctx.url, owner, "/uplift/log")).body.find((l: any) => l.kind === "supressao" && l.undoable);
     assert.equal((await post(`/uplift/log/${log.id}/undo`)).status, 200);
     assert.equal((await api(ctx.url, owner, "/uplift/rules")).body.filter((x: any) => x.active).length, 0);
-    assert.notEqual(await one("quente", "BR", "medio", j2), "supressao_segmento");
+    assert.notEqual(await one("quente", "CO", "medio", j2), "supressao_segmento");
     // regra manual editavel: cria, desativa
     const m = await post("/uplift/rules", { temperature: "quente", valueBand: "medio" });
     assert.ok([200, 201].includes(m.status), JSON.stringify(m.body));
