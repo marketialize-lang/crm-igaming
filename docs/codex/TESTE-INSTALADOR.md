@@ -22,4 +22,4 @@
 - `apps/api/test/canais.test.ts`: remover somente a medição de tempo de parede instável; o teste continua verificando concorrência real e o limite de simultaneidade.
 - `docs/codex/TAREFAS.md`: corrigir o caminho do atualizador na T49 para `infra/update.sh`; esse é o script existente e documentado. `scripts/update.sh` não existe.
 
-A documentação de instalação já aponta para `infra/install.sh`, `scripts/doctor.sh` e `infra/update.sh`; não foi alterada além do registro desta execução. A ponta a ponta permanece bloqueada até repetir o ensaio em Ubuntu 24.04 com pelo menos 40 GB livres em disco. O CI #327 não ficou verde por uma medição temporal instável; a correção mínima acima aguarda reexecução do workflow.
+A documentação de instalação já aponta para `infra/install.sh`, `scripts/doctor.sh` e `infra/update.sh`; não foi alterada além do registro desta execução. A ponta a ponta permanece bloqueada até repetir o ensaio em Ubuntu 24.04 com pelo menos 40 GB livres em disco. O CI #327 falhou por essa medição temporal instável. O CI #328 passou integralmente no commit `31d5442`: typecheck, testes (537/537), verificador de ambiente, i18n e build web.
