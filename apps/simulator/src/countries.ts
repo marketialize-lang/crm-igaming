@@ -25,6 +25,13 @@ export const COUNTRIES: Record<string, CountryProfile> = {
     lastNames: ["Silva", "Santos", "Oliveira", "Souza", "Lima", "Pereira", "Costa", "Rodrigues", "Almeida", "Nascimento", "Ferreira", "Gomes"],
     phone: (r) => `+55${r.pick(["11", "21", "31", "41", "51", "61", "71", "81", "85"])}9${r.digits(8)}`,
   },
+  CO: {
+    iso2: "CO", currency: "COP", timezone: "America/Bogota", language: "es", usdRate: 4000, decimals: 2,
+    firstNames: ["Sofía", "Valentina", "Isabella", "Camila", "Mariana", "Luciana", "Daniel", "Samuel", "Mateo", "Sebastián", "Nicolás", "Andrés", "Laura", "Gabriela", "Manuela", "Tomás"],
+    lastNames: ["García", "Rodríguez", "Martínez", "López", "González", "Hernández", "Pérez", "Sánchez", "Ramírez", "Torres", "Díaz", "Moreno"],
+    // Faixa fictícia: os números não devem ser usados para envio real.
+    phone: (r) => `+57${r.pick(["300", "301", "302", "310", "311", "312"])}${r.digits(7)}`,
+  },
   PH: {
     iso2: "PH", currency: "PHP", timezone: "Asia/Manila", language: "en", usdRate: 58, decimals: 2,
     firstNames: ["Juan", "Maria", "Jose", "Angel", "Mark", "Princess", "John Paul", "Kristine", "Jerome", "Mae", "Carlo", "Joy"],

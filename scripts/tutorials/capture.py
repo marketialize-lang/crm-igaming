@@ -68,7 +68,7 @@ def login(ctx, base, cred):
         btn = page.locator("button:has(svg.lucide-building-2)").first
         if btn.count():
             btn.click()
-            opt = page.locator("div.absolute.z-50 button:has-text('Casa Brasil')").first
+            opt = page.locator("div.absolute.z-50 button:has-text('Casa Colômbia')").first
             if opt.count(): opt.click(); page.wait_for_timeout(1200)
             else: page.keyboard.press("Escape")
     except Exception as e:

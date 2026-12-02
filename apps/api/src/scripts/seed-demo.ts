@@ -1,5 +1,5 @@
 /**
- * Conteudo de demonstracao das Fases 2 e 3 na 1a casa do tenant (Casa Brasil): numero de WhatsApp simulado, modelos, bonus,
+ * Conteudo de demonstracao das Fases 2 e 3 na 1a casa do tenant (Casa Colômbia): numero de WhatsApp simulado, modelos, bonus,
  * reguas ativas, campanha concluida com grupo de controle, equipes com atendentes, influenciadores (mesmos ref_id do simulador),
  * acordos fixo/CPA e Pixel em modo simulado. Roda dentro da transacao do seed (tenant ja definido).
  */
@@ -17,6 +17,13 @@ export const SIM_INFLUENCERS = [
   { refId: "INF-0004", name: "Dragon Bet TV", deal: { cpa: { valor: "35", minDepositosValor: "30", carenciaDias: 7 } } },
 ] as const;
 
+const DEMO_PLAYER_NAMES = [
+  "Sofía García", "Valentina Rodríguez", "Isabella Martínez", "Camila López", "Mariana González",
+  "Luciana Hernández", "Daniel Pérez", "Samuel Sánchez", "Mateo Ramírez", "Sebastián Torres",
+  "Nicolás Díaz", "Andrés Moreno", "Laura Castro", "Gabriela Vargas", "Manuela Rojas",
+  "Tomás Jiménez", "Paula Ortiz", "Alejandro Ruiz", "Daniela Muñoz", "Juan Esteban Herrera",
+];
+
 export interface DemoSummary {
   waAccounts: number; templates: number; bonuses: number; journeys: number; campaigns: number; teams: number; agents: number; influencers: number; pixel: boolean;
 }
@@ -33,7 +40,7 @@ export async function seedDemoContent(
   for (const [name, email] of [["Atendente Conversao 2", `agente2@${emailDomain}`], ["Atendente Manutencao", `agente3@${emailDomain}`]] as const) {
     await c.query(`delete from users where lower(email) = lower($1)`, [email]);
     const password = randomBytes(9).toString("base64url");
-    const r = await q(`insert into users (tenant_id, name, email, password_hash, role, brand_ids, locale) values ($1,$2,$3,$4,'agent',null,'pt-BR') returning id`, [tenantId, name, email, await hashPassword(password)]);
+    const r = await q(`insert into users (tenant_id, name, email, password_hash, role, brand_ids, locale) values ($1,$2,$3,$4,'agent',null,'es') returning id`, [tenantId, name, email, await hashPassword(password)]);
     extra.push({ email, password, role: "agent", id: r[0].id });
   }
   const teamIds: string[] = [];
@@ -50,15 +57,15 @@ export async function seedDemoContent(
   // --- numero de WhatsApp simulado, conectado
   await c.query(
     `insert into wa_accounts (tenant_id, brand_id, provider, label, phone_number, enabled, daily_limit, agent_ids, simulated, status, quality, messaging_tier, created_by)
-     values ($1,$2,'simulated','Numero demo (simulado)','+5511999990001',true,250,$3::uuid[],'{}'::jsonb,'connected','GREEN','TIER_1K',$4)`,
+     values ($1,$2,'simulated','Numero demo (simulado)','+573001234501',true,250,$3::uuid[],'{}'::jsonb,'connected','GREEN','TIER_1K',$4)`,
     [tenantId, brandId, [agentId, extra[0]!.id, extra[1]!.id], ownerId],
   );
 
   // --- modelos de mensagem (pt/en/zh)
   const templates: [string, string, Record<string, string>][] = [
-    ["Boas-vindas", "marketing", { "pt-BR": "Oi {nome}, seja bem-vindo! Qualquer dúvida no primeiro depósito, é só responder aqui.", en: "Hi {nome}, welcome! If you need help with your first deposit, just reply here.", "zh-CN": "{nome} 您好，欢迎加入！首次充值有任何问题，直接回复即可。", es: "¡Hola {nome}, bienvenido! Si necesita ayuda con su primer depósito, solo responda aquí." }],
-    ["Oferta de bônus", "marketing", { "pt-BR": "{nome}, seu bônus está esperando: {bonus}. Código: {codigo_bonus}", en: "{nome}, your bonus is waiting: {bonus}. Code: {codigo_bonus}", "zh-CN": "{nome}，您的彩金已准备好：{bonus}，邀请码：{codigo_bonus}", es: "{nome}, su bono lo está esperando: {bonus}. Código: {codigo_bonus}" }],
-    ["Sentimos sua falta", "marketing", { "pt-BR": "{nome}, faz um tempo que você não aparece. Volte hoje e aproveite {bonus}!", en: "{nome}, it has been a while. Come back today and enjoy {bonus}!", "zh-CN": "{nome}，好久不见！今天回来即可享受 {bonus}！", es: "{nome}, hace un tiempo que no aparece. Vuelva hoy y aproveche {bonus}." }],
+    ["Bienvenida", "marketing", { "pt-BR": "Oi {nome}, seja bem-vindo! Qualquer dúvida no primeiro depósito, é só responder aqui.", en: "Hi {nome}, welcome! If you need help with your first deposit, just reply here.", "zh-CN": "{nome} 您好，欢迎加入！首次充值有任何问题，直接回复即可。", es: "¡Hola {nome}, le damos la bienvenida! Si necesita ayuda con su cuenta, responda aquí." }],
+    ["Oferta de bono", "marketing", { "pt-BR": "{nome}, seu bônus está esperando: {bonus}. Código: {codigo_bonus}", en: "{nome}, your bonus is waiting: {bonus}. Code: {codigo_bonus}", "zh-CN": "{nome}，您的彩金已准备好：{bonus}，邀请码：{codigo_bonus}", es: "{nome}, consulte las condiciones de su bono: {bonus}. Código: {codigo_bonus}" }],
+    ["Estamos disponibles", "marketing", { "pt-BR": "{nome}, faz um tempo que você não aparece. Volte hoje e aproveite {bonus}!", en: "{nome}, it has been a while. Come back today and enjoy {bonus}!", "zh-CN": "{nome}，好久不见！今天回来即可享受 {bonus}！", es: "{nome}, nuestro equipo está disponible si necesita ayuda con su cuenta." }],
   ];
   const tplIds: string[] = [];
   for (const [name, category, body] of templates) {
@@ -69,9 +76,9 @@ export async function seedDemoContent(
   // --- bonus
   const bonusIds: string[] = [];
   for (const [name, type, value, code] of [
-    ["Primeiro depósito 100%", "deposito", "100% até R$ 200", "BEMVINDO100"],
-    ["Cashback semanal", "cashback", "10% de volta toda segunda", "CASH10"],
-    ["Giros grátis", "free_spins", "50 giros grátis", "GIROS50"],
+    ["Primer depósito 100%", "deposito", "100% hasta COP 200.000", "BIENVENIDO100"],
+    ["Cashback semanal", "cashback", "10% de vuelta cada lunes", "CASH10"],
+    ["Giros gratis", "free_spins", "50 giros gratis", "GIROS50"],
   ] as const) {
     const r = await q(`insert into bonus_catalog (tenant_id, brand_id, name, type, value, code, created_by) values ($1,$2,$3,$4,$5,$6,$7) returning id`, [tenantId, brandId, name, type, value, code, ownerId]);
     bonusIds.push(r[0].id);
@@ -88,7 +95,7 @@ export async function seedDemoContent(
     }
     const j = await q(
       `insert into journeys (tenant_id, brand_id, name, library_key, status, active_version, trigger_type, created_by) values ($1,$2,$3,$4,'ativa',1,$5,$6) returning id`,
-      [tenantId, brandId, item.name["pt-BR"], key, def.trigger.type, ownerId],
+      [tenantId, brandId, item.name.es, key, def.trigger.type, ownerId],
     );
     await c.query(`insert into journey_versions (tenant_id, journey_id, version, definition, created_by) values ($1,$2,1,$3::jsonb,$4)`, [tenantId, j[0].id, JSON.stringify(def), ownerId]);
     journeys++;
@@ -101,10 +108,10 @@ export async function seedDemoContent(
   for (const inf of SIM_INFLUENCERS) {
     const r = await q(
       `insert into influencers (tenant_id, brand_id, ref_id, name, public_name, socials, country, language, status, currency, starts_on, created_by)
-       values ($1,$2,$3,$4,$4,$5::jsonb,'BR','pt-BR','ativo','BRL',$6::date,$7) returning id`,
+       values ($1,$2,$3,$4,$4,$5::jsonb,'CO','es','ativo','COP',$6::date,$7) returning id`,
       [tenantId, brandId, inf.refId, inf.name, JSON.stringify([{ network: "instagram", handle: "@" + inf.name.toLowerCase().replace(/[^a-z0-9]/g, "") }]), monthStart, ownerId],
     );
-    await c.query(`insert into influencer_deals (tenant_id, brand_id, influencer_id, version, starts_on, currency, terms, created_by) values ($1,$2,$3,1,$4::date,'BRL',$5::jsonb,$6)`, [tenantId, brandId, r[0].id, monthStart, JSON.stringify(inf.deal), ownerId]);
+    await c.query(`insert into influencer_deals (tenant_id, brand_id, influencer_id, version, starts_on, currency, terms, created_by) values ($1,$2,$3,1,$4::date,'COP',$5::jsonb,$6)`, [tenantId, brandId, r[0].id, monthStart, JSON.stringify(inf.deal), ownerId]);
   }
 
   // --- Pixel da Meta em modo simulado
@@ -126,16 +133,16 @@ export async function seedDemoContent(
   for (let i = 1; i <= 20; i++) {
     const control = i > 16;
     const deposits = control ? i === 17 : i <= 9; // 9/16 teste e 1/4 controle depositaram depois da campanha
-    const amount = 40 + (i % 5) * 20;
-    const phone = `+55119990${String(1000 + i)}`;
+    const amount = (40 + (i % 5) * 20) * 1000;
+    const phone = `+57300${String(1000000 + i).slice(-7)}`;
     const regAt = new Date(Date.now() - (30 + i) * DAY);
     const lastDep = deposits ? new Date(started.getTime() + (i % 4 + 1) * DAY) : new Date(Date.now() - (14 + i) * DAY);
     const p = await q(
       `insert into players (tenant_id, brand_id, external_id, name, phone_enc, phone_last4, phone_cc, country, language, currency, registered_at,
                             deposit_count, total_deposited, total_deposited_base, first_deposit_at, last_deposit_at, temperature, marketing_consent)
-       values ($1,$2,$3,$4,$5,$6,'55','BR','pt-BR','BRL',$7,$8,$9,$10,$11,$12,$13,'{"whatsapp":true}'::jsonb) returning id`,
-      [tenantId, brandId, `DEMO-${String(i).padStart(3, "0")}`, `Jogador Demo ${i}`, crypto.encrypt(phone), phone.slice(-4), regAt, deposits ? 3 : 2, amount * (deposits ? 3 : 2),
-        (amount * (deposits ? 3 : 2) * 0.18).toFixed(2), new Date(regAt.getTime() + DAY), lastDep, deposits ? "quente" : "frio"],
+       values ($1,$2,$3,$4,$5,$6,'57','CO','es','COP',$7,$8,$9,$10,$11,$12,$13,'{"whatsapp":true}'::jsonb) returning id`,
+      [tenantId, brandId, `DEMO-${String(i).padStart(3, "0")}`, DEMO_PLAYER_NAMES[i - 1]!, crypto.encrypt(phone), phone.slice(-4), regAt, deposits ? 3 : 2, amount * (deposits ? 3 : 2),
+        (amount * (deposits ? 3 : 2) * 0.00025).toFixed(2), new Date(regAt.getTime() + DAY), lastDep, deposits ? "quente" : "frio"],
     );
     const pid: string = p[0].id;
     // historico de depositos: sempre 2 antes da campanha; os "convertidos" tem 1 depois.
@@ -144,8 +151,8 @@ export async function seedDemoContent(
       const at = after ? lastDep : new Date(regAt.getTime() + (k + 1) * 3 * DAY);
       await c.query(
         `insert into transactions (tenant_id, brand_id, player_id, kind, transaction_id, status, state_rank, amount, currency, amount_base, method, gateway, occurred_at, first_seen_at)
-         values ($1,$2,$3,'deposit',$4,'confirmado',3,$5,'BRL',$6,'pix','demo-pay',$7,$7)`,
-        [tenantId, brandId, pid, `DEMO-TX-${i}-${k}`, amount, (amount * 0.18).toFixed(2), at],
+         values ($1,$2,$3,'deposit',$4,'confirmado',3,$5,'COP',$6,$7,'demo-pay',$8,$8)`,
+        [tenantId, brandId, pid, `DEMO-TX-${i}-${k}`, amount, (amount * 0.00025).toFixed(2), k % 2 === 0 ? "pse" : "nequi", at],
       );
     }
     // 提成: os que depositaram apos a campanha tem dono da carteira e uma ligacao registrada ~6h antes do deposito (contato valido, janela de 72h)
@@ -160,8 +167,8 @@ export async function seedDemoContent(
       const m = await q(
         `insert into outbound_messages (tenant_id, brand_id, player_id, channel, locale, body_enc, variables_enc, source_type, source_id, campaign_id, bonus_id, is_offer, status, scheduled_for,
                 account_id, created_at, sent_at, delivered_at, read_at, replied_at)
-         values ($1,$2,$3,'whatsapp','pt-BR',$4,$5,'campaign',$6,$6,$7,true,$8,$9,$10,$9,$9,$9,$11,$12) returning id`,
-        [tenantId, brandId, pid, crypto.encrypt(`Jogador Demo ${i}, faz um tempo que você não aparece. Volte hoje e aproveite 50 giros grátis!`), crypto.encrypt("{}"), campaignId, bonusIds[2],
+         values ($1,$2,$3,'whatsapp','es',$4,$5,'campaign',$6,$6,$7,true,$8,$9,$10,$9,$9,$9,$11,$12) returning id`,
+        [tenantId, brandId, pid, crypto.encrypt(`${DEMO_PLAYER_NAMES[i - 1]}, hace un tiempo que no te vemos. Si necesitas ayuda, responde este mensaje.`), crypto.encrypt("{}"), campaignId, bonusIds[2],
           i <= 14 ? "lida" : "entregue", started, acc, i <= 14 ? started : null, i <= 5 ? started : null],
       );
       messageId = m[0].id;

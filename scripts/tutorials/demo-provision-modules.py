@@ -56,7 +56,7 @@ assert owner.call("POST", "/auth/login", {"email": owner_user["email"], "passwor
 call = owner.call
 ME = call("GET", "/auth/me")[1]
 brands = {b["name"]: b["id"] for b in FINAL["brands"]}
-BR, PH, US = brands["Casa Brasil"], brands["Lucky Manila"], brands["Golden Vegas"]
+CO, PH, US = brands["Casa Colômbia"], brands["Lucky Manila"], brands["Golden Vegas"]
 lastm_end = TODAY.replace(day=1) - dt.timedelta(days=1)          # ultimo dia do mes passado
 PREV = lastm_end.strftime("%Y-%m"); CUR = TODAY.strftime("%Y-%m")
 
@@ -72,11 +72,11 @@ if want("custos"):
                                    ("pp-gates-olympus", "pragmatic", "Gates of Olympus", "96.5", "slots", "7"), ("pp-sweet-bonanza", "pragmatic", "Sweet Bonanza", "96.48", "slots", "7"),
                                    ("evo-lightning-roulette", "evolution", "Lightning Roulette", "97.1", "ao_vivo", "10")]:
         call("POST", "/profit/costs/games", {"gameId": g, "provider": p, "name": n, "rtp": rtp, "category": cat, "fsProviderFeePct": fee})
-    for m, d, pc, fx, cu in [("pix", "deposit", "0.99", "0", "BRL"), ("pix", "withdraw", "0", "3.50", "BRL"), ("card", "deposit", "2.9", "0.30", "USD"), ("card", "withdraw", "0", "1.00", "USD"),
+    for m, d, pc, fx, cu in [("pse", "deposit", "0.99", "0", "COP"), ("pse", "withdraw", "0", "3500", "COP"), ("card", "deposit", "2.9", "0.30", "USD"), ("card", "withdraw", "0", "1.00", "USD"),
                              ("bank_transfer", "deposit", "0.8", "0", "USD"), ("bank_transfer", "withdraw", "0", "2.00", "USD"), ("ewallet", "deposit", "1.5", "0", "PHP"),
                              ("ewallet", "withdraw", "0.5", "10", "PHP"), ("crypto", "deposit", "1.0", "0", "USD"), ("crypto", "withdraw", "0", "1.50", "USD"), ("upi", "deposit", "1.1", "0", "USD")]:
         call("POST", "/profit/costs/payment-fees", {"method": m, "direction": d, "pct": pc, "fixed": fx, "currency": cu})
-    for c, base, rate, mm, cu in [("BR", "ggr", "0.12", "0", "BRL"), ("PH", "ggr", "0.05", "0", "PHP"), ("US", "stake", "0.01", "0", "USD")]:
+    for c, base, rate, mm, cu in [("CO", "ggr", "0.12", "0", "COP"), ("PH", "ggr", "0.05", "0", "PHP"), ("US", "stake", "0.01", "0", "USD")]:
         call("POST", "/profit/costs/taxes", {"country": c, "base": base, "rate": rate, "validFrom": "2025-01-01", "monthlyMinimum": mm, "currency": cu})
     call("POST", "/profit/recalc", {"from": day(TODAY - dt.timedelta(days=89)), "to": day(TODAY - dt.timedelta(days=1))}, ok=False)
     for _ in range(60):
@@ -93,15 +93,15 @@ if want("custos"):
 # ---------------------------------------------------------------- 2. rodadas gratis em jogo do criador
 if want("rodadas"):
     step("rodadas gratis (jogo do criador x jogo de terceiro)")
-    have = {b["name"] for b in (call("GET", f"/brands/{BR}/bonuses")[1] or [])}
+    have = {b["name"] for b in (call("GET", f"/brands/{CO}/bonuses")[1] or [])}
     for n, v, g, r, vp in [("50 rodadas grátis no Crash Dragon", "50 rodadas", "cy-crash-dragon", 50, "0.50"), ("30 rodadas grátis no Fortune Tiger", "30 rodadas", "pg-fortune-tiger", 30, "0.50"),
                            ("20 rodadas grátis no Lucky Koi", "20 rodadas", "cy-lucky-koi", 20, "1.00")]:
         if n not in have:
-            call("POST", f"/brands/{BR}/bonuses", {"name": n, "type": "rodadas_gratis", "value": v, "freeRounds": {"gameId": g, "rounds": r, "valuePerRound": vp, "currency": "BRL"}, "amount": "25", "amountCurrency": "BRL"})
+            call("POST", f"/brands/{CO}/bonuses", {"name": n, "type": "rodadas_gratis", "value": v, "freeRounds": {"gameId": g, "rounds": r, "valuePerRound": vp, "currency": "COP"}, "amount": "25", "amountCurrency": "COP"})
     call("PUT", "/uplift/settings", {"creatorPriority": True, "autoPause": True})
     call("GET", "/free-rounds/compare?rounds=50&valuePerRound=0.5&gameId=cy-crash-dragon&otherGameId=pg-fortune-tiger", ok=False)
     # politica de jogos: lucro por jogo
-    call("PUT", f"/games/policy/{BR}", {}, ok=False)
+    call("PUT", f"/games/policy/{CO}", {}, ok=False)
 
 # ---------------------------------------------------------------- 3. prova de lucro e bonus desperdicado
 if want("prova"):
@@ -118,9 +118,9 @@ if want("prova"):
     prov = [a for a in px["items"] if a["state"] == "provado_lucro"]
     if prov: call("POST", f"/uplift/automations/{prov[0]['automationId']}/copy", {"brandIds": [PH]}, ok=False)
     # variantes de bonus numa campanha (teste A/B)
-    camps = call("GET", f"/brands/{BR}/campaigns")[1]
+    camps = call("GET", f"/brands/{CO}/campaigns")[1]
     camps = camps if isinstance(camps, list) else (camps or {}).get("items", [])
-    bon = [b["id"] for b in (call("GET", f"/brands/{BR}/bonuses")[1] or []) if b.get("active", True)][:3]
+    bon = [b["id"] for b in (call("GET", f"/brands/{CO}/bonuses")[1] or []) if b.get("active", True)][:3]
     fr = next((c for c in camps if "frios" in c["name"]), None)
     if fr and len(bon) >= 2:
         call("PUT", f"/uplift/variants/{fr['id']}", {"variants": [{"bonusId": b, "capPct": None} for b in bon]}, ok=False)
@@ -128,12 +128,15 @@ if want("prova"):
 # ---------------------------------------------------------------- 4. radar de saque
 if want("radar"):
     step("radar de saque (canais, saldos e recargas)")
-    r = call("GET", f"/payout/radar?brandId={BR}", ok=False)[1]
+    r = call("GET", f"/payout/radar?brandId={CO}", ok=False)[1]
     chs = (r or {}).get("channels", []) if isinstance(r, dict) else []
     print("  canais iniciais:", len(chs))
     if not chs:
-        call("POST", "/payout/channels/defaults", {"brandId": BR}, ok=False)
-        r = call("GET", f"/payout/radar?brandId={BR}", ok=False)[1]
+        existing = {str(channel.get("name", "")).lower() for channel in chs}
+        for name, method in (("PSE Colombia", "pse"), ("Nequi Colombia", "nequi")):
+            if name.lower() not in existing:
+                call("POST", "/payout/channels", {"brandId": CO, "name": name, "matchMethods": [method], "country": "CO", "currency": "COP"}, ok=False)
+        r = call("GET", f"/payout/radar?brandId={CO}", ok=False)[1]
         chs = (r or {}).get("channels", []) if isinstance(r, dict) else []
     call("PUT", "/payout/settings", {"alertHours": 48, "notify": True, "stressPromoPct": 50}, ok=False)
     for c in chs:
@@ -141,9 +144,9 @@ if want("radar"):
         if "wallet" in n or "ewallet" in n:
             call("POST", f"/payout/channels/{c['id']}/balance", {"balance": 4200}, ok=False)   # saldo curto: zera no sabado a noite
             call("POST", f"/payout/channels/{c['id']}/topups", {"amount": 15000, "at": (dt.datetime.now(dt.timezone.utc) - dt.timedelta(days=9)).isoformat(), "note": "Recarga semanal"}, ok=False)
-        elif "pix" in n:
+        elif "pse" in n:
             call("POST", f"/payout/channels/{c['id']}/balance", {"balance": 180000}, ok=False)
-            call("POST", f"/payout/channels/{c['id']}/topups", {"amount": 120000, "at": (dt.datetime.now(dt.timezone.utc) - dt.timedelta(days=3)).isoformat(), "note": "Recarga PIX"}, ok=False)
+            call("POST", f"/payout/channels/{c['id']}/topups", {"amount": 120000, "at": (dt.datetime.now(dt.timezone.utc) - dt.timedelta(days=3)).isoformat(), "note": "Recarga PSE"}, ok=False)
         else:
             call("POST", f"/payout/channels/{c['id']}/balance", {"balance": 22000}, ok=False)
     print("  radar:", [(c.get("name"), c.get("status") or c.get("risk")) for c in chs])
@@ -154,10 +157,10 @@ if want("fila"):
     pj = call("GET", "/uplift/proof")[1]
     for a in pj["items"]:
         call("POST", "/forecast/simulate", {"brandId": a["brandId"], "kind": a["kind"], "automationId": a["automationId"], "save": True}, ok=False)
-    camps = call("GET", f"/brands/{BR}/campaigns")[1]
+    camps = call("GET", f"/brands/{CO}/campaigns")[1]
     camps = camps if isinstance(camps, list) else (camps or {}).get("items", [])
     for c in camps[:3]:
-        call("POST", "/forecast/simulate", {"brandId": BR, "kind": "campaign", "automationId": c["id"], "save": True}, ok=False)
+        call("POST", "/forecast/simulate", {"brandId": CO, "kind": "campaign", "automationId": c["id"], "save": True}, ok=False)
     call("PUT", "/money/settings", {"licenseCostMonth": 600}, ok=False)
     q = call("GET", "/money-queue")[1]
     acts = (q or {}).get("actions", (q or {}).get("items", [])) if isinstance(q, dict) else []
@@ -174,41 +177,41 @@ if want("ia"):
     call("PUT", "/ai/settings", {"enabled": True, "provider": "openai_compat", "model": "demo-model-local", "baseUrl": "http://127.0.0.1:4900", "apiKey": "demo-key-local-0000",
                                  "monthlyCapUsd": 50, "autonomy": "aprovar", "pilotDailyCap": 20, "priceInPerMtok": 0.5, "priceOutPerMtok": 1.5})
     call("POST", "/ai/test", {}, ok=False)
-    call("POST", "/ai/manager", {"lang": "pt-BR", "brandId": BR}, ok=False)
-    call("POST", "/ai/ask", {"question": "Qual foi o lucro real do mês e onde estou perdendo dinheiro?", "lang": "pt-BR"}, ok=False)
+    call("POST", "/ai/manager", {"lang": "es", "brandId": CO}, ok=False)
+    call("POST", "/ai/ask", {"question": "Qual foi o lucro real do mês e onde estou perdendo dinheiro?", "lang": "es"}, ok=False)
 if want("sms"):
     step("SMS: provedor HTTP generico apontando para o mock local")
-    call("PUT", f"/brands/{BR}/channels/sms", {"enabled": True, "provider": "http", "senderId": "CasaBrasil", "http": {
+    call("PUT", f"/brands/{CO}/channels/sms", {"enabled": True, "provider": "http", "senderId": "CasaColombia", "http": {
         "url": "http://127.0.0.1:4900/sms", "method": "POST", "headers": {"Content-Type": "application/json", "Authorization": "Bearer demo-token-local"},
         "bodyTemplate": '{"to":"{to}","from":"{from}","text":"{text}","ref":"{reference}"}', "successPath": "status", "successValue": "ok", "idPath": "id"}})
-    call("PUT", f"/brands/{BR}/channels/sms/costs", {"rows": [{"country": "BR", "currency": "USD", "pricePerSegment": 0.0165}, {"country": "PH", "currency": "USD", "pricePerSegment": 0.0285},
+    call("PUT", f"/brands/{CO}/channels/sms/costs", {"rows": [{"country": "CO", "currency": "USD", "pricePerSegment": 0.0165}, {"country": "PH", "currency": "USD", "pricePerSegment": 0.0285},
                                                               {"country": "US", "currency": "USD", "pricePerSegment": 0.0079}, {"country": "*", "currency": "USD", "pricePerSegment": 0.05}]}, ok=False)
-    call("POST", f"/brands/{BR}/channels/sms/webhook-secret", {}, ok=False)
-    for p in ("+5511988880001", "+5521977770002", "+5531966660003"): call("POST", f"/brands/{BR}/channels/sms/optouts", {"phone": p}, ok=False)
-    call("POST", f"/brands/{BR}/channels/sms/test", {"to": "+5511999990000", "text": "Teste de SMS da Casa Brasil"}, ok=False)
+    call("POST", f"/brands/{CO}/channels/sms/webhook-secret", {}, ok=False)
+    for p in ("+573001234501", "+573104567802", "+573127654303"): call("POST", f"/brands/{CO}/channels/sms/optouts", {"phone": p}, ok=False)
+    call("POST", f"/brands/{CO}/channels/sms/test", {"to": "+573009876500", "text": "Teste de SMS da Casa Colômbia"}, ok=False)
 
 # ---------------------------------------------------------------- 7. Funcionarios
 if want("rh"):
     step("funcionarios: escalas, 8 funcionarios, ponto, ocorrencias e folha")
     call("PUT", "/hr/config", {"lateToleranceMin": 10, "overtimeToleranceMin": 10, "minBreakMin": 60, "autoDeductMinBreak": True, "overtimeMode": "pay", "overtimeMultiplier": 1.5,
                                 "nightStart": "22:00", "nightEnd": "05:00", "nightPct": 20, "lateDeductPct": 100, "absenceDeductPct": 100})
-    call("POST", "/hr/pay-items", {"name": "Vale-refeição", "type": "earning", "calc": "fixed", "value": 450, "country": "BR"}, ok=False)
-    call("POST", "/hr/pay-items", {"name": "Desconto vale-transporte (6%)", "type": "deduction", "calc": "pct_base", "value": 6, "country": "BR"}, ok=False)
+    call("POST", "/hr/pay-items", {"name": "Vale-refeição", "type": "earning", "calc": "fixed", "value": 450, "country": "CO"}, ok=False)
+    call("POST", "/hr/pay-items", {"name": "Desconto vale-transporte (6%)", "type": "deduction", "calc": "pct_base", "value": 6, "country": "CO"}, ok=False)
     call("POST", "/hr/pay-items", {"name": "Contribuição social (SSS)", "type": "deduction", "calc": "pct_gross", "value": 4.5, "country": "PH"}, ok=False)
     wk = lambda s, e, b: [{"dow": d, "start": s, "end": e, "breakMin": b} for d in range(1, 6)]
     sch = {}
     have = {s["name"]: s["id"] for s in items(call("GET", "/hr/schedules")[1])}
-    for n, s, e in [("Comercial 08:00-17:00", "08:00", "17:00"), ("Plantão 13:00-22:00", "13:00", "22:00"), ("Manila 09:00-18:00", "09:00", "18:00")]:
+    for n, s, e in [("Bogotá 08:00-17:00", "08:00", "17:00"), ("Bogotá 13:00-22:00", "13:00", "22:00"), ("Manila 09:00-18:00", "09:00", "18:00")]:
         sch[n] = have.get(n) or call("POST", "/hr/schedules", {"name": n, "days": wk(s, e, 60), "active": True})[1]["id"]
-    SCH = {"C": ("Comercial 08:00-17:00", "08:00", "17:00", -3, "America/Sao_Paulo"), "P": ("Plantão 13:00-22:00", "13:00", "22:00", -3, "America/Sao_Paulo"), "M": ("Manila 09:00-18:00", "09:00", "18:00", 8, "Asia/Manila")}
-    EMP = [("E001", "Mariana Costa", "Gerente de atendimento", "Atendimento", "BR", "BRL", 6500, "C"), ("E002", "Rafael Lima", "Atendente", "Atendimento", "BR", "BRL", 3200, "C"),
-           ("E003", "Juliana Alves", "Analista de CRM", "Marketing", "BR", "BRL", 4800, "C"), ("E004", "Carlos Mendes", "Designer e mídia", "Marketing", "BR", "BRL", 4200, "C"),
-           ("E005", "Ana Santos", "Atendente (tarde)", "Atendimento", "BR", "BRL", 3200, "P"), ("E006", "Maria Reyes", "Support agent", "Atendimento", "PH", "PHP", 28000, "M"),
+    SCH = {"C": ("Bogotá 08:00-17:00", "08:00", "17:00", -5, "America/Bogota"), "P": ("Bogotá 13:00-22:00", "13:00", "22:00", -5, "America/Bogota"), "M": ("Manila 09:00-18:00", "09:00", "18:00", 8, "Asia/Manila")}
+    EMP = [("E001", "Mariana Rojas", "Gerente de atendimento", "Atendimento", "CO", "COP", 6500000, "C"), ("E002", "Rafael Gómez", "Atendente", "Atendimento", "CO", "COP", 3200000, "C"),
+           ("E003", "Juliana Herrera", "Analista de CRM", "Marketing", "CO", "COP", 4800000, "C"), ("E004", "Carlos Ramírez", "Designer e mídia", "Marketing", "CO", "COP", 4200000, "C"),
+           ("E005", "Ana Martínez", "Atendente (tarde)", "Atendimento", "CO", "COP", 3200000, "P"), ("E006", "Maria Reyes", "Support agent", "Atendimento", "PH", "PHP", 28000, "M"),
            ("E007", "John Dela Cruz", "Payments analyst", "Financeiro", "PH", "PHP", 35000, "M"), ("E008", "Li Wei", "Gerente de operações", "Operações", "PH", "USD", 2800, "M")]
     have = {e["code"]: e["id"] for e in items(call("GET", "/hr/employees")[1])}
     eid = {}
     for code, nm, job, sec, co, cu, sal, sk in EMP:
-        body = {"code": code, "name": nm, "jobTitle": job, "sector": sec, "brandIds": [BR if co == "BR" else PH], "country": co, "currency": cu, "contractType": "CLT" if co == "BR" else "Contract",
+        body = {"code": code, "name": nm, "jobTitle": job, "sector": sec, "brandIds": [CO if co == "CO" else PH], "country": co, "currency": cu, "contractType": "CLT" if co == "CO" else "Contract",
                 "hireDate": "2025-03-03", "salaryAmount": sal, "salaryBasis": "month", "timezone": SCH[sk][4], "scheduleId": sch[SCH[sk][0]], "status": "active",
                 **({"userId": ME["id"]} if code == "E001" else {})}
         if code in have: call("PUT", f"/hr/employees/{have[code]}", body); eid[code] = have[code]
@@ -271,11 +274,11 @@ if want("fin"):
     acc = {a["name"]: a["id"] for a in L["accounts"]}
     ccs = {c["name"]: c["id"] for c in L["costCenters"]}
     pty = {p["name"]: p["id"] for p in L["parties"]}
-    for n, k, cu, ob, b in [("Banco Itaú (BRL)", "bank", "BRL", 185000, BR), ("Conta Wise (USD)", "bank", "USD", 64000, None), ("E-wallet Manila (PHP)", "wallet", "PHP", 950000, PH), ("Caixa USDT", "crypto", "USD", 22000, None)]:
+    for n, k, cu, ob, b in [("Bancolombia (COP)", "bank", "COP", 185000000, CO), ("Conta Wise (USD)", "bank", "USD", 64000, None), ("E-wallet Manila (PHP)", "wallet", "PHP", 950000, PH), ("Caixa USDT", "crypto", "USD", 22000, None)]:
         if n not in acc:
             st, r = call("POST", "/finance/accounts", {"name": n, "kind": k, "currency": cu, "openingBalance": ob, "openingDate": day(TODAY - dt.timedelta(days=75)), "brandId": b})
             if st in (200, 201): acc[n] = r["id"]
-    for n, k, b in [("Casa Brasil", "brand", BR), ("Lucky Manila", "brand", PH), ("Golden Vegas", "brand", US), ("Marketing", "sector", None), ("Operações", "sector", None)]:
+    for n, k, b in [("Casa Colômbia", "brand", CO), ("Lucky Manila", "brand", PH), ("Golden Vegas", "brand", US), ("Marketing", "sector", None), ("Operações", "sector", None)]:
         if n not in ccs:
             st, r = call("POST", "/finance/cost-centers", {"name": n, "kind": k, "brandId": b})
             if st in (200, 201): ccs[n] = r["id"]
@@ -286,11 +289,11 @@ if want("fin"):
     if not any(e["description"].startswith("Tráfego pago Meta") for e in items(call("GET", "/finance/entries")[1])):
         d = lambda n: day(TODAY + dt.timedelta(days=n))
         E = [  # direction, descricao, cat, valor, moeda, conta, vencimento (dias), pago (dias atras), parte, centro, parcelas
-            ("out", "Tráfego pago Meta (mês)", "3.01", 12000, "BRL", "Banco Itaú (BRL)", -3, None, "Agência Pixel Mídia", "Marketing", 1),
+            ("out", "Tráfego pago Meta (mês)", "3.01", 12000000, "COP", "Bancolombia (COP)", -3, None, "Agência Pixel Mídia", "Marketing", 1),
             ("out", "Servidores e proxies", "3.05", 1850, "USD", "Conta Wise (USD)", 5, None, "Hospedagem CloudNine", "Operações", 1),
             ("out", "Aluguel do escritório Manila", "3.06", 85000, "PHP", "E-wallet Manila (PHP)", 9, None, "Escritório Manila Coworking", "Lucky Manila", 1),
             ("out", "Contrato de influenciadores (3x)", "3.02", 9000, "USD", "Conta Wise (USD)", 12, None, None, "Marketing", 3),
-            ("out", "Licença de jogos PG Soft", "2.01", 7400, "USD", "Conta Wise (USD)", 18, None, "Provedor PG Soft", "Casa Brasil", 1),
+            ("out", "Licença de jogos PG Soft", "2.01", 7400, "USD", "Conta Wise (USD)", 18, None, "Provedor PG Soft", "Casa Colômbia", 1),
             ("out", "Ferramenta de e-mail marketing", "3.05", 320, "USD", "Conta Wise (USD)", -6, 6, None, "Marketing", 1),
             ("out", "Hospedagem do mês passado", "3.05", 1790, "USD", "Conta Wise (USD)", -28, 27, "Hospedagem CloudNine", "Operações", 1),
             ("in", "Licença do estúdio de jogos Lótus", "1.02", 5000, "USD", "Conta Wise (USD)", 12, None, "Estúdio de jogos Lótus", None, 1),
@@ -319,10 +322,10 @@ if want("fin"):
 # ---------------------------------------------------------------- 9. Chefe no bolso (vinculo simulado, sem chamar Telegram/WhatsApp de verdade)
 if want("chefe"):
     step("chefe no bolso: canal WhatsApp e um vinculo simulado")
-    call("PUT", "/pocket/whatsapp", {"accessToken": "DEMO-TOKEN-NAO-USAR-000000", "appSecret": "demo-secret-0000", "phoneNumberId": "104857392011299", "displayPhone": "+55 11 4000-1234",
-                                     "templateName": "resumo_do_dia", "templateLang": "pt_BR", "enabled": True})
+    call("PUT", "/pocket/whatsapp", {"accessToken": "DEMO-TOKEN-NAO-USAR-000000", "appSecret": "demo-secret-0000", "phoneNumberId": "104857392011299", "displayPhone": "+57 601 000 0000",
+                                     "templateName": "resumo_do_dia", "templateLang": "es", "enabled": True})
     psql(f"""insert into pocket_links (tenant_id, user_id, channel, chat_id, active, locale, report_enabled, report_hour, top_actions, voice, drop_pct, last_alert_id, last_audit_id, linked_at)
-             values ('{CRED['tenantId']}', '{ME['id']}', 'whatsapp', '5511999990000', true, 'pt-BR', false, 9, true, false, 40,
+             values ('{CRED['tenantId']}', '{ME['id']}', 'whatsapp', '5511999990000', true, 'es', false, 9, true, false, 40,
                      coalesce((select max(id) from money_alerts),0), coalesce((select max(id) from audit_log),0), now() - interval '3 days')
              on conflict (tenant_id, user_id, channel) do nothing""")
     call("POST", "/pocket/link-code", {"channel": "whatsapp"}, ok=False)

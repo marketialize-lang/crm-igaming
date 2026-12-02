@@ -121,6 +121,7 @@ const CATEGORIES: readonly GameCategory[] = ["esporte", "cassino", "crash", "ao_
 function methodsFor(country: string, currency: string): readonly string[] {
   if (currency === "USDT") return ["crypto"];
   if (country === "BR") return ["pix"];
+  if (country === "CO") return ["pse", "nequi", "bank_transfer"];
   if (country === "IN") return ["upi", "card"];
   return ["card", "bank_transfer", "ewallet", "crypto"];
 }
@@ -170,7 +171,7 @@ export function generate(opts: SimOptions): SimResult {
   for (let i = 0; i < opts.players; i++) {
     const profile = rng.weighted(mixEntries);
     const playerId = `${prefix}_u${String(i + 1).padStart(5, "0")}`;
-    const pc: CountryProfile = rng.chance(0.9) ? country : getCountry(rng.pick(["BR", "PH", "IN", "US", "MX", "ID", "VN", "TH", "NG"]));
+    const pc: CountryProfile = rng.chance(0.9) ? country : getCountry(rng.pick(country.iso2 === "CO" ? ["CO", "MX"] : ["BR", "PH", "IN", "US", "MX", "ID", "VN", "TH", "NG"]));
     const name = `${rng.pick(pc.firstNames)} ${rng.pick(pc.lastNames)}`;
     const phone = pc.phone(rng);
     const regAt = start + rng.next() * (end - start);

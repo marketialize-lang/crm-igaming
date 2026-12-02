@@ -6,7 +6,7 @@ import json, random
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 TXT = {"pt-BR": "Oi {nome}, sentimos sua falta! Volte hoje e use seu bônus exclusivo.", "en": "Hi {nome}, we miss you! Come back today for your exclusive bonus.",
-       "zh-CN": "您好 {nome},我们想念您!今天回来即可领取专属奖励。", "es": "Hola {nome}, ¡te extrañamos! Vuelve hoy y usa tu bono exclusivo."}
+       "zh-CN": "您好 {nome},我们想念您!今天回来即可领取专属奖励。", "es": "Hola {nome}, nuestro equipo está disponible si necesita ayuda con su cuenta."}
 ANSWER = {
     "summary": "Resumo de demonstração: o lucro real do mês está positivo, mas 18% do bônus foi desperdiçado em jogadores que comprariam igual. O canal e-wallet pode zerar no sábado à noite.",
     "actions": [

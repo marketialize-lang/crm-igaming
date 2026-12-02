@@ -20,9 +20,9 @@ export interface SimSegment {
 }
 /** 5 segmentos: gabarito conhecido (a coluna `expected` e o que o detector deve achar com amostra suficiente). */
 export const DEMO_SEGMENTS: SimSegment[] = [
-  { key: "quente|alto|BR", temperature: "quente", band: "alto", country: "BR", n: 3000, baseline: 40, effect: 40, cost: 15, sd: 30, expected: "persuadivel" },
-  { key: "quente|medio|BR", temperature: "quente", band: "medio", country: "BR", n: 2000, baseline: 25, effect: 0, cost: 18, sd: 30, expected: "compraria_igual" },
-  { key: "morno|baixo|BR", temperature: "morno", band: "baixo", country: "BR", n: 2500, baseline: 0, effect: 0, cost: 14, sd: 30, expected: "nao_responde" },
+  { key: "quente|alto|CO", temperature: "quente", band: "alto", country: "CO", n: 3000, baseline: 40, effect: 40, cost: 15, sd: 30, expected: "persuadivel" },
+  { key: "quente|medio|CO", temperature: "quente", band: "medio", country: "CO", n: 2000, baseline: 25, effect: 0, cost: 18, sd: 30, expected: "compraria_igual" },
+  { key: "morno|baixo|CO", temperature: "morno", band: "baixo", country: "CO", n: 2500, baseline: 0, effect: 0, cost: 14, sd: 30, expected: "nao_responde" },
   { key: "frio|medio|PH", temperature: "frio", band: "medio", country: "PH", n: 2000, baseline: 10, effect: -25, cost: 10, sd: 30, expected: "reage_mal" },
   { key: "novo|baixo|PH", temperature: "novo", band: "baixo", country: "PH", n: 500, baseline: 5, effect: 20, cost: 8, sd: 30, expected: "sem_dados" },
 ];

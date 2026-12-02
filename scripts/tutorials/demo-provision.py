@@ -57,7 +57,7 @@ me = call("GET", "/auth/me")[1]
 call("PUT", "/onboarding", {"company": {"name": "Grupo Demo", "baseCurrency": "USD"},
                             "steps": {k: "done" for k in ["language", "brand", "apikey", "connection", "license", "whatsapp", "channels", "team"]},
                             "complete": True})
-call("PATCH", "/auth/me", {"locale": "pt-BR"}, ok=False)
+call("PATCH", "/auth/me", {"locale": "es"}, ok=False)
 
 # licenca de demonstracao (ilimitada, todos os modulos), assinada com a chave local do demo-up.sh
 inst = call("GET", "/license/installation")[1]["installationId"]
@@ -69,12 +69,13 @@ if lic.returncode == 0: call("POST", "/license", {"key": lic.stdout.strip().spli
 else: FAILS.append("licenca: " + lic.stderr[:200])
 
 brands = {b["name"]: b for b in CRED["brands"]}
-BR = brands["Casa Brasil"]["id"]
+BR = brands["Casa Colômbia"]["id"]
 
 # ---------------------------------------------------------------- 2. canais gratis, janelas gratis e robo
 step("canais gratis (e-mail, push, popup, so janelas gratis)")
 for b in CRED["brands"]:
-    call("PUT", f"/brands/{b['id']}/channels/email", {"enabled": True, "mode": "instance", "fromName": b["name"], "fromEmail": "no-reply@casabrasil.demo"})
+    sender = "casacolombia" if b["name"] == "Casa Colômbia" else b["name"].lower().replace(" ", "-")
+    call("PUT", f"/brands/{b['id']}/channels/email", {"enabled": True, "mode": "instance", "fromName": b["name"], "fromEmail": f"no-reply@{sender}.demo"})
     call("PUT", f"/brands/{b['id']}/channels/push", {"enabled": True, "ttlSeconds": 86400})
     call("PUT", f"/brands/{b['id']}/channels/popup", {"enabled": True, "ttlHours": 72})
 # numeros simulados: limite alto e respostas frequentes (as conversas aparecem rapido)
@@ -83,15 +84,15 @@ for a in call("GET", f"/brands/{BR}/wa/accounts")[1]:
 
 # ---------------------------------------------------------------- 3. BM simulada, modelos e precos
 step("BM simulada (modelos, precos, estimativa de custo)")
-bm = call("POST", f"/brands/{BR}/wa/bms", {"name": "BM Casa Brasil", "wabaId": "104857392011234", "simulated": True})[1]
+bm = call("POST", f"/brands/{BR}/wa/bms", {"name": "BM Casa Colômbia", "wabaId": "104857392011234", "simulated": True})[1]
 bmid = bm["id"]; time.sleep(3)
-MT = [("boas_vindas_novo", "pt_BR", "MARKETING", "Oi {nome}! Seja bem-vindo à Casa Brasil. Faça seu primeiro depósito e ganhe bônus de boas-vindas."),
-      ("sentimos_sua_falta", "pt_BR", "MARKETING", "Oi {nome}, sentimos sua falta! Volte hoje e use seu bônus exclusivo, só por tempo limitado."),
-      ("promo_fim_de_semana", "pt_BR", "MARKETING", "Oi {nome}, promoção de fim de semana na Casa Brasil: depósito em dobro até domingo!"),
-      ("deposito_confirmado", "pt_BR", "UTILITY", "Oi {nome}, seu depósito foi confirmado e já está na sua conta. Boa sorte!"),
-      ("welcome_back", "en", "MARKETING", "Hi {nome}, we miss you! Come back today for an exclusive bonus, valid for a limited time."),
-      ("huanying_huiyuan", "zh_CN", "MARKETING", "您好 {nome}，欢迎回到我们这里！今日充值即享专属奖励，限时开放。"),
-      ("bonus_expirando", "pt_BR", "MARKETING", "Oi {nome}, seu bônus expira em breve. Aproveite antes que acabe!")]
+MT = [("bienvenida_nuevo", "es", "MARKETING", "Hola {nome}, le damos la bienvenida a Casa Colômbia. Si necesita ayuda con su cuenta, responda este mensaje."),
+      ("estamos_aqui", "es", "MARKETING", "Hola {nome}, estamos disponibles para resolver sus dudas. Responda este mensaje si necesita ayuda."),
+      ("fin_de_semana", "es", "MARKETING", "Hola {nome}, consulte en su cuenta las condiciones vigentes para este fin de semana."),
+      ("deposito_confirmado", "es", "UTILITY", "Hola {nome}, su depósito fue confirmado y aparece en su cuenta."),
+      ("welcome_back", "en", "MARKETING", "Hi {nome}, we are available if you need help with your account."),
+      ("huanying_huiyuan", "zh_CN", "MARKETING", "您好 {nome}，如需账户帮助，请回复此消息。"),
+      ("ayuda_disponible", "es", "MARKETING", "Hola {nome}, nuestro equipo está disponible para ayudarle con su cuenta.")]
 tpl = {}
 for n, lang, cat, body in MT:
     st, r = call("POST", f"/wa/bms/{bmid}/templates", {"name": n, "language": lang, "category": cat, "body": body, "examples": {"nome": "Maria"}})
@@ -108,13 +109,13 @@ bm_accounts = [a["id"] for a in call("GET", f"/brands/{BR}/wa/accounts")[1] if a
 step("campanhas e conversas")
 bonuses = call("GET", f"/brands/{BR}/bonuses", ok=False)[1]
 bonus_id = bonuses[0]["id"] if isinstance(bonuses, list) and bonuses else None
-msg = lambda t: {"body": {"pt-BR": t, "en": t, "zh-CN": t}, **({"bonusId": bonus_id} if bonus_id else {})}
+msg = lambda t: {"body": {"es": t, "en": t, "zh-CN": t}, **({"bonusId": bonus_id} if bonus_id else {})}
 camp = {}
 for key, name, filt, text, send in [
-    ("frios", "Resgate de jogadores frios", {"temperature": ["frio"], "minDeposits": 1}, "Oi {nome}, sentimos sua falta! Volte hoje e ganhe seu bônus {bonus}.", True),
-    ("novos", "Boas-vindas: cadastrou e não depositou", {"temperature": ["novo"]}, "Oi {nome}, falta só o primeiro depósito para liberar seu bônus {bonus}.", True),
-    ("vip", "Convite VIP: jogadores quentes", {"temperature": ["quente", "pegando_fogo"]}, "{nome}, você é VIP! Temos uma oferta exclusiva esperando por você.", True),
-    ("rascunho", "Promoção de domingo (rascunho)", {"temperature": ["morno"]}, "{nome}, domingo tem depósito em dobro. Não perca!", False),
+    ("frios", "Resgate de jogadores frios", {"temperature": ["frio"], "minDeposits": 1}, "Hola {nome}, nuestro equipo está disponible si necesita ayuda con su cuenta.", True),
+    ("novos", "Boas-vindas: cadastrou e não depositou", {"temperature": ["novo"]}, "Hola {nome}, si necesita ayuda para completar la configuración de su cuenta, responda este mensaje.", True),
+    ("vip", "Convite VIP: jogadores quentes", {"temperature": ["quente", "pegando_fogo"]}, "Hola {nome}, nuestro equipo está disponible para atender sus consultas.", True),
+    ("rascunho", "Promoção de domingo (rascunho)", {"temperature": ["morno"]}, "Hola {nome}, consulte en su cuenta las condiciones vigentes para este domingo.", False),
 ]:
     st, r = call("POST", f"/brands/{BR}/campaigns", {"name": name, "filters": filt, "message": msg(text), "controlPct": 10})
     if st in (200, 201):
@@ -140,7 +141,7 @@ texts = ["Oi, queria saber como funciona o bônus", "Posso sacar o bônus?", "Me
 for i, c in enumerate(convs[:14]):
     cid = c["id"]
     if agent_ids: call("PATCH", f"/wa/conversations/{cid}", {"assigneeId": agent_ids[i % len(agent_ids)]}, ok=False)
-    if i < 8: call("POST", f"/wa/conversations/{cid}/reply", {"text": "Olá! Aqui é da equipe Casa Brasil. Posso te ajudar com isso agora mesmo."}, ok=False)
+    if i < 8: call("POST", f"/wa/conversations/{cid}/reply", {"text": "Hola. Le atiende el equipo de Casa Colômbia. ¿En qué podemos ayudarle?"}, ok=False)
 print("  conversas:", len(convs))
 call("PUT", f"/brands/{BR}/wa/free-only", {"enabled": True, "allowance": 1000, "ttlDays": 7})
 call("PUT", f"/brands/{BR}/wa/bot", {"enabled": True})
@@ -168,7 +169,7 @@ for i, s in enumerate(sts):
     if i % 3 == 0: continue
     call("POST", f"/commission/statements/{s['id']}/approve", {}, ok=False)
     if i % 3 == 2:
-        call("POST", f"/commission/statements/{s['id']}/pay", {"method": "PIX", "reference": f"PIX-DEMO-{i:03d}"}, ok=False)
+        call("POST", f"/commission/statements/{s['id']}/pay", {"method": "PSE", "reference": f"PSE-DEMO-{i:03d}"}, ok=False)
 
 # ---------------------------------------------------------------- 7. relatorio diario
 step("relatorio diario")
@@ -177,7 +178,7 @@ call("POST", "/reports/subscriptions", {"brandId": BR, "channel": "email", "targ
 
 # ---------------------------------------------------------------- saida
 out = {"web": "http://localhost:3000", "api": "http://localhost:4000/api/v1", "tenantId": CRED["tenantId"], "users": users,
-       "brands": [{"id": b["id"], "name": b["name"], "currency": b["currency"]} for b in CRED["brands"]], "defaultBrand": "Casa Brasil"}
+       "brands": [{"id": b["id"], "name": b["name"], "currency": b["currency"]} for b in CRED["brands"]], "defaultBrand": "Casa Colômbia"}
 json.dump(out, open(os.path.join(ROOT, "scripts/tutorials/demo-credentials.json"), "w"), indent=2, ensure_ascii=False)
 os.chmod(os.path.join(ROOT, "scripts/tutorials/demo-credentials.json"), 0o600)
 print("\navisos:", len(FAILS))

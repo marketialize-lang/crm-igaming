@@ -34,7 +34,7 @@ def act(page, a):
         if page.locator("main .card .overflow-y-auto > button").count(): page.locator("main .card .overflow-y-auto > button").first.click()
     elif a == "ficha":
         loc = page.locator("main table tbody tr")
-        if not loc.count(): loc = page.locator("main button:has-text('+55')")
+        if not loc.count(): loc = page.locator("main button:has-text('+57')")
         loc.first.click()
     elif a.startswith("money:"):
         i = MONEY_TABS.index(a.split(":")[1])
@@ -59,9 +59,9 @@ def run(p, locale, pages, suffix):
         if page.locator("#email").count():
             page.fill("#email", OWNER["email"]); page.fill("#password", new); page.click("button[type=submit]"); page.wait_for_timeout(2500)
         report.append({"nota": "troca de senha exigida e feita"})
-    # selecionar Casa Brasil
+    # selecionar Casa Colômbia
     page.locator("button:has(svg.lucide-building-2)").first.click()
-    page.locator("div.absolute.z-50 button:has-text('Casa Brasil')").first.click(); page.wait_for_timeout(1500)
+    page.locator("div.absolute.z-50 button:has-text('Casa Colômbia')").first.click(); page.wait_for_timeout(1500)
     for name, path, a in pages:
         cur["errs"].clear(); cur["http"].clear()
         try:

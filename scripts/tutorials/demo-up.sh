@@ -51,18 +51,18 @@ say "simulador: historico de 45 dias nas 3 casas"
 python3 -I - <<'PY'
 import json, subprocess, os
 c = json.load(open("apps/api/.demo-credentials.json"))
-plan = {"Casa Brasil": (400, "BR", "BRL", 11), "Lucky Manila": (200, "PH", "PHP", 22), "Golden Vegas": (150, "US", "USD", 33)}
+plan = {"Casa Colômbia": (400, "CO", "COP", 11), "Lucky Manila": (200, "PH", "PHP", 22), "Golden Vegas": (150, "US", "USD", 33)}
 ps = []
 for b in c["brands"]:
     n, co, cu, s = plan[b["name"]]
     ps.append(subprocess.Popen(["node", "apps/simulator/dist/cli.js", "--api", "http://localhost:4000", "--brand-key=" + b["publicKey"], "--secret=" + b["secret"],
-        "--players", str(n), "--seed-days", "45", "--country", co, "--currency", cu, "--seed", str(s)] + (["--radar"] if co == "BR" else []), stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL))
+        "--players", str(n), "--seed-days", "45", "--country", co, "--currency", cu, "--seed", str(s)] + (["--radar"] if co == "CO" else []), stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL))
 for p in ps:
     assert p.wait() == 0, "simulador falhou"
-# fluxo ao vivo curto na Casa Brasil (cadastros e depositos de hoje), ritmo comprimido
-b = next(x for x in c["brands"] if x["name"] == "Casa Brasil")
+# fluxo ao vivo curto na Casa Colômbia (cadastros e depositos de hoje), ritmo comprimido
+b = next(x for x in c["brands"] if x["name"] == "Casa Colômbia")
 subprocess.run(["node", "apps/simulator/dist/cli.js", "--api", "http://localhost:4000", "--brand-key=" + b["publicKey"], "--secret=" + b["secret"],
-    "--players", "60", "--live", "--speed", "10", "--live-days", "1", "--duration", "40", "--country", "BR", "--currency", "BRL", "--seed", "77", "--prefix", "live"],
+    "--players", "60", "--live", "--speed", "10", "--live-days", "1", "--duration", "40", "--country", "CO", "--currency", "COP", "--seed", "77", "--prefix", "live"],
     stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 PY
 

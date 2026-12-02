@@ -21,7 +21,7 @@ const SEG = DEMO_SEGMENTS;
 const byKey = (k: string) => SEG.filter((s) => s.key === k);
 const scenarios: { name: string; segments: SimSegment[]; seed: number }[] = [
   { name: "DEMO - bonus de reativacao (simulado)", segments: SEG, seed: 42 },
-  { name: "DEMO - boas-vindas VIP (lucro provado)", segments: byKey("quente|alto|BR").map((s) => ({ ...s, n: 3000 })), seed: 43 },
+  { name: "DEMO - boas-vindas VIP (lucro provado)", segments: byKey("quente|alto|CO").map((s) => ({ ...s, n: 3000 })), seed: 43 },
   { name: "DEMO - cashback para frios (prejuizo provado)", segments: byKey("frio|medio|PH").map((s) => ({ ...s, n: 3000, cost: 20 })), seed: 44 },
 ];
 await db.transaction(async (tx) => {

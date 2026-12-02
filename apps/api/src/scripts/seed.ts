@@ -19,7 +19,7 @@ export interface SeedOutput {
 }
 
 const DEMO_BRANDS = [
-  { name: "Casa Brasil", currency: "BRL", timezone: "America/Sao_Paulo", country: "BR", locale: "pt-BR" as const },
+  { name: "Casa Colômbia", currency: "COP", timezone: "America/Bogota", country: "CO", locale: "es" as const },
   { name: "Lucky Manila", currency: "PHP", timezone: "Asia/Manila", country: "PH", locale: "en" as const },
   { name: "Golden Vegas", currency: "USD", timezone: "America/New_York", country: "US", locale: "en" as const },
 ];
@@ -61,7 +61,7 @@ export async function seed(
     for (const u of users) {
       await client.query(`delete from users where lower(email) = lower($1)`, [u.email]);
       const r = await client.query(
-        `insert into users (tenant_id, name, email, password_hash, role, brand_ids, locale) values ($1,$2,$3,$4,$5,null,'pt-BR') returning id`,
+        `insert into users (tenant_id, name, email, password_hash, role, brand_ids, locale) values ($1,$2,$3,$4,$5,null,'es') returning id`,
         [tenantId, u.name, u.email, await hashPassword(u.password), u.role],
       );
       userIds.push(r.rows[0].id);
