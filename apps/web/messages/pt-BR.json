@@ -454,7 +454,7 @@
     "benefits": {
       "b1": "Kanban por temperatura que se move sozinho, com o dinheiro de cada coluna",
       "b2": "Conecte sua casa pela API em poucos minutos — ou comece com dados de exemplo",
-      "b3": "Painel em português, English e 中文 para toda a equipe",
+      "b3": "Painel em português, English, 中文 e espanhol para toda a equipe",
       "b4": "Depois do teste, a licença é vitalícia: o sistema e os dados são seus"
     },
     "formTitle": "Criar conta grátis — 2 dias",
@@ -540,7 +540,7 @@
     "points": {
       "p1": "Código-fonte e instalação em 1 comando",
       "p2": "Seus dados nunca saem do seu servidor",
-      "p3": "Suporte em português, English e 中文"
+      "p3": "Suporte em português, English, 中文 e espanhol"
     },
     "buy": "Comprar licença",
     "talkToSales": "Falar com vendas",

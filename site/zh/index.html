@@ -1173,7 +1173,7 @@ document.addEventListener('visibilitychange', function () { if (document.hidden)
   <header class="upw-bento__head">
     <p class="upw-bento__eyebrow">02 / 整个运营</p>
     <h2 class="upw-bento__t" data-anot-box>一个屏幕,整个平台 <span data-anot="marca-texto">实时</span>.</h2>
-    <p class="upw-bento__lead">每样东西都放在不同地方,月底就成了拼表格的拼图。在这里,充值、群发、营销流程、团队、财务、提款和各国数据都在同一个面板,自动更新,电脑和手机都能看。</p>
+    <p class="upw-bento__lead">每样东西都放在不同地方,月底就成了拼表格的拼图。在这里,充值、群发、营销流程、团队、财务、提现和各国数据都在同一个面板,自动更新,电脑和手机都能看。</p>
   </header>
   <div class="upw-bento__grid">
     <article class="upw-bento__c is-a" data-start="128430">
@@ -1299,10 +1299,10 @@ document.addEventListener('visibilitychange', function () { if (document.hidden)
     </div>
     <div>
       <div class="cf-rows">
-        <div class="cf-row" data-v="1000000"><b>本月 GGR</b><span>每个老板第一眼看的数字</span><i>US$ 1.000.000</i><div class="cf-bar"><s></s></div></div>
+        <div class="cf-row" data-v="1000000"><b>本月 GGR</b><span>运营负责人最先关注的数字</span><i>US$ 1.000.000</i><div class="cf-bar"><s></s></div></div>
         <div class="cf-row cost" data-v="-140000"><b>游戏厂商分成</b><span>每家游戏厂商都要从它的游戏 GGR 里抽一份</span><i>− US$ 140.000</i><div class="cf-bar"><s></s></div></div>
         <div class="cf-row cost" data-v="-120000"><b>当地税费</b><span>每张牌照税率不同,还有生效日期</span><i>− US$ 120.000</i><div class="cf-bar"><s></s></div></div>
-        <div class="cf-row cost" data-v="-45000"><b>支付通道费</b><span>本地钱包、银行卡和加密货币,充值和提款都要扣</span><i>− US$ 45.000</i><div class="cf-bar"><s></s></div></div>
+        <div class="cf-row cost" data-v="-45000"><b>支付通道费</b><span>本地钱包、银行卡和加密货币,充值和提现都要扣</span><i>− US$ 45.000</i><div class="cf-bar"><s></s></div></div>
         <div class="cf-row cost" data-v="-100000"><b>彩金</b><span>其中一部分发给了本来就会充值的会员</span><i>− US$ 100.000</i><div class="cf-bar"><s></s></div></div>
         <div class="cf-row cost" data-v="-150000"><b>代理与主播</b><span>CPA 和 RevShare,连一去不回的首充也要付</span><i>− US$ 150.000</i><div class="cf-bar"><s></s></div></div>
         <div class="cf-row total" data-v="445000" data-total="1"><b>真实利润</b><span>扣除人员、投放和服务器之前剩下的钱</span><i>US$ 445.000</i><div class="cf-bar"><s></s></div></div>
@@ -1489,8 +1489,8 @@ document.addEventListener('visibilitychange', function () { if (document.hidden)
 (function(){
   var flow=document.querySelector('.ds-flow'); if(!flow) return;
   var fill=flow.querySelector('.ds-fill'), stack=document.querySelector('.ds-stack'), clock=document.querySelector('.ds-clock'), date=document.querySelector('.ds-date'), lang=document.querySelector('.ds-lang');
-  var STEPS=[['⏱','触发','3 天未充值','自动'],['W','通过你的 BM 发 WhatsApp','带上会员的名字和彩金','付费渠道'],['⌛','等待 2 小时','',''],['?','还没充值?','每次发送前都会检查','条件'],['S','通过你的服务商发短信','带链接的简短提醒','付费渠道'],['✓','已充值','该会员流程已结束',''],['@','明天 10 点发邮件','不用再发了','cancelado']];
-  var SC=[{who:'Marina',d:'Quarta, 25 de novembro',l:'葡萄牙语',dep:'US$ 120',wa:'Oi Marina, separei 50 rodadas grátis para você hoje. Toque para pegar.',sms:'Marina, suas 50 rodadas vencem às 23h. Toque no link para usar.'},
+  var STEPS=[['⏱','触发','3 天未充值','自动'],['W','通过你的 BM 发 WhatsApp','带上会员的名字和彩金','付费渠道'],['⌛','等待 2 小时','',''],['?','还没充值?','每次发送前都会检查','条件'],['S','通过你的服务商发短信','带链接的简短提醒','付费渠道'],['✓','已充值','该会员流程已结束',''],['@','明天 10 点发邮件','不用再发了','已取消']];
+  var SC=[{who:'Marina',d:'11月25日 星期三',l:'中文',dep:'US$ 120',wa:'Marina，今天为你准备了50次免费旋转，点击领取。',sms:'Marina，你的50次免费旋转将在23点到期。点击链接使用。'},
           {who:'Diego',d:'Miércoles, 25 de noviembre',l:'西班牙语',dep:'MX$ 300',wa:'Hola Diego, te guardé 50 giros gratis para hoy. Toca para activarlos.',sms:'Diego, tus giros vencen a las 23h. Toca el enlace para usarlos.'},
           {who:'Joy',d:'Wednesday, November 25',l:'英语',dep:'₱ 500',wa:'Hi Joy, we saved 50 free spins for you today. Tap to claim them.',sms:'Joy, your free spins expire at 11pm. Tap the link to use them.'}];
   var li=STEPS.map(function(s){var el=document.createElement('li');el.className='ds-step';
@@ -1500,14 +1500,14 @@ document.addEventListener('visibilitychange', function () { if (document.hidden)
   var si=0,timers=[];
   function at(ms,f){timers.push(setTimeout(f,ms));}
   function run(){
-    var s=SC[si++%SC.length]; stack.innerHTML=''; clock.textContent='14:02'; date.textContent=s.d; lang.textContent='会员语言:'+s.l;
+    var s=SC[si++%SC.length]; stack.innerHTML=''; clock.textContent='14:02'; date.textContent=s.d; lang.textContent='会员语言：'+s.l;
     li.forEach(function(e){e.className='ds-step';}); li[5].querySelector('b').textContent='已充值 '+s.dep; fill.style.height='0';
     var T=1300;
     [0,1,2,3,4,5].forEach(function(k,i){at(i*T,function(){ if(k) li[k-1].classList.replace('on','done'); li[k].classList.add('on'); upto(k);
       if(k===1) notif('W','#25d366','WhatsApp',s.wa,'刚刚');
       if(k===2) at(500,function(){clock.textContent='16:02';});
-      if(k===4) notif('S','#34c759','Mensagens',s.sms,'刚刚');
-      if(k===5){ li[5].classList.add('win'); notif('✓','#ff6a00','你的平台','充值 '+s.dep+' 已到账。','刚刚'); at(700,function(){li[6].classList.add('cut');}); }
+      if(k===4) notif('S','#34c759','消息',s.sms,'刚刚');
+      if(k===5){ li[5].classList.add('win'); notif('✓','#ff6a00','您的平台','充值金额：'+s.dep+' 已到账。','刚刚'); at(700,function(){li[6].classList.add('cut');}); }
     });});
     at(6*T+3200,run);
   }
@@ -2251,11 +2251,11 @@ document.addEventListener('visibilitychange', function () { if (document.hidden)
       <ol class="ag-grid">
         <li class="sim-stat ag-card"><small>01</small><b>客服</b><span>用平台审核过的内容回答会员问题，超出规则的转给人工处理。</span></li>
         <li class="sim-stat ag-card"><small>02</small><b>客服副驾</b><span>总结对话、识别主题并建议回复，客服一键批准。</span></li>
-        <li class="sim-stat ag-card"><small>03</small><b>老板的数据分析</b><span>解释某个数字为什么涨或跌，注明时间段和来源，并建议下一步。</span></li>
+        <li class="sim-stat ag-card"><small>03</small><b>平台运营分析</b><span>解释某个数字为什么涨或跌，注明时间段和来源，并建议下一步。</span></li>
         <li class="sim-stat ag-card"><small>04</small><b>营销文案</b><span>为 WhatsApp、邮件、推送和弹窗撰写、翻译和改写消息，始终需要批准。</span></li>
         <li class="sim-stat ag-card"><small>05</small><b>活动图片</b><span>用你平台的颜色和标志制作彩金和活动图片，各种尺寸都有。</span></li>
         <li class="sim-stat ag-card"><small>06</small><b>运营监控</b><span>盯着队列、充值、提现和延迟事件，在出问题之前发出提醒或创建任务。</span></li>
-        <li class="sim-stat ag-card"><small>07</small><b>主播代理</b><span>汇总每个合作方的表现和佣金，在结算前指出差异。</span></li>
+        <li class="sim-stat ag-card"><small>07</small><b>主播</b><span>汇总每个合作方的表现和佣金，在结算前指出差异。</span></li>
         <li class="sim-stat ag-card"><small>08</small><b>配置向导</b><span>引导安装、对接平台和渠道，并根据文档解释错误。</span></li>
         <li class="sim-stat ag-card"><small>09</small><b>游戏化</b><span>在预算内建议挑战、任务和锦标赛,绝不面向自我排除或有风险的会员,所有方案都需审批。</span></li>
         <li class="sim-stat ag-card"><small>10</small><b>总管</b><span>统筹所有助手：上限、统一审批队列、历史记录和每个助手的成本。</span></li>
@@ -2574,7 +2574,7 @@ document.addEventListener('visibilitychange', function () { if (document.hidden)
 <section class="cb" id="chefe" aria-labelledby="cb-t">
  <div class="cb-in">
   <div>
-    <p class="cb-idx">13 / AI 和口袋老板</p>
+    <p class="cb-idx">13 / AI 与运营负责人助手</p>
     <h2 id="cb-t" data-anot-box>整个平台 <span data-anot="marca-texto">装进你的手机</span>. <em>中文、英文都可以。</em></h2>
     <p class="cb-lead">每天在你选的时间,日报发到你的 Telegram 或你 BM 的 WhatsApp:充值、真实利润、提醒,以及资金队列里最好的 3 个动作。回复一个代码就能批准。想听的话,它会用中文、英文或葡萄牙语发语音。</p>
     <div class="cb-pts">
@@ -2644,7 +2644,7 @@ document.addEventListener('visibilitychange', function () { if (document.hidden)
 <b>$</b> ./infra/install.sh --tunnel YOUR_TOKEN --host crm.yourhouse.com ✓ 面板已上线,HTTPS</pre><span class="t">第 1 天 · 30 分钟</span></article>
     <article class="cc-step"><span class="n">03</span><h3>接入平台事件</h3><p>平台把注册、充值、提现和下注发给 CAIYUAN。事件协议和网站 SDK 都已备好,附带示例,交给平台技术即可。</p><ul><li>注册</li><li>充值</li><li>提现</li><li>下注</li><li>通道余额</li></ul><span class="t">第 1 到 3 天</span></article>
     <article class="cc-step"><span class="n">04</span><h3>30 天诊断</h3><p>根据平台历史数据,CAIYUAN 指出钱从哪里漏掉:浪费的彩金、有流水没利润的游戏、亏钱的流量来源。</p><ul><li>报告支持 PT、EN、中文</li><li>不含个人数据</li></ul><span class="t">第一周</span></article>
-    <article class="cc-step"><span class="n">05</span><h3>启动引擎</h3><p>Réguas com grupo de controle, fila de dinheiro e chefe no bolso. Cada função tem vídeo tutorial nos 4 idiomas, e o suporte pelo WhatsApp e pelo Telegram é vitalício.</p><ul><li>64 个教程</li><li>PT · EN · 中文 · ES</li><li>终身支持</li></ul><span class="t">之后一直</span></article>
+    <article class="cc-step"><span class="n">05</span><h3>启动引擎</h3><p>带对照组的自动化流程、资金待办队列和移动端运营助手。所有功能均提供 4 种语言的教程视频，并享有 WhatsApp 和 Telegram 终身支持。</p><ul><li>64 个教程</li><li>PT · EN · 中文 · ES</li><li>终身支持</li></ul><span class="t">之后一直</span></article>
   </div>
  </div>
 </section>
@@ -2819,13 +2819,13 @@ document.addEventListener('visibilitychange', function () { if (document.hidden)
    <div class="fq-it"><button class="fq-q" type="button" aria-expanded="false">为什么买断,而不是订阅博彩 CRM?<i aria-hidden="true"></i></button><div class="fq-a"><div><p>因为订阅永远不会结束,还会跟着你的会员规模上涨。Optimove 公开的起步价是每月 4,000 美元,一年 48,000 美元,数据存在供应商的云上。CAIYUAN 授权只要 2,997 美元,只付一次,平台数量随你开,数据留在你的服务器上。它一个月的订阅费就比整套授权还贵。</p></div></div></div>
    <div class="fq-it"><button class="fq-q" type="button" aria-expanded="false">支持怎么提供?<i aria-hidden="true"></i></button><div class="fq-a"><div><p>购买前,你可以用你本币和你所在国家的示例数据试用 2 天。购买后,支持终身有效:我回答使用问题、修复系统错误,并在 WhatsApp 和 Telegram 上通过消息协助你们的技术人员。今后的更新免费送达。定制开发和代运营平台不在支持范围内。</p></div></div></div>
    <div class="fq-it"><button class="fq-q" type="button" aria-expanded="false">需要程序员吗?<i aria-hidden="true"></i></button><div class="fq-a"><div><p>日常使用不需要:一切都在面板上完成,每个功能都有 4 种语言的视频。安装时,你们的技术人员照着对应系统的视频操作,大约 30 分钟。接入平台时,他按现成的协议和示例发送平台事件即可。卡在哪里,我通过消息帮忙。</p></div></div></div>
-   <div class="fq-it"><button class="fq-q" type="button" aria-expanded="false">支持我的平台吗?<i aria-hidden="true"></i></button><div class="fq-a"><div><p>只要平台能在注册、充值、提款或下注时通知 CAIYUAN,就能用。自有平台、白标和包网都可以。购买前,你的平台技术会拿到事件协议,确认能发送数据。如果是包网,我把协议发给包网方确认。</p></div></div></div>
+   <div class="fq-it"><button class="fq-q" type="button" aria-expanded="false">支持我的平台吗?<i aria-hidden="true"></i></button><div class="fq-a"><div><p>只要平台能在注册、充值、提现或下注时通知 CAIYUAN,就能用。自有平台、白标和包网都可以。购买前,你的平台技术会拿到事件协议,确认能发送数据。如果是包网,我把协议发给包网方确认。</p></div></div></div>
    <div class="fq-it"><button class="fq-q" type="button" aria-expanded="false">我的数据会经过你们吗?<i aria-hidden="true"></i></button><div class="fq-a"><div><p>在你的安装里不会:系统跑在你的服务器上,你给我看什么我才看到什么。2 天试用跑在我的服务器上,只用示例数据。发给 AI 的文字会经过 AI 服务商,会员换成代号,电话、邮箱、证件号和地址都已去掉。</p></div></div></div>
    <div class="fq-it"><button class="fq-q" type="button" aria-expanded="false">有月费吗?<i aria-hidden="true"></i></button><div class="fq-a"><div><p>没有,授权是永久的。剩下的成本都是你自己的:服务器、Meta 的 WhatsApp 消息费、你选的短信服务商,以及赠送额度用完后的 AI 令牌。每一项你都看得见、管得住。</p></div></div></div>
    <div class="fq-it"><button class="fq-q" type="button" aria-expanded="false">AI 要花多少钱?<i aria-hidden="true"></i></button><div class="fq-a"><div><p>购买时赠送 1 亿令牌,这是智能体的燃料。面板显示每个智能体花了多少,快用完前会提醒。之后你可以找我充值,或使用你自己的兼容密钥。没有令牌,整个 CRM 照常运行,只有智能体会停。</p></div></div></div>
    <div class="fq-it"><button class="fq-q" type="button" aria-expanded="false">以前在巴西运营的能用吗?<i aria-hidden="true"></i></button><div class="fq-a"><div><p>自第 1.394/2026 号临时措施起,向巴西境内的人提供博彩是被禁止的,境外公司也一样。CAIYUAN 不出售用于该市场。如果你是巴西人、在你的牌照允许的国家运营,CAIYUAN 会按每个平台的币种、时区和语言运行。</p></div></div></div>
    <div class="fq-it"><button class="fq-q" type="button" aria-expanded="false">如果 Meta 封了我的 WhatsApp 怎么办?<i aria-hidden="true"></i></button><div class="fq-a"><div><p>Meta 只在少数国家、并且事先批准的情况下,才允许真钱游戏使用 WhatsApp。CAIYUAN 用的是官方 API,不会绕过这条规定。不允许用 WhatsApp 的地方,流程会改走短信、邮件、推送和弹窗,聊天和历史记录都还在你的数据库里。</p></div></div></div>
-   <div class="fq-it"><button class="fq-q" type="button" aria-expanded="false">如果我联系不上你的支持怎么办?<i aria-hidden="true"></i></button><div class="fq-a"><div><p>O sistema roda no seu servidor e não depende de mim para funcionar. Você fica com o código-fonte completo, a documentação, os 64 tutoriais em 4 idiomas e o script de atualização, e qualquer programador que você contratar consegue manter.</p></div></div></div>
+   <div class="fq-it"><button class="fq-q" type="button" aria-expanded="false">如果我联系不上你的支持怎么办?<i aria-hidden="true"></i></button><div class="fq-a"><div><p>系统运行在您的服务器上，不依赖我。您会获得完整源代码、文档、4 种语言的 64 个教程和更新脚本，聘请的任何开发人员都能维护系统。</p></div></div></div>
    <div class="fq-it"><button class="fq-q" type="button" aria-expanded="false">需要什么样的服务器?<i aria-hidden="true"></i></button><div class="fq-a"><div><p>一台 Linux 服务器,2 vCPU、4 GB 内存、40 GB 硬盘(Ubuntu 22.04 或 24.04)。平台多、流量大时用 4 vCPU 和 8 GB。基于 Docker,使用 PostgreSQL 和 Redis。</p></div></div></div>
    <div class="fq-it"><button class="fq-q" type="button" aria-expanded="false">有游戏化吗?<i aria-hidden="true"></i></button><div class="fq-a"><div><p>有。挑战、连续登录、积分等级、平台币和商城、实时排行榜锦标赛、转盘和网站小组件。自我排除或有风险的会员永远不会参与,任何机制都不奖励亏损,每个玩法都有预算和对照组,结果按真实利润衡量。</p></div></div></div>
    <div class="fq-it"><button class="fq-q" type="button" aria-expanded="false">能看到从 GGR 到净利润吗?<i aria-hidden="true"></i></button><div class="fq-a"><div><p>能。瀑布图显示 GGR、红利、NGR、税、支付手续费、游戏版权费、代理佣金、拒付、每个渠道、AI 和员工的成本,一直到净利润,可按平台、国家、渠道、供应商和代理查看。每一条都能打开原始流水,智能体会通过 Telegram、WhatsApp 和邮件发送日报、周报和月报。</p></div></div></div>
