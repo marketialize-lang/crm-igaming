@@ -252,3 +252,6 @@ RAW['es'] += [
  ("wa:'Oi Marina, separei 50 rodadas grátis para você hoje. Toque para pegar.'", "wa:'Hola Marina, reservamos 50 giros gratis para hoy. Toca para activarlos.'"),
  ("sms:'Marina, suas 50 rodadas vencem às 23h. Toque no link para usar.'", "sms:'Marina, tus 50 giros gratis vencen a las 23 h. Toca el enlace para usarlos.'"),
 ]
+
+# Qualquer país (01/12 23h)
+EXTRA.update({'Funciona em qualquer país?': ('Does it work in any country?', '任何国家都能用吗?', '¿Funciona en cualquier país?'), 'Funciona. Cada casa tem a sua moeda, o seu fuso, o seu idioma e os seus métodos de pagamento, em qualquer país, incluindo real e Pix. A licença de jogo e as leis do país onde a casa opera ficam sob responsabilidade do operador.': ('Yes. Each house has its own currency, time zone, language and payment methods, in any country, including Brazilian real and Pix. The gaming license and the laws of the country where the house operates are the responsibility of the operator.', '能。每个平台都有自己的币种、时区、语言和支付方式,适用于任何国家,包括巴西雷亚尔和 Pix。博彩牌照以及平台所在国家的法律由运营方负责。', 'Sí. Cada casa tiene su moneda, su huso horario, su idioma y sus métodos de pago, en cualquier país, incluido el real brasileño y Pix. La licencia de juego y las leyes del país donde opera la casa son responsabilidad del operador.')})
