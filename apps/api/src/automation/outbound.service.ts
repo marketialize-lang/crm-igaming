@@ -258,7 +258,7 @@ export class OutboundService {
     if (outbound && auto.paused) return { reason: "casa_pausada", deferUntil: null };
     const responsibleBlock = playerResponsibleBlock(p, now);
     if (responsibleBlock === "self_excluded") return { reason: "autoexcluido", deferUntil: null };
-    if (outbound && responsibleBlock) return { reason: "trava_de_risco", deferUntil: null };
+    if (outbound && responsibleBlock && !input.informational) return { reason: "trava_de_risco", deferUntil: null };
     if (isMinor(p, now)) return { reason: "menor_de_idade", deferUntil: null };
     if (riskLocked(p, now) && (category === "service" || !input.informational)) return { reason: "trava_de_risco", deferUntil: null };
     if (category === "marketing" && input.sourceType === "manual" && input.sourceId && Number(p.rg_level) >= 2
@@ -354,7 +354,7 @@ export class OutboundService {
     if (category !== "service" && automationOf(settings).paused) return "casa_pausada";
     const responsibleBlock = playerResponsibleBlock(p, now);
     if (responsibleBlock === "self_excluded") return "autoexcluido";
-    if (category !== "service" && responsibleBlock) return "trava_de_risco";
+    if (category !== "service" && responsibleBlock && !m.informational) return "trava_de_risco";
     if (isMinor(p, now)) return "menor_de_idade";
     if (riskLocked(p, now) && (category === "service" || m.is_offer)) return "trava_de_risco";
     if (category === "marketing" && m.source_type === "manual" && m.source_id && Number(p.rg_level) >= 2

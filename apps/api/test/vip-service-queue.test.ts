@@ -77,7 +77,7 @@ test("oferta da fila VIP exige aprovação auditada e revalida jogo responsável
   assert.equal((await blockedOffer()).status,409,"pausa responsável bloqueia a proposta");
   await ownerQuery(ctx.a.tenantId,`update players set responsible_pause_active=false,risk_score=80 where id=$1`,[player.id]);
   assert.equal((await blockedOffer()).status,409,"risco atual bloqueia a proposta");
-  await ownerQuery(ctx.a.tenantId,`update players set risk_score=0 where id=$1`,[player.id]);
+  await ownerQuery(ctx.a.tenantId,`update players set risk_score=0,self_excluded_until=null where id=$1`,[player.id]);
   const proposal = await api(ctx.url, cookie, `/money/vip-service-queue/${item.body.id}/offer`, {
     method: "POST", body: JSON.stringify({ channel: "whatsapp", text: "Olá, temos uma atualização da sua conta.", title: "Oferta VIP" }),
   });
@@ -105,7 +105,7 @@ test("oferta da fila VIP exige aprovação auditada e revalida jogo responsável
   assert.equal(approval.body.result.reason, "jogo_responsavel");
   assert.equal((await ownerQuery(ctx.a.tenantId, `select status, result->>'reason' as reason from ai_actions where id=$1`, [secondProposal.body.id]))[0].reason, "jogo_responsavel");
 
-  await ownerQuery(ctx.a.tenantId, `update players set rg_level=0, rg_hold_until=null, self_excluded_until=now()+interval '1 hour' where id=$1`, [player.id]);
+  await ownerQuery(ctx.a.tenantId, `update players set rg_level=0, rg_hold_until=null,self_excluded_until=null where id=$1`, [player.id]);
   const thirdProposal = await api(ctx.url, cookie, `/money/vip-service-queue/${item.body.id}/offer`, {
     method: "POST", body: JSON.stringify({ channel: "whatsapp", text: "Olá, temos uma atualização da sua conta.", title: "Oferta VIP" }),
   });
@@ -128,7 +128,7 @@ test("oferta da fila VIP exige aprovação auditada e revalida jogo responsável
   const waApproval = await api(ctx.url, cookie, `/ai/actions/${waProposal.body.id}/approve`, { method: "POST", body: "{}" });
   assert.equal(waApproval.status, 200, JSON.stringify(waApproval.body));
   assert.equal(waApproval.body.status, "executada");
-  await ownerQuery(ctx.a.tenantId, `update players set rg_level=2 where id=$1`, [player.id]);
+  await ownerQuery(ctx.a.tenantId, `update players set self_excluded_until=$2 where id=$1`, [player.id, new Date(noon.getTime() + 60 * 60_000)]);
   const { OutboundService } = await import("../src/automation/outbound.service.js");
   const waDispatch = await ctx.app.get(OutboundService).dispatchDue(ctx.a.tenantId, noon);
   assert.equal(waDispatch.suppressed, 1);
