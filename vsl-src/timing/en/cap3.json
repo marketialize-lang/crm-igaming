@@ -1,5 +1,5 @@
 {
- "duration": 134.46,
+ "duration": 134.56,
  "paragraphs": [
   {
    "start": 0.3,
@@ -155,19 +155,19 @@
    "start": 108.48,
    "sentences": [
     {
-     "text": "And you also get eight artificial intelligence agents working for your house.",
+     "text": "And you also get nine artificial intelligence agents working for your house.",
      "start": 108.48,
-     "end": 113.2
+     "end": 113.3
     },
     {
      "text": "One answers support, another helps your agents, another writes and translates campaigns, another creates the bonus images, and another watches deposits, withdrawals and queues.",
-     "start": 113.58,
-     "end": 126.2
+     "start": 113.68,
+     "end": 126.3
     },
     {
      "text": "You create as many agents as you want, each with a spending limit, and nothing reaches a player without your approval.",
-     "start": 126.58,
-     "end": 133.8
+     "start": 126.68,
+     "end": 133.9
     }
    ]
   }
