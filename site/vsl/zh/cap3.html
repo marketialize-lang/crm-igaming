@@ -146,18 +146,19 @@
       <div class="frow" id="f2"><span>现金流</span><b data-m="131500" data-plus></b><i style="--w:78%"></i></div>
       <div class="frow" id="f3"><span>平台利润</span><b data-m="83300" data-plus></b><i style="--w:58%"></i></div>
     </div>
-    <div class="line" id="l9" style="left:21060px;top:80px;width:1880px;font-size:72px">9 个 AI 助手，<span class="hl"><i></i>替你干活</span></div>
-    <div class="agc" id="ag1" style="left:21060px;top:250px"><i>01</i><b>客服</b><small>解答会员疑问</small></div>
-    <div class="agc" id="ag2" style="left:21535px;top:250px"><i>02</i><b>客服副驾</b><small>协助客服人员</small></div>
-    <div class="agc" id="ag3" style="left:22010px;top:250px"><i>03</i><b>数据分析</b><small>解读数据</small></div>
-    <div class="agc" id="ag4" style="left:22485px;top:250px"><i>04</i><b>营销文案</b><small>撰写和翻译</small></div>
-    <div class="agc" id="ag5" style="left:21060px;top:450px"><i>05</i><b>活动图片</b><small>制作彩金图片</small></div>
-    <div class="agc" id="ag6" style="left:21535px;top:450px"><i>06</i><b>运营监控</b><small>盯充值和提现</small></div>
-    <div class="agc" id="ag7" style="left:22010px;top:450px"><i>07</i><b>主播代理</b><small>核对佣金</small></div>
-    <div class="agc" id="ag8" style="left:22485px;top:450px"><i>08</i><b>配置向导</b><small>引导安装配置</small></div>
-    <div class="agp" id="agp1" style="left:21060px;top:680px">想建多少建多少</div>
-    <div class="agp" id="agp2" style="left:21700px;top:680px">每个助手都有花费上限</div>
-    <div class="agp" id="agp3" style="left:22340px;top:680px">只在你批准后执行</div>
+    <div class="line" id="l9" style="left:21130px;top:50px;width:1740px;font-size:68px">9 个 AI 助手，<span class="hl"><i></i>替你干活</span></div>
+    <div class="agc" id="ag1" style="left:21130px;top:170px;width:560px"><i>01</i><b>客服</b><small>解答会员疑问</small></div>
+    <div class="agc" id="ag2" style="left:21720px;top:170px;width:560px"><i>02</i><b>客服副驾</b><small>协助客服人员</small></div>
+    <div class="agc" id="ag3" style="left:22310px;top:170px;width:560px"><i>03</i><b>数据分析</b><small>解读数据</small></div>
+    <div class="agc" id="ag4" style="left:21130px;top:350px;width:560px"><i>04</i><b>营销文案</b><small>撰写和翻译</small></div>
+    <div class="agc" id="ag5" style="left:21720px;top:350px;width:560px"><i>05</i><b>活动图片</b><small>制作彩金图片</small></div>
+    <div class="agc" id="ag6" style="left:22310px;top:350px;width:560px"><i>06</i><b>运营监控</b><small>盯充值和提现</small></div>
+    <div class="agc" id="ag7" style="left:21130px;top:530px;width:560px"><i>07</i><b>主播代理</b><small>核对佣金</small></div>
+    <div class="agc" id="ag8" style="left:21720px;top:530px;width:560px"><i>08</i><b>配置向导</b><small>引导安装配置</small></div>
+    <div class="agc" id="ag9" style="left:22310px;top:530px;width:560px"><i>09</i><b>游戏化</b><small>任务和锦标赛</small></div>
+    <div class="agp" id="agp1" style="left:21130px;top:735px">想建多少建多少</div>
+    <div class="agp" id="agp2" style="left:21720px;top:735px">每个助手都有花费上限</div>
+    <div class="agp" id="agp3" style="left:22310px;top:735px">只在你批准后执行</div>
   </div>
   <div id="chap"><b>03</b>利润证明</div>
   <div id="exmark">示例数据</div>
@@ -243,7 +244,7 @@ breath(S(8,2),P[9].start-.9,1.04);
 /* Z9 · agentes de IA */
 out(['#ponto','#fin'],P[9].start-.4,.3);unsay('#l8',P[9].start-.4);travel(P[9].start,22000,500,1);
 say('#l9',S(9,0)+.1);
-for(let i=0;i<8;i++)fly('#ag'+(i+1),spread(9,1,8,i,.85),{x:0,y:50,rotate:i%2?2:-2,scale:.9},.5);
+for(let i=0;i<9;i++)fly('#ag'+(i+1),spread(9,1,9,i,.85),{x:0,y:50,rotate:i%2?2:-2,scale:.9},.5);
 ['#agp1','#agp2','#agp3'].forEach((p,i)=>pop(p,S(9,2)+.2+i*(E(9,2)-S(9,2))*.28));
 breath(S(9,2),DUR,1.04);
 

@@ -132,18 +132,19 @@
       <div class="frow" id="f2"><span>{{F2}}</span><b data-m="131500" data-plus></b><i style="--w:78%"></i></div>
       <div class="frow" id="f3"><span>{{F3}}</span><b data-m="83300" data-plus></b><i style="--w:58%"></i></div>
     </div>
-    <div class="line" id="l9" style="left:21060px;top:80px;width:1880px;font-size:72px">{{L9}}</div>
-    <div class="agc" id="ag1" style="left:21060px;top:250px"><i>01</i><b>{{A1N}}</b><small>{{A1D}}</small></div>
-    <div class="agc" id="ag2" style="left:21535px;top:250px"><i>02</i><b>{{A2N}}</b><small>{{A2D}}</small></div>
-    <div class="agc" id="ag3" style="left:22010px;top:250px"><i>03</i><b>{{A3N}}</b><small>{{A3D}}</small></div>
-    <div class="agc" id="ag4" style="left:22485px;top:250px"><i>04</i><b>{{A4N}}</b><small>{{A4D}}</small></div>
-    <div class="agc" id="ag5" style="left:21060px;top:450px"><i>05</i><b>{{A5N}}</b><small>{{A5D}}</small></div>
-    <div class="agc" id="ag6" style="left:21535px;top:450px"><i>06</i><b>{{A6N}}</b><small>{{A6D}}</small></div>
-    <div class="agc" id="ag7" style="left:22010px;top:450px"><i>07</i><b>{{A7N}}</b><small>{{A7D}}</small></div>
-    <div class="agc" id="ag8" style="left:22485px;top:450px"><i>08</i><b>{{A8N}}</b><small>{{A8D}}</small></div>
-    <div class="agp" id="agp1" style="left:21060px;top:680px">{{AGP1}}</div>
-    <div class="agp" id="agp2" style="left:21700px;top:680px">{{AGP2}}</div>
-    <div class="agp" id="agp3" style="left:22340px;top:680px">{{AGP3}}</div>
+    <div class="line" id="l9" style="left:21130px;top:50px;width:1740px;font-size:68px">{{L9}}</div>
+    <div class="agc" id="ag1" style="left:21130px;top:170px;width:560px"><i>01</i><b>{{A1N}}</b><small>{{A1D}}</small></div>
+    <div class="agc" id="ag2" style="left:21720px;top:170px;width:560px"><i>02</i><b>{{A2N}}</b><small>{{A2D}}</small></div>
+    <div class="agc" id="ag3" style="left:22310px;top:170px;width:560px"><i>03</i><b>{{A3N}}</b><small>{{A3D}}</small></div>
+    <div class="agc" id="ag4" style="left:21130px;top:350px;width:560px"><i>04</i><b>{{A4N}}</b><small>{{A4D}}</small></div>
+    <div class="agc" id="ag5" style="left:21720px;top:350px;width:560px"><i>05</i><b>{{A5N}}</b><small>{{A5D}}</small></div>
+    <div class="agc" id="ag6" style="left:22310px;top:350px;width:560px"><i>06</i><b>{{A6N}}</b><small>{{A6D}}</small></div>
+    <div class="agc" id="ag7" style="left:21130px;top:530px;width:560px"><i>07</i><b>{{A7N}}</b><small>{{A7D}}</small></div>
+    <div class="agc" id="ag8" style="left:21720px;top:530px;width:560px"><i>08</i><b>{{A8N}}</b><small>{{A8D}}</small></div>
+    <div class="agc" id="ag9" style="left:22310px;top:530px;width:560px"><i>09</i><b>{{A9N}}</b><small>{{A9D}}</small></div>
+    <div class="agp" id="agp1" style="left:21130px;top:735px">{{AGP1}}</div>
+    <div class="agp" id="agp2" style="left:21720px;top:735px">{{AGP2}}</div>
+    <div class="agp" id="agp3" style="left:22310px;top:735px">{{AGP3}}</div>
 <!--SCRIPT-->
 /* Z0 · grupo de controle */
 camAt(960,520,1.05);
@@ -218,6 +219,6 @@ breath(S(8,2),P[9].start-.9,1.04);
 /* Z9 · agentes de IA */
 out(['#ponto','#fin'],P[9].start-.4,.3);unsay('#l8',P[9].start-.4);travel(P[9].start,22000,500,1);
 say('#l9',S(9,0)+.1);
-for(let i=0;i<8;i++)fly('#ag'+(i+1),spread(9,1,8,i,.85),{x:0,y:50,rotate:i%2?2:-2,scale:.9},.5);
+for(let i=0;i<9;i++)fly('#ag'+(i+1),spread(9,1,9,i,.85),{x:0,y:50,rotate:i%2?2:-2,scale:.9},.5);
 ['#agp1','#agp2','#agp3'].forEach((p,i)=>pop(p,S(9,2)+.2+i*(E(9,2)-S(9,2))*.28));
 breath(S(9,2),DUR,1.04);
