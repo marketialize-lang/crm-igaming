@@ -1,4 +1,5 @@
 <!--STYLE-->
+.chip{padding:18px 30px;gap:20px}.chip .n{font-size:36px}.chip .n small{font-size:26px;margin-top:4px}.chip .v{font-size:42px}
 #hc,#hx,#crm{opacity:0}
 .hb{padding:38px 44px;text-align:left}.hb .sm{font-size:24px;margin-top:6px}
 .hbn{font-size:120px;font-weight:800;letter-spacing:-.05em;font-variant-numeric:tabular-nums;line-height:1.05;margin-top:12px}
@@ -23,11 +24,11 @@
     <div class="stamp" id="ex" style="left:3560px;top:122px">{{EXEMPLO}}</div>
     <div class="bar" id="bar" style="left:2420px;top:290px;height:640px"><b id="barFill"></b></div>
     <div class="abs" id="cntBox" style="left:2610px;top:290px"><div class="cap" id="cntCap">{{GGR_MES}}</div><div class="big" id="cnt" style="font-size:100px"></div></div>
-    <div class="chip" id="c1" style="left:3360px;top:250px"><span class="n">{{C1N}}<small>{{C1D}}</small></span><span class="v" id="v1"></span></div>
-    <div class="chip" id="c2" style="left:3360px;top:386px"><span class="n">{{C2N}}<small>{{C2D}}</small></span><span class="v" id="v2"></span></div>
-    <div class="chip" id="c3" style="left:3360px;top:522px"><span class="n">{{C3N}}<small>{{C3D}}</small></span><span class="v" id="v3"></span></div>
-    <div class="chip" id="c4" style="left:3360px;top:658px"><span class="n">{{C4N}}<small>{{C4D}}</small></span><span class="v" id="v4"></span></div>
-    <div class="chip" id="c5" style="left:3360px;top:794px"><span class="n">{{C5N}}<small>{{C5D}}</small></span><span class="v" id="v5"></span></div>
+    <div class="chip" id="c1" style="left:3360px;top:236px"><span class="n">{{C1N}}<small>{{C1D}}</small></span><span class="v" id="v1"></span></div>
+    <div class="chip" id="c2" style="left:3360px;top:380px"><span class="n">{{C2N}}<small>{{C2D}}</small></span><span class="v" id="v2"></span></div>
+    <div class="chip" id="c3" style="left:3360px;top:524px"><span class="n">{{C3N}}<small>{{C3D}}</small></span><span class="v" id="v3"></span></div>
+    <div class="chip" id="c4" style="left:3360px;top:668px"><span class="n">{{C4N}}<small>{{C4D}}</small></span><span class="v" id="v4"></span></div>
+    <div class="chip" id="c5" style="left:3360px;top:812px"><span class="n">{{C5N}}<small>{{C5D}}</small></span><span class="v" id="v5"></span></div>
     <div class="pill" id="q1" style="left:2520px;top:180px">{{Q1}}</div>
     <div class="pill" id="q2" style="left:3500px;top:240px">{{Q2}}</div>
     <div class="pill" id="q3" style="left:2700px;top:760px">{{Q3}}</div>
@@ -70,7 +71,7 @@ CH.forEach((at,i)=>{const sel='#c'+(i+1);fly(sel,at,{x:260,y:0,rotate:2,scale:.9
   look(at,3290,540+i*14,1-i*.012,.8,'power2.out');});
 /* C · sobra e as perguntas */
 unsay('#l2',P[3].start-.3);out('#ex',P[3].start-.3,.25);
-look(P[3].start,2900,440,1.5,1.2,'power2.inOut');
+look(P[3].start,3290,520,1.06,1.2,'power2.inOut');
 const RL=Math.min(S(3,0)+2.3,E(3,0)-.3);
 tl.to('#cnt',{color:'#ff6a00',duration:.4},RL);tl.set('#cntCap',{textContent:'{{LUCRO_REAL}}'},RL);
 tl.fromTo('#cnt',{scale:1},{scale:1.08,duration:.25,yoyo:true,repeat:1,ease:'power2.out',transformOrigin:'0% 50%',immediateRender:false},RL);

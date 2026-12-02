@@ -7,6 +7,7 @@
 
 <link rel="stylesheet" href="../assets/engine.css">
 <style>
+.chip{padding:18px 30px;gap:20px}.chip .n{font-size:36px}.chip .n small{font-size:26px;margin-top:4px}.chip .v{font-size:42px}
 #hc,#hx,#crm{opacity:0}
 .hb{padding:38px 44px;text-align:left}.hb .sm{font-size:24px;margin-top:6px}
 .hbn{font-size:120px;font-weight:800;letter-spacing:-.05em;font-variant-numeric:tabular-nums;line-height:1.05;margin-top:12px}
@@ -37,11 +38,11 @@
     <div class="stamp" id="ex" style="left:3560px;top:122px">exemplo</div>
     <div class="bar" id="bar" style="left:2420px;top:290px;height:640px"><b id="barFill"></b></div>
     <div class="abs" id="cntBox" style="left:2610px;top:290px"><div class="cap" id="cntCap">GGR do mês</div><div class="big" id="cnt" style="font-size:100px"></div></div>
-    <div class="chip" id="c1" style="left:3360px;top:250px"><span class="n">Royalty dos provedores<small>cada estúdio leva uma fatia</small></span><span class="v" id="v1"></span></div>
-    <div class="chip" id="c2" style="left:3360px;top:386px"><span class="n">Imposto do país<small>cada licença com a sua taxa</small></span><span class="v" id="v2"></span></div>
-    <div class="chip" id="c3" style="left:3360px;top:522px"><span class="n">Taxas de pagamento<small>no depósito e no saque</small></span><span class="v" id="v3"></span></div>
-    <div class="chip" id="c4" style="left:3360px;top:658px"><span class="n">Bônus<small>parte foi para quem já ia depositar</small></span><span class="v" id="v4"></span></div>
-    <div class="chip" id="c5" style="left:3360px;top:794px"><span class="n">Afiliados e blogueiros<small>até de quem nunca voltou</small></span><span class="v" id="v5"></span></div>
+    <div class="chip" id="c1" style="left:3360px;top:236px"><span class="n">Royalty dos provedores<small>cada estúdio leva uma fatia</small></span><span class="v" id="v1"></span></div>
+    <div class="chip" id="c2" style="left:3360px;top:380px"><span class="n">Imposto do país<small>varia com a licença</small></span><span class="v" id="v2"></span></div>
+    <div class="chip" id="c3" style="left:3360px;top:524px"><span class="n">Taxas de pagamento<small>no depósito e no saque</small></span><span class="v" id="v3"></span></div>
+    <div class="chip" id="c4" style="left:3360px;top:668px"><span class="n">Bônus<small>parte foi desperdiçada</small></span><span class="v" id="v4"></span></div>
+    <div class="chip" id="c5" style="left:3360px;top:812px"><span class="n">Afiliados e blogueiros<small>até de quem não voltou</small></span><span class="v" id="v5"></span></div>
     <div class="pill" id="q1" style="left:2520px;top:180px">Qual jogador?</div>
     <div class="pill" id="q2" style="left:3500px;top:240px">Qual país?</div>
     <div class="pill" id="q3" style="left:2700px;top:760px">Qual jogo?</div>
@@ -95,7 +96,7 @@ CH.forEach((at,i)=>{const sel='#c'+(i+1);fly(sel,at,{x:260,y:0,rotate:2,scale:.9
   look(at,3290,540+i*14,1-i*.012,.8,'power2.out');});
 /* C · sobra e as perguntas */
 unsay('#l2',P[3].start-.3);out('#ex',P[3].start-.3,.25);
-look(P[3].start,2900,440,1.5,1.2,'power2.inOut');
+look(P[3].start,3290,520,1.06,1.2,'power2.inOut');
 const RL=Math.min(S(3,0)+2.3,E(3,0)-.3);
 tl.to('#cnt',{color:'#ff6a00',duration:.4},RL);tl.set('#cntCap',{textContent:'Lucro real'},RL);
 tl.fromTo('#cnt',{scale:1},{scale:1.08,duration:.25,yoyo:true,repeat:1,ease:'power2.out',transformOrigin:'0% 50%',immediateRender:false},RL);
