@@ -30,7 +30,14 @@ export async function setup(opts: { keepControlMin?: boolean } = {}): Promise<Te
   const { createApp } = await import("../src/bootstrap.js");
   const owner = process.env.DATABASE_OWNER_URL!;
   await resetDatabase(owner);
-  const a = await seed(owner, { quiet: true, writeFile: false, tenantName: "Tenant A", emailDomain: "a.test" });
+  // Fixtures de integração mantém um perfil estável, separado dos dados do seed de demonstração.
+  const a = await seed(owner, {
+    quiet: true,
+    writeFile: false,
+    tenantName: "Tenant A",
+    emailDomain: "a.test",
+    brands: [{ name: "Casa Teste", currency: "BRL", timezone: "America/Sao_Paulo", country: "BR", locale: "pt-BR" }],
+  });
   const b = await seed(owner, {
     quiet: true,
     writeFile: false,

@@ -30,9 +30,9 @@ export interface DemoSummary {
 
 export async function seedDemoContent(
   c: pg.Client,
-  ctx: { tenantId: string; brandId: string; ownerId: string; agentId: string; emailDomain: string; crypto: CryptoService },
+  ctx: { tenantId: string; brandId: string; ownerId: string; agentId: string; emailDomain: string; locale: "pt-BR" | "en" | "zh-CN" | "es"; crypto: CryptoService },
 ): Promise<{ summary: DemoSummary; extraUsers: { email: string; password: string; role: string }[] }> {
-  const { tenantId, brandId, ownerId, agentId, emailDomain, crypto } = ctx;
+  const { tenantId, brandId, ownerId, agentId, emailDomain, locale, crypto } = ctx;
   const q = async (text: string, params: unknown[] = []) => (await c.query(text, params)).rows;
 
   // --- atendentes extras e equipes
@@ -40,7 +40,7 @@ export async function seedDemoContent(
   for (const [name, email] of [["Atendente Conversao 2", `agente2@${emailDomain}`], ["Atendente Manutencao", `agente3@${emailDomain}`]] as const) {
     await c.query(`delete from users where lower(email) = lower($1)`, [email]);
     const password = randomBytes(9).toString("base64url");
-    const r = await q(`insert into users (tenant_id, name, email, password_hash, role, brand_ids, locale) values ($1,$2,$3,$4,'agent',null,'es') returning id`, [tenantId, name, email, await hashPassword(password)]);
+    const r = await q(`insert into users (tenant_id, name, email, password_hash, role, brand_ids, locale) values ($1,$2,$3,$4,'agent',null,$5) returning id`, [tenantId, name, email, await hashPassword(password), locale]);
     extra.push({ email, password, role: "agent", id: r[0].id });
   }
   const teamIds: string[] = [];

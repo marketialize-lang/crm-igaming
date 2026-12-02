@@ -164,6 +164,10 @@ describe("6. seed de demonstracao completo", () => {
     const { seed } = await import("../src/scripts/seed.js");
     const s = await seed(process.env.DATABASE_OWNER_URL, { quiet: true, writeFile: false, tenantName: "Tenant Demo Completo", emailDomain: "demo-full.test", demo: true });
     const t = s.tenantId, b = s.brands[0]!.id;
+    assert.deepEqual(
+      { name: s.brands[0]!.name, currency: s.brands[0]!.currency, timezone: s.brands[0]!.timezone, country: s.brands[0]!.country },
+      { name: "Casa Colômbia", currency: "COP", timezone: "America/Bogota", country: "CO" },
+    );
     const n = async (table: string, extra = "") => (await ownerQuery(t, `select count(*)::int as n from ${table} where brand_id = $1 ${extra}`, [b]))[0].n;
     assert.equal(await n("wa_accounts", "and provider = 'simulated' and status = 'connected' and enabled"), 1);
     assert.equal(await n("message_templates"), 3);
@@ -193,7 +197,7 @@ describe("6. seed de demonstracao completo", () => {
     assert.ok(Number(rep.body.test.depositedBase) > 0 && rep.body.upliftPp !== null);
     const key = { publicKey: s.brands[0]!.publicKey, secret: s.brands[0]!.secret };
     const ext = uid("sim");
-    const r = await sendEvents(ctx.url, key, { event_id: uid(), type: "cadastro", occurred_at: ago(1), player_id: ext, name: "Via Simulador", ref_id: "INF-0001", utm_source: "influencer", country: "BR", phone: "+5511988887777" });
+    const r = await sendEvents(ctx.url, key, { event_id: uid(), type: "cadastro", occurred_at: ago(1), player_id: ext, name: "Via Simulador", ref_id: "INF-0001", utm_source: "influencer", country: "CO", phone: "+573001234567" });
     assert.ok(r.status === 200 || r.status === 202, JSON.stringify(r.body));
     const linked = await ownerQuery(t, `select i.ref_id from players p join influencers i on i.id = p.influencer_id where p.external_id = $1`, [ext]);
     assert.deepEqual(linked.map((x) => x.ref_id), ["INF-0001"]);
