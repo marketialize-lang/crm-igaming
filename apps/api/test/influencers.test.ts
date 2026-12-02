@@ -319,14 +319,14 @@ describe("influenciadores", () => {
   });
 
   test("fechamento automatico no dia D+N (fecha os meses em aberto em ordem, marcado como auto)", async () => {
-    const casa = ctx.a.brands[0]!; // Casa Brasil (BRL)
+    const casa = ctx.a.brands[0]!; // Casa Teste (BRL); fixture independente dos dados de demonstração.
     assert.equal((await post(owner, `/influencers`, { brandId: casa.id, name: "Auto", deal: { startsOn: P_1, currency: "BRL", terms: { fixo: { valor: "100", periodicidade: "mes" } } } })).status, 201);
     assert.equal((await patch(owner, `/brands/${casa.id}`, { settings: { influencers: { autoCloseDays: 1 } } })).status, 200);
     const { CommissionService } = await import("../src/influencers/commission.service.js");
     const svc = ctx.app.get(CommissionService);
     assert.ok((await svc.autoCloseDue(true)) >= 1);
     const ps = await ownerQuery(ctx.a.tenantId, `select period, auto from commission_periods where brand_id = $1 order by period`, [casa.id]);
-    // Os meses do teste sao calculados no fuso de Nova York; nas horas da virada em que Sao Paulo ja mudou de mes, a Casa Brasil fecha tambem o mes corrente de NY (correto). Conferimos ate P0.
+    // Os meses do teste sao calculados no fuso de Nova York; confira tambem o mes corrente de NY. Conferimos ate P0.
     const upToP0 = <T extends { period: string }>(list: T[]) => list.filter((x) => x.period <= P0);
     assert.deepEqual(upToP0(ps).map((x) => [x.period, x.auto]), [[P_1, true], [P0, true]]);
     const st = await ownerQuery(ctx.a.tenantId, `select period, total::text as total from commission_statements where brand_id = $1 order by period`, [casa.id]);

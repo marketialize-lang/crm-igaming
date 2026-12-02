@@ -18,8 +18,10 @@ export interface SeedOutput {
   brands: { id: string; name: string; currency: string; timezone: string; country: string; publicKey: string; secret: string }[];
 }
 
+type SeedBrand = { name: string; currency: string; timezone: string; country: string; locale: "pt-BR" | "en" | "zh-CN" | "es" };
+
 const DEMO_BRANDS = [
-  { name: "Casa Brasil", currency: "BRL", timezone: "America/Sao_Paulo", country: "BR", locale: "pt-BR" as const },
+  { name: "Casa Colômbia", currency: "COP", timezone: "America/Bogota", country: "CO", locale: "es" as const },
   { name: "Lucky Manila", currency: "PHP", timezone: "Asia/Manila", country: "PH", locale: "en" as const },
   { name: "Golden Vegas", currency: "USD", timezone: "America/New_York", country: "US", locale: "en" as const },
 ];
@@ -30,7 +32,7 @@ const DEMO_BRANDS = [
  */
 export async function seed(
   ownerUrl = config.databaseOwnerUrl,
-  opts: { quiet?: boolean; writeFile?: boolean; tenantName?: string; emailDomain?: string; brands?: typeof DEMO_BRANDS; /** Fases 2 e 3 preenchidas na 1a casa (CLI liga por padrao; testes nao). */ demo?: boolean } = {},
+  opts: { quiet?: boolean; writeFile?: boolean; tenantName?: string; emailDomain?: string; brands?: SeedBrand[]; /** Fases 2 e 3 preenchidas na 1a casa (CLI liga por padrao; testes nao). */ demo?: boolean } = {},
 ): Promise<SeedOutput> {
   if (!ownerUrl) throw new Error("DATABASE_OWNER_URL e obrigatoria para o seed");
   // A1 / B-7: em producao o seed (que imprime senhas e segredos) so roda em modo demonstracao.
@@ -39,6 +41,8 @@ export async function seed(
   }
   const tenantName = opts.tenantName ?? "Demo Group";
   const domain = opts.emailDomain ?? "demo.local";
+  const configuredBrands = opts.brands ?? DEMO_BRANDS;
+  const defaultLocale = configuredBrands[0]?.locale ?? "pt-BR";
   const crypto = new CryptoService();
   const client = new pg.Client({ connectionString: ownerUrl });
   await client.connect();
@@ -61,8 +65,8 @@ export async function seed(
     for (const u of users) {
       await client.query(`delete from users where lower(email) = lower($1)`, [u.email]);
       const r = await client.query(
-        `insert into users (tenant_id, name, email, password_hash, role, brand_ids, locale) values ($1,$2,$3,$4,$5,null,'pt-BR') returning id`,
-        [tenantId, u.name, u.email, await hashPassword(u.password), u.role],
+        `insert into users (tenant_id, name, email, password_hash, role, brand_ids, locale) values ($1,$2,$3,$4,$5,null,$6) returning id`,
+        [tenantId, u.name, u.email, await hashPassword(u.password), u.role, defaultLocale],
       );
       userIds.push(r.rows[0].id);
     }
@@ -79,7 +83,7 @@ export async function seed(
     }
 
     const brands: SeedOutput["brands"] = [];
-    for (const b of opts.brands ?? DEMO_BRANDS) {
+    for (const b of configuredBrands) {
       const settings = defaultSettings(b.name, {
         currency: b.currency,
         timezone: b.timezone,
@@ -103,7 +107,7 @@ export async function seed(
       brands.push({ id: brandId, name: b.name, currency: b.currency, timezone: b.timezone, country: b.country, publicKey, secret });
     }
     if (opts.demo && brands[0]) {
-      const d = await seedDemoContent(client, { tenantId, brandId: brands[0].id, ownerId: userIds[0]!, agentId: userIds[1]!, emailDomain: domain, crypto });
+      const d = await seedDemoContent(client, { tenantId, brandId: brands[0].id, ownerId: userIds[0]!, agentId: userIds[1]!, emailDomain: domain, locale: defaultLocale, crypto });
       users.push(...d.extraUsers.map((u) => ({ name: u.email, ...u })));
     }
     await client.query(

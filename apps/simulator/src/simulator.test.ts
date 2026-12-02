@@ -58,6 +58,15 @@ test("valores sempre string decimal e moeda da casa", () => {
   }
 });
 
+test("perfil colombiano usa nomes, telefone, moeda e meios de pagamento locais", () => {
+  const sim = generate({ ...base, country: "CO", players: 80 });
+  assert.ok(sim.players.every((p) => ["CO", "MX"].includes(p.country) && (p.phone.startsWith("+57") || p.phone.startsWith("+52"))));
+  assert.ok(sim.players.every((p) => ["Sofía", "Valentina", "Isabella", "Camila", "Mariana", "Luciana", "Daniel", "Samuel", "Mateo", "Sebastián", "Nicolás", "Andrés", "Laura", "Gabriela", "Manuela", "Tomás", "José", "María", "Luis", "Guadalupe", "Carlos", "Fernanda", "Jorge", "Miguel", "Valeria"].some((n) => p.name.startsWith(n + " "))));
+  const deposits = sim.events.filter((e) => e.type === "deposito");
+  assert.ok(deposits.length > 0);
+  assert.ok(deposits.every((e) => e.currency === "COP" && ["pse", "nequi", "bank_transfer"].includes(String(e.method))));
+});
+
 test("fraude de influenciador compartilha aparelho e IP", () => {
   const sim = generate({ ...base, players: 800 });
   const fraudRegs = sim.events.filter((e) => e.type === "cadastro" && e.ref_id === "INF-0666");
@@ -86,9 +95,9 @@ test("gabarito bate com a contagem dos eventos", () => {
   assert.ok(exp.byTemperature.novo > 0 && exp.byTemperature.frio + exp.byTemperature.congelado > 0);
 });
 
-test("fuso: ISO com offset correto (Sao Paulo -03:00, Manila +08:00)", () => {
+test("fuso: ISO com offset correto (Bogota -05:00, Manila +08:00)", () => {
   const d = new Date("2026-11-18T17:05:00Z");
-  assert.equal(toZonedIso(d, "America/Sao_Paulo"), "2026-11-18T14:05:00-03:00");
+  assert.equal(toZonedIso(d, "America/Bogota"), "2026-11-18T12:05:00-05:00");
   assert.equal(toZonedIso(d, "Asia/Manila"), "2026-11-19T01:05:00+08:00");
   assert.equal(tzOffsetMinutes(d, "Asia/Kolkata"), 330);
 });

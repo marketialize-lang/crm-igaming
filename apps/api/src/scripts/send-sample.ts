@@ -15,18 +15,18 @@ const iso = (minAgo: number) => new Date(Date.now() - minAgo * 60_000).toISOStri
 const hoursAgo = (h: number) => iso(h * 60);
 
 const events = [
-  { event_id: `${run}-r1`, type: "cadastro", occurred_at: hoursAgo(24 * 9), player_id: `${run}-u1`, name: "Ana Souza", phone: "(11) 98888-1234", country: "BR", currency: "BRL", ref_id: "INF-0042", marketing_consent: { whatsapp: true } },
-  { event_id: `${run}-d1`, type: "deposito", occurred_at: hoursAgo(24 * 9 - 1), player_id: `${run}-u1`, transaction_id: `${run}-t1`, amount: "100.00", currency: "BRL", method: "pix" },
-  { event_id: `${run}-d2`, type: "deposito", occurred_at: hoursAgo(24 * 5), player_id: `${run}-u1`, transaction_id: `${run}-t2`, amount: "250.00", currency: "BRL", method: "pix" },
-  { event_id: `${run}-r2`, type: "cadastro", occurred_at: hoursAgo(30), player_id: `${run}-u2`, name: "Bruno Lima", phone: "+5521977776666", country: "BR", utm_source: "facebook", utm_campaign: "black-friday", ad_id: "120211234567890" },
-  { event_id: `${run}-d3`, type: "deposito", occurred_at: hoursAgo(20), player_id: `${run}-u2`, transaction_id: `${run}-t3`, amount: "50.00", currency: "BRL" },
-  { event_id: `${run}-d4`, type: "deposito", occurred_at: hoursAgo(2), player_id: `${run}-u2`, transaction_id: `${run}-t4`, amount: "500.00", currency: "BRL" },
-  { event_id: `${run}-r3`, type: "cadastro", occurred_at: iso(15), player_id: `${run}-u3`, name: "Carla Dias", phone: "11 91234-0000", country: "BR" },
-  { event_id: `${run}-p1`, type: "deposito_iniciado", occurred_at: iso(5), player_id: `${run}-u3`, transaction_id: `${run}-t5`, amount: "30.00", currency: "BRL", method: "pix" },
+  { event_id: `${run}-r1`, type: "cadastro", occurred_at: hoursAgo(24 * 9), player_id: `${run}-u1`, name: "Sofía García", phone: "+573001234501", country: "CO", currency: "COP", ref_id: "INF-0042", marketing_consent: { whatsapp: true } },
+  { event_id: `${run}-d1`, type: "deposito", occurred_at: hoursAgo(24 * 9 - 1), player_id: `${run}-u1`, transaction_id: `${run}-t1`, amount: "100.00", currency: "COP", method: "pse" },
+  { event_id: `${run}-d2`, type: "deposito", occurred_at: hoursAgo(24 * 5), player_id: `${run}-u1`, transaction_id: `${run}-t2`, amount: "250.00", currency: "COP", method: "pse" },
+  { event_id: `${run}-r2`, type: "cadastro", occurred_at: hoursAgo(30), player_id: `${run}-u2`, name: "Mateo Ramírez", phone: "+573104567802", country: "CO", utm_source: "facebook", utm_campaign: "black-friday", ad_id: "120211234567890" },
+  { event_id: `${run}-d3`, type: "deposito", occurred_at: hoursAgo(20), player_id: `${run}-u2`, transaction_id: `${run}-t3`, amount: "50.00", currency: "COP" },
+  { event_id: `${run}-d4`, type: "deposito", occurred_at: hoursAgo(2), player_id: `${run}-u2`, transaction_id: `${run}-t4`, amount: "500.00", currency: "COP" },
+  { event_id: `${run}-r3`, type: "cadastro", occurred_at: iso(15), player_id: `${run}-u3`, name: "Valentina Rodríguez", phone: "+573127654303", country: "CO" },
+  { event_id: `${run}-p1`, type: "deposito_iniciado", occurred_at: iso(5), player_id: `${run}-u3`, transaction_id: `${run}-t5`, amount: "30.00", currency: "COP", method: "pse" },
   // deposito antes do cadastro (jogador esqueleto)
-  { event_id: `${run}-d5`, type: "deposito", occurred_at: hoursAgo(24 * 40), player_id: `${run}-u4`, transaction_id: `${run}-t6`, amount: "1000.00", currency: "BRL" },
+  { event_id: `${run}-d5`, type: "deposito", occurred_at: hoursAgo(24 * 40), player_id: `${run}-u4`, transaction_id: `${run}-t6`, amount: "1000.00", currency: "COP" },
   // invalido (valor numerico)
-  { event_id: `${run}-bad`, type: "deposito", occurred_at: iso(1), player_id: `${run}-u5`, transaction_id: `${run}-t7`, amount: 10, currency: "BRL" },
+  { event_id: `${run}-bad`, type: "deposito", occurred_at: iso(1), player_id: `${run}-u5`, transaction_id: `${run}-t7`, amount: 10, currency: "COP" },
 ];
 
 async function send(body: unknown) {
