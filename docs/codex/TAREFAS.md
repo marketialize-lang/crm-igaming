@@ -400,7 +400,7 @@ Pedido do dono: deixar tudo corrigido. Uma tarefa por PR, CI verde, sem mexer em
 - Num container Ubuntu 24.04 limpo (Docker dentro do ambiente, ou o próprio ambiente se não houver Docker), rodar `infra/install.sh` no modo local, sem domínio, como faria um técnico seguindo `docs/INSTALACAO.md`.
 - Depois rodar `scripts/doctor.sh` e mandar um evento de teste (cadastro e depósito) pelo contrato de eventos. Conferir que o jogador aparece no painel (por API).
 - Corrigir tudo o que falhar no instalador, no doctor e na documentação, com o passo exato que travou. Registrar em `docs/codex/TESTE-INSTALADOR.md` o que foi rodado, o tempo total e o que foi corrigido.
-- Rodar `scripts/update.sh` em seguida e confirmar que a volta automática funciona se a atualização falhar de propósito.
+- Rodar `infra/update.sh` em seguida e confirmar que a volta automática funciona se a atualização falhar de propósito.
 - PR próprio `codex/t49-teste-instalador`, CI verde. Seja econômico: sem refatorações fora do necessário.
 
 ## Depois das tarefas
@@ -487,5 +487,6 @@ Ao terminar cada uma, atualize a seção "Estado" no fim deste arquivo com: tare
 | T40 | codex/t40-conciliacao-api-webhook → main | [#36](https://github.com/marketialize-lang/crm-igaming/pull/36) | Webhook HMAC e polling API com adaptadores, proteção contra replay e divergências na tela da T33 |
 
 | T48 | codex/t48-demo-sem-brasil → main | [#44](https://github.com/marketialize-lang/crm-igaming/pull/44) | Dados de demonstração atualizados para Colômbia (COP, Bogotá, nomes e pagamentos locais); CI #310 verde |
+| T49 | codex/t49-teste-instalador | bloqueada; PR e CI pendentes | Corrigido o parser das opções documentadas; ensaio interrompido no preflight por falta de disco (3 GB livres, mínimo 40 GB) |
 | T45 | codex/t45-revisao-codigo → main | [#47](https://github.com/marketialize-lang/crm-igaming/pull/47) | Achados de RG em gamificação, VIP, próxima ação e inbox corrigidos com testes; CI #320 verde |
 

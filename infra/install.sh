@@ -45,6 +45,8 @@ while [ $# -gt 0 ]; do
     --host) HOST="${2:?informe o hostname publico do tunel}"; shift ;;
     --domain) DOMAIN="${2:?informe o dominio}"; MODE=https; shift ;;
     --email) EMAIL="${2:?informe o e-mail}"; shift ;;
+    --admin-email) ADMIN_EMAIL="${2:?informe o e-mail do administrador}"; shift ;;
+    --lang) LANGUAGE="${2:?informe pt-BR, en, zh-CN ou es}"; shift ;;
     --local) MODE=local ;;
     --scale) SCALE=1 ;;
     --demo) DEMO=1 ;;
