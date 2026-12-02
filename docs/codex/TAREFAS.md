@@ -475,3 +475,5 @@ Ao terminar cada uma, atualize a seção "Estado" no fim deste arquivo com: tare
 
 | T40 | codex/t40-conciliacao-api-webhook → main | [#36](https://github.com/marketialize-lang/crm-igaming/pull/36) | Webhook HMAC e polling API com adaptadores, proteção contra replay e divergências na tela da T33 |
 
+| T48 | codex/t48-demo-sem-brasil → main | [#44](https://github.com/marketialize-lang/crm-igaming/pull/44) | Dados de demonstração atualizados para Colômbia (COP, Bogotá, nomes e pagamentos locais); CI em validação |
+
