@@ -1012,6 +1012,7 @@
   "inbox": {
     "titleA": "Bandeja de",
     "titleB": "conversaciones",
+    "back": "Volver",
     "subtitle": "{n, plural, =0 {Todo respondido} =1 {1 mensaje sin leer} other {# mensajes sin leer}} · WhatsApp de todas las casas, para todo el equipo",
     "scope": {
       "all": "Todas",

@@ -733,6 +733,21 @@ describe("V11: regressoes de seguranca dos canais", () => {
     assert.ok((await read.json() as any).readAt);
     assert.equal(((await (await site("/inbox", { headers: hdr(token) })).json() as any).items[0]).isRead, true);
 
+    await q(`update players set self_excluded=false,self_excluded_until=now()+interval '1 hour' where id=$1`, [p.id]);
+    assert.deepEqual((await (await site("/inbox", { headers: hdr(token) })).json() as any).items, [], "autoexclusão temporária esconde conteúdo existente");
+    assert.equal((await site(`/inbox/${queued.messageId}/read`, { method: "POST", headers: hdr(token), body: "{}" })).status, 403);
+    const excludedQueue = await multi(p.id, { channels: ["inbox"], sourceType: "journey" });
+    assert.equal(excludedQueue.reason, "autoexcluido", "autoexclusão bloqueia novas mensagens");
+
+    await q(`update players set self_excluded_until=null,responsible_pause_active=true where id=$1`, [p.id]);
+    assert.deepEqual((await (await site("/inbox", { headers: hdr(token) })).json() as any).items, [], "pausa responsável esconde conteúdo existente");
+    assert.equal((await multi(p.id, { channels: ["inbox"], sourceType: "journey" })).reason, "trava_de_risco");
+
+    await q(`update players set responsible_pause_active=false,risk_score=80 where id=$1`, [p.id]);
+    assert.deepEqual((await (await site("/inbox", { headers: hdr(token) })).json() as any).items, [], "risco atual esconde conteúdo existente");
+    assert.equal((await multi(p.id, { channels: ["inbox"], sourceType: "journey" })).reason, "trava_de_risco");
+    await q(`update players set risk_score=0 where id=$1`, [p.id]);
+
     await q(`update players set rg_level=2 where id=$1`, [p.id]);
     assert.deepEqual((await (await site("/inbox", { headers: hdr(token) })).json() as any).items, [], "RG2 esconde a caixa mesmo sem hold");
     const blockedRead = await site(`/inbox/${queued.messageId}/read`, { method: "POST", headers: hdr(token), body: "{}" });

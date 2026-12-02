@@ -1012,6 +1012,7 @@
   "inbox": {
     "titleA": "Caixa de",
     "titleB": "conversas",
+    "back": "Voltar",
     "subtitle": "{n, plural, =0 {Tudo respondido} =1 {1 mensagem não lida} other {# mensagens não lidas}} · WhatsApp de todas as casas, para toda a equipe",
     "scope": {
       "all": "Todas",
