@@ -19,6 +19,7 @@ import { LinksService } from "../links/links.service.js";
 import { tenantSettings } from "../common/tenant-settings.js";
 import { playerTimezone } from "../common/countries.js";
 import { now as clockNow } from "../common/clock.js";
+import { playerResponsibleBlock } from "../common/player-responsible-gaming.js";
 import { ApiException, badRequest, forbidden, iso, notFound } from "../common/http.js";
 import { can } from "../auth/permissions.js";
 import { sharedHit } from "../common/shared-counter.js";
@@ -432,7 +433,9 @@ export class ChannelsService {
   async globalSuppression(tx: Tx, p: Row, o: { tenantId: string; settings: BrandSettingsExt; sourceType: SourceType; informational?: boolean; bonusId?: string | null; skipCap?: boolean; excludeChannelMessageId?: string; sourceId?: string | null; campaignId?: string | null }, now: Date): Promise<SuppressionReason | null> {
     const auto = automationOf(o.settings);
     if (auto.paused) return "casa_pausada";
-    if (p.self_excluded) return "autoexcluido";
+    const responsibleBlock = playerResponsibleBlock(p, now);
+    if (responsibleBlock === "self_excluded") return "autoexcluido";
+    if (responsibleBlock && !o.informational) return "trava_de_risco";
     if (isMinor(p, now)) return "menor_de_idade";
     if (riskLocked(p, now) && !o.informational) return "trava_de_risco";
     // Mensagem manual vinculada a um item VIP segue a trava de RG nível 2 também na fila e no despacho.
@@ -457,8 +460,9 @@ export class ChannelsService {
   /** O canal gratis serve para esta pessoa agora? (consentimento, opt-out por canal, endereco/inscricao/presenca, canal ligado). */
   async availability(tx: Tx, p: Row, ch: FreeChannel, cfg: BrandCfg, now: Date): Promise<SuppressionReason | null> {
     if (ch === "inbox") {
-      if (p.self_excluded) return "autoexcluido";
-      if (Number(p.rg_level) >= 2 || riskLocked(p, now)) return "trava_de_risco";
+      const responsibleBlock = playerResponsibleBlock(p, now);
+      if (responsibleBlock === "self_excluded") return "autoexcluido";
+      if (responsibleBlock) return "trava_de_risco";
       if (p.marketing_consent?.inbox === false) return "opt_out";
       if (p.marketing_consent?.inbox !== true) return "sem_opt_in";
       if (await one(tx, sql`select 1 from channel_opt_outs where player_id = ${p.id} and channel = 'inbox'`)) return "opt_out";
@@ -498,7 +502,9 @@ export class ChannelsService {
     const category = input.category ?? "marketing";
     const chans = input.channels.filter((c) => !(input.freeOnly && isPaidChannel(c)));
     if (!chans.length) throw badRequest("nenhum canal gratis na lista (\"somente canais gratis\" exclui o WhatsApp)");
-    const p = await one(tx, sql`select * from players where id = ${input.playerId}`);
+    // Recheck and hold the player row through enqueue so a concurrent RG update
+    // cannot race this final dispatch decision.
+    const p = await one(tx, sql`select * from players where id = ${input.playerId} for update`);
     if (!p) throw new Error("jogador nao encontrado");
     const cfg = await this.loadCfg(tx, input.brandId);
     const waBase = (): QueueMessageInput => ({
@@ -675,7 +681,7 @@ export class ChannelsService {
         await tx.execute(sql`update channel_messages set status = 'expirada' where id = ${id}`);
         return { done: "expired" };
       }
-      const p = await one(tx, sql`select * from players where id = ${m.player_id}`);
+      const p = await one(tx, sql`select * from players where id = ${m.player_id} for update`);
       const b = await one(tx, sql`select name, settings from brands where id = ${m.brand_id}`);
       const reason = p ? await this.recheck(tx, p, m, b!.settings, now) : "sem_canal_disponivel";
       if (reason || !p) {
@@ -933,9 +939,7 @@ export class ChannelsService {
   private async siteInboxAllowed(tx: Tx, p: Row, now: Date): Promise<boolean> {
     if (p.marketing_consent?.inbox !== true) return false;
     if (await one(tx, sql`select 1 from channel_opt_outs where player_id = ${p.id} and channel = 'inbox'`)) return false;
-    if (p.self_excluded) return false;
-    if (Number(p.rg_level) >= 2 || riskLocked(p, now)) return false;
-    return true;
+    return playerResponsibleBlock(p, now) === null;
   }
 
   async optOut(tx: Tx, tenantId: string, brandId: string, playerId: string, channel: FreeChannel, source: string): Promise<void> {

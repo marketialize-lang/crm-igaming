@@ -4,6 +4,7 @@ import type { SessionUser } from "@crm/shared";
 import { allowedBrand } from "../auth/permissions.js";
 import { ApiException, badRequest, notFound } from "../common/http.js";
 import { now as clockNow } from "../common/clock.js";
+import { playerResponsibleBlock } from "../common/player-responsible-gaming.js";
 import { AuditService } from "../audit/audit.service.js";
 import { DbService, arr, one, rows, type Row, type Tx } from "../db/db.service.js";
 import { armStats, proofState, sequentialCI, winsorizeArms } from "../uplift/stats.js";
@@ -19,8 +20,10 @@ export type NextBestAction = "message" | "offer" | "vip_call" | "none";
 type Proof = { automation_id: string; automation_kind: string; name: string; state: string; n_treated: number; n_control: number; diff: string; incremental_total: string; bonus_cost: string; channel_cost?: string; cost_known?: boolean; days_observed: number; ci_low: string | null; ci_high?: string | null; day: string; treated_player_ids?: string[]; channel?: string | null };
 
 const f2 = (v: unknown) => Number(v ?? 0).toFixed(2);
-const blockedReason = (p: Row): "self_excluded" | "at_risk" | null =>
-  p.self_excluded ? "self_excluded" : Number(p.rg_level ?? 0) >= 2 || (p.rg_hold_until && new Date(p.rg_hold_until) > clockNow()) || Number(p.risk_score ?? 0) > 50 ? "at_risk" : null;
+const blockedReason = (p: Row): "self_excluded" | "at_risk" | null => {
+  const block = playerResponsibleBlock(p, clockNow());
+  return block === "self_excluded" ? "self_excluded" : block ? "at_risk" : null;
+};
 
 export type CostLine = { channel: string; amount: string; currency: string | null; day: string; unpriced?: boolean };
 export function allActiveChannelCostsKnown(activeChannels: string[], costs: CostLine[]): boolean {
@@ -173,7 +176,7 @@ export class NextBestActionService {
   }
 
   private async player(tx: Tx, user: SessionUser, playerId: string): Promise<Row> {
-    const p = await one(tx, sql`select p.id, p.brand_id, p.self_excluded, coalesce(p.rg_level,0)::int as rg_level, p.rg_hold_until, p.risk_score,p.temperature,p.country,p.marketing_consent,p.opted_out_at,
+    const p = await one(tx, sql`select p.id, p.brand_id, p.self_excluded,p.self_excluded_until, coalesce(p.rg_level,0)::int as rg_level, p.rg_hold_until, p.risk_score,p.responsible_pause_active,p.responsible_pause_until,p.deposit_limit_active,p.temperature,p.country,p.marketing_consent,p.opted_out_at,
       coalesce((select currency from player_profit_daily d where d.player_id = p.id order by d.date desc limit 1), t.base_currency, b.settings->>'currency', 'USD') as currency
       from players p join brands b on b.id = p.brand_id join tenants t on t.id=p.tenant_id where p.id = ${playerId}`);
     if (!p || !allowedBrand(user, p.brand_id)) throw notFound("jogador");
@@ -293,7 +296,7 @@ export class NextBestActionService {
       if (a.status !== "pending") throw new ApiException(409, "approval_already_decided", "esta recomendação já foi decidida");
       if (a.created_by === user.id) throw new ApiException(403, "approval_separation_required", "outra pessoa deve revisar esta recomendação");
       if (decision === "approved") {
-        const p = await one(tx, sql`select id,brand_id,self_excluded,coalesce(rg_level,0)::int as rg_level,rg_hold_until,risk_score,marketing_consent, opted_out_at,phone_hash,phone_enc,email_enc from players where id=${a.player_id}`);
+        const p = await one(tx, sql`select id,brand_id,self_excluded,self_excluded_until,coalesce(rg_level,0)::int as rg_level,rg_hold_until,risk_score,responsible_pause_active,responsible_pause_until,deposit_limit_active,marketing_consent,opted_out_at,phone_hash,phone_enc,email_enc from players where id=${a.player_id} for update`);
         if (!p || blockedReason(p)) throw new ApiException(409, "responsible_gaming_block", "jogador agora está bloqueado por jogo responsável");
         if (!a.channel || !await this.selectAvailableChannel(tx,p,[a.channel])) throw new ApiException(409,"marketing_consent_required","consentimento ou contato do canal não está ativo");
       }

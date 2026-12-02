@@ -169,7 +169,7 @@ export const resumoApostasSchema = z
   })
   .passthrough();
 export const apostaSchema = z
-  .object({ ...envelope, type: z.literal("aposta"), bet_id: z.string().min(1).max(128), stake: decimalString, currency: currencyCode, category: z.enum(GAME_CATEGORIES), payout: decimalString.optional(), game_id: z.string().max(128).optional(), provider: z.string().min(1).max(64).optional() })
+  .object({ ...envelope, type: z.literal("aposta"), bet_id: z.string().min(1).max(128), stake: decimalString, currency: currencyCode, category: z.enum(GAME_CATEGORIES), payout: decimalString.optional(), multiplier: z.number().min(1).max(1000).optional(), game_id: z.string().max(128).optional(), provider: z.string().min(1).max(64).optional() })
   .passthrough();
 export const loginSchema = z
   .object({ ...envelope, type: z.literal("login"), ip: z.string().max(64).optional(), device_id: z.string().max(256).optional(), user_agent: z.string().max(1024).optional() })

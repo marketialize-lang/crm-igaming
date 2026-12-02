@@ -1012,6 +1012,7 @@
   "inbox": {
     "titleA": "Shared",
     "titleB": "inbox",
+    "back": "Back",
     "subtitle": "{n, plural, =0 {All caught up} =1 {1 unread message} other {# unread messages}} · WhatsApp from every brand, for the whole team",
     "scope": {
       "all": "All",

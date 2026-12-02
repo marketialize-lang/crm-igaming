@@ -5,6 +5,7 @@ import { DbService, one, rows, type Row, type Tx } from "../db/db.service.js";
 import { automationOf, type BrandSettingsExt } from "../brands/brands.service.js";
 import { tenantSettings } from "../common/tenant-settings.js";
 import { now as clockNow } from "../common/clock.js";
+import { playerResponsibleBlock } from "../common/player-responsible-gaming.js";
 import { LinksService } from "../links/links.service.js";
 import { CryptoService } from "../common/crypto.service.js";
 import { playerTimezone } from "../common/countries.js";
@@ -255,7 +256,9 @@ export class OutboundService {
     const outbound = category !== "service";
     // Autoexclusao, menor e trava de risco bloqueiam TODAS as categorias, inclusive atendimento (G-2).
     if (outbound && auto.paused) return { reason: "casa_pausada", deferUntil: null };
-    if (p.self_excluded) return { reason: "autoexcluido", deferUntil: null };
+    const responsibleBlock = playerResponsibleBlock(p, now);
+    if (responsibleBlock === "self_excluded") return { reason: "autoexcluido", deferUntil: null };
+    if (outbound && responsibleBlock && !input.informational) return { reason: "trava_de_risco", deferUntil: null };
     if (isMinor(p, now)) return { reason: "menor_de_idade", deferUntil: null };
     if (riskLocked(p, now) && (category === "service" || !input.informational)) return { reason: "trava_de_risco", deferUntil: null };
     if (category === "marketing" && input.sourceType === "manual" && input.sourceId && Number(p.rg_level) >= 2
@@ -349,7 +352,9 @@ export class OutboundService {
   private async recheck(tx: Tx, p: Row, m: Row, settings: BrandSettingsExt, now: Date): Promise<SuppressionReason | null> {
     const category = m.category as MessageCategory;
     if (category !== "service" && automationOf(settings).paused) return "casa_pausada";
-    if (p.self_excluded) return "autoexcluido";
+    const responsibleBlock = playerResponsibleBlock(p, now);
+    if (responsibleBlock === "self_excluded") return "autoexcluido";
+    if (category !== "service" && responsibleBlock && !m.informational) return "trava_de_risco";
     if (isMinor(p, now)) return "menor_de_idade";
     if (riskLocked(p, now) && (category === "service" || m.is_offer)) return "trava_de_risco";
     if (category === "marketing" && m.source_type === "manual" && m.source_id && Number(p.rg_level) >= 2
@@ -474,7 +479,8 @@ export class OutboundService {
             out.expired++;
             return null;
           }
-          const p = await one(tx, sql`select * from players where id = ${m.player_id}`);
+          // Lock the current RG state through suppression and dispatch selection.
+          const p = await one(tx, sql`select * from players where id = ${m.player_id} for update`);
           const b = await one(tx, sql`select settings from brands where id = ${m.brand_id}`);
           const sup = p ? await this.recheck(tx, p, m, b!.settings, now) : "sem_celular";
           if (sup || !p?.phone_enc) {

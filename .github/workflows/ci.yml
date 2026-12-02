@@ -67,6 +67,9 @@ jobs:
         run: pnpm -r typecheck
 
       - name: Testes (API com Postgres e demais pacotes)
+        env:
+          QUEUE_INLINE: "1"
+          RUN_WORKERS: "0"
         run: pnpm -r test
 
       - name: Verificar variaveis de ambiente

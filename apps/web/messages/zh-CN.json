@@ -1012,6 +1012,7 @@
   "inbox": {
     "titleA": "对话",
     "titleB": "中心",
+    "back": "返回",
     "subtitle": "{n, plural, =0 {全部已回复} other {# 条未读消息}} · 所有站点的 WhatsApp，全团队共享",
     "scope": {
       "all": "全部",

@@ -9,6 +9,7 @@ import { ChannelsService } from "../channels/channels.service.js";
 import { DashboardService } from "../dashboard/dashboard.service.js";
 import { allowedBrand, can } from "../auth/permissions.js";
 import { now as clockNow } from "../common/clock.js";
+import { playerResponsibleBlock } from "../common/player-responsible-gaming.js";
 import { ApiException, badRequest, forbidden, iso, notFound } from "../common/http.js";
 import { AI_PROVIDERS, DEFAULT_BASE_URL, DEFAULT_PRICE, MODEL_SUGGESTIONS, AiHttpError, aiTransport, assertBaseUrl, extractJson, type AiProvider, type AiCallInput, type AiCallOutput } from "./ai-http.js";
 import { AiToolsService, parseToolCall, toolCatalogText } from "./ai-tools.js";
@@ -488,10 +489,10 @@ export class AiService {
       if (vipQueueOffer) {
         // A fila VIP bloqueia RG nível 2+, além dos bloqueios gerais do queueMulti. Relê e trava o jogador
         // dentro da transação de aprovação para fechar a janela entre conferência e enfileiramento.
-        const player = await one(tx, sql`select self_excluded, coalesce(rg_level, 0)::int as rg_level, rg_hold_until
+        const player = await one(tx, sql`select self_excluded,self_excluded_until,coalesce(rg_level, 0)::int as rg_level,rg_hold_until,risk_score,responsible_pause_active,responsible_pause_until,deposit_limit_active
           from players where id = ${a.player_id} and brand_id = ${a.brand_id} for update`);
-        const blockedReason = player?.self_excluded ? "autoexcluido"
-          : Number(player?.rg_level ?? 0) >= 2 || (player?.rg_hold_until && new Date(player.rg_hold_until) > clockNow()) ? "jogo_responsavel" : null;
+        const block = player ? playerResponsibleBlock(player, clockNow()) : null;
+        const blockedReason = block === "self_excluded" ? "autoexcluido" : block ? "jogo_responsavel" : null;
         if (blockedReason) {
           await tx.execute(sql`update ai_actions set status = 'bloqueada', decided_by = ${user.id}, decided_at = now(), result = ${JSON.stringify({ reason: blockedReason })}::jsonb where id = ${id}`);
           await this.audit.log(tx, user.tenantId, user, "ai.action_blocked", { type: "ai_action", id },

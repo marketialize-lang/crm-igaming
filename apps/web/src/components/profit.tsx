@@ -281,7 +281,7 @@ function ProfitReportSettings() {
   return <section className="card space-y-3 p-4" data-tour="profit-report-settings">
     <div><h3 className="font-display text-xl">{t("title")}</h3><p className="text-xs text-muted">{t("hint")}</p></div>
     {q.error && <QueryError error={q.error} />}
-    <div className="grid gap-4 md:grid-cols-2">
+    <fieldset disabled={!q.data} className="grid gap-4 md:grid-cols-2">
       <fieldset className="space-y-2"><legend className="mb-1 text-sm font-medium">{t("frequency")}</legend>
         {(["daily", "weekly", "monthly"] as const).map((v) => <label key={v} className="mr-4 inline-flex items-center gap-2 text-sm"><input type="checkbox" checked={frequencies.includes(v)} onChange={(e) => toggle(frequencies, setFrequencies, v, e.target.checked)} />{t(v)}</label>)}
       </fieldset>
@@ -290,8 +290,8 @@ function ProfitReportSettings() {
       </fieldset>
       <label className="flex flex-col gap-1 text-sm">{t("language")}<select className="input w-auto" value={locale} onChange={(e) => setLocale(e.target.value as typeof locale)}><option value="">{t("userLanguage")}</option>{(["pt-BR", "en", "zh-CN", "es"] as const).map((v) => <option key={v}>{v}</option>)}</select></label>
       <label className="flex flex-col gap-1 text-sm">{t("hour")}<input className="input w-24" type="number" min={0} max={23} value={hour} onChange={(e) => setHour(Math.max(0, Math.min(23, Number(e.target.value))))} /></label>
-    </div>
-    <div className="flex flex-wrap items-center gap-3"><label className="inline-flex items-center gap-2 text-sm"><input type="checkbox" checked={enabled} onChange={(e) => setEnabled(e.target.checked)} />{t("enabled")}</label><button className="btn-primary" disabled={save.isPending || frequencies.length === 0 || channels.length === 0} onClick={() => save.mutate()}>{t("save")}</button>{save.error && <span className="text-sm text-red-300">{err(save.error)}</span>}{save.isSuccess && <span className="text-sm text-emerald-300">{t("saved")}</span>}</div>
+    </fieldset>
+    <div className="flex flex-wrap items-center gap-3"><label className="inline-flex items-center gap-2 text-sm"><input type="checkbox" checked={enabled} onChange={(e) => setEnabled(e.target.checked)} disabled={!q.data} />{t("enabled")}</label><button className="btn-primary" disabled={!q.data || save.isPending || frequencies.length === 0 || channels.length === 0} onClick={() => save.mutate()}>{t("save")}</button>{save.error && <span className="text-sm text-red-300">{err(save.error)}</span>}{save.isSuccess && <span className="text-sm text-emerald-300">{t("saved")}</span>}</div>
   </section>;
 }
 

@@ -97,7 +97,7 @@ export default function InboxPage() {
         {current ? (
           <div className="flex min-h-0 flex-col">
             <div className="flex items-center gap-3 border-b border-line/60 px-4 py-3">
-              <button className="rounded-lg p-1 text-muted hover:text-white md:hidden" onClick={() => setSelected(null)} aria-label="back">
+              <button className="rounded-lg p-1 text-muted hover:text-white md:hidden" onClick={() => setSelected(null)} aria-label={t("back")}>
                 <ArrowLeft size={18} />
               </button>
               <div className="min-w-0">

@@ -11,7 +11,7 @@ import { ApiException, badRequest, forbidden, notFound, parseBody } from "../com
 import { inLocalControl } from "../uplift/stats.js";
 import { rateToBase } from "../engine/stats.service.js";
 import { enqueueFreeRoundsForOffer } from "../uplift/actions.service.js";
-import { verifyPlayerToken } from "../channels/site-token.js";
+import { verifyPlayerToken, type SiteMissionClaim } from "../channels/site-token.js";
 import { ChannelsService } from "../channels/channels.service.js";
 
 const locales = z.object({ "pt-BR": z.string().trim().min(1).max(120), en: z.string().trim().min(1).max(120), "zh-CN": z.string().trim().min(1).max(120), es: z.string().trim().min(1).max(120) });
@@ -33,7 +33,7 @@ const eventSchema = z.object({ event: z.enum(metricTypes), eventId: z.string().u
 const giftSchema = z.object({ recipient: z.string().trim().min(1).max(256), amount: z.number().positive().max(1e9), idempotencyKey: z.string().uuid() });
 const shopBuySchema = z.object({ idempotencyKey: z.string().uuid() });
 const view = (r: Row) => ({ id: r.id, brandId: r.brand_id, kind: r.kind, title: r.title, config: r.config, startsAt: r.starts_at, endsAt: r.ends_at, totalBudget: String(r.total_budget), playerBudget: String(r.player_budget), controlPct: Number(r.control_pct), active: r.active, depositRewardEnabled: r.deposit_reward_enabled, participants: Number(r.participants ?? 0), controls: Number(r.controls ?? 0), treated: Number(r.treated ?? 0), spent: String(r.spent ?? "0"), blocked: Number(r.blocked ?? 0) });
-type SiteAuth = { tenantId: string; brandId: string; externalId: string; secret: string; publicKey: string };
+type SiteAuth = { tenantId: string; brandId: string; externalId: string; secret: string; publicKey: string; missionClaims: SiteMissionClaim[] };
 
 @Injectable()
 export class GamificationService {
@@ -88,6 +88,36 @@ export class GamificationService {
     return null;
   }
 
+  /** Only consume casino events that were already signed and processed by the event-ingestion API. */
+  private async verifiedEventValue(tx: Tx, a: SiteAuth, event: z.infer<typeof eventSchema>): Promise<number | null> {
+    if (event.event === "read_rg") return 1;
+    if (event.event === "secure_account") return a.missionClaims.includes("secure_account") ? 1 : null;
+    const raw = await one(tx, sql`select type, payload from events_raw
+      where tenant_id=${a.tenantId} and brand_id=${a.brandId} and player_ext_id=${a.externalId}
+        and event_id=${event.eventId} and status='processed' limit 1`);
+    if (!raw) return null;
+    const payload = raw.payload as Record<string, unknown>;
+    if (event.event === "login") return raw.type === "login" ? 1 : null;
+    if (event.event === "deposit") return raw.type === "deposito" && Number(payload.amount) > 0 ? 1 : null;
+    if (event.event === "wager" || event.event === "spin") {
+      if (raw.type === "aposta") return 1;
+      if (raw.type === "resumo_apostas") {
+        const bets = Number(payload.bets_count ?? 0);
+        return Number.isSafeInteger(bets) && bets > 0 ? bets : null;
+      }
+      return null;
+    }
+    if (event.event === "win") {
+      const payout = Number(payload.payout ?? 0);
+      return (raw.type === "aposta" || raw.type === "resumo_apostas") && Number.isFinite(payout) && payout > 0 ? 1 : null;
+    }
+    if (event.event === "multiplier") {
+      const multiplier = Number(payload.multiplier);
+      return raw.type === "aposta" && Number.isFinite(multiplier) && multiplier >= 1 && multiplier <= 1000 ? multiplier : null;
+    }
+    return null;
+  }
+
   private async participant(tx: Tx, a: SiteAuth, mechanic: Row, p: Row, create = true) {
     const blocked = this.blocked(p);
     if (blocked) return { entry: null, blocked };
@@ -136,7 +166,11 @@ export class GamificationService {
     return this.db.withTenant(a.tenantId, async (tx) => {
       const p = await this.player(tx,a); const blocked = this.blocked(p);
       if (blocked) return { accepted: false, reason: blocked, granted: 0 };
-      const ms = await rows(tx, sql`select * from gamification_mechanics where tenant_id=${a.tenantId} and brand_id=${a.brandId} and active and starts_at<=now() and (ends_at is null or ends_at>now()) and kind in ('challenge','coins','levels','tournament')`);
+      const verifiedValue = await this.verifiedEventValue(tx,a,event);
+      if (verifiedValue === null) return { accepted: false, reason: "evento_nao_verificado", granted: 0 };
+      // Serializa consumo de orçamento entre jogadores e com spin/loja/fechamento,
+      // que também bloqueiam a mecânica antes de reservar seu orçamento.
+      const ms = await rows(tx, sql`select * from gamification_mechanics where tenant_id=${a.tenantId} and brand_id=${a.brandId} and active and starts_at<=now() and (ends_at is null or ends_at>now()) and kind in ('challenge','coins','levels','tournament') order by id for update`);
       let granted = 0;
       for (const m of ms) {
         const cfg = m.config as Record<string, unknown>;
@@ -146,13 +180,15 @@ export class GamificationService {
         if (!accepted) continue;
         const { entry, blocked: linked } = await this.participant(tx,a,m,p);
         if (linked || !entry || entry.arm !== "treated") continue;
+        const maxMinutes = Number(cfg.dailyParticipationMinutes ?? 0);
+        // Never trust browser supplied seconds. Count a bounded interval from server timestamps instead.
+        const sameDay = entry.daily_key?.toString?.() === new Date().toISOString().slice(0,10);
+        const seconds = sameDay ? Math.min(300, Math.max(0, Math.floor((Date.now() - new Date(entry.updated_at).getTime()) / 1000))) : 0;
+        const participation = Number(sameDay ? entry.participation_seconds : 0);
+        if (maxMinutes > 0 && participation + seconds > maxMinutes * 60) continue;
         const receipt = await one(tx,sql`insert into gamification_event_receipts(tenant_id,brand_id,mechanic_id,player_id,event_id) values(${a.tenantId},${a.brandId},${m.id},${p.id},${event.eventId}) on conflict(tenant_id,mechanic_id,event_id) do nothing returning event_id`);
         if(!receipt) continue;
-        const maxMinutes = Number(cfg.dailyParticipationMinutes ?? 0);
-        const seconds = Number(event.seconds);
-        const participation = Number(entry.daily_key?.toString?.() === new Date().toISOString().slice(0,10) ? entry.participation_seconds : 0);
-        if (maxMinutes > 0 && participation + seconds > maxMinutes * 60) continue;
-        const value = event.event === "login" || event.event === "spin" || event.event === "win" || event.event === "secure_account" || event.event === "read_rg" ? 1 : event.value;
+        const value = verifiedValue;
         const progress = Number(entry.progress) + value;
         const scoreDelta = m.kind === "levels" ? Number(cfg.pointsPerEvent ?? value) : value;
         const score = Number(entry.score) + scoreDelta;
@@ -341,7 +377,7 @@ export class GamificationService {
     const bearer=/^Bearer (.+)$/.exec(String(req.headers.authorization??""));
     const token=verifyPlayerToken(k.secret,pub,bearer?.[1]);
     if(!token.ok) throw new ApiException(401,`token_${token.reason}`,"token do jogador inválido ou expirado");
-    const auth={tenantId:k.tenantId,brandId:k.brandId,externalId:token.externalId,secret:k.secret,publicKey:pub};
+    const auth={tenantId:k.tenantId,brandId:k.brandId,externalId:token.externalId,secret:k.secret,publicKey:pub,missionClaims:token.missionClaims};
     await this.channels.siteResolvePlayer(auth,token.externalId);
     return auth;
   }
