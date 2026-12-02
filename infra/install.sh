@@ -10,6 +10,7 @@
 #
 # Outras opcoes:
 #   --scale         processador de filas em conteiner separado (API com RUN_WORKERS=0)
+#   --lang IDIOMA --admin-email E-MAIL  idioma e e-mail do administrador
 #   --demo          SO DEMONSTRACAO: relogio acelerado (DEMO_MODE=1), dados de demonstracao e simulador
 #   --whatsapp-qr   liga o plugin OPCIONAL de WhatsApp por QR Code (viola os termos do WhatsApp; leia o NOTICE)
 #   --trial         instancia de TESTE GRATIS do vendedor (perfil saas-trial; ver docs/OPERACAO-TRIAL.md)
@@ -45,6 +46,8 @@ while [ $# -gt 0 ]; do
     --host) HOST="${2:?informe o hostname publico do tunel}"; shift ;;
     --domain) DOMAIN="${2:?informe o dominio}"; MODE=https; shift ;;
     --email) EMAIL="${2:?informe o e-mail}"; shift ;;
+    --admin-email) ADMIN_EMAIL="${2:?informe o e-mail do administrador}"; shift ;;
+    --lang) LANGUAGE="${2:?informe pt-BR, en, zh-CN ou es}"; shift ;;
     --local) MODE=local ;;
     --scale) SCALE=1 ;;
     --demo) DEMO=1 ;;
