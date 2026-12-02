@@ -17,7 +17,7 @@
 
 ## Ajustes mínimos
 
-- `infra/install.sh`: aceitar as duas opções que a documentação já prescrevia.
+- `infra/install.sh`: aceitar as duas opções que a documentação já prescrevia e mostrá-las em `--help` (ajuste pedido na revisão de QA).
 - `docs/codex/TAREFAS.md`: corrigir o caminho do atualizador na T49 para `infra/update.sh`; esse é o script existente e documentado. `scripts/update.sh` não existe.
 
 A documentação de instalação já aponta para `infra/install.sh`, `scripts/doctor.sh` e `infra/update.sh`; não foi alterada além do registro desta execução. A ponta a ponta permanece bloqueada até repetir o ensaio em Ubuntu 24.04 com pelo menos 40 GB livres em disco. Não há resultado de CI neste registro.
