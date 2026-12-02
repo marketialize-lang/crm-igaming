@@ -1298,7 +1298,7 @@ document.addEventListener('visibilitychange', function () { if (document.hidden)
     </div>
     <div>
       <div class="cf-rows">
-        <div class="cf-row" data-v="1000000"><b>Monthly GGR</b><span>The number every owner looks at first</span><i>US$ 1.000.000</i><div class="cf-bar"><s></s></div></div>
+        <div class="cf-row" data-v="1000000"><b>Monthly GGR</b><span>The number every operator checks first</span><i>US$ 1.000.000</i><div class="cf-bar"><s></s></div></div>
         <div class="cf-row cost" data-v="-140000"><b>Provider royalties</b><span>Each studio takes a slice of the GGR of its games</span><i>− US$ 140.000</i><div class="cf-bar"><s></s></div></div>
         <div class="cf-row cost" data-v="-120000"><b>Country tax</b><span>A different rate for each license, with its own effective date</span><i>− US$ 120.000</i><div class="cf-bar"><s></s></div></div>
         <div class="cf-row cost" data-v="-45000"><b>Payment fees</b><span>Local wallets, cards and crypto, on deposit and withdrawal</span><i>− US$ 45.000</i><div class="cf-bar"><s></s></div></div>
@@ -1488,8 +1488,8 @@ document.addEventListener('visibilitychange', function () { if (document.hidden)
 (function(){
   var flow=document.querySelector('.ds-flow'); if(!flow) return;
   var fill=flow.querySelector('.ds-fill'), stack=document.querySelector('.ds-stack'), clock=document.querySelector('.ds-clock'), date=document.querySelector('.ds-date'), lang=document.querySelector('.ds-lang');
-  var STEPS=[['⏱','Trigger','3 days without depositing','automatic'],['W','WhatsApp through your BM','with the player\'s name and bonus','paid channel'],['⌛','Wait 2 hours','',''],['?','Still hasn\'t deposited?','the flow checks before every send','condition'],['S','SMS through your provider','short reminder with link','paid channel'],['✓','Deposited','flow closed for this player',''],['@','Email tomorrow at 10am','didn\'t need to go out','cancelado']];
-  var SC=[{who:'Marina',d:'Quarta, 25 de novembro',l:'Portuguese',dep:'US$ 120',wa:'Oi Marina, separei 50 rodadas grátis para você hoje. Toque para pegar.',sms:'Marina, suas 50 rodadas vencem às 23h. Toque no link para usar.'},
+  var STEPS=[['⏱','Trigger','3 days without depositing','automatic'],['W','WhatsApp through your BM','with the player\'s name and bonus','paid channel'],['⌛','Wait 2 hours','',''],['?','Still hasn\'t deposited?','the flow checks before every send','condition'],['S','SMS through your provider','short reminder with link','paid channel'],['✓','Deposited','flow closed for this player',''],['@','Email tomorrow at 10am','didn\'t need to go out','cancelled']];
+  var SC=[{who:'Marina',d:'Wednesday, November 25',l:'English',dep:'US$ 120',wa:'Hi Marina, we saved 50 free spins for you today. Tap to claim them.',sms:'Marina, your 50 free spins expire at 11 pm. Tap the link to use them.'},
           {who:'Diego',d:'Miércoles, 25 de noviembre',l:'Spanish',dep:'MX$ 300',wa:'Hola Diego, te guardé 50 giros gratis para hoy. Toca para activarlos.',sms:'Diego, tus giros vencen a las 23h. Toca el enlace para usarlos.'},
           {who:'Joy',d:'Wednesday, November 25',l:'English',dep:'₱ 500',wa:'Hi Joy, we saved 50 free spins for you today. Tap to claim them.',sms:'Joy, your free spins expire at 11pm. Tap the link to use them.'}];
   var li=STEPS.map(function(s){var el=document.createElement('li');el.className='ds-step';
@@ -1499,14 +1499,14 @@ document.addEventListener('visibilitychange', function () { if (document.hidden)
   var si=0,timers=[];
   function at(ms,f){timers.push(setTimeout(f,ms));}
   function run(){
-    var s=SC[si++%SC.length]; stack.innerHTML=''; clock.textContent='14:02'; date.textContent=s.d; lang.textContent='Player\'s language: '+s.l;
+    var s=SC[si++%SC.length]; stack.innerHTML=''; clock.textContent='14:02'; date.textContent=s.d; lang.textContent='Player language: '+s.l;
     li.forEach(function(e){e.className='ds-step';}); li[5].querySelector('b').textContent='Deposited '+s.dep; fill.style.height='0';
     var T=1300;
     [0,1,2,3,4,5].forEach(function(k,i){at(i*T,function(){ if(k) li[k-1].classList.replace('on','done'); li[k].classList.add('on'); upto(k);
       if(k===1) notif('W','#25d366','WhatsApp',s.wa,'now');
       if(k===2) at(500,function(){clock.textContent='16:02';});
-      if(k===4) notif('S','#34c759','Mensagens',s.sms,'now');
-      if(k===5){ li[5].classList.add('win'); notif('✓','#ff6a00','Your house','Deposit of '+s.dep+' confirmed.','now'); at(700,function(){li[6].classList.add('cut');}); }
+      if(k===4) notif('S','#34c759','Messages',s.sms,'now');
+      if(k===5){ li[5].classList.add('win'); notif('✓','#ff6a00','Your operation','Deposit of '+s.dep+' confirmed.','now'); at(700,function(){li[6].classList.add('cut');}); }
     });});
     at(6*T+3200,run);
   }
@@ -2643,7 +2643,7 @@ document.addEventListener('visibilitychange', function () { if (document.hidden)
 <b>$</b> ./infra/install.sh --tunnel YOUR_TOKEN --host crm.yourhouse.com ✓ panel live with HTTPS</pre><span class="t">Day 1 · 30 minutes</span></article>
     <article class="cc-step"><span class="n">03</span><h3>Connect the house's events</h3><p>The house platform sends sign-ups, deposits, withdrawals and bets to CAIYUAN. The event contract and the website SDK come ready, with examples, for the platform's developer.</p><ul><li>Sign-up</li><li>Deposit</li><li>Withdrawal</li><li>Bet</li><li>Channel balance</li></ul><span class="t">Day 1 to 3</span></article>
     <article class="cc-step"><span class="n">04</span><h3>30-day diagnosis</h3><p>With the house's history, CAIYUAN shows where the money is leaking: wasted bonus, games that bill and don't profit, traffic sources that lose money.</p><ul><li>Report in PT, EN and 中文</li><li>No personal data</li></ul><span class="t">First week</span></article>
-    <article class="cc-step"><span class="n">05</span><h3>Turn on the engines</h3><p>Réguas com grupo de controle, fila de dinheiro e chefe no bolso. Cada função tem vídeo tutorial nos 4 idiomas, e o suporte pelo WhatsApp e pelo Telegram é vitalício.</p><ul><li>64 tutorials</li><li>PT · EN · 中文 · ES</li><li>Lifetime support</li></ul><span class="t">From then on</span></article>
+    <article class="cc-step"><span class="n">05</span><h3>Turn on the engines</h3><p>Automated journeys with a control group, a financial action queue and a mobile operations assistant. Every feature has a tutorial video in all 4 languages, with lifetime support on WhatsApp and Telegram.</p><ul><li>64 tutorials</li><li>PT · EN · 中文 · ES</li><li>Lifetime support</li></ul><span class="t">From then on</span></article>
   </div>
  </div>
 </section>
@@ -2824,7 +2824,7 @@ document.addEventListener('visibilitychange', function () { if (document.hidden)
    <div class="fq-it"><button class="fq-q" type="button" aria-expanded="false">And AI, how much does it cost?<i aria-hidden="true"></i></button><div class="fq-a"><div><p>With the purchase you get 100 million bonus tokens, the fuel for the agents. The panel shows how much each agent spent and warns you before they run out. After that, you top up with me or use a compatible key of your own. Without tokens, the whole CRM keeps working; only the agents stop.</p></div></div></div>
    <div class="fq-it"><button class="fq-q" type="button" aria-expanded="false">Does it work for those who operated in Brazil?<i aria-hidden="true"></i></button><div class="fq-a"><div><p>Since Provisional Measure 1,394/2026, offering bets to people in Brazil is prohibited, including by companies based abroad. CAIYUAN is not sold to operate in that market. If you are Brazilian and operate in countries where your license allows it, CAIYUAN runs with the currency, time zone and language of each house.</p></div></div></div>
    <div class="fq-it"><button class="fq-q" type="button" aria-expanded="false">What if Meta blocks my WhatsApp?<i aria-hidden="true"></i></button><div class="fq-a"><div><p>Meta only allows WhatsApp for real-money gaming with prior approval and in a few countries. CAIYUAN uses the official API and does not work around that rule. Where WhatsApp is not allowed, the journey uses SMS, email, push and pop-up, and the conversations and history stay in your database.</p></div></div></div>
-   <div class="fq-it"><button class="fq-q" type="button" aria-expanded="false">What if I lose your support?<i aria-hidden="true"></i></button><div class="fq-a"><div><p>O sistema roda no seu servidor e não depende de mim para funcionar. Você fica com o código-fonte completo, a documentação, os 64 tutoriais em 4 idiomas e o script de atualização, e qualquer programador que você contratar consegue manter.</p></div></div></div>
+   <div class="fq-it"><button class="fq-q" type="button" aria-expanded="false">What if I lose your support?<i aria-hidden="true"></i></button><div class="fq-a"><div><p>The system runs on your server and does not depend on me to operate. You keep the full source code, documentation, 64 tutorials in 4 languages and the update script, so any developer you hire can maintain it.</p></div></div></div>
    <div class="fq-it"><button class="fq-q" type="button" aria-expanded="false">What server do I need?<i aria-hidden="true"></i></button><div class="fq-a"><div><p>A Linux server with 2 vCPU, 4 GB of RAM and 40 GB of disk (Ubuntu 22.04 or 24.04). For many houses and high volume, 4 vCPU and 8 GB. It runs on Docker, with PostgreSQL and Redis.</p></div></div></div>
    <div class="fq-it"><button class="fq-q" type="button" aria-expanded="false">Is there gamification?<i aria-hidden="true"></i></button><div class="fq-a"><div><p>Yes. Challenges, login streaks, levels with points, a house currency with a store, tournaments with a live leaderboard, a wheel and website widgets. Self-excluded or at-risk players never take part, nothing rewards losses, and every mechanic has a budget and a control group, with the result measured in real profit.</p></div></div></div>
    <div class="fq-it"><button class="fq-q" type="button" aria-expanded="false">Can I see from GGR to net profit?<i aria-hidden="true"></i></button><div class="fq-a"><div><p>Yes. A waterfall shows GGR, bonus, NGR, tax, payment fees, royalty, affiliate commission, chargebacks, the cost of each channel, AI and staff, down to net profit, by house, country, channel, provider and affiliate. Each bar opens the source entries, and the agents send the daily, weekly and monthly report on Telegram, WhatsApp and e-mail.</p></div></div></div>

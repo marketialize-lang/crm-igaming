@@ -454,7 +454,7 @@
     "benefits": {
       "b1": "A temperature board that moves on its own, with the money in each column",
       "b2": "Connect your site via API in minutes — or start with sample data",
-      "b3": "Dashboard in Português, English and 中文 for the whole team",
+      "b3": "Dashboard in Portuguese, English, Chinese and Spanish for the whole team",
       "b4": "After the trial, the license is lifetime: the system and the data are yours"
     },
     "formTitle": "Create a free account — 2 days",
@@ -540,7 +540,7 @@
     "points": {
       "p1": "Source code and one-command install",
       "p2": "Your data never leaves your server",
-      "p3": "Support in Português, English and 中文"
+      "p3": "Support in Portuguese, English, Chinese and Spanish"
     },
     "buy": "Buy license",
     "talkToSales": "Talk to sales",
@@ -3305,7 +3305,7 @@
       "baseUrl": "Base URL (optional)",
       "baseUrlRequired": "Base URL (required)",
       "baseUrlHint": "Default: {url}",
-      "baseUrlCompatHint": "https address of the compatible API, e.g. https://api.example.com/v1",
+      "baseUrlCompatHint": "HTTPS address of the compatible API, e.g. https://api.example.com/v1",
       "apiKey": "API key",
       "keyKept": "Key saved (ends {last4}). Leave blank to keep it.",
       "keyHint": "Paste the provider key.",

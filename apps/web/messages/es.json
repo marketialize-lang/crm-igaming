@@ -454,7 +454,7 @@
     "benefits": {
       "b1": "Kanban por temperatura que se mueve solo, con el dinero de cada columna",
       "b2": "Conecte su casa por API en pocos minutos — o empiece con datos de ejemplo",
-      "b3": "Panel en português, English y 中文 para todo el equipo",
+      "b3": "Panel en portugués, inglés, chino y español para todo el equipo",
       "b4": "Tras la prueba, la licencia es vitalicia: el sistema y los datos son suyos"
     },
     "formTitle": "Crear cuenta gratis — 2 días",
@@ -540,7 +540,7 @@
     "points": {
       "p1": "Código fuente e instalación en 1 comando",
       "p2": "Sus datos nunca salen de su servidor",
-      "p3": "Soporte en português, English y 中文"
+      "p3": "Soporte en portugués, inglés, chino y español"
     },
     "buy": "Comprar licencia",
     "talkToSales": "Hablar con ventas",
@@ -3414,7 +3414,7 @@
     "controlPct": "Grupo de control (%)",
     "config": "Configuración JSON de la mecánica",
     "active": "Activar ahora",
-    "depositOptIn": "Permitir deposita y gana (opcional)",
+    "depositOptIn": "Permitir recompensas por depósito (opcional)",
     "depositWarning": "Desactivado por defecto. No hace falta depositar para jugar y el depósito no garantiza un premio. Revisa las reglas de la casa y el juego responsable antes de activarlo.",
     "save": "Guardar",
     "error": "No se pudo guardar. Revisa los campos y la configuración JSON.",
