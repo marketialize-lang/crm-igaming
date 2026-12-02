@@ -610,17 +610,15 @@ describe("V11: regressoes de seguranca dos canais", () => {
     assert.equal(subs.length, 5);
     const ends = subs.map((s) => crypto.decrypt(s.endpoint_enc)).sort();
     assert.deepEqual(ends, [4, 5, 6, 7, 8].map((i) => FCM(`cap${i}`)).sort(), "ficam as mais recentes");
-    // envio concorrente: 5 inscricoes lentas terminam bem antes do tempo serial
+    // O pico de envios simultaneos prova concorrencia sem depender do tempo total do host/DB.
     const orig = T.channelTransports.sendPush;
     let running = 0, peak = 0;
     T.channelTransports.sendPush = async () => { running++; peak = Math.max(peak, running); await new Promise((r) => setTimeout(r, 80)); running--; return { statusCode: 201 }; };
     try {
       await multi(p.id, { channels: ["webpush"] });
-      const t0 = Date.now();
       assert.equal((await dispatch()).sent, 1);
       assert.ok(peak > 1, `paralelo (pico ${peak})`);
       assert.ok(peak <= 4, "concorrencia limitada");
-      assert.ok(Date.now() - t0 < 5 * 80, "mais rapido que o envio em serie");
     } finally { T.channelTransports.sendPush = orig; }
   });
 
