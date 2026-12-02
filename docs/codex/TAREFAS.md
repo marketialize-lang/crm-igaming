@@ -377,6 +377,23 @@ Fila para o Chefe de obra puxar quando T35 a T39 estiverem em PR. Uma tarefa por
 ## T44 — Imagens da biblioteca nos modelos de WhatsApp/BM
 - Item do BACKLOG (baixa): usar as imagens versionadas da T31 no cabeçalho de mídia dos modelos WhatsApp/BM, com rastreio por casa e canal.
 
+## Rodada 11 — revisão final antes de vender (01/12, 22h45)
+
+Pedido do dono: deixar tudo corrigido. Uma tarefa por PR, CI verde, sem mexer em `site/index.html` (a página é do Claude; traduções da página ficam em `site/i18n/extra.py`).
+
+## T45 — Revisão de código das tarefas T35 a T44 (qa-revisor + backend + frontend)
+- Ler o diff de cada uma (PRs #31 a #43 no histórico do main) procurando: RLS faltando ou errada, consulta sem `brand_id`/tenant, rota sem permissão, segredo ou dado pessoal em log, falta de teste para caminho de erro, condição de corrida, jogo responsável (autoexcluído ou em risco recebendo oferta, missão, torneio, roleta ou mensagem; algo que premie perda), número inventado em tela ou relatório, texto sem tradução nos 4 idiomas, tela quebrada no celular.
+- Corrigir tudo o que achar, com teste para cada correção. Registrar em `docs/codex/REVISAO-T35-T44.md` o que foi encontrado e corrigido.
+
+## T46 — Revisão das traduções (docs-tutoriais)
+- Revisar `site/i18n/extra.py` (en, zh, es da página de vendas) e `apps/web/messages/*.json`: chinês simplificado natural para dono de casa de apostas chinês (termos do setor: 平台, 会员, 充值, 提现, 代理, 返水, 流水), espanhol neutro da América Latina, inglês de negócios. Corrigir frases literais, termos inconsistentes, chaves faltando e textos em português dentro de outro idioma. Em `extra.py`, não usar apóstrofo em textos que vão dentro de JavaScript. Rodar `python3 site/i18n/build.py` e conferir que nada ficou sem tradução.
+
+## T47 — Contrato de licença e termos (docs-tutoriais)
+- `docs/venda/CONTRATO-LICENCA.md` em pt/en/zh/es: licença vitalícia do código-fonte, uso em casas ilimitadas, permissão para modificar, proibição de revender o CAIYUAN como produto próprio, suporte vitalício com o escopo de `SUPORTE-VITALICIO.md`, atualizações grátis, sem garantia de resultado financeiro, responsabilidade do comprador pela licença de jogo e pelas leis do país onde opera (incluindo a proibição no Brasil pela MP 1.394/2026), proteção de dados, pagamento único por Pix ou USDT, sem reembolso após a entrega do código. Marcar no topo: "Modelo para revisão de advogado".
+
+## T48 — Dados de demonstração sem Brasil (instalacao-devops)
+- Em `apps/api/src/scripts/seed*.ts`, `scripts/tutorials/demo-*.py`, `demo-up.sh`, `capture.py` e `scripts/qa/v1-ui.py`: trocar a casa "Casa Brasil" por "Casa Colômbia" (moeda COP, fuso America/Bogota, bancos e métodos de pagamento colombianos, nomes de jogadores latino-americanos), mantendo as outras casas de exemplo. Nenhum BRL, PIX, Itaú, CPF ou CEP nos dados de exemplo. Ajustar os testes que dependem desses nomes. Não regravar vídeos (o Claude regrava).
+
 ## Depois das tarefas
 
 Ao terminar cada uma, atualize a seção "Estado" no fim deste arquivo com: tarefa · branch · link do PR · resumo de uma linha. Claude revisa e faz o merge.
