@@ -1,218 +1,218 @@
 WEBVTT
 
 1
-00:00:00.450 --> 00:00:02.052
+00:00:00.450 --> 00:00:02.273
 Instalação.
 
 2
-00:00:02.332 --> 00:00:09.345
+00:00:02.553 --> 00:00:09.182
 Neste vídeo você instala o CAIYUAN no seu próprio servidor, do zero, em cerca de trinta minutos.
 
 3
-00:00:09.625 --> 00:00:15.592
+00:00:09.462 --> 00:00:15.337
 Não precisa ser programador: é copiar e colar alguns comandos, na ordem.
 
 4
-00:00:17.017 --> 00:00:20.488
+00:00:16.783 --> 00:00:20.231
 Antes de começar, separe três coisas.
 
 5
-00:00:20.768 --> 00:00:30.625
+00:00:20.511 --> 00:00:30.229
 Primeiro, um servidor Linux, de qualquer provedor, com Ubuntu, dois processadores, quatro gigas de memória e quarenta de disco.
 
 6
-00:00:30.905 --> 00:00:37.105
+00:00:30.509 --> 00:00:36.639
 Se você tem muitas casas e muito volume, vá de quatro processadores e oito gigas.
 
 7
-00:00:37.385 --> 00:00:41.762
+00:00:36.919 --> 00:00:41.122
 Segundo, uma conta gratuita na Cloudflare com o seu domínio.
 
 8
-00:00:42.042 --> 00:00:48.532
+00:00:41.402 --> 00:00:47.648
 Terceiro, acesso ao servidor pelo terminal, o SSH, que o próprio provedor te entrega.
 
 9
-00:00:49.950 --> 00:00:56.231
+00:00:49.083 --> 00:00:55.411
 Passo um: instalar o Docker, que é o programa que roda o sistema inteiro em caixinhas separadas.
 
 10
-00:00:56.511 --> 00:00:59.448
+00:00:55.691 --> 00:00:58.791
 Entre no servidor e cole a primeira linha.
 
 11
-00:00:59.728 --> 00:01:03.827
+00:00:59.071 --> 00:01:02.995
 Depois a segunda, que libera o seu usuário para usar o Docker.
 
 12
-00:01:04.107 --> 00:01:07.485
+00:01:03.275 --> 00:01:06.688
 Saia do terminal e entre de novo para valer.
 
 13
-00:01:08.917 --> 00:01:12.400
+00:01:08.117 --> 00:01:11.542
 Passo dois: copiar o sistema para o servidor.
 
 14
-00:01:12.680 --> 00:01:16.256
+00:01:11.822 --> 00:01:15.479
 Você recebe o código-fonte num repositório privado.
 
 15
-00:01:16.536 --> 00:01:20.715
+00:01:15.759 --> 00:01:19.880
 Rode o comando com o endereço dele e entre na pasta crm.
 
 16
-00:01:20.995 --> 00:01:24.327
+00:01:20.160 --> 00:01:23.504
 Tudo daqui para frente acontece dentro dessa pasta.
 
 17
-00:01:25.750 --> 00:01:29.570
+00:01:24.950 --> 00:01:28.781
 Passo três: escolher como o painel vai ser acessado.
 
 18
-00:01:29.850 --> 00:01:37.872
+00:01:29.061 --> 00:01:37.049
 O jeito recomendado é o túnel da Cloudflare, porque você ganha HTTPS, proteção contra ataque e não abre nenhuma porta no servidor.
 
 19
-00:01:38.152 --> 00:01:45.327
+00:01:37.329 --> 00:01:44.167
 No painel da Cloudflare, vá em Zero Trust, Networks, Tunnels e crie um túnel do tipo Cloudflared.
 
 20
-00:01:45.607 --> 00:01:50.240
+00:01:44.447 --> 00:01:49.115
 Na tela de instalação, copie só o token, aquele texto longo.
 
 21
-00:01:50.520 --> 00:01:58.368
+00:01:49.395 --> 00:01:56.883
 Em Public Hostname, aponte o seu endereço, por exemplo crm ponto sua casa ponto com, para o serviço proxy na porta oitenta.
 
 22
-00:01:58.648 --> 00:02:02.491
+00:01:57.163 --> 00:02:01.029
 Depois, rode o instalador com o token e o endereço.
 
 23
-00:02:03.917 --> 00:02:20.101
+00:02:02.450 --> 00:02:18.611
 Se preferir não usar a Cloudflare, existe a opção de HTTPS direto: aponte o domínio para o IP do servidor, libere as portas oitenta e quatrocentos e quarenta e três, e rode o instalador com o domínio e o seu e-mail.
 
 24
-00:02:20.381 --> 00:02:22.808
+00:02:18.891 --> 00:02:21.329
 O certificado é emitido sozinho.
 
 25
-00:02:23.088 --> 00:02:31.725
+00:02:21.609 --> 00:02:30.294
 E se você só quer testar no seu computador, use a opção local e abra o endereço localhost, porta oito mil e oitenta.
 
 26
-00:02:33.150 --> 00:02:35.855
+00:02:31.717 --> 00:02:34.271
 O instalador faz o resto sozinho.
 
 27
-00:02:36.135 --> 00:02:48.384
+00:02:34.551 --> 00:02:46.881
 Ele cria o arquivo ponto env com senhas e chaves aleatórias, fecha as portas para fora, sobe o banco de dados, as filas, a API, o painel e o túnel, e prepara o banco.
 
 28
-00:02:48.664 --> 00:02:53.447
+00:02:47.161 --> 00:02:52.118
 No final, mostra o endereço do painel e o usuário administrador.
 
 29
-00:02:53.727 --> 00:02:58.348
+00:02:52.398 --> 00:02:57.193
 Guarde uma cópia do arquivo ponto env num lugar seguro, fora do servidor.
 
 30
-00:02:59.783 --> 00:03:02.744
+00:02:58.617 --> 00:03:01.566
 Passo cinco: o primeiro acesso.
 
 31
-00:03:03.024 --> 00:03:07.169
+00:03:01.846 --> 00:03:05.956
 Abra o endereço, entre com o administrador e troque a senha.
 
 32
-00:03:07.449 --> 00:03:20.881
+00:03:06.236 --> 00:03:19.459
 O assistente de primeira configuração abre sozinho e te leva pela mão: idioma, empresa e moeda base, a primeira casa com país, moeda e fuso, a licença e a chave de API.
 
 33
-00:03:21.161 --> 00:03:25.306
+00:03:19.739 --> 00:03:23.803
 Se fechar sem querer, ele está aqui no menu de tutoriais.
 
 34
-00:03:26.750 --> 00:03:30.605
+00:03:25.217 --> 00:03:29.002
 Na tela de licença você carrega o arquivo que recebeu.
 
 35
-00:03:30.885 --> 00:03:35.285
+00:03:29.282 --> 00:03:33.508
 No teste de dois dias é uma licença de teste, com tudo liberado.
 
 36
-00:03:35.565 --> 00:03:42.833
+00:03:33.788 --> 00:03:41.114
 Quando chegar a licença definitiva, é só carregar aqui de novo, sem reinstalar nada e sem perder dados.
 
 37
-00:03:44.250 --> 00:03:47.443
+00:03:42.550 --> 00:03:45.673
 O último passo é ligar a plataforma da casa.
 
 38
-00:03:47.723 --> 00:03:56.152
+00:03:45.953 --> 00:03:54.788
 Gere a chave de API e entregue ao programador da plataforma a chave, o segredo, o endereço do webhook e o contrato de eventos.
 
 39
-00:03:56.432 --> 00:04:00.542
+00:03:55.068 --> 00:03:59.422
 Isso tem um vídeo só para ele: Integração de eventos.
 
 40
-00:04:01.983 --> 00:04:04.572
+00:04:00.850 --> 00:04:03.451
 Recomendo ligar o backup automático.
 
 41
-00:04:04.852 --> 00:04:10.251
+00:04:03.731 --> 00:04:09.164
 Crie um bucket no R2 da Cloudflare e um token só de leitura e escrita.
 
 42
-00:04:10.531 --> 00:04:19.935
+00:04:09.444 --> 00:04:18.767
 Gere o par de chaves do backup com o primeiro comando e guarde as três linhas num cofre de senhas, fora do servidor: sem elas não há restauração.
 
 43
-00:04:20.215 --> 00:04:26.171
+00:04:19.047 --> 00:04:25.084
 Coloque os dados do R2 e a chave pública no ponto env e rode o instalador de novo.
 
 44
-00:04:26.451 --> 00:04:32.303
+00:04:25.364 --> 00:04:31.506
 A partir daí, todo dia às três da manhã, o banco sai criptografado para o R2.
 
 45
-00:04:32.583 --> 00:04:35.439
+00:04:31.786 --> 00:04:34.561
 Teste a restauração uma vez por mês.
 
 46
-00:04:36.883 --> 00:04:39.693
+00:04:35.983 --> 00:04:38.770
 Quatro comandos resolvem o dia a dia.
 
 47
-00:04:39.973 --> 00:04:42.690
+00:04:39.050 --> 00:04:41.708
 O primeiro mostra se está tudo de pé.
 
 48
-00:04:42.970 --> 00:04:47.428
+00:04:41.988 --> 00:04:46.551
 O segundo mostra os registros da API, para quando algo não chega.
 
 49
-00:04:47.708 --> 00:04:55.289
+00:04:46.831 --> 00:04:54.262
 O terceiro atualiza para uma versão nova: ele faz backup, migra e volta sozinho para a versão anterior se algo falhar.
 
 50
-00:04:55.569 --> 00:04:59.377
+00:04:54.542 --> 00:04:58.385
 O quarto para tudo, e os dados continuam guardados.
 
 51
-00:05:00.817 --> 00:05:02.697
+00:04:59.817 --> 00:05:01.721
 Três dicas para fechar.
 
 52
-00:05:02.977 --> 00:05:06.960
+00:05:02.001 --> 00:05:06.006
 Guarde o ponto env e as chaves do backup fora do servidor.
 
 53
-00:05:07.240 --> 00:05:12.313
+00:05:06.286 --> 00:05:11.371
 Mantenha o relógio do servidor sincronizado, porque a integração depende dele.
 
 54
-00:05:12.593 --> 00:05:19.838
+00:05:11.651 --> 00:05:18.699
 E se tiver dúvida em qualquer tela, use o botão de interrogação no topo ou fale comigo direto no WhatsApp ou no Telegram.
 
