@@ -467,6 +467,7 @@ Ao terminar cada uma, atualize a seção "Estado" no fim deste arquivo com: tare
 
 | T44 | codex/t44-imagens-modelos-bm → main | [#43](https://github.com/marketialize-lang/crm-igaming/pull/43) | Imagens versionadas aprovadas em modelos WhatsApp/BM, validação por casa/canal, upload Meta e URL assinada |
 | T46 | codex/t46-traducoes → main | [#45](https://github.com/marketialize-lang/crm-igaming/pull/45) | Revisão das traduções do painel e do site, com chinês de iGaming natural e resíduos em português corrigidos |
+| T47 | codex/t47-contrato → main | [#46](https://github.com/marketialize-lang/crm-igaming/pull/46) | Minutas de licença vitalícia em quatro idiomas com escopo de suporte, dados e conformidade local |
 
 | T39 | codex/t39-licenca-suporte → main | [#37](https://github.com/marketialize-lang/crm-igaming/pull/37) | Licença padrão vitalícia e ilimitada com todos os módulos, suporte por chamados e atualizações futuras grátis |
 
