@@ -50,7 +50,8 @@
     "vipServiceQueue": "VIP queue",
     "freeMissions": "Free missions",
     "support": "Support",
-    "updates": "Updates"
+    "updates": "Updates",
+    "gamification": "Gamification"
   },
   "login": {
     "titleA": "Sign in to",
