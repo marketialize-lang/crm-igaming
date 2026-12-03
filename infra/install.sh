@@ -382,9 +382,9 @@ say "Construindo e subindo (a primeira vez demora alguns minutos)"
 "${COMPOSE[@]}" "${PROFILES[@]}" up -d --build
 
 say "Aguardando o sistema ficar saudavel"
-for i in $(seq 1 60); do
+for i in $(seq 1 180); do
   if "${COMPOSE[@]}" exec -T proxy wget -qO- http://127.0.0.1:8081/api/v1/health >/dev/null 2>&1; then ok "Sistema no ar"; break; fi
-  [ "$i" = 60 ] && die "O sistema nao respondeu. Veja os logs: docker compose -f infra/docker-compose.yml --env-file .env logs api"
+  [ "$i" = 180 ] && die "O sistema nao respondeu. Veja os logs: docker compose -f infra/docker-compose.yml --env-file .env logs api"
   sleep 5
 done
 
