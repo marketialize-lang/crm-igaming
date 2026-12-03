@@ -13,6 +13,8 @@ set -eu
 OUT=/tmp/crm-proxy
 mkdir -p "$OUT"
 MODE="${CRM_PROXY_MODE:-local}"
+# O Caddy so usa o padrao de {$ACME_EMAIL:...} quando a variavel NAO existe; vazia (modos local e tunnel) quebra a config.
+[ -n "${ACME_EMAIL:-}" ] || export ACME_EMAIL="admin@localhost"
 case "$MODE" in
   tunnel|https|local) ;;
   *) echo "[proxy] CRM_PROXY_MODE invalido: '$MODE' (use tunnel, https ou local)" >&2; exit 1 ;;
