@@ -403,7 +403,7 @@ Pedido do dono: deixar tudo corrigido. Uma tarefa por PR, CI verde, sem mexer em
 - Rodar `infra/update.sh` em seguida e confirmar que a volta automática funciona se a atualização falhar de propósito.
 - PR próprio `codex/t49-teste-instalador`, CI verde. Seja econômico: sem refatorações fora do necessário.
 
-## Rodada 13 — ligar uma casa nova sem programador (03/12)
+## Rodada 13 — ligar uma casa nova sem programador (03/12) — ordem: T52, T50, T51
 
 Problema real (programador parceiro do dono): ligar cada casa pelo contrato de eventos assinado exige programador, e operadores chineses lançam casa nova toda semana. Objetivo: **a 2ª casa da mesma plataforma liga em minutos, sem código**, sem tirar nenhuma função. Todos os caminhos abaixo alimentam o MESMO fluxo de eventos de hoje (mesma deduplicação, mesmos testes, mesmo lucro real). O webhook assinado continua sendo o caminho mais completo.
 
@@ -418,6 +418,14 @@ Problema real (programador parceiro do dono): ligar cada casa pelo contrato de e
 - **Importação por planilha (CSV/Excel)** de jogadores, depósitos e saques, manual ou buscando de uma URL agendada, com mapeamento de colunas e relatório de linhas recusadas.
 - **Kit do programador:** exemplos prontos de envio do contrato de eventos em PHP, Java, Node, Python e Go, com assinatura, na pasta `docs/integracao/exemplos/`.
 - Testes, docs em 4 idiomas, tutoriais `new-house-wizard.json` e `import-spreadsheet.json`.
+
+## T52 — Conexão à prova de leigo: pixel, planilha com IA e assistente que vê a tela (prioridade máxima da Rodada 13)
+Regra do dono: tem que funcionar para quem NÃO tem programador e não sabe qual plataforma usa. Fazer na ordem:
+- **Planilha com IA (o piso universal, funciona com qualquer plataforma do mundo):** o dono exporta o relatório que o admin da plataforma já tem (jogadores, depósitos, saques), em CSV/Excel, cabeçalhos em qualquer idioma (chinês, português, inglês, espanhol), e arrasta no painel. O agente de Configuração usa os tokens da casa para reconhecer sozinho as colunas (id, telefone, valor, moeda, data, status) e mostra a prévia para confirmar com 1 clique. O mapeamento fica salvo: nas próximas vezes é só arrastar. Também aceita buscar o arquivo de uma URL ou pasta agendada. Sem tokens de IA, cai para mapeamento manual com sugestões por nome de coluna.
+- **Pixel CAIYUAN:** um código de uma linha para colar "no mesmo lugar onde você cola o Pixel do Facebook". Captura visita, cadastro, login e depósito no navegador, com regras por endereço da página e um "modo gravar": o dono abre o próprio site, faz um cadastro e um depósito de teste, e o sistema aprende sozinho onde estão os dados. Deixar claro na tela o que o pixel não garante (depósito confirmado no servidor) e sugerir postback ou planilha para fechar o valor.
+- **Assistente de conexão que vê a tela:** no assistente "Ligar casa nova", o dono pode mandar print do admin da plataforma, e o agente de Configuração diz, no idioma dele, onde clicar para exportar o relatório ou onde fica o campo de postback. Nunca pede senha da plataforma.
+- **Termômetro da conexão:** por casa, mostrar o que já chega (cadastros, depósitos, saques, apostas) e o que falta, com o próximo passo sugerido.
+- Testes com planilhas reais de exemplo em chinês e português, docs em 4 idiomas, tutoriais `connect-spreadsheet-ai.json` e `connect-pixel.json`.
 
 ## Depois das tarefas
 
