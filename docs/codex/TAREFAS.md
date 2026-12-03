@@ -403,6 +403,22 @@ Pedido do dono: deixar tudo corrigido. Uma tarefa por PR, CI verde, sem mexer em
 - Rodar `infra/update.sh` em seguida e confirmar que a volta automática funciona se a atualização falhar de propósito.
 - PR próprio `codex/t49-teste-instalador`, CI verde. Seja econômico: sem refatorações fora do necessário.
 
+## Rodada 13 — ligar uma casa nova sem programador (03/12)
+
+Problema real (programador parceiro do dono): ligar cada casa pelo contrato de eventos assinado exige programador, e operadores chineses lançam casa nova toda semana. Objetivo: **a 2ª casa da mesma plataforma liga em minutos, sem código**, sem tirar nenhuma função. Todos os caminhos abaixo alimentam o MESMO fluxo de eventos de hoje (mesma deduplicação, mesmos testes, mesmo lucro real). O webhook assinado continua sendo o caminho mais completo.
+
+## T50 — Postback S2S e conector de banco somente leitura
+- **Postback (URL com parâmetros):** o painel gera, por casa, URLs prontas para cadastro, depósito, saque, aposta e bônus, no formato que as plataformas e sistemas de afiliados já aceitam (`https://crm/.../pb/<token>?event=deposit&uid={user_id}&amount={amount}&currency={currency}&ts={time}`). Token por casa, assinatura opcional, lista de IPs opcional, deduplicação por id da transação, mapeamento dos nomes de parâmetro na tela. O dono só cola as URLs no admin da plataforma.
+- **Conector de banco somente leitura (MySQL, PostgreSQL, SQL Server):** a casa informa host, usuário só-leitura e tabelas; tela de mapeamento (tabela/coluna → campo do CRM) com prévia de 20 linhas; sincronização incremental a cada 1 minuto por coluna de id/data; senha guardada cifrada; consulta sempre com limite e tempo máximo. Teste de conexão e de mapeamento antes de ativar.
+- Testes de cada caminho (duplicado, fora de ordem, moeda, fuso), docs em 4 idiomas e tutoriais `connect-postback.json` e `connect-database.json`.
+
+## T51 — Modelos de integração e importação por planilha
+- **Modelo por plataforma:** ao ligar a 1ª casa de uma plataforma, salvar o modelo (método, mapeamento de campos, nomes de parâmetro, moedas). Casa nova: "Usar o modelo da plataforma X" → só falta a chave/URL dela. Exportar/importar modelo em arquivo para repassar entre instalações.
+- **Assistente "Ligar casa nova"** em 3 passos: escolher método (modelo pronto, postback, banco, webhook, planilha), colar credenciais, ver o primeiro evento chegar (reusar "Validar minha integração").
+- **Importação por planilha (CSV/Excel)** de jogadores, depósitos e saques, manual ou buscando de uma URL agendada, com mapeamento de colunas e relatório de linhas recusadas.
+- **Kit do programador:** exemplos prontos de envio do contrato de eventos em PHP, Java, Node, Python e Go, com assinatura, na pasta `docs/integracao/exemplos/`.
+- Testes, docs em 4 idiomas, tutoriais `new-house-wizard.json` e `import-spreadsheet.json`.
+
 ## Depois das tarefas
 
 Ao terminar cada uma, atualize a seção "Estado" no fim deste arquivo com: tarefa · branch · link do PR · resumo de uma linha. Claude revisa e faz o merge.
