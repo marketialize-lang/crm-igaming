@@ -3,6 +3,8 @@ import { config } from "../config.js";
 
 export const CSRF_HEADER = "x-crm-request";
 const INGEST_PATH = "/api/v1/events";
+const SPREADSHEET_UPLOAD_PATH = /^\/api\/v1\/brands\/[0-9a-f-]{36}\/spreadsheets\/(?:suggest|import)$/i;
+const AI_SCREEN_PATH = /^\/api\/v1\/ai\/analyses\/[0-9a-f-]{36}\/setup\/screen$/i;
 /** API publica do site da casa (navegador do jogador): autenticada por chave + token HMAC, sem cookie, entao fora do CSRF e com CORS aberto. */
 export const SITE_API_PREFIX = "/api/v1/public/";
 const MUTATING = new Set(["POST", "PUT", "PATCH", "DELETE"]);
@@ -23,12 +25,14 @@ export function jsonBodies() {
     req.rawBody = buf;
   };
   const big = express.json({ limit: process.env.INGEST_BODY_LIMIT ?? "2mb", verify, type: () => true });
+  const spreadsheet = express.json({ limit: process.env.SPREADSHEET_BODY_LIMIT ?? "8mb", verify });
   const small = express.json({ limit: process.env.API_BODY_LIMIT ?? "256kb", verify });
   // Unica excecao de formulario: recibos de SMS do Twilio (assinados por X-Twilio-Signature, validado no servico).
   const form = express.urlencoded({ extended: false, limit: "64kb", parameterLimit: 200, verify });
   const smsReceipt = /^\/api\/v1\/public\/sms\/[0-9a-f-]{36}\/receipt$/i;
   return (req: Request, res: Response, next: NextFunction) => {
     if (req.path === INGEST_PATH) return big(req, res, next);
+    if (req.method === "POST" && (SPREADSHEET_UPLOAD_PATH.test(req.path) || AI_SCREEN_PATH.test(req.path))) return spreadsheet(req, res, next);
     if (req.method === "POST" && smsReceipt.test(req.path) && /^application\/x-www-form-urlencoded/i.test(String(req.headers["content-type"] ?? ""))) return form(req, res, next);
     return small(req, res, next);
   };

@@ -39,6 +39,7 @@ export interface IntegrationValidationResult {
   currency: string;
   totals: { events: number; accepted: number; rejected: number };
   eventTypes: { type: string; count: number; rejected: number }[];
+  reports: { reportType: string; arrived: boolean; events: number; limitedFeatures: string[] }[];
   missingRequiredEvents: string[];
   missingRecommendedEvents: string[];
   duplicates: { eventIds: number; transactions: number };
@@ -46,6 +47,18 @@ export interface IntegrationValidationResult {
   currencyIssues: { mismatched: number; missing: number };
   timezoneIssues: { rejectedTimestamp: number; acceptedWithoutOffset: number };
   requiredFields: { field: string; count: number }[];
+}
+
+export type SpreadsheetReport = "players" | "deposits" | "withdrawals" | "bets_ggr" | "bonuses" | "payment_transactions";
+export interface SpreadsheetMappingRule { from: string; to: string }
+export interface SpreadsheetSuggestion {
+  reportType: SpreadsheetReport; headers: string[]; rules: SpreadsheetMappingRule[];
+  preview: Record<string, unknown>[]; rowCount: number; aiUsed: boolean; mappingReused: boolean; fields: string[];
+}
+export interface SpreadsheetImportResult {
+  reportType: SpreadsheetReport; rowCount: number; accepted: number; duplicate: number; rejected: number;
+  rejectedRows: { row: number; status: string; reason: string | null }[];
+  duplicateRows: { row: number; status: string; reason: string | null }[];
 }
 
 export interface EventLogItem {
@@ -94,6 +107,10 @@ export interface DataSource {
   putFieldMapping(brandId: string, rules: FieldMappingRule[]): Promise<{ rules: FieldMappingRule[] }>;
   connectionTest(brandId: string, sample: unknown): Promise<ConnectionTestResult>;
   validateIntegration(brandId: string): Promise<IntegrationValidationResult>;
+  getSpreadsheetMappings(brandId: string): Promise<{ mappings: { reportType: SpreadsheetReport; rules: SpreadsheetMappingRule[] }[] }>;
+  suggestSpreadsheetMapping(brandId: string, input: { reportType: SpreadsheetReport; filename: string; contentBase64: string; language: Locale; agentId?: string }): Promise<SpreadsheetSuggestion>;
+  saveSpreadsheetMapping(brandId: string, input: { reportType: SpreadsheetReport; rules: SpreadsheetMappingRule[]; sourceHeaders: string[] }): Promise<{ saved: boolean }>;
+  importSpreadsheet(brandId: string, input: { reportType: SpreadsheetReport; filename: string; contentBase64: string; rules?: SpreadsheetMappingRule[]; confirm: true }): Promise<SpreadsheetImportResult>;
   listEvents(brandId: string, params: { status?: string; type?: string; cursor?: string | null }): Promise<Paginated<EventLogItem>>;
   reprocessEvent(brandId: string, eventId: string): Promise<void>;
   // kanban e jogadores

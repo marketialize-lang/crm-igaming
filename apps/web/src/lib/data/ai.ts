@@ -191,6 +191,8 @@ export const aiAnalysesApi = {
   partner: (id: string, body: AnalysisScope & { partnerId: string; period: string }) => req<AnalysisResult>("POST", `/ai/analyses/${id}/partner`, body),
   setup: (id: string, body: AnalysisScope & { topic: "install" | "connection" | "channels"; question: string }) =>
     req<AnalysisResult>("POST", `/ai/analyses/${id}/setup`, body),
+  setupScreen: (id: string, body: AnalysisScope & { question: string; imageBase64: string }) =>
+    req<{ summary: string; nextSteps: string[]; stored: false }>("POST", `/ai/analyses/${id}/setup/screen`, body),
 };
 
 export type AiCampaignDraft = {

@@ -12,6 +12,8 @@ import { BrandsService } from "./brands/brands.service.js";
 import { BrandsController } from "./brands/brands.controller.js";
 import { IntegrationsService } from "./integrations/integrations.service.js";
 import { IntegrationsController } from "./integrations/integrations.controller.js";
+import { SpreadsheetsController } from "./integrations/spreadsheets.controller.js";
+import { SpreadsheetsService } from "./integrations/spreadsheets.service.js";
 import { IngestService } from "./ingest/ingest.service.js";
 import { IngestController } from "./ingest/ingest.controller.js";
 import { StatsService } from "./engine/stats.service.js";
@@ -136,6 +138,7 @@ import { NextBestActionService } from "./next-best-action/next-best-action.servi
     BrandsController,
     CostController,
     IntegrationsController,
+    SpreadsheetsController,
     IngestController,
     PlayersController,
     DashboardController,
@@ -182,6 +185,7 @@ import { NextBestActionService } from "./next-best-action/next-best-action.servi
     AuthService,
     BrandsService,
     IntegrationsService,
+    SpreadsheetsService,
     IngestService,
     StatsService,
     ProcessorService,

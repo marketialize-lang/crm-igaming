@@ -102,6 +102,10 @@ export const apiSource: DataSource = {
   putFieldMapping: (brandId, rules) => req("PUT", `/brands/${brandId}/field-mapping`, { rules }),
   connectionTest: (brandId, sample) => req("POST", `/brands/${brandId}/connection-test`, { sample }),
   validateIntegration: (brandId) => req("POST", `/brands/${brandId}/integration-validation`),
+  getSpreadsheetMappings: (brandId) => req("GET", `/brands/${brandId}/spreadsheets/mappings`),
+  suggestSpreadsheetMapping: (brandId, input) => req("POST", `/brands/${brandId}/spreadsheets/suggest`, input),
+  saveSpreadsheetMapping: (brandId, input) => req("POST", `/brands/${brandId}/spreadsheets/mapping`, input),
+  importSpreadsheet: (brandId, input) => req("POST", `/brands/${brandId}/spreadsheets/import`, input),
   listEvents: (brandId, p) => req("GET", `/brands/${brandId}/events${qs(p)}`),
   reprocessEvent: (brandId, eventId) => req("POST", `/brands/${brandId}/events/${eventId}/reprocess`),
 

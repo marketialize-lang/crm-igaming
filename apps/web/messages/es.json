@@ -282,7 +282,32 @@
       "timezoneIssues": "Fecha/hora con zona inválida o ausente: {n}",
       "rejected": "Rechazados: {n}",
       "byType": "Eventos por tipo",
-      "privacy": "El informe muestra conteos; no expone payloads ni datos personales de jugadores."
+      "privacy": "El informe muestra conteos; no expone payloads ni datos personales de jugadores.",
+      "reports": {
+        "title": "Informes recibidos",
+        "types": {
+          "players": "Jugadores",
+          "deposits": "Depósitos",
+          "withdrawals": "Retiros",
+          "bets_ggr": "Apuestas y GGR por juego",
+          "bonuses": "Bonos",
+          "payment_transactions": "Transacciones de pago"
+        },
+        "arrived": "Recibido: {n}",
+        "missing": "Aún no recibido",
+        "limits": "Sin este informe, estas funciones quedan limitadas: {features}",
+        "features": {
+          "automations": "automatizaciones",
+          "agents": "agentes",
+          "real_profit": "beneficio real",
+          "profit_proof": "prueba de beneficio",
+          "money_queue": "cola de dinero",
+          "withdrawal_radar": "radar de retiros",
+          "game_analytics": "análisis por juego",
+          "bonus_effectiveness": "efectividad de bonos",
+          "payment_fees": "cálculo de comisiones de pago en el beneficio real"
+        }
+      }
     },
     "defaultKeyName": "Plataforma",
     "apiKeys": "Claves de API",
@@ -349,7 +374,48 @@
     "reprocess": "Reprocesar",
     "loadMore": "Cargar más",
     "examples": "Ejemplos de código",
-    "examplesDesc": "Listos para que el desarrollador de la casa los copie: firma y envío de eventos."
+    "examplesDesc": "Listos para que el desarrollador de la casa los copie: firma y envío de eventos.",
+    "spreadsheet": {
+      "title": "Importar una hoja de cálculo",
+      "description": "Suba un CSV o Excel .xlsx exportado desde cualquier plataforma. La importación crea eventos v1 y sigue el mismo procesamiento que las demás fuentes. Límite: 5 MB y 30.000 filas.",
+      "report": "Tipo de informe",
+      "file": "Archivo CSV o XLSX",
+      "aiAgent": "Agente de configuración (opcional)",
+      "manualFallback": "Sin IA: sugerencias por el nombre de las columnas",
+      "mappingSaved": "Mapeo guardado: revise la vista previa y confirme.",
+      "firstMapping": "En la primera importación, revise y guarde el mapeo.",
+      "privacy": "La IA recibe solo los encabezados; las filas con datos personales no se envían a la IA. Los datos de contacto aparecen ocultos en la vista previa.",
+      "analyze": "Leer archivo y sugerir columnas",
+      "readError": "No se pudo leer el archivo. Compruebe el formato y el tamaño.",
+      "reused": "Se reutilizó el mapeo guardado para {n} filas.",
+      "aiSuggested": "La IA sugirió un mapeo para {n} filas. Revíselo antes de importar.",
+      "manualSuggested": "Se sugirieron columnas a partir de los encabezados para {n} filas. Revise antes de importar.",
+      "mapColumn": "Mapear columna {header}",
+      "ignore": "Ignorar columna",
+      "confirmImport": "Confirmar e importar",
+      "importError": "Falló la importación. Revise el mapeo e inténtelo de nuevo.",
+      "result": "Aceptados: {accepted} · duplicados: {duplicate} · rechazados: {rejected}",
+      "rejectedRows": "Filas rechazadas",
+      "rowIssue": "Fila {row}: {reason}",
+      "players": "Jugadores",
+      "deposits": "Depósitos",
+      "withdrawals": "Retiros",
+      "bets_ggr": "Apuestas y GGR por juego",
+      "bonuses": "Bonos",
+      "payment_transactions": "Transacciones de pago"
+    },
+    "screenGuide": {
+      "title": "Asistente de conexión con captura de pantalla",
+      "description": "Suba una captura del panel de administración de la plataforma y pregunte dónde encontrar la exportación de informes o la configuración del postback. El agente responde en el idioma del panel.",
+      "privacy": "Nunca suba pantallas con contraseñas, tokens, datos de jugadores o pagos. La imagen se procesa para esta respuesta y no se guarda. El asistente no pedirá credenciales.",
+      "agent": "Agente de configuración",
+      "chooseAgent": "Elija un agente",
+      "image": "Captura PNG, JPG o WebP (hasta 4 MB)",
+      "question": "¿Qué está buscando?",
+      "ask": "Analizar captura",
+      "asking": "Analizando…",
+      "error": "No se pudo analizar la captura. Compruebe la configuración de IA e inténtelo de nuevo."
+    }
   },
   "settings": {
     "titleA": "Configurar",

@@ -282,7 +282,32 @@
       "timezoneIssues": "时区无效或缺失的时间戳：{n}",
       "rejected": "已拒绝：{n}",
       "byType": "按类型查看事件",
-      "privacy": "报告仅显示汇总数量；不会暴露原始载荷或会员个人数据。"
+      "privacy": "报告仅显示汇总数量；不会暴露原始载荷或会员个人数据。",
+      "reports": {
+        "title": "已收到的数据报表",
+        "types": {
+          "players": "会员",
+          "deposits": "充值",
+          "withdrawals": "提现",
+          "bets_ggr": "投注与按游戏统计的 GGR",
+          "bonuses": "优惠与红利",
+          "payment_transactions": "支付交易"
+        },
+        "arrived": "已收到：{n}",
+        "missing": "尚未收到",
+        "limits": "缺少此报表时，以下功能数据会受限：{features}",
+        "features": {
+          "automations": "自动化",
+          "agents": "智能助手",
+          "real_profit": "实际利润",
+          "profit_proof": "利润验证",
+          "money_queue": "资金队列",
+          "withdrawal_radar": "提现雷达",
+          "game_analytics": "游戏分析",
+          "bonus_effectiveness": "优惠效果",
+          "payment_fees": "实际利润中的支付手续费计算"
+        }
+      }
     },
     "defaultKeyName": "平台",
     "apiKeys": "API密钥",
@@ -349,7 +374,48 @@
     "reprocess": "重新处理",
     "loadMore": "加载更多",
     "examples": "代码示例",
-    "examplesDesc": "供站点开发人员直接复制：签名并推送事件。"
+    "examplesDesc": "供站点开发人员直接复制：签名并推送事件。",
+    "spreadsheet": {
+      "title": "导入报表",
+      "description": "上传任意平台导出的 CSV 或 Excel .xlsx。导入内容会转换为 v1 事件，并经过与其他来源相同的处理流程。限制：5 MB、30,000 行。",
+      "report": "报表类型",
+      "file": "CSV 或 XLSX 文件",
+      "aiAgent": "配置助手（可选）",
+      "manualFallback": "不使用 AI：根据列名提供建议",
+      "mappingSaved": "已保存映射：请检查预览并确认。",
+      "firstMapping": "首次导入时，请检查并保存字段映射。",
+      "privacy": "AI 只会读取表头；不会将包含个人数据的行发送给 AI。预览中的联系方式已遮蔽。",
+      "analyze": "读取文件并建议列映射",
+      "readError": "无法读取文件，请检查格式和大小。",
+      "reused": "已对 {n} 行重用保存的映射。",
+      "aiSuggested": "AI 为 {n} 行提供了映射建议，请检查后再导入。",
+      "manualSuggested": "根据列名为 {n} 行提供了建议，请检查后再导入。",
+      "mapColumn": "映射列 {header}",
+      "ignore": "忽略此列",
+      "confirmImport": "确认并导入",
+      "importError": "导入失败，请检查映射后重试。",
+      "result": "已接收：{accepted} · 重复：{duplicate} · 拒绝：{rejected}",
+      "rejectedRows": "被拒绝的行",
+      "rowIssue": "第 {row} 行：{reason}",
+      "players": "会员",
+      "deposits": "充值",
+      "withdrawals": "提现",
+      "bets_ggr": "投注与按游戏统计的 GGR",
+      "bonuses": "优惠与红利",
+      "payment_transactions": "支付交易"
+    },
+    "screenGuide": {
+      "title": "截图连接助手",
+      "description": "上传平台后台截图，询问如何找到报表导出或 S2S 回调设置。配置助手会使用当前界面的语言回复。",
+      "privacy": "请勿上传含有密码、令牌、会员信息或支付数据的画面。图片仅用于生成本次答复，不会保存。助手不会索要登录信息。",
+      "agent": "配置助手",
+      "chooseAgent": "选择助手",
+      "image": "PNG、JPG 或 WebP 截图（最大 4 MB）",
+      "question": "您想查找什么？",
+      "ask": "分析截图",
+      "asking": "正在分析…",
+      "error": "无法分析截图。请检查 AI 配置后重试。"
+    }
   },
   "settings": {
     "titleA": "站点",

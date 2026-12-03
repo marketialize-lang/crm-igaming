@@ -282,7 +282,32 @@
       "timezoneIssues": "Data/hora com fuso inválido ou ausente: {n}",
       "rejected": "Rejeitados: {n}",
       "byType": "Eventos por tipo",
-      "privacy": "O relatório mostra contagens; não expõe payloads nem dados pessoais de jogadores."
+      "privacy": "O relatório mostra contagens; não expõe payloads nem dados pessoais de jogadores.",
+      "reports": {
+        "title": "Relatórios recebidos",
+        "types": {
+          "players": "Jogadores",
+          "deposits": "Depósitos",
+          "withdrawals": "Saques",
+          "bets_ggr": "Apostas e GGR por jogo",
+          "bonuses": "Bônus",
+          "payment_transactions": "Transações de pagamento"
+        },
+        "arrived": "Recebido: {n}",
+        "missing": "Ainda não chegou",
+        "limits": "Sem esse relatório ficam limitados: {features}",
+        "features": {
+          "automations": "automações",
+          "agents": "agentes",
+          "real_profit": "lucro real",
+          "profit_proof": "prova de lucro",
+          "money_queue": "fila de dinheiro",
+          "withdrawal_radar": "radar de saque",
+          "game_analytics": "análises por jogo",
+          "bonus_effectiveness": "efetividade dos bônus",
+          "payment_fees": "cálculo de taxas de pagamento no lucro real"
+        }
+      }
     },
     "defaultKeyName": "Plataforma",
     "apiKeys": "Chaves de API",
@@ -349,7 +374,48 @@
     "reprocess": "Reprocessar",
     "loadMore": "Carregar mais",
     "examples": "Exemplos de código",
-    "examplesDesc": "Prontos para o desenvolvedor da casa copiar: assinatura e envio de eventos."
+    "examplesDesc": "Prontos para o desenvolvedor da casa copiar: assinatura e envio de eventos.",
+    "spreadsheet": {
+      "title": "Importar planilha",
+      "description": "Envie CSV ou Excel .xlsx de qualquer plataforma. A importação cria eventos v1 e passa pelo mesmo processamento das outras fontes. Limite: 5 MB e 30.000 linhas.",
+      "report": "Tipo de relatório",
+      "file": "Arquivo CSV ou XLSX",
+      "aiAgent": "Agente de configuração (opcional)",
+      "manualFallback": "Sem IA: sugestões pelo nome das colunas",
+      "mappingSaved": "Mapeamento salvo: confira a prévia e confirme.",
+      "firstMapping": "Na primeira vez, confira e salve o mapeamento.",
+      "privacy": "A IA recebe somente os cabeçalhos; linhas com dados pessoais não são enviadas à IA. Contatos aparecem mascarados na prévia.",
+      "analyze": "Ler arquivo e sugerir colunas",
+      "readError": "Não foi possível ler o arquivo. Verifique o tipo e o tamanho.",
+      "reused": "Mapeamento salvo reutilizado em {n} linhas.",
+      "aiSuggested": "A IA sugeriu um mapeamento para {n} linhas. Confira antes de importar.",
+      "manualSuggested": "Sugestões pelo nome dos cabeçalhos em {n} linhas. Confira antes de importar.",
+      "mapColumn": "Mapear coluna {header}",
+      "ignore": "Ignorar coluna",
+      "confirmImport": "Confirmar e importar",
+      "importError": "A importação falhou. Confira o mapeamento e tente novamente.",
+      "result": "Aceitos: {accepted} · duplicados: {duplicate} · recusados: {rejected}",
+      "rejectedRows": "Linhas recusadas",
+      "rowIssue": "Linha {row}: {reason}",
+      "players": "Jogadores",
+      "deposits": "Depósitos",
+      "withdrawals": "Saques",
+      "bets_ggr": "Apostas e GGR por jogo",
+      "bonuses": "Bônus",
+      "payment_transactions": "Transações de pagamento"
+    },
+    "screenGuide": {
+      "title": "Assistente de conexão por captura de tela",
+      "description": "Envie uma captura do admin da plataforma e pergunte onde encontrar uma opção de exportação ou postback. O agente responde no idioma do painel.",
+      "privacy": "Nunca envie telas com senhas, tokens, dados de jogadores ou pagamentos. A imagem é processada para esta resposta e não é guardada. O assistente não solicita credenciais.",
+      "agent": "Agente de configuração",
+      "chooseAgent": "Escolha um agente",
+      "image": "Captura PNG, JPG ou WebP (até 4 MB)",
+      "question": "O que você está procurando?",
+      "ask": "Analisar captura",
+      "asking": "Analisando…",
+      "error": "Não foi possível analisar a captura. Verifique se a IA está configurada e tente novamente."
+    }
   },
   "settings": {
     "titleA": "Configurar",

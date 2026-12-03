@@ -282,7 +282,32 @@
       "timezoneIssues": "Timestamp with invalid or missing time zone: {n}",
       "rejected": "Rejected: {n}",
       "byType": "Events by type",
-      "privacy": "The report shows counts only; it does not expose payloads or players’ personal data."
+      "privacy": "The report shows counts only; it does not expose payloads or players’ personal data.",
+      "reports": {
+        "title": "Reports received",
+        "types": {
+          "players": "Players",
+          "deposits": "Deposits",
+          "withdrawals": "Withdrawals",
+          "bets_ggr": "Bets and GGR by game",
+          "bonuses": "Bonuses",
+          "payment_transactions": "Payment transactions"
+        },
+        "arrived": "Received: {n}",
+        "missing": "Not received yet",
+        "limits": "Without this report, these features are limited: {features}",
+        "features": {
+          "automations": "automations",
+          "agents": "agents",
+          "real_profit": "real profit",
+          "profit_proof": "profit proof",
+          "money_queue": "money queue",
+          "withdrawal_radar": "withdrawal radar",
+          "game_analytics": "game analytics",
+          "bonus_effectiveness": "bonus effectiveness",
+          "payment_fees": "payment-fee calculation in real profit"
+        }
+      }
     },
     "defaultKeyName": "Platform",
     "apiKeys": "API keys",
@@ -349,7 +374,48 @@
     "reprocess": "Reprocess",
     "loadMore": "Load more",
     "examples": "Code samples",
-    "examplesDesc": "Ready for the platform developer to copy: signing and sending events."
+    "examplesDesc": "Ready for the platform developer to copy: signing and sending events.",
+    "spreadsheet": {
+      "title": "Import a spreadsheet",
+      "description": "Upload a CSV or Excel .xlsx export from any platform. The import creates v1 events and uses the same processing path as other sources. Limit: 5 MB and 30,000 rows.",
+      "report": "Report type",
+      "file": "CSV or XLSX file",
+      "aiAgent": "Setup agent (optional)",
+      "manualFallback": "Without AI: suggestions from column names",
+      "mappingSaved": "Saved mapping: review the preview and confirm.",
+      "firstMapping": "For the first import, review and save the mapping.",
+      "privacy": "AI receives headers only; rows containing personal data are not sent to AI. Contact details are masked in the preview.",
+      "analyze": "Read file and suggest columns",
+      "readError": "Could not read the file. Check its type and size.",
+      "reused": "Reused saved mapping for {n} rows.",
+      "aiSuggested": "AI suggested a mapping for {n} rows. Review before importing.",
+      "manualSuggested": "Suggested columns from header names for {n} rows. Review before importing.",
+      "mapColumn": "Map column {header}",
+      "ignore": "Ignore column",
+      "confirmImport": "Confirm and import",
+      "importError": "Import failed. Check the mapping and try again.",
+      "result": "Accepted: {accepted} · duplicates: {duplicate} · rejected: {rejected}",
+      "rejectedRows": "Rejected rows",
+      "rowIssue": "Row {row}: {reason}",
+      "players": "Players",
+      "deposits": "Deposits",
+      "withdrawals": "Withdrawals",
+      "bets_ggr": "Bets and GGR by game",
+      "bonuses": "Bonuses",
+      "payment_transactions": "Payment transactions"
+    },
+    "screenGuide": {
+      "title": "Connection assistant from a screenshot",
+      "description": "Upload a screenshot of the platform admin and ask where to find an export or postback setting. The setup agent replies in the dashboard language.",
+      "privacy": "Never upload screens containing passwords, tokens, player details or payment data. The image is processed for this answer and is not stored. The assistant will not ask for credentials.",
+      "agent": "Setup agent",
+      "chooseAgent": "Choose an agent",
+      "image": "PNG, JPG or WebP screenshot (up to 4 MB)",
+      "question": "What are you looking for?",
+      "ask": "Analyze screenshot",
+      "asking": "Analyzing…",
+      "error": "Could not analyze the screenshot. Check AI setup and try again."
+    }
   },
   "settings": {
     "titleA": "Brand",

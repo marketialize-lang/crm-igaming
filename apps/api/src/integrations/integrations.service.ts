@@ -135,6 +135,10 @@ export class IntegrationsService {
           count(*) filter (where status = 'rejected')::int as rejected
         from events_raw where brand_id = ${brandId} and received_at >= now() - interval '30 days'
         group by type`);
+      const paymentReport = await one(tx, sql`select count(*)::int as count from events_raw where brand_id = ${brandId}
+        and received_at >= now() - interval '30 days' and status <> 'rejected'
+        and type in ('deposito','deposito_iniciado','deposito_falhou','saque_solicitado','saque_pago','saque_recusado','saque_cancelado')
+        and (payload ? 'method' or payload ? 'gateway' or payload ? 'fee')`);
       const totals = await one(tx, sql`
         select count(*)::int as total,
           count(*) filter (where status <> 'rejected')::int as accepted,
@@ -167,6 +171,18 @@ export class IntegrationsService {
       }
       const eventTypes = counts.map((row) => ({ type: row.type ?? "unknown", count: row.count, rejected: row.rejected }));
       const byType = new Map(eventTypes.map((row) => [row.type, row.count - row.rejected]));
+      const reports = [
+        { reportType: "players", eventTypes: ["cadastro", "atualizacao_jogador"], limitedFeatures: ["automations", "agents"] },
+        { reportType: "deposits", eventTypes: ["deposito"], limitedFeatures: ["real_profit", "automations", "agents", "profit_proof"] },
+        { reportType: "withdrawals", eventTypes: ["saque_solicitado", "saque_pago"], limitedFeatures: ["real_profit", "money_queue", "withdrawal_radar"] },
+        { reportType: "bets_ggr", eventTypes: ["aposta", "resumo_apostas"], limitedFeatures: ["real_profit", "game_analytics"] },
+        { reportType: "bonuses", eventTypes: ["bonus_concedido"], limitedFeatures: ["real_profit", "bonus_effectiveness"] },
+        { reportType: "payment_transactions", eventTypes: [], limitedFeatures: ["payment_fees"] },
+      ].map((report) => {
+        const count = report.reportType === "payment_transactions" ? Number(paymentReport?.count ?? 0) : report.eventTypes.reduce((sum, type) => sum + (byType.get(type) ?? 0), 0);
+        const limitations = report.reportType === "payment_transactions" ? report.limitedFeatures : count > 0 ? [] : report.limitedFeatures;
+        return { reportType: report.reportType, arrived: count > 0, events: count, limitedFeatures: limitations };
+      });
       const requiredTypes = ["cadastro", "deposito"];
       const recommendedTypes = ["deposito_iniciado", "saque_solicitado", "saque_pago", "chargeback", "autoexclusao"];
       const missingRequiredEvents = requiredTypes.filter((type) => !byType.get(type));
@@ -190,6 +206,7 @@ export class IntegrationsService {
         timezone, currency,
         totals: { events: total, accepted: n(totals?.accepted), rejected: n(totals?.rejected) },
         eventTypes, missingRequiredEvents, missingRecommendedEvents,
+        reports,
         duplicates: { eventIds: n(duplicateEvents?.count), transactions: n(duplicateTransactions?.count) },
         delayedEvents: n(totals?.delayed),
         currencyIssues: { mismatched: n(totals?.currency_mismatch), missing: n(totals?.currency_missing) },

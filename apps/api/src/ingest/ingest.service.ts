@@ -274,12 +274,19 @@ export class IngestService {
    * sem HMAC (nao e exposta por HTTP). Retorna quantos eventos foram aceitos.
    */
   async ingestInternal(tenantId: string, brandId: string, events: Record<string, unknown>[]): Promise<number> {
+    const results = await this.ingestInternalDetailed(tenantId, brandId, events);
+    return results.filter((r) => r.status === "accepted").length;
+  }
+
+  /** Mesmo processamento v1 das origens internas, com resultado por evento para relatórios de importação. */
+  async ingestInternalDetailed(tenantId: string, brandId: string, events: Record<string, unknown>[]): Promise<Array<{ eventId: string | null; status: "accepted" | "duplicate" | "rejected"; reason?: string }>> {
     const accepted: { id: string; occurredAt: number; player: string }[] = [];
+    const outcomes: Array<{ eventId: string | null; status: "accepted" | "duplicate" | "rejected"; reason?: string }> = [];
     await this.db.withTenant(tenantId, async (tx) => {
       const brandRow = await one(tx, sql`select settings->'countries'->>0 as country from brands where id = ${brandId}`);
       for (const e of events) {
         const v = validateEvent(e);
-        if (!v.ok) continue;
+        if (!v.ok) { outcomes.push({ eventId: v.eventId, status: "rejected", reason: v.reason }); continue; }
         const payload = protectPayload(this.crypto, v.event, { original: null, country: brandRow?.country ?? null });
         const ins = await one(tx, sql`
           insert into events_raw (tenant_id, brand_id, event_id, type, player_ext_id, occurred_at, payload, status, historical, fresh)
@@ -287,12 +294,15 @@ export class IngestService {
                   ${JSON.stringify(payload)}::jsonb, 'pending', ${v.historical}, false)
           on conflict (brand_id, event_id) where status <> 'rejected' do nothing
           returning id`);
-        if (ins) accepted.push({ id: String(ins.id), occurredAt: new Date(v.event.occurred_at).getTime(), player: v.event.player_id });
+        if (ins) {
+          accepted.push({ id: String(ins.id), occurredAt: new Date(v.event.occurred_at).getTime(), player: v.event.player_id });
+          outcomes.push({ eventId: v.event.event_id, status: "accepted" });
+        } else outcomes.push({ eventId: v.event.event_id, status: "duplicate" });
       }
     });
     accepted.sort((a, b) => a.occurredAt - b.occurredAt);
     if (accepted.length) await this.queue.enqueueEvents(tenantId, accepted.map((a) => ({ id: a.id, player: a.player })));
-    return accepted.length;
+    return outcomes;
   }
 
   /** Hook de seguranca: alerta de chave usada a partir de IP novo (implementado em SecurityService). */

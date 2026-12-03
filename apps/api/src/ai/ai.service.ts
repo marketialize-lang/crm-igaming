@@ -66,7 +66,7 @@ const pseudo = (crypto: CryptoService, playerId: string) => `J-${crypto.lookupHa
 
 const SYSTEM_BASE = "You are an assistant inside a CRM for online gambling operators. Reply ONLY with one valid JSON object, no markdown, no commentary. Never invent numbers: use only the data given.";
 
-interface Ctx { user: SessionUser; fn: string; ip?: string; brandId?: string; agentId?: string; agentVersion?: number; useDefaultModel?: boolean; extraInputTokens?: number; onUsage?: (usage: { model: string; costUsd: number }) => void }
+interface Ctx { user: SessionUser; fn: string; ip?: string; brandId?: string; agentId?: string; agentVersion?: number; useDefaultModel?: boolean; extraInputTokens?: number; imagePng?: string; onUsage?: (usage: { model: string; costUsd: number }) => void }
 
 @Injectable()
 export class AiService {
@@ -238,7 +238,7 @@ export class AiService {
     let exhausted = false;
     let estimated = false;
     try {
-      out = await operation({ provider, baseUrl, apiKey: this.crypto.decrypt(s.row.api_key_enc, aiKeyAad(user.tenantId)), model: s.model, system, user: userMsg, maxTokens });
+      out = await operation({ provider, baseUrl, apiKey: this.crypto.decrypt(s.row.api_key_enc, aiKeyAad(user.tenantId)), model: s.model, system, user: userMsg, maxTokens, ...(c.imagePng ? { imagePng: c.imagePng } : {}) });
       estimated = !out.inputTokens || !out.outputTokens;
       if (!out.inputTokens) out.inputTokens = Math.ceil((system.length + userMsg.length) / 4) + (c.extraInputTokens ?? 0);
       if (!out.outputTokens) out.outputTokens = fallbackOutputTokens ?? Math.ceil(out.text.length / 4);

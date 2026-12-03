@@ -30,7 +30,7 @@ import {
   type TimelineItem,
   type WsServerMessage,
 } from "@crm/shared/browser";
-import { ApiRequestError, type DataSource, type EventLogItem, type FieldMappingRule, type UserItem } from "./types";
+import { ApiRequestError, type DataSource, type EventLogItem, type FieldMappingRule, type SpreadsheetMappingRule, type SpreadsheetReport, type UserItem } from "./types";
 import { mockExtensions } from "./mock-ext";
 
 const HOUR = 3_600_000;
@@ -497,6 +497,7 @@ const mappings: Record<string, FieldMappingRule[]> = {
     { from: "amount_cents", to: "amount", transform: "cents_to_decimal" },
   ],
 };
+const sheetMappings: Record<string, Partial<Record<SpreadsheetReport, SpreadsheetMappingRule[]>>> = {};
 const eventLog: Record<string, EventLogItem[]> = {};
 function logEvent(brandId: string, type: string, playerExt: string, status: EventLogItem["status"] = "accepted", reason: string | null = null) {
   const list = (eventLog[brandId] ??= []);
@@ -847,11 +848,48 @@ export const mockSource: DataSource = {
       brandId, windowDays: 30, score: events.length ? 100 : 0, timezone: "UTC", currency: "USD",
       totals: { events: events.length, accepted: events.filter((e) => e.status !== "rejected").length, rejected: events.filter((e) => e.status === "rejected").length },
       eventTypes: [...counts].map(([type, count]) => ({ type, count, rejected: events.filter((e) => e.type === type && e.status === "rejected").length })),
+      reports: [
+        { reportType: "players", eventTypes: ["cadastro"], limitedFeatures: ["automations", "agents"] },
+        { reportType: "deposits", eventTypes: ["deposito"], limitedFeatures: ["real_profit", "automations", "agents", "profit_proof"] },
+        { reportType: "withdrawals", eventTypes: ["saque_solicitado", "saque_pago"], limitedFeatures: ["real_profit", "money_queue", "withdrawal_radar"] },
+        { reportType: "bets_ggr", eventTypes: ["aposta", "resumo_apostas"], limitedFeatures: ["real_profit", "game_analytics"] },
+        { reportType: "bonuses", eventTypes: ["bonus_concedido"], limitedFeatures: ["real_profit", "bonus_effectiveness"] },
+        { reportType: "payment_transactions", eventTypes: [], limitedFeatures: ["payment_fees"] },
+      ].map((row) => { const n = row.eventTypes.reduce((sum, type) => sum + (counts.get(type) ?? 0), 0); return { reportType: row.reportType, events: n, arrived: n > 0, limitedFeatures: row.reportType === "payment_transactions" || !n ? row.limitedFeatures : [] }; }),
       missingRequiredEvents: required.filter((type) => !counts.has(type)),
       missingRecommendedEvents: recommended.filter((type) => !counts.has(type)),
       duplicates: { eventIds: 0, transactions: 0 }, delayedEvents: 0,
       currencyIssues: { mismatched: 0, missing: 0 }, timezoneIssues: { rejectedTimestamp: 0, acceptedWithoutOffset: 0 }, requiredFields: [],
     };
+  },
+  async getSpreadsheetMappings(brandId) {
+    await wait();
+    return { mappings: Object.entries(sheetMappings[brandId] ?? {}).map(([reportType, rules]) => ({ reportType: reportType as SpreadsheetReport, rules: structuredClone(rules ?? []) })) };
+  },
+  async suggestSpreadsheetMapping(_brandId, input) {
+    await wait(150);
+    const text = atob(input.contentBase64);
+    const header = (text.split(/\r?\n/, 1)[0] ?? "").replace(/^\uFEFF/, "");
+    const headers = header.split(/[,;\t]/).map((v) => v.replace(/^"|"$/g, "").trim());
+    const fields = ["player_id", "name", "phone", "email", "amount", "currency", "occurred_at", "transaction_id", "status", "method", "gateway", "fee", "bet_id", "stake", "payout", "category", "game_id", "provider", "bonus_grant_id", "bonus_type", "country"];
+    const rules = headers.flatMap((from) => {
+      const match = fields.find((f) => f.replaceAll("_", "") === from.toLowerCase().replace(/[\s_\-]/g, ""));
+      return match ? [{ from, to: match }] : [];
+    });
+    return { reportType: input.reportType, headers, rules, preview: [], rowCount: text.split(/\r?\n/).length - 1, aiUsed: false, mappingReused: false, fields };
+  },
+  async saveSpreadsheetMapping(brandId, input) {
+    await wait();
+    const byReport = sheetMappings[brandId] ??= {};
+    byReport[input.reportType] = structuredClone(input.rules);
+    return { saved: true };
+  },
+  async importSpreadsheet(brandId, input) {
+    await wait(250);
+    const text = atob(input.contentBase64);
+    const rows = Math.max(0, text.split(/\r?\n/).length - 1);
+    for (let i = 0; i < rows; i++) logEvent(brandId, input.reportType === "players" ? "cadastro" : input.reportType === "deposits" ? "deposito" : input.reportType === "withdrawals" ? "saque_solicitado" : input.reportType === "bets_ggr" ? "aposta" : input.reportType === "bonuses" ? "bonus_concedido" : "deposito", `sheet-row-${i}`);
+    return { reportType: input.reportType, rowCount: rows, accepted: rows, duplicate: 0, rejected: 0, rejectedRows: [], duplicateRows: [] };
   },
   async listEvents(brandId, { status, type, cursor }) {
     await wait();

@@ -99,8 +99,12 @@ export const aiTransport = {
   async call(i: AiCallInput): Promise<AiCallOutput> {
     const timeout = i.timeoutMs ?? 45_000;
     if (i.provider === "anthropic") {
+      const content = i.imagePng ? [
+        { type: "text", text: i.user },
+        { type: "image", source: { type: "base64", media_type: "image/png", data: i.imagePng } },
+      ] : [{ type: "text", text: i.user }];
       const r = await post(`${trimSlash(i.baseUrl)}/v1/messages`, { "x-api-key": i.apiKey, "anthropic-version": "2023-06-01" }, {
-        model: i.model, max_tokens: i.maxTokens, system: i.system, messages: [{ role: "user", content: i.user }],
+        model: i.model, max_tokens: i.maxTokens, system: i.system, messages: [{ role: "user", content: i.imagePng ? content : i.user }],
       }, timeout);
       if (r.status < 200 || r.status >= 300) throw providerError(r.status, r.json);
       const text = (r.json?.content ?? []).filter((c: any) => c?.type === "text").map((c: any) => String(c.text ?? "")).join("");
