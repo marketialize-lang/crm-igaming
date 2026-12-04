@@ -13,6 +13,7 @@ import { dateTime } from "@/lib/format";
 import { cn } from "@/lib/cn";
 import { ScreenGuide, SpreadsheetConnector } from "@/components/spreadsheet-connector";
 import { PixelConnector } from "@/components/pixel-connector";
+import { IntegrationTemplates } from "@/components/integration-templates";
 import { PostbackConnector } from "@/components/postback-connector";
 import { DatabaseConnector } from "@/components/database-connector";
 
@@ -37,6 +38,7 @@ export default function IntegrationsPage() {
         <Mapping brandId={brandId} />
         <ConnectionTest brandId={brandId} />
       </div>
+      <IntegrationTemplates brandId={brandId} />
       <IntegrationValidation brandId={brandId} />
       <div className="grid gap-5 xl:grid-cols-2">
         <SpreadsheetConnector brandId={brandId} />

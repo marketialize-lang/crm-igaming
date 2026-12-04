@@ -505,6 +505,49 @@
         "bet": "Bet",
         "bonus": "Bonus"
       }
+    },
+    "templates": {
+      "title": "Connect a new brand",
+      "description": "Set up in three steps and reuse a safe platform mapping.",
+      "method": "Connection method",
+      "template": "Platform template",
+      "noTemplate": "Configure without a template",
+      "apply": "Apply template and validate",
+      "credentialsHint": "Enter credentials unique to this brand on the selected method screen. Templates never copy secrets.",
+      "templateReady": "Template for {platform} selected.",
+      "credentialPrompt": "No template? Configure the connection in Integrations below.",
+      "openSettings": "Open integration settings",
+      "validationHint": "After the first event arrives, validate fields, currencies, and duplicates.",
+      "validate": "Run validation",
+      "validated": "Validation complete: {events} events analyzed, readiness {score}%.",
+      "manage": "Save, import, or export templates",
+      "platformName": "Platform name",
+      "currencies": "Currencies, comma separated",
+      "saveCurrent": "Save current mapping",
+      "import": "Import JSON",
+      "export": "Export template",
+      "delete": "Delete template",
+      "error": "Could not save the template.",
+      "methods": {
+        "webhook": "Webhook",
+        "postback": "Postback",
+        "database": "Read-only database",
+        "spreadsheet": "Spreadsheet"
+      },
+      "steps": {
+        "1": {
+          "title": "Choose a method",
+          "body": "Use a template or choose an event source."
+        },
+        "2": {
+          "title": "Configure credentials",
+          "body": "Enter credentials unique to this brand."
+        },
+        "3": {
+          "title": "Validate the first event",
+          "body": "Confirm the event arrives correctly."
+        }
+      }
     }
   },
   "settings": {

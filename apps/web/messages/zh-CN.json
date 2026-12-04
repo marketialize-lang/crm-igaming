@@ -505,6 +505,49 @@
         "bet": "投注",
         "bonus": "奖金"
       }
+    },
+    "templates": {
+      "title": "连接新站点",
+      "description": "分三步完成配置，并复用安全的平台映射。",
+      "method": "连接方式",
+      "template": "平台模板",
+      "noTemplate": "不使用模板进行配置",
+      "apply": "应用模板并验证",
+      "credentialsHint": "请在所选方式的页面填写该站点专属凭据。模板不会复制密钥。",
+      "templateReady": "已选择 {platform} 模板。",
+      "credentialPrompt": "没有模板？请在下方集成页面配置连接。",
+      "openSettings": "打开集成设置",
+      "validationHint": "首个事件到达后，验证字段、币种和重复数据。",
+      "validate": "运行验证",
+      "validated": "验证完成：已分析 {events} 个事件，就绪度 {score}%。",
+      "manage": "保存、导入或导出模板",
+      "platformName": "平台名称",
+      "currencies": "币种，逗号分隔",
+      "saveCurrent": "保存当前映射",
+      "import": "导入 JSON",
+      "export": "导出模板",
+      "delete": "删除模板",
+      "error": "无法保存模板。",
+      "methods": {
+        "webhook": "Webhook",
+        "postback": "Postback",
+        "database": "只读数据库",
+        "spreadsheet": "表格"
+      },
+      "steps": {
+        "1": {
+          "title": "选择方式",
+          "body": "使用模板或选择事件来源。"
+        },
+        "2": {
+          "title": "配置凭据",
+          "body": "填写此站点专属凭据。"
+        },
+        "3": {
+          "title": "验证首个事件",
+          "body": "确认事件正常到达。"
+        }
+      }
     }
   },
   "settings": {

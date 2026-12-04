@@ -289,6 +289,22 @@
     "zh-CN": "新建站点时可复用允许的设置，并通过临时链接邀请技术人员。示例验证只检查格式，不代表真实事件已送达。",
     "es": "Para casas nuevas, reutilice los ajustes permitidos e invite al técnico con un enlace temporal. La validación solo comprueba el formato; no confirma una entrega real."
    }
+  },
+  {
+   "kind": "screen",
+   "route": "/integrations",
+   "actions": [
+    {
+     "wait": 900
+    }
+   ],
+   "highlight": "[data-tour=integration-wizard]",
+   "narration": {
+    "pt-BR": "O assistente organiza a conexão em três passos: escolha webhook, postback, banco ou planilha; aplique um modelo da plataforma se houver; depois valide quando o primeiro evento chegar.",
+    "en": "The assistant organizes setup in three steps: choose webhook, postback, database, or spreadsheet; apply a platform template if available; then validate when the first event arrives.",
+    "zh-CN": "助手将接入分为三步：选择 webhook、postback、数据库或表格；如有平台模板则应用；收到首个事件后进行验证。",
+    "es": "El asistente organiza la conexión en tres pasos: elija webhook, postback, base de datos o planilla; aplique una plantilla de plataforma si existe y valide cuando llegue el primer evento."
+   }
   }
  ]
 }

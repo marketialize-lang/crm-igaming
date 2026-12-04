@@ -32,10 +32,10 @@
       "actions": [{ "wait": 900 }],
       "highlight": "[data-tour=field-mapping]",
       "narration": {
-        "pt-BR": "Corrija o mapeamento ou o emissor na plataforma e valide novamente. O relatório traz contagens agregadas; ele não expõe dados pessoais de jogadores.",
-        "en": "Fix the platform mapping or sender and validate again. The report contains aggregated counts and does not expose players' personal data.",
-        "zh-CN": "修正平台映射或发送端后重新验证。报告仅包含汇总数量，不会暴露玩家个人数据。",
-        "es": "Corrija el mapeo o el emisor de la plataforma y vuelva a validar. El informe contiene conteos agregados y no expone datos personales de jugadores."
+        "pt-BR": "Se a plataforma já tem um modelo salvo, aplique-o antes de validar. Corrija campos e moedas na tela de conexão e valide novamente; o relatório mostra o que falta sem expor dados pessoais.",
+        "en": "If a platform template is saved, apply it before validating. Correct fields and currencies on the connection screen and validate again; the report shows what is missing without exposing personal data.",
+        "zh-CN": "如果已保存平台模板，请在验证前应用。到连接页面修正字段和币种后再次验证；报告会显示缺项且不暴露个人数据。",
+        "es": "Si existe una plantilla de la plataforma, aplíquela antes de validar. Corrija campos y monedas en la pantalla de conexión y vuelva a validar; el informe muestra lo que falta sin exponer datos personales."
       }
     },
     { "kind": "end" }

@@ -13,6 +13,8 @@ import { BrandsController } from "./brands/brands.controller.js";
 import { IntegrationsService } from "./integrations/integrations.service.js";
 import { IntegrationsController } from "./integrations/integrations.controller.js";
 import { SpreadsheetsController } from "./integrations/spreadsheets.controller.js";
+import { IntegrationTemplatesController } from "./integrations/integration-templates.controller.js";
+import { IntegrationTemplatesService } from "./integrations/integration-templates.service.js";
 import { SpreadsheetsService } from "./integrations/spreadsheets.service.js";
 import { ExternalEventKeysService } from "./integrations/external-event-keys.service.js";
 import { PostbackController } from "./integrations/postback.controller.js";
@@ -150,6 +152,7 @@ import { HouseSetupService } from "./house-setup/house-setup.service.js";
     SpreadsheetsController,
     PostbackController,
     DatabaseIntegrationsController,
+    IntegrationTemplatesController,
     PixelConnectController,
     PublicPixelController,
     IngestController,
@@ -200,6 +203,7 @@ import { HouseSetupService } from "./house-setup/house-setup.service.js";
     BrandsService,
     IntegrationsService,
     SpreadsheetsService,
+    IntegrationTemplatesService,
     ExternalEventKeysService,
     PostbackService,
     DatabaseIntegrationsService,
