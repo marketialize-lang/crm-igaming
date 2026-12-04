@@ -216,6 +216,41 @@
     "zh-CN": "每个系统用一个密钥。重复的事件不会重复入库,因为同一个事件编号只接收一次。第一个事件到达后,实时指示灯会确认接入成功。",
     "es": "Genere una clave por sistema. Un evento repetido no se duplica, porque cada identificador entra una sola vez. Cuando llegue el primer evento, el indicador en vivo confirma que todo está bien."
    }
+  },
+  {
+   "kind": "steps",
+   "bullets": {
+    "pt-BR": [
+     "Em Configurações, escolha “Nova casa a partir de…” e informe os dados exclusivos da casa.",
+     "Confirme moeda e país; regras de temperatura e contas de pagamento ligadas podem ser reaproveitadas.",
+     "Gere o convite do técnico. O link expira em sete dias e mostra apenas dados de conexão, sem acesso ao CRM.",
+     "Peça ao técnico para validar o formato do evento e depois aguarde a primeira entrega real no painel."
+    ],
+    "en": [
+     "In Settings, choose “New brand from…” and enter the details unique to this brand.",
+     "Confirm currency and country; temperature rules and linked payment accounts can be reused.",
+     "Create the technician invite. The link expires in seven days and shows connection details only, with no CRM access.",
+     "Ask the technician to validate the event format, then wait for the first real delivery in the dashboard."
+    ],
+    "zh-CN": [
+     "在设置中选择“从现有站点新建…”，填写此站点独有的信息。",
+     "确认币种和国家/地区；可复用温度规则和已关联的支付账户。",
+     "创建技术人员邀请。链接七天后过期，只显示连接信息，不提供 CRM 访问权限。",
+     "请技术人员验证事件格式，然后在面板等待首个真实事件。"
+    ],
+    "es": [
+     "En Configuración, elija “Crear casa a partir de…” e indique los datos propios de esta casa.",
+     "Confirme la moneda y el país; se pueden reutilizar las reglas de temperatura y las cuentas de pago vinculadas.",
+     "Genere la invitación técnica. El enlace vence en siete días y solo muestra datos de conexión, sin acceso al CRM.",
+     "Pida al técnico validar el formato del evento y espere la primera entrega real en el panel."
+    ]
+   },
+   "narration": {
+    "pt-BR": "Para casas nuevas, aproveite as configurações permitidas e convide o técnico por um link temporário. A validação do exemplo verifica apenas o formato; ela não confirma a entrega real.",
+    "en": "For new brands, reuse the allowed settings and invite the technician with a temporary link. Sample validation checks format only; it does not confirm real delivery.",
+    "zh-CN": "新建站点时可复用允许的设置，并通过临时链接邀请技术人员。示例验证只检查格式，不代表真实事件已送达。",
+    "es": "Para casas nuevas, reutilice los ajustes permitidos e invite al técnico con un enlace temporal. La validación solo comprueba el formato; no confirma una entrega real."
+   }
   }
  ]
 }

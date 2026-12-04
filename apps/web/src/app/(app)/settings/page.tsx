@@ -2,9 +2,9 @@
 import Link from "next/link";
 import { useQueryClient } from "@tanstack/react-query";
 import { useTranslations } from "next-intl";
-import { useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { Copy, Plus, Save, Thermometer, Palette, Globe2, Languages } from "lucide-react";
-import { TEMPERATURE_COLORS, TEMPERATURE_ICONS, validateRules, type BrandSettings, type Locale, type TemperatureRules } from "@crm/shared/browser";
+import { TEMPERATURE_COLORS, TEMPERATURE_ICONS, validateRules, type Brand, type BrandSettings, type Locale, type TemperatureRules } from "@crm/shared/browser";
 import { ds } from "@/lib/data";
 import { useApp } from "@/components/providers";
 import { BrandTabs, useBrandForPage } from "@/components/brand-tabs";
@@ -16,6 +16,7 @@ import { SecurityPanel } from "@/components/security-panel";
 import { PixelPanel } from "@/components/pixel-panel";
 import { HelpButton } from "@/components/help-button";
 import { cn } from "@/lib/cn";
+import { req } from "@/lib/data/http";
 
 const CURRENCIES = ["USD", "BRL", "INR", "PHP", "MXN", "EUR", "USDT", "IDR", "VND", "THB", "MYR", "NGN", "KES", "ARS", "CLP", "COP", "PEN", "BDT", "PKR"];
 
@@ -33,6 +34,11 @@ function BrandSettingsPanel() {
   const [cloneOpen, setCloneOpen] = useState(false);
   const [newOpen, setNewOpen] = useState(false);
   const [cloneName, setCloneName] = useState("");
+  const [templateOpen, setTemplateOpen] = useState(false);
+  const [templateName, setTemplateName] = useState("");
+  const [templateCurrency, setTemplateCurrency] = useState("USD");
+  const [templateCountry, setTemplateCountry] = useState("BR");
+  const [templateDomain, setTemplateDomain] = useState("");
   const [error, setError] = useState<string | null>(null);
   const timezones = useMemo(() => {
     try {
@@ -74,6 +80,14 @@ function BrandSettingsPanel() {
     setCloneName("");
     setBrandId(b.id);
   }
+  async function cloneTemplate() {
+    setError(null);
+    try {
+      const b = await req<Brand>("POST", `/brands/${brand!.id}/clone-template`, { name: templateName, currency: templateCurrency.toUpperCase(), country: templateCountry.toUpperCase(), ...(templateDomain ? { domain: templateDomain } : {}) });
+      await qc.invalidateQueries({ queryKey: ["brands"] });
+      setTemplateOpen(false); setTemplateName(""); setTemplateDomain(""); setBrandId(b.id);
+    } catch (e) { setError(e instanceof Error ? e.message : String(e)); }
+  }
   async function createNew() {
     const b = await ds.createBrand({ name: cloneName || t("newBrandDefault") });
     await qc.invalidateQueries({ queryKey: ["brands"] });
@@ -105,6 +119,9 @@ function BrandSettingsPanel() {
             <button className="btn-ghost" onClick={() => setCloneOpen(true)} disabled={!can("brands.manage")}>
               <Copy size={15} /> {t("clone")}
             </button>
+            <button className="btn-ghost" onClick={() => { setTemplateName(""); setTemplateCurrency(String(brand!.settings.currency ?? "USD")); setTemplateCountry(String(brand!.settings.countries?.[0] ?? "BR")); setTemplateOpen(true); }} disabled={!can("brands.manage")}>
+              <Copy size={15} /> {t("houseSetup.newFrom")}
+            </button>
             <button className="btn-primary" onClick={save} disabled={!editable || ruleErrors.length > 0}>
               <Save size={15} /> {saved ?? tc("save")}
             </button>
@@ -112,6 +129,7 @@ function BrandSettingsPanel() {
         }
       />
       <BrandTabs />
+      <HouseSetupPanel brandId={brand.id} />
       {error && <p className="rounded-xl border border-down/40 bg-down/10 px-3 py-2 text-sm text-down">{error}</p>}
 
       <div className="grid gap-5 xl:grid-cols-2">
@@ -264,6 +282,13 @@ function BrandSettingsPanel() {
           </button>
         </div>
       </Modal>
+      <Modal open={templateOpen} onClose={() => setTemplateOpen(false)} title={t("houseSetup.newFrom")}>
+        <p className="mb-3 text-sm text-muted">{t("houseSetup.cloneDesc")}</p>
+        <label className="label">{t("name")}</label><input className="input" value={templateName} onChange={e=>setTemplateName(e.target.value)} />
+        <div className="mt-3 grid grid-cols-2 gap-3"><div><label className="label">{t("currency")}</label><input className="input" value={templateCurrency} onChange={e=>setTemplateCurrency(e.target.value)} /></div><div><label className="label">{t("houseSetup.country")}</label><input className="input" value={templateCountry} onChange={e=>setTemplateCountry(e.target.value)} maxLength={2} /></div></div>
+        <label className="label mt-3">{t("houseSetup.domain")}</label><input className="input" value={templateDomain} onChange={e=>setTemplateDomain(e.target.value)} placeholder="casa.example" />
+        <div className="mt-4 flex justify-end gap-2"><button className="btn-ghost" onClick={()=>setTemplateOpen(false)}>{tc("cancel")}</button><button className="btn-primary" onClick={cloneTemplate} disabled={!templateName.trim()}><Copy size={14}/>{t("houseSetup.createClone")}</button></div>
+      </Modal>
       <Modal open={newOpen} onClose={() => setNewOpen(false)} title={t("newBrand")}>
         <label className="label">{t("name")}</label>
         <input className="input" value={cloneName} onChange={(e) => setCloneName(e.target.value)} placeholder={t("newBrandDefault")} />
@@ -278,6 +303,24 @@ function BrandSettingsPanel() {
       </Modal>
     </div>
   );
+}
+
+function HouseSetupPanel({brandId}:{brandId:string}) {
+  const t=useTranslations("settings.houseSetup");
+  const [url,setUrl]=useState(""); const [invite,setInvite]=useState<{expiresAt:string;completed:boolean;active:boolean}|null>(null); const [name,setName]=useState(""); const [provider,setProvider]=useState(""); const [currency,setCurrency]=useState("USD"); const [settlement,setSettlement]=useState("0"); const [methods,setMethods]=useState("{}"); const [accounts,setAccounts]=useState<Array<{id:string;name:string;provider:string;currency:string;methods:Record<string,number>;settlement_days:number}>>([]); const [error,setError]=useState("");
+  const refresh=useCallback(async()=>{try{setAccounts(await req("GET",`/brands/${brandId}/payment-accounts`));}catch(e){setError(e instanceof Error?e.message:String(e));}},[brandId]);
+  const refreshInvite=useCallback(async()=>{try{setInvite(await req("GET",`/brands/${brandId}/platform-invites/latest`));}catch(e){setError(e instanceof Error?e.message:String(e));}},[brandId]);
+  useEffect(()=>{void refresh();void refreshInvite();},[refresh,refreshInvite]);
+  useEffect(()=>{if(!url)return;const id=setInterval(()=>void refreshInvite(),15000);return()=>clearInterval(id);},[url,refreshInvite]);
+  async function createInvite(){setError("");try{const x=await req<{url:string;expiresAt:string}>("POST",`/brands/${brandId}/platform-invites`,{locale:"zh-CN"});setUrl(x.url);await refreshInvite();}catch(e){setError(e instanceof Error?e.message:String(e));}}
+  async function createAccount(){setError("");try{await req("POST","/payment-accounts",{brandId,name,provider,currency:currency.toUpperCase(),settlementDays:Number(settlement),methods:JSON.parse(methods)});setName("");setProvider("");await refresh();}catch(e){setError(e instanceof Error?e.message:String(e));}}
+  return <section className="card my-5 space-y-4 p-5"><div><h2 className="font-display text-xl">{t("title")}</h2><p className="mt-1 text-sm text-muted">{t("description")}</p></div>
+    <div className="flex flex-wrap items-center gap-2"><button className="btn-primary" onClick={createInvite}>{t("invite")}</button>{url&&<><input className="input min-w-64 flex-1" readOnly value={url}/><button className="btn-ghost" onClick={()=>void navigator.clipboard.writeText(url)}>{t("copy")}</button></>}{invite&&<span className="text-xs text-muted">{invite.completed?t("inviteCompleted"):invite.active?t("invitePending"):t("inviteExpired")}</span>}</div>
+    <div className="grid gap-2 md:grid-cols-2"><input className="input" aria-label={t("accountName")} placeholder={t("accountName")} value={name} onChange={e=>setName(e.target.value)}/><input className="input" aria-label={t("provider")} placeholder={t("provider")} value={provider} onChange={e=>setProvider(e.target.value)}/><input className="input" aria-label={t("currency")} placeholder={t("currency")} value={currency} onChange={e=>setCurrency(e.target.value)}/><input className="input" type="number" min="0" max="365" aria-label={t("settlement")} placeholder={t("settlement")} value={settlement} onChange={e=>setSettlement(e.target.value)}/></div>
+    <label className="block"><span className="label">{t("fees")}</span><textarea className="input min-h-16 font-mono text-xs" value={methods} onChange={e=>setMethods(e.target.value)}/></label><button className="btn-ghost" onClick={createAccount} disabled={!name.trim()||!provider.trim()}>{t("saveAccount")}</button>
+    <div className="space-y-2">{accounts.map(a=><div key={a.id} className="rounded-lg border border-line p-3 text-sm">{a.name} · {a.provider} · {a.currency} · {t("settlementDays",{days:a.settlement_days})}<p className="text-xs text-muted">{JSON.stringify(a.methods)}</p></div>)}</div>
+    {error&&<p className="text-sm text-down">{error}</p>}
+  </section>;
 }
 
 /** Configuracoes: aba da casa (regras, moeda, white-label), Seguranca (2FA) e Licenca (plano, casas, modulos, arquivo de licenca). */

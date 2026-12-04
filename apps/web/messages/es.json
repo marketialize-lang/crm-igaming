@@ -503,6 +503,27 @@
       "security": "Seguridad",
       "pixel": "Pixel de Meta",
       "costs": "Costos"
+    },
+    "houseSetup": {
+      "newFrom": "Crear casa a partir de…",
+      "country": "País",
+      "domain": "Dominio de la casa (opcional)",
+      "cloneDesc": "Copia reglas y vínculos reutilizables; nunca copia jugadores, eventos, tokens ni secretos.",
+      "createClone": "Crear casa",
+      "title": "Conexión de plataforma y cuentas de pago",
+      "description": "La invitación se limita a configurar la integración. Las cuentas guardan metadatos y tarifas; CAIYUAN no interviene en los pagos.",
+      "invite": "Invitar al técnico de la plataforma",
+      "copy": "Copiar enlace",
+      "accountName": "Nombre de la cuenta",
+      "provider": "PSP / proveedor",
+      "currency": "Moneda",
+      "settlement": "Días de liquidación",
+      "fees": "Tarifas por método (JSON, p. ej. {\"pix\":1.5})",
+      "saveAccount": "Guardar cuenta de pago",
+      "settlementDays": "Liquidación en {days} días",
+      "inviteCompleted": "El técnico validó el formato de conexión.",
+      "invitePending": "Esperando la validación del técnico.",
+      "inviteExpired": "La invitación venció; genere otra."
     }
   },
   "users": {
@@ -4901,5 +4922,23 @@
       "approve": "Aprobar",
       "reject": "Rechazar"
     }
+  },
+  "platformInvite": {
+    "title": "Configuración de integración · técnico de plataforma",
+    "scope": "El acceso se limita a esta conexión. Esta página no muestra jugadores ni datos del CRM.",
+    "expires": "Este enlace vence el {date}.",
+    "endpoint": "Endpoint de eventos",
+    "publicKey": "Clave pública",
+    "secret": "Secreto de ingestión",
+    "secretHelp": "Usa este secreto solo para la firma HMAC documentada. No lo compartas fuera de un canal seguro.",
+    "testTitle": "Validar un evento de ejemplo",
+    "testHelp": "La validación comprueba el formato sin guardar eventos, crear jugadores ni activar automatizaciones.",
+    "testButton": "Validar formato",
+    "invalidJson": "JSON inválido.",
+    "expired": "Invitación no disponible",
+    "expiredDesc": "El enlace venció o fue revocado. Solicita una nueva invitación al dueño de la casa.",
+    "loading": "Cargando invitación…",
+    "copy": "Copiar",
+    "signing": "Firme el cuerpo sin modificar con HMAC-SHA256 sobre timestamp.body y envíe X-Brand-Key, X-Timestamp y X-Signature: sha256=<hex>."
   }
 }

@@ -523,4 +523,5 @@ Ao terminar cada uma, atualize a seção "Estado" no fim deste arquivo com: tare
 | T49 | codex/t49-teste-instalador | [#48](https://github.com/marketialize-lang/crm-igaming/pull/48) | Parcial/bloqueada: opções do instalador corrigidas; ensaio interrompido por disco (3/40 GB); asserção temporal instável de V11-5 removida |
 | T45 | codex/t45-revisao-codigo → main | [#47](https://github.com/marketialize-lang/crm-igaming/pull/47) | Achados de RG em gamificação, VIP, próxima ação e inbox corrigidos com testes; CI #320 verde |
 | T52 | codex/t52-conexao-leigo → main | [#49](https://github.com/marketialize-lang/crm-igaming/pull/49) | Implementada: seis relatórios, URL agendada, pixel em tabela própria, depósitos não confirmados, chaves externas e docs em 4 idiomas; CI #47241113934 verde. Roteiros `connect-brand` e `connect-platform` precisam renderizar as cenas listadas no PR |
+| T53 | codex/t53-casa-nova → main | [#50](https://github.com/marketialize-lang/crm-igaming/pull/50) | Clonagem segura de casa, convite técnico temporário e contas de pagamento reutilizáveis; CI em andamento |
 

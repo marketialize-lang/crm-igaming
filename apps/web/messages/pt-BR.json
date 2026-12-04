@@ -503,6 +503,27 @@
       "security": "Segurança",
       "pixel": "Pixel da Meta",
       "costs": "Custos"
+    },
+    "houseSetup": {
+      "newFrom": "Nova casa a partir de…",
+      "country": "País",
+      "domain": "Domínio da casa (opcional)",
+      "cloneDesc": "Copia regras e vínculos reutilizáveis; não copia jogadores, eventos, tokens ou segredos.",
+      "createClone": "Criar casa",
+      "title": "Conexão técnica e contas de pagamento",
+      "description": "O convite é limitado à integração. Contas guardam metadados e taxas; o CAIYUAN não participa do fluxo de pagamento.",
+      "invite": "Convidar técnico da plataforma",
+      "copy": "Copiar link",
+      "accountName": "Nome da conta",
+      "provider": "PSP / provedor",
+      "currency": "Moeda",
+      "settlement": "Prazo de liquidação (dias)",
+      "fees": "Taxas por método (JSON, ex.: {\"pix\":1.5})",
+      "saveAccount": "Salvar conta de pagamento",
+      "settlementDays": "Liquidação em {days} dias",
+      "inviteCompleted": "O técnico validou o formato da conexão.",
+      "invitePending": "Aguardando validação do técnico.",
+      "inviteExpired": "O convite expirou; gere outro."
     }
   },
   "users": {
@@ -4901,5 +4922,23 @@
       "approve": "Aprovar",
       "reject": "Rejeitar"
     }
+  },
+  "platformInvite": {
+    "title": "Configuração da integração · convite técnico",
+    "scope": "Acesso limitado a esta conexão. Esta página não mostra jogadores nem dados do CRM.",
+    "expires": "Este link expira em {date}.",
+    "endpoint": "Endpoint de eventos",
+    "publicKey": "Chave pública",
+    "secret": "Segredo de ingestão",
+    "secretHelp": "Use o segredo apenas na assinatura HMAC documentada. Não o compartilhe fora do canal seguro.",
+    "testTitle": "Validar evento de exemplo",
+    "testHelp": "A validação verifica o formato sem gravar eventos, criar jogadores ou disparar automações.",
+    "testButton": "Validar formato",
+    "invalidJson": "JSON inválido.",
+    "expired": "Convite indisponível",
+    "expiredDesc": "O link expirou ou foi revogado. Solicite um novo convite ao dono da casa.",
+    "loading": "Carregando convite…",
+    "copy": "Copiar",
+    "signing": "Assine o corpo bruto como HMAC-SHA256 de timestamp.corpo e envie X-Brand-Key, X-Timestamp e X-Signature: sha256=<hex>."
   }
 }
