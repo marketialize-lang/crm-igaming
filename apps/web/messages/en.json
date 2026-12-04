@@ -556,6 +556,28 @@
       "security": "Security",
       "pixel": "Meta Pixel",
       "costs": "Costs"
+    },
+    "houseSetup": {
+      "newFrom": "New brand from…",
+      "country": "Country",
+      "domain": "Brand domain (optional)",
+      "cloneDesc": "Copies reusable rules and links; never copies players, events, tokens, or secrets.",
+      "createClone": "Create brand",
+      "title": "Platform connection and payment accounts",
+      "description": "The invite is limited to integration setup. Accounts store metadata and fees; CAIYUAN does not take part in payment processing.",
+      "invite": "Invite platform technician",
+      "copy": "Copy link",
+      "accountName": "Account name",
+      "provider": "PSP / provider",
+      "currency": "Currency",
+      "settlement": "Settlement days",
+      "fees": "Fees by method (JSON, e.g. {\"pix\":1.5})",
+      "saveAccount": "Save payment account",
+      "settlementDays": "Settles in {days} days",
+      "inviteCompleted": "The technician validated the connection format.",
+      "invitePending": "Waiting for technician validation.",
+      "inviteExpired": "Invite expired; create another.",
+      "inviteLanguage": "Invite language"
     }
   },
   "users": {
@@ -4954,5 +4976,23 @@
       "approve": "Approve",
       "reject": "Reject"
     }
+  },
+  "platformInvite": {
+    "title": "Integration setup · platform technician",
+    "scope": "Access is limited to this connection. This page does not show players or CRM data.",
+    "expires": "This link expires on {date}.",
+    "endpoint": "Event endpoint",
+    "publicKey": "Public key",
+    "secret": "Ingestion secret",
+    "secretHelp": "Use this secret only for the documented HMAC signature. Do not share it outside a secure channel.",
+    "testTitle": "Validate a sample event",
+    "testHelp": "Validation checks the format without storing events, creating players, or triggering automations.",
+    "testButton": "Validate format",
+    "invalidJson": "Invalid JSON.",
+    "expired": "Invite unavailable",
+    "expiredDesc": "The link expired or was revoked. Ask the house owner for a new invite.",
+    "loading": "Loading invite…",
+    "copy": "Copy",
+    "signing": "Sign the raw body with HMAC-SHA256 over timestamp.body and send X-Brand-Key, X-Timestamp, and X-Signature: sha256=<hex>."
   }
 }

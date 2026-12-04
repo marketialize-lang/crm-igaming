@@ -124,6 +124,8 @@ import { PocketController } from "./pocket/pocket.controller.js";
 import { PocketService } from "./pocket/pocket.service.js";
 import { NextBestActionController } from "./next-best-action/next-best-action.controller.js";
 import { NextBestActionService } from "./next-best-action/next-best-action.service.js";
+import { HouseSetupController } from "./house-setup/house-setup.controller.js";
+import { HouseSetupService } from "./house-setup/house-setup.service.js";
 
 @Module({
   imports: [ThrottlerModule.forRoot([{ name: "default", ttl: 60_000, limit: Number(process.env.API_RATE_PER_MINUTE ?? 1200) }])],
@@ -187,6 +189,7 @@ import { NextBestActionService } from "./next-best-action/next-best-action.servi
     GamificationController,
     GamesController,
     NextBestActionController,
+    HouseSetupController,
   ],
   providers: [
     AiSupervisorService,
@@ -270,6 +273,7 @@ import { NextBestActionService } from "./next-best-action/next-best-action.servi
     AiToolsService,
     PocketService,
     NextBestActionService,
+    HouseSetupService,
     SupportService,
     { provide: APP_GUARD, useClass: ThrottlerGuard },
     { provide: APP_GUARD, useClass: AuthGuard },
