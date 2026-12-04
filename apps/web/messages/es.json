@@ -523,7 +523,8 @@
       "settlementDays": "Liquidación en {days} días",
       "inviteCompleted": "El técnico validó el formato de conexión.",
       "invitePending": "Esperando la validación del técnico.",
-      "inviteExpired": "La invitación venció; genere otra."
+      "inviteExpired": "La invitación venció; genere otra.",
+      "inviteLanguage": "Idioma de la invitación"
     }
   },
   "users": {

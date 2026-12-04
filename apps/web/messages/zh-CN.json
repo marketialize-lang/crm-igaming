@@ -523,7 +523,8 @@
       "settlementDays": "{days} 天结算",
       "inviteCompleted": "技术人员已验证连接格式。",
       "invitePending": "正在等待技术人员验证。",
-      "inviteExpired": "邀请已过期，请重新生成。"
+      "inviteExpired": "邀请已过期，请重新生成。",
+      "inviteLanguage": "邀请语言"
     }
   },
   "users": {

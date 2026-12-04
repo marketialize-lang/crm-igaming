@@ -523,7 +523,8 @@
       "settlementDays": "Settles in {days} days",
       "inviteCompleted": "The technician validated the connection format.",
       "invitePending": "Waiting for technician validation.",
-      "inviteExpired": "Invite expired; create another."
+      "inviteExpired": "Invite expired; create another.",
+      "inviteLanguage": "Invite language"
     }
   },
   "users": {
