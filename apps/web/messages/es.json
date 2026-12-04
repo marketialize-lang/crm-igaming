@@ -906,7 +906,8 @@
       "scanAlt": "Código QR para conectar WhatsApp",
       "scanTitle": "Escanee con el celular del número",
       "scanText": "WhatsApp → Dispositivos vinculados → Vincular dispositivo.",
-      "expiresIn": "Expira en {s}s"
+      "expiresIn": "Expira en {s}s",
+      "bulkRestriction": "Este número conectado por QR sirve para recibir mensajes y responder conversaciones iniciadas por el jugador. Las campañas y automatizaciones masivas requieren la API oficial de WhatsApp Business (BM); los envíos masivos por QR pueden bloquear el número. Conecte un BM en WhatsApp > Business Managers."
     },
     "connectSubmit": "Conectar",
     "templatesIntro": "Plantillas usadas por los flujos y campañas, en hasta 4 idiomas. El jugador las recibe en su idioma.",
@@ -1107,7 +1108,8 @@
         "limite_de_frequencia": "Límite de frecuencia"
       },
       "channel": "Canal"
-    }
+    },
+    "qrBulkRestriction": "Las campañas y automatizaciones masivas deben usar solo la API oficial de WhatsApp Business (BM). Un número conectado por QR puede ser bloqueado y queda limitado a responder conversaciones iniciadas por el jugador. Conecte un BM en WhatsApp > Business Managers."
   },
   "campaigns": {
     "titleA": "Campañas",
@@ -1226,7 +1228,8 @@
         "missing": "Sin precio de SMS para: {list}. Complete la tabla en Canales > SMS.",
         "discard": "Descartar campaña",
         "confirm": "Confirmar y enviar"
-      }
+      },
+      "qrBulkRestriction": "Las campañas y automatizaciones masivas deben usar solo la API oficial de WhatsApp Business (BM). Un número conectado por QR puede ser bloqueado y queda limitado a responder conversaciones iniciadas por el jugador. Conecte un BM en WhatsApp > Business Managers."
     },
     "pp": "{v} p. p.",
     "newBm": "Nueva campaña por BM"
@@ -2680,7 +2683,9 @@
       "textRequired": "Texto de los canales gratis",
       "textPh": "Hola {nome}, tenemos una oferta para usted: {link}",
       "textHint": "Sin texto propio, los canales gratis usan el texto del mensaje.",
-      "textHintBm": "WhatsApp usa la plantilla de la BM; escriba aquí el texto de los otros canales (o elija una plantilla de correo)."
+      "textHintBm": "WhatsApp usa la plantilla de la BM; escriba aquí el texto de los otros canales (o elija una plantilla de correo).",
+      "qrBulkRestriction": "Los números QR pueden bloquearse y no pueden enviar campañas ni automatizaciones masivas. QR se limita a responder conversaciones iniciadas por el jugador. Conecte la API oficial de WhatsApp Business (BM).",
+      "connectOfficial": "Conectar BM oficial"
     },
     "sms": {
       "title": "SMS con su proveedor",

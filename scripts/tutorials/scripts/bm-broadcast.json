@@ -102,10 +102,10 @@
    ],
    "highlight": null,
    "narration": {
-    "pt-BR": "Use o modelo aprovado numa campanha ou régua, e acompanhe qualidade e custo na mesma tela.",
-    "en": "Use the approved template in a campaign or flow, and follow quality and cost on the same screen.",
-    "zh-CN": "在营销活动或自动化流程中使用已通过的模板,并在同一页面跟踪质量和费用。",
-    "es": "Use la plantilla aprobada en una campaña o flujo, y siga la calidad y el costo en la misma pantalla."
+    "pt-BR": "Use o modelo aprovado numa campanha ou régua pelo BM oficial e acompanhe qualidade e custo na mesma tela. O número conectado por QR fica restrito às conversas iniciadas pelo jogador.",
+    "en": "Use the approved template in a campaign or flow through the official BM, and follow quality and cost on the same screen. QR connected numbers are limited to conversations started by the player.",
+    "zh-CN": "通过官方 BM 在营销活动或自动化流程中使用已通过的模板,并在同一页面跟踪质量和费用。二维码连接的号码仅限用于玩家发起的对话。",
+    "es": "Use la plantilla aprobada en una campaña o flujo mediante el BM oficial y siga la calidad y el costo en la misma pantalla. Los números conectados por QR se limitan a conversaciones iniciadas por el jugador."
    }
   },
   {
@@ -209,10 +209,10 @@
     ]
    },
    "narration": {
-    "pt-BR": "Para fixar, o passo a passo completo. No Meta Business, crie ou use um BM com uma WhatsApp Business Account verificada. Em WhatsApp, BMs, conecte o BM com o token de acesso do sistema e confira os números. Cadastre os modelos de mensagem e aguarde a aprovação da Meta. Use o modelo aprovado em uma campanha ou régua. Acompanhe a qualidade do número e os custos na mesma tela.",
-    "en": "To lock it in, here is the full step by step. In Meta Business, create or use a BM with a verified WhatsApp Business Account. In WhatsApp, BMs, connect the BM with the system access token and check the numbers. Register your message templates and wait for Meta's approval. Use the approved template in a campaign or flow. Track number quality and costs on the same screen.",
-    "zh-CN": "最后把完整步骤再过一遍。在 Meta Business 中创建或使用已有 BM,并拥有已验证的 WhatsApp Business 账号。在 WhatsApp, BM 中,用系统访问令牌连接 BM 并核对号码。登记消息模板,等待 Meta 审核通过。在营销活动或自动化流程中使用已通过的模板。在同一页面跟踪号码质量与费用。",
-    "es": "Para fijarlo, el paso a paso completo. En Meta Business, cree o use un BM con una WhatsApp Business Account verificada. En WhatsApp, BM, conecte el BM con el token de acceso del sistema y revise los números. Registre las plantillas de mensaje y espere la aprobación de Meta. Use la plantilla aprobada en una campaña o flujo. Siga la calidad del número y los costos en la misma pantalla."
+    "pt-BR": "Para fixar, use um BM com conta WhatsApp Business verificada, conecte-o na aba BMs e aguarde a aprovação dos modelos. Faça campanhas e réguas em massa somente pela API oficial do BM: QR pode ser banido e fica restrito às conversas iniciadas pelo jogador.",
+    "en": "To recap, connect a BM with a verified WhatsApp Business account and wait for template approval. Send bulk campaigns and flows only through the official BM API: QR numbers can be banned and are limited to conversations started by the player.",
+    "zh-CN": "回顾一下：连接拥有已验证 WhatsApp Business 账号的 BM，并等待模板获批。批量营销活动和流程只能通过 BM 官方 API 发送：二维码号码可能被封禁，且仅限用于玩家发起的对话。",
+    "es": "En resumen, conecte un BM con una cuenta WhatsApp Business verificada y espere la aprobación de las plantillas. Envíe campañas y flujos masivos solo por la API oficial del BM: los números QR pueden bloquearse y se limitan a conversaciones iniciadas por el jugador."
    }
   },
   {

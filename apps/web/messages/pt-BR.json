@@ -906,7 +906,8 @@
       "scanAlt": "QR Code para conectar o WhatsApp",
       "scanTitle": "Escaneie com o celular do número",
       "scanText": "WhatsApp → Aparelhos conectados → Conectar aparelho.",
-      "expiresIn": "Expira em {s}s"
+      "expiresIn": "Expira em {s}s",
+      "bulkRestriction": "Este número conectado por QR serve para receber mensagens e responder conversas iniciadas pelo jogador. Campanhas e automações em massa exigem a API oficial do WhatsApp Business (BM); o envio em massa por QR pode banir o número. Conecte uma BM em WhatsApp > BMs de disparo."
     },
     "connectSubmit": "Conectar",
     "templatesIntro": "Modelos usados pelas réguas e campanhas, em até 4 idiomas. O jogador recebe no idioma dele.",
@@ -1107,7 +1108,8 @@
         "limite_de_frequencia": "Limite de frequência"
       },
       "channel": "Canal"
-    }
+    },
+    "qrBulkRestriction": "Disparos em massa de campanhas e réguas usam somente a API oficial do WhatsApp Business (BM). Um número conectado por QR pode ser banido e fica restrito a responder conversas iniciadas pelo jogador. Conecte uma BM em WhatsApp > BMs de disparo."
   },
   "campaigns": {
     "titleA": "Campanhas",
@@ -1226,7 +1228,8 @@
         "missing": "Sem preço de SMS para: {list}. Preencha a tabela em Canais > SMS.",
         "discard": "Descartar campanha",
         "confirm": "Confirmar e enviar"
-      }
+      },
+      "qrBulkRestriction": "Disparos em massa de campanhas e réguas usam somente a API oficial do WhatsApp Business (BM). Um número conectado por QR pode ser banido e fica restrito a responder conversas iniciadas pelo jogador. Conecte uma BM em WhatsApp > BMs de disparo."
     },
     "pp": "{v} p.p.",
     "newBm": "Nova campanha pela BM"
@@ -2680,7 +2683,9 @@
       "textRequired": "Texto dos canais grátis",
       "textPh": "Olá {nome}, temos uma oferta para você: {link}",
       "textHint": "Sem texto próprio, os canais grátis usam o texto da mensagem.",
-      "textHintBm": "O WhatsApp usa o modelo da BM; escreva aqui o texto dos outros canais (ou escolha um modelo de e-mail)."
+      "textHintBm": "O WhatsApp usa o modelo da BM; escreva aqui o texto dos outros canais (ou escolha um modelo de e-mail).",
+      "qrBulkRestriction": "Número QR pode ser banido e não pode enviar campanhas ou réguas em massa. QR só responde conversas iniciadas pelo jogador. Conecte a API oficial do WhatsApp Business (BM).",
+      "connectOfficial": "Conectar a BM oficial"
     },
     "sms": {
       "title": "SMS com o seu provedor",

@@ -29,6 +29,9 @@ const HARD_DOWN: AccountStatus[] = ["restricted", "banned", "disabled"];
 export function eligibility(req: SendRequest, account: AccountConfig, provider: Provider | undefined): string | null {
   if (!account.enabled) return "conta desativada";
   if (account.tenantId !== req.tenantId || account.brandId !== req.brandId) return "conta de outra casa";
+  if (account.provider === "plugin:whatsapp-qr" && (req.category !== "service" || req.campaignId || req.journeyRunId)) {
+    return "numero QR restrito a respostas de servico em conversas iniciadas pelo jogador";
+  }
   if (!provider) return `provedor ${account.provider} indisponivel neste gateway`;
   if (provider.requiresRiskAcceptance && !account.riskAcceptance) return "aceite de risco nao registrado";
   if (req.message.kind === "template" && !provider.supportsTemplates && !req.fallbackText) return "provedor sem templates e pedido sem fallbackText";
@@ -58,6 +61,8 @@ export function route(req: SendRequest, candidates: Candidate[], providers: Map<
   if (!usable.length) {
     const anyConnected = candidates.some((c) => c.status === "connected" && !eligibility(req, c.account, providers.get(c.account.provider)));
     if (anyConnected) return { ok: false, reason: "account_capacity", retryable: false, detail: "todos os numeros atingiram o limite diario" };
+    const qrRestriction = candidates.find((c) => c.status === "connected" && c.account.provider === "plugin:whatsapp-qr" && eligibility(req, c.account, providers.get(c.account.provider)));
+    if (qrRestriction) return { ok: false, reason: "account_unavailable", retryable: false, detail: eligibility(req, qrRestriction.account, providers.get(qrRestriction.account.provider))! };
     // W-11: ha numero conectado, mas nenhum aceita template e o pedido nao trouxe fallbackText -> o motivo e do pedido
     const templateOnly = req.message.kind === "template" && !req.fallbackText &&
       candidates.some((c) => c.status === "connected" && !eligibility({ ...req, fallbackText: "x" }, c.account, providers.get(c.account.provider)));

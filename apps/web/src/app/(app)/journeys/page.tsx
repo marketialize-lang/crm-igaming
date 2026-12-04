@@ -695,6 +695,7 @@ function MessageEditor({ step, brandId, onChange }: { step: Extract<JourneyStep,
         <input type="checkbox" checked={!!step.informational} onChange={(e) => onChange({ ...step, informational: e.target.checked || undefined })} /> {t("informational")}
       </label>
       <ChannelPicker brandId={brandId} value={multi} onChange={setMulti} includeInbox />
+      <p className="rounded-xl border border-amber-400/40 bg-amber-500/5 p-3 text-xs text-amber-100">{t("qrBulkRestriction")}</p>
     </div>
   );
 }

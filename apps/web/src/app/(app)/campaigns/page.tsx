@@ -455,6 +455,7 @@ function CampaignWizard({ initialTemps, defaultBrand, onClose }: { initialTemps:
           </div>
           {brandId && <AiCampaignComposer key={brandId} brandId={brandId} applied={draft} onApply={(value) => { setAiDraft(value); setAiMediaId(""); }} />}
           {!draft && <ChannelPicker brandId={brandId} value={multi} onChange={setMulti} bodyMode="optional" />}
+          <p className="rounded-xl border border-amber-400/40 bg-amber-500/5 p-3 text-xs text-amber-100">{t("qrBulkRestriction")}</p>
           {supportsImage && <AiMediaPicker brandId={brandId} value={aiMediaId} onChange={setAiMediaId} channels={mediaChannels} />}
           <SmartOptionsField value={smart} onChange={setSmart} />
           {missingVars.length > 0 && <p className="rounded-xl border border-yellow-500/40 bg-yellow-500/10 p-3 text-[11px] text-yellow-100">{t("missingVars", { vars: missingVars.map((v) => `{${v}}`).join(", ") })}</p>}
