@@ -1,6 +1,6 @@
 import { describe, test } from "node:test";
 import assert from "node:assert/strict";
-import { cloneableSettings, withoutSecrets } from "../src/house-setup/house-setup.service.js";
+import { cloneableSettings, remapBonusReferences, withoutSecrets } from "../src/house-setup/house-setup.service.js";
 
 describe("T53 setup de casa",()=>{
   test("clona somente configuração permitida e nunca credenciais ou dados de jogadores",()=>{
@@ -12,5 +12,9 @@ describe("T53 setup de casa",()=>{
   });
   test("remove chaves de credencial recursivamente de conteúdo reaproveitado",()=>{
     assert.deepEqual(withoutSecrets({message:{body:"ok",access_token:"private",nested:{password:"private",keep:1}},rows:[{apiKey:"private",value:2}]}),{message:{body:"ok",nested:{keep:1}},rows:[{value:2}]});
+  });
+  test("reatribui referências a bônus clonados sem alterar ids que não são bônus",()=>{
+    const ids=new Map([["old-bonus","new-bonus"]]);
+    assert.deepEqual(remapBonusReferences({bonusId:"old-bonus",nested:[{bonus_id:"old-bonus",playerId:"old-bonus"}]},ids),{bonusId:"new-bonus",nested:[{bonus_id:"new-bonus",playerId:"old-bonus"}]});
   });
 });

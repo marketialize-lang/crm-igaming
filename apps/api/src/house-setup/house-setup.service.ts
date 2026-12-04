@@ -40,6 +40,11 @@ export function withoutSecrets(value: unknown): unknown {
     .filter(([key]) => !/(secret|token|password|credential|api.?key|private.?key)/i.test(key))
     .map(([key, item]) => [key, withoutSecrets(item)]));
 }
+export function remapBonusReferences(value: unknown, ids: Map<string,string>, key = ""): unknown {
+  if (Array.isArray(value)) return value.map(item=>remapBonusReferences(item,ids,key));
+  if (value && typeof value === "object") return Object.fromEntries(Object.entries(value as Record<string,unknown>).map(([k,item])=>[k,remapBonusReferences(item,ids,k)]));
+  return typeof value === "string" && /bonus.?id/i.test(key) ? ids.get(value) ?? value : value;
+}
 
 @Injectable()
 export class HouseSetupService {
@@ -68,16 +73,32 @@ export class HouseSetupService {
         select tenant_id,${created.id},name,category,body,media,meta,false,created_by from message_templates where brand_id=${sourceId}`);
       await tx.execute(sql`insert into email_templates (tenant_id,brand_id,name,content,active,created_by)
         select tenant_id,${created.id},name,content,false,created_by from email_templates where brand_id=${sourceId}`);
-      const campaigns=await rows(tx,sql`select name,filters,message,control_pct from campaigns where brand_id=${sourceId}`);
-      for(const campaign of campaigns) await tx.execute(sql`insert into campaigns (tenant_id,brand_id,name,status,filters,message,control_pct,created_by)
-        values (${user.tenantId},${created.id},${campaign.name},'rascunho',${JSON.stringify(withoutSecrets(campaign.filters))}::jsonb,${JSON.stringify(withoutSecrets(campaign.message))}::jsonb,${campaign.control_pct},${user.id})`);
+      const bonusIds=new Map<string,string>();
+      const bonuses=await rows(tx,sql`select id,name,type,value,rules_text from bonus_catalog where brand_id=${sourceId}`);
+      for(const bonus of bonuses){
+        const copy=await one(tx,sql`insert into bonus_catalog (tenant_id,brand_id,name,type,value,code,valid_until,rules_text,active,created_by)
+          values (${user.tenantId},${created.id},${bonus.name},${bonus.type},${bonus.value},null,null,${bonus.rules_text},false,${user.id}) returning id`);
+        bonusIds.set(String(bonus.id),String(copy!.id));
+      }
+      const campaignIds=new Map<string,string>();
+      const sourceCampaigns=await rows(tx,sql`select id,name,filters,message,control_pct from campaigns where brand_id=${sourceId}`);
+      for(const campaign of sourceCampaigns){
+        const copy=await one(tx,sql`insert into campaigns (tenant_id,brand_id,name,status,filters,message,control_pct,created_by)
+          values (${user.tenantId},${created.id},${campaign.name},'rascunho',${JSON.stringify(withoutSecrets(campaign.filters))}::jsonb,${JSON.stringify(remapBonusReferences(withoutSecrets(campaign.message),bonusIds))}::jsonb,${campaign.control_pct},${user.id}) returning id`);
+        campaignIds.set(String(campaign.id),String(copy!.id));
+      }
+      const variants=await rows(tx,sql`select campaign_id,bonus_id,weight,cap_pct from offer_variants where campaign_id in (select id from campaigns where brand_id=${sourceId})`);
+      for(const variant of variants){
+        const campaignId=campaignIds.get(String(variant.campaign_id)),bonusId=bonusIds.get(String(variant.bonus_id));
+        if(campaignId&&bonusId) await tx.execute(sql`insert into offer_variants (tenant_id,campaign_id,bonus_id,weight,cap_pct,active) values (${user.tenantId},${campaignId},${bonusId},${variant.weight},${variant.cap_pct},false)`);
+      }
       const journeys=await rows(tx,sql`select id,name,library_key,trigger_type,created_by from journeys where brand_id=${sourceId}`);
       for(const journey of journeys){
         const copy=await one(tx,sql`insert into journeys (tenant_id,brand_id,name,library_key,status,trigger_type,created_by)
           values (${user.tenantId},${created.id},${journey.name},${journey.library_key},'rascunho',${journey.trigger_type},${user.id}) returning id`);
         const versions=await rows(tx,sql`select version,definition from journey_versions where journey_id=${journey.id} order by version`);
         for(const version of versions) await tx.execute(sql`insert into journey_versions (tenant_id,journey_id,version,definition,created_by)
-          values (${user.tenantId},${copy!.id},${version.version},${JSON.stringify(withoutSecrets(version.definition))}::jsonb,${user.id})`);
+          values (${user.tenantId},${copy!.id},${version.version},${JSON.stringify(remapBonusReferences(withoutSecrets(version.definition),bonusIds))}::jsonb,${user.id})`);
       }
       const channels=await one(tx,sql`select email,push,popup from brand_channels where brand_id=${sourceId}`);
       if(channels){
