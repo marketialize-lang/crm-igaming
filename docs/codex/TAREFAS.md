@@ -403,7 +403,7 @@ Pedido do dono: deixar tudo corrigido. Uma tarefa por PR, CI verde, sem mexer em
 - Rodar `infra/update.sh` em seguida e confirmar que a volta automática funciona se a atualização falhar de propósito.
 - PR próprio `codex/t49-teste-instalador`, CI verde. Seja econômico: sem refatorações fora do necessário.
 
-## Rodada 13 — ligar uma casa nova sem programador (03/12) — ordem: T52, T50, T51
+## Rodada 13 — ligar uma casa nova sem programador (03/12) — ordem: T52, T53, T50, T51
 
 Problema real (programador parceiro do dono): ligar cada casa pelo contrato de eventos assinado exige programador, e operadores chineses lançam casa nova toda semana. Objetivo: **a 2ª casa da mesma plataforma liga em minutos, sem código**, sem tirar nenhuma função. Todos os caminhos abaixo alimentam o MESMO fluxo de eventos de hoje (mesma deduplicação, mesmos testes, mesmo lucro real). O webhook assinado continua sendo o caminho mais completo.
 
@@ -426,6 +426,15 @@ Regra do dono: tem que funcionar para quem NÃO tem programador e não sabe qual
 - **Assistente de conexão que vê a tela:** no assistente "Ligar casa nova", o dono pode mandar print do admin da plataforma, e o agente de Configuração diz, no idioma dele, onde clicar para exportar o relatório ou onde fica o campo de postback. Nunca pede senha da plataforma.
 - **Termômetro da conexão:** por casa, mostrar o que já chega (cadastros, depósitos, saques, apostas) e o que falta, com o próximo passo sugerido.
 - Testes com planilhas reais de exemplo em chinês e português, docs em 4 idiomas, tutoriais `connect-spreadsheet-ai.json` e `connect-pixel.json`.
+
+## T53 — Casa nova em 5 minutos: clonar casa, convite para o fornecedor e pagamentos conectados uma vez só
+Contexto do dono: os operadores lançam casa nova toda semana (ou a cada 15/30 dias), quase sempre na MESMA plataforma (包网) e com os MESMOS canais de pagamento. Então o trabalho pesado deve ser feito uma vez e reaproveitado. Tudo aditivo, mesmo pipeline de eventos v1, mesmas REGRAS DE OURO da Rodada 13.
+- **Clonar casa:** botão "Nova casa a partir de…" que copia de uma casa existente tudo que é reaproveitável: modelo de integração da plataforma (T51), conexões de pagamento, ofertas, automações, segmentos, mensagens, configurações de Meta/WhatsApp (sem copiar tokens/segredos nem jogadores). Só pede o que é único: nome, domínio, chave/URL da plataforma, moeda e país. No fim mostra o termômetro da casa nova.
+- **Convite para o técnico da plataforma:** o dono gera um link seguro (expira em 7 dias, só para aquela casa) e manda para o suporte do fornecedor da plataforma. A página abre no idioma escolhido (zh-CN por padrão) com tudo pronto para copiar: URLs de postback/webhook com token, formato dos campos, exemplo de requisição e botão "Enviar evento de teste" que mostra na hora se chegou. O técnico não tem acesso ao CRM nem a dados de jogadores. O dono vê no painel quando o técnico concluiu.
+- **Pagamentos conectados uma vez só:** cadastro de "Conta de pagamento" (PSP/canal 代收代付, PIX, GCash, cripto etc.) separado da casa, reaproveitado por várias casas, com taxa por método e prazo. Dados de pagamento entram por planilha do extrato do PSP (com mapeamento por IA da T52), por URL de notificação própria do CAIYUAN quando o PSP permite mais de uma, ou por consulta à API do PSP quando houver. NUNCA ficar no meio do fluxo de pagamento da casa (não fazer proxy/repasse de callback). Esses dados confirmam depósitos/saques do pixel e alimentam taxa real no lucro e o radar de saque.
+- **Sugerir o caminho mais fácil:** ao digitar o endereço da casa, o assistente "Ligar casa nova" verifica se já existe modelo daquela plataforma na instalação e sugere "Clonar" ou "Usar modelo"; senão sugere, em ordem: convite ao técnico, postback, planilha.
+- **Tutoriais:** EDITAR os roteiros existentes de conexão (não criar vídeo do zero); criar no máximo `clone-house.json` e `invite-platform-tech.json`. No PR, listar quais roteiros mudaram e quais cenas precisam ser renderizadas de novo.
+- Testes: clonagem não copia segredos; convite expira e só aceita a casa dele; mesma conta de pagamento em 2 casas sem duplicar eventos.
 
 ## Depois das tarefas
 
