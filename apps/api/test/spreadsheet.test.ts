@@ -3,6 +3,7 @@ import { test } from "node:test";
 import ExcelJS from "exceljs";
 import { mappedSpreadsheetEvents, parseSpreadsheet, suggestSpreadsheetMapping, validateXlsxArchive, type SpreadsheetReport } from "../src/integrations/spreadsheet.js";
 import { validateEvent } from "../src/ingest/ingest.service.js";
+import { hashExternalKey } from "../src/integrations/external-event-keys.service.js";
 
 test("planilha CSV chinesa e portuguesa sugere colunas sem ler valores com IA", async () => {
   const csv = "会员编号,交易编号,金额,币种,交易时间,状态,支付方式,手续费\nplayer-test,deposit-test,25.50,USD,2026-12-01T12:00:00Z,成功,card,1.20\n";
@@ -31,6 +32,14 @@ test("CSV aceita campos entre aspas, quebra de linha e aliases em quatro idiomas
   })) assert.ok(suggestSpreadsheetMapping(headers, report as SpreadsheetReport).length >= 4);
 });
 
+test("CSV com ponto e vírgula preserva decimal com vírgula", async () => {
+  const csv = "player_id;transaction_id;amount;currency;occurred_at;status\nu-1;tx-1;25,50;BRL;2026-12-01T12:00:00Z;success\n";
+  const parsed = await parseSpreadsheet("deposits.csv", Buffer.from(csv));
+  const event = mappedSpreadsheetEvents("deposits", parsed.rows, suggestSpreadsheetMapping(parsed.headers, "deposits"))[0]!;
+  assert.equal(event.amount, "25.50");
+  assert.equal(validateEvent(event).ok, true);
+});
+
 test("Excel XLSX é limitado e tem leitura da primeira aba", async () => {
   const workbook = new ExcelJS.Workbook();
   const sheet = workbook.addWorksheet("depósitos");
@@ -53,4 +62,12 @@ test("id de evento da mesma transação importada permanece estável para dedupl
   const one = mappedSpreadsheetEvents("deposits", [{ player: "u1", tx: "external-tx", value: "12", ccy: "USD", date: "2026-12-01T12:00:00Z" }], map)[0]!;
   const two = mappedSpreadsheetEvents("deposits", [{ player: "u1", tx: "external-tx", value: "12", ccy: "USD", date: "2026-12-01T12:00:00Z" }], map)[0]!;
   assert.equal(one.event_id, two.event_id);
+});
+
+test("hash externo é determinístico, escopado à casa e não guarda o id em claro", () => {
+  const id = "transaction-123-sensitive";
+  const hash = hashExternalKey("brand-1", "transaction", id);
+  assert.equal(hashExternalKey("brand-1", "transaction", id), hash);
+  assert.notEqual(hashExternalKey("brand-2", "transaction", id), hash);
+  assert.equal(hash.includes(id), false);
 });

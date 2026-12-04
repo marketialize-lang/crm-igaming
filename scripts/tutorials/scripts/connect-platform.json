@@ -4,10 +4,10 @@
     {
       "kind": "title",
       "narration": {
-        "pt-BR": "Conectar a plataforma e receber o primeiro evento. Crie uma chave por casa, configure o contrato de eventos e confira a chegada com teste.",
-        "en": "Connect the platform and receive the first event. Create a key per brand, configure the event contract and verify delivery with a test.",
-        "zh-CN": "连接平台并接收首个事件. 为每个站点创建独立密钥，配置事件契约并测试接收。",
-        "es": "Conectar la plataforma y recibir el primer evento. Cree una clave por marca, configure el contrato de eventos y confirme la recepción."
+        "pt-BR": "Conecte por webhook assinado ou use alternativas de planilha e pixel sem alterar o contrato v1. O webhook segue sendo o caminho mais completo.",
+        "en": "Connect with a signed webhook or use spreadsheet and pixel alternatives without changing the v1 contract. The webhook remains the most complete path.",
+        "zh-CN": "使用签名 webhook 接入，也可选择电子表格和像素代码；不会改变 v1 契约。Webhook 仍是功能最完整的方式。",
+        "es": "Conecte con webhook firmado o use las alternativas de hoja de cálculo y píxel sin cambiar el contrato v1. El webhook sigue siendo la opción más completa."
       }
     },
     {
@@ -155,10 +155,10 @@
         ]
       },
       "narration": {
-        "pt-BR": "Confira um evento de teste na casa correta. Nunca inclua dados pessoais de jogador em teste.",
-        "en": "Verify a test event in the correct brand. Never put player personal data in test payloads.",
-        "zh-CN": "在正确站点中确认测试事件。测试载荷中不要包含玩家个人信息。",
-        "es": "Compruebe el evento de prueba en la marca correcta. No incluya datos personales de jugadores."
+        "pt-BR": "Confira um evento de teste na casa correta. Nunca inclua dados pessoais de jogador em teste. Planilhas e pixel complementam a integração. Visitas não são eventos v1; depósitos de pixel só contam depois de confirmados por fonte confiável.",
+        "en": "Verify a test event in the correct brand. Never put player personal data in test payloads. Spreadsheets and the pixel complement the integration. Visits are not v1 events; pixel deposits count only after a trusted source confirms them.",
+        "zh-CN": "在正确站点中确认测试事件。测试载荷中不要包含玩家个人信息。 电子表格和像素代码用于补充接入。访问不是 v1 事件；像素充值只有经可信来源确认后才计入。",
+        "es": "Compruebe el evento de prueba en la marca correcta. No incluya datos personales de jugadores. Las hojas de cálculo y el píxel complementan la integración. Las visitas no son eventos v1; los depósitos del píxel solo cuentan tras la confirmación de una fuente confiable."
       }
     }
   ]

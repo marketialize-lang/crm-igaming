@@ -14,6 +14,9 @@ import { IntegrationsService } from "./integrations/integrations.service.js";
 import { IntegrationsController } from "./integrations/integrations.controller.js";
 import { SpreadsheetsController } from "./integrations/spreadsheets.controller.js";
 import { SpreadsheetsService } from "./integrations/spreadsheets.service.js";
+import { ExternalEventKeysService } from "./integrations/external-event-keys.service.js";
+import { PixelConnectController, PublicPixelController } from "./integrations/pixel-connect.controller.js";
+import { PixelConnectService } from "./integrations/pixel-connect.service.js";
 import { IngestService } from "./ingest/ingest.service.js";
 import { IngestController } from "./ingest/ingest.controller.js";
 import { StatsService } from "./engine/stats.service.js";
@@ -139,6 +142,8 @@ import { NextBestActionService } from "./next-best-action/next-best-action.servi
     CostController,
     IntegrationsController,
     SpreadsheetsController,
+    PixelConnectController,
+    PublicPixelController,
     IngestController,
     PlayersController,
     DashboardController,
@@ -186,6 +191,8 @@ import { NextBestActionService } from "./next-best-action/next-best-action.servi
     BrandsService,
     IntegrationsService,
     SpreadsheetsService,
+    ExternalEventKeysService,
+    PixelConnectService,
     IngestService,
     StatsService,
     ProcessorService,

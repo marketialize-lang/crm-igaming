@@ -402,7 +402,23 @@
       "withdrawals": "Retiros",
       "bets_ggr": "Apuestas y GGR por juego",
       "bonuses": "Bonos",
-      "payment_transactions": "Transacciones de pago"
+      "payment_transactions": "Transacciones de pago",
+      "scheduleTitle": "Importar desde una URL programada",
+      "scheduleDescription": "Primero cargue un ejemplo y revise el mapeo. La URL debe servir el mismo CSV/XLSX por HTTPS público; el CRM no sigue redirecciones, valida el destino y limita el archivo a 5 MB.",
+      "scheduleUrl": "URL pública del informe",
+      "scheduleFrequency": "Frecuencia",
+      "everyMinute": "Cada minuto",
+      "everyFiveMinutes": "Cada 5 minutos",
+      "everyHour": "Cada hora",
+      "everyDay": "Cada día",
+      "createSchedule": "Validar y programar",
+      "scheduleError": "No se pudo validar la URL o las columnas. Use HTTPS público y confirme que el archivo conserva los encabezados.",
+      "scheduleOk": "última importación correcta",
+      "scheduleFailed": "última importación fallida",
+      "schedulePending": "esperando la primera importación",
+      "deleteSchedule": "Eliminar programación",
+      "scheduleRows": "Aceptadas: {accepted} · duplicadas: {duplicate} · rechazadas: {rejected}",
+      "scheduledRejected": "Filas rechazadas ({n})"
     },
     "screenGuide": {
       "title": "Asistente de conexión con captura de pantalla",
@@ -415,6 +431,27 @@
       "ask": "Analizar captura",
       "asking": "Analizando…",
       "error": "No se pudo analizar la captura. Compruebe la configuración de IA e inténtelo de nuevo."
+    },
+    "pixel": {
+      "title": "Píxel CAIYUAN",
+      "description": "Pegue el script de una línea en el sitio para registrar visitas, registros, inicios de sesión y señales de depósito. El píxel nunca confirma un depósito en el servidor.",
+      "origins": "Orígenes autorizados",
+      "originsHint": "Un origen HTTPS por línea. El píxel rechaza eventos enviados desde otros sitios.",
+      "save": "Guardar configuración",
+      "record": "Grabar durante 15 min",
+      "loading": "Cargando configuración…",
+      "error": "No se pudo guardar la configuración del píxel.",
+      "snippet": "Pegue esta línea antes del cierre </head> del sitio",
+      "copy": "Copiar código del píxel",
+      "funnel": "Embudo del píxel · últimos 30 días",
+      "views": "Visitas",
+      "signups": "Registros enviados a v1",
+      "logins": "Inicios de sesión enviados a v1",
+      "unconfirmed": "Depósitos sin confirmar",
+      "confirmed": "Depósitos confirmados",
+      "depositWarning": "Las señales de depósito del navegador quedan solo en el embudo y no cuentan para el lucro real, las automatizaciones de dinero ni el radar de retiros hasta confirmarse por planilla, postback o base de datos.",
+      "recordingUntil": "La grabación está activa hasta {date}. Ejecute el flujo de prueba; no se guardan nombres de campos sensibles ni valores ingresados.",
+      "hints": "Pistas de formularios grabadas ({n})"
     }
   },
   "settings": {

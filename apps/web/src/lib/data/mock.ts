@@ -30,7 +30,7 @@ import {
   type TimelineItem,
   type WsServerMessage,
 } from "@crm/shared/browser";
-import { ApiRequestError, type DataSource, type EventLogItem, type FieldMappingRule, type SpreadsheetMappingRule, type SpreadsheetReport, type UserItem } from "./types";
+import { ApiRequestError, type DataSource, type EventLogItem, type FieldMappingRule, type PixelSetupState, type SpreadsheetMappingRule, type SpreadsheetReport, type SpreadsheetUrlSchedule, type UserItem } from "./types";
 import { mockExtensions } from "./mock-ext";
 
 const HOUR = 3_600_000;
@@ -498,6 +498,8 @@ const mappings: Record<string, FieldMappingRule[]> = {
   ],
 };
 const sheetMappings: Record<string, Partial<Record<SpreadsheetReport, SpreadsheetMappingRule[]>>> = {};
+const pixelConfigs: Record<string, PixelSetupState> = {};
+const spreadsheetSchedules: Record<string, SpreadsheetUrlSchedule[]> = {};
 const eventLog: Record<string, EventLogItem[]> = {};
 function logEvent(brandId: string, type: string, playerExt: string, status: EventLogItem["status"] = "accepted", reason: string | null = null) {
   const list = (eventLog[brandId] ??= []);
@@ -890,6 +892,34 @@ export const mockSource: DataSource = {
     const rows = Math.max(0, text.split(/\r?\n/).length - 1);
     for (let i = 0; i < rows; i++) logEvent(brandId, input.reportType === "players" ? "cadastro" : input.reportType === "deposits" ? "deposito" : input.reportType === "withdrawals" ? "saque_solicitado" : input.reportType === "bets_ggr" ? "aposta" : input.reportType === "bonuses" ? "bonus_concedido" : "deposito", `sheet-row-${i}`);
     return { reportType: input.reportType, rowCount: rows, accepted: rows, duplicate: 0, rejected: 0, rejectedRows: [], duplicateRows: [] };
+  },
+  async getSpreadsheetSchedules(brandId) {
+    await wait();
+    return { schedules: structuredClone(spreadsheetSchedules[brandId] ?? []) };
+  },
+  async createSpreadsheetSchedule(brandId, input) {
+    await wait();
+    const schedule: SpreadsheetUrlSchedule = { id: `mock-schedule-${Date.now()}`, reportType: input.reportType, filename: input.filename, intervalSeconds: input.intervalSeconds, active: true, nextRunAt: new Date(Date.now() + input.intervalSeconds * 1000).toISOString(), lastRunAt: null, lastStatus: null, lastError: null, lastResult: { accepted: 0, duplicate: 0, rejected: 0, rejectedRows: [] } };
+    (spreadsheetSchedules[brandId] ??= []).push(schedule);
+    return structuredClone(schedule);
+  },
+  async deleteSpreadsheetSchedule(brandId, scheduleId) {
+    await wait();
+    spreadsheetSchedules[brandId] = (spreadsheetSchedules[brandId] ?? []).filter((schedule) => schedule.id !== scheduleId);
+  },
+  async getPixelSetup(brandId) {
+    await wait();
+    return structuredClone(pixelConfigs[brandId] ?? { configured: false, publicKey: null, origins: [], recordingUntil: null, snippet: null,
+      funnel: { views: 0, signups: 0, logins: 0, unconfirmed_deposits: 0, confirmed_deposits: 0 }, recordingHints: [] });
+  },
+  async configurePixel(brandId, input) {
+    await wait();
+    const publicKey = pixelConfigs[brandId]?.publicKey ?? `mock-pixel-${brandId}`;
+    const snippet = `<script async src="https://crm.example/api/v1/public/pixel.js" data-key="${publicKey}"></script>`;
+    const recordingUntil = input.recordingMinutes ? new Date(Date.now() + input.recordingMinutes * 60_000).toISOString() : null;
+    pixelConfigs[brandId] = { configured: true, publicKey, origins: input.origins, recordingUntil, snippet,
+      funnel: pixelConfigs[brandId]?.funnel ?? { views: 0, signups: 0, logins: 0, unconfirmed_deposits: 0, confirmed_deposits: 0 }, recordingHints: [] };
+    return { configured: true, publicKey, origins: input.origins, recordingUntil, snippet };
   },
   async listEvents(brandId, { status, type, cursor }) {
     await wait();

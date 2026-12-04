@@ -27,8 +27,11 @@ export function SpreadsheetConnector({ brandId }: { brandId: string }) {
   const [data, setData] = useState<string>("");
   const [suggestion, setSuggestion] = useState<SpreadsheetSuggestion | null>(null);
   const [rules, setRules] = useState<SpreadsheetMappingRule[]>([]);
+  const [scheduleUrl, setScheduleUrl] = useState("");
+  const [scheduleInterval, setScheduleInterval] = useState(60);
   const [result, setResult] = useState<{ accepted: number; duplicate: number; rejected: number; rejectedRows: { row: number; reason: string | null }[] } | null>(null);
   const saved = useQuery({ queryKey: ["spreadsheet-mappings", brandId], queryFn: () => ds.getSpreadsheetMappings(brandId) });
+  const schedules = useQuery({ queryKey: ["spreadsheet-schedules", brandId], queryFn: () => ds.getSpreadsheetSchedules(brandId), enabled: can("settings.manage") });
   const agents = useQuery({ queryKey: ["setup-assistance-agents", brandId], queryFn: () => aiAnalysesApi.choices(brandId, "setup_assistance"), enabled: (user.role === "owner" || user.role === "admin") && can("settings.manage") });
   const [agentId, setAgentId] = useState("");
   const suggest = useMutation({ mutationFn: async () => {
@@ -42,6 +45,12 @@ export function SpreadsheetConnector({ brandId }: { brandId: string }) {
     await ds.saveSpreadsheetMapping(brandId, { reportType, rules, sourceHeaders: suggestion.headers });
     return ds.importSpreadsheet(brandId, { reportType, filename: file.name, contentBase64: data, rules, confirm: true });
   }, onSuccess: (value) => { setResult(value); qc.invalidateQueries({ queryKey: ["spreadsheet-mappings", brandId] }); qc.invalidateQueries({ queryKey: ["integration-validation", brandId] }); qc.invalidateQueries({ queryKey: ["events", brandId] }); } });
+  const saveSchedule = useMutation({ mutationFn: async () => {
+    if (!file || !suggestion || !scheduleUrl.trim()) throw new Error("schedule");
+    await ds.saveSpreadsheetMapping(brandId, { reportType, rules, sourceHeaders: suggestion.headers });
+    return ds.createSpreadsheetSchedule(brandId, { reportType, filename: file.name, url: scheduleUrl.trim(), rules, intervalSeconds: scheduleInterval });
+  }, onSuccess: () => { setScheduleUrl(""); qc.invalidateQueries({ queryKey: ["spreadsheet-schedules", brandId] }); qc.invalidateQueries({ queryKey: ["spreadsheet-mappings", brandId] }); } });
+  const removeSchedule = useMutation({ mutationFn: (id: string) => ds.deleteSpreadsheetSchedule(brandId, id), onSuccess: () => qc.invalidateQueries({ queryKey: ["spreadsheet-schedules", brandId] }) });
   const fields = suggestion?.fields ?? [];
   const mapped = (from: string) => rules.find((rule) => rule.from === from)?.to ?? "";
   const chooseField = (from: string, to: string) => setRules((previous) => [...previous.filter((rule) => rule.from !== from && (!to || rule.to !== to)), ...(to ? [{ from, to }] : [])]);
@@ -73,6 +82,13 @@ export function SpreadsheetConnector({ brandId }: { brandId: string }) {
     </div>}
     {saveAndImport.error && <p role="alert" className="text-sm text-red-300">{t("importError")}</p>}
     {result && <div className="space-y-2 rounded-xl border border-line bg-panel2 p-3 text-sm"><p>{t("result", { accepted: result.accepted, duplicate: result.duplicate, rejected: result.rejected })}</p>{result.rejectedRows.length > 0 && <details><summary className="cursor-pointer text-xs text-amber-200">{t("rejectedRows")}</summary><ul className="mt-2 space-y-1 text-xs text-muted">{result.rejectedRows.slice(0, 10).map((row) => <li key={row.row}>{t("rowIssue", { row: row.row, reason: row.reason ?? "" })}</li>)}</ul></details>}</div>}
+    <details className="rounded-lg border border-line p-3"><summary className="cursor-pointer text-sm font-medium">{t("scheduleTitle")}</summary><div className="mt-3 space-y-3">
+      <p className="text-xs text-muted">{t("scheduleDescription")}</p>
+      <div className="grid gap-2 sm:grid-cols-[minmax(0,1fr)_auto]"><label className="space-y-1"><span className="label">{t("scheduleUrl")}</span><input className="input" type="url" value={scheduleUrl} onChange={(e) => setScheduleUrl(e.target.value)} placeholder="https://exports.example/report.csv" /></label><label className="space-y-1"><span className="label">{t("scheduleFrequency")}</span><select className="input" value={scheduleInterval} onChange={(e) => setScheduleInterval(Number(e.target.value))}><option value={60}>{t("everyMinute")}</option><option value={300}>{t("everyFiveMinutes")}</option><option value={3600}>{t("everyHour")}</option><option value={86400}>{t("everyDay")}</option></select></label></div>
+      <button className="btn-secondary" disabled={!file || !suggestion || !scheduleUrl.trim() || saveSchedule.isPending} onClick={() => saveSchedule.mutate()}>{t("createSchedule")}</button>
+      {saveSchedule.error && <p role="alert" className="text-xs text-red-300">{t("scheduleError")}</p>}
+      {schedules.data?.schedules.length ? <ul className="space-y-2">{schedules.data.schedules.map((schedule) => <li key={schedule.id} className="space-y-1 rounded bg-panel2 p-2 text-xs"><div className="flex flex-wrap items-center justify-between gap-2"><span>{schedule.filename} · {t(schedule.lastStatus === "ok" ? "scheduleOk" : schedule.lastStatus === "failed" ? "scheduleFailed" : "schedulePending")}</span><button className="text-red-300 underline" onClick={() => removeSchedule.mutate(schedule.id)}>{t("deleteSchedule")}</button></div>{schedule.lastStatus === "ok" && <p className="text-muted">{t("scheduleRows", { accepted: schedule.lastResult.accepted, duplicate: schedule.lastResult.duplicate, rejected: schedule.lastResult.rejected })}</p>}{schedule.lastResult.rejectedRows.length > 0 && <details><summary className="cursor-pointer text-amber-200">{t("scheduledRejected", { n: schedule.lastResult.rejected })}</summary><ul className="mt-1 space-y-1 text-muted">{schedule.lastResult.rejectedRows.slice(0, 10).map((row) => <li key={row.row}>{t("rowIssue", row)}</li>)}</ul></details>}</li>)}</ul> : null}
+    </div></details>
   </section>;
 }
 

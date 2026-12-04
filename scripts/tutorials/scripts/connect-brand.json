@@ -116,6 +116,38 @@
    }
   },
   {
+   "kind": "screen",
+   "route": "/integrations",
+   "actions": [
+    {
+     "wait": 800
+    }
+   ],
+   "highlight": "[data-tour=spreadsheet-import]",
+   "narration": {
+    "pt-BR": "Se não houver programador, abra Importar planilha. Escolha o relatório, confira a prévia mascarada e confirme o mapeamento. A URL HTTPS pode ser agendada.",
+    "en": "If you do not have a developer, open Spreadsheet import. Choose a report, review the masked preview and confirm the mapping. A public HTTPS URL can be scheduled.",
+    "zh-CN": "没有程序员时，请打开「导入电子表格」。选择报表，检查已隐藏敏感信息的预览并确认映射。也可设置公开 HTTPS URL 定时导入。",
+    "es": "Si no tiene programador, abra Importar hoja de cálculo. Elija un informe, revise la vista previa enmascarada y confirme el mapeo. Puede programar una URL HTTPS pública."
+   }
+  },
+  {
+   "kind": "screen",
+   "route": "/integrations",
+   "actions": [
+    {
+     "wait": 800
+    }
+   ],
+   "highlight": "[data-tour=pixel-connector]",
+   "narration": {
+    "pt-BR": "O pixel mede visitas. Cadastros e login precisam de marcação no site. Depósitos do navegador ficam não confirmados e só contam após confirmação por outra fonte. O modo gravar salva nomes permitidos, nunca valores digitados.",
+    "en": "The pixel tracks visits. Signups and logins require site markers. Browser deposits stay unconfirmed and count only after another source confirms them. Record mode saves permitted field names, never typed values.",
+    "zh-CN": "像素代码统计访问。注册和登录需要在站点中明确标记。浏览器发现的充值保持未确认，只有其他来源确认后才计入。录制模式仅保存允许的字段名称，不保存输入值。",
+    "es": "El píxel mide visitas. Los registros e inicios de sesión requieren marcadores en el sitio. Los depósitos del navegador quedan sin confirmar y solo cuentan cuando otra fuente los confirma. El modo grabar guarda nombres de campos permitidos, nunca valores."
+   }
+  },
+  {
    "kind": "steps",
    "bullets": {
     "pt-BR": [

@@ -60,6 +60,12 @@ export interface SpreadsheetImportResult {
   rejectedRows: { row: number; status: string; reason: string | null }[];
   duplicateRows: { row: number; status: string; reason: string | null }[];
 }
+export interface PixelSetupState {
+  configured: boolean; publicKey: string | null; origins: string[]; recordingUntil: string | null; snippet: string | null;
+  funnel: { views: number; signups: number; logins: number; unconfirmed_deposits: number; confirmed_deposits: number };
+  recordingHints: { event_id: string; page_path: string; selector_hint: { tag: string; marker: string | null; fieldNames: string[] } | null; occurred_at: string }[];
+}
+export interface SpreadsheetUrlSchedule { id: string; reportType: SpreadsheetReport; filename: string; intervalSeconds: number; active: boolean; nextRunAt: string; lastRunAt: string | null; lastStatus: "ok" | "failed" | null; lastError: string | null; lastResult: { accepted: number; duplicate: number; rejected: number; rejectedRows: { row: number; reason: string }[] } }
 
 export interface EventLogItem {
   id: string;
@@ -111,6 +117,11 @@ export interface DataSource {
   suggestSpreadsheetMapping(brandId: string, input: { reportType: SpreadsheetReport; filename: string; contentBase64: string; language: Locale; agentId?: string }): Promise<SpreadsheetSuggestion>;
   saveSpreadsheetMapping(brandId: string, input: { reportType: SpreadsheetReport; rules: SpreadsheetMappingRule[]; sourceHeaders: string[] }): Promise<{ saved: boolean }>;
   importSpreadsheet(brandId: string, input: { reportType: SpreadsheetReport; filename: string; contentBase64: string; rules?: SpreadsheetMappingRule[]; confirm: true }): Promise<SpreadsheetImportResult>;
+  getSpreadsheetSchedules(brandId: string): Promise<{ schedules: SpreadsheetUrlSchedule[] }>;
+  createSpreadsheetSchedule(brandId: string, input: { reportType: SpreadsheetReport; filename: string; url: string; rules: SpreadsheetMappingRule[]; intervalSeconds: number }): Promise<SpreadsheetUrlSchedule>;
+  deleteSpreadsheetSchedule(brandId: string, scheduleId: string): Promise<void>;
+  getPixelSetup(brandId: string): Promise<PixelSetupState>;
+  configurePixel(brandId: string, input: { origins: string[]; recordingMinutes?: number }): Promise<{ configured: boolean; publicKey: string; origins: string[]; recordingUntil: string | null; snippet: string }>;
   listEvents(brandId: string, params: { status?: string; type?: string; cursor?: string | null }): Promise<Paginated<EventLogItem>>;
   reprocessEvent(brandId: string, eventId: string): Promise<void>;
   // kanban e jogadores

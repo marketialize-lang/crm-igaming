@@ -402,7 +402,23 @@
       "withdrawals": "Withdrawals",
       "bets_ggr": "Bets and GGR by game",
       "bonuses": "Bonuses",
-      "payment_transactions": "Payment transactions"
+      "payment_transactions": "Payment transactions",
+      "scheduleTitle": "Import from a scheduled URL",
+      "scheduleDescription": "Upload a sample first and review the mapping. The URL must serve the same CSV/XLSX over public HTTPS; CRM fetches it without following redirects, validates the destination and limits the file to 5 MB.",
+      "scheduleUrl": "Public report URL",
+      "scheduleFrequency": "Frequency",
+      "everyMinute": "Every minute",
+      "everyFiveMinutes": "Every 5 minutes",
+      "everyHour": "Hourly",
+      "everyDay": "Daily",
+      "createSchedule": "Validate and schedule",
+      "scheduleError": "Could not validate the URL or columns. Use public HTTPS and confirm the file keeps the same headers.",
+      "scheduleOk": "last import succeeded",
+      "scheduleFailed": "last import failed",
+      "schedulePending": "waiting for first import",
+      "deleteSchedule": "Remove schedule",
+      "scheduleRows": "Accepted: {accepted} · duplicates: {duplicate} · rejected: {rejected}",
+      "scheduledRejected": "Rejected rows ({n})"
     },
     "screenGuide": {
       "title": "Connection assistant from a screenshot",
@@ -415,6 +431,27 @@
       "ask": "Analyze screenshot",
       "asking": "Analyzing…",
       "error": "Could not analyze the screenshot. Check AI setup and try again."
+    },
+    "pixel": {
+      "title": "CAIYUAN Pixel",
+      "description": "Paste the one-line script on the site to record visits, sign-ups, logins and deposit signals. The pixel never confirms a server deposit.",
+      "origins": "Allowed origins",
+      "originsHint": "One HTTPS origin per line. The pixel rejects events sent from other sites.",
+      "save": "Save configuration",
+      "record": "Record for 15 min",
+      "loading": "Loading configuration…",
+      "error": "Could not save pixel configuration.",
+      "snippet": "Paste this line before the site’s closing </head>",
+      "copy": "Copy pixel code",
+      "funnel": "Pixel funnel · last 30 days",
+      "views": "Visits",
+      "signups": "Sign-ups sent to v1",
+      "logins": "Logins sent to v1",
+      "unconfirmed": "Unconfirmed deposits",
+      "confirmed": "Confirmed deposits",
+      "depositWarning": "Browser deposit signals stay in the funnel and never count toward real profit, money automations or the withdrawal radar until confirmed by a spreadsheet, postback or database.",
+      "recordingUntil": "Recording mode is active until {date}. Run the test flow; sensitive field names and entered values are not stored.",
+      "hints": "Recorded form hints ({n})"
     }
   },
   "settings": {

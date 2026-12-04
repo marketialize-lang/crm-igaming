@@ -402,7 +402,23 @@
       "withdrawals": "Saques",
       "bets_ggr": "Apostas e GGR por jogo",
       "bonuses": "Bônus",
-      "payment_transactions": "Transações de pagamento"
+      "payment_transactions": "Transações de pagamento",
+      "scheduleTitle": "Importar de URL agendada",
+      "scheduleDescription": "Primeiro carregue um exemplo e revise o mapeamento. A URL deve entregar o mesmo CSV/XLSX por HTTPS público; o CRM busca sem seguir redirecionamentos, valida o destino e limita o arquivo a 5 MB.",
+      "scheduleUrl": "URL pública do relatório",
+      "scheduleFrequency": "Frequência",
+      "everyMinute": "A cada minuto",
+      "everyFiveMinutes": "A cada 5 minutos",
+      "everyHour": "A cada hora",
+      "everyDay": "Diariamente",
+      "createSchedule": "Validar e agendar",
+      "scheduleError": "Não foi possível validar a URL ou as colunas. Use HTTPS público e confirme que o arquivo mantém os cabeçalhos.",
+      "scheduleOk": "última importação concluída",
+      "scheduleFailed": "última importação falhou",
+      "schedulePending": "aguardando primeira importação",
+      "deleteSchedule": "Remover agendamento",
+      "scheduleRows": "Aceitos: {accepted} · duplicados: {duplicate} · recusados: {rejected}",
+      "scheduledRejected": "Linhas recusadas ({n})"
     },
     "screenGuide": {
       "title": "Assistente de conexão por captura de tela",
@@ -415,6 +431,27 @@
       "ask": "Analisar captura",
       "asking": "Analisando…",
       "error": "Não foi possível analisar a captura. Verifique se a IA está configurada e tente novamente."
+    },
+    "pixel": {
+      "title": "Pixel CAIYUAN",
+      "description": "Cole o script de uma linha no site para registrar visitas, cadastros, logins e sinais de depósito. O pixel nunca confirma um depósito no servidor.",
+      "origins": "Origens autorizadas",
+      "originsHint": "Uma origem HTTPS por linha. O pixel rejeita eventos enviados de outros sites.",
+      "save": "Salvar configuração",
+      "record": "Gravar por 15 min",
+      "loading": "Carregando configuração…",
+      "error": "Não foi possível salvar a configuração do pixel.",
+      "snippet": "Cole esta linha antes de fechar o </head> do site",
+      "copy": "Copiar código do pixel",
+      "funnel": "Funil do pixel · últimos 30 dias",
+      "views": "Visitas",
+      "signups": "Cadastros enviados ao v1",
+      "logins": "Logins enviados ao v1",
+      "unconfirmed": "Depósitos não confirmados",
+      "confirmed": "Depósitos confirmados",
+      "depositWarning": "Depósitos do navegador ficam apenas no funil e nunca entram no lucro real, automações de dinheiro ou radar de saque até confirmação por planilha, postback ou banco.",
+      "recordingUntil": "Modo gravar ativo até {date}. Faça o fluxo de teste; nomes de campos sensíveis e valores digitados não são armazenados.",
+      "hints": "Pistas de formulário coletadas ({n})"
     }
   },
   "settings": {

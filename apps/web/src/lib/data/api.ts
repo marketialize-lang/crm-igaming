@@ -106,6 +106,11 @@ export const apiSource: DataSource = {
   suggestSpreadsheetMapping: (brandId, input) => req("POST", `/brands/${brandId}/spreadsheets/suggest`, input),
   saveSpreadsheetMapping: (brandId, input) => req("POST", `/brands/${brandId}/spreadsheets/mapping`, input),
   importSpreadsheet: (brandId, input) => req("POST", `/brands/${brandId}/spreadsheets/import`, input),
+  getSpreadsheetSchedules: (brandId) => req("GET", `/brands/${brandId}/spreadsheets/schedules`),
+  createSpreadsheetSchedule: (brandId, input) => req("POST", `/brands/${brandId}/spreadsheets/schedule`, input),
+  deleteSpreadsheetSchedule: (brandId, scheduleId) => req("DELETE", `/brands/${brandId}/spreadsheets/schedules/${scheduleId}`),
+  getPixelSetup: (brandId) => req("GET", `/brands/${brandId}/pixel`),
+  configurePixel: (brandId, input) => req("PUT", `/brands/${brandId}/pixel`, input),
   listEvents: (brandId, p) => req("GET", `/brands/${brandId}/events${qs(p)}`),
   reprocessEvent: (brandId, eventId) => req("POST", `/brands/${brandId}/events/${eventId}/reprocess`),
 

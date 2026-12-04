@@ -12,6 +12,7 @@ import { codeSamples, SAMPLE_EVENT } from "@/components/code-samples";
 import { dateTime } from "@/lib/format";
 import { cn } from "@/lib/cn";
 import { ScreenGuide, SpreadsheetConnector } from "@/components/spreadsheet-connector";
+import { PixelConnector } from "@/components/pixel-connector";
 
 const TRANSFORMS = ["", "cents_to_decimal", "unix_to_iso", "lowercase", "status_map"] as const;
 const CRM_FIELDS = ["event_id", "type", "occurred_at", "player_id", "name", "phone", "email", "country", "currency", "amount", "transaction_id", "ref_id", "method", "gateway", "utm_source", "utm_campaign", "fbp", "fbc", "ad_id"];
@@ -39,6 +40,7 @@ export default function IntegrationsPage() {
         <SpreadsheetConnector brandId={brandId} />
         <ScreenGuide brandId={brandId} />
       </div>
+      <PixelConnector brandId={brandId} />
       <EventsLog brandId={brandId} />
       <Examples brandId={brandId} />
     </div>

@@ -1,11 +1,11 @@
-import { Body, Controller, Get, Param, Post, Req } from "@nestjs/common";
+import { Body, Controller, Delete, Get, Param, Post, Req } from "@nestjs/common";
 import type { SessionUser } from "@crm/shared";
 import { z } from "zod";
 import { CurrentUser, RequirePermission, type AuthedRequest } from "../auth/permissions.js";
 import { parseBody } from "../common/http.js";
 import { AI_LANGS } from "../ai/ai.service.js";
 import { SPREADSHEET_REPORTS, spreadsheetMappingSchema } from "./spreadsheet.js";
-import { SpreadsheetsService } from "./spreadsheets.service.js";
+import { SpreadsheetsService, spreadsheetScheduleSchema } from "./spreadsheets.service.js";
 
 const report = z.enum(SPREADSHEET_REPORTS);
 const upload = z.object({
@@ -43,5 +43,23 @@ export class SpreadsheetsController {
   @RequirePermission("settings.manage")
   import(@Req() req: AuthedRequest, @Param("brandId") brandId: string, @Body() body: unknown) {
     return this.sheets.import(req.user, brandId, parseBody(importSchema, body), req.ip);
+  }
+
+  @Get("schedules")
+  @RequirePermission("settings.manage")
+  schedules(@CurrentUser() user: SessionUser, @Param("brandId") brandId: string) {
+    return this.sheets.schedules(user, brandId);
+  }
+
+  @Post("schedule")
+  @RequirePermission("settings.manage")
+  createSchedule(@Req() req: AuthedRequest, @Param("brandId") brandId: string, @Body() body: unknown) {
+    return this.sheets.createSchedule(req.user, brandId, parseBody(spreadsheetScheduleSchema, body), req.ip);
+  }
+
+  @Delete("schedules/:scheduleId")
+  @RequirePermission("settings.manage")
+  removeSchedule(@Req() req: AuthedRequest, @Param("brandId") brandId: string, @Param("scheduleId") scheduleId: string) {
+    return this.sheets.removeSchedule(req.user, brandId, scheduleId, req.ip);
   }
 }

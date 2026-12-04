@@ -402,7 +402,23 @@
       "withdrawals": "提现",
       "bets_ggr": "投注与按游戏统计的 GGR",
       "bonuses": "优惠与红利",
-      "payment_transactions": "支付交易"
+      "payment_transactions": "支付交易",
+      "scheduleTitle": "按计划从 URL 导入",
+      "scheduleDescription": "请先上传示例文件并检查字段映射。URL 必须通过公共 HTTPS 提供相同的 CSV/XLSX；CRM 不跟随重定向，会验证目标地址并将文件限制为 5 MB。",
+      "scheduleUrl": "公开报表 URL",
+      "scheduleFrequency": "频率",
+      "everyMinute": "每分钟",
+      "everyFiveMinutes": "每 5 分钟",
+      "everyHour": "每小时",
+      "everyDay": "每天",
+      "createSchedule": "验证并安排导入",
+      "scheduleError": "无法验证 URL 或字段。请使用公共 HTTPS，并确认文件表头保持不变。",
+      "scheduleOk": "上次导入成功",
+      "scheduleFailed": "上次导入失败",
+      "schedulePending": "等待首次导入",
+      "deleteSchedule": "移除计划",
+      "scheduleRows": "已接受：{accepted} · 重复：{duplicate} · 已拒绝：{rejected}",
+      "scheduledRejected": "拒绝的行（{n}）"
     },
     "screenGuide": {
       "title": "截图连接助手",
@@ -415,6 +431,27 @@
       "ask": "分析截图",
       "asking": "正在分析…",
       "error": "无法分析截图。请检查 AI 配置后重试。"
+    },
+    "pixel": {
+      "title": "CAIYUAN 像素代码",
+      "description": "将这一行脚本粘贴到网站，用于记录访问、注册、登录和充值信号。像素代码不能确认服务器上的充值。",
+      "origins": "允许的来源",
+      "originsHint": "每行填写一个 HTTPS 来源。来自其他网站的事件会被拒绝。",
+      "save": "保存配置",
+      "record": "录制 15 分钟",
+      "loading": "正在加载配置…",
+      "error": "无法保存像素代码配置。",
+      "snippet": "将此行粘贴到网站 </head> 结束标签之前",
+      "copy": "复制像素代码",
+      "funnel": "像素漏斗 · 最近 30 天",
+      "views": "访问",
+      "signups": "已发送到 v1 的注册",
+      "logins": "已发送到 v1 的登录",
+      "unconfirmed": "未确认充值",
+      "confirmed": "已确认充值",
+      "depositWarning": "浏览器充值信号仅用于漏斗分析；在通过报表、postback 或数据库确认之前，不计入真实利润、资金自动化或提现雷达。",
+      "recordingUntil": "录制模式将于 {date} 结束。请执行测试流程；不会存储敏感字段名或输入值。",
+      "hints": "已记录的表单提示（{n}）"
     }
   },
   "settings": {
