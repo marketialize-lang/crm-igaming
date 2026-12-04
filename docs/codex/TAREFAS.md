@@ -531,7 +531,4 @@ Ao terminar cada uma, atualize a seção "Estado" no fim deste arquivo com: tare
 | T51 | — | — | Aguardando entrega da T50 |
 | T54 | — | — | Aguardando entrega da T51 |
 | T52 | codex/t52-conexao-leigo → main | [#49](https://github.com/marketialize-lang/crm-igaming/pull/49) | Implementada: seis relatórios, URL agendada, pixel em tabela própria, depósitos não confirmados, chaves externas e docs em 4 idiomas; CI #47241113934 verde. Roteiros `connect-brand` e `connect-platform` precisam renderizar as cenas listadas no PR |
-| T50 | codex/t50-postback-banco → main | [#51](https://github.com/marketialize-lang/crm-igaming/pull/51) | Postback S2S e conector de banco somente leitura; CI pendente |
-| T51 | — | — | Aguardando entrega da T50 |
-| T54 | — | — | Aguardando entrega da T51 |
 
