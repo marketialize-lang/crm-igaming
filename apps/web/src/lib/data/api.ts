@@ -109,8 +109,8 @@ export const apiSource: DataSource = {
   getSpreadsheetSchedules: (brandId) => req("GET", `/brands/${brandId}/spreadsheets/schedules`),
   createSpreadsheetSchedule: (brandId, input) => req("POST", `/brands/${brandId}/spreadsheets/schedule`, input),
   deleteSpreadsheetSchedule: (brandId, scheduleId) => req("DELETE", `/brands/${brandId}/spreadsheets/schedules/${scheduleId}`),
-  getPixelSetup: (brandId) => req("GET", `/brands/${brandId}/pixel`),
-  configurePixel: (brandId, input) => req("PUT", `/brands/${brandId}/pixel`, input),
+  getPixelSetup: (brandId) => req("GET", `/brands/${brandId}/caiyuan-pixel`),
+  configurePixel: (brandId, input) => req("PUT", `/brands/${brandId}/caiyuan-pixel`, input),
   listEvents: (brandId, p) => req("GET", `/brands/${brandId}/events${qs(p)}`),
   reprocessEvent: (brandId, eventId) => req("POST", `/brands/${brandId}/events/${eventId}/reprocess`),
 

@@ -9,7 +9,7 @@ import { PixelConnectService } from "./pixel-connect.service.js";
 const limit = { default: { limit: 30, ttl: 60_000 } };
 const configureSchema = z.object({ origins: z.array(z.string().url()).max(30), recordingMinutes: z.number().int().min(0).max(60).optional() }).strict();
 
-@Controller("brands/:brandId/pixel")
+@Controller("brands/:brandId/caiyuan-pixel")
 export class PixelConnectController {
   constructor(private readonly pixel: PixelConnectService) {}
 

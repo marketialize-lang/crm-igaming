@@ -9,7 +9,7 @@ test("pixel guarda visita e depósito sem confirmação; fonte confiável confir
   const owner = ctx.a.users.find((u) => u.role === "owner")!;
   const cookie = await login(ctx.url, owner.email, owner.password);
   const brandId = ctx.a.brands[0]!.id;
-  const config = await api(ctx.url, cookie, `/brands/${brandId}/pixel`, { method: "PUT", body: JSON.stringify({ origins: ["https://casino.example"], recordingMinutes: 15 }) });
+  const config = await api(ctx.url, cookie, `/brands/${brandId}/caiyuan-pixel`, { method: "PUT", body: JSON.stringify({ origins: ["https://casino.example"], recordingMinutes: 15 }) });
   assert.equal(config.status, 200, JSON.stringify(config.body));
   assert.match(config.body.snippet, /data-key=/);
   const key = config.body.publicKey as string;
