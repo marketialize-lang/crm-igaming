@@ -14,7 +14,7 @@ test("T53: convite técnico temporário e contas de pagamento reutilizadas entre
   assert.equal(clone.settings.currency,"BRL"); assert.deepEqual(clone.settings.countries,["BR"]);
   assert.deepEqual((await api(ctx.url,cookie,`/brands/${clone.id}/api-keys`)).body,[]);
   const clonedConfig=await ownerQuery(ctx.a.tenantId,`select bc.email,m.enabled,m.access_token_enc,m.pixel_id from brand_channels bc join meta_pixel_config m on m.brand_id=bc.brand_id where bc.brand_id=$1`,[clone.id]);
-  assert.equal(clonedConfig[0].email.host,undefined); assert.equal(clonedConfig[0].email.passEnc,undefined); assert.equal(clonedConfig[0].enabled,false); assert.equal(clonedConfig[0].access_token_enc,null); assert.equal(clonedConfig[0].pixel_id,"123456789");
+  assert.equal(clonedConfig[0].email.host,undefined); assert.equal(clonedConfig[0].email.passEnc,undefined); assert.equal(clonedConfig[0].email.enabled,false); assert.equal(clonedConfig[0].enabled,false); assert.equal(clonedConfig[0].access_token_enc,null); assert.equal(clonedConfig[0].pixel_id,"123456789");
   const clonedBonus=await ownerQuery(ctx.a.tenantId,"select code,active from bonus_catalog where brand_id=$1",[clone.id]); assert.equal(clonedBonus.length,1); assert.equal(clonedBonus[0].code,null); assert.equal(clonedBonus[0].active,false);
   assert.equal((await api(ctx.url,cookie,`/brands/${ctx.b.brands[0]!.id}/clone-template`,{method:"POST",body:JSON.stringify({name:"cross tenant",currency:"USD",country:"US"})})).status,404);
 

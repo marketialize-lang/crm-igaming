@@ -103,7 +103,7 @@ export class HouseSetupService {
       const channels=await one(tx,sql`select email,push,popup from brand_channels where brand_id=${sourceId}`);
       if(channels){
         const email=channels.email&&typeof channels.email==="object"?channels.email as Record<string,unknown>:{};
-        const safeEmail=Object.fromEntries(Object.entries(email).filter(([key])=>["enabled","mode","fromName","fromEmail","replyTo"].includes(key)));
+        const safeEmail={...Object.fromEntries(Object.entries(email).filter(([key])=>["fromName","fromEmail","replyTo"].includes(key))),enabled:false,mode:"instance"};
         await tx.execute(sql`insert into brand_channels (brand_id,tenant_id,email,push,popup) values (${created.id},${user.tenantId},${JSON.stringify(safeEmail)}::jsonb,${JSON.stringify(withoutSecrets(channels.push ?? {}))}::jsonb,${JSON.stringify(withoutSecrets(channels.popup ?? {}))}::jsonb)`);
       }
       const pixel=await one(tx,sql`select pixel_id,api_version,exigir_consentimento_ads,base_legal_aceite,frescor_minutos,website_url,event_map from meta_pixel_config where brand_id=${sourceId}`);
