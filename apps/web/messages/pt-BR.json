@@ -505,6 +505,49 @@
         "bet": "Aposta",
         "bonus": "Bônus"
       }
+    },
+    "templates": {
+      "title": "Assistente para ligar a casa",
+      "description": "Conecte em três passos e reutilize um mapeamento seguro da plataforma.",
+      "method": "Método de conexão",
+      "template": "Modelo da plataforma",
+      "noTemplate": "Configurar sem modelo",
+      "apply": "Aplicar modelo e validar",
+      "credentialsHint": "Preencha as credenciais exclusivas na tela do método escolhido. Segredos nunca são copiados pelo modelo.",
+      "templateReady": "Modelo de {platform} selecionado.",
+      "credentialPrompt": "Sem modelo? Configure a conexão nas Integrações abaixo.",
+      "openSettings": "Abrir área de integração",
+      "validationHint": "Depois de receber o primeiro evento, valide campos, moedas e duplicatas.",
+      "validate": "Executar validação",
+      "validated": "Validação concluída: {events} eventos analisados, prontidão {score}%.",
+      "manage": "Salvar, importar ou exportar modelos",
+      "platformName": "Nome da plataforma",
+      "currencies": "Moedas, separadas por vírgula",
+      "saveCurrent": "Salvar mapeamento atual",
+      "import": "Importar JSON",
+      "export": "Exportar modelo",
+      "delete": "Excluir modelo",
+      "error": "Não foi possível salvar o modelo.",
+      "methods": {
+        "webhook": "Webhook",
+        "postback": "Postback",
+        "database": "Banco somente leitura",
+        "spreadsheet": "Planilha"
+      },
+      "steps": {
+        "1": {
+          "title": "Escolha o método",
+          "body": "Use um modelo ou escolha uma fonte de eventos."
+        },
+        "2": {
+          "title": "Configure credenciais",
+          "body": "Informe os dados exclusivos da casa."
+        },
+        "3": {
+          "title": "Valide o primeiro evento",
+          "body": "Confirme que o evento chega corretamente."
+        }
+      }
     }
   },
   "settings": {

@@ -505,6 +505,49 @@
         "bet": "Apuesta",
         "bonus": "Bono"
       }
+    },
+    "templates": {
+      "title": "Conectar una casa nueva",
+      "description": "Configure en tres pasos y reutilice un mapeo seguro de la plataforma.",
+      "method": "Método de conexión",
+      "template": "Plantilla de plataforma",
+      "noTemplate": "Configurar sin plantilla",
+      "apply": "Aplicar plantilla y validar",
+      "credentialsHint": "Introduzca las credenciales exclusivas de esta casa en la pantalla del método. La plantilla nunca copia secretos.",
+      "templateReady": "Plantilla de {platform} seleccionada.",
+      "credentialPrompt": "¿No hay plantilla? Configure la conexión en Integraciones abajo.",
+      "openSettings": "Abrir ajustes de integración",
+      "validationHint": "Cuando llegue el primer evento, valide campos, monedas y duplicados.",
+      "validate": "Ejecutar validación",
+      "validated": "Validación completa: {events} eventos analizados, preparación {score}%。",
+      "manage": "Guardar, importar o exportar plantillas",
+      "platformName": "Nombre de plataforma",
+      "currencies": "Monedas, separadas por coma",
+      "saveCurrent": "Guardar mapeo actual",
+      "import": "Importar JSON",
+      "export": "Exportar plantilla",
+      "delete": "Eliminar plantilla",
+      "error": "No se pudo guardar la plantilla.",
+      "methods": {
+        "webhook": "Webhook",
+        "postback": "Postback",
+        "database": "Base de datos de solo lectura",
+        "spreadsheet": "Planilla"
+      },
+      "steps": {
+        "1": {
+          "title": "Elija el método",
+          "body": "Use una plantilla o elija una fuente de eventos."
+        },
+        "2": {
+          "title": "Configure credenciales",
+          "body": "Introduzca credenciales exclusivas de esta casa."
+        },
+        "3": {
+          "title": "Valide el primer evento",
+          "body": "Confirme que el evento llega correctamente."
+        }
+      }
     }
   },
   "settings": {

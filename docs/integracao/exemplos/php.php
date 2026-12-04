@@ -1,0 +1,3 @@
+<?php
+$body=json_encode(["event_id"=>bin2hex(random_bytes(16)),"type"=>"cadastro","occurred_at"=>gmdate("c"),"player_id"=>"player-123"],JSON_UNESCAPED_SLASHES);$ts=(string)time();$sig="sha256=".hash_hmac("sha256",$ts.".".$body,getenv("CRM_SECRET"));
+$ch=curl_init(getenv("CRM_URL")."/api/v1/events");curl_setopt_array($ch,[CURLOPT_POST=>true,CURLOPT_POSTFIELDS=>$body,CURLOPT_HTTPHEADER=>["Content-Type: application/json","x-brand-key: ".getenv("CRM_PUBLIC_KEY"),"x-timestamp: ".$ts,"x-signature: ".$sig],CURLOPT_RETURNTRANSFER=>true]);$out=curl_exec($ch);if($out===false||curl_getinfo($ch,CURLINFO_HTTP_CODE)>=400)throw new RuntimeException("CRM request failed");echo $out;
