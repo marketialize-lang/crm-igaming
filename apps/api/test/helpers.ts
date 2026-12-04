@@ -24,7 +24,7 @@ export interface TestCtx {
 }
 
 /** `keepControlMin`: mantem o controle minimo de 2% das automacoes (os demais testes zeram para ter campanhas sem controle). */
-export async function setup(opts: { keepControlMin?: boolean; logger?: boolean } = {}): Promise<TestCtx> {
+export async function setup(opts: { keepControlMin?: boolean } = {}): Promise<TestCtx> {
   const { resetDatabase } = await import("../src/scripts/migrate.js");
   const { seed } = await import("../src/scripts/seed.js");
   const { createApp } = await import("../src/bootstrap.js");
@@ -52,7 +52,7 @@ export async function setup(opts: { keepControlMin?: boolean; logger?: boolean }
   if (!opts.keepControlMin) {
     for (const t of [a.tenantId, b.tenantId]) await ownerQuery(t, `insert into uplift_settings (tenant_id, min_control_pct) values ($1, 0) on conflict (tenant_id) do update set min_control_pct = 0`, [t]);
   }
-  const app = await createApp({ logger: opts.logger ?? false });
+  const app = await createApp({ logger: false });
   await app.listen(0, "127.0.0.1");
   const addr = app.getHttpServer().address() as { port: number };
   const url = `http://127.0.0.1:${addr.port}/api/v1`;

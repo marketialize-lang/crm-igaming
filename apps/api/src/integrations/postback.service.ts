@@ -3,7 +3,7 @@ import { randomBytes, randomUUID, createHash } from "node:crypto";
 import { sql } from "drizzle-orm";
 import { verifySignature } from "@crm/shared";
 import type { SessionUser } from "@crm/shared";
-import { DbService, one } from "../db/db.service.js";
+import { DbService, arr, one } from "../db/db.service.js";
 import { CryptoService } from "../common/crypto.service.js";
 import { AuditService } from "../audit/audit.service.js";
 import { BrandsService } from "../brands/brands.service.js";
@@ -66,7 +66,7 @@ export class PostbackService{
   async get(user:SessionUser,brandId:string){if(!allowedBrand(user,brandId))throw notFound("casa");return this.db.withTenant(user.tenantId,async tx=>{await this.brands.getBrand(tx,brandId,user);const r=await one(tx,sql`select token_enc,signature_required,allowed_ips,mappings,updated_at from postback_configs where brand_id=${brandId}`);return r?{configured:true,urls:this.urls(this.crypto.decrypt(r.token_enc),r.mappings as Record<PostbackEvent,PostbackMap>),signatureRequired:r.signature_required,allowedIps:r.allowed_ips,mappings:r.mappings,updatedAt:r.updated_at}: {configured:false,urls:[],signatureRequired:false,allowedIps:[],mappings:defaultPostbackMappings};});}
 
   async save(user:SessionUser,brandId:string,input:{mappings:Record<PostbackEvent,PostbackMap>;allowedIps:string[];signatureRequired:boolean},ip?:string){if(!allowedBrand(user,brandId))throw notFound("casa");return this.db.withTenant(user.tenantId,async tx=>{await this.brands.getBrand(tx,brandId,user);let r=await one(tx,sql`select token_enc,secret_enc from postback_configs where brand_id=${brandId}`);const token=r?this.crypto.decrypt(r.token_enc):`${user.tenantId}.${randomBytes(32).toString("base64url")}`;let secret:string|undefined;let secretEnc=r?.secret_enc??null;if(input.signatureRequired&&!secretEnc){secret=randomBytes(32).toString("base64url");secretEnc=this.crypto.encrypt(secret);}const hash=tokenHash(token);await tx.execute(sql`insert into postback_configs (tenant_id,brand_id,token_hash,token_enc,secret_enc,signature_required,allowed_ips,mappings,created_by)
-      values (${user.tenantId},${brandId},${hash},${this.crypto.encrypt(token)},${secretEnc},${input.signatureRequired},${input.allowedIps},${JSON.stringify(input.mappings)}::jsonb,${user.id})
+      values (${user.tenantId},${brandId},${hash},${this.crypto.encrypt(token)},${secretEnc},${input.signatureRequired},${arr(input.allowedIps)}::text[],${JSON.stringify(input.mappings)}::jsonb,${user.id})
       on conflict (brand_id) do update set secret_enc=excluded.secret_enc,signature_required=excluded.signature_required,allowed_ips=excluded.allowed_ips,mappings=excluded.mappings,updated_at=now()`);
       await this.audit.log(tx,user.tenantId,user,"postback.configured",{type:"brand",id:brandId},{events:Object.keys(input.mappings),signatureRequired:input.signatureRequired,allowedIps:input.allowedIps.length},ip);
       return {configured:true,urls:this.urls(token,input.mappings),signatureRequired:input.signatureRequired,allowedIps:input.allowedIps,mappings:input.mappings,...(secret?{signingSecret:secret}:{}),updatedAt:new Date().toISOString()};});}
