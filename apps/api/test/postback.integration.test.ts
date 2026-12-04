@@ -1,10 +1,11 @@
 import assert from "node:assert/strict";
+import { Logger } from "@nestjs/common";
 import { test } from "node:test";
 import { signPayload } from "@crm/shared";
 import { ago,api,login,ownerQuery,sendEvents,setup,uid } from "./helpers.js";
 
 test("postback entra no pipeline v1, deduplica repetição e evento já recebido pelo webhook",async(t)=>{
-  const ctx=await setup();t.after(()=>ctx.close());
+  const ctx=await setup();t.after(()=>ctx.close());Logger.overrideLogger(["error"]);t.after(()=>Logger.overrideLogger(false));
   const brand=ctx.a.brands[0]!;const owner=ctx.a.users.find((u)=>u.role==="owner")!;const cookie=await login(ctx.url,owner.email,owner.password);
   const configured=await api(ctx.url,cookie,`/brands/${brand.id}/postback`,{method:"POST",body:JSON.stringify({signatureRequired:true})});
   assert.equal(configured.status,200,JSON.stringify(configured.body));
