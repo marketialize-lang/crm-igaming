@@ -529,7 +529,7 @@ Ao terminar cada uma, atualize a seção "Estado" no fim deste arquivo com: tare
 | T45 | codex/t45-revisao-codigo → main | [#47](https://github.com/marketialize-lang/crm-igaming/pull/47) | Achados de RG em gamificação, VIP, próxima ação e inbox corrigidos com testes; CI #320 verde |
 | T52 | codex/t52-conexao-leigo → main | [#49](https://github.com/marketialize-lang/crm-igaming/pull/49) | Implementada: seis relatórios, URL agendada, pixel em tabela própria, depósitos não confirmados, chaves externas e docs em 4 idiomas; CI #47241113934 verde. Roteiros `connect-brand` e `connect-platform` precisam renderizar as cenas listadas no PR |
 | T53 | codex/t53-casa-nova → main | [#50](https://github.com/marketialize-lang/crm-igaming/pull/50) | Clonagem aditiva, convite de fornecedor e contas de pagamento compartilhadas; CI #47251083771 verde |
-| T50 | codex/t50-postback-banco → main | em andamento | Postback S2S e conector de banco somente leitura; implementação e verificações locais em andamento |
+| T50 | codex/t50-postback-banco → main | [#51](https://github.com/marketialize-lang/crm-igaming/pull/51) | Postback S2S e conector de banco somente leitura; CI pendente |
 | T51 | — | — | Aguardando entrega da T50 |
 | T54 | — | — | Aguardando entrega da T51 |
 
