@@ -112,3 +112,33 @@ export async function requestPinnedProviderJson(value: string, headers: Record<s
   });
   return JSON.parse(body);
 }
+
+/** HTTPS-only text/file request for scheduled report imports: DNS-pinned, no redirects, strict response cap and timeout. */
+export async function requestPinnedProviderText(value: string, maxBytes = 5_000_000, resolver = lookup): Promise<Buffer> {
+  const url = new URL(value);
+  if (url.protocol !== "https:" || url.username || url.password || /^(localhost|.*\.localhost|.*\.local|metadata\.google\.internal)$/i.test(url.hostname)) throw new Error("public HTTPS URL required");
+  const hostname = url.hostname.replace(/^\[|\]$/g, "");
+  const pinned = await resolvePublicProviderAddresses(hostname, resolver);
+  const selected = pinned[Math.floor(Math.random() * pinned.length)]!;
+  return new Promise<Buffer>((resolve, reject) => {
+    let size = 0;
+    const req = httpsRequest({ protocol: "https:", hostname, port: url.port || 443, path: `${url.pathname}${url.search}`, method: "GET",
+      servername: isIP(hostname) ? undefined : hostname, lookup: createPinnedLookup(selected), timeout: 15_000 }, (res) => {
+      const status = res.statusCode ?? 500;
+      if (status < 200 || status >= 300) { res.resume(); reject(new Error("report URL returned non-success status")); return; }
+      const declared = Number(res.headers["content-length"] ?? 0);
+      if (declared > maxBytes) { res.destroy(new Error("report URL response too large")); return; }
+      const chunks: Buffer[] = [];
+      res.on("data", (chunk: Buffer) => {
+        size += chunk.length;
+        if (size > maxBytes) { res.destroy(new Error("report URL response too large")); return; }
+        chunks.push(chunk);
+      });
+      res.on("end", () => resolve(Buffer.concat(chunks)));
+      res.on("error", reject);
+    });
+    req.on("timeout", () => req.destroy(new Error("report URL request timed out")));
+    req.on("error", reject);
+    req.end();
+  });
+}

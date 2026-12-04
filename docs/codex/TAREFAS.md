@@ -425,7 +425,7 @@ Regra do dono: tem que funcionar para quem NÃO tem programador e não sabe qual
 - **Pixel CAIYUAN:** um código de uma linha para colar "no mesmo lugar onde você cola o Pixel do Facebook". Captura visita, cadastro, login e depósito no navegador, com regras por endereço da página e um "modo gravar": o dono abre o próprio site, faz um cadastro e um depósito de teste, e o sistema aprende sozinho onde estão os dados. Deixar claro na tela o que o pixel não garante (depósito confirmado no servidor) e sugerir postback ou planilha para fechar o valor.
 - **Assistente de conexão que vê a tela:** no assistente "Ligar casa nova", o dono pode mandar print do admin da plataforma, e o agente de Configuração diz, no idioma dele, onde clicar para exportar o relatório ou onde fica o campo de postback. Nunca pede senha da plataforma.
 - **Termômetro da conexão:** por casa, mostrar o que já chega (cadastros, depósitos, saques, apostas) e o que falta, com o próximo passo sugerido.
-- Testes com planilhas reais de exemplo em chinês e português, docs em 4 idiomas, tutoriais `connect-spreadsheet-ai.json` e `connect-pixel.json`.
+- Testes com planilhas de exemplo em chinês e português, docs em 4 idiomas e atualização dos roteiros existentes de conexão. Não criar roteiros novos para T52.
 
 ## T53 — Casa nova em 5 minutos: clonar casa, convite para o fornecedor e pagamentos conectados uma vez só
 Contexto do dono: os operadores lançam casa nova toda semana (ou a cada 15/30 dias), quase sempre na MESMA plataforma (包网) e com os MESMOS canais de pagamento. Então o trabalho pesado deve ser feito uma vez e reaproveitado. Tudo aditivo, mesmo pipeline de eventos v1, mesmas REGRAS DE OURO da Rodada 13.
@@ -522,4 +522,5 @@ Ao terminar cada uma, atualize a seção "Estado" no fim deste arquivo com: tare
 | T48 | codex/t48-demo-sem-brasil → main | [#44](https://github.com/marketialize-lang/crm-igaming/pull/44) | Dados de demonstração atualizados para Colômbia (COP, Bogotá, nomes e pagamentos locais); CI #310 verde |
 | T49 | codex/t49-teste-instalador | [#48](https://github.com/marketialize-lang/crm-igaming/pull/48) | Parcial/bloqueada: opções do instalador corrigidas; ensaio interrompido por disco (3/40 GB); asserção temporal instável de V11-5 removida |
 | T45 | codex/t45-revisao-codigo → main | [#47](https://github.com/marketialize-lang/crm-igaming/pull/47) | Achados de RG em gamificação, VIP, próxima ação e inbox corrigidos com testes; CI #320 verde |
+| T52 | codex/t52-conexao-leigo → main | [#49](https://github.com/marketialize-lang/crm-igaming/pull/49) | Implementada: seis relatórios, URL agendada, pixel em tabela própria, depósitos não confirmados, chaves externas e docs em 4 idiomas; CI #47241113934 verde. Roteiros `connect-brand` e `connect-platform` precisam renderizar as cenas listadas no PR |
 

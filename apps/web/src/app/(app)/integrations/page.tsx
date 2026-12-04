@@ -11,6 +11,8 @@ import { CopyButton, Empty, Modal, PageTitle } from "@/components/ui";
 import { codeSamples, SAMPLE_EVENT } from "@/components/code-samples";
 import { dateTime } from "@/lib/format";
 import { cn } from "@/lib/cn";
+import { ScreenGuide, SpreadsheetConnector } from "@/components/spreadsheet-connector";
+import { PixelConnector } from "@/components/pixel-connector";
 
 const TRANSFORMS = ["", "cents_to_decimal", "unix_to_iso", "lowercase", "status_map"] as const;
 const CRM_FIELDS = ["event_id", "type", "occurred_at", "player_id", "name", "phone", "email", "country", "currency", "amount", "transaction_id", "ref_id", "method", "gateway", "utm_source", "utm_campaign", "fbp", "fbc", "ad_id"];
@@ -34,6 +36,11 @@ export default function IntegrationsPage() {
         <ConnectionTest brandId={brandId} />
       </div>
       <IntegrationValidation brandId={brandId} />
+      <div className="grid gap-5 xl:grid-cols-2">
+        <SpreadsheetConnector brandId={brandId} />
+        <ScreenGuide brandId={brandId} />
+      </div>
+      <PixelConnector brandId={brandId} />
       <EventsLog brandId={brandId} />
       <Examples brandId={brandId} />
     </div>
@@ -86,6 +93,13 @@ function IntegrationValidation({ brandId }: { brandId: string }) {
                 {report.requiredFields.map((field) => <li key={field.field}>{field.field}: {field.count}</li>)}
               </ul>
             </div>
+          </div>
+          <div>
+            <h3 className="mb-2 text-sm font-medium">{t("reports.title")}</h3>
+            <ul className="grid gap-2 sm:grid-cols-2">{report.reports.map((item) => <li key={item.reportType} className="rounded-lg border border-line bg-panel2 p-3 text-xs">
+              <p className="flex items-center justify-between gap-2"><span className="font-medium">{t(`reports.types.${item.reportType}`)}</span><span className={item.arrived ? "text-emerald-300" : "text-amber-200"}>{item.arrived ? t("reports.arrived", { n: item.events }) : t("reports.missing")}</span></p>
+              {item.limitedFeatures.length > 0 && <p className="mt-1 text-muted">{t("reports.limits", { features: item.limitedFeatures.map((feature) => t(`reports.features.${feature}`)).join(", ") })}</p>}
+            </li>)}</ul>
           </div>
           <details>
             <summary className="cursor-pointer text-xs text-muted">{t("byType")}</summary>

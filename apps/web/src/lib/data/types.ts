@@ -39,6 +39,7 @@ export interface IntegrationValidationResult {
   currency: string;
   totals: { events: number; accepted: number; rejected: number };
   eventTypes: { type: string; count: number; rejected: number }[];
+  reports: { reportType: string; arrived: boolean; events: number; limitedFeatures: string[] }[];
   missingRequiredEvents: string[];
   missingRecommendedEvents: string[];
   duplicates: { eventIds: number; transactions: number };
@@ -47,6 +48,24 @@ export interface IntegrationValidationResult {
   timezoneIssues: { rejectedTimestamp: number; acceptedWithoutOffset: number };
   requiredFields: { field: string; count: number }[];
 }
+
+export type SpreadsheetReport = "players" | "deposits" | "withdrawals" | "bets_ggr" | "bonuses" | "payment_transactions";
+export interface SpreadsheetMappingRule { from: string; to: string }
+export interface SpreadsheetSuggestion {
+  reportType: SpreadsheetReport; headers: string[]; rules: SpreadsheetMappingRule[];
+  preview: Record<string, unknown>[]; rowCount: number; aiUsed: boolean; mappingReused: boolean; fields: string[];
+}
+export interface SpreadsheetImportResult {
+  reportType: SpreadsheetReport; rowCount: number; accepted: number; duplicate: number; rejected: number;
+  rejectedRows: { row: number; status: string; reason: string | null }[];
+  duplicateRows: { row: number; status: string; reason: string | null }[];
+}
+export interface PixelSetupState {
+  configured: boolean; publicKey: string | null; origins: string[]; recordingUntil: string | null; snippet: string | null;
+  funnel: { views: number; signups: number; logins: number; unconfirmed_deposits: number; confirmed_deposits: number };
+  recordingHints: { event_id: string; page_path: string; selector_hint: { tag: string; marker: string | null; fieldNames: string[] } | null; occurred_at: string }[];
+}
+export interface SpreadsheetUrlSchedule { id: string; reportType: SpreadsheetReport; filename: string; intervalSeconds: number; active: boolean; nextRunAt: string; lastRunAt: string | null; lastStatus: "ok" | "failed" | null; lastError: string | null; lastResult: { accepted: number; duplicate: number; rejected: number; rejectedRows: { row: number; reason: string }[] } }
 
 export interface EventLogItem {
   id: string;
@@ -94,6 +113,15 @@ export interface DataSource {
   putFieldMapping(brandId: string, rules: FieldMappingRule[]): Promise<{ rules: FieldMappingRule[] }>;
   connectionTest(brandId: string, sample: unknown): Promise<ConnectionTestResult>;
   validateIntegration(brandId: string): Promise<IntegrationValidationResult>;
+  getSpreadsheetMappings(brandId: string): Promise<{ mappings: { reportType: SpreadsheetReport; rules: SpreadsheetMappingRule[] }[] }>;
+  suggestSpreadsheetMapping(brandId: string, input: { reportType: SpreadsheetReport; filename: string; contentBase64: string; language: Locale; agentId?: string }): Promise<SpreadsheetSuggestion>;
+  saveSpreadsheetMapping(brandId: string, input: { reportType: SpreadsheetReport; rules: SpreadsheetMappingRule[]; sourceHeaders: string[] }): Promise<{ saved: boolean }>;
+  importSpreadsheet(brandId: string, input: { reportType: SpreadsheetReport; filename: string; contentBase64: string; rules?: SpreadsheetMappingRule[]; confirm: true }): Promise<SpreadsheetImportResult>;
+  getSpreadsheetSchedules(brandId: string): Promise<{ schedules: SpreadsheetUrlSchedule[] }>;
+  createSpreadsheetSchedule(brandId: string, input: { reportType: SpreadsheetReport; filename: string; url: string; rules: SpreadsheetMappingRule[]; intervalSeconds: number }): Promise<SpreadsheetUrlSchedule>;
+  deleteSpreadsheetSchedule(brandId: string, scheduleId: string): Promise<void>;
+  getPixelSetup(brandId: string): Promise<PixelSetupState>;
+  configurePixel(brandId: string, input: { origins: string[]; recordingMinutes?: number }): Promise<{ configured: boolean; publicKey: string; origins: string[]; recordingUntil: string | null; snippet: string }>;
   listEvents(brandId: string, params: { status?: string; type?: string; cursor?: string | null }): Promise<Paginated<EventLogItem>>;
   reprocessEvent(brandId: string, eventId: string): Promise<void>;
   // kanban e jogadores

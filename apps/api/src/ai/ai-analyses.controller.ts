@@ -3,7 +3,7 @@ import { Throttle } from "@nestjs/throttler";
 import type { SessionUser } from "@crm/shared";
 import { can, CurrentUser, RequirePermission, type AuthedRequest } from "../auth/permissions.js";
 import { badRequest, forbidden, parseBody } from "../common/http.js";
-import { ANALYSIS_KINDS, AiAnalysesService, ownerAnalysisSchema, partnerAnalysisSchema, setupAnalysisSchema, type AnalysisKind } from "./ai-analyses.js";
+import { ANALYSIS_KINDS, AiAnalysesService, ownerAnalysisSchema, partnerAnalysisSchema, setupAnalysisSchema, setupScreenSchema, type AnalysisKind } from "./ai-analyses.js";
 import { AiAgentsService } from "./ai-agents.js";
 
 const limit = { default: { limit: 20, ttl: 60_000 } };
@@ -43,5 +43,12 @@ export class AiAnalysesController {
   @Throttle(limit)
   setup(@Req() req: AuthedRequest, @Param("id", ParseUUIDPipe) id: string, @Body() body: unknown) {
     return this.analyses.setup(req.user, id, parseBody(setupAnalysisSchema, body), req.ip);
+  }
+
+  @Post(":id/setup/screen")
+  @HttpCode(200)
+  @Throttle(limit)
+  setupScreen(@Req() req: AuthedRequest, @Param("id", ParseUUIDPipe) id: string, @Body() body: unknown) {
+    return this.analyses.setupScreen(req.user, id, parseBody(setupScreenSchema, body), req.ip);
   }
 }
