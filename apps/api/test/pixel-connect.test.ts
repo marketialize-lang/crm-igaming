@@ -17,6 +17,9 @@ test("pixel guarda visita e depósito sem confirmação; fonte confiável confir
   const send = (body: Record<string, unknown>, origin = "https://casino.example") => fetch(`${ctx.url}/public/pixel/event`, { method: "POST", headers: { "content-type": "application/json", origin }, body: JSON.stringify({ key, eventId: `pixel-event-${Date.now()}-${Math.random()}`, path: "/join", ...body }) });
   assert.equal((await send({ action: "page_view" }, "https://evil.example")).status, 403);
   assert.equal((await send({ action: "page_view" })).status, 200);
+  assert.equal((await send({ action: "record_hint", selectorHint: { tag: "form", marker: "signup", fieldNames: ["username", "password", "邮箱", "account"] } })).status, 200);
+  const hint = await ownerQuery(ctx.a.tenantId, "select selector_hint->'fieldNames' as fields from pixel_visits where brand_id=$1 and action='record_hint'", [brandId]);
+  assert.deepEqual(hint[0]?.fields, ["username", "account"]);
   const transactionId = `pixel-deposit-${Date.now()}`;
   const pending = await send({ action: "deposit", transactionId, amount: "25.00", currency: "BRL" });
   assert.equal(pending.status, 200);
