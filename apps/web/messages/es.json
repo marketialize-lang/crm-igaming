@@ -452,6 +452,59 @@
       "depositWarning": "Las señales de depósito del navegador quedan solo en el embudo y no cuentan para el lucro real, las automatizaciones de dinero ni el radar de retiros hasta confirmarse por planilla, postback o base de datos.",
       "recordingUntil": "La grabación está activa hasta {date}. Ejecute el flujo de prueba; no se guardan nombres de campos sensibles ni valores ingresados.",
       "hints": "Pistas de formularios grabadas ({n})"
+    },
+    "postback": {
+      "title": "Postback S2S",
+      "description": "Copie las URL de cada evento en el panel de la plataforma o del afiliado. Cada llamada pasa por el normalizador v1 y la deduplicación compartida.",
+      "mapping": "Mapeo de parámetros (JSON)",
+      "ips": "IPs permitidas (opcional, separadas por comas)",
+      "signing": "Exigir firma HMAC opcional",
+      "save": "Guardar URL",
+      "saved": "Configuración guardada.",
+      "error": "No se pudo guardar",
+      "secretOnce": "Guarde el secreto de firma; solo se muestra al crearlo.",
+      "copy": "Copiar",
+      "urls": "URL listas para copiar",
+      "pipeline": "La validación y la ingestión usan el contrato v1. CAIYUAN no interviene en el flujo de pago.",
+      "events": {
+        "registration": "Registro",
+        "deposit": "Depósito",
+        "withdrawal": "Retiro",
+        "bet": "Apuesta",
+        "bonus": "Bono"
+      }
+    },
+    "database": {
+      "title": "Conector de base de datos de solo lectura",
+      "description": "Use una cuenta con permiso SELECT únicamente. El conector genera consultas limitadas, prueba la conexión, muestra hasta 20 filas y sincroniza incrementalmente cada minuto. La contraseña se cifra.",
+      "driver": "Base de datos",
+      "host": "Host o IP",
+      "port": "Puerto",
+      "database": "Base de datos",
+      "schema": "Esquema",
+      "table": "Tabla",
+      "user": "Usuario de solo lectura",
+      "password": "Contraseña",
+      "event": "Tipo de evento",
+      "cursor": "Columna incremental (id/fecha)",
+      "tls": "Exigir TLS con certificado válido",
+      "mapping": "Mapeo columna → campo v1 (JSON)",
+      "save": "Guardar conector",
+      "testPreview": "Probar y previsualizar 20 filas",
+      "activate": "Activar sincronización",
+      "pause": "Pausar",
+      "active": "Activo",
+      "inactive": "Pausado",
+      "neverRun": "Aún no se ejecutó",
+      "remove": "Eliminar",
+      "error": "Falló",
+      "events": {
+        "registration": "Registro",
+        "deposit": "Depósito",
+        "withdrawal": "Retiro",
+        "bet": "Apuesta",
+        "bonus": "Bono"
+      }
     }
   },
   "settings": {

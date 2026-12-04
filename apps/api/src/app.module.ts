@@ -15,6 +15,10 @@ import { IntegrationsController } from "./integrations/integrations.controller.j
 import { SpreadsheetsController } from "./integrations/spreadsheets.controller.js";
 import { SpreadsheetsService } from "./integrations/spreadsheets.service.js";
 import { ExternalEventKeysService } from "./integrations/external-event-keys.service.js";
+import { PostbackController } from "./integrations/postback.controller.js";
+import { PostbackService } from "./integrations/postback.service.js";
+import { DatabaseIntegrationsController } from "./integrations/database-integrations.controller.js";
+import { DatabaseIntegrationsService } from "./integrations/database-integrations.service.js";
 import { PixelConnectController, PublicPixelController } from "./integrations/pixel-connect.controller.js";
 import { PixelConnectService } from "./integrations/pixel-connect.service.js";
 import { IngestService } from "./ingest/ingest.service.js";
@@ -144,6 +148,8 @@ import { HouseSetupService } from "./house-setup/house-setup.service.js";
     CostController,
     IntegrationsController,
     SpreadsheetsController,
+    PostbackController,
+    DatabaseIntegrationsController,
     PixelConnectController,
     PublicPixelController,
     IngestController,
@@ -195,6 +201,8 @@ import { HouseSetupService } from "./house-setup/house-setup.service.js";
     IntegrationsService,
     SpreadsheetsService,
     ExternalEventKeysService,
+    PostbackService,
+    DatabaseIntegrationsService,
     PixelConnectService,
     IngestService,
     StatsService,

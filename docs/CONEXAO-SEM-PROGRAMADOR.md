@@ -19,3 +19,9 @@ O modo gravar dura no máximo 60 minutos. Ele registra apenas tag do formulário
 ## Assistente por captura de tela
 
 O dono ou administrador pode enviar uma captura da tela do painel da plataforma ao assistente de configuração para localizar exportação de relatório ou configuração de postback. A imagem é processada sem ser armazenada pelo CAIYUAN. Não envie telas com senhas, segredos ou dados pessoais; o assistente não precisa dessas informações.
+
+## Postback S2S e conector de banco
+
+Em **Integrações → Postback**, salve o mapeamento de parâmetros e copie a URL correspondente a cada evento. A plataforma envia cadastro, depósito, saque, aposta ou bônus para a URL da casa. ID da transação é necessário para deduplicar depósitos e saques entre webhook, planilha, postback e banco. A assinatura opcional usa HMAC-SHA256 sobre os parâmetros da query em ordem alfabética, com `x-timestamp` e `x-signature`; a lista de IPs permitidos também é opcional. Guarde o segredo exibido ao ativar a assinatura. Os eventos aceitos passam pelo normalizador v1 existente.
+
+Em **Conector de banco**, informe uma conta somente leitura e selecione tabela, coluna de cursor e mapeamento. O sistema executa apenas `SELECT`, com consulta limitada a 20 linhas na prévia (até 500 por ciclo), timeout de cinco segundos e sincronização incremental a cada minuto ou no intervalo escolhido. Senhas são cifradas. Configure TLS para bancos que o exigem; use um usuário do banco que tenha apenas permissão de leitura. Teste conexão e mapeamento antes de ativar. Linhas válidas usam o mesmo normalizador v1 e as mesmas chaves externas de deduplicação.
