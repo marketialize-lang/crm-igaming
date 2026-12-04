@@ -503,6 +503,28 @@
       "security": "安全",
       "pixel": "Meta 像素",
       "costs": "成本"
+    },
+    "houseSetup": {
+      "newFrom": "从现有站点新建…",
+      "country": "国家/地区",
+      "domain": "站点域名（可选）",
+      "cloneDesc": "复制可复用规则和关联；不会复制玩家、事件、令牌或密钥。",
+      "createClone": "创建站点",
+      "title": "平台连接与支付账户",
+      "description": "邀请仅限集成设置。账户保存元数据和费率；CAIYUAN 不参与支付处理。",
+      "invite": "邀请平台技术人员",
+      "copy": "复制链接",
+      "accountName": "账户名称",
+      "provider": "PSP / 服务商",
+      "currency": "币种",
+      "settlement": "结算天数",
+      "fees": "按方式设置费率（JSON，例如 {\"pix\":1.5}）",
+      "saveAccount": "保存支付账户",
+      "settlementDays": "{days} 天结算",
+      "inviteCompleted": "技术人员已验证连接格式。",
+      "invitePending": "正在等待技术人员验证。",
+      "inviteExpired": "邀请已过期，请重新生成。",
+      "inviteLanguage": "邀请语言"
     }
   },
   "users": {
@@ -4901,5 +4923,23 @@
       "approve": "批准",
       "reject": "拒绝"
     }
+  },
+  "platformInvite": {
+    "title": "集成设置 · 平台技术人员",
+    "scope": "此页面仅提供连接所需的信息，不会显示玩家或 CRM 数据。",
+    "expires": "链接将在 {date} 过期。",
+    "endpoint": "事件接收地址",
+    "publicKey": "公钥",
+    "secret": "接入密钥",
+    "secretHelp": "仅将密钥用于文档规定的 HMAC 签名，请勿通过不安全渠道分享。",
+    "testTitle": "验证示例事件",
+    "testHelp": "仅检查格式，不会保存事件、创建玩家或触发自动化。",
+    "testButton": "验证格式",
+    "invalidJson": "JSON 格式无效。",
+    "expired": "邀请不可用",
+    "expiredDesc": "链接已过期或撤销，请联系站点负责人重新邀请。",
+    "loading": "正在加载邀请…",
+    "copy": "复制",
+    "signing": "使用 timestamp.body 的 HMAC-SHA256 对原始请求体签名，并发送 X-Brand-Key、X-Timestamp 和 X-Signature: sha256=<hex>。"
   }
 }

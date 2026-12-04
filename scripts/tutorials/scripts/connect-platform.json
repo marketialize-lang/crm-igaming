@@ -4,10 +4,10 @@
     {
       "kind": "title",
       "narration": {
-        "pt-BR": "Conecte por webhook assinado ou use alternativas de planilha e pixel sem alterar o contrato v1. O webhook segue sendo o caminho mais completo.",
-        "en": "Connect with a signed webhook or use spreadsheet and pixel alternatives without changing the v1 contract. The webhook remains the most complete path.",
-        "zh-CN": "使用签名 webhook 接入，也可选择电子表格和像素代码；不会改变 v1 契约。Webhook 仍是功能最完整的方式。",
-        "es": "Conecte con webhook firmado o use las alternativas de hoja de cálculo y píxel sin cambiar el contrato v1. El webhook sigue siendo la opción más completa."
+        "pt-BR": "Conecte por webhook assinado ou use alternativas de planilha e pixel sem alterar o contrato v1. O webhook segue sendo o caminho mais completo. Convide o técnico por um link seguro de sete dias, restrito a esta casa e sem acesso ao CRM ou aos jogadores.",
+        "en": "Connect with a signed webhook or use spreadsheet and pixel alternatives without changing the v1 contract. The webhook remains the most complete path. Invite the platform technician with a secure seven-day link scoped to this brand, without CRM or player access.",
+        "zh-CN": "使用签名 webhook 接入，也可选择电子表格和像素代码；不会改变 v1 契约。Webhook 仍是功能最完整的方式。可通过七天有效的安全链接邀请平台技术人员，且不提供 CRM 或玩家访问权限。",
+        "es": "Conecte con webhook firmado o use las alternativas de hoja de cálculo y píxel sin cambiar el contrato v1. El webhook sigue siendo la opción más completa. Invite al técnico con un enlace seguro de siete días, sin acceso al CRM ni a jugadores."
       }
     },
     {
