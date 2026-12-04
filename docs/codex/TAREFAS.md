@@ -527,9 +527,9 @@ Ao terminar cada uma, atualize a seção "Estado" no fim deste arquivo com: tare
 | T48 | codex/t48-demo-sem-brasil → main | [#44](https://github.com/marketialize-lang/crm-igaming/pull/44) | Dados de demonstração atualizados para Colômbia (COP, Bogotá, nomes e pagamentos locais); CI #310 verde |
 | T49 | codex/t49-teste-instalador | [#48](https://github.com/marketialize-lang/crm-igaming/pull/48) | Parcial/bloqueada: opções do instalador corrigidas; ensaio interrompido por disco (3/40 GB); asserção temporal instável de V11-5 removida |
 | T45 | codex/t45-revisao-codigo → main | [#47](https://github.com/marketialize-lang/crm-igaming/pull/47) | Achados de RG em gamificação, VIP, próxima ação e inbox corrigidos com testes; CI #320 verde |
-| T50 | codex/t50-postback-banco → main | [#51](https://github.com/marketialize-lang/crm-igaming/pull/51) | Postback S2S e conector de banco somente leitura; CI pendente |
-| T51 | — | — | Aguardando entrega da T50 |
-| T54 | — | — | Aguardando entrega da T51 |
+| T50 | codex/t50-postback-banco → main | [#51](https://github.com/marketialize-lang/crm-igaming/pull/51) | Postback S2S e conector de banco somente leitura; CI #47266659302 verde |
+| T51 | codex/t51-integration-models → codex/t50-postback-banco | [#52](https://github.com/marketialize-lang/crm-igaming/pull/52) | Modelos, assistente e exemplos; CI #47268723939 verde |
+| T54 | codex/t54-whatsapp-qr-campaign-guard → codex/t51-integration-models | [#53](https://github.com/marketialize-lang/crm-igaming/pull/53) | Bloqueio de QR em campanhas/réguas e avisos em quatro idiomas; CI #47270852658 verde |
 | T52 | codex/t52-conexao-leigo → main | [#49](https://github.com/marketialize-lang/crm-igaming/pull/49) | Implementada: seis relatórios, URL agendada, pixel em tabela própria, depósitos não confirmados, chaves externas e docs em 4 idiomas; CI #47241113934 verde. Roteiros `connect-brand` e `connect-platform` precisam renderizar as cenas listadas no PR |
 | T53 | codex/t53-casa-nova → main | [#50](https://github.com/marketialize-lang/crm-igaming/pull/50) | Clonagem segura (segredos removidos, ofertas inativas), convite técnico por sete dias e conta compartilhável no radar; CI #47249746685 verde |
 
