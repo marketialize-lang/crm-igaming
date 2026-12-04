@@ -403,7 +403,7 @@ Pedido do dono: deixar tudo corrigido. Uma tarefa por PR, CI verde, sem mexer em
 - Rodar `infra/update.sh` em seguida e confirmar que a volta automática funciona se a atualização falhar de propósito.
 - PR próprio `codex/t49-teste-instalador`, CI verde. Seja econômico: sem refatorações fora do necessário.
 
-## Rodada 13 — ligar uma casa nova sem programador (03/12) — ordem: T52, T53, T50, T51
+## Rodada 13 — ligar uma casa nova sem programador (03/12) — ordem atual: T53, T50, T51, T54 (T52 e T53 entregues em PRs próprios)
 
 Problema real (programador parceiro do dono): ligar cada casa pelo contrato de eventos assinado exige programador, e operadores chineses lançam casa nova toda semana. Objetivo: **a 2ª casa da mesma plataforma liga em minutos, sem código**, sem tirar nenhuma função. Todos os caminhos abaixo alimentam o MESMO fluxo de eventos de hoje (mesma deduplicação, mesmos testes, mesmo lucro real). O webhook assinado continua sendo o caminho mais completo.
 
@@ -418,6 +418,11 @@ Problema real (programador parceiro do dono): ligar cada casa pelo contrato de e
 - **Importação por planilha (CSV/Excel)** de jogadores, depósitos e saques, manual ou buscando de uma URL agendada, com mapeamento de colunas e relatório de linhas recusadas.
 - **Kit do programador:** exemplos prontos de envio do contrato de eventos em PHP, Java, Node, Python e Go, com assinatura, na pasta `docs/integracao/exemplos/`.
 - Testes, docs em 4 idiomas, tutoriais `new-house-wizard.json` e `import-spreadsheet.json`.
+
+## T54 — WhatsApp de conversa e disparo oficial
+- Disparos, campanhas e automações em massa para jogadores só podem sair pela API oficial WhatsApp Business/BM.
+- O número conectado por QR (`whatsapp-qr`) serve para receber mensagens e permitir que agente/operador responda dentro da conversa iniciada pelo jogador. Bloquear no gateway e na tela sua seleção como remetente de campanhas/automações em massa; explicar nos quatro idiomas o risco de banimento e sugerir conectar a BM.
+- Não alterar o envio existente pela API oficial, o fluxo de conversa QR nem o contrato de eventos v1. Migrations aditivas, testes de bloqueio no gateway e na tela, docs em quatro idiomas. Editar os roteiros existentes de WhatsApp; não criar roteiro ou vídeo do zero.
 
 ## T52 — Conexão à prova de leigo: pixel, planilha com IA e assistente que vê a tela (prioridade máxima da Rodada 13)
 Regra do dono: tem que funcionar para quem NÃO tem programador e não sabe qual plataforma usa. Fazer na ordem:
@@ -523,4 +528,8 @@ Ao terminar cada uma, atualize a seção "Estado" no fim deste arquivo com: tare
 | T49 | codex/t49-teste-instalador | [#48](https://github.com/marketialize-lang/crm-igaming/pull/48) | Parcial/bloqueada: opções do instalador corrigidas; ensaio interrompido por disco (3/40 GB); asserção temporal instável de V11-5 removida |
 | T45 | codex/t45-revisao-codigo → main | [#47](https://github.com/marketialize-lang/crm-igaming/pull/47) | Achados de RG em gamificação, VIP, próxima ação e inbox corrigidos com testes; CI #320 verde |
 | T52 | codex/t52-conexao-leigo → main | [#49](https://github.com/marketialize-lang/crm-igaming/pull/49) | Implementada: seis relatórios, URL agendada, pixel em tabela própria, depósitos não confirmados, chaves externas e docs em 4 idiomas; CI #47241113934 verde. Roteiros `connect-brand` e `connect-platform` precisam renderizar as cenas listadas no PR |
+| T53 | codex/t53-casa-nova → main | [#50](https://github.com/marketialize-lang/crm-igaming/pull/50) | Clonagem aditiva, convite de fornecedor e contas de pagamento compartilhadas; CI #47251083771 verde |
+| T50 | codex/t50-postback-banco → main | em andamento | Postback S2S e conector de banco somente leitura; implementação e verificações locais em andamento |
+| T51 | — | — | Aguardando entrega da T50 |
+| T54 | — | — | Aguardando entrega da T51 |
 

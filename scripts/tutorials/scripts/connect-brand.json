@@ -148,6 +148,44 @@
    }
   },
   {
+   "kind": "screen",
+   "route": "/integrations",
+   "actions": [
+    {
+     "wait": 800
+    },
+    {
+     "scroll": "[data-tour=postback-setup]"
+    }
+   ],
+   "highlight": "[data-tour=postback-setup]",
+   "narration": {
+    "pt-BR": "Se a plataforma aceitar postback, salve o mapeamento e copie a URL do evento. Use o ID original da transação para deduplicar com webhook e planilha; assinatura e lista de IPs são opcionais.",
+    "en": "If the platform supports postbacks, save the mapping and copy the event URL. Use the original transaction ID to deduplicate against webhook and spreadsheet sources; signing and an IP allowlist are optional.",
+    "zh-CN": "如果平台支持 postback，请保存字段映射并复制事件 URL。使用原始交易 ID 与 webhook 和电子表格来源去重；签名和 IP 白名单均为可选。",
+    "es": "Si la plataforma admite postbacks, guarde el mapeo y copie la URL del evento. Use el ID original de la transacción para deduplicar con webhook y hojas de cálculo; la firma y la lista de IP son opcionales."
+   }
+  },
+  {
+   "kind": "screen",
+   "route": "/integrations",
+   "actions": [
+    {
+     "wait": 800
+    },
+    {
+     "scroll": "[data-tour=database-setup]"
+    }
+   ],
+   "highlight": "[data-tour=database-setup]",
+   "narration": {
+    "pt-BR": "Para conectar o banco, use um usuário somente leitura, escolha a tabela e mapeie as colunas. Confira a prévia, teste a conexão e só então ative a sincronização incremental.",
+    "en": "To connect a database, use a read-only account, choose the table, and map its columns. Review the preview, test the connection, and only then enable incremental sync.",
+    "zh-CN": "连接数据库时，请使用只读账户，选择数据表并映射列。检查预览并测试连接后，再启用增量同步。",
+    "es": "Para conectar una base de datos, use una cuenta de solo lectura, elija la tabla y asigne sus columnas. Revise la vista previa, pruebe la conexión y después active la sincronización incremental."
+   }
+  },
+  {
    "kind": "steps",
    "bullets": {
     "pt-BR": [

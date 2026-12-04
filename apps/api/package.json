@@ -34,6 +34,8 @@
     "exceljs": "^4.4.0",
     "express": "^5.2.1",
     "ioredis": "^5.4.2",
+    "mssql": "^12.8.4",
+    "mysql2": "^3.26.0",
     "nodemailer": "^10.1.4",
     "pg": "^8.13.1",
     "reflect-metadata": "^0.2.2",
@@ -46,6 +48,7 @@
   "devDependencies": {
     "@types/cookie-parser": "^1.4.8",
     "@types/express": "^5.0.0",
+    "@types/mssql": "^12.3.2",
     "@types/node": "^22.10.0",
     "@types/nodemailer": "^8.0.2",
     "@types/pg": "^8.11.10",

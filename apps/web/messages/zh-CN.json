@@ -452,6 +452,59 @@
       "depositWarning": "浏览器充值信号仅用于漏斗分析；在通过报表、postback 或数据库确认之前，不计入真实利润、资金自动化或提现雷达。",
       "recordingUntil": "录制模式将于 {date} 结束。请执行测试流程；不会存储敏感字段名或输入值。",
       "hints": "已记录的表单提示（{n}）"
+    },
+    "postback": {
+      "title": "S2S Postback",
+      "description": "将各事件 URL 复制到平台或联盟后台。所有请求都进入 v1 规范化流程，并使用统一去重。",
+      "mapping": "参数映射（JSON）",
+      "ips": "允许的 IP（可选，逗号分隔）",
+      "signing": "要求 HMAC 签名（可选）",
+      "save": "保存 URL",
+      "saved": "配置已保存。",
+      "error": "无法保存",
+      "secretOnce": "请保存签名密钥；仅在创建时显示一次。",
+      "copy": "复制",
+      "urls": "可直接复制的 URL",
+      "pipeline": "校验和接入使用 v1 契约。CAIYUAN 不介入支付流程。",
+      "events": {
+        "registration": "注册",
+        "deposit": "充值",
+        "withdrawal": "提款",
+        "bet": "投注",
+        "bonus": "奖金"
+      }
+    },
+    "database": {
+      "title": "只读数据库连接器",
+      "description": "请使用仅有 SELECT 权限的数据库账户。连接器生成有上限的查询、测试连接、预览最多 20 行，并每分钟增量同步。密码会加密保存。",
+      "driver": "数据库",
+      "host": "主机或 IP",
+      "port": "端口",
+      "database": "数据库名称",
+      "schema": "Schema",
+      "table": "数据表",
+      "user": "只读用户",
+      "password": "密码",
+      "event": "事件类型",
+      "cursor": "增量列（ID/日期）",
+      "tls": "要求使用有效证书的 TLS",
+      "mapping": "列 → v1 字段映射（JSON）",
+      "save": "保存连接器",
+      "testPreview": "测试并预览 20 行",
+      "activate": "启用同步",
+      "pause": "暂停",
+      "active": "已启用",
+      "inactive": "已暂停",
+      "neverRun": "尚未运行",
+      "remove": "删除",
+      "error": "失败",
+      "events": {
+        "registration": "注册",
+        "deposit": "充值",
+        "withdrawal": "提款",
+        "bet": "投注",
+        "bonus": "奖金"
+      }
     }
   },
   "settings": {

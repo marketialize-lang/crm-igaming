@@ -19,3 +19,9 @@ Record mode lasts up to 60 minutes. It records only the form tag, marker, and pe
 ## Screenshot setup assistant
 
 An owner or administrator can send a screenshot of the platform admin screen to the setup assistant to locate report export or postback settings. CAIYUAN processes the image without storing it. Do not send screens containing passwords, secrets, or personal data; the assistant does not need them.
+
+## S2S postback and database connector
+
+Under **Integrations → Postback**, save the parameter mapping and copy the URL for each event. The platform sends registrations, deposits, withdrawals, bets, or bonuses to the brand URL. A transaction ID is required to deduplicate deposits and withdrawals across webhook, spreadsheet, postback, and database sources. Optional signing uses HMAC-SHA256 over query parameters sorted alphabetically, with `x-timestamp` and `x-signature` headers; the allowed IP list is also optional. Store the secret shown when signing is enabled. Accepted events use the existing v1 normalizer.
+
+Under **Database connector**, enter a read-only account and select a table, cursor column, and field mapping. The connector issues `SELECT` only, with a 20-row preview (up to 500 rows per sync), a five-second timeout, and incremental sync every minute or at the selected interval. Passwords are encrypted. Enable TLS when required by the database and use a database principal that has read-only permissions. Test the connection and mapping before activation. Valid rows use the same v1 normalizer and external deduplication keys.
