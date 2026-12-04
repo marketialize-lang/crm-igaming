@@ -906,7 +906,8 @@
       "scanAlt": "QR code to connect WhatsApp",
       "scanTitle": "Scan with the number's phone",
       "scanText": "WhatsApp → Linked devices → Link a device.",
-      "expiresIn": "Expires in {s}s"
+      "expiresIn": "Expires in {s}s",
+      "bulkRestriction": "This QR connected number can receive messages and reply in conversations started by the player. Bulk campaigns and automations require the official WhatsApp Business API (BM); bulk sending over QR can get the number banned. Connect a BM under WhatsApp > Business Managers."
     },
     "connectSubmit": "Connect",
     "templatesIntro": "Templates used by automation flows and campaigns, in up to 4 languages. Each player gets their own language.",
@@ -1107,7 +1108,8 @@
         "limite_de_frequencia": "Frequency limit"
       },
       "channel": "Channel"
-    }
+    },
+    "qrBulkRestriction": "Bulk campaigns and automation flows must use the official WhatsApp Business API (BM). A QR connected number can be banned and is limited to replying in conversations started by the player. Connect a BM under WhatsApp > Business Managers."
   },
   "campaigns": {
     "titleA": "Campaigns",
@@ -1226,7 +1228,8 @@
         "missing": "No SMS price for: {list}. Fill in the table under Channels > SMS.",
         "discard": "Discard campaign",
         "confirm": "Confirm and send"
-      }
+      },
+      "qrBulkRestriction": "Bulk campaigns and automation flows must use the official WhatsApp Business API (BM). A QR connected number can be banned and is limited to replying in conversations started by the player. Connect a BM under WhatsApp > Business Managers."
     },
     "pp": "{v} pp",
     "newBm": "New campaign via BM"
@@ -2680,7 +2683,9 @@
       "textRequired": "Free channels text",
       "textPh": "Hi {nome}, we have an offer for you: {link}",
       "textHint": "Without its own text, free channels use the message text.",
-      "textHintBm": "WhatsApp uses the BM template; write the text for the other channels here (or pick an email template)."
+      "textHintBm": "WhatsApp uses the BM template; write the text for the other channels here (or pick an email template).",
+      "qrBulkRestriction": "QR numbers can be banned and cannot send bulk campaigns or automation flows. QR is limited to replying in conversations started by the player. Connect the official WhatsApp Business API (BM).",
+      "connectOfficial": "Connect official BM"
     },
     "sms": {
       "title": "SMS with your own provider",

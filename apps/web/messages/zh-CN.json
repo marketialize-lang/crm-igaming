@@ -906,7 +906,8 @@
       "scanAlt": "连接 WhatsApp 的二维码",
       "scanTitle": "请用该号码的手机扫码",
       "scanText": "WhatsApp → 已关联的设备 → 关联新设备。",
-      "expiresIn": "{s} 秒后过期"
+      "expiresIn": "{s} 秒后过期",
+      "bulkRestriction": "此二维码连接的号码仅用于接收消息和回复由玩家发起的对话。批量营销活动和自动化需要 WhatsApp Business 官方 API（BM）；通过二维码批量发送可能导致号码被封禁。请在 WhatsApp > Business Manager 中连接 BM。"
     },
     "connectSubmit": "连接",
     "templatesIntro": "自动化流程和营销活动使用的模板，最多 4 种语言。会员会收到自己语言的版本。",
@@ -1107,7 +1108,8 @@
         "limite_de_frequencia": "达到频次上限"
       },
       "channel": "渠道"
-    }
+    },
+    "qrBulkRestriction": "批量营销活动和自动化流程只能使用 WhatsApp Business 官方 API（BM）。二维码连接的号码可能被封禁，仅限回复由玩家发起的对话。请在 WhatsApp > Business Manager 中连接 BM。"
   },
   "campaigns": {
     "titleA": "营销活动",
@@ -1226,7 +1228,8 @@
         "missing": "以下国家没有短信价格:{list}。请在「渠道 > 短信」中填写价格表。",
         "discard": "放弃活动",
         "confirm": "确认并发送"
-      }
+      },
+      "qrBulkRestriction": "批量营销活动和自动化流程只能使用 WhatsApp Business 官方 API（BM）。二维码连接的号码可能被封禁，仅限回复由玩家发起的对话。请在 WhatsApp > Business Manager 中连接 BM。"
     },
     "pp": "{v} 个百分点",
     "newBm": "通过 BM 新建群发"
@@ -2680,7 +2683,9 @@
       "textRequired": "免费渠道文本",
       "textPh": "你好 {nome}，我们为你准备了优惠：{link}",
       "textHint": "未单独填写时，免费渠道使用消息文本。",
-      "textHintBm": "WhatsApp 使用 BM 模板；请在此填写其他渠道的文本（或选择邮件模板）。"
+      "textHintBm": "WhatsApp 使用 BM 模板；请在此填写其他渠道的文本（或选择邮件模板）。",
+      "qrBulkRestriction": "二维码号码可能被封禁，不能用于批量营销活动或自动化流程。二维码仅限回复玩家发起的对话。请连接 WhatsApp Business 官方 API（BM）。",
+      "connectOfficial": "连接官方 BM"
     },
     "sms": {
       "title": "使用自有服务商发送短信",

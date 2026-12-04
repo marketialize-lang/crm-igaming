@@ -5,7 +5,7 @@ import { useQuery } from "@tanstack/react-query";
 import { useTranslations } from "next-intl";
 import { useState, type ComponentType } from "react";
 import { AppWindow, ArrowDown, ArrowUp, Bell, GripVertical, Inbox, Mail, MessageCircle, Plus, Smartphone, X } from "lucide-react";
-import { CHANNELS, TEMPLATE_LANGS, channelsApi, type Channel, type ChannelsReport, type LangText, type MultiChannelFields, type TemplateLang } from "@/lib/data";
+import { CHANNELS, TEMPLATE_LANGS, channelsApi, ds, type Channel, type ChannelsReport, type LangText, type MultiChannelFields, type TemplateLang } from "@/lib/data";
 import { useApp } from "@/components/providers";
 import { Skeleton, Toggle } from "@/components/ui";
 import { Pill } from "@/components/p2";
@@ -79,11 +79,16 @@ export function ChannelPicker({ brandId, value, onChange, bodyMode = "none", inc
   const [lang, setLang] = useState<TemplateLang>("pt-BR");
   const [drag, setDrag] = useState<number | null>(null);
   const cfgQ = useQuery({ queryKey: ["channels-config", brandId], queryFn: () => channelsApi.config(brandId), enabled: !!brandId, retry: false, staleTime: 60_000 });
+  const waQ = useQuery({ queryKey: ["wa-accounts", brandId], queryFn: () => ds.listWaAccounts(brandId), enabled: !!brandId, retry: false, staleTime: 60_000 });
   const tplQ = useQuery({ queryKey: ["email-templates", brandId], queryFn: () => channelsApi.templates(brandId), enabled: !!brandId && value.channels.includes("email"), retry: false });
   const set = (patch: Partial<ChannelsFormValue>) => onChange({ ...value, ...patch });
   const list = value.channels.filter((c) => includeInbox || c !== "inbox");
-  const available = CHANNELS.filter((c) => (includeInbox || c !== "inbox") && !list.includes(c) && !(value.freeOnly && isPaid(c)));
-  const off = (c: Channel) => (c === "whatsapp" || c === "inbox" || !cfgQ.data ? false : c === "webpush" ? !cfgQ.data.push.enabled : c === "popup" ? !cfgQ.data.popup.enabled : c === "sms" ? !cfgQ.data.sms.usable : !cfgQ.data.email.enabled);
+  const qrAccountsAvailable = waQ.data?.some((account) => account.provider === "plugin:whatsapp-qr") ?? false;
+  const officialWaAvailable = waQ.data?.some((account) => account.provider === "cloud" && account.enabled && account.status === "connected") ?? false;
+  const simulatedWaAvailable = waQ.data?.some((account) => account.provider === "simulated" && account.enabled) ?? false;
+  const whatsappAvailable = !qrAccountsAvailable || officialWaAvailable || simulatedWaAvailable;
+  const available = CHANNELS.filter((c) => (includeInbox || c !== "inbox") && !list.includes(c) && !(value.freeOnly && isPaid(c)) && (c !== "whatsapp" || whatsappAvailable));
+  const off = (c: Channel) => (c === "whatsapp" ? !whatsappAvailable : c === "inbox" || !cfgQ.data ? false : c === "webpush" ? !cfgQ.data.push.enabled : c === "popup" ? !cfgQ.data.popup.enabled : c === "sms" ? !cfgQ.data.sms.usable : !cfgQ.data.email.enabled);
   const move = (from: number, to: number) => {
     if (to < 0 || to >= list.length || from === to) return;
     const n = [...list];
@@ -110,6 +115,7 @@ export function ChannelPicker({ brandId, value, onChange, bodyMode = "none", inc
         />
       </div>
       <p className="text-[11px] text-muted">{value.freeOnly ? t("freeOnlyHint") : t("hint")}</p>
+      {qrAccountsAvailable && !officialWaAvailable && !simulatedWaAvailable && <p className="rounded-lg border border-amber-400/40 bg-amber-500/5 p-2 text-[11px] text-amber-100">{t("qrBulkRestriction")} <Link href="/whatsapp" className="underline">{t("connectOfficial")}</Link></p>}
 
       {list.length === 0 && <p className="rounded-xl border border-dashed border-line px-3 py-3 text-center text-xs text-muted">{t("legacy")}</p>}
       <ol className="space-y-1.5">
@@ -134,8 +140,8 @@ export function ChannelPicker({ brandId, value, onChange, bodyMode = "none", inc
               <span className="font-medium">{tn(c)}</span>
               {isPaid(c) ? <Pill tone="yellow">{t("paid")}</Pill> : <Pill tone="green">{t("free")}</Pill>}
               {off(c) && (
-                <Link href="/channels" className="text-[11px] text-yellow-200 underline">
-                  {t("off")}
+                <Link href={c === "whatsapp" ? "/whatsapp" : "/channels"} className="text-[11px] text-yellow-200 underline">
+                  {c === "whatsapp" ? t("connectOfficial") : t("off")}
                 </Link>
               )}
               <span className="ml-auto flex items-center gap-0.5">

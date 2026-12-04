@@ -80,10 +80,10 @@
    ],
    "highlight": null,
    "narration": {
-    "pt-BR": "Em cada passo, escolha o canal: WhatsApp ou os canais grátis. Escreva o texto nos idiomas dos seus jogadores com as variáveis de nome e bônus.",
-    "en": "In each step, choose the channel: WhatsApp or the free channels. Write the text in your players' languages using the name and bonus variables.",
-    "zh-CN": "每一步选择渠道:WhatsApp 或免费渠道。用姓名、彩金等变量,用会员的语言写好文案。",
-    "es": "En cada paso, elija el canal: WhatsApp o los canales gratis. Escriba el texto en los idiomas de sus jugadores con las variables de nombre y bono."
+    "pt-BR": "Em cada passo, escolha o canal: WhatsApp ou canais grátis. Réguas em massa usam somente a API oficial do BM; QR serve para responder conversas iniciadas pelo jogador. Escreva nos idiomas dos jogadores com as variáveis de nome e bônus.",
+    "en": "In each step, choose WhatsApp or a free channel. Bulk flows use only the official BM API; QR is for replying in conversations started by the player. Write in your players’ languages using the name and bonus variables.",
+    "zh-CN": "每一步选择 WhatsApp 或免费渠道。批量自动化流程只能使用 BM 官方 API；二维码仅用于回复玩家发起的对话。用玩家的语言及姓名、彩金变量撰写消息。",
+    "es": "En cada paso, elija WhatsApp o un canal gratuito. Los flujos masivos usan solo la API oficial del BM; el QR sirve para responder conversaciones iniciadas por el jugador. Escriba en los idiomas de los jugadores con las variables de nombre y bono."
    }
   },
   {
@@ -205,10 +205,10 @@
     ]
    },
    "narration": {
-    "pt-BR": "Para fixar, o passo a passo completo. Escolha o gatilho: por exemplo, cadastro sem depósito ou queda de temperatura. Adicione os passos: esperar, conferir uma condição (já depositou?) e enviar uma mensagem ou bônus. Escolha o canal de cada passo: WhatsApp ou os canais grátis (e-mail, notificação, pop-up). Defina o texto nos idiomas dos seus jogadores, usando as variáveis (nome, bônus). Ative a régua. Acompanhe quantos jogadores entraram, receberam e depositaram.",
-    "en": "To lock it in, here is the full step by step. Choose the trigger: for example, registered without deposit or a temperature drop. Add the steps: wait, check a condition (did they deposit?) and send a message or bonus. Choose the channel of each step: WhatsApp or the free channels (email, push, pop-up). Write the text in your players' languages, using variables (name, bonus). Activate the flow. Track how many players entered, received and deposited.",
-    "zh-CN": "最后把完整步骤再过一遍。选择触发条件:例如注册未充值,或热度下降。添加步骤:等待、判断条件(是否已充值?)、发送消息或彩金。为每个步骤选择渠道:WhatsApp 或免费渠道(邮件、通知、弹窗)。用会员的语言填写文案,可使用变量(姓名、彩金)。启用流程,并跟踪进入、收到消息和充值的会员数量。",
-    "es": "Para fijarlo, el paso a paso completo. Elija el disparador: por ejemplo, registro sin depósito o caída de temperatura. Agregue los pasos: esperar, revisar una condición (¿ya depositó?) y enviar un mensaje o bono. Elija el canal de cada paso: WhatsApp o los canales gratis (correo, notificación, pop-up). Defina el texto en los idiomas de sus jugadores, usando las variables (nombre, bono). Active el flujo. Siga cuántos jugadores entraron, recibieron y depositaron."
+    "pt-BR": "Para fixar: escolha o gatilho e adicione espera, condição e mensagem. Para envios em massa pelo WhatsApp, use somente a API oficial do BM: QR pode ser banido e fica restrito às conversas iniciadas pelo jogador. Também escolha canais grátis, escreva nos idiomas dos jogadores e acompanhe os resultados.",
+    "en": "To recap, choose a trigger and add waits, conditions and messages. For bulk WhatsApp sends, use only the official BM API: QR numbers can be banned and are limited to conversations started by the player. You can also use free channels, write in your players’ languages and track results.",
+    "zh-CN": "回顾完整流程：选择触发条件并添加等待、条件和消息步骤。WhatsApp 批量发送只能使用 BM 官方 API：二维码号码可能被封禁，且仅限用于玩家发起的对话。也可选择免费渠道、使用玩家语言撰写并跟踪结果。",
+    "es": "Repasemos el proceso completo: elija un disparador y añada esperas, condiciones y mensajes. Para envíos masivos por WhatsApp, use solo la API oficial del BM: los números QR pueden bloquearse y se limitan a conversaciones iniciadas por el jugador. También puede usar canales gratuitos, escribir en los idiomas de sus jugadores y seguir los resultados."
    }
   },
   {
