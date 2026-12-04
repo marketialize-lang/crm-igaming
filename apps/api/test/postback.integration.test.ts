@@ -15,7 +15,7 @@ test("postback entra no pipeline v1, deduplica repetição e evento já recebido
     const query={event:"deposit",uid:"postback-player",txid:transactionId,amount:"8.50",currency:"EUR",time:ago(10),status:"success"};
     const canonical=Object.entries(query).sort(([a],[b])=>a.localeCompare(b)).map(([k,v])=>`${encodeURIComponent(k)}=${encodeURIComponent(v)}`).join("&");
     const timestamp=Math.floor(Date.now()/1000);
-    return fetch(`${ctx.url}/api/v1/pb/${token}?${new URLSearchParams(query)}`,{headers:{"x-timestamp":String(timestamp),"x-signature":signPayload(configured.body.signingSecret,timestamp,canonical)}});
+    return fetch(`${ctx.url}/pb/${token}?${new URLSearchParams(query)}`,{headers:{"x-timestamp":String(timestamp),"x-signature":signPayload(configured.body.signingSecret,timestamp,canonical)}});
   };
   const freshId=`pb-${uid()}`;const fresh=await send(freshId);assert.equal(fresh.status,200);assert.equal((await fresh.json()).status,"accepted");
   const same=await send(freshId);assert.equal(same.status,200);assert.equal((await same.json()).status,"duplicate");
