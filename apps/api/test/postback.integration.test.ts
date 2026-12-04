@@ -23,6 +23,9 @@ test("postback entra no pipeline v1, deduplica repetição e evento já recebido
   const replay=await send(externalId);assert.equal(replay.status,200);assert.equal((await replay.json()).status,"duplicate");
   const webhookId=`webhook-first-${uid()}`;
   await sendEvents(ctx.url,brand,{event_id:uid(),type:"deposito",occurred_at:ago(30),player_id:"postback-player",transaction_id:webhookId,amount:"4.00",currency:"BRL"});
-  const fromPostback=await send(webhookId);const replayText=await fromPostback.text();console.log("T50 postback webhook replay",fromPostback.status,replayText);assert.equal(fromPostback.status,200,replayText);const replayBody=JSON.parse(replayText);assert.equal(replayBody.status,"duplicate");
+  const fromPostback=await send(webhookId);const replayText=await fromPostback.text();
+  const safePath=new URL(fromPostback.url).pathname.replace(token,"<redacted-token>");
+  if(fromPostback.status!==200)throw new Error(`postback replay returned ${fromPostback.status}; path=${safePath}; body=${replayText}`);
+  const replayBody=JSON.parse(replayText);assert.equal(replayBody.status,"duplicate");
   const persisted=await ownerQuery(ctx.a.tenantId,"select count(*)::int as n from events_raw where brand_id=$1 and payload->>'transaction_id'=$2",[brand.id,webhookId]);assert.equal(persisted[0]!.n,1);
 });
