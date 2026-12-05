@@ -455,6 +455,59 @@
       "depositWarning": "Depósitos do navegador ficam apenas no funil e nunca entram no lucro real, automações de dinheiro ou radar de saque até confirmação por planilha, postback ou banco.",
       "recordingUntil": "Modo gravar ativo até {date}. Faça o fluxo de teste; nomes de campos sensíveis e valores digitados não são armazenados.",
       "hints": "Pistas de formulário coletadas ({n})"
+    },
+    "postback": {
+      "title": "Postback S2S",
+      "description": "Copie as URLs por tipo de evento e cole no painel da plataforma ou do afiliado. Cada chamada entra no normalizador v1 e usa a mesma deduplicação.",
+      "mapping": "Mapeamento dos parâmetros (JSON)",
+      "ips": "IPs permitidos (opcional, separados por vírgula)",
+      "signing": "Exigir assinatura HMAC opcional",
+      "save": "Salvar URLs",
+      "saved": "Configuração salva.",
+      "error": "Não foi possível salvar",
+      "secretOnce": "Guarde o segredo de assinatura: ele só é mostrado ao ser criado.",
+      "copy": "Copiar",
+      "urls": "URLs prontas",
+      "pipeline": "A validação e ingestão usam o contrato v1. O CAIYUAN não participa do fluxo de pagamento.",
+      "events": {
+        "registration": "Cadastro",
+        "deposit": "Depósito",
+        "withdrawal": "Saque",
+        "bet": "Aposta",
+        "bonus": "Bônus"
+      }
+    },
+    "database": {
+      "title": "Conector de banco somente leitura",
+      "description": "Use uma conta de banco com permissão SELECT apenas. O conector gera consultas limitadas, testa a conexão, mostra até 20 linhas e sincroniza incrementalmente a cada minuto. A senha é cifrada.",
+      "driver": "Banco",
+      "host": "Host ou IP",
+      "port": "Porta",
+      "database": "Banco de dados",
+      "schema": "Schema",
+      "table": "Tabela",
+      "user": "Usuário somente leitura",
+      "password": "Senha",
+      "event": "Tipo de evento",
+      "cursor": "Coluna incremental (id/data)",
+      "tls": "Exigir TLS com certificado válido",
+      "mapping": "Mapeamento coluna → campo v1 (JSON)",
+      "save": "Salvar conector",
+      "testPreview": "Testar e pré-visualizar 20 linhas",
+      "activate": "Ativar sincronização",
+      "pause": "Pausar",
+      "active": "Ativo",
+      "inactive": "Pausado",
+      "neverRun": "Ainda não executou",
+      "remove": "Remover",
+      "error": "Falha",
+      "events": {
+        "registration": "Cadastro",
+        "deposit": "Depósito",
+        "withdrawal": "Saque",
+        "bet": "Aposta",
+        "bonus": "Bônus"
+      }
     }
   },
   "settings": {

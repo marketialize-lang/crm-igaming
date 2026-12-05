@@ -6,15 +6,21 @@ let ctx: TestCtx;
 let cookie: string;
 let key: { publicKey: string; secret: string };
 let brandId: string;
+let restoreClock: () => void;
 
 before(async () => {
+  const { configureClockForTests } = await import("../src/common/clock.js");
+  const parts = new Intl.DateTimeFormat("en-CA", { timeZone: "America/Sao_Paulo", year: "numeric", month: "2-digit", day: "2-digit" }).formatToParts(new Date());
+  const localDay = `${parts.find((p) => p.type === "year")!.value}-${parts.find((p) => p.type === "month")!.value}-${parts.find((p) => p.type === "day")!.value}`;
+  configureClockForTests({ speed: 1, originMs: Date.parse(`${localDay}T15:00:00.000Z`) });
+  restoreClock = () => configureClockForTests({ speed: 1, originMs: Date.now() });
   ctx = await setup();
   const owner = ctx.a.users.find((u) => u.role === "owner")!;
   cookie = await login(ctx.url, owner.email, owner.password);
   key = ctx.a.brands[0]!;
   brandId = ctx.a.brands[0]!.id;
 });
-after(async () => ctx?.close());
+after(async () => { await ctx?.close(); restoreClock?.(); });
 
 async function playerByExt(ext: string) {
   const r = await api(ctx.url, cookie, `/players?brandId=${brandId}&q=${encodeURIComponent(ext)}`);
