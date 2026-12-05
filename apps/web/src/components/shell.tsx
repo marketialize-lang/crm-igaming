@@ -3,7 +3,7 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { createContext, useCallback, useContext, useEffect, useState, type ReactNode } from "react";
-import { Columns3, LayoutDashboard, LogOut, Plug, Search, Settings2, Users, ChevronDown, Check, Building2, MessageCircle, MessagesSquare, Gift, Workflow, Megaphone, UsersRound, FlaskConical, Star, Receipt, ListChecks, Banknote, FileBarChart, Coins, Radio, GraduationCap, Scale, ShieldCheck, Ban, Droplets, Gamepad2, BadgeDollarSign, UserCog, Landmark, LifeBuoy, RefreshCw } from "lucide-react";
+import { Columns3, LayoutDashboard, LogOut, Plug, Search, Settings2, Users, ChevronDown, Check, Building2, MessageCircle, MessagesSquare, Gift, Workflow, Megaphone, UsersRound, FlaskConical, Star, Receipt, ListChecks, Banknote, FileBarChart, Coins, Radio, GraduationCap, Scale, ShieldCheck, Ban, Droplets, Gamepad2, BadgeDollarSign, UserCog, Landmark, LifeBuoy, RefreshCw, PanelLeftClose, PanelLeftOpen } from "lucide-react";
 import { TrialBanner } from "./trial-banner";
 import { OnboardingBanner, OnboardingHost } from "./onboarding-wizard";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
@@ -18,6 +18,7 @@ import { cn } from "@/lib/cn";
 
 const PlayerCtx = createContext<{ openPlayer: (id: string) => void }>({ openPlayer: () => undefined });
 export const usePlayerDrawer = () => useContext(PlayerCtx);
+const SIDEBAR_STORAGE_KEY = "crm_sidebar_expanded";
 
 const NAV = [
   { href: "/", icon: LayoutDashboard, key: "dashboard" },
@@ -68,7 +69,26 @@ export function Shell({ children }: { children: ReactNode }) {
   const nav = allNav.filter((i) => i.key !== "finance" || (user.permissions as string[]).includes("finance.read")).filter((i) => (i.key !== "profit" && i.key !== "profitProof" && i.key !== "profitGames" && i.key !== "wastedBonus" && i.key !== "moneyQueue" && i.key !== "freeMissions" && i.key !== "gamification") || (user.permissions as string[]).includes("profit.read"));
   const [playerId, setPlayerId] = useState<string | null>(null);
   const [paletteOpen, setPaletteOpen] = useState(false);
+  const [sidebarExpanded, setSidebarExpanded] = useState(false);
   const openPlayer = useCallback((id: string) => setPlayerId(id), []);
+
+  useEffect(() => {
+    try {
+      setSidebarExpanded(localStorage.getItem(SIDEBAR_STORAGE_KEY) === "true");
+    } catch {
+      // O menu continua utilizavel quando o armazenamento do navegador esta bloqueado.
+    }
+  }, []);
+
+  function toggleSidebar() {
+    const expanded = !sidebarExpanded;
+    setSidebarExpanded(expanded);
+    try {
+      localStorage.setItem(SIDEBAR_STORAGE_KEY, String(expanded));
+    } catch {
+      // A preferencia continua valendo ate a pagina ser recarregada.
+    }
+  }
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -103,29 +123,50 @@ export function Shell({ children }: { children: ReactNode }) {
     <PlayerCtx.Provider value={{ openPlayer }}>
      <OnboardingHost>
       <div className="flex min-h-screen bg-bg">
-        {/* menu lateral fino (desktop) */}
-        <aside data-tour="sidebar" className="sticky top-0 hidden h-screen w-[72px] shrink-0 flex-col items-center gap-1 border-r border-line/60 py-3 md:flex">
-          <Link href="/" className="mb-3">
-            <Logo size={38} />
-          </Link>
-          {nav.map(({ href, icon: Icon, key }) => {
-            const active = href === "/" ? pathname === "/" : pathname.startsWith(href);
-            return (
-              <Link
-                key={href}
-                href={href}
-                title={t(`nav.${key}`)}
-                className={cn("group relative flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl transition", active ? "bg-white text-black" : "text-muted hover:bg-panel2 hover:text-white")}
-              >
-                <Icon size={19} />
-                <span className="pointer-events-none absolute left-14 z-50 whitespace-nowrap rounded-lg bg-panel2 px-2 py-1 text-xs text-white opacity-0 shadow-lg transition group-hover:opacity-100">{t(`nav.${key}`)}</span>
-              </Link>
-            );
-          })}
-          <SupportButton className="mt-auto h-11 w-11 rounded-2xl hover:bg-panel2" />
-          <button onClick={logout} title={t("nav.logout")} className="flex h-11 w-11 items-center justify-center rounded-2xl text-muted hover:bg-panel2 hover:text-white">
-            <LogOut size={19} />
-          </button>
+        {/* menu lateral (desktop) */}
+        <aside data-tour="sidebar" className={cn("sticky top-0 hidden h-screen shrink-0 flex-col border-r border-line/60 py-3 transition-[width] duration-200 md:flex", sidebarExpanded ? "w-60" : "w-[72px]")}>
+          <div className={cn("flex shrink-0 items-center pb-3", sidebarExpanded ? "justify-between gap-2 px-3" : "justify-center gap-1 px-1")}>
+            <Link href="/" className="flex min-w-0 items-center gap-2" aria-label="CAIYUAN">
+              <Logo size={32} />
+              {sidebarExpanded && <span className="truncate text-sm font-bold text-white">CAIYUAN</span>}
+            </Link>
+            <button
+              type="button"
+              onClick={toggleSidebar}
+              aria-label={t(sidebarExpanded ? "nav.collapseSidebar" : "nav.expandSidebar")}
+              title={t(sidebarExpanded ? "nav.collapseSidebar" : "nav.expandSidebar")}
+              aria-expanded={sidebarExpanded}
+              aria-controls="desktop-sidebar-nav"
+              className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg text-muted transition hover:bg-panel2 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent"
+            >
+              {sidebarExpanded ? <PanelLeftClose size={17} /> : <PanelLeftOpen size={17} />}
+            </button>
+          </div>
+          <nav id="desktop-sidebar-nav" aria-label={t("nav.navigation")} className={cn("flex min-h-0 flex-1 flex-col gap-1 overflow-y-auto overscroll-contain", sidebarExpanded ? "px-2" : "items-center px-2")}>
+            {nav.map(({ href, icon: Icon, key }) => {
+              const active = href === "/" ? pathname === "/" : pathname.startsWith(href);
+              return (
+                <Link
+                  key={href}
+                  href={href}
+                  title={sidebarExpanded ? undefined : t(`nav.${key}`)}
+                  aria-label={sidebarExpanded ? undefined : t(`nav.${key}`)}
+                  aria-current={active ? "page" : undefined}
+                  className={cn("flex min-h-10 shrink-0 items-center rounded-2xl transition", sidebarExpanded ? "w-full gap-3 px-3 py-2 text-left" : "h-10 w-10 justify-center", active ? "bg-white text-black" : "text-muted hover:bg-panel2 hover:text-white")}
+                >
+                  <Icon size={19} className="shrink-0" />
+                  {sidebarExpanded && <span className="min-w-0 text-sm leading-tight break-words">{t(`nav.${key}`)}</span>}
+                </Link>
+              );
+            })}
+          </nav>
+          <div className={cn("flex shrink-0 flex-col gap-1 border-t border-line/60 pt-2", sidebarExpanded ? "px-2" : "items-center px-2")}>
+            <SupportButton label={sidebarExpanded} className={cn("min-h-11 rounded-2xl hover:bg-panel2", sidebarExpanded ? "w-full !justify-start px-3 text-left" : "w-11")} />
+            <button onClick={logout} title={t("nav.logout")} aria-label={t("nav.logout")} className={cn("flex min-h-11 items-center rounded-2xl text-muted hover:bg-panel2 hover:text-white", sidebarExpanded ? "w-full gap-3 px-3 text-sm" : "w-11 justify-center")}>
+              <LogOut size={19} className="shrink-0" />
+              {sidebarExpanded && <span>{t("nav.logout")}</span>}
+            </button>
+          </div>
         </aside>
 
         <div className="flex min-w-0 flex-1 flex-col">
