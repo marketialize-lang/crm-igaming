@@ -20,6 +20,13 @@ FROM deps AS build
 # O proxy (Caddy) ja manda /api e /ws direto para a API; este valor so vale para as rewrites do Next.
 ARG API_INTERNAL_URL=http://api:4000
 ENV API_INTERNAL_URL=${API_INTERNAL_URL}
+# Estes valores sao publicos e precisam estar disponiveis no build estatico do Next.js.
+ARG NEXT_PUBLIC_SALES_WHATSAPP
+ARG NEXT_PUBLIC_SALES_EMAIL
+ARG NEXT_PUBLIC_SALES_URL
+ENV NEXT_PUBLIC_SALES_WHATSAPP=${NEXT_PUBLIC_SALES_WHATSAPP}
+ENV NEXT_PUBLIC_SALES_EMAIL=${NEXT_PUBLIC_SALES_EMAIL}
+ENV NEXT_PUBLIC_SALES_URL=${NEXT_PUBLIC_SALES_URL}
 COPY tsconfig.base.json ./
 COPY packages/shared packages/shared
 COPY apps/web apps/web
