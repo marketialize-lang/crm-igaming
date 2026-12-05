@@ -223,7 +223,18 @@ say "Aplicando a nova versao" "Applying the new version" "正在应用新版本"
 if [ -n "$GIT" ]; then
   OLD_SHA="$(git rev-parse HEAD)"; OLD_REF="$(git symbolic-ref -q --short HEAD || true)"
   git fetch --tags origin >/dev/null
-  if [ -n "$GIT_REF" ]; then git checkout -q "$GIT_REF"; else git pull --ff-only -q; fi
+  if [ -n "$GIT_REF" ]; then
+    if git show-ref --verify --quiet "refs/tags/$GIT_REF"; then
+      git checkout -q --detach "refs/tags/$GIT_REF"
+    elif git show-ref --verify --quiet "refs/remotes/origin/$GIT_REF"; then
+      # Resolve branch names to the freshly fetched remote ref, not a stale local branch.
+      git checkout -q --detach "refs/remotes/origin/$GIT_REF"
+    else
+      git checkout -q "$GIT_REF"
+    fi
+  else
+    git pull --ff-only -q
+  fi
   NEW_VERSION="$(version_of "$ROOT")"
   if ! check_not_older "$ROOT"; then fail "A versao escolhida e mais antiga que o banco (faltam migracoes)." "The chosen version is older than the database (missing migrations)." "所选版本比数据库旧(缺少迁移)。"; fi
 else
