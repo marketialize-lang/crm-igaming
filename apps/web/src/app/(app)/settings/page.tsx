@@ -40,6 +40,7 @@ function BrandSettingsPanel() {
   const [templateCountry, setTemplateCountry] = useState("BR");
   const [templateDomain, setTemplateDomain] = useState("");
   const [error, setError] = useState<string | null>(null);
+  const [createError, setCreateError] = useState<string | null>(null);
   const timezones = useMemo(() => {
     try {
       return (Intl as unknown as { supportedValuesOf: (k: string) => string[] }).supportedValuesOf("timeZone");
@@ -89,11 +90,16 @@ function BrandSettingsPanel() {
     } catch (e) { setError(e instanceof Error ? e.message : String(e)); }
   }
   async function createNew() {
-    const b = await ds.createBrand({ name: cloneName || t("newBrandDefault") });
-    await qc.invalidateQueries({ queryKey: ["brands"] });
-    setNewOpen(false);
-    setCloneName("");
-    setBrandId(b.id);
+    setCreateError(null);
+    try {
+      const b = await ds.createBrand({ name: cloneName || t("newBrandDefault") });
+      await qc.invalidateQueries({ queryKey: ["brands"] });
+      setNewOpen(false);
+      setCloneName("");
+      setBrandId(b.id);
+    } catch (e) {
+      setCreateError(e instanceof Error ? e.message : String(e));
+    }
   }
 
   const rules: { k: keyof TemperatureRules; unit: string; label: string }[] = [
@@ -113,7 +119,7 @@ function BrandSettingsPanel() {
         subtitle={t("subtitle")}
         actions={
           <>
-            <button className="btn-ghost" onClick={() => setNewOpen(true)} disabled={!can("brands.manage")}>
+            <button className="btn-ghost" onClick={() => { setCreateError(null); setNewOpen(true); }} disabled={!can("brands.manage")}>
               <Plus size={15} /> {t("newBrand")}
             </button>
             <button className="btn-ghost" onClick={() => setCloneOpen(true)} disabled={!can("brands.manage")}>
@@ -292,6 +298,7 @@ function BrandSettingsPanel() {
       <Modal open={newOpen} onClose={() => setNewOpen(false)} title={t("newBrand")}>
         <label className="label">{t("name")}</label>
         <input className="input" value={cloneName} onChange={(e) => setCloneName(e.target.value)} placeholder={t("newBrandDefault")} />
+        {createError && <p className="mt-3 rounded-xl border border-down/40 bg-down/10 px-3 py-2 text-sm text-down" role="alert">{createError}</p>}
         <div className="mt-4 flex justify-end gap-2">
           <button className="btn-ghost" onClick={() => setNewOpen(false)}>
             {tc("cancel")}
