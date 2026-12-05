@@ -225,10 +225,15 @@ if [ -n "$GIT" ]; then
   git fetch --tags origin >/dev/null
   if [ -n "$GIT_REF" ]; then
     if git show-ref --verify --quiet "refs/tags/$GIT_REF"; then
-      git checkout -q --detach "refs/tags/$GIT_REF"
+      git checkout -q "$GIT_REF"
     elif git show-ref --verify --quiet "refs/remotes/origin/$GIT_REF"; then
-      # Resolve branch names to the freshly fetched remote ref, not a stale local branch.
-      git checkout -q --detach "refs/remotes/origin/$GIT_REF"
+      # Advance an existing local branch safely to the freshly fetched remote branch.
+      if git show-ref --verify --quiet "refs/heads/$GIT_REF"; then
+        git checkout -q "$GIT_REF"
+        git merge --ff-only -q "refs/remotes/origin/$GIT_REF"
+      else
+        git checkout -q --track -b "$GIT_REF" "refs/remotes/origin/$GIT_REF"
+      fi
     else
       git checkout -q "$GIT_REF"
     fi
