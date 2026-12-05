@@ -79,7 +79,7 @@ export class OnboardingController {
     const f = await one(
       tx,
       sql`select
-            (select count(*)::int from brands where not is_demo) as brands,
+            (select count(*)::int from brands) as brands,
             (select count(*)::int from api_keys where revoked_at is null) as keys,
             (select count(*)::int from events_raw where status <> 'rejected') as events,
             (select count(*)::int from events_raw where status = 'rejected') as rejected,

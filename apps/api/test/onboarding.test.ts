@@ -56,6 +56,19 @@ describe("onboarding", () => {
     assert.equal(s.body.messaging.dailyLimitPerPerson, 2);
   });
 
+  test("casa de demonstracao tambem conclui a etapa de primeira casa", async () => {
+    const owner = ctx.a.users.find((u) => u.role === "owner")!;
+    const c = await login(ctx.url, owner.email, owner.password);
+    const created = await api(ctx.url, c, "/brands", { method: "POST", body: j({ name: "Casa Demo Onboarding" }) });
+    assert.equal(created.status, 201, JSON.stringify(created.body));
+    assert.equal(created.body.isDemo, true);
+
+    const state = await api(ctx.url, c, "/onboarding");
+    assert.equal(state.status, 200, JSON.stringify(state.body));
+    assert.equal(state.body.facts.brands, 4, "casas demo devem contar como casa criada no assistente");
+    assert.equal(state.body.steps.brand, "done");
+  });
+
   test("isolamento por tenant e permissao (so dono/admin)", async () => {
     const ob = ctx.b.users.find((u) => u.role === "owner")!;
     const cb = await login(ctx.url, ob.email, ob.password);
