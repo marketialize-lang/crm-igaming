@@ -6,6 +6,8 @@ Formato: `- [ ] (gravidade) o que é · onde · por que importa · origem`
 
 ## Aberto
 
+- [ ] (alta) Backup opcional para R2 ainda usa `crm_owner` no `pg_dump` e falha em tabelas com `FORCE ROW LEVEL SECURITY`; definir credencial de backup com acesso completo e escopo controlado, sem expor a senha do superusuário ao contêiner de backup · `infra/backup/backup.sh`, `infra/docker-compose.yml` · backups agendados podem não conter cópia válida · diagnóstico do atualizador T56
+
 - [ ] (média) Conectar o agente de Gamificação aos endpoints públicos de leitura de torneios, níveis e catálogo quando a API da T35 estiver no `main`; hoje o rascunho só consulta missões pela API existente e não publica nem altera mecânicas · `apps/api/src/ai/ai-workflows.ts` · completar o contexto de sugestões sem acesso direto às tabelas de gamificação · T36/T35
 
 - [ ] (média) Automatizar a ingestão de conciliações por API/webhook dos provedores de pagamento · `apps/api/src/finance/finance-recon.service.ts` · a T33 processa arquivos CSV enviados pelo usuário e não conecta contas externas nem agenda sincronizações · T33

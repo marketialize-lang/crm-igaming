@@ -81,6 +81,9 @@ wait_health() {
 }
 
 pg_exec() { compose exec -T -e PGPASSWORD="$(getenv OWNER_DB_PASSWORD)" postgres "$@"; }
+# O dump/restore precisa enxergar todas as linhas mesmo nas tabelas com FORCE RLS.
+# A senha do superusuario permanece somente no ambiente do container Postgres.
+pg_admin_exec() { compose exec -T postgres sh -c 'export PGPASSWORD="$POSTGRES_PASSWORD"; exec "$@"' sh "$@"; }
 
 # ---------------------------------------------------------------- desfazer
 restore_code() {
@@ -105,8 +108,8 @@ rollback() { # rollback [codigo de saida em caso de sucesso: 1 = atualizacao fal
   if [ -n "$DUMP" ] && [ -s "$DUMP" ]; then
     compose down --remove-orphans >/dev/null 2>&1 || rc=1
     compose up -d --wait postgres redis >/dev/null 2>&1 || rc=1
-    pg_exec psql -U crm_owner -d crm -v ON_ERROR_STOP=1 -c "drop schema public cascade; create schema public;" >/dev/null || rc=1
-    pg_exec pg_restore -U crm_owner -d crm --no-owner < "$DUMP" >/dev/null || rc=1
+    pg_admin_exec psql -h 127.0.0.1 -U postgres -d crm -v ON_ERROR_STOP=1 -c "drop schema public cascade; create schema public authorization crm_owner;" >/dev/null || rc=1
+    pg_admin_exec pg_restore -h 127.0.0.1 -U postgres -d crm --exit-on-error < "$DUMP" >/dev/null || rc=1
   else
     warn "Sem backup do banco para restaurar (--no-backup?)." "No database backup to restore (--no-backup?)." "没有可恢复的数据库备份(是否使用了 --no-backup?)。"
   fi
@@ -205,7 +208,7 @@ fi
 if [ -z "$NOBACKUP" ]; then
   say "Backup do banco e copia do codigo atual" "Backing up the database and the current code" "正在备份数据库和当前代码"
   DUMP="$BACKUPS/db-$TS-v${OLD_VERSION:-0}.dump"
-  pg_exec pg_dump -U crm_owner -d crm --format=custom --no-owner > "$DUMP" || { rm -f "$DUMP"; DIE_CODE=1 die "Falhou o backup do banco; nada foi alterado." "Database backup failed; nothing was changed." "数据库备份失败;未做任何更改。"; }
+  pg_admin_exec pg_dump -h 127.0.0.1 -U postgres -d crm --format=custom > "$DUMP" || { rm -f "$DUMP"; DIE_CODE=1 die "Falhou o backup do banco; nada foi alterado." "Database backup failed; nothing was changed." "数据库备份失败;未做任何更改。"; }
   [ -s "$DUMP" ] && pg_exec pg_restore --list < "$DUMP" >/dev/null || { rm -f "$DUMP"; DIE_CODE=1 die "O backup do banco saiu vazio ou corrompido; nada foi alterado." "The database backup is empty or corrupt; nothing was changed." "数据库备份为空或已损坏;未做任何更改。"; }
   chmod 600 "$DUMP"
 fi
