@@ -436,6 +436,14 @@ Contexto do dono: os operadores lançam casa nova toda semana (ou a cada 15/30 d
 - **Tutoriais:** EDITAR os roteiros existentes de conexão (não criar vídeo do zero); criar no máximo `clone-house.json` e `invite-platform-tech.json`. No PR, listar quais roteiros mudaram e quais cenas precisam ser renderizadas de novo.
 - Testes: clonagem não copia segredos; convite expira e só aceita a casa dele; mesma conta de pagamento em 2 casas sem duplicar eventos.
 
+## T55 — Menu lateral expansível (pedido direto de Rafael)
+
+No desktop, alternar a navegação entre ícones e nomes completos, mantendo permissões, traduções e a navegação móvel. Preferência salva no navegador.
+
+## T56 — Backup do atualizador com tabelas que forçam RLS (incidente na VPS)
+
+O `pg_dump` com `crm_owner` falha em `action_endpoints` antes de aplicar a atualização. Fazer dump e restauração com acesso administrativo restrito ao contêiner Postgres, preservar a propriedade dos objetos e verificar o caminho de rollback em ambiente isolado. Não desativar RLS nem atualizar sem backup.
+
 ## Depois das tarefas
 
 Ao terminar cada uma, atualize a seção "Estado" no fim deste arquivo com: tarefa · branch · link do PR · resumo de uma linha. Claude revisa e faz o merge.
@@ -524,4 +532,6 @@ Ao terminar cada uma, atualize a seção "Estado" no fim deste arquivo com: tare
 | T45 | codex/t45-revisao-codigo → main | [#47](https://github.com/marketialize-lang/crm-igaming/pull/47) | Achados de RG em gamificação, VIP, próxima ação e inbox corrigidos com testes; CI #320 verde |
 | T52 | codex/t52-conexao-leigo → main | [#49](https://github.com/marketialize-lang/crm-igaming/pull/49) | Implementada: seis relatórios, URL agendada, pixel em tabela própria, depósitos não confirmados, chaves externas e docs em 4 idiomas; CI #47241113934 verde. Roteiros `connect-brand` e `connect-platform` precisam renderizar as cenas listadas no PR |
 | T53 | codex/t53-casa-nova → main | [#50](https://github.com/marketialize-lang/crm-igaming/pull/50) | Clonagem segura (segredos removidos, ofertas inativas), convite técnico por sete dias e conta compartilhável no radar; CI #47249746685 verde |
+| T55 | codex/t55-menu-lateral-expansivel → main | [#55](https://github.com/marketialize-lang/crm-igaming/pull/55) | Menu desktop com ícones e nomes, preferência persistida, quatro idiomas e CI verde |
+| T56 | codex/t56-atualizador-backup-rls → main | PR pendente | Backup e rollback completos de tabelas com FORCE RLS, sem alterar permissões da API |
 
