@@ -1,4 +1,4 @@
-import { randomBytes } from "node:crypto";
+import { randomUUID } from "node:crypto";
 import pg from "pg";
 import { hashPassword } from "../auth/auth.service.js";
 
@@ -22,7 +22,7 @@ try {
     if (!password || password.length < 20) throw new Error("BOOTSTRAP_ADMIN_PASSWORD ausente ou fraca para o primeiro usuário");
     const emailUsed = await client.query("SELECT id FROM users WHERE lower(email) = lower($1) LIMIT 1", [email]);
     if (emailUsed.rowCount) throw new Error("O e-mail informado já pertence a uma conta");
-    const tenantId = randomBytes(16).toString("hex").replace(/^(........)(....)(....)(....)(............)$/, "$1-$2-4$3-a$4-$5");
+    const tenantId = randomUUID();
     const passwordHash = await hashPassword(password);
     await client.query("INSERT INTO tenants (id, name, base_currency) VALUES ($1, $2, 'USD')", [tenantId, "Minha empresa"]);
     await client.query(
