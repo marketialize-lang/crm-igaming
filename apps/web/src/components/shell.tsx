@@ -190,10 +190,11 @@ export function Shell({ children }: { children: ReactNode }) {
     const onEscape = (event: KeyboardEvent) => {
       if (event.key === "Escape") setMobileMenuOpen(false);
     };
+    const menuButton = mobileMenuButtonRef.current;
     window.addEventListener("keydown", onEscape);
     return () => {
       window.removeEventListener("keydown", onEscape);
-      mobileMenuButtonRef.current?.focus();
+      menuButton?.focus();
     };
   }, [mobileMenuOpen]);
 
