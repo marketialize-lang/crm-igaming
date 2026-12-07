@@ -2647,28 +2647,54 @@ export const GUIDES: Record<string, Record<GuideLocale, Guide>> = {
       tips: ["Guarde una copia del .env y las claves del respaldo fuera del servidor.", "Active el respaldo automático en Cloudflare R2 y pruebe la restauración una vez al mes.", "Para actualizar use ./infra/update.sh: hace respaldo y vuelve solo si algo falla."],
     },
   },
+  "connect-platform": {
+    "pt-BR": {
+      why: "Quando a casa oferece uma API de leitura compatível, o dono pode testar a conexão na própria instalação do CAIYUAN, sem enviar dados ou credenciais ao fornecedor.",
+      how: "Integrações > Conectar minha API. Para dados reais, use uma instalação própria com licença ativa; a trial hospedada não consulta a API da casa.",
+      steps: ["Informe uma base HTTPS pública e uma credencial somente de leitura. Importe um perfil CAIYUAN ou OpenAPI JSON, ou configure as rotas GET.", "Confirme o formato da resposta, o tipo de cada evento e o mapeamento de IDs, datas, moedas e estados. Se necessário, envie as datas da consulta em ISO 8601 ou Unix.", "Escolha o período, confira o fuso da casa e execute a prévia. Ela mostra até 20 linhas por rota; uma amostra não comprova que o histórico inteiro foi retornado.", "Se a API usa páginas numéricas, offset ou cursor, configure o parâmetro, o caminho do próximo cursor e o tamanho da página. Confirme a sincronização e, se quiser, continue após o fim da janela.", "A importação histórica não dispara automações. Autorize isso separadamente apenas para eventos novos, se a casa realmente desejar."],
+      tips: ["A API precisa responder JSON por HTTPS público, sem redirecionar. Cada página pode ter até 500 registros e uma consulta pode ler até dez páginas antes de continuar depois.", "APIs com paginação por link de próxima página ou formatos fora do perfil precisam de adaptação; nesse caso, use o webhook assinado.", "A credencial e os eventos ficam nesta instalação. Exporte o perfil sem a credencial; confira a cobertura da origem antes de operar. Sem parâmetros de data inicial e final, o CRM filtra só o que a API devolver."]
+    },
+    en: {
+      why: "When a brand offers a compatible read API, its owner can test the connection on their own CAIYUAN installation without sending data or credentials to the vendor.",
+      how: "Integrations > Connect my API. Real data requires a self-hosted installation with an active license; the hosted trial does not query the brand API.",
+      steps: ["Enter a public HTTPS base URL and a read-only credential. Import a CAIYUAN or OpenAPI JSON profile, or configure GET routes.", "Confirm the response format, the event type for each route, and the mapping for IDs, dates, currencies and states. If needed, send query dates in ISO 8601 or Unix format.", "Choose a period, check the brand time zone and run the preview. It shows up to 20 rows per route; a sample does not prove the full history was returned.", "If the API uses page numbers, offset or a cursor, configure the parameter, next-cursor path and page size. Confirm synchronization and optionally continue after the selected window.", "Historical import does not trigger automations. Authorize that separately for new events only, if the brand chooses to."],
+      tips: ["The API must return JSON over public HTTPS without redirects. Each page can contain up to 500 records; one run makes up to ten GET requests before continuing later.", "Next-link pagination and unsupported response formats need adaptation; use the signed webhook if needed.", "Credentials and events stay on this installation. Export the profile without credentials and verify source coverage before operating. Without start and end parameters, CAIYUAN can only filter the rows the API returned."]
+    },
+    "zh-CN": {
+      why: "如果站点提供兼容的只读 API，站点所有者可以在自己的 CAIYUAN 安装中测试连接，无需向供应方发送数据或凭据。",
+      how: "集成 > 连接我的 API。真实数据需要自托管安装并启用有效许可证；供应方托管的试用版不会查询站点 API。",
+      steps: ["填写公开的 HTTPS 基础地址和只读凭据。导入 CAIYUAN 或 OpenAPI JSON 配置，也可以手动设置 GET 接口。", "核实响应格式、每个接口对应的事件类型，以及编号、日期、币种和状态的映射。必要时可将查询日期设为 ISO 8601 或 Unix 格式。", "选择数据期间，核实站点时区并运行预览。每个接口最多显示 20 行；样例不代表全部历史数据均已返回。", "如果 API 使用页码、offset 或 cursor，请配置参数、下一个 cursor 路径和每页条数。确认同步，并可选择在所选期间之后继续同步。", "历史导入不会触发自动流程。如站点需要，可单独授权新事件触发自动流程。"],
+      tips: ["API 必须通过公开 HTTPS 返回 JSON，且不能重定向。每页最多 500 条；每轮最多发起十次 GET 查询，之后会继续。", "通过 next-link 分页或使用不支持的响应格式时，需要调整配置；必要时使用签名 Webhook。", "凭据和事件保存在本机安装中。导出配置不含凭据；正式使用前请核实来源数据覆盖范围。若未设置开始和结束参数，CAIYUAN 只能筛选 API 已返回的记录。"]
+    },
+    es: {
+      why: "Si la casa ofrece una API de lectura compatible, su dueño puede probar la conexión en su propia instalación de CAIYUAN sin enviar datos ni credenciales al proveedor.",
+      how: "Integraciones > Conectar mi API. Los datos reales requieren una instalación propia con licencia activa; la prueba alojada no consulta la API de la casa.",
+      steps: ["Indique una URL base HTTPS pública y una credencial de solo lectura. Importe un perfil CAIYUAN u OpenAPI JSON, o configure las rutas GET.", "Confirme el formato de respuesta, el tipo de evento de cada ruta y el mapeo de IDs, fechas, monedas y estados. Si hace falta, envíe las fechas de consulta en formato ISO 8601 o Unix.", "Elija el período, confirme la zona horaria de la casa y ejecute la vista previa. Muestra hasta 20 filas por ruta; una muestra no demuestra que se haya devuelto todo el historial.", "Si la API usa páginas numéricas, offset o cursor, configure el parámetro, la ruta del siguiente cursor y el tamaño. Confirme la sincronización y, si quiere, continúe después del intervalo elegido.", "La importación histórica no dispara automatizaciones. Autorice esa opción por separado y solo para eventos nuevos, si la casa lo desea."],
+      tips: ["La API debe responder JSON mediante HTTPS público y sin redirecciones. Cada página admite hasta 500 registros; una ejecución realiza hasta diez consultas GET antes de continuar más tarde.", "La paginación mediante un enlace a la página siguiente y los formatos no compatibles requieren adaptación; si hace falta, use el webhook firmado.", "Las credenciales y los eventos permanecen en esta instalación. Exporte el perfil sin credenciales y compruebe la cobertura del origen antes de operar. Sin parámetros de inicio y fin, CAIYUAN solo puede filtrar las filas que haya devuelto la API."]
+    },
+  },
   "event-integration": {
     "pt-BR": {
       why: "Os eventos são o combustível do CRM: sem cadastro e depósito chegando, nada se move. Este guia é para o programador da plataforma.",
-      how: "POST assinado para https://<seu-crm>/api/v1/events com X-Brand-Key, X-Timestamp e X-Signature. Contrato completo e exemplos em Go, Java, Node, PHP e Python.",
+      how: "Use POST assinado para https://<seu-crm>/api/v1/events ou, se a casa oferece uma API de leitura HTTPS/JSON, consulte o tutorial Conectar a plataforma. Contrato completo do webhook e exemplos em Go, Java, Node, PHP e Python.",
       steps: ["Gere a chave em Integrações > Nova chave e guarde o segredo no cofre do servidor da plataforma.", "Assine com HMAC-SHA256: sha256= + hex(HMAC(segredo, timestamp + \".\" + corpo exato)).", "Mande cadastro e depósito com event_id único, type, occurred_at com fuso e player_id.", "Envie valores como texto decimal (\"200.00\") e o consentimento de mensagens no cadastro.", "Teste pelo botão de evento de teste e acompanhe o registro de eventos ao vivo.", "Depois ligue os recomendados: depósito iniciado, saques, resumo de apostas, bônus e autoexclusão."],
       tips: ["Reenvie só em 5xx, 429 (respeite Retry-After) ou falha de rede; 400/401/403 se corrigem, não se reenviam.", "Relógio fora por mais de 5 minutos recusa a requisição: use NTP.", "Para volume alto, use lotes de até 500 eventos."],
     },
     en: {
       why: "Events are the CRM's fuel: without sign-ups and deposits arriving, nothing moves. This guide is for the platform developer.",
-      how: "Signed POST to https://<your-crm>/api/v1/events with X-Brand-Key, X-Timestamp and X-Signature. Full contract and examples in Go, Java, Node, PHP and Python.",
+      how: "Use a signed POST to https://<your-crm>/api/v1/events or, if the brand offers an HTTPS/JSON read API, see Connect the platform. Full webhook contract and examples in Go, Java, Node, PHP and Python.",
       steps: ["Generate the key under Integrations > New key and keep the secret in the platform server's vault.", "Sign with HMAC-SHA256: sha256= + hex(HMAC(secret, timestamp + \".\" + exact body)).", "Send sign-up and deposit with a unique event_id, type, occurred_at with time zone and player_id.", "Send amounts as decimal strings (\"200.00\") and messaging consent on sign-up.", "Test with the test-event button and watch the live event log.", "Then add the recommended ones: deposit started, withdrawals, bet summary, bonuses and self-exclusion."],
       tips: ["Retry only on 5xx, 429 (respect Retry-After) or network failure; 400/401/403 must be fixed, not retried.", "A clock off by more than 5 minutes gets the request refused: use NTP.", "For high volume, send batches of up to 500 events."],
     },
     "zh-CN": {
       why: "事件是 CRM 的燃料:注册和充值事件没进来,一切都不会动。本指南给平台开发人员。",
-      how: "向 https://<你的CRM>/api/v1/events 发送带签名的 POST,请求头 X-Brand-Key、X-Timestamp、X-Signature。完整协议附 Go、Java、Node、PHP、Python 示例。",
+      how: "可向 https://<你的CRM>/api/v1/events 发送带签名的 POST；如果站点提供 HTTPS/JSON 只读 API，请参阅「连接平台」教程。Webhook 完整协议附 Go、Java、Node、PHP、Python 示例。",
       steps: ["在 集成 > 新建密钥 生成凭证,把密钥保存在平台服务器的密钥库里。", "用 HMAC-SHA256 签名:sha256= + hex(HMAC(密钥, 时间戳 + \".\" + 原样请求体))。", "发送注册和充值事件,带唯一的 event_id、type、带时区的 occurred_at 和 player_id。", "金额用十进制字符串(\"200.00\"),注册时带上消息授权 consent。", "用测试事件按钮测试,并在事件日志里实时查看。", "之后接入推荐事件:充值发起、提现、投注汇总、彩金和自我排除。"],
       tips: ["只在 5xx、429(遵守 Retry-After)或网络故障时重发;400/401/403 要修正,不要重发。", "时间偏差超过 5 分钟会被拒绝:请用 NTP 同步。", "流量大时批量发送,每批最多 500 个事件。"],
     },
     es: {
       why: "Los eventos son el combustible del CRM: sin registro y depósito llegando, nada se mueve. Esta guía es para el programador de la plataforma.",
-      how: "POST firmado a https://<su-crm>/api/v1/events con X-Brand-Key, X-Timestamp y X-Signature. Contrato completo y ejemplos en Go, Java, Node, PHP y Python.",
+      how: "Use un POST firmado a https://<su-crm>/api/v1/events o, si la casa ofrece una API de lectura HTTPS/JSON, consulte Conectar la plataforma. Contrato completo del webhook y ejemplos en Go, Java, Node, PHP y Python.",
       steps: ["Genere la clave en Integraciones > Nueva clave y guarde el secreto en el gestor del servidor de la plataforma.", "Firme con HMAC-SHA256: sha256= + hex(HMAC(secreto, timestamp + \".\" + cuerpo exacto)).", "Envíe registro y depósito con event_id único, type, occurred_at con huso horario y player_id.", "Envíe los montos como texto decimal (\"200.00\") y el consentimiento de mensajes en el registro.", "Pruebe con el botón de evento de prueba y siga el registro de eventos en vivo.", "Después conecte los recomendados: depósito iniciado, retiros, resumen de apuestas, bonos y autoexclusión."],
       tips: ["Reenvíe solo con 5xx, 429 (respete Retry-After) o falla de red; 400/401/403 se corrigen, no se reenvían.", "Un reloj desfasado más de 5 minutos hace rechazar la solicitud: use NTP.", "Para volumen alto, envíe lotes de hasta 500 eventos."],
     },

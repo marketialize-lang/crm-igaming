@@ -11,6 +11,64 @@
       }
     },
     {
+      "kind": "steps",
+      "bullets": {
+        "pt-BR": [
+          "Se a plataforma oferece uma API de leitura HTTPS com JSON, abra Integrações > Conectar minha API nesta instalação.",
+          "Importe um perfil CAIYUAN ou OpenAPI JSON; revise as rotas GET, os tipos de evento e o mapeamento de campos.",
+          "Escolha o período e confira o fuso da casa. A prévia consulta uma amostra e mostra inválidos sem exibir dados pessoais.",
+          "Confirme a janela. Opcionalmente, continue a sincronização após o fim do período; automações ficam desligadas por padrão.",
+          "A credencial e os dados ficam nesta instalação. APIs com paginação por cursor ou respostas incompatíveis precisam de um perfil adaptado ou do webhook assinado."
+        ],
+        "en": [
+          "If the platform offers a public HTTPS JSON read API, open Integrations > Connect my API on this installation.",
+          "Import a CAIYUAN or OpenAPI JSON profile; review GET routes, event types and field mappings.",
+          "Choose the period and check the brand time zone. The preview checks a sample and flags invalid rows without showing personal data.",
+          "Confirm the date window. Optionally keep syncing after its end; automations are off by default.",
+          "Credentials and data stay on this installation. APIs with cursor pagination or incompatible responses need an adapted profile or the signed webhook."
+        ],
+        "zh-CN": [
+          "如果平台提供 HTTPS JSON 只读 API，请在本机安装中打开「集成 > 连接我的 API」。",
+          "导入 CAIYUAN 或 OpenAPI JSON 配置，并核实 GET 接口、事件类型和字段映射。",
+          "选择数据期间并核实站点时区。预览会检查样例并指出无效记录，不显示个人数据。",
+          "确认日期范围。可选择在范围结束后继续同步；自动流程默认关闭。",
+          "凭据和数据保存在本机安装中。使用游标分页或不兼容响应的 API，需要调整配置或使用签名 Webhook。"
+        ],
+        "es": [
+          "Si la plataforma ofrece una API de lectura HTTPS con JSON, abra Integraciones > Conectar mi API en esta instalación.",
+          "Importe un perfil CAIYUAN u OpenAPI JSON; revise las rutas GET, los tipos de evento y el mapeo de campos.",
+          "Elija el período y confirme la zona horaria de la casa. La vista previa comprueba una muestra y señala filas inválidas sin mostrar datos personales.",
+          "Confirme el intervalo. Si quiere, continúe la sincronización después del final; las automatizaciones vienen desactivadas.",
+          "Las credenciales y los datos permanecen en esta instalación. Las API con paginación por cursor o respuestas incompatibles requieren adaptar el perfil o usar el webhook firmado."
+        ]
+      },
+      "narration": {
+        "pt-BR": "Há também uma opção sem programar, para APIs compatíveis. O próprio servidor desta instalação consulta a API de leitura da casa. A prévia confere apenas uma amostra: revise paginação, datas, moeda e estados antes de considerar a integração completa. Dados e credencial não são enviados ao fornecedor do CAIYUAN.",
+        "en": "There is also a no-code option for compatible APIs. This installation’s server reads the brand’s API. The preview checks a sample only: review pagination, dates, currency and states before considering the integration complete. Data and credentials are not sent to the CAIYUAN vendor.",
+        "zh-CN": "兼容的 API 还可以通过免编程方式接入，由本机安装的服务器读取站点 API。预览只检查样例；确认分页、日期、币种和状态后，再判断集成是否完整。数据和凭据不会发送给 CAIYUAN 供应方。",
+        "es": "También hay una opción sin programar para API compatibles. El servidor de esta instalación consulta la API de lectura de la casa. La vista previa solo comprueba una muestra: revise paginación, fechas, moneda y estados antes de considerar completa la integración. Los datos y credenciales no se envían al proveedor de CAIYUAN."
+      }
+    },
+    {
+      "kind": "screen",
+      "route": "/integrations",
+      "actions": [
+        {
+          "wait": 900
+        },
+        {
+          "scroll": "[data-tour=api-connector]"
+        }
+      ],
+      "highlight": "[data-tour=api-connector]",
+      "narration": {
+        "pt-BR": "Nesta tela, importe um perfil ou configure a URL base, as rotas de leitura e a autenticação. Teste antes de gravar a conexão. Se uma rota devolver mais dados do que a amostra, configure a paginação numérica disponível na API.",
+        "en": "On this screen, import a profile or set the base URL, read routes and authentication. Test before saving the connection. If a route returns more data than the sample, configure the numeric pagination supported by the API.",
+        "zh-CN": "在此页面导入配置，或填写基础地址、只读接口和身份验证。保存连接前先测试。如果接口数据超过样例，请配置 API 支持的数字分页。",
+        "es": "En esta pantalla, importe un perfil o configure la URL base, las rutas de lectura y la autenticación. Pruebe antes de guardar la conexión. Si una ruta devuelve más datos que la muestra, configure la paginación numérica que admita la API。"
+      }
+    },
+    {
       "kind": "code",
       "caption": {
         "pt-BR": "Criar uma casa e chave",

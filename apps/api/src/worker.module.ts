@@ -1,3 +1,5 @@
+import { ApiConnectionsService } from "./integrations/api-connections.service.js";
+import { IngestService } from "./ingest/ingest.service.js";
 import { Module } from "@nestjs/common";
 import { DbService } from "./db/db.service.js";
 import { CryptoService } from "./common/crypto.service.js";
@@ -47,7 +49,7 @@ import { FinanceReconService } from "./finance/finance-recon.service.js";
 
 /** Modulo do processo worker: so filas e agendador (sem HTTP nem WebSocket). */
 @Module({
-  providers: [DbService, CryptoService, AuditService, MailService, BrandsService, StatsService, ProcessorService, QueueService, RealtimeService, PlayersService, SecurityService, LinksService, OutboundService, LicenseService, WaBusService, WaEventsService, WaService, BmService, BmCampaignsService, CostService, WalletService, FreeWindowsService, JourneysService, TeamsService, CampaignsService, CommissionService, CapiBusService, PixelService, MoneyService, ProfitService, ProfitReportsService, LiquidityService, UpliftService, OutboundActionsService, CostsService, DailyQueueService, TeamCommissionService, ReportsService, ChannelsService, SmsService, FinanceService, FinanceAutoService, FinanceReconService, MoneyQueueService, PocketService],
+  providers: [ApiConnectionsService, IngestService, DbService, CryptoService, AuditService, MailService, BrandsService, StatsService, ProcessorService, QueueService, RealtimeService, PlayersService, SecurityService, LinksService, OutboundService, LicenseService, WaBusService, WaEventsService, WaService, BmService, BmCampaignsService, CostService, WalletService, FreeWindowsService, JourneysService, TeamsService, CampaignsService, CommissionService, CapiBusService, PixelService, MoneyService, ProfitService, ProfitReportsService, LiquidityService, UpliftService, OutboundActionsService, CostsService, DailyQueueService, TeamCommissionService, ReportsService, ChannelsService, SmsService, FinanceService, FinanceAutoService, FinanceReconService, MoneyQueueService, PocketService],
 
 })
 export class WorkerModule {}

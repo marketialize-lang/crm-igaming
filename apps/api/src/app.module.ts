@@ -1,3 +1,5 @@
+import { ApiConnectionsController } from "./integrations/api-connections.controller.js";
+import { ApiConnectionsService } from "./integrations/api-connections.service.js";
 import { Module } from "@nestjs/common";
 import { APP_FILTER, APP_GUARD } from "@nestjs/core";
 import { ThrottlerGuard, ThrottlerModule } from "@nestjs/throttler";
@@ -143,6 +145,7 @@ import { HouseSetupService } from "./house-setup/house-setup.service.js";
     BrandsController,
     CostController,
     IntegrationsController,
+    ApiConnectionsController,
     SpreadsheetsController,
     PixelConnectController,
     PublicPixelController,
@@ -193,6 +196,7 @@ import { HouseSetupService } from "./house-setup/house-setup.service.js";
     AuthService,
     BrandsService,
     IntegrationsService,
+    ApiConnectionsService,
     SpreadsheetsService,
     ExternalEventKeysService,
     PixelConnectService,

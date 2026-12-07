@@ -279,7 +279,7 @@ export class IngestService {
   }
 
   /** Mesmo processamento v1 das origens internas, com resultado por evento para relatórios de importação. */
-  async ingestInternalDetailed(tenantId: string, brandId: string, events: Record<string, unknown>[]): Promise<Array<{ eventId: string | null; status: "accepted" | "duplicate" | "rejected"; reason?: string }>> {
+  async ingestInternalDetailed(tenantId: string, brandId: string, events: Record<string, unknown>[], options: { liveAfter?: Date } = {}): Promise<Array<{ eventId: string | null; status: "accepted" | "duplicate" | "rejected"; reason?: string }>> {
     const accepted: { id: string; occurredAt: number; player: string }[] = [];
     const outcomes: Array<{ eventId: string | null; status: "accepted" | "duplicate" | "rejected"; reason?: string }> = [];
     await this.db.withTenant(tenantId, async (tx) => {
@@ -291,7 +291,7 @@ export class IngestService {
         const ins = await one(tx, sql`
           insert into events_raw (tenant_id, brand_id, event_id, type, player_ext_id, occurred_at, payload, status, historical, fresh)
           values (${tenantId}, ${brandId}, ${v.event.event_id}, ${v.event.type}, ${v.event.player_id}, ${v.event.occurred_at},
-                  ${JSON.stringify(payload)}::jsonb, 'pending', ${v.historical}, false)
+                  ${JSON.stringify(payload)}::jsonb, 'pending', ${v.historical}, ${!!options.liveAfter && v.fresh && new Date(v.event.occurred_at) >= options.liveAfter})
           on conflict (brand_id, event_id) where status <> 'rejected' do nothing
           returning id`);
         if (ins) {

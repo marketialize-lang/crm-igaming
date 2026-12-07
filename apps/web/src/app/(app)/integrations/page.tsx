@@ -12,6 +12,7 @@ import { codeSamples, SAMPLE_EVENT } from "@/components/code-samples";
 import { dateTime } from "@/lib/format";
 import { cn } from "@/lib/cn";
 import { ScreenGuide, SpreadsheetConnector } from "@/components/spreadsheet-connector";
+import { ApiConnector } from "@/components/api-connector";
 import { PixelConnector } from "@/components/pixel-connector";
 
 const TRANSFORMS = ["", "cents_to_decimal", "unix_to_iso", "lowercase", "status_map"] as const;
@@ -27,6 +28,7 @@ export default function IntegrationsPage() {
     <div className="space-y-5">
       <PageTitle title={t("titleA")} accent={t("titleB")} subtitle={t("subtitle", { brand: brand?.name ?? "" })} />
       <BrandTabs />
+      <ApiConnector key={brandId} brandId={brandId} />
       <div className="grid gap-5 xl:grid-cols-2">
         <ApiKeys brandId={brandId} />
         <WebhookInfo />
