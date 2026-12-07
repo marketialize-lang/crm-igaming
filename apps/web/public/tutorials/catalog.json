@@ -1844,10 +1844,10 @@
         "es": "Conectar la plataforma y recibir el primer evento"
       },
       "summary": {
-        "pt-BR": "Crie uma chave por casa, configure o contrato de eventos e confira a chegada com teste.",
-        "en": "Create a key per brand, configure the event contract and verify delivery with a test.",
-        "zh-CN": "为每个站点创建独立密钥，配置事件契约并测试接收。",
-        "es": "Cree una clave por marca, configure el contrato de eventos y confirme la recepción."
+        "pt-BR": "Conecte por webhook assinado ou API de leitura compatível. Teste amostras, mapeamento e período nesta instalação.",
+        "en": "Connect with a signed webhook or compatible read API. Test samples, mappings and periods on this installation.",
+        "zh-CN": "使用签名 Webhook 或兼容的只读 API 接入，并在本机安装中测试样例、映射和数据期间。",
+        "es": "Conecte con webhook firmado o API de lectura compatible. Pruebe muestras, mapeos y períodos en esta instalación."
       },
       "video": {
         "pt-BR": "/tutorials/connect-platform/pt-BR.mp4",

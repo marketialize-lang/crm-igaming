@@ -448,10 +448,17 @@ O `pg_dump` com `crm_owner` falha em `action_endpoints` antes de aplicar a atual
 
 Ao terminar cada uma, atualize a seção "Estado" no fim deste arquivo com: tarefa · branch · link do PR · resumo de uma linha. Claude revisa e faz o merge.
 
+## T61 — Conexão guiada por API de leitura
+
+Dar ao dono uma forma de consultar dados reais da API da própria casa na instalação CAIYUAN dele: importar perfil CAIYUAN/OpenAPI JSON ou configurar rotas GET, autenticação de leitura, mapeamento de eventos e período com fuso; testar amostras; acompanhar paginação, duplicidades e rejeições; e opcionalmente continuar a sincronização depois do intervalo. Segredos e dados permanecem na instalação. A trial hospedada pelo fornecedor não consulta APIs de clientes. Manter o webhook assinado como alternativa para APIs incompatíveis.
+
+Atualizar somente os roteiros/guias de conexão afetados nos quatro idiomas após validar o fluxo. Testar segurança SSRF, isolamento por tenant, contrato de eventos, licença e deduplicação; não usar banco de produção nem dados de cliente. PR próprio para `main`, CI verde e estado registrado abaixo.
+
 ## Estado
 
 | Tarefa | Branch | PR | Resumo |
 |---|---|---|---|
+| T61 | codex/t61-conexao-api-guiada | [#62](https://github.com/marketialize-lang/crm-igaming/pull/62) | API de leitura guiada, amostras e monitoramento; tutoriais atualizados em quatro idiomas |
 | T1 | wip/fase-1 → main | b96de4a (feito por Claude) | CI verde: typecheck, testes com Postgres, i18n e build |
 | T2 | wip/fase-1 → main | b96de4a (feito por Claude) | Contrato em espanhol + sync-docs com es |
 | T3 | codex/t3-revisao → main | [#1](https://github.com/marketialize-lang/crm-igaming/pull/1) | Revisão independente do cache, da fila, da VSL e da renderização dos tutoriais |
