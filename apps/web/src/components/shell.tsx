@@ -81,12 +81,12 @@ function SidebarNavigation({ nav, pathname, expanded, onExpand, onNavigate, id }
   id: string;
 }) {
   const t = useTranslations();
-  const [openGroups, setOpenGroups] = useState<string[]>([]);
+  const [openGroup, setOpenGroup] = useState<string | null>(null);
   const activeItem = nav.filter((item) => isActive(pathname, item.href)).sort((a, b) => b.href.length - a.href.length)[0];
   const activeGroup = NAV_GROUPS.find((group) => group.items.some((key) => key === activeItem?.key))?.key;
 
   useEffect(() => {
-    if (activeGroup) setOpenGroups((current) => current.includes(activeGroup) ? current : [...current, activeGroup]);
+    if (activeGroup) setOpenGroup(activeGroup);
   }, [activeGroup]);
 
   return (
@@ -99,17 +99,17 @@ function SidebarNavigation({ nav, pathname, expanded, onExpand, onNavigate, id }
       {NAV_GROUPS.map((group) => {
         const items = group.items.flatMap((key) => nav.filter((item) => item.key === key));
         if (!items.length) return null;
-        const open = openGroups.includes(group.key);
+        const open = openGroup === group.key;
         const active = items.some((item) => item.key === activeItem?.key);
         const Icon = group.icon;
         const panelId = `${id}-${group.key}`;
         return (
           <div key={group.key} className={cn("min-w-0", expanded ? "w-full" : "w-10")}>
             <button type="button" aria-expanded={expanded && open} aria-controls={panelId} aria-label={expanded ? undefined : t(`nav.${group.key}`)} title={expanded ? undefined : t(`nav.${group.key}`)}
-              onClick={() => { if (!expanded) onExpand(); setOpenGroups((current) => current.includes(group.key) && expanded ? current.filter((key) => key !== group.key) : [...current.filter((key) => key !== group.key), group.key]); }}
+              onClick={() => { if (!expanded) onExpand(); setOpenGroup((current) => current === group.key && expanded ? null : group.key); }}
               className={cn("flex min-h-10 items-center rounded-2xl border border-transparent text-left transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent", expanded ? "w-full gap-3 px-3 py-2" : "w-10 justify-center", active ? "border-accent/30 bg-panel2 text-accent" : "text-muted hover:bg-panel2 hover:text-white")}>
               <Icon size={19} className="shrink-0" />
-              {expanded && <><span className="min-w-0 flex-1 truncate text-sm font-medium">{t(`nav.${group.key}`)}</span><span className="rounded-full bg-accent px-1.5 text-xs font-bold text-black">{items.length}</span><ChevronDown size={15} className={cn("shrink-0 transition-transform", open && "rotate-180")} /></>}
+              {expanded && <><span className="min-w-0 flex-1 truncate text-sm font-medium">{t(`nav.${group.key}`)}</span><ChevronDown size={15} className={cn("shrink-0 transition-transform", open && "rotate-180")} /></>}
             </button>
             <div id={panelId} hidden={!expanded || !open} className="ml-4 border-l border-accent/70 pl-2">
               {items.map(({ href, icon: ItemIcon, key }) => {
