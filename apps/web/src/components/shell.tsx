@@ -2,8 +2,8 @@
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
-import { createContext, useCallback, useContext, useEffect, useState, type ReactNode } from "react";
-import { Columns3, LayoutDashboard, LogOut, Plug, Search, Settings2, Users, ChevronDown, Check, Building2, MessageCircle, MessagesSquare, Gift, Workflow, Megaphone, UsersRound, FlaskConical, Star, Receipt, ListChecks, Banknote, FileBarChart, Coins, Radio, GraduationCap, Scale, ShieldCheck, Ban, Droplets, Gamepad2, BadgeDollarSign, UserCog, Landmark, LifeBuoy, RefreshCw, PanelLeftClose, PanelLeftOpen } from "lucide-react";
+import { createContext, useCallback, useContext, useEffect, useRef, useState, type ReactNode } from "react";
+import { Columns3, LayoutDashboard, LogOut, Plug, Search, Settings2, Users, ChevronDown, Check, Building2, MessageCircle, MessagesSquare, Gift, Workflow, Megaphone, UsersRound, FlaskConical, Star, Receipt, ListChecks, Banknote, FileBarChart, Coins, Radio, GraduationCap, Scale, ShieldCheck, Ban, Droplets, Gamepad2, BadgeDollarSign, UserCog, Landmark, LifeBuoy, RefreshCw, PanelLeftClose, PanelLeftOpen, Layers3, ChartNoAxesCombined, Menu, X } from "lucide-react";
 import { TrialBanner } from "./trial-banner";
 import { OnboardingBanner, OnboardingHost } from "./onboarding-wizard";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
@@ -56,6 +56,77 @@ const NAV = [
   { href: "/users", icon: Users, key: "users" },
 ] as const;
 
+type NavItem = (typeof NAV)[number] | { href: "/trials"; icon: typeof FlaskConical; key: "trials" };
+type NavKey = NavItem["key"];
+
+const NAV_GROUPS = [
+  { key: "operation", icon: Layers3, items: ["queue", "board", "inbox", "vipServiceQueue", "moneyQueue", "paymentExceptions"] },
+  { key: "marketing", icon: Megaphone, items: ["journeys", "campaigns", "channels", "bonuses", "influencers", "freeMissions", "gamification", "whatsapp"] },
+  { key: "financial", icon: Landmark, items: ["commissions", "money", "finance", "wastedBonus", "payoutRadar"] },
+  { key: "analytics", icon: ChartNoAxesCombined, items: ["profit", "profitGames", "profitProof", "reports"] },
+  { key: "management", icon: UsersRound, items: ["teams", "hr", "teamCommission"] },
+  { key: "system", icon: Settings2, items: ["integrations", "tutorials", "support", "updates", "settings", "users", "trials"] },
+] as const satisfies ReadonlyArray<{ key: string; icon: typeof Layers3; items: readonly NavKey[] }>;
+
+function isActive(pathname: string, href: string) {
+  return pathname === href || (href !== "/" && pathname.startsWith(`${href}/`));
+}
+
+function SidebarNavigation({ nav, pathname, expanded, onExpand, onNavigate, id }: {
+  nav: NavItem[];
+  pathname: string;
+  expanded: boolean;
+  onExpand: () => void;
+  onNavigate?: () => void;
+  id: string;
+}) {
+  const t = useTranslations();
+  const [openGroups, setOpenGroups] = useState<string[]>([]);
+  const activeItem = nav.filter((item) => isActive(pathname, item.href)).sort((a, b) => b.href.length - a.href.length)[0];
+  const activeGroup = NAV_GROUPS.find((group) => group.items.some((key) => key === activeItem?.key))?.key;
+
+  useEffect(() => {
+    if (activeGroup) setOpenGroups((current) => current.includes(activeGroup) ? current : [...current, activeGroup]);
+  }, [activeGroup]);
+
+  return (
+    <nav id={id} aria-label={t("nav.navigation")} className={cn("flex min-h-0 flex-1 flex-col gap-1 overflow-y-auto overscroll-contain", expanded ? "px-2" : "items-center px-2")}>
+      <Link href="/" onClick={onNavigate} title={expanded ? undefined : t("nav.dashboard")} aria-label={expanded ? undefined : t("nav.dashboard")} aria-current={pathname === "/" ? "page" : undefined}
+        className={cn("flex min-h-10 shrink-0 items-center rounded-2xl transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent", expanded ? "w-full gap-3 px-3 py-2" : "h-10 w-10 justify-center", pathname === "/" ? "bg-white text-black" : "text-muted hover:bg-panel2 hover:text-white")}>
+        <LayoutDashboard size={19} className="shrink-0" />
+        {expanded && <span className="text-sm">{t("nav.dashboard")}</span>}
+      </Link>
+      {NAV_GROUPS.map((group) => {
+        const items = group.items.flatMap((key) => nav.filter((item) => item.key === key));
+        if (!items.length) return null;
+        const open = openGroups.includes(group.key);
+        const active = items.some((item) => item.key === activeItem?.key);
+        const Icon = group.icon;
+        const panelId = `${id}-${group.key}`;
+        return (
+          <div key={group.key} className={cn("min-w-0", expanded ? "w-full" : "w-10")}>
+            <button type="button" aria-expanded={expanded && open} aria-controls={panelId} aria-label={expanded ? undefined : t(`nav.${group.key}`)} title={expanded ? undefined : t(`nav.${group.key}`)}
+              onClick={() => { if (!expanded) onExpand(); setOpenGroups((current) => current.includes(group.key) && expanded ? current.filter((key) => key !== group.key) : [...current.filter((key) => key !== group.key), group.key]); }}
+              className={cn("flex min-h-10 items-center rounded-2xl border border-transparent text-left transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent", expanded ? "w-full gap-3 px-3 py-2" : "w-10 justify-center", active ? "border-accent/30 bg-panel2 text-accent" : "text-muted hover:bg-panel2 hover:text-white")}>
+              <Icon size={19} className="shrink-0" />
+              {expanded && <><span className="min-w-0 flex-1 truncate text-sm font-medium">{t(`nav.${group.key}`)}</span><span className="rounded-full bg-accent px-1.5 text-xs font-bold text-black">{items.length}</span><ChevronDown size={15} className={cn("shrink-0 transition-transform", open && "rotate-180")} /></>}
+            </button>
+            <div id={panelId} hidden={!expanded || !open} className="ml-4 border-l border-accent/70 pl-2">
+              {items.map(({ href, icon: ItemIcon, key }) => {
+                const itemActive = key === activeItem?.key;
+                return <Link key={href} href={href} onClick={onNavigate} aria-current={itemActive ? "page" : undefined}
+                  className={cn("flex min-h-9 items-center gap-2 rounded-lg px-2 py-1.5 text-sm leading-tight focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent", itemActive ? "bg-panel2 font-semibold text-accent" : "text-muted hover:bg-panel2 hover:text-white")}>
+                  <ItemIcon size={16} className="shrink-0" /><span>{t(`nav.${key}`)}</span>
+                </Link>;
+              })}
+            </div>
+          </div>
+        );
+      })}
+    </nav>
+  );
+}
+
 export function Shell({ children }: { children: ReactNode }) {
   const t = useTranslations();
   const pathname = usePathname();
@@ -69,12 +140,15 @@ export function Shell({ children }: { children: ReactNode }) {
   const nav = allNav.filter((i) => i.key !== "finance" || (user.permissions as string[]).includes("finance.read")).filter((i) => (i.key !== "profit" && i.key !== "profitProof" && i.key !== "profitGames" && i.key !== "wastedBonus" && i.key !== "moneyQueue" && i.key !== "freeMissions" && i.key !== "gamification") || (user.permissions as string[]).includes("profit.read"));
   const [playerId, setPlayerId] = useState<string | null>(null);
   const [paletteOpen, setPaletteOpen] = useState(false);
-  const [sidebarExpanded, setSidebarExpanded] = useState(false);
+  const [sidebarExpanded, setSidebarExpanded] = useState(true);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const mobileMenuButtonRef = useRef<HTMLButtonElement>(null);
+  const mobileCloseButtonRef = useRef<HTMLButtonElement>(null);
   const openPlayer = useCallback((id: string) => setPlayerId(id), []);
 
   useEffect(() => {
     try {
-      setSidebarExpanded(localStorage.getItem(SIDEBAR_STORAGE_KEY) === "true");
+      setSidebarExpanded(localStorage.getItem(SIDEBAR_STORAGE_KEY) !== "false");
     } catch {
       // O menu continua utilizavel quando o armazenamento do navegador esta bloqueado.
     }
@@ -90,6 +164,15 @@ export function Shell({ children }: { children: ReactNode }) {
     }
   }
 
+  function expandSidebar() {
+    setSidebarExpanded(true);
+    try {
+      localStorage.setItem(SIDEBAR_STORAGE_KEY, "true");
+    } catch {
+      // O menu permanece aberto nesta sessao.
+    }
+  }
+
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
@@ -100,6 +183,19 @@ export function Shell({ children }: { children: ReactNode }) {
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   }, []);
+
+  useEffect(() => {
+    if (!mobileMenuOpen) return;
+    mobileCloseButtonRef.current?.focus();
+    const onEscape = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setMobileMenuOpen(false);
+    };
+    window.addEventListener("keydown", onEscape);
+    return () => {
+      window.removeEventListener("keydown", onEscape);
+      mobileMenuButtonRef.current?.focus();
+    };
+  }, [mobileMenuOpen]);
 
   // Teste expirado: leva uma vez por sessao para a tela de opcoes (o painel continua acessivel em somente leitura).
   useEffect(() => {
@@ -142,24 +238,7 @@ export function Shell({ children }: { children: ReactNode }) {
               {sidebarExpanded ? <PanelLeftClose size={17} /> : <PanelLeftOpen size={17} />}
             </button>
           </div>
-          <nav id="desktop-sidebar-nav" aria-label={t("nav.navigation")} className={cn("flex min-h-0 flex-1 flex-col gap-1 overflow-y-auto overscroll-contain", sidebarExpanded ? "px-2" : "items-center px-2")}>
-            {nav.map(({ href, icon: Icon, key }) => {
-              const active = href === "/" ? pathname === "/" : pathname.startsWith(href);
-              return (
-                <Link
-                  key={href}
-                  href={href}
-                  title={sidebarExpanded ? undefined : t(`nav.${key}`)}
-                  aria-label={sidebarExpanded ? undefined : t(`nav.${key}`)}
-                  aria-current={active ? "page" : undefined}
-                  className={cn("flex min-h-10 shrink-0 items-center rounded-2xl transition", sidebarExpanded ? "w-full gap-3 px-3 py-2 text-left" : "h-10 w-10 justify-center", active ? "bg-white text-black" : "text-muted hover:bg-panel2 hover:text-white")}
-                >
-                  <Icon size={19} className="shrink-0" />
-                  {sidebarExpanded && <span className="min-w-0 text-sm leading-tight break-words">{t(`nav.${key}`)}</span>}
-                </Link>
-              );
-            })}
-          </nav>
+          <SidebarNavigation nav={nav} pathname={pathname} expanded={sidebarExpanded} onExpand={expandSidebar} id="desktop-sidebar-nav" />
           <div className={cn("flex shrink-0 flex-col gap-1 border-t border-line/60 pt-2", sidebarExpanded ? "px-2" : "items-center px-2")}>
             <SupportButton label={sidebarExpanded} className={cn("min-h-11 rounded-2xl hover:bg-panel2", sidebarExpanded ? "w-full !justify-start px-3 text-left" : "w-11")} />
             <button onClick={logout} title={t("nav.logout")} aria-label={t("nav.logout")} className={cn("flex min-h-11 items-center rounded-2xl text-muted hover:bg-panel2 hover:text-white", sidebarExpanded ? "w-full gap-3 px-3 text-sm" : "w-11 justify-center")}>
@@ -171,7 +250,8 @@ export function Shell({ children }: { children: ReactNode }) {
 
         <div className="flex min-w-0 flex-1 flex-col">
           <header className="sticky top-0 z-30 flex items-center gap-2 md:gap-3 border-b border-line/60 bg-bg/85 px-4 py-3 backdrop-blur md:px-6">
-            <div className="md:hidden">
+            <div className="flex items-center gap-2 md:hidden">
+              <button ref={mobileMenuButtonRef} type="button" onClick={() => setMobileMenuOpen(true)} aria-label={t("nav.openMenu")} aria-expanded={mobileMenuOpen} aria-controls="mobile-sidebar-nav" className="rounded-lg p-2 text-muted focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent"><Menu size={21} /></button>
               <Logo size={32} />
             </div>
             <button data-tour="search-button" onClick={() => setPaletteOpen(true)} aria-label={t("common.searchPlayers")} className="flex items-center gap-2 rounded-xl border border-line bg-panel px-3 py-2 text-left text-sm text-muted hover:border-[#3a3a44] md:min-w-0 md:max-w-sm md:flex-1">
@@ -193,19 +273,20 @@ export function Shell({ children }: { children: ReactNode }) {
           <main className="min-w-0 flex-1 px-4 pb-24 pt-5 md:px-6 md:pb-8">{children}</main>
         </div>
 
-        {/* navegacao inferior (celular) */}
-        <nav className="fixed inset-x-0 bottom-0 z-40 flex gap-1 overflow-x-auto border-t border-line bg-panel/95 px-1 py-2 backdrop-blur md:hidden">
-          {nav.map(({ href, icon: Icon, key }) => {
-            const active = href === "/" ? pathname === "/" : pathname.startsWith(href);
-            return (
-              <Link key={href} href={href} className={cn("flex min-w-[64px] shrink-0 flex-col items-center gap-0.5 rounded-xl px-2 py-1 text-[10px]", active ? "text-accent" : "text-muted")}>
-                <Icon size={20} />
-                {t(`nav.${key}`)}
-              </Link>
-            );
-          })}
-          <SupportButton className="min-w-[64px] shrink-0 flex-col gap-0.5 rounded-xl px-2 py-1 text-[10px]" />
+        {/* Atalhos no celular; todas as ferramentas ficam no menu por categoria. */}
+        <nav aria-label={t("nav.navigation")} className="fixed inset-x-0 bottom-0 z-40 flex justify-around border-t border-line bg-panel/95 px-2 py-2 backdrop-blur md:hidden">
+          <Link href="/" className={cn("flex min-w-20 flex-col items-center gap-0.5 rounded-xl px-2 py-1 text-[10px]", pathname === "/" ? "text-accent" : "text-muted")}><LayoutDashboard size={20} />{t("nav.dashboard")}</Link>
+          <button type="button" onClick={() => setMobileMenuOpen(true)} className="flex min-w-20 flex-col items-center gap-0.5 rounded-xl px-2 py-1 text-[10px] text-muted"><Menu size={20} />{t("nav.menu")}</button>
+          <SupportButton className="min-w-20 flex-col gap-0.5 rounded-xl px-2 py-1 text-[10px]" />
         </nav>
+        {mobileMenuOpen && <div className="fixed inset-0 z-50 md:hidden" role="dialog" aria-modal="true" aria-label={t("nav.navigation")}>
+          <button type="button" aria-label={t("nav.closeMenu")} onClick={() => setMobileMenuOpen(false)} className="absolute inset-0 bg-black/70" />
+          <aside className="relative flex h-full w-[min(85vw,320px)] flex-col border-r border-line bg-bg py-3 shadow-2xl">
+            <div className="flex items-center justify-between px-4 pb-3"><span className="font-bold">CAIYUAN</span><button ref={mobileCloseButtonRef} type="button" onClick={() => setMobileMenuOpen(false)} aria-label={t("nav.closeMenu")} className="rounded-lg p-2 text-muted"><X size={20} /></button></div>
+            <SidebarNavigation nav={nav} pathname={pathname} expanded onExpand={() => undefined} onNavigate={() => setMobileMenuOpen(false)} id="mobile-sidebar-nav" />
+            <div className="border-t border-line px-2 pt-2"><button onClick={logout} className="flex w-full items-center gap-3 rounded-xl px-3 py-2 text-sm text-muted"><LogOut size={18} />{t("nav.logout")}</button></div>
+          </aside>
+        </div>}
       </div>
       <PlayerDrawer playerId={playerId} onClose={() => setPlayerId(null)} />
       <CommandPalette open={paletteOpen} onClose={() => setPaletteOpen(false)} onPick={(id) => setPlayerId(id)} />

@@ -54,7 +54,16 @@
     "freeMissions": "免费任务",
     "support": "支持",
     "updates": "更新",
-    "gamification": "游戏化"
+    "gamification": "游戏化",
+    "operation": "运营",
+    "marketing": "营销",
+    "financial": "财务",
+    "analytics": "报表",
+    "management": "管理",
+    "system": "系统",
+    "menu": "菜单",
+    "openMenu": "打开菜单",
+    "closeMenu": "关闭菜单"
   },
   "login": {
     "titleA": "登录",
