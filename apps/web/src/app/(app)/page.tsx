@@ -15,19 +15,28 @@ import { LiveFeed } from "@/components/live-feed";
 import { HelpButton } from "@/components/help-button";
 import { AiAnalysisCard } from "@/components/ai-analyses";
 import { AskDataBox, ManagerPanel, TokenBalanceNotice } from "@/components/ai";
+import { PeriodFilter, usePeriodSelection } from "@/components/period-filter";
 
 export default function DashboardPage() {
   const t = useTranslations("dashboard");
+  const tf = useTranslations("periodFilter");
   const tu = useTranslations("units");
   const tt = useTranslations("temp");
   const ts = useTranslations("source");
   const router = useRouter();
   const { user, brandId, brand, locale, chinese } = useApp();
-  const q = useQuery({ queryKey: ["dashboard", brandId], queryFn: () => ds.dashboard({ brandId: brandId || undefined }), refetchInterval: 30_000 });
+  const period = usePeriodSelection(brand?.settings.timezone ?? user.timezone);
+  const q = useQuery({
+    queryKey: ["dashboard", brandId, period.value.from, period.value.to, period.value.timezone],
+    queryFn: () => ds.dashboard({ brandId: brandId || undefined, from: period.value.from, to: period.value.to, timezone: period.value.timezone }),
+    refetchInterval: 30_000,
+  });
   const d = q.data;
   const cur = d?.baseCurrency ?? "USD";
   const m = (v: string | number, compact = false) => money(v, cur, locale, { chinese, compact });
   const units = { d: tu("d"), h: tu("h"), min: tu("min"), s: tu("s") };
+  const rangeHint = d ? `${d.selectedPeriod.from} — ${d.selectedPeriod.to} · ${d.selectedPeriod.timezone}` : "";
+  const chartDays = d ? groupDepositRows(d.depositsByDay, period.value.grain) : [];
 
   return (
     <div className="space-y-5">
@@ -48,6 +57,8 @@ export default function DashboardPage() {
         </div>
       </div>
 
+      <PeriodFilter value={period.value} onPreset={period.setPreset} onFrom={period.setFrom} onTo={period.setTo} onTimezone={period.setTimezone} onGrain={period.setGrain} />
+
       <div className="grid gap-4 xl:grid-cols-2">
         <ManagerPanel />
         <TokenBalanceNotice />
@@ -66,16 +77,16 @@ export default function DashboardPage() {
           {/* Linha 1: 4 numeros + barras */}
           <div className="grid gap-4 xl:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)]">
             <div className="grid grid-cols-2 gap-4" data-tour="dash-stats">
-              <Stat highlight icon={<Wallet size={16} />} label={t("depositsToday")} value={m(d.depositsToday.value)} delta={d.depositsToday.deltaPct} hint={t("vsYesterday")} />
-              <Stat icon={<Flame size={16} />} label={t("ftdToday")} value={num(d.ftdToday.value, locale, chinese)} delta={d.ftdToday.deltaPct} hint={t("vsYesterday")} />
-              <Stat icon={<Users2 size={16} />} label={t("registrationsToday")} value={num(d.registrationsToday.value, locale, chinese)} delta={d.registrationsToday.deltaPct} hint={t("vsYesterday")} />
-              <Stat icon={<Repeat size={16} />} label={t("netDepositsToday")} value={m(d.netDepositsToday.value)} delta={d.netDepositsToday.deltaPct} hint={t("vsYesterday")} />
+              <Stat highlight icon={<Wallet size={16} />} label={t("periodStats.deposits")} value={m(d.selectedPeriod.deposits)} delta={null} hint={rangeHint} />
+              <Stat icon={<Flame size={16} />} label={t("periodStats.firstDeposits")} value={num(d.selectedPeriod.firstDeposits, locale, chinese)} delta={null} hint={rangeHint} />
+              <Stat icon={<Users2 size={16} />} label={t("periodStats.registrations")} value={num(d.selectedPeriod.registrations, locale, chinese)} delta={null} hint={rangeHint} />
+              <Stat icon={<Repeat size={16} />} label={t("periodStats.netDeposits")} value={d.selectedPeriod.netDeposits === null ? "—" : m(d.selectedPeriod.netDeposits)} delta={null} hint={rangeHint} />
             </div>
             <div className="card p-5" id="deposits">
               <div className="mb-3 flex items-center justify-between">
                 <div>
                   <h2 className="font-display text-2xl leading-none">{t("depositsByDay")}</h2>
-                  <p className="text-xs text-muted">{t("last14")}</p>
+                  <p className="text-xs text-muted">{rangeHint} · {tf(`grains.${period.value.grain}`)}</p>
                 </div>
                 <Link href="/board" className="flex h-9 w-9 items-center justify-center rounded-full bg-white text-black" aria-label={t("openBoard")}>
                   <ArrowUpRight size={18} />
@@ -83,7 +94,7 @@ export default function DashboardPage() {
               </div>
               <div className="h-56">
                 <ResponsiveContainer>
-                  <BarChart data={d.depositsByDay.map((x) => ({ ...x, v: Number(x.valueBase), label: dateShort(x.date, locale) }))} margin={{ left: 0, right: 4 }}>
+                  <BarChart data={chartDays.map((x) => ({ ...x, v: Number(x.valueBase), label: dateShort(x.date, locale) }))} margin={{ left: 0, right: 4 }}>
                     <CartesianGrid vertical={false} stroke="#2A2A31" strokeDasharray="3 3" />
                     <XAxis dataKey="label" tick={{ fill: "#8A8F98", fontSize: 11 }} axisLine={false} tickLine={false} />
                     <YAxis tick={{ fill: "#8A8F98", fontSize: 11 }} axisLine={false} tickLine={false} tickFormatter={(v) => money(v, cur, locale, { compact: true, chinese })} width={84} />
@@ -93,6 +104,15 @@ export default function DashboardPage() {
                 </ResponsiveContainer>
               </div>
             </div>
+          </div>
+
+          <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
+            <Stat icon={<Wallet size={16} />} label={t("periodStats.depositCount")} value={num(d.selectedPeriod.depositCount, locale, chinese)} delta={null} hint={rangeHint} />
+            <Stat icon={<Users2 size={16} />} label={t("periodStats.depositors")} value={num(d.selectedPeriod.depositors, locale, chinese)} delta={null} hint={rangeHint} />
+            <Stat icon={<Wallet size={16} />} label={t("periodStats.averageTicket")} value={d.selectedPeriod.depositCount ? m(Number(d.selectedPeriod.deposits) / d.selectedPeriod.depositCount) : "—"} delta={null} hint={rangeHint} />
+            <Stat icon={<Repeat size={16} />} label={t("periodStats.depositsPerDepositor")} value={d.selectedPeriod.depositors ? num(d.selectedPeriod.depositCount / d.selectedPeriod.depositors, locale, chinese) : "—"} delta={null} hint={rangeHint} />
+            <Stat icon={<Wallet size={16} />} label={t("periodStats.withdrawals")} value={d.selectedPeriod.withdrawals === null ? "—" : m(d.selectedPeriod.withdrawals)} delta={null} hint={rangeHint} />
+            <Stat icon={<AlertTriangle size={16} />} label={t("periodStats.chargebacks")} value={d.selectedPeriod.chargebacks === null ? "—" : m(d.selectedPeriod.chargebacks)} delta={null} hint={rangeHint} />
           </div>
 
           {/* Linha 2: dinheiro em risco, pendentes, 2o deposito, temperatura */}
@@ -113,12 +133,12 @@ export default function DashboardPage() {
               <div className="mb-2 flex items-center gap-2 text-sm text-muted">
                 <Hourglass size={16} /> {t("pending")}
               </div>
-              <div className="font-display text-5xl leading-none">
-                {num(d.pendingDepositsToday.count, locale, chinese)} <span className="text-2xl text-muted">{t("orders")}</span>
+                <div className="font-display text-5xl leading-none">
+                {num(d.selectedPeriod.pendingDeposits, locale, chinese)} <span className="text-2xl text-muted">{t("orders")}</span>
               </div>
-              <p className="mt-2 text-xs text-muted">{t("pendingDesc", { value: m(d.pendingDepositsToday.valueBase) })}</p>
+              <p className="mt-2 text-xs text-muted">{t("pendingDesc", { value: m(d.selectedPeriod.pendingValue) })}</p>
               <div className="mt-4 flex items-center gap-2 rounded-xl bg-panel2 px-3 py-2 text-xs text-muted">
-                <Clock size={14} /> {t("avgTtfd")}: <b className="text-white">{duration(d.avgTimeToFirstDepositSec, units)}</b>
+                <Clock size={14} /> {t("avgTtfd")}: <b className="text-white">{duration(d.selectedPeriod.avgTimeToFirstDepositSec, units)}</b>
               </div>
             </div>
 
@@ -126,6 +146,7 @@ export default function DashboardPage() {
 
             <div className="card p-5" data-tour="dash-temperature">
               <h2 className="font-display text-2xl leading-none">{t("temperature")}</h2>
+              <p className="mb-2 text-xs text-muted">{t("temperatureScope")}</p>
               <div className="flex items-center gap-2">
                 <div className="h-32 w-32 shrink-0">
                   <ResponsiveContainer>
@@ -190,8 +211,8 @@ export default function DashboardPage() {
                     {d.byBrand.map((b) => (
                       <div key={b.brandId} className="flex items-center gap-3 rounded-xl bg-panel2 px-3 py-2 text-sm">
                         <span className="min-w-0 flex-1 truncate font-medium">{b.name}</span>
-                        <span className="text-xs text-muted">{t("ftdShort", { n: b.ftdToday })}</span>
-                        <span className="w-24 text-right font-semibold">{m(b.depositsTodayBase)}</span>
+                        <span className="text-xs text-muted">{t("ftdShort", { n: b.ftdPeriod })}</span>
+                        <span className="w-24 text-right font-semibold">{m(b.depositsPeriodBase)}</span>
                       </div>
                     ))}
                   </div>
@@ -209,6 +230,21 @@ export default function DashboardPage() {
       )}
     </div>
   );
+}
+
+function groupDepositRows(rows: DashboardSummary["depositsByDay"], grain: "day" | "week" | "month") {
+  const grouped = new Map<string, { date: string; valueBase: string; count: number }>();
+  for (const row of rows) {
+    const date = new Date(`${row.date}T12:00:00Z`);
+    if (grain === "month") date.setUTCDate(1);
+    if (grain === "week") date.setUTCDate(date.getUTCDate() - ((date.getUTCDay() + 6) % 7));
+    const key = date.toISOString().slice(0, 10);
+    const current = grouped.get(key) ?? { date: key, valueBase: "0", count: 0 };
+    current.valueBase = (Number(current.valueBase) + Number(row.valueBase)).toFixed(2);
+    current.count += row.count;
+    grouped.set(key, current);
+  }
+  return [...grouped.values()];
 }
 
 function Stat({ label, value, delta, hint, icon, highlight }: { label: string; value: string; delta: number | null; hint: string; icon: React.ReactNode; highlight?: boolean }) {
@@ -235,7 +271,7 @@ function Stat({ label, value, delta, hint, icon, highlight }: { label: string; v
 function SecondDeposit({ d }: { d: DashboardSummary }) {
   const t = useTranslations("dashboard");
   const { locale } = useApp();
-  const s = d.secondDeposit;
+  const s = d.selectedPeriod.secondDeposit;
   return (
     <div className={cn("card p-5", s.alert && "border-down/50")}>
       <div className="mb-2 flex items-center gap-2 text-sm text-muted">
@@ -252,7 +288,8 @@ function SecondDeposit({ d }: { d: DashboardSummary }) {
         <span>{t("healthyRange")}</span>
         <span>{t("within48h")}: {percent(s.withinWindowRate, locale, 0)}</span>
       </div>
-      <p className="mt-3 rounded-xl bg-panel2 px-3 py-2 text-xs">{t("awaiting", { count: s.awaitingCount })}</p>
+      <p className="mt-3 rounded-xl bg-panel2 px-3 py-2 text-xs">{s.eligible ? t("secondCohort", { returned: s.returnedCount, eligible: s.eligible }) : t("noMatureSecondCohort")}</p>
+      <p className="mt-2 text-xs text-muted">{t("awaiting", { count: s.awaitingCount })}</p>
       {s.alert && <p className="mt-2 text-xs text-down">{t("secondAlert")}</p>}
     </div>
   );
@@ -270,7 +307,8 @@ function Funnel({ d }: { d: DashboardSummary }) {
   const max = steps[0].v || 1;
   return (
     <div className="card p-5">
-      <h2 className="mb-4 font-display text-2xl leading-none">{t("funnel")}</h2>
+      <h2 className="mb-1 font-display text-2xl leading-none">{t("funnel")}</h2>
+      <p className="mb-4 text-xs text-muted">{t("funnelScope")}</p>
       <div className="space-y-3">
         {steps.map((s, i) => (
           <div key={s.k}>

@@ -556,13 +556,13 @@ export function mockExtensions(ctx: MockCtx): Ext {
       return structuredClone(c);
     },
 
-    async listConversations({ brandId, team, mine, status }) {
+    async listConversations({ brandId, team, mine, status, from, to }) {
       init();
       await wait();
       const meId = ctx.getMe().id;
       return structuredClone(
         conv!.convs
-          .filter((c) => (!brandId || c.brandId === brandId) && (!team || c.team === team) && (!status || c.status === status) && (!mine || c.assignee?.id === meId || c.assignee === null))
+          .filter((c) => (!brandId || c.brandId === brandId) && (!team || c.team === team) && (!status || c.status === status) && (!mine || c.assignee?.id === meId || c.assignee === null) && (!from || c.lastMessageAt >= from) && (!to || c.lastMessageAt <= to))
           .sort((a, b) => b.lastMessageAt.localeCompare(a.lastMessageAt)),
       );
     },

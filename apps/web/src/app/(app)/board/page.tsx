@@ -12,8 +12,9 @@ import { useApp } from "@/components/providers";
 import { usePlayerDrawer } from "@/components/shell";
 import { PlayerCardView, SourceIcon, useUnits } from "@/components/player-card";
 import { Delta, Modal, PageTitle, Skeleton, TempBadge, Toggle, Empty } from "@/components/ui";
-import { money, num, duration } from "@/lib/format";
+import { money, num, duration, dateTimeInZone } from "@/lib/format";
 import { cn } from "@/lib/cn";
+import { PeriodFilter, usePeriodSelection, zonedEnd, zonedStart } from "@/components/period-filter";
 
 type View = "kanban" | "list";
 
@@ -32,7 +33,9 @@ function BoardPage() {
   const ttemp = useTranslations("temp");
   const sp = useSearchParams();
   const router = useRouter();
-  const { brandId, can } = useApp();
+  const { user, brandId, brand, can } = useApp();
+  const period = usePeriodSelection(brand?.settings.timezone ?? user.timezone);
+  const [periodEnabled, setPeriodEnabled] = useState(false);
   const [view, setView] = useState<View>(() => (sp.get("view") === "list" ? "list" : "kanban"));
   const [temps, setTemps] = useState<Temperature[]>(() => (sp.get("temp")?.split(",").filter((x): x is Temperature => (BOARD_ORDER as string[]).includes(x)) ?? []));
   const [source, setSource] = useState<PlayerFilters["source"] | "">("");
@@ -50,8 +53,16 @@ function BoardPage() {
   }, [qInput]);
 
   const filters: PlayerFilters = useMemo(
-    () => ({ brandId: brandId || undefined, temperature: temps.length ? temps : undefined, source: source || undefined, q: q || undefined, influencerId: inf || undefined, refSub: sub || undefined }),
-    [brandId, temps, source, q, inf, sub],
+    () => ({
+      brandId: brandId || undefined,
+      temperature: temps.length ? temps : undefined,
+      source: source || undefined,
+      q: q || undefined,
+      influencerId: inf || undefined,
+      refSub: sub || undefined,
+      ...(periodEnabled ? { registeredFrom: zonedStart(period.value.from, period.value.timezone), registeredTo: zonedEnd(period.value.to, period.value.timezone) } : {}),
+    }),
+    [brandId, temps, source, q, inf, sub, periodEnabled, period.value.from, period.value.to, period.value.timezone],
   );
 
   useEffect(() => {
@@ -97,6 +108,11 @@ function BoardPage() {
           </>
         }
       />
+
+      <div className="mb-4 space-y-2">
+        <label className="flex w-fit items-center gap-2 text-xs text-muted"><input type="checkbox" checked={periodEnabled} onChange={(event) => setPeriodEnabled(event.target.checked)} />{t("filterRegistrationsByPeriod")}</label>
+        {periodEnabled && <PeriodFilter value={period.value} onPreset={period.setPreset} onFrom={period.setFrom} onTo={period.setTo} onTimezone={period.setTimezone} onGrain={period.setGrain} showGrain={false} compact />}
+      </div>
 
       <div className="mb-4 flex flex-wrap items-center gap-2">
         <div className="relative w-full sm:w-72">
@@ -152,7 +168,7 @@ function BoardPage() {
         {exportMsg && <span className="text-xs text-muted">{exportMsg}</span>}
       </div>
 
-      {view === "kanban" ? <Kanban filters={filters} /> : <PlayerList filters={filters} />}
+      {view === "kanban" ? <Kanban filters={filters} /> : <PlayerList filters={filters} timezone={period.value.timezone} />}
     </div>
   );
 }
@@ -409,7 +425,7 @@ function DraggableCard({ card, flash, onOpen, onMove, hidden }: { card: PlayerCa
 
 // ---------------- Lista ----------------
 
-function PlayerList({ filters }: { filters: PlayerFilters }) {
+function PlayerList({ filters, timezone }: { filters: PlayerFilters; timezone: string }) {
   const t = useTranslations("board");
   const tl = useTranslations("listCols");
   const ts = useTranslations("source");
@@ -430,12 +446,15 @@ function PlayerList({ filters }: { filters: PlayerFilters }) {
         <span>{total !== undefined ? t("totalPlayers", { n: total }) : "…"}</span>
       </div>
       <div className="overflow-x-auto">
-        <table className="w-full min-w-[920px] text-sm">
+        <table className="w-full min-w-[1240px] text-sm">
           <thead>
             <tr className="border-b border-line/60 text-left text-[11px] uppercase tracking-wide text-muted">
               <th className="px-4 py-2.5 font-medium">{tl("player")}</th>
               <th className="px-2 py-2.5 font-medium">{tl("brand")}</th>
               <th className="px-2 py-2.5 font-medium">{tl("temperature")}</th>
+              <th className="px-2 py-2.5 font-medium">{tl("registeredAt")}</th>
+              <th className="px-2 py-2.5 font-medium">{tl("firstDepositAt")}</th>
+              <th className="px-2 py-2.5 font-medium">{tl("lastDepositAt")}</th>
               <th className="px-2 py-2.5 text-right font-medium">{tl("deposits")}</th>
               <th className="px-2 py-2.5 text-right font-medium">{tl("total")}</th>
               <th className="px-2 py-2.5 font-medium">{tl("ttfd")}</th>
@@ -448,7 +467,7 @@ function PlayerList({ filters }: { filters: PlayerFilters }) {
             {q.isLoading &&
               Array.from({ length: 8 }).map((_, i) => (
                 <tr key={i}>
-                  <td colSpan={9} className="px-4 py-2">
+                    <td colSpan={12} className="px-4 py-2">
                     <Skeleton className="h-8" />
                   </td>
                 </tr>
@@ -463,6 +482,9 @@ function PlayerList({ filters }: { filters: PlayerFilters }) {
                 <td className="px-2 py-2.5">
                   <TempBadge t={c.temperature} />
                 </td>
+                <td className="px-2 py-2.5 text-xs">{dateTimeInZone(c.registeredAt, locale, timezone)}</td>
+                <td className="px-2 py-2.5 text-xs">{dateTimeInZone(c.firstDepositAt, locale, timezone)}</td>
+                <td className="px-2 py-2.5 text-xs">{dateTimeInZone(c.lastDepositAt, locale, timezone)}</td>
                 <td className="px-2 py-2.5 text-right">{c.depositCount}</td>
                 <td className="px-2 py-2.5 text-right font-semibold">{money(c.totalDeposited.amount, c.totalDeposited.currency, locale, { chinese })}</td>
                 <td className="px-2 py-2.5 text-xs">{duration(c.timeToFirstDepositSec, units)}</td>

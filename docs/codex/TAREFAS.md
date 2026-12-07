@@ -453,6 +453,13 @@ Entregar a primeira etapa da consultoria de operação: o responsável importa o
 - Atualizar documentação do diagnóstico em pt-BR/en/zh-CN/es, sem criar roteiro de tutorial nesta etapa.
 - Validar tipo, build e i18n; registrar branch e PR na tabela Estado. Não fazer merge nem deploy na VPS sem merge aprovado.
 
+## T65 — Períodos e marcos de data nas telas operacionais
+
+Aplicar o padrão aprovado de períodos/datas às telas que a equipe usa no dia a dia, preservando o significado próprio de cada tela. Painel: filtros de hoje, ontem, 7 dias, semana, mês atual, mês passado e intervalo personalizado, com fuso, agrupamento e totais do período. Kanban: filtro opcional de cadastros e datas de cadastro/primeiro/último depósito. Conversas: filtro opcional pela data da última mensagem e horário local. Fila do dia: selecionar a data do retrato diário e mostrar os marcos do jogador e dias sem depósito calculados no fuso e no corte daquela data.
+- Marcar claramente métricas do período, retratos atuais e totais acumulados; uma não deve parecer outra. Definir coorte/janela da taxa do segundo depósito. Dados indisponíveis não são zero.
+- Atualizar ajuda/tutorial em pt-BR/en/zh-CN/es. Preservar guias gráficos nas pastas reservadas de Claude.
+- Validar typecheck, build e i18n. Não fazer merge nem deploy na VPS sem merge aprovado.
+
 ## Depois das tarefas
 
 Ao terminar cada uma, atualize a seção "Estado" no fim deste arquivo com: tarefa · branch · link do PR · resumo de uma linha. Claude revisa e faz o merge.
@@ -551,3 +558,4 @@ Atualizar somente os roteiros/guias de conexão afetados nos quatro idiomas apó
 | T55 | codex/t55-menu-lateral-expansivel → main | [#55](https://github.com/marketialize-lang/crm-igaming/pull/55) | Menu desktop com ícones e nomes, preferência persistida, quatro idiomas e CI verde |
 | T56 | codex/t56-atualizador-backup-rls → main | [#56](https://github.com/marketialize-lang/crm-igaming/pull/56) | Backup e rollback completos de tabelas com FORCE RLS, sem alterar permissões da API |
 | T64 | codex/t64-diagnostico-operacao → main | [#64](https://github.com/marketialize-lang/crm-igaming/pull/64) | Consultoria importável no navegador, métricas por período/fuso, comparações e cobertura explícita; validações web e i18n aprovadas |
+| T65 | codex/t65-periodos-operacao → main | (em preparação) | Painel e telas operacionais com período, fuso, datas de marcos e escopo explícito de cada métrica |

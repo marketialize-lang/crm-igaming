@@ -8,7 +8,10 @@ export interface QueueItem {
   id: string;
   status: "aberto" | QueueOutcome;
   isNew: boolean;
-  player: { id: string; name: string | null; externalId: string; phoneMasked: string | null; temperature: Temperature; riskScore: number | null };
+  player: {
+    id: string; name: string | null; externalId: string; phoneMasked: string | null; temperature: Temperature; riskScore: number | null;
+    registeredAt: string | null; firstDepositAt: string | null; lastDepositAt: string | null; daysSinceLastDeposit: number | null;
+  };
   reason: { code: string; args: Record<string, unknown> };
   valueAtStakeBase: string;
   predicted90Base: string;

@@ -433,7 +433,7 @@ export class WaService implements OnApplicationBootstrap, OnModuleDestroy {
 
   // ------------------------------------------------------------------ caixa de entrada
 
-  listConversations(user: SessionUser, q: { brandId?: string; status?: string; assigneeId?: string; unread?: boolean; cursor?: string; limit?: number }) {
+  listConversations(user: SessionUser, q: { brandId?: string; status?: string; assigneeId?: string; unread?: boolean; cursor?: string; limit?: number; from?: string; to?: string }) {
     const limit = Math.min(Math.max(q.limit ?? 50, 1), 200);
     const offset = decodeCursor(q.cursor);
     return this.db.withTenant(user.tenantId, async (tx) => {
@@ -444,6 +444,8 @@ export class WaService implements OnApplicationBootstrap, OnModuleDestroy {
       if (q.status === "aberta" || q.status === "fechada") conds.push(sql`c.status = ${q.status}`);
       if (q.assigneeId && UUID.test(q.assigneeId)) conds.push(sql`c.assignee_id = ${q.assigneeId}`);
       if (q.unread) conds.push(sql`c.unread_count > 0`);
+      if (q.from) conds.push(sql`c.last_message_at >= ${q.from}::timestamptz`);
+      if (q.to) conds.push(sql`c.last_message_at <= ${q.to}::timestamptz`);
       const r = await rows(tx, sql`
         select c.*, p.name as player_name, p.phone_last4, p.temperature from wa_conversations c left join players p on p.id = c.player_id
         where ${sql.join(conds, sql` and `)} order by c.last_message_at desc nulls last limit ${limit + 1} offset ${offset}`);

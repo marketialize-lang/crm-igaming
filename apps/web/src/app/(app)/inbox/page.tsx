@@ -9,22 +9,28 @@ import { usePlayerDrawer } from "@/components/shell";
 import { PageTitle, Skeleton, TempBadge } from "@/components/ui";
 import { Pill, QueryError, ReadOnlyNote, useBrandFilter } from "@/components/p2";
 import { ChatThread, looksLikeOptOut, windowOpen } from "@/components/chat-thread";
-import { dateTime, money } from "@/lib/format";
+import { dateTimeInZone, money } from "@/lib/format";
 import { cn } from "@/lib/cn";
+import { PeriodFilter, usePeriodSelection, zonedEnd, zonedStart } from "@/components/period-filter";
 
 type Scope = "all" | "mine" | "unassigned";
 
 export default function InboxPage() {
   const t = useTranslations("inbox");
-  const { locale } = useApp();
+  const { user, locale, brand } = useApp();
   const brandId = useBrandFilter();
+  const period = usePeriodSelection(brand?.settings.timezone ?? user.timezone);
+  const [periodEnabled, setPeriodEnabled] = useState(false);
   const [scope, setScope] = useState<Scope>("all");
   const [team, setTeam] = useState<TeamKind | "">("");
   const [status, setStatus] = useState<"open" | "closed">("open");
   const [selected, setSelected] = useState<string | null>(null);
   const q = useQuery({
-    queryKey: ["conversations", brandId, team, status, scope],
-    queryFn: () => ds.listConversations({ brandId, team: team || undefined, status, mine: scope === "mine" }),
+    queryKey: ["conversations", brandId, team, status, scope, periodEnabled, period.value.from, period.value.to, period.value.timezone],
+    queryFn: () => ds.listConversations({
+      brandId, team: team || undefined, status, mine: scope === "mine",
+      ...(periodEnabled ? { from: zonedStart(period.value.from, period.value.timezone), to: zonedEnd(period.value.to, period.value.timezone) } : {}),
+    }),
     refetchInterval: 10_000,
   });
   const list = useMemo(() => (q.data ?? []).filter((c) => scope !== "unassigned" || !c.assignee), [q.data, scope]);
@@ -35,6 +41,10 @@ export default function InboxPage() {
     <div>
       <PageTitle title={t("titleA")} accent={t("titleB")} subtitle={t("subtitle", { n: unread })} />
       <ReadOnlyNote />
+      <div className="mb-3 space-y-2">
+        <label className="flex w-fit items-center gap-2 text-xs text-muted"><input type="checkbox" checked={periodEnabled} onChange={(event) => setPeriodEnabled(event.target.checked)} />{t("filterByLastMessagePeriod")}</label>
+        {periodEnabled && <PeriodFilter value={period.value} onPreset={period.setPreset} onFrom={period.setFrom} onTo={period.setTo} onTimezone={period.setTimezone} onGrain={period.setGrain} showGrain={false} compact />}
+      </div>
       <div className="card grid h-[calc(100vh-230px)] min-h-[520px] overflow-hidden md:grid-cols-[320px_1fr] xl:grid-cols-[340px_1fr_280px]">
         {/* lista */}
         <div className={cn("flex min-h-0 flex-col border-r border-line/60", current && "hidden md:flex")}>
@@ -57,6 +67,7 @@ export default function InboxPage() {
                 <option value="closed">{t("status.closed")}</option>
               </select>
             </div>
+            <div className="pt-1 text-[10px] text-muted">{t("visibleConversations", { n: list.length })}</div>
           </div>
           <div className="min-h-0 flex-1 overflow-y-auto">
             {q.isLoading && <Skeleton className="m-3 h-40" />}
@@ -71,7 +82,7 @@ export default function InboxPage() {
                 <div className="min-w-0 flex-1">
                   <div className="flex items-center gap-2">
                     <span className="truncate text-sm font-medium">{c.playerName ?? c.phoneMasked}</span>
-                    <span className="ml-auto shrink-0 text-[10px] text-muted">{dateTime(c.lastMessageAt, locale).split(" ").pop()}</span>
+                    <span className="ml-auto shrink-0 text-right text-[10px] text-muted">{dateTimeInZone(c.lastMessageAt, locale, period.value.timezone)}</span>
                   </div>
                   <div className="flex items-center gap-2">
                     <span className={cn("truncate text-xs", c.unread ? "text-white" : "text-muted")}>{c.lastText ?? c.phoneMasked ?? ""}</span>

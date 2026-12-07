@@ -242,7 +242,7 @@ export class AuthService {
 
   async loadUser(tx: Tx, userId: string): Promise<AuthUser> {
     const r = await one(tx, sql`
-      select u.id, u.tenant_id, u.name, u.email, u.role, u.brand_ids, u.locale, u.must_change_password, u.totp_enabled_at, t.base_currency,
+      select u.id, u.tenant_id, u.name, u.email, u.role, u.brand_ids, u.locale, u.timezone, u.must_change_password, u.totp_enabled_at, t.base_currency,
              coalesce((t.settings->'security'->>'require2faForAdmins')::boolean, false) as require_2fa
       from users u join tenants t on t.id = u.tenant_id where u.id = ${userId} and u.active`);
     if (!r) throw new ApiException(HttpStatus.UNAUTHORIZED, "unauthorized", "sessao invalida");
@@ -256,6 +256,7 @@ export class AuthService {
       permissions: [...(ROLE_PERMISSIONS[r.role as Role] ?? [])] as SessionUser["permissions"],
       locale: r.locale as Locale,
       brandIds: r.brand_ids === null ? "all" : (r.brand_ids as string[]),
+      timezone: r.timezone ?? undefined,
       baseCurrency: r.base_currency ?? "USD",
       mustChangePassword: !!r.must_change_password,
       twoFactorEnabled: !!r.totp_enabled_at,

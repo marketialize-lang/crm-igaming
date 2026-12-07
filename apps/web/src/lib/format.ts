@@ -54,6 +54,10 @@ export function dateTime(iso: string | null | undefined, locale: Locale) {
   if (!iso) return "—";
   return new Intl.DateTimeFormat(intlLocale(locale), { dateStyle: "short", timeStyle: "short" }).format(new Date(iso));
 }
+export function dateTimeInZone(iso: string | null | undefined, locale: Locale, timezone: string) {
+  if (!iso) return "—";
+  return new Intl.DateTimeFormat(intlLocale(locale), { dateStyle: "short", timeStyle: "short", timeZone: timezone }).format(new Date(iso));
+}
 export function dateShort(iso: string, locale: Locale) {
   return new Intl.DateTimeFormat(intlLocale(locale), { day: "2-digit", month: "2-digit" }).format(new Date(iso + (iso.length === 10 ? "T12:00:00" : "")));
 }

@@ -135,7 +135,7 @@ export interface DataSource {
   movePlayer(id: string, temperature: Temperature, lock: boolean): Promise<PlayerCard>;
   exportPlayers(filters: PlayerFilters): Promise<void>;
   // dashboard
-  dashboard(params: { brandId?: string; from?: string; to?: string }): Promise<DashboardSummary>;
+  dashboard(params: { brandId?: string; from?: string; to?: string; timezone?: string }): Promise<DashboardSummary>;
   // usuarios
   listUsers(): Promise<UserItem[]>;
   createUser(input: { name: string; email: string; role: Role; brandIds: string[] | "all" }): Promise<CreatedUser>;
@@ -171,7 +171,7 @@ export interface DataSource {
   listCampaigns(brandId?: string): Promise<Campaign[]>;
   estimateAudience(input: { brandId: string; temperatures: Temperature[]; source?: string | null }): Promise<{ size: number }>;
   createCampaign(input: CampaignInput): Promise<Campaign>;
-  listConversations(params: { brandId?: string; team?: TeamKind; mine?: boolean; status?: "open" | "closed" }): Promise<Conversation[]>;
+  listConversations(params: { brandId?: string; team?: TeamKind; mine?: boolean; status?: "open" | "closed"; from?: string; to?: string }): Promise<Conversation[]>;
   conversationMessages(id: string): Promise<ConversationMessage[]>;
   playerConversation(playerId: string): Promise<{ conversation: Conversation | null; messages: ConversationMessage[] }>;
   sendMessage(conversationId: string, text: string): Promise<ConversationMessage>;
@@ -477,6 +477,7 @@ export interface Team {
 export interface UserLite {
   id: string;
   name: string;
+  timezone?: string | null;
 }
 
 // ---------- seguranca (2FA) e vendedor ----------

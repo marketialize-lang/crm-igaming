@@ -48,7 +48,7 @@ async function agents(): Promise<UserLite[]> {
   if (usersCache && Date.now() - usersCache.at < 60_000) return usersCache.list;
   let list: UserLite[] = [];
   try {
-    list = (await req<{ id: string; name: string; active?: boolean }[]>("GET", "/users")).filter((u) => u.active !== false).map((u) => ({ id: u.id, name: u.name }));
+    list = (await req<{ id: string; name: string; timezone?: string | null; active?: boolean }[]>("GET", "/users")).filter((u) => u.active !== false).map((u) => ({ id: u.id, name: u.name, timezone: u.timezone }));
   } catch (e) {
     // sem users.manage: usa os membros das equipes + o proprio usuario
     if (!(e instanceof ApiRequestError && e.status === 403)) throw e;
@@ -317,10 +317,10 @@ export const fase2Api: F2 = {
   },
 
   // ---------- conversas
-  async listConversations({ brandId, team, mine, status }) {
+  async listConversations({ brandId, team, mine, status, from, to }) {
     const users = await agents().catch(() => [] as UserLite[]);
     const me = mine ? await req<{ id: string }>("GET", "/auth/me") : null;
-    const r = await req<{ items: ApiConv[] }>("GET", `/wa/conversations${qs({ brandId, status: status === "closed" ? "fechada" : status === "open" ? "aberta" : undefined, assigneeId: me?.id, limit: 200 })}`);
+    const r = await req<{ items: ApiConv[] }>("GET", `/wa/conversations${qs({ brandId, status: status === "closed" ? "fechada" : status === "open" ? "aberta" : undefined, assigneeId: me?.id, from, to, limit: 200 })}`);
     return r.items.map((c) => toConv(c, users)).filter((c) => !team || c.team === team);
   },
   async conversationMessages(id) {
