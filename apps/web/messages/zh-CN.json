@@ -63,7 +63,8 @@
     "system": "系统",
     "menu": "菜单",
     "openMenu": "打开菜单",
-    "closeMenu": "关闭菜单"
+    "closeMenu": "关闭菜单",
+    "operationDiagnosis": "运营诊断"
   },
   "login": {
     "titleA": "登录",
@@ -5079,5 +5080,211 @@
     "loading": "正在加载邀请…",
     "copy": "复制",
     "signing": "使用 timestamp.body 的 HMAC-SHA256 对原始请求体签名，并发送 X-Brand-Key、X-Timestamp 和 X-Signature: sha256=<hex>。"
+  },
+  "operationDiagnosis": {
+    "titleA": "运营",
+    "titleB": "诊断",
+    "subtitle": "在自己的浏览器中导入平台报表，按期间、指标和数据来源查看运营情况。",
+    "newReport": "新建诊断",
+    "upload": {
+      "title": "上传导出的报表",
+      "subtitle": "选择包含 CSV 的 ZIP、多个 CSV 文件或一个 JSON 文件。分析在浏览器本地运行。",
+      "processing": "正在读取并校验文件…",
+      "drop": "将 ZIP 或 CSV 文件拖到这里",
+      "accepted": "也支持符合 CAIYUAN 模板的 JSON 表格。",
+      "choose": "选择文件",
+      "maxSize": "每次导入最多 150 MB；解压后的 ZIP 最多 250 MB。",
+      "required": "必须提供已确认的充值；其他来源可扩展分析范围。",
+      "confirmedOnly": "如果文件没有状态列，仅当导出文件只包含已确认存款时勾选。"
+    },
+    "privacy": {
+      "title": "文件只留在此浏览器",
+      "body": "诊断在本地计算。文件不会上传到服务器，也不会保存在 CAIYUAN 中。",
+      "localFoot": "报告由此浏览器本地计算；所选文件不会上传到服务器。"
+    },
+    "templates": {
+      "choose": "选择要下载的模板",
+      "download": "下载模板"
+    },
+    "sources": {
+      "title": "可纳入的数据来源",
+      "subtitle": "上传平台能够导出的数据。覆盖情况会明确显示实际计算了什么。",
+      "players": "注册、国家和来源。",
+      "deposits": "金额、时间、状态、方式及匿名标识。",
+      "withdrawals": "申请、付款、状态、方式和处理时间。",
+      "bonuses": "赠送记录、金额、活动和彩金类型。",
+      "bets": "投注、派奖、游戏、供应商和匿名玩家标识。",
+      "costs": "支付费率、税费和版税，用于估算 NGR。",
+      "required": "必需",
+      "optional": "可选",
+      "noGuess": "缺少数据，不做猜测",
+      "noGuessBody": "缺少来源所依赖的指标会显示为不可用；不会把缺失信息当作零。"
+    },
+    "errors": {
+      "generic": "无法读取这些文件。请检查格式后重试。",
+      "timezone": "时区无效。请选择 IANA 时区，例如 America/Sao_Paulo 或 UTC。"
+    },
+    "filesLoaded": "文件：{names}",
+    "filters": {
+      "from": "开始日期",
+      "to": "结束日期",
+      "grain": "分组方式",
+      "day": "按日",
+      "week": "按周",
+      "month": "按月",
+      "timezone": "运营时区",
+      "currency": "币种",
+      "compare": "与等长的上一期间对比",
+      "currencyCode": "币种 ISO 代码（文件未提供时填写）"
+    },
+    "actions": {
+      "csv": "下载 CSV",
+      "pdf": "打印 / PDF"
+    },
+    "sections": {
+      "metrics": "期间指标",
+      "observedHelp": "每张卡片都说明定义和来源。",
+      "trend": "期间变化",
+      "trendHelp": "按{grain}汇总。",
+      "trendFoot": "折线对比充值与{series}；GGR 可能为负数。",
+      "recency": "距上次充值的天数",
+      "recencyHelp": "统计期间结束前有已知充值记录的玩家。",
+      "days": "天",
+      "recencyFoot": "按所选期间结束日计算；较短的导出文件无法显示数据起始日前的未活跃时间。",
+      "retention": "首次观察到充值后的回访",
+      "retentionHelp": "在观察窗口完整的队列中，统计每个窗口内再次充值的玩家比例。",
+      "retained": "{eligible} 名玩家中有 {returned} 名",
+      "retentionFoot": "窗口未完整的队列不计入分母。此处衡量的是充值留存，不代表全部活动。",
+      "coverage": "文件覆盖情况",
+      "coverageFoot": "覆盖量表示读取的行数，不保证平台已导出所有记录。",
+      "breakdown": "期间明细",
+      "breakdownHelp": "按所选时区和{grain}汇总。",
+      "period": "期间：{from} 至 {to}",
+      "limitations": "限制与解读",
+      "previousValue": "上一期间：{value}",
+      "dimensions": "其他数据维度",
+      "trendDepositsOnly": "当前显示已确认充值；未上传 GGR 数据。"
+    },
+    "status": {
+      "observed": "观察值",
+      "estimate": "估算",
+      "incomplete": "不完整"
+    },
+    "tables": {
+      "players": "注册 / 玩家",
+      "deposits": "充值",
+      "withdrawals": "提现",
+      "bonuses": "彩金",
+      "bets": "投注和派奖",
+      "costs": "成本和费率"
+    },
+    "metrics": {
+      "deposits": "已确认充值",
+      "depositors": "独立充值玩家",
+      "avgDeposit": "平均充值金额",
+      "firstDeposit": "首次观察到的充值",
+      "registrationConversion": "注册 → 首次观察到的充值",
+      "repeatRate": "重复充值玩家",
+      "withdrawals": "已付款提现",
+      "pending": "待处理提现",
+      "ggr": "GGR",
+      "rtp": "RTP",
+      "bonusRatio": "彩金 / GGR",
+      "ngr": "运营 NGR 估算",
+      "daysBetween": "平均充值间隔",
+      "dailyAverage": "每日平均充值",
+      "daysSinceLast": "距上次充值的平均天数",
+      "medianDaysSinceLast": "无充值天数中位数",
+      "inactive30": "超过 30 天未回访的充值玩家",
+      "avgPaymentTime": "提现平均付款时间",
+      "p90PaymentTime": "90% 的提现在此时间内付清",
+      "oldestPending": "最早的待处理提现",
+      "withdrawalRefused": "拒绝或取消的提现"
+    },
+    "definitions": {
+      "deposits": "所选期间内确认的 {n} 笔交易。",
+      "depositors": "所选期间内有确认充值的匿名玩家数。",
+      "avgDeposit": "确认充值总额 ÷ 确认交易笔数。",
+      "firstDeposit": "本导出中找到的首次充值；无法确认完整生命周期历史。",
+      "registrationConversion": "期间内首次观察到的充值玩家 ÷ 期间内有注册日期的注册人数。",
+      "repeatRate": "期间内充值超过一次的玩家 ÷ 独立充值玩家。",
+      "withdrawals": "{n} 笔状态为已付款的申请，按付款时间汇总。",
+      "pending": "{n} 笔待处理申请，按申请时间汇总。",
+      "ggr": "投注额 − 派奖金额，来自 bets.csv；不等于净利润。",
+      "rtp": "派奖金额 ÷ 投注额。",
+      "bonusRatio": "彩金发放金额 ÷ GGR；两种来源齐全且 GGR 为正时才显示。",
+      "ngr": "GGR − 彩金 − 费率 − 税费 − 已配置版税。仅为部分估算，不是会计利润。",
+      "daysBetween": "文件中观察到的确认充值间隔平均值。",
+      "dailyAverage": "确认充值总额 ÷ 所选期间的日历天数。",
+      "daysSinceLast": "最后一笔已记录充值至期间结束的平均天数。",
+      "medianDaysSinceLast": "距上次充值天数的中位数；一半玩家低于该值，一半高于该值。",
+      "inactive30": "有充值记录且截至期间结束已超过 30 天没有再次充值的玩家。",
+      "avgPaymentTime": "已付款申请中 requested_at 至 paid_at 的平均时间，需同时有两个时间戳。",
+      "p90PaymentTime": "有申请与付款时间的记录中，90% 完成付款所需的时间。",
+      "oldestPending": "所选期间结束时最早待处理申请的已等待时间。",
+      "withdrawalRefused": "所选期间内被拒绝或取消的申请数量。",
+      "sourceMissing": "请提供对应来源文件以计算此指标。"
+    },
+    "columns": {
+      "key": "期间",
+      "deposits": "充值",
+      "depositCount": "交易笔数",
+      "depositors": "独立充值玩家",
+      "registrations": "注册",
+      "ftd": "首次观察到的充值",
+      "withdrawalsPaid": "已付款提现",
+      "bonus": "彩金",
+      "ggr": "GGR",
+      "pendingWithdrawal": "待处理提现"
+    },
+    "coverage": {
+      "rows": "{n} 行",
+      "missing": "未上传"
+    },
+    "notes": {
+      "registrations": "注册数和转化率需要包含 registered_at 的 players.csv。",
+      "firstDepositObserved": "“首次充值”指本次导出中找到的最早充值。要确认生命周期 FTD，请提供玩家的完整历史。",
+      "recencyWindow": "回访时间根据导出中截至期间结束的最近充值计算；较短导出无法显示其开始日期之前的未活跃时间。",
+      "noBets": "缺少 bets.csv，无法计算 GGR 和 RTP。",
+      "noBonuses": "NGR 不会假设彩金为零。请提供 bonuses.csv 才能估算运营 NGR。",
+      "noNetRevenue": "无法计算 NGR：缺少所需的支付费率、税费或版税。即使计算出 NGR，也不包含全部固定运营成本。",
+      "noWithdrawals": "提现、待处理金额和处理时间需要 withdrawals.csv。",
+      "manualCurrency": "导出文件未提供币种；报告使用导入前填写的 ISO 代码。",
+      "assumedConfirmedDeposits": "导出文件没有状态列；系统根据您的声明将存款视为已确认。",
+      "exportCoverage": "所选日期用于筛选导入行。零表示文件中没有匹配行；请确认文件覆盖整个时间范围。"
+    },
+    "dimensions": {
+      "methods": "按支付方式查看充值",
+      "sources": "按来源查看注册与充值",
+      "countries": "按国家查看注册与充值",
+      "providers": "按供应商查看投注、派奖和 GGR",
+      "campaigns": "按活动 / 类型查看彩金",
+      "name": "来源 / 分组",
+      "transactions": "交易笔数",
+      "people": "玩家",
+      "amount": "金额",
+      "average": "平均金额",
+      "registrations": "注册",
+      "stake": "投注额",
+      "payout": "派奖",
+      "ggr": "GGR",
+      "rtp": "RTP",
+      "grants": "赠送次数",
+      "withdrawalMethods": "按方式查看提现",
+      "requests": "申请数",
+      "paid": "已付款",
+      "pending": "待处理",
+      "rejected": "已拒绝 / 取消",
+      "averageHours": "平均处理时间（小时）",
+      "games": "按游戏查看投注和结果"
+    },
+    "presets": {
+      "today": "今天",
+      "last7": "最近 7 天",
+      "last30": "最近 30 天",
+      "thisWeek": "本周",
+      "thisMonth": "本月",
+      "lastMonth": "上个月"
+    }
   }
 }

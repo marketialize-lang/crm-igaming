@@ -444,6 +444,15 @@ No desktop, alternar a navegação entre ícones e nomes completos, mantendo per
 
 O `pg_dump` com `crm_owner` falha em `action_endpoints` antes de aplicar a atualização. Fazer dump e restauração com acesso administrativo restrito ao contêiner Postgres, preservar a propriedade dos objetos e verificar o caminho de rollback em ambiente isolado. Não desativar RLS nem atualizar sem backup.
 
+## T64 — Diagnóstico autônomo da operação com métricas por período
+
+Entregar a primeira etapa da consultoria de operação: o responsável importa os próprios exports sem enviar dados pessoais ao CAIYUAN e recebe uma leitura prática de depósitos, retorno, saques, bônus e jogos. A navegação deve detalhar dia, semana, mês e intervalo personalizado, com fuso explícito, comparação com período equivalente e definição/fonte de cada métrica.
+- Importação local no navegador de ZIP/CSV/JSON; validação de privacidade e moeda; sem armazenar ou enviar os arquivos.
+- Métricas observadas separadas de estimativas; não assumir status confirmado, cobertura completa ou ausência de custo. Dados ausentes ficam indisponíveis e limitações ficam visíveis.
+- Mostrar primeiro depósito observado, retenção, dias desde último depósito, saques, GGR/RTP, bônus e cortes úteis conforme a cobertura dos exports.
+- Atualizar documentação do diagnóstico em pt-BR/en/zh-CN/es, sem criar roteiro de tutorial nesta etapa.
+- Validar tipo, build e i18n; registrar branch e PR na tabela Estado. Não fazer merge nem deploy na VPS sem merge aprovado.
+
 ## Depois das tarefas
 
 Ao terminar cada uma, atualize a seção "Estado" no fim deste arquivo com: tarefa · branch · link do PR · resumo de uma linha. Claude revisa e faz o merge.
@@ -541,4 +550,4 @@ Atualizar somente os roteiros/guias de conexão afetados nos quatro idiomas apó
 | T53 | codex/t53-casa-nova → main | [#50](https://github.com/marketialize-lang/crm-igaming/pull/50) | Clonagem segura (segredos removidos, ofertas inativas), convite técnico por sete dias e conta compartilhável no radar; CI #47249746685 verde |
 | T55 | codex/t55-menu-lateral-expansivel → main | [#55](https://github.com/marketialize-lang/crm-igaming/pull/55) | Menu desktop com ícones e nomes, preferência persistida, quatro idiomas e CI verde |
 | T56 | codex/t56-atualizador-backup-rls → main | [#56](https://github.com/marketialize-lang/crm-igaming/pull/56) | Backup e rollback completos de tabelas com FORCE RLS, sem alterar permissões da API |
-
+| T64 | codex/t64-diagnostico-operacao → main | [#64](https://github.com/marketialize-lang/crm-igaming/pull/64) | Consultoria importável no navegador, métricas por período/fuso, comparações e cobertura explícita; validações web e i18n aprovadas |

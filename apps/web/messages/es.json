@@ -63,7 +63,8 @@
     "system": "Sistema",
     "menu": "Menú",
     "openMenu": "Abrir menú",
-    "closeMenu": "Cerrar menú"
+    "closeMenu": "Cerrar menú",
+    "operationDiagnosis": "Diagnóstico de operación"
   },
   "login": {
     "titleA": "Entrar a",
@@ -5079,5 +5080,211 @@
     "loading": "Cargando invitación…",
     "copy": "Copiar",
     "signing": "Firme el cuerpo sin modificar con HMAC-SHA256 sobre timestamp.body y envíe X-Brand-Key, X-Timestamp y X-Signature: sha256=<hex>."
+  },
+  "operationDiagnosis": {
+    "titleA": "CONSULTORÍA",
+    "titleB": "DE LA OPERACIÓN",
+    "subtitle": "Importe los informes de su plataforma y analice cada período, métrica y fuente en su propio navegador.",
+    "newReport": "Nuevo diagnóstico",
+    "upload": {
+      "title": "Cargue los informes exportados",
+      "subtitle": "Seleccione un ZIP con CSV, varios CSV o un JSON. El análisis se ejecuta en su navegador.",
+      "processing": "Leyendo y validando archivos…",
+      "drop": "Arrastre aquí el ZIP o los archivos CSV",
+      "accepted": "También aceptamos JSON con las tablas del modelo CAIYUAN.",
+      "choose": "Elegir archivos",
+      "maxSize": "Hasta 150 MB por importación. ZIP descomprimido: hasta 250 MB.",
+      "required": "Los depósitos confirmados son obligatorios. Las otras fuentes amplían el análisis.",
+      "confirmedOnly": "Si el archivo no incluye estado, marca esta opción solo cuando la exportación contiene exclusivamente depósitos confirmados."
+    },
+    "privacy": {
+      "title": "Sus archivos permanecen en este navegador",
+      "body": "El diagnóstico se calcula localmente. Los archivos no se envían al servidor ni se guardan en CAIYUAN.",
+      "localFoot": "Informe calculado en este navegador; los archivos seleccionados no se envían al servidor."
+    },
+    "templates": {
+      "choose": "Plantilla para descargar",
+      "download": "Descargar plantilla"
+    },
+    "sources": {
+      "title": "Fuentes que puede incluir",
+      "subtitle": "Incluya lo que su plataforma permita exportar. La cobertura muestra exactamente qué se calculó.",
+      "players": "Registros, país y origen.",
+      "deposits": "Importe, fecha, estado, método e identificador seudónimo.",
+      "withdrawals": "Solicitudes, pagos, estado, método y tiempo de procesamiento.",
+      "bonuses": "Bonos concedidos, importes, campañas y tipo.",
+      "bets": "Apuestas, premios, juegos, proveedores y jugador seudónimo.",
+      "costs": "Comisiones de pago, impuestos y royalties para estimar NGR.",
+      "required": "obligatorio",
+      "optional": "opcional",
+      "noGuess": "Sin datos, sin suposiciones",
+      "noGuessBody": "Las métricas que dependen de una fuente ausente quedan no disponibles. La falta de datos nunca se convierte en cero."
+    },
+    "errors": {
+      "generic": "No se pudieron leer estos archivos. Revise el formato y vuelva a intentarlo.",
+      "timezone": "Zona horaria no válida. Elija una zona IANA, como America/Sao_Paulo o UTC."
+    },
+    "filesLoaded": "Archivos: {names}",
+    "filters": {
+      "from": "Fecha inicial",
+      "to": "Fecha final",
+      "grain": "Agrupar por",
+      "day": "Día",
+      "week": "Semana",
+      "month": "Mes",
+      "timezone": "Zona horaria de la operación",
+      "currency": "Moneda",
+      "compare": "Comparar con el período anterior de la misma duración",
+      "currencyCode": "Código ISO de moneda (si no aparece en el archivo)"
+    },
+    "actions": {
+      "csv": "Descargar CSV",
+      "pdf": "Imprimir / PDF"
+    },
+    "sections": {
+      "metrics": "Métricas del período",
+      "observedHelp": "Cada tarjeta muestra su definición y fuente.",
+      "trend": "Movimiento del período",
+      "trendHelp": "Serie agrupada por {grain}.",
+      "trendFoot": "La línea compara depósitos con {series}; el GGR puede ser negativo.",
+      "recency": "Tiempo desde el último depósito",
+      "recencyHelp": "Jugadores con un depósito conocido hasta el final del período.",
+      "days": "días",
+      "recencyFoot": "Los intervalos usan el final del período elegido. Una exportación corta no revela la inactividad anterior a los datos.",
+      "retention": "Regreso tras el primer depósito observado",
+      "retentionHelp": "Porcentaje que realizó otro depósito en cada ventana, entre cohortes con la ventana completa.",
+      "retained": "{returned} de {eligible} jugadores",
+      "retentionFoot": "Las cohortes sin ventana completa no entran en el denominador. Es retención por depósito, no toda la actividad.",
+      "coverage": "Cobertura de archivos",
+      "coverageFoot": "La cobertura cuenta filas leídas, pero no garantiza que la plataforma haya exportado todos los registros.",
+      "breakdown": "Detalle por período",
+      "breakdownHelp": "Tabla agrupada por {grain} en la zona horaria elegida.",
+      "period": "Período: {from} a {to}",
+      "limitations": "Límites e interpretación",
+      "previousValue": "Período anterior: {value}",
+      "dimensions": "Otros cortes de datos",
+      "trendDepositsOnly": "Se muestran los depósitos confirmados; no se cargaron datos de GGR."
+    },
+    "status": {
+      "observed": "observado",
+      "estimate": "estimación",
+      "incomplete": "incompleto"
+    },
+    "tables": {
+      "players": "Registros / jugadores",
+      "deposits": "Depósitos",
+      "withdrawals": "Retiros",
+      "bonuses": "Bonos",
+      "bets": "Apuestas y premios",
+      "costs": "Costos y comisiones"
+    },
+    "metrics": {
+      "deposits": "Depósitos confirmados",
+      "depositors": "Depositantes únicos",
+      "avgDeposit": "Importe medio de depósito",
+      "firstDeposit": "Primer depósito observado",
+      "registrationConversion": "Registro → primer depósito observado",
+      "repeatRate": "Depositantes recurrentes",
+      "withdrawals": "Retiros pagados",
+      "pending": "Retiros pendientes",
+      "ggr": "GGR",
+      "rtp": "RTP",
+      "bonusRatio": "Bonos / GGR",
+      "ngr": "NGR operativo estimado",
+      "daysBetween": "Intervalo medio entre depósitos",
+      "dailyAverage": "Depósitos medios por día",
+      "daysSinceLast": "Días medios desde el último depósito",
+      "medianDaysSinceLast": "Mediana de días sin depósito",
+      "inactive30": "Depositantes con más de 30 días sin volver",
+      "avgPaymentTime": "Tiempo medio de pago de retiros",
+      "p90PaymentTime": "90% de retiros pagados en hasta",
+      "oldestPending": "Retiro pendiente más antiguo",
+      "withdrawalRefused": "Retiros rechazados o cancelados"
+    },
+    "definitions": {
+      "deposits": "{n} transacciones confirmadas en el período seleccionado.",
+      "depositors": "Jugadores seudónimos distintos con un depósito confirmado en el período.",
+      "avgDeposit": "Depósitos confirmados ÷ número de transacciones confirmadas.",
+      "firstDeposit": "Primer depósito encontrado en esta exportación; no confirma el historial de vida completo.",
+      "registrationConversion": "Primeros depósitos observados en el período ÷ registros con fecha en el período.",
+      "repeatRate": "Depositantes con más de un depósito confirmado en el período ÷ depositantes únicos.",
+      "withdrawals": "{n} solicitudes con estado pagado; sumadas por fecha de pago.",
+      "pending": "{n} solicitudes pendientes; sumadas por fecha de solicitud.",
+      "ggr": "Importe apostado − premios pagados, de bets.csv. No es ganancia neta.",
+      "rtp": "Premios pagados ÷ importe apostado.",
+      "bonusRatio": "Bonos concedidos ÷ GGR; disponible si existen ambas fuentes y el GGR es positivo.",
+      "ngr": "GGR − bonos − comisiones − impuestos − royalties configurados. Estimación parcial, no ganancia contable.",
+      "daysBetween": "Promedio de los intervalos entre depósitos confirmados observados en el archivo.",
+      "dailyAverage": "Depósitos confirmados ÷ días calendario del período seleccionado.",
+      "daysSinceLast": "Promedio de días entre el último depósito registrado y el final del período.",
+      "medianDaysSinceLast": "Mediana de días desde el último depósito; la mitad quedó por debajo y la mitad por encima.",
+      "inactive30": "Jugadores con un depósito conocido y más de 30 días sin otro al final del período.",
+      "avgPaymentTime": "Promedio entre requested_at y paid_at en solicitudes pagadas con ambas fechas.",
+      "p90PaymentTime": "Percentil 90 del tiempo entre solicitud y pago cuando existen ambas fechas.",
+      "oldestPending": "Antigüedad de la solicitud pendiente más antigua al final del período.",
+      "withdrawalRefused": "Cantidad de solicitudes rechazadas o canceladas en el período elegido.",
+      "sourceMissing": "Incluya el archivo de origen para calcular esta métrica."
+    },
+    "columns": {
+      "key": "Período",
+      "deposits": "Depósitos",
+      "depositCount": "N.º transacciones",
+      "depositors": "Depositantes únicos",
+      "registrations": "Registros",
+      "ftd": "Primer depósito observado",
+      "withdrawalsPaid": "Retiros pagados",
+      "bonus": "Bonos",
+      "ggr": "GGR",
+      "pendingWithdrawal": "Retiros pendientes"
+    },
+    "coverage": {
+      "rows": "{n} filas",
+      "missing": "no cargado"
+    },
+    "notes": {
+      "registrations": "Registros y conversión requieren players.csv con registered_at.",
+      "firstDepositObserved": "“Primer depósito” significa el primero encontrado en esta exportación. Incluya todo el historial anterior para confirmar el FTD de vida.",
+      "recencyWindow": "La recencia usa el último depósito disponible en la exportación hasta el final del período. Una exportación corta no revela inactividad anterior.",
+      "noBets": "GGR y RTP no están disponibles sin bets.csv.",
+      "noBonuses": "El NGR no supone bonos iguales a cero. Incluya bonuses.csv para obtener una estimación operativa.",
+      "noNetRevenue": "NGR no disponible: faltan comisiones de pago, impuestos o royalties necesarios. Incluso calculado, NGR no incluye todos los costos fijos.",
+      "noWithdrawals": "Retiros, pendientes y tiempos de procesamiento requieren withdrawals.csv.",
+      "manualCurrency": "La exportación no incluía la moneda; el informe usa el código ISO indicado antes de importar.",
+      "assumedConfirmedDeposits": "La exportación no incluye estado; los depósitos se consideran confirmados según tu declaración.",
+      "exportCoverage": "Las fechas seleccionadas filtran las filas importadas. Cero significa que no hay una fila coincidente en el archivo; confirma que los archivos cubren todo el intervalo."
+    },
+    "dimensions": {
+      "methods": "Depósitos por método de pago",
+      "sources": "Registros y depósitos por origen",
+      "countries": "Registros y depósitos por país",
+      "providers": "Apuestas, premios y GGR por proveedor",
+      "campaigns": "Bonos por campaña/tipo",
+      "name": "Origen / grupo",
+      "transactions": "Transacciones",
+      "people": "Jugadores",
+      "amount": "Importe",
+      "average": "Ticket medio",
+      "registrations": "Registros",
+      "stake": "Apostado",
+      "payout": "Premios",
+      "ggr": "GGR",
+      "rtp": "RTP",
+      "grants": "Bonos concedidos",
+      "withdrawalMethods": "Retiros por método",
+      "requests": "Solicitudes",
+      "paid": "Pagados",
+      "pending": "Pendientes",
+      "rejected": "Rechazados/cancelados",
+      "averageHours": "Tiempo medio (h)",
+      "games": "Apuestas y resultados por juego"
+    },
+    "presets": {
+      "today": "Hoy",
+      "last7": "Últimos 7 días",
+      "last30": "Últimos 30 días",
+      "thisWeek": "Esta semana",
+      "thisMonth": "Este mes",
+      "lastMonth": "Mes pasado"
+    }
   }
 }

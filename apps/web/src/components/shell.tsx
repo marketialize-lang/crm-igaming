@@ -43,6 +43,7 @@ const NAV = [
   { href: "/wasted-bonus", icon: Ban, key: "wastedBonus" },
   { href: "/withdrawal-radar", icon: Droplets, key: "payoutRadar" },
   { href: "/reports", icon: FileBarChart, key: "reports" },
+  { href: "/reports/diagnostico", icon: FileBarChart, key: "operationDiagnosis" },
   { href: "/team-commission", icon: Coins, key: "teamCommission" },
   { href: "/whatsapp", icon: MessageCircle, key: "whatsapp" },
   { href: "/teams", icon: UsersRound, key: "teams" },
@@ -63,7 +64,7 @@ const NAV_GROUPS = [
   { key: "operation", icon: Layers3, items: ["queue", "board", "inbox", "vipServiceQueue", "moneyQueue", "paymentExceptions"] },
   { key: "marketing", icon: Megaphone, items: ["journeys", "campaigns", "channels", "bonuses", "influencers", "freeMissions", "gamification", "whatsapp"] },
   { key: "financial", icon: Landmark, items: ["commissions", "money", "finance", "wastedBonus", "payoutRadar"] },
-  { key: "analytics", icon: ChartNoAxesCombined, items: ["profit", "profitGames", "profitProof", "reports"] },
+  { key: "analytics", icon: ChartNoAxesCombined, items: ["profit", "profitGames", "profitProof", "reports", "operationDiagnosis"] },
   { key: "management", icon: UsersRound, items: ["teams", "hr", "teamCommission"] },
   { key: "system", icon: Settings2, items: ["integrations", "tutorials", "support", "updates", "settings", "users", "trials"] },
 ] as const satisfies ReadonlyArray<{ key: string; icon: typeof Layers3; items: readonly NavKey[] }>;

@@ -1,5 +1,17 @@
 # Free diagnosis (`pnpm diagnostico`)
 
+## Visual diagnosis in the panel
+
+Open **Reports → Operation diagnostic** and import a ZIP with CSVs, multiple CSV files, or one JSON file with the template tables. Processing runs in the browser: files are not uploaded to the API or stored in CAIYUAN. The limit is 150 MB per import and 250 MB unpacked per ZIP.
+
+`deposits.csv` is required. `players.csv`, `withdrawals.csv`, `bonuses.csv`, `bets.csv`, and `costs.csv` expand the analysis. Common field names are detected automatically; if an export cannot be identified, download the template shown on screen and adapt the columns. If the deposits file has no currency, enter its three-letter ISO code before importing. If there is no status column, explicitly confirm that the export contains only confirmed deposits. Without that confirmation, import is rejected; blank or unknown statuses are never treated as paid deposits.
+
+After validation, select start, end, an IANA time zone, and a **day, week, or month** grouping. The panel can compare the immediately preceding interval of equal length and export the series to CSV or print/save it as PDF. The selected dates and time zone remain visible in the report.
+
+Available metrics depend on the files: deposits and depositors; average ticket and frequency; first deposit **observed in the export** and conversion when registrations are present; D1/D7/D30 retention with a complete window; days since last deposit and recency ranges; paid, pending, and rejected withdrawals and payment times; GGR and RTP; bonuses; and breakdowns by method, source, country, campaign, and provider. GGR is not profit. NGR is an operating estimate and appears only when the required cost sources are present; fixed costs may still be excluded. Missing data stays unavailable, never zero.
+
+The report uses aggregates only and rejects headers/values that look like personal data. Use pseudonymous `player_id`. First deposit and recency are limited to the history in the files: short exports cannot prove lifetime FTD or show inactivity before the source begins. The platform does not prove that every day in the selected interval was exported; zero means no matching row exists in the file. Confirm that the exports cover the full selected period.
+
 Runs **on the operator's own server**, over a 30-90 day export or over the CAIYUAN database itself, and produces an HTML report (plus PDF if Chromium/Chrome is installed) in **pt-BR, en and zh-CN**. **Nothing leaves the server**: the code uses no network.
 
 ```bash
