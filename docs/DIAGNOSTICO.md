@@ -1,5 +1,17 @@
 # Diagnóstico gratuito (`pnpm diagnostico`)
 
+## Diagnóstico visual no painel
+
+Em **Relatórios → Diagnóstico da operação**, importe um ZIP com CSVs, vários CSVs ou um JSON com as tabelas do modelo. O processamento acontece no navegador: os arquivos não são enviados para a API nem armazenados no CAIYUAN. O limite é 150 MB por importação e 250 MB descompactados por ZIP.
+
+O arquivo obrigatório é `deposits.csv`. `players.csv`, `withdrawals.csv`, `bonuses.csv`, `bets.csv` e `costs.csv` ampliam a análise. Os nomes comuns de campos são reconhecidos automaticamente; quando um export não puder ser identificado, baixe o modelo exibido na tela e adapte as colunas. Se o arquivo de depósitos não informar a moeda, informe seu código ISO de três letras antes de importar. Se não houver coluna de status, marque explicitamente que o export contém apenas depósitos confirmados. Sem essa confirmação, a importação é recusada; status vazios ou desconhecidos também não são tratados como depósitos pagos.
+
+Depois da validação, selecione início, fim, fuso IANA e agrupamento **dia, semana ou mês**. O painel também compara com o intervalo imediatamente anterior de mesma duração e permite exportar a série para CSV ou imprimir/salvar em PDF. O período e o fuso ficam visíveis junto ao relatório.
+
+As métricas disponíveis dependem dos arquivos: depósitos e depositantes; ticket médio e frequência; primeiro depósito **observado no export** e conversão quando há cadastro; retenção D1/D7/D30 com janela completa; dias desde o último depósito e faixas de recência; saques pagos, pendentes, recusados e tempos de pagamento; GGR e RTP; bônus; e cortes por método, origem, país, campanha e provedor. GGR não é lucro. NGR é estimativa operacional e só aparece com as fontes de custo necessárias; custos fixos podem continuar fora da conta. Dados ausentes ficam como indisponíveis, nunca como zero.
+
+O relatório usa somente agregados e recusa cabeçalhos/valores com aparência de dados pessoais. Use `player_id` pseudonimizado. Primeiro depósito e recência são limitados ao histórico presente nos arquivos: exportações curtas não provam o FTD de vida nem revelam inatividade anterior ao início da fonte. A plataforma não informa, por si só, se exportou todos os dias do intervalo; zero significa ausência de linhas correspondentes no arquivo. Confirme que os exports cobrem todo o período selecionado.
+
 Roda **no servidor do operador**, sobre um export de 30 a 90 dias ou sobre o próprio banco do CAIYUAN, e gera um relatório HTML (e PDF, se houver Chromium/Chrome) em **pt-BR, en e zh-CN**. **Nada sai do servidor**: o código não usa rede.
 
 ```bash

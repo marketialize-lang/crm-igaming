@@ -43,6 +43,7 @@ const NAV = [
   { href: "/wasted-bonus", icon: Ban, key: "wastedBonus" },
   { href: "/withdrawal-radar", icon: Droplets, key: "payoutRadar" },
   { href: "/reports", icon: FileBarChart, key: "reports" },
+  { href: "/reports/diagnostico", icon: FileBarChart, key: "operationDiagnosis" },
   { href: "/team-commission", icon: Coins, key: "teamCommission" },
   { href: "/whatsapp", icon: MessageCircle, key: "whatsapp" },
   { href: "/teams", icon: UsersRound, key: "teams" },
@@ -67,6 +68,7 @@ export function Shell({ children }: { children: ReactNode }) {
   const allNav = vendorQ.isSuccess ? [...NAV, { href: "/trials", icon: FlaskConical, key: "trials" } as const] : NAV;
   // "Lucro real" mostra custos e royalties: so para quem tem a permissao (dono, admin e gestor).
   const nav = allNav.filter((i) => i.key !== "finance" || (user.permissions as string[]).includes("finance.read")).filter((i) => (i.key !== "profit" && i.key !== "profitProof" && i.key !== "profitGames" && i.key !== "wastedBonus" && i.key !== "moneyQueue" && i.key !== "freeMissions" && i.key !== "gamification") || (user.permissions as string[]).includes("profit.read"));
+  const activeNavHref = nav.filter((item) => item.href === "/" ? pathname === "/" : pathname.startsWith(item.href)).sort((a, b) => b.href.length - a.href.length)[0]?.href;
   const [playerId, setPlayerId] = useState<string | null>(null);
   const [paletteOpen, setPaletteOpen] = useState(false);
   const [sidebarExpanded, setSidebarExpanded] = useState(false);
@@ -144,7 +146,7 @@ export function Shell({ children }: { children: ReactNode }) {
           </div>
           <nav id="desktop-sidebar-nav" aria-label={t("nav.navigation")} className={cn("flex min-h-0 flex-1 flex-col gap-1 overflow-y-auto overscroll-contain", sidebarExpanded ? "px-2" : "items-center px-2")}>
             {nav.map(({ href, icon: Icon, key }) => {
-              const active = href === "/" ? pathname === "/" : pathname.startsWith(href);
+              const active = href === activeNavHref;
               return (
                 <Link
                   key={href}
@@ -196,7 +198,7 @@ export function Shell({ children }: { children: ReactNode }) {
         {/* navegacao inferior (celular) */}
         <nav className="fixed inset-x-0 bottom-0 z-40 flex gap-1 overflow-x-auto border-t border-line bg-panel/95 px-1 py-2 backdrop-blur md:hidden">
           {nav.map(({ href, icon: Icon, key }) => {
-            const active = href === "/" ? pathname === "/" : pathname.startsWith(href);
+            const active = href === activeNavHref;
             return (
               <Link key={href} href={href} className={cn("flex min-w-[64px] shrink-0 flex-col items-center gap-0.5 rounded-xl px-2 py-1 text-[10px]", active ? "text-accent" : "text-muted")}>
                 <Icon size={20} />
