@@ -1,7 +1,7 @@
 import { Body, Controller, Delete, Get, HttpCode, Param, Patch, Post, Put, Query, Req } from "@nestjs/common";
 import type { SessionUser } from "@crm/shared";
 import { CurrentUser, RequirePermission, type AuthedRequest } from "../auth/permissions.js";
-import { parseBody } from "../common/http.js";
+import { badRequest, parseBody } from "../common/http.js";
 import {
   WaService, accountCreateSchema, accountPatchSchema, convPatchSchema, optInSchema, optOutSchema, pauseSchema, replySchema, riskSchema, templatePatchSchema, templateSchema,
 } from "./wa.service.js";
@@ -148,9 +148,11 @@ export class WaController {
   @Get("wa/conversations")
   @RequirePermission("players.read")
   conversations(@CurrentUser() u: SessionUser, @Query() q: Record<string, string>) {
+    for (const stamp of [q.from, q.to]) if (stamp && (!Number.isFinite(Date.parse(stamp)) || !/^\d{4}-\d{2}-\d{2}T/.test(stamp))) throw badRequest("data inválida para o filtro de conversas");
+    if (q.from && q.to && q.from > q.to) throw badRequest("o início do período deve ser anterior ao fim");
     return this.wa.listConversations(u, {
       brandId: q.brandId && q.brandId !== "all" ? q.brandId : undefined, status: q.status, assigneeId: q.assigneeId,
-      unread: q.unread === "1", cursor: q.cursor, limit: q.limit ? Number(q.limit) : undefined,
+      unread: q.unread === "1", cursor: q.cursor, limit: q.limit ? Number(q.limit) : undefined, from: q.from, to: q.to,
     });
   }
 

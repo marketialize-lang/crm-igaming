@@ -49,6 +49,7 @@ export interface SessionUser {
   permissions: Permission[];
   locale: Locale;
   brandIds: string[] | "all";
+  timezone?: string;
   /** Moeda base do dono (painel consolidado). */
   baseCurrency: string;
   twoFactorEnabled?: boolean;
@@ -182,6 +183,23 @@ export interface PlayerDetail extends PlayerCard {
 export interface DashboardSummary {
   baseCurrency: string;
   period: { from: string; to: string };
+  selectedPeriod: {
+    from: string;
+    to: string;
+    timezone: string;
+    deposits: string;
+    depositCount: number;
+    depositors: number;
+    withdrawals: string | null;
+    chargebacks: string | null;
+    netDeposits: string | null;
+    registrations: number;
+    firstDeposits: number;
+    pendingDeposits: number;
+    pendingValue: string;
+    avgTimeToFirstDepositSec: number | null;
+    secondDeposit: { rate: number | null; withinWindowRate: number | null; eligible: number; returnedCount: number; awaitingCount: number; alert: boolean };
+  };
   depositsToday: { value: string; deltaPct: number | null };
   ftdToday: { value: number; deltaPct: number | null };
   registrationsToday: { value: number; deltaPct: number | null };
@@ -194,7 +212,7 @@ export interface DashboardSummary {
   avgTimeToFirstDepositSec: number | null;
   secondDeposit: { rate: number | null; withinWindowRate: number | null; awaitingCount: number; alert: boolean };
   topSources: { label: string; type: "influencer" | "ad" | "organic" | "unknown"; ftd: number; depositedBase: string }[];
-  byBrand: { brandId: string; name: string; depositsTodayBase: string; ftdToday: number }[];
+  byBrand: { brandId: string; name: string; depositsTodayBase: string; ftdToday: number; depositsPeriodBase: string; ftdPeriod: number }[];
 }
 
 /** Mensagens do WebSocket /ws (servidor -> painel). */

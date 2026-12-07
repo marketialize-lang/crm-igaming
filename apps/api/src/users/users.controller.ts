@@ -20,6 +20,7 @@ export interface UserView {
   role: Role;
   brandIds: string[] | "all";
   locale: string;
+  timezone: string | null;
   active: boolean;
   createdAt: string;
 }
@@ -31,6 +32,7 @@ const toView = (r: Record<string, any>): UserView => ({
   role: r.role,
   brandIds: r.brand_ids === null ? "all" : r.brand_ids,
   locale: r.locale,
+  timezone: r.timezone ?? null,
   active: r.active,
   createdAt: iso(r.created_at)!,
 });

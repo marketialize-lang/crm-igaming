@@ -584,19 +584,44 @@ function randomToken(len: number) {
   return s;
 }
 
-function dayStart(t: number) {
-  const d = new Date(t);
-  d.setHours(0, 0, 0, 0);
-  return d.getTime();
+function localDay(t: number, timezone: string) {
+  const parts = new Intl.DateTimeFormat("en-CA", { timeZone: timezone, year: "numeric", month: "2-digit", day: "2-digit" }).formatToParts(new Date(t));
+  const get = (type: string) => parts.find((part) => part.type === type)?.value ?? "";
+  return `${get("year")}-${get("month")}-${get("day")}`;
+}
+function shiftCalendarDay(day: string, amount: number) {
+  const [year, month, date] = day.split("-").map(Number);
+  return new Date(Date.UTC(year!, month! - 1, date! + amount, 12)).toISOString().slice(0, 10);
+}
+function localMidnight(day: string, timezone: string) {
+  const [year, month, date] = day.split("-").map(Number);
+  const target = Date.UTC(year!, month! - 1, date!);
+  let stamp = target;
+  for (let i = 0; i < 3; i++) {
+    const parts = new Intl.DateTimeFormat("en-CA", { timeZone: timezone, year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", second: "2-digit", hourCycle: "h23" }).formatToParts(new Date(stamp));
+    const get = (type: string) => Number(parts.find((part) => part.type === type)?.value ?? 0);
+    stamp += target - Date.UTC(get("year"), get("month") - 1, get("day"), get("hour"), get("minute"), get("second"));
+  }
+  return stamp;
 }
 const pct = (a: number, b: number) => (b === 0 ? null : Math.round(((a - b) / b) * 1000) / 10);
 
-function summary(brandId?: string): DashboardSummary {
+function summary(brandId?: string, from?: string, to?: string, timezone?: string): DashboardSummary {
   const now = Date.now();
-  const today = dayStart(now);
-  const yStart = today - DAY;
-  const yNow = now - DAY;
   const list = players.filter((p) => !brandId || p.brandId === brandId);
+  const zone = timezone ?? brandById(brandId ?? "b_dragon")?.settings.timezone ?? "UTC";
+  const todayParts = new Intl.DateTimeFormat("en-CA", { timeZone: zone, year: "numeric", month: "2-digit", day: "2-digit" }).formatToParts(new Date(now));
+  const localToday = `${todayParts.find((x) => x.type === "year")?.value}-${todayParts.find((x) => x.type === "month")?.value}-${todayParts.find((x) => x.type === "day")?.value}`;
+  const today = localMidnight(localToday, zone);
+  const yStart = localMidnight(shiftCalendarDay(localToday, -1), zone);
+  const yNow = yStart + (now - today);
+  const rangeFrom = from ?? localToday;
+  const rangeTo = to ?? rangeFrom;
+  const rangeStart = localMidnight(rangeFrom, zone);
+  const rangeEnd = localMidnight(shiftCalendarDay(rangeTo, 1), zone) - 1;
+  const observationEnd = Math.min(rangeEnd, now);
+  let rangeDeposits = 0, rangeDepositCount = 0, rangeRegs = 0, rangeFtd = 0, rangePending = 0, rangePendingValue = 0;
+  const depositors = new Set<string>();
   const curOf = (p: MPlayer) => brandById(p.brandId)!.settings.currency;
   let depToday = 0,
     depY = 0,
@@ -608,7 +633,7 @@ function summary(brandId?: string): DashboardSummary {
     pendCount = 0,
     pendVal = 0;
   const byDay = new Map<string, { v: number; c: number }>();
-  for (let i = 13; i >= 0; i--) byDay.set(new Date(today - i * DAY).toISOString().slice(0, 10), { v: 0, c: 0 });
+  for (let date = rangeFrom; date <= rangeTo && byDay.size < 366; date = shiftCalendarDay(date, 1)) byDay.set(date, { v: 0, c: 0 });
   const dist = new Map<Temperature, number>(BOARD_ORDER.map((t) => [t, 0]));
   let ftd = 0,
     second = 0,
@@ -618,15 +643,18 @@ function summary(brandId?: string): DashboardSummary {
     within48 = 0,
     eligible48 = 0,
     awaiting = 0;
+  let rangeTtfdSum = 0, rangeTtfdCount = 0, rangeEligible2nd = 0, rangeSecond48h = 0, rangeReturnedSecond = 0, rangeAwaitingSecond = 0;
   const sources = new Map<string, { label: string; type: PlayerCard["source"]["type"]; ftd: number; dep: number }>();
   let atRisk = 0;
   for (const p of list) {
     const cur = curOf(p);
+    if (p.registeredAt !== null && p.registeredAt >= rangeStart && p.registeredAt <= rangeEnd) rangeRegs++;
     for (const d of p.deposits) {
       const b = toBase(d.amount, cur);
+      if (d.at >= rangeStart && d.at <= rangeEnd) { rangeDeposits += b; rangeDepositCount++; depositors.add(p.id); }
       if (d.at >= today) depToday += b;
       else if (d.at >= yStart && d.at <= yNow) depY += b;
-      const key = new Date(dayStart(d.at)).toISOString().slice(0, 10);
+      const key = localDay(d.at, zone);
       const slot = byDay.get(key);
       if (slot) {
         slot.v += b;
@@ -638,6 +666,12 @@ function summary(brandId?: string): DashboardSummary {
     else if (p.registeredAt && p.registeredAt >= yStart && p.registeredAt <= yNow) regY++;
     const f = p.deposits[0];
     if (f) {
+      if (f.at >= rangeStart && f.at <= rangeEnd) {
+        rangeFtd++;
+        if (p.registeredAt) { rangeTtfdSum += (f.at - p.registeredAt) / 1000; rangeTtfdCount++; }
+        if (observationEnd - f.at >= 48 * HOUR) { rangeEligible2nd++; if (p.deposits[1] && p.deposits[1]!.at <= observationEnd) { rangeReturnedSecond++; if (p.deposits[1]!.at - f.at <= 48 * HOUR) rangeSecond48h++; } }
+        else if (p.deposits.length === 1) rangeAwaitingSecond++;
+      }
       ftd++;
       if (f.at >= today) ftdToday++;
       else if (f.at >= yStart && f.at <= yNow) ftdY++;
@@ -653,6 +687,7 @@ function summary(brandId?: string): DashboardSummary {
       } else if (p.deposits.length === 1) awaiting++;
     }
     for (const pd of p.pending) {
+      if (pd.at >= rangeStart && pd.at <= rangeEnd) { rangePending++; rangePendingValue += toBase(pd.amount, cur); }
       if (pd.at >= today) {
         pendCount++;
         pendVal += toBase(pd.amount, cur);
@@ -664,14 +699,20 @@ function summary(brandId?: string): DashboardSummary {
     const label = p.source.label ?? "";
     const key = label || p.source.type;
     const s = sources.get(key) ?? { label, type: p.source.type, ftd: 0, dep: 0 };
-    if (f) s.ftd++;
-    s.dep += Number(c.totalDepositedBase);
+    if (f && f.at >= rangeStart && f.at <= rangeEnd) s.ftd++;
+    s.dep += p.deposits.filter((d) => d.at >= rangeStart && d.at <= rangeEnd).reduce((total, d) => total + toBase(d.amount, cur), 0);
     sources.set(key, s);
   }
   const rate = ftd ? second / ftd : null;
   return {
     baseCurrency: BASE_CURRENCY,
     period: { from: new Date(today).toISOString(), to: new Date(now).toISOString() },
+    selectedPeriod: {
+      from: rangeFrom, to: rangeTo, timezone: zone, deposits: fmt(rangeDeposits), depositCount: rangeDepositCount, depositors: depositors.size,
+      withdrawals: null, chargebacks: null, netDeposits: null, registrations: rangeRegs, firstDeposits: rangeFtd, pendingDeposits: rangePending, pendingValue: fmt(rangePendingValue),
+      avgTimeToFirstDepositSec: rangeTtfdCount ? Math.round(rangeTtfdSum / rangeTtfdCount) : null,
+      secondDeposit: { rate: rangeEligible2nd ? rangeReturnedSecond / rangeEligible2nd : null, withinWindowRate: rangeEligible2nd ? rangeSecond48h / rangeEligible2nd : null, eligible: rangeEligible2nd, returnedCount: rangeReturnedSecond, awaitingCount: rangeAwaitingSecond, alert: rangeEligible2nd >= 20 && rangeReturnedSecond / rangeEligible2nd < 0.15 },
+    },
     depositsToday: { value: fmt(depToday), deltaPct: pct(depToday, depY) },
     ftdToday: { value: ftdToday, deltaPct: pct(ftdToday, ftdY) },
     registrationsToday: { value: regToday, deltaPct: pct(regToday, regY) },
@@ -697,7 +738,13 @@ function summary(brandId?: string): DashboardSummary {
           for (const d of p.deposits) if (d.at >= today) v += toBase(d.amount, b.settings.currency);
           if (p.deposits[0] && p.deposits[0].at >= today) n++;
         }
-        return { brandId: b.id, name: b.name, depositsTodayBase: fmt(v), ftdToday: n };
+        let pv = 0, pftd = 0;
+        for (const p of players) {
+          if (p.brandId !== b.id) continue;
+          for (const d of p.deposits) if (d.at >= rangeStart && d.at <= rangeEnd) pv += toBase(d.amount, b.settings.currency);
+          if (p.deposits[0] && p.deposits[0].at >= rangeStart && p.deposits[0].at <= rangeEnd) pftd++;
+        }
+        return { brandId: b.id, name: b.name, depositsTodayBase: fmt(v), ftdToday: n, depositsPeriodBase: fmt(pv), ftdPeriod: pftd };
       }),
   };
 }
@@ -1037,11 +1084,11 @@ export const mockSource: DataSource = {
     URL.revokeObjectURL(a.href);
   },
 
-  async dashboard({ brandId }) {
+  async dashboard({ brandId, from, to, timezone }) {
     ensureSeed();
     requireSession();
     await wait(200);
-    return summary(brandId);
+    return summary(brandId, from, to, timezone);
   },
 
   async listUsers() {

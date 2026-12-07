@@ -254,10 +254,17 @@ export class DailyQueueService {
     }
   }
 
-  private async view(tx: Tx, userId: string, day: string) {
+  private async view(tx: Tx, userId: string, day: string, timezone: string) {
+    const snapshotNow = clockNow();
     const items = await rows(tx, sql`
-      select q.*, p.name, p.external_id, p.phone_cc, p.phone_last4, p.temperature, p.risk_score, p.value_tier, p.rg_level
+      select q.*, p.name, p.external_id, p.phone_cc, p.phone_last4, p.temperature, p.risk_score, p.value_tier, p.rg_level,
+             case when p.registered_at <= snap.snapshot_at then p.registered_at end as registered_at,
+             case when p.first_deposit_at <= snap.snapshot_at then p.first_deposit_at end as first_deposit_at,
+             (select max(t.occurred_at) from transactions t where t.player_id = p.id and t.brand_id = p.brand_id
+               and t.kind = 'deposit' and t.status = 'confirmado' and t.occurred_at <= snap.snapshot_at) as last_deposit_at,
+             snap.snapshot_at
       from queue_items q join players p on p.id = q.player_id
+      cross join lateral (select least(((${day}::date + 1)::timestamp at time zone ${timezone}) - interval '1 millisecond', ${snapshotNow.toISOString()}::timestamptz) as snapshot_at) snap
       where q.user_id = ${userId} and q.day = ${day}::date order by q.section, q.value_base desc, q.predicted90_base desc`);
     const sections = (Object.keys(QUEUE_SECTIONS).map(Number) as QueueSection[]).map((s) => {
       const list = items.filter((i) => i.section === s);
@@ -265,7 +272,15 @@ export class DailyQueueService {
         section: s, key: QUEUE_SECTIONS[s], count: list.length, open: list.filter((i) => i.status === "aberto").length,
         items: list.map((i) => ({
           id: i.id, brandId: i.brand_id, status: i.status, isNew: i.is_new, createdAt: iso(i.created_at), outcomeAt: iso(i.outcome_at),
-          player: { id: i.player_id, name: i.name ?? null, externalId: i.external_id, phoneMasked: i.phone_last4 ? `••••${i.phone_last4}` : null, temperature: i.temperature, riskScore: i.risk_score, valueTier: i.value_tier ?? null },
+          player: {
+            id: i.player_id, name: i.name ?? null, externalId: i.external_id,
+            phoneMasked: i.phone_last4 ? `••••${i.phone_last4}` : null, temperature: i.temperature,
+            riskScore: i.risk_score, valueTier: i.value_tier ?? null,
+            registeredAt: iso(i.registered_at), firstDepositAt: iso(i.first_deposit_at), lastDepositAt: iso(i.last_deposit_at),
+            daysSinceLastDeposit: i.last_deposit_at
+              ? Math.max(0, Math.floor((Date.parse(`${localDay(i.snapshot_at, timezone)}T00:00:00Z`) - Date.parse(`${localDay(i.last_deposit_at, timezone)}T00:00:00Z`)) / DAY_MS))
+              : null,
+          },
           reason: { code: i.reason_code, args: i.reason_args }, valueAtStakeBase: money2(i.value_base), predicted90Base: money2(i.predicted90_base),
           suggestedAction: SUGGESTED[s],
           // Secao 7 (cuidado) e nivel de dano >= 2 / cacador de bonus: nunca ha botao de oferta/bonus.
@@ -291,7 +306,7 @@ export class DailyQueueService {
       const today = localDay(clockNow(), tz);
       const day = q.day ?? today;
       if (day === today) await this.generate(tx, user.tenantId, target, clockNow());
-      return this.view(tx, target, day);
+      return this.view(tx, target, day, tz);
     });
   }
 

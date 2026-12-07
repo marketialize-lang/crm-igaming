@@ -277,12 +277,13 @@ export const GUIDES: Record<string, Record<GuideLocale, Guide>> = {
 
   "dashboard-risk": {
     "pt-BR": {
-      why: "O dashboard responde, logo ao abrir, \"como está o dia?\". A receita em risco soma o dinheiro de jogadores que costumavam depositar e estão esfriando: é o seu alvo mais lucrativo.",
-      how: "Menu Painel (primeira página). Use o seletor de casa para ver uma casa ou todas.",
+      why: "O Painel resume a operação no intervalo escolhido. Receita em risco e funil acumulado são retratos atuais/acumulados, identificados separadamente dos números do período.",
+      how: "Menu Painel (primeira página). Use os filtros de período, agrupamento e fuso para consultar uma casa ou todas.",
       steps: [
         "Escolha a casa (ou \"todas as casas\") no seletor do topo.",
-        "Leia os cartões do dia: cadastros, primeiros depósitos, depósitos e valor.",
-        "Veja o bloco de receita em risco e quantos jogadores o compõem.",
+        "Escolha Hoje, Ontem, 7 dias, Semana, Mês passado ou um intervalo personalizado; confira o fuso e o agrupamento.",
+        "Leia os cartões do período: depósitos, primeiros depósitos, cadastros e depósitos líquidos.",
+        "Confira o escopo indicado nos outros blocos: receita em risco é estimativa atual e o funil é acumulado.",
         "Aja sobre esses jogadores com uma campanha ou pela Fila do dia.",
         "Acompanhe o feed ao vivo para ver cadastros e depósitos chegando.",
       ],
@@ -293,12 +294,13 @@ export const GUIDES: Record<string, Record<GuideLocale, Guide>> = {
       ],
     },
     en: {
-      why: "The dashboard answers \"how is today going?\" the moment you open it. Revenue at risk adds up the money from players who used to deposit and are now cooling down: your most profitable target.",
-      how: "Dashboard menu (first page). Use the brand selector to see one brand or all of them.",
+      why: "The dashboard summarizes operations for the selected period. Revenue at risk and the cumulative funnel are current/cumulative views, labeled separately from period metrics.",
+      how: "Dashboard menu (first page). Use the period, grouping, and time-zone controls for one brand or all brands.",
       steps: [
         "Pick the brand (or \"all brands\") in the selector at the top.",
-        "Read today's cards: registrations, first deposits, deposits and amount.",
-        "Check the revenue at risk block and how many players make it up.",
+        "Choose Today, Yesterday, 7 days, Week, Last month, or a custom range; check the time zone and grouping.",
+        "Read the period cards: deposits, first deposits, registrations, and net deposits.",
+        "Check the scope on other blocks: revenue at risk is a current estimate and the funnel is cumulative.",
         "Act on those players with a campaign or through the Daily queue.",
         "Watch the live feed to see registrations and deposits arriving.",
       ],
@@ -309,12 +311,13 @@ export const GUIDES: Record<string, Record<GuideLocale, Guide>> = {
       ],
     },
     "zh-CN": {
-      why: "打开仪表盘就能回答「今天怎么样?」。风险收入汇总了原本经常充值、现在正在变冷的会员的资金,是最有价值的跟进目标。",
-      how: "菜单「仪表盘」(首页)。用站点选择器查看单个站点或全部站点。",
+      why: "仪表盘按所选周期汇总运营数据。风险金额和累计转化漏斗是当前/累计视图，会与周期指标明确区分。",
+      how: "菜单「仪表盘」(首页)。使用周期、分组和时区筛选查看单个或全部站点。",
       steps: [
         "在顶部选择站点(或「全部站点」)。",
-        "查看今日卡片:注册、首充、充值笔数和金额。",
-        "查看风险收入模块及构成它的会员数量。",
+        "选择今天、昨天、近 7 天、本周、上月或自定义区间，并核对时区与分组方式。",
+        "查看周期卡片:充值、首充、注册和净充值。",
+        "查看其他模块标注的范围:风险金额是当前估算,转化漏斗是累计数据。",
         "通过营销活动或「今日待办」对这些会员采取行动。",
         "关注实时动态,查看注册和充值陆续到达。",
       ],
@@ -859,10 +862,11 @@ export const GUIDES: Record<string, Record<GuideLocale, Guide>> = {
 
   "daily-queue": {
     "pt-BR": {
-      why: "A fila do dia diz à equipe quem contatar hoje, em ordem de dinheiro em jogo. Em vez de decidir na hora, cada atendente abre a fila e começa pelo topo.",
-      how: "Menu Fila do dia.",
+      why: "A Fila do dia mostra quem a equipe deveria contatar na data escolhida, em ordem de dinheiro em jogo, com os marcos do jogador e o tempo desde o último depósito.",
+      how: "Menu Fila do dia. Selecione a data do retrato operacional; para analisar semana, mês ou intervalos, use o Painel e os relatórios.",
       steps: [
-        "Abra a Fila do dia: a lista já vem ordenada pelo valor em jogo de cada jogador.",
+        "Escolha a data e abra a Fila do dia: a lista vem ordenada pelo valor em jogo de cada jogador.",
+        "Confira cadastro, primeiro e último depósito e dias desde o último depósito no fuso da casa.",
         "Clique no jogador para abrir a ficha e ver o motivo de ele estar na fila.",
         "Fale com ele pelo WhatsApp ou ofereça um bônus.",
         "Se precisar, use Reatribuir para passar o jogador a outro atendente.",
@@ -875,10 +879,11 @@ export const GUIDES: Record<string, Record<GuideLocale, Guide>> = {
       ],
     },
     en: {
-      why: "The daily queue tells your team whom to contact today, ordered by money at stake. Instead of deciding on the spot, each agent opens the queue and starts at the top.",
-      how: "Daily queue menu.",
+      why: "The Daily queue shows whom the team should contact on the selected date, ordered by money at stake, with player milestones and time since the last deposit.",
+      how: "Daily queue menu. Select a snapshot date; use the dashboard and reports for week, month, or custom-range analysis.",
       steps: [
-        "Open the Daily queue: the list is already sorted by each player's money at stake.",
+        "Select a date and open the Daily queue: the list is sorted by each player's money at stake.",
+        "Check registration, first and last deposit, and days since the last deposit in the brand's time zone.",
         "Click a player to open the card and see why they are in the queue.",
         "Talk to them on WhatsApp or offer a bonus.",
         "If needed, use Reassign to hand the player to another agent.",
@@ -891,10 +896,11 @@ export const GUIDES: Record<string, Record<GuideLocale, Guide>> = {
       ],
     },
     "zh-CN": {
-      why: "「今日待办」告诉团队今天该联系谁,并按涉及金额排序。客服无需临时判断,打开待办从最上面开始即可。",
-      how: "菜单「今日待办」。",
+      why: "「今日待办」按所选日期显示团队应联系的会员,按涉及金额排序,并展示会员关键时间点及距上次充值的天数。",
+      how: "菜单「今日待办」。选择每日快照日期；周、月或自定义区间请使用仪表盘和报表。",
       steps: [
-        "打开「今日待办」:名单已按每位会员涉及的金额排序。",
+        "选择日期并打开「今日待办」:名单已按每位会员涉及的金额排序。",
+        "按站点时区查看注册、首充、最近一次充值和距最近充值的天数。",
         "点击会员打开档案,查看其进入待办的原因。",
         "通过 WhatsApp 联系,或发放彩金。",
         "如有需要,使用「重新分配」把会员转给其他客服。",
@@ -907,10 +913,11 @@ export const GUIDES: Record<string, Record<GuideLocale, Guide>> = {
       ],
     },
     es: {
-      why: "La cola del día dice al equipo a quién contactar hoy, en orden de dinero en juego. En lugar de decidir sobre la marcha, cada agente abre la cola y empieza por arriba.",
-      how: "Menú Cola del día.",
+      why: "La Cola del día muestra a quién contactar en la fecha elegida, ordenado por el dinero en juego, con los hitos del jugador y el tiempo desde el último depósito.",
+      how: "Menú Cola del día. Elija la fecha de la foto operativa; use el Panel y los informes para analizar semanas, meses o intervalos personalizados.",
       steps: [
-        "Abra la Cola del día: la lista ya viene ordenada por el valor en juego de cada jugador.",
+        "Elija la fecha y abra la Cola del día: la lista se ordena por el valor en juego de cada jugador.",
+        "Revise el registro, el primer y último depósito y los días sin depositar según la zona horaria de la casa.",
         "Haga clic en el jugador para abrir la ficha y ver por qué está en la cola.",
         "Hable con él por WhatsApp u ofrézcale un bono.",
         "Si es necesario, use Reasignar para pasar al jugador a otro agente.",

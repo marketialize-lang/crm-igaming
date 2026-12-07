@@ -3,7 +3,7 @@ import { AiOperationsPanel } from "@/components/ai-workflows";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useTranslations } from "next-intl";
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { CheckCircle2, Gift, UserCog } from "lucide-react";
 import { api4, ds, type QueueItem, type QueueOutcome } from "@/lib/data";
 import { useApp } from "@/components/providers";
@@ -13,23 +13,28 @@ import { useErrText, useFmt, useHas } from "@/components/money-common";
 import { usePlayerDrawer } from "@/components/shell";
 import { NextBestAction } from "@/components/next-best-action";
 import { NextBestActionApprovals } from "@/components/next-best-action-approvals";
+import { dateTimeInZone } from "@/lib/format";
+import { dayInZone } from "@/components/period-filter";
 
 const OUTCOMES: QueueOutcome[] = ["contatado", "sem_resposta", "nao_quis", "depositou", "nao_contatar_hoje"];
 
 export default function QueuePage() {
   const t = useTranslations("queue");
   const has = useHas();
-  const { user, brandId } = useApp();
+  const { user, brandId, brand } = useApp();
   const fmt = useFmt();
   const manager = has("teams.manage");
   const [agentId, setAgentId] = useState("");
+  const agents = useQuery({ queryKey: ["agents"], queryFn: () => ds.listAgents(), enabled: manager });
   const userId = agentId || user.id;
-  const q = useQuery({ queryKey: ["queue", userId], queryFn: () => api4.queue(agentId || undefined) });
+  const timezone = agents.data?.find((agent) => agent.id === userId)?.timezone ?? user.timezone ?? brand?.settings.timezone ?? Intl.DateTimeFormat().resolvedOptions().timeZone ?? "UTC";
+  const [queueDay, setQueueDay] = useState(() => dayInZone(timezone));
+  useEffect(() => setQueueDay(dayInZone(timezone)), [timezone]);
+  const q = useQuery({ queryKey: ["queue", userId, queueDay], queryFn: () => api4.queue(agentId || undefined, queueDay) });
   const queuePlayerIds = [...new Set(q.data?.sections.flatMap((section) => section.items.map((item) => item.player.id)) ?? [])];
   const playerIdsKey = queuePlayerIds.join(",");
   const nba = useQuery({ queryKey: ["next-best-actions", brandId, playerIdsKey], queryFn: () => api4.nextBestActions(brandId, 200, queuePlayerIds), enabled: !!q.data && queuePlayerIds.length > 0 });
   const recommendations = new Map((nba.data?.items ?? []).map((entry) => [entry.playerId, entry.recommendation]));
-  const agents = useQuery({ queryKey: ["agents"], queryFn: () => ds.listAgents(), enabled: manager });
   const [outcomeFor, setOutcomeFor] = useState<QueueItem | null>(null);
   const [reassignFor, setReassignFor] = useState<QueueItem | null>(null);
   const d = q.data;
@@ -51,6 +56,10 @@ export default function QueuePage() {
           )
         }
       />
+      <div className="mb-4 flex flex-wrap items-end gap-2">
+        <label className="grid gap-1 text-[11px] text-muted">{t("date")}<input className="input w-auto" type="date" value={queueDay} onChange={(event) => setQueueDay(event.target.value)} /></label>
+        <button className="btn-ghost" type="button" onClick={() => setQueueDay(dayInZone(timezone))}>{t("today")}</button>
+      </div>
       <ReadOnlyNote />
       {brandId && <div className="mb-5"><AiOperationsPanel key={brandId} brandId={brandId} /></div>}
       <NextBestActionApprovals />
@@ -78,7 +87,7 @@ export default function QueuePage() {
                 ) : (
                   <ul className="divide-y divide-line/40">
                     {s.items.map((it) => (
-                      <ItemRow key={it.id} it={it} canReassign={manager} recommendation={recommendations.get(it.player.id)} onOutcome={() => setOutcomeFor(it)} onReassign={() => setReassignFor(it)} />
+                      <ItemRow key={it.id} it={it} canReassign={manager} timezone={timezone} recommendation={recommendations.get(it.player.id)} onOutcome={() => setOutcomeFor(it)} onReassign={() => setReassignFor(it)} />
                     ))}
                   </ul>
                 )}
@@ -102,11 +111,12 @@ function reasonDetail(args: Record<string, unknown>): string {
   return parts.join(" · ");
 }
 
-function ItemRow({ it, canReassign, recommendation, onOutcome, onReassign }: { it: QueueItem; canReassign: boolean; recommendation?: import("@/lib/data").NextBestActionRecommendation; onOutcome: () => void; onReassign: () => void }) {
+function ItemRow({ it, canReassign, timezone, recommendation, onOutcome, onReassign }: { it: QueueItem; canReassign: boolean; timezone: string; recommendation?: import("@/lib/data").NextBestActionRecommendation; onOutcome: () => void; onReassign: () => void }) {
   const t = useTranslations("queue");
   const has = useHas();
   const fmt = useFmt();
   const { openPlayer } = usePlayerDrawer();
+  const { locale } = useApp();
   const done = it.status !== "aberto";
   const detail = reasonDetail(it.reason.args);
   return (
@@ -118,6 +128,12 @@ function ItemRow({ it, canReassign, recommendation, onOutcome, onReassign }: { i
         </div>
         <div className="text-xs text-muted">{it.player.externalId} {it.player.phoneMasked ?? ""}</div>
       </button>
+      <div className="w-full text-[11px] leading-5 text-muted">
+        {t("registeredAt")}: <span className="text-white/80">{dateTimeInZone(it.player.registeredAt, locale, timezone)}</span>
+        <span className="mx-2">·</span>{t("firstDepositAt")}: <span className="text-white/80">{dateTimeInZone(it.player.firstDepositAt, locale, timezone)}</span>
+        <span className="mx-2">·</span>{t("lastDepositAt")}: <span className="text-white/80">{dateTimeInZone(it.player.lastDepositAt, locale, timezone)}</span>
+        {it.player.daysSinceLastDeposit !== null && <><span className="mx-2">·</span>{t("daysWithoutDeposit", { n: it.player.daysSinceLastDeposit })}</>}
+      </div>
       <TempBadge t={it.player.temperature} />
       <div className="min-w-[180px] flex-1 text-sm">
         <span>{t.has(`reason.${it.reason.code}`) ? t(`reason.${it.reason.code}`) : it.reason.code}</span>
