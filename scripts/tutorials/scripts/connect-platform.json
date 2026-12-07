@@ -160,6 +160,47 @@
         "zh-CN": "在正确站点中确认测试事件。测试载荷中不要包含玩家个人信息。 电子表格和像素代码用于补充接入。访问不是 v1 事件；像素充值只有经可信来源确认后才计入。",
         "es": "Compruebe el evento de prueba en la marca correcta. No incluya datos personales de jugadores. Las hojas de cálculo y el píxel complementan la integración. Las visitas no son eventos v1; los depósitos del píxel solo cuentan tras la confirmación de una fuente confiable."
       }
+    },
+    {
+      "kind": "code",
+      "caption": {
+        "pt-BR": "Alternativas sem webhook",
+        "en": "Alternatives to webhooks",
+        "zh-CN": "Webhook 的替代方式",
+        "es": "Alternativas al webhook"
+      },
+      "code": {
+        "pt-BR": [
+          "Integrações → Postback: copie a URL e mapeie parâmetros",
+          "Use o ID de transação enviado pela plataforma",
+          "Ou conecte banco com usuário somente leitura",
+          "Prévia de 20 linhas → testar → ativar"
+        ],
+        "en": [
+          "Integrations → Postback: copy the URL and map parameters",
+          "Use the transaction ID provided by the platform",
+          "Or connect a database with a read-only account",
+          "20-row preview → test → activate"
+        ],
+        "zh-CN": [
+          "集成 → Postback：复制 URL 并映射参数",
+          "使用平台提供的交易 ID",
+          "也可用只读账户连接数据库",
+          "预览 20 行 → 测试 → 启用"
+        ],
+        "es": [
+          "Integraciones → Postback: copie la URL y asigne los parámetros",
+          "Use el ID de transacción que envía la plataforma",
+          "O conecte una base de datos con una cuenta de solo lectura",
+          "Vista previa de 20 filas → probar → activar"
+        ]
+      },
+      "narration": {
+        "pt-BR": "Postback e banco também usam o normalizador v1 e as chaves externas para deduplicar fontes. No banco, o CAIYUAN consulta apenas linhas necessárias; configure a conta externa com permissão de leitura.",
+        "en": "Postbacks and database imports also use the v1 normalizer and external keys to deduplicate sources. The connector reads only the required rows; configure the external account with read-only permissions.",
+        "zh-CN": "Postback 和数据库导入同样使用 v1 标准化流程和外部键进行跨来源去重。连接器只读取所需行；请为外部账户配置只读权限。",
+        "es": "Los postbacks y la base de datos también usan el normalizador v1 y claves externas para deduplicar fuentes. El conector lee solo las filas necesarias; configure la cuenta externa con permisos de solo lectura."
+      }
     }
   ]
 }

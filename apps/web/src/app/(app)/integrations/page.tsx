@@ -13,6 +13,8 @@ import { dateTime } from "@/lib/format";
 import { cn } from "@/lib/cn";
 import { ScreenGuide, SpreadsheetConnector } from "@/components/spreadsheet-connector";
 import { PixelConnector } from "@/components/pixel-connector";
+import { PostbackConnector } from "@/components/postback-connector";
+import { DatabaseConnector } from "@/components/database-connector";
 
 const TRANSFORMS = ["", "cents_to_decimal", "unix_to_iso", "lowercase", "status_map"] as const;
 const CRM_FIELDS = ["event_id", "type", "occurred_at", "player_id", "name", "phone", "email", "country", "currency", "amount", "transaction_id", "ref_id", "method", "gateway", "utm_source", "utm_campaign", "fbp", "fbc", "ad_id"];
@@ -41,6 +43,7 @@ export default function IntegrationsPage() {
         <ScreenGuide brandId={brandId} />
       </div>
       <PixelConnector brandId={brandId} />
+      <div className="grid gap-5 xl:grid-cols-2"><PostbackConnector brandId={brandId}/><DatabaseConnector brandId={brandId}/></div>
       <EventsLog brandId={brandId} />
       <Examples brandId={brandId} />
     </div>

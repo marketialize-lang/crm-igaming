@@ -19,3 +19,9 @@ El modo de grabación dura hasta 60 minutos. Registra solo la etiqueta del formu
 ## Asistente con captura de pantalla
 
 El propietario o administrador puede enviar una captura de la pantalla de administración de la plataforma al asistente de configuración para localizar la exportación de informes o los ajustes de postback. CAIYUAN procesa la imagen sin almacenarla. No envíe pantallas con contraseñas, secretos ni datos personales; el asistente no los necesita.
+
+## Postback S2S y conector de base de datos
+
+En **Integraciones → Postback**, guarde el mapeo de parámetros y copie la URL de cada evento. La plataforma envía registros, depósitos, retiros, apuestas o bonos a la URL de la casa. Se necesita el ID de transacción para deduplicar depósitos y retiros entre webhook, hoja de cálculo, postback y base de datos. La firma opcional usa HMAC-SHA256 sobre los parámetros de la consulta ordenados alfabéticamente, con los encabezados `x-timestamp` y `x-signature`; la lista de IP permitidas también es opcional. Guarde el secreto que se muestra al activar la firma. Los eventos aceptados pasan por el normalizador v1 existente.
+
+En **Conector de base de datos**, indique una cuenta de solo lectura y seleccione tabla, columna de cursor y mapeo. El conector ejecuta únicamente `SELECT`, con una vista previa de 20 filas (hasta 500 por ciclo), un tiempo máximo de cinco segundos y sincronización incremental cada minuto o en el intervalo elegido. Las contraseñas se cifran. Active TLS cuando la base de datos lo requiera y use un usuario con permisos solo de lectura. Pruebe la conexión y el mapeo antes de activarlos. Las filas válidas usan el mismo normalizador v1 y las mismas claves externas de deduplicación.

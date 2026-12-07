@@ -455,6 +455,59 @@
       "depositWarning": "Browser deposit signals stay in the funnel and never count toward real profit, money automations or the withdrawal radar until confirmed by a spreadsheet, postback or database.",
       "recordingUntil": "Recording mode is active until {date}. Run the test flow; sensitive field names and entered values are not stored.",
       "hints": "Recorded form hints ({n})"
+    },
+    "postback": {
+      "title": "S2S postback",
+      "description": "Copy the event URLs into the platform or affiliate admin. Every call enters the v1 normalizer and shared deduplication.",
+      "mapping": "Parameter mapping (JSON)",
+      "ips": "Allowed IPs (optional, comma-separated)",
+      "signing": "Require optional HMAC signature",
+      "save": "Save URLs",
+      "saved": "Configuration saved.",
+      "error": "Could not save",
+      "secretOnce": "Save the signing secret; it is shown only when created.",
+      "copy": "Copy",
+      "urls": "Ready-to-copy URLs",
+      "pipeline": "Validation and ingestion use the v1 contract. CAIYUAN never sits in the payment flow.",
+      "events": {
+        "registration": "Registration",
+        "deposit": "Deposit",
+        "withdrawal": "Withdrawal",
+        "bet": "Bet",
+        "bonus": "Bonus"
+      }
+    },
+    "database": {
+      "title": "Read-only database connector",
+      "description": "Use a database login with SELECT-only permission. The connector generates bounded queries, tests the connection, previews up to 20 rows, and syncs incrementally every minute. Passwords are encrypted.",
+      "driver": "Database",
+      "host": "Host or IP",
+      "port": "Port",
+      "database": "Database",
+      "schema": "Schema",
+      "table": "Table",
+      "user": "Read-only user",
+      "password": "Password",
+      "event": "Event type",
+      "cursor": "Incremental column (id/date)",
+      "tls": "Require TLS with a valid certificate",
+      "mapping": "Column → v1 field mapping (JSON)",
+      "save": "Save connector",
+      "testPreview": "Test and preview 20 rows",
+      "activate": "Enable sync",
+      "pause": "Pause",
+      "active": "Active",
+      "inactive": "Paused",
+      "neverRun": "Not run yet",
+      "remove": "Remove",
+      "error": "Failed",
+      "events": {
+        "registration": "Registration",
+        "deposit": "Deposit",
+        "withdrawal": "Withdrawal",
+        "bet": "Bet",
+        "bonus": "Bonus"
+      }
     }
   },
   "settings": {
