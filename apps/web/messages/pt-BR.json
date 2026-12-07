@@ -189,7 +189,7 @@
     "funnelThird": "3 ou mais depósitos",
     "secondCohort": "{returned} de {eligible} jogadores com janela completa de 48 h fizeram o 2º depósito.",
     "funnelScope": "Todos os jogadores da casa; não é limitado ao período selecionado.",
-    "temperatureScope": "Situação atual dos jogadores cadastrados ou com 1º depósito no período.",
+    "temperatureScope": "Retrato atual de todos os jogadores da casa; não é limitado ao período selecionado.",
     "noMatureSecondCohort": "Ainda não há jogadores com uma janela completa de observação de 48 h neste período."
   },
   "live": {

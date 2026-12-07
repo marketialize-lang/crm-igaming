@@ -189,7 +189,7 @@
     "funnelThird": "三充及以上",
     "secondCohort": "{eligible} 位已完整观察 48 小时的会员中，有 {returned} 位完成了二充。",
     "funnelScope": "本站点所有会员；不受所选周期限制。",
-    "temperatureScope": "本周期注册或完成首充会员的当前状态。",
+    "temperatureScope": "站点所有会员的当前快照；不受所选周期限制。",
     "noMatureSecondCohort": "本周期暂无完成 48 小时观察窗口的会员。"
   },
   "live": {

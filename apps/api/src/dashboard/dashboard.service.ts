@@ -116,8 +116,7 @@ export class DashboardService {
           on ${day(sql`t.occurred_at`)} = days.d and t.kind = 'deposit' and t.status = 'confirmado' and ${tb}
         group by days.d order by days.d`);
 
-      const dist = await rows(tx, sql`select p.temperature, count(*)::int as n from players p where ${pb}
-        and (${day(sql`p.registered_at`)} between ${fromD}::date and ${toD}::date or ${day(sql`p.first_deposit_at`)} between ${fromD}::date and ${toD}::date) group by p.temperature`);
+      const dist = await rows(tx, sql`select p.temperature, count(*)::int as n from players p where ${pb} group by p.temperature`);
 
       const sources = await rows(tx, sql`
         select case when p.source_type in ('organic','unknown') then '' else coalesce(p.source_label, '') end as label, p.source_type as type,

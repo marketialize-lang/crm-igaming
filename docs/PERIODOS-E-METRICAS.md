@@ -8,7 +8,7 @@ Os filtros incluem hoje, ontem, últimos 7 dias, semana atual, mês atual, mês 
 
 A taxa de segundo depósito usa a coorte cujo primeiro depósito ocorreu no período. Para a taxa principal, só entram jogadores cuja janela de observação já completou 48 horas até o fim efetivo do período; o numerador conta quem realizou o segundo depósito até esse corte. A taxa “em 48 h” conta, entre os mesmos elegíveis, quem voltou dentro de 48 horas do primeiro depósito. Jogadores com menos de 48 horas observáveis aparecem como aguardando.
 
-Temperatura é a situação atual da coorte registrada ou com primeiro depósito no período. Receita em risco é uma estimativa baseada na situação atual. Funil é acumulado por casa. Feed ao vivo mostra eventos recentes. Esses três blocos não são séries históricas do intervalo; a tela identifica esse escopo.
+Temperatura é o retrato atual de todos os jogadores no escopo da casa e não muda com o período selecionado. Receita em risco é uma estimativa baseada na situação atual. Funil é acumulado por casa. Feed ao vivo mostra eventos recentes. Esses blocos não são séries históricas do intervalo; a tela identifica esse escopo.
 
 ## Kanban, conversas e Fila do dia
 

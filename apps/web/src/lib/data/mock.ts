@@ -694,7 +694,7 @@ function summary(brandId?: string, from?: string, to?: string, timezone?: string
       }
     }
     const c = card(p);
-    if ((p.registeredAt !== null && p.registeredAt >= rangeStart && p.registeredAt <= rangeEnd) || (f && f.at >= rangeStart && f.at <= rangeEnd)) dist.set(c.temperature, (dist.get(c.temperature) ?? 0) + 1);
+    dist.set(c.temperature, (dist.get(c.temperature) ?? 0) + 1);
     atRisk += Number(c.revenueAtRiskBase);
     const label = p.source.label ?? "";
     const key = label || p.source.type;

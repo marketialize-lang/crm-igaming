@@ -189,7 +189,7 @@
     "funnelThird": "3+ deposits",
     "secondCohort": "{returned} of {eligible} players with a complete 48-hour window made a second deposit.",
     "funnelScope": "All players at the brand; not limited to the selected period.",
-    "temperatureScope": "Current status of players registered or making a first deposit in this period.",
+    "temperatureScope": "Current snapshot of all players at the brand; not limited to the selected period.",
     "noMatureSecondCohort": "There are no players with a complete 48-hour observation window in this period yet."
   },
   "live": {
