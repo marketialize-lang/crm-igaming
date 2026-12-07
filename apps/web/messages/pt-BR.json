@@ -54,7 +54,16 @@
     "freeMissions": "Missões grátis",
     "support": "Suporte",
     "updates": "Atualizações",
-    "gamification": "Gamificação"
+    "gamification": "Gamificação",
+    "operation": "Operação",
+    "marketing": "Marketing",
+    "financial": "Financeiro",
+    "analytics": "Relatórios",
+    "management": "Gestão",
+    "system": "Sistema",
+    "menu": "Menu",
+    "openMenu": "Abrir menu",
+    "closeMenu": "Fechar menu"
   },
   "login": {
     "titleA": "Entrar no",
