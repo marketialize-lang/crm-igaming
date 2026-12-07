@@ -54,7 +54,8 @@
     "freeMissions": "Free missions",
     "support": "Support",
     "updates": "Updates",
-    "gamification": "Gamification"
+    "gamification": "Gamification",
+    "operationDiagnosis": "Operation diagnostic"
   },
   "login": {
     "titleA": "Sign in to",
@@ -4944,5 +4945,211 @@
     "loading": "Loading invite…",
     "copy": "Copy",
     "signing": "Sign the raw body with HMAC-SHA256 over timestamp.body and send X-Brand-Key, X-Timestamp, and X-Signature: sha256=<hex>."
+  },
+  "operationDiagnosis": {
+    "titleA": "OPERATION",
+    "titleB": "DIAGNOSTIC",
+    "subtitle": "Import your platform reports and inspect each period, metric, and source in your own browser.",
+    "newReport": "New diagnostic",
+    "upload": {
+      "title": "Upload exported reports",
+      "subtitle": "Choose a ZIP with CSVs, multiple CSVs, or one JSON file. Analysis runs in your browser.",
+      "processing": "Reading and validating files…",
+      "drop": "Drop your ZIP or CSV files here",
+      "accepted": "We also accept JSON with the CAIYUAN template tables.",
+      "choose": "Choose files",
+      "maxSize": "Up to 150 MB per import. Unpacked ZIP: up to 250 MB.",
+      "required": "Confirmed deposits are required. Other sources expand the analysis.",
+      "confirmedOnly": "If the file has no status column, check this only when the export contains confirmed deposits exclusively."
+    },
+    "privacy": {
+      "title": "Your files stay in this browser",
+      "body": "The diagnostic is calculated locally. Files are not uploaded to the server or saved in CAIYUAN.",
+      "localFoot": "Report calculated in this browser; selected files are not uploaded to the server."
+    },
+    "templates": {
+      "choose": "Template to download",
+      "download": "Download template"
+    },
+    "sources": {
+      "title": "Sources you can include",
+      "subtitle": "Include whatever your platform can export. Coverage shows exactly what was calculated.",
+      "players": "Registrations, country, and source.",
+      "deposits": "Amount, time, status, method, and pseudonymous identifier.",
+      "withdrawals": "Requests, payments, status, method, and processing time.",
+      "bonuses": "Grants, values, campaigns, and bonus type.",
+      "bets": "Wagers, payouts, games, providers, and pseudonymous player.",
+      "costs": "Payment fees, taxes, and royalties to estimate NGR.",
+      "required": "required",
+      "optional": "optional",
+      "noGuess": "No data, no guess",
+      "noGuessBody": "Metrics that depend on a missing source remain unavailable. Missing information is never converted to zero."
+    },
+    "errors": {
+      "generic": "These files could not be read. Check the format and try again.",
+      "timezone": "Invalid time zone. Choose an IANA zone such as America/Sao_Paulo or UTC."
+    },
+    "filesLoaded": "Files: {names}",
+    "filters": {
+      "from": "Start date",
+      "to": "End date",
+      "grain": "Group by",
+      "day": "Day",
+      "week": "Week",
+      "month": "Month",
+      "timezone": "Operation time zone",
+      "currency": "Currency",
+      "compare": "Compare with the previous interval of equal length",
+      "currencyCode": "ISO currency code (if missing from file)"
+    },
+    "actions": {
+      "csv": "Download CSV",
+      "pdf": "Print / PDF"
+    },
+    "sections": {
+      "metrics": "Period metrics",
+      "observedHelp": "Each card shows its definition and source.",
+      "trend": "Movement in the period",
+      "trendHelp": "Series grouped by {grain}.",
+      "trendFoot": "The line compares deposits with {series}; GGR can be negative.",
+      "recency": "Time since last deposit",
+      "recencyHelp": "Players with a known deposit up to the period end.",
+      "days": "days",
+      "recencyFoot": "Buckets use the selected period end. Short exports do not reveal inactivity before the data.",
+      "retention": "Return after first observed deposit",
+      "retentionHelp": "Share of players who made another deposit in each window, among cohorts with a complete window.",
+      "retained": "{returned} of {eligible} players",
+      "retentionFoot": "Cohorts without a complete window are excluded from the denominator. This is deposit retention, not all activity.",
+      "coverage": "File coverage",
+      "coverageFoot": "Coverage counts rows read; it does not guarantee the platform exported every record.",
+      "breakdown": "Period breakdown",
+      "breakdownHelp": "Table grouped by {grain} in the selected time zone.",
+      "period": "Period: {from} to {to}",
+      "limitations": "Limits and interpretation",
+      "previousValue": "Previous interval: {value}",
+      "dimensions": "Other data breakdowns",
+      "trendDepositsOnly": "The confirmed deposit series is shown; GGR data was not uploaded."
+    },
+    "status": {
+      "observed": "observed",
+      "estimate": "estimate",
+      "incomplete": "incomplete"
+    },
+    "tables": {
+      "players": "Registrations / players",
+      "deposits": "Deposits",
+      "withdrawals": "Withdrawals",
+      "bonuses": "Bonuses",
+      "bets": "Bets and payouts",
+      "costs": "Costs and fees"
+    },
+    "metrics": {
+      "deposits": "Confirmed deposits",
+      "depositors": "Unique depositors",
+      "avgDeposit": "Average deposit value",
+      "firstDeposit": "First observed deposit",
+      "registrationConversion": "Registration → first observed deposit",
+      "repeatRate": "Repeat depositors",
+      "withdrawals": "Paid withdrawals",
+      "pending": "Pending withdrawals",
+      "ggr": "GGR",
+      "rtp": "RTP",
+      "bonusRatio": "Bonus / GGR",
+      "ngr": "Estimated operating NGR",
+      "daysBetween": "Average time between deposits",
+      "dailyAverage": "Average deposits per day",
+      "daysSinceLast": "Average days since last deposit",
+      "medianDaysSinceLast": "Median days without deposit",
+      "inactive30": "Depositors inactive for over 30 days",
+      "avgPaymentTime": "Average withdrawal payment time",
+      "p90PaymentTime": "90% of withdrawals paid within",
+      "oldestPending": "Oldest pending withdrawal",
+      "withdrawalRefused": "Rejected or cancelled withdrawals"
+    },
+    "definitions": {
+      "deposits": "{n} confirmed transactions in the selected period.",
+      "depositors": "Distinct pseudonymous players with a confirmed deposit in the period.",
+      "avgDeposit": "Confirmed deposits ÷ number of confirmed transactions.",
+      "firstDeposit": "First deposit found in this export; it does not confirm complete lifetime history.",
+      "registrationConversion": "First observed deposits in the period ÷ registrations dated in the period.",
+      "repeatRate": "Depositors with more than one confirmed deposit in the period ÷ unique depositors.",
+      "withdrawals": "{n} requests with paid status; summed by payment time.",
+      "pending": "{n} pending requests; summed by request time.",
+      "ggr": "Wagered amount − payouts, from bets.csv. This is not net profit.",
+      "rtp": "Payouts ÷ wagered amount.",
+      "bonusRatio": "Bonuses granted ÷ GGR; available when both sources exist and GGR is positive.",
+      "ngr": "GGR − bonuses − fees − taxes − configured royalties. Partial estimate, not accounting profit.",
+      "daysBetween": "Mean interval between confirmed deposits observed in the file.",
+      "dailyAverage": "Confirmed deposits ÷ calendar days in the selected period.",
+      "daysSinceLast": "Mean days between the last recorded deposit and the period end.",
+      "medianDaysSinceLast": "Median days since last deposit; half of depositors were inactive for less and half for longer.",
+      "inactive30": "Players with a known deposit and more than 30 days without another deposit by the period end.",
+      "avgPaymentTime": "Mean time between requested_at and paid_at for paid requests with both timestamps.",
+      "p90PaymentTime": "90th percentile of request-to-payment time where both timestamps exist.",
+      "oldestPending": "Age of the oldest pending request at the selected period end.",
+      "withdrawalRefused": "Count of requests rejected or cancelled within the selected period.",
+      "sourceMissing": "Include the source file to calculate this metric."
+    },
+    "columns": {
+      "key": "Period",
+      "deposits": "Deposits",
+      "depositCount": "Transactions",
+      "depositors": "Unique depositors",
+      "registrations": "Registrations",
+      "ftd": "First observed deposit",
+      "withdrawalsPaid": "Paid withdrawals",
+      "bonus": "Bonuses",
+      "ggr": "GGR",
+      "pendingWithdrawal": "Pending withdrawals"
+    },
+    "coverage": {
+      "rows": "{n} rows",
+      "missing": "not uploaded"
+    },
+    "notes": {
+      "registrations": "Registrations and conversion require players.csv with registered_at.",
+      "firstDepositObserved": "“First deposit” means the first one found in this export. Include all prior player history to confirm lifetime FTD.",
+      "recencyWindow": "Recency uses the latest deposit available in the export through the period end. A short export cannot reveal inactivity before its start.",
+      "noBets": "GGR and RTP are unavailable without bets.csv.",
+      "noBonuses": "NGR does not assume bonuses are zero. Include bonuses.csv for an operating estimate.",
+      "noNetRevenue": "NGR unavailable: required payment fees, taxes, or royalties are missing. Even when calculated, NGR excludes some fixed operating costs.",
+      "noWithdrawals": "Withdrawals, pending balances, and processing times require withdrawals.csv.",
+      "manualCurrency": "The export did not include a currency; the report uses the ISO code entered before import.",
+      "assumedConfirmedDeposits": "The export has no status column; deposits are treated as confirmed based on your declaration.",
+      "exportCoverage": "Selected dates filter imported rows. Zero means no matching row exists in the file; confirm that the files cover the full interval."
+    },
+    "dimensions": {
+      "methods": "Deposits by payment method",
+      "sources": "Registrations and deposits by source",
+      "countries": "Registrations and deposits by country",
+      "providers": "Wagers, payouts, and GGR by provider",
+      "campaigns": "Bonuses by campaign/type",
+      "name": "Source / group",
+      "transactions": "Transactions",
+      "people": "Players",
+      "amount": "Amount",
+      "average": "Average ticket",
+      "registrations": "Registrations",
+      "stake": "Wagered",
+      "payout": "Payouts",
+      "ggr": "GGR",
+      "rtp": "RTP",
+      "grants": "Grants",
+      "withdrawalMethods": "Withdrawals by method",
+      "requests": "Requests",
+      "paid": "Paid",
+      "pending": "Pending",
+      "rejected": "Rejected/cancelled",
+      "averageHours": "Average time (h)",
+      "games": "Wagers and results by game"
+    },
+    "presets": {
+      "today": "Today",
+      "last7": "Last 7 days",
+      "last30": "Last 30 days",
+      "thisWeek": "This week",
+      "thisMonth": "This month",
+      "lastMonth": "Last month"
+    }
   }
 }
