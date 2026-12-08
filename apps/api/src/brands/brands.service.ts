@@ -65,6 +65,7 @@ export function defaultSettings(name: string, partial: Partial<BrandSettingsExt>
     timezone: "UTC",
     defaultLocale: "pt-BR",
     countries: [],
+    operationCountry: null,
     temperatureRules: { ...DEFAULT_TEMPERATURE_RULES },
     whiteLabel: { displayName: name, primaryColor: "#0B0B0D", accentColor: "#FF6A00" },
     chineseMetricsMode: false,
@@ -89,6 +90,7 @@ export const settingsPatchSchema = z
     }, "fuso horario IANA invalido"),
     defaultLocale: z.enum(LOCALES),
     countries: z.array(z.string().length(2)).max(250),
+    operationCountry: z.string().regex(/^[A-Z]{2}$/).nullable(),
     licenseInfo: z.string().max(500),
     temperatureRules: rulesSchema,
     whiteLabel: z.object({

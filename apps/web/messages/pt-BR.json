@@ -190,7 +190,27 @@
     "secondCohort": "{returned} de {eligible} jogadores com janela completa de 48 h fizeram o 2º depósito.",
     "funnelScope": "Todos os jogadores da casa; não é limitado ao período selecionado.",
     "temperatureScope": "Retrato atual de todos os jogadores da casa; não é limitado ao período selecionado.",
-    "noMatureSecondCohort": "Ainda não há jogadores com uma janela completa de observação de 48 h neste período."
+    "noMatureSecondCohort": "Ainda não há jogadores com uma janela completa de observação de 48 h neste período.",
+    "operationsGlobe": {
+      "eyebrow": "OPERAÇÃO GLOBAL",
+      "title": "O pulso das suas casas",
+      "description": "Veja os depósitos confirmados por país e acompanhe novas confirmações chegando ao CRM.",
+      "liveLabel": "Conexão ao vivo",
+      "globeAlt": "Globo com as casas agrupadas pelo país principal da operação",
+      "configured": "{count} país(es) configurado(s)",
+      "notMapped": "{count} país(es) sem ponto no mapa",
+      "periodTotal": "Depósitos confirmados no período",
+      "countryMarker": "{country}: {amount} no período",
+      "clearSelection": "Limpar país selecionado",
+      "countriesTitle": "Operações por país",
+      "brandCount": "{count} casa(s)",
+      "noConfiguredCountry": "Defina o país principal nas configurações de cada casa para ver a distribuição. Nenhum país é deduzido dos dados dos jogadores.",
+      "recentTitle": "Confirmações recentes",
+      "confirmedOnly": "Somente depósitos confirmados",
+      "unavailable": "Conversão indisponível",
+      "waitingEvents": "Aguardando novas confirmações. Esta lista mostra somente eventos recebidos enquanto você está conectado; importações históricas não aparecem aqui.",
+      "methodNote": "Valores somados na moeda base ({currency}) para o período selecionado e o fuso {timezone}. O mapa usa o país principal informado em cada casa; o feed ao vivo não inclui dados de jogadores."
+    }
   },
   "live": {
     "waiting": "Aguardando eventos da casa…",
@@ -705,7 +725,10 @@
       "invitePending": "Aguardando validação do técnico.",
       "inviteExpired": "O convite expirou; gere outro.",
       "inviteLanguage": "Idioma do convite"
-    }
+    },
+    "operationCountry": "País principal da operação",
+    "operationCountryUnset": "Selecione um país",
+    "operationCountryDesc": "Usado para agrupar os resultados no globo. Não representa a localização de jogadores."
   },
   "users": {
     "titleA": "Equipe e",

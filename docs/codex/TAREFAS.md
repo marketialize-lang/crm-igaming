@@ -559,3 +559,4 @@ Atualizar somente os roteiros/guias de conexão afetados nos quatro idiomas apó
 | T56 | codex/t56-atualizador-backup-rls → main | [#56](https://github.com/marketialize-lang/crm-igaming/pull/56) | Backup e rollback completos de tabelas com FORCE RLS, sem alterar permissões da API |
 | T64 | codex/t64-diagnostico-operacao → main | [#64](https://github.com/marketialize-lang/crm-igaming/pull/64) | Consultoria importável no navegador, métricas por período/fuso, comparações e cobertura explícita; validações web e i18n aprovadas |
 | T65 | codex/t65-periodos-operacao → main | [#65](https://github.com/marketialize-lang/crm-igaming/pull/65) | Painel e telas operacionais com período, fuso, datas de marcos e escopo explícito de cada métrica |
+| T66 | codex/t66-globo-operacoes-vivas → main | [#66](https://github.com/marketialize-lang/crm-igaming/pull/66) | Globo por país principal da casa, totais no período e feed ao vivo somente de depósitos confirmados sem dados pessoais |

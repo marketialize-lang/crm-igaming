@@ -16,6 +16,7 @@ import { HelpButton } from "@/components/help-button";
 import { AiAnalysisCard } from "@/components/ai-analyses";
 import { AskDataBox, ManagerPanel, TokenBalanceNotice } from "@/components/ai";
 import { PeriodFilter, usePeriodSelection } from "@/components/period-filter";
+import { OperationsGlobe } from "@/components/operations-globe";
 
 export default function DashboardPage() {
   const t = useTranslations("dashboard");
@@ -58,6 +59,8 @@ export default function DashboardPage() {
       </div>
 
       <PeriodFilter value={period.value} onPreset={period.setPreset} onFrom={period.setFrom} onTo={period.setTo} onTimezone={period.setTimezone} onGrain={period.setGrain} />
+
+      {d && <OperationsGlobe summary={d} locale={locale} currency={d.baseCurrency} timezone={period.value.timezone} />}
 
       <div className="grid gap-4 xl:grid-cols-2">
         <ManagerPanel />

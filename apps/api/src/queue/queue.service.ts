@@ -157,6 +157,14 @@ export class QueueService implements OnModuleInit, OnModuleDestroy {
 
   async afterProcess(out: ProcessOutcome) {
     if (!out.playerId) return;
+    const { RealtimeService } = await import("../realtime/realtime.service.js");
+    const realtime = this.moduleRef.get(RealtimeService, { strict: false });
+    for (const event of out.events ?? []) {
+      if (event.confirmedDeposit) realtime.emitRaw(out.tenantId, out.brandId, {
+        type: "deposit.confirmed", brandId: out.brandId,
+        occurredAt: event.confirmedDeposit.occurredAt, amountBase: event.confirmedDeposit.amountBase,
+      });
+    }
     await this.players.publishPlayer(out.tenantId, out.playerId, out.created, out.recompute, {
       eventType: out.eventType,
       // so "Depositou" quando houve deposito CONFIRMADO neste processamento (iniciado/falhou nao conta); o total vem do card ja gravado.
