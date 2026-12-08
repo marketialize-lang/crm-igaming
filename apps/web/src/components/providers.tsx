@@ -3,7 +3,7 @@ import { QueryClient, QueryClientProvider, useQuery, useQueryClient } from "@tan
 import { useLocale } from "next-intl";
 import { useRouter } from "next/navigation";
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
-import type { Brand, Locale, SessionUser, WsServerMessage } from "@crm/shared/browser";
+import type { Brand, Locale, SessionUser } from "@crm/shared/browser";
 import { ds, ApiRequestError, type LicenseStatus } from "@/lib/data";
 import { ForcePasswordChange } from "./force-password-change";
 import { LOCALE_COOKIE } from "@/i18n/config";
@@ -37,6 +37,7 @@ interface AppState {
   baseCurrency: string;
   can: (perm: SessionUser["permissions"][number]) => boolean;
   liveFeed: LiveItem[];
+  realtimeStatus: "connecting" | "connected" | "reconnecting" | "disconnected" | "demo";
   /** Plano (teste gratis / licenca). null enquanto carrega ou se a API nao tiver o recurso. */
   license: LicenseStatus | null;
   /** Teste expirado: so leitura (botoes de alteracao desligados). */
@@ -46,7 +47,9 @@ interface AppState {
 export interface LiveItem {
   id: number;
   at: number;
-  msg: WsServerMessage;
+  type: "registration" | "deposit";
+  brandId: string;
+  amountBase?: number | string | null;
 }
 
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
@@ -75,6 +78,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
   const licenseQ = useQuery({ queryKey: ["license"], queryFn: () => ds.license(), enabled: !!meQ.data && !mustChange, retry: false, refetchInterval: 10 * 60_000 });
   const [brandId, setBrandIdState] = useState("");
   const [liveFeed, setLiveFeed] = useState<LiveItem[]>([]);
+  const [realtimeStatus, setRealtimeStatus] = useState<AppState["realtimeStatus"]>(ds.mode === "mock" ? "demo" : "connecting");
   const seq = useRef(0);
 
   // Casa salva no navegador: so aceita UUID bem formado (A1 W-BAIXO); depois confere contra as casas do usuario.
@@ -132,14 +136,19 @@ export function AppProvider({ children }: { children: ReactNode }) {
   // Tempo real: atualiza caches e alimenta o feed "ao vivo".
   useEffect(() => {
     if (!meQ.data) return;
+    if (ds.mode === "mock") {
+      setRealtimeStatus("demo");
+      return;
+    }
+    const unsubscribeStatus = ds.subscribeRealtimeStatus?.(setRealtimeStatus);
     let dashTimer: ReturnType<typeof setTimeout> | null = null;
     const unsub = ds.subscribe((msg) => {
       if (msg.type === "player.updated" || msg.type === "player.created") {
         qc.setQueryData(["player", msg.card.id], undefined);
         window.dispatchEvent(new CustomEvent("crm:player", { detail: msg }));
-        setLiveFeed((f) => [{ id: ++seq.current, at: Date.now(), msg }, ...f].slice(0, 30));
+        if (msg.type === "player.created") setLiveFeed((f) => [{ id: ++seq.current, at: Date.now(), type: "registration" as const, brandId: msg.card.brandId }, ...f].slice(0, 30));
       }
-      if (msg.type === "deposit.confirmed") setLiveFeed((f) => [{ id: ++seq.current, at: Date.now(), msg }, ...f].slice(0, 30));
+      if (msg.type === "deposit.confirmed") setLiveFeed((f) => [{ id: ++seq.current, at: Date.now(), type: "deposit" as const, brandId: msg.brandId, amountBase: msg.amountBase }, ...f].slice(0, 30));
       if (msg.type === "metrics.updated" || msg.type === "player.updated" || msg.type === "player.created" || msg.type === "deposit.confirmed") {
         if (!dashTimer)
           dashTimer = setTimeout(() => {
@@ -178,6 +187,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
     });
     return () => {
       unsub();
+      unsubscribeStatus?.();
       if (dashTimer) clearTimeout(dashTimer);
     };
   }, [meQ.data, qc]);
@@ -217,6 +227,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
     baseCurrency: user.baseCurrency ?? "USD",
     can: (p) => user.permissions.includes(p) && !(licenseQ.data?.readOnly && WRITE_PERMS.has(p)),
     liveFeed,
+    realtimeStatus,
     license: licenseQ.data ?? null,
     readOnly: !!licenseQ.data?.readOnly,
   };

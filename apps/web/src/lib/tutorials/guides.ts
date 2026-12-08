@@ -277,7 +277,7 @@ export const GUIDES: Record<string, Record<GuideLocale, Guide>> = {
 
   "dashboard-risk": {
     "pt-BR": {
-      why: "O Painel resume a operação no intervalo escolhido. Receita em risco e funil acumulado são retratos atuais/acumulados, identificados separadamente dos números do período.",
+      why: "O Painel resume a operação no intervalo escolhido. O globo interativo reúne países configurados, depósitos do período e eventos recebidos nesta sessão, sem mostrar dados pessoais de jogadores.",
       how: "Menu Painel (primeira página). Use os filtros de período, agrupamento e fuso para consultar uma casa ou todas.",
       steps: [
         "Escolha a casa (ou \"todas as casas\") no seletor do topo.",
@@ -285,16 +285,19 @@ export const GUIDES: Record<string, Record<GuideLocale, Guide>> = {
         "Leia os cartões do período: depósitos, primeiros depósitos, cadastros e depósitos líquidos.",
         "Confira o escopo indicado nos outros blocos: receita em risco é estimativa atual e o funil é acumulado.",
         "Aja sobre esses jogadores com uma campanha ou pela Fila do dia.",
-        "Acompanhe o feed ao vivo para ver cadastros e depósitos chegando.",
+        "Gire o globo arrastando ou usando as setas do teclado; selecione um país no mapa ou na lista para ver as casas e os valores do período.",
+        "Se um país não aparecer, configure o país principal da operação em Configurações da casa.",
+        "Confira o status do canal em tempo real do CRM e veja no feed os cadastros e depósitos confirmados recebidos nesta sessão.",
       ],
       tips: [
-        "Se o feed ao vivo está parado, a conexão com a plataforma pode ter caído: veja Integrações.",
+        "O status do globo verifica a conexão deste painel com o CRM; ele não confirma a conexão da API ou do webhook da plataforma externa.",
+        "O feed mostra eventos recebidos após a conexão desta sessão e não exibe nomes nem IDs de jogadores. Importações históricas não aparecem nele.",
         "Compare sempre com o dia anterior, não com um número isolado.",
         "Em chinês, as variações usam vermelho para alta e verde para queda; dá para trocar nas configurações.",
       ],
     },
     en: {
-      why: "The dashboard summarizes operations for the selected period. Revenue at risk and the cumulative funnel are current/cumulative views, labeled separately from period metrics.",
+      why: "The dashboard summarizes operations for the selected period. The interactive globe combines configured countries, period deposits, and events received in this session without showing player personal data.",
       how: "Dashboard menu (first page). Use the period, grouping, and time-zone controls for one brand or all brands.",
       steps: [
         "Pick the brand (or \"all brands\") in the selector at the top.",
@@ -302,16 +305,19 @@ export const GUIDES: Record<string, Record<GuideLocale, Guide>> = {
         "Read the period cards: deposits, first deposits, registrations, and net deposits.",
         "Check the scope on other blocks: revenue at risk is a current estimate and the funnel is cumulative.",
         "Act on those players with a campaign or through the Daily queue.",
-        "Watch the live feed to see registrations and deposits arriving.",
+        "Rotate the globe by dragging or using the arrow keys; select a country on the map or list to see its brands and period values.",
+        "If a country is missing, set the brand’s primary operating country in its settings.",
+        "Check the CRM real-time channel status and review registrations and confirmed deposits received in this session.",
       ],
       tips: [
-        "If the live feed is still, the platform connection may be down: check Integrations.",
+        "The globe status checks this dashboard’s connection to the CRM; it does not confirm the external platform API or webhook connection.",
+        "The feed shows events received after this session connected and hides player names and IDs. Historical imports are not included.",
         "Always compare with the previous day, not with a lone number.",
         "In Chinese, changes use red for up and green for down; you can switch this in settings.",
       ],
     },
     "zh-CN": {
-      why: "仪表盘按所选周期汇总运营数据。风险金额和累计转化漏斗是当前/累计视图，会与周期指标明确区分。",
+      why: "仪表盘按所选周期汇总运营数据。交互式地球仪展示已配置的国家/地区、周期充值金额和本次会话收到的事件，不显示会员个人信息。",
       how: "菜单「仪表盘」(首页)。使用周期、分组和时区筛选查看单个或全部站点。",
       steps: [
         "在顶部选择站点(或「全部站点」)。",
@@ -319,25 +325,27 @@ export const GUIDES: Record<string, Record<GuideLocale, Guide>> = {
         "查看周期卡片:充值、首充、注册和净充值。",
         "查看其他模块标注的范围:风险金额是当前估算,转化漏斗是累计数据。",
         "通过营销活动或「今日待办」对这些会员采取行动。",
-        "关注实时动态,查看注册和充值陆续到达。",
+        "拖动地球仪或使用键盘方向键旋转；点击地图或列表中的国家/地区，查看站点和周期金额。",
+        "如果某个国家/地区未显示，请在站点设置中填写主要运营国家/地区。",
+        "查看 CRM 实时通道状态，并在动态列表中查看本次会话收到的注册和已确认充值事件。",
       ],
       tips: [
-        "如果实时动态停止更新,可能是与平台的连接中断,请检查「接口对接」。",
+        "地球仪状态只检查当前面板与 CRM 的连接，不代表外部平台 API 或 Webhook 已连接。",
+        "动态列表仅显示本次会话连接后收到的事件，不显示会员姓名或 ID，也不包含历史导入。",
         "始终与前一天对比,而不是只看单个数字。",
         "中文界面下涨跌颜色为红涨绿跌,可在设置中切换。",
       ],
     },
     es: {
-      why: "El dashboard responde, apenas se abre, \"¿cómo va el día?\". Los ingresos en riesgo suman el dinero de jugadores que solían depositar y se están enfriando: es su objetivo más rentable.",
+      why: "El panel resume la operación del período elegido. El globo interactivo reúne países configurados, depósitos del período y eventos recibidos en esta sesión, sin mostrar datos personales de jugadores.",
       how: "Menú Panel (primera página). Use el selector de casa para ver una casa o todas.",
       steps: [
         "Elija la casa (o \"todas las casas\") en el selector superior.",
-        "Lea las tarjetas del día: registros, primeros depósitos, depósitos y valor.",
-        "Vea el bloque de ingresos en riesgo y cuántos jugadores lo componen.",
-        "Actúe sobre esos jugadores con una campaña o desde la Cola del día.",
-        "Siga el feed en vivo para ver llegar registros y depósitos.",
+        "Gire el globo arrastrándolo o con las flechas del teclado; seleccione un país en el mapa o en la lista para ver sus casas y valores del período.",
+        "Si falta un país, configura el país principal de operación en los ajustes de la casa.",
+        "Compruebe el estado del canal en tiempo real del CRM y consulte los registros y depósitos confirmados recibidos en esta sesión.",
       ],
-      tips: ["Si el feed en vivo está detenido, la conexión con la plataforma puede haberse caído: vea Integraciones.", "Compare siempre con el día anterior, no con un número aislado.", "En chino, las variaciones usan rojo para alza y verde para baja; se puede cambiar en la configuración."],
+      tips: ["El estado del globo comprueba la conexión de este panel con el CRM; no confirma la conexión de la API o el webhook de la plataforma externa.", "El feed solo muestra eventos recibidos en esta sesión y oculta nombres e IDs de jugadores. No incluye importaciones históricas.", "En chino, las variaciones usan rojo para alza y verde para baja; se puede cambiar en la configuración."],
     },
   },
 

@@ -194,8 +194,8 @@
     "operationsGlobe": {
       "eyebrow": "OPERACIÓN GLOBAL",
       "title": "El pulso de tus casas",
-      "description": "Consulta los depósitos confirmados por país y sigue las nuevas confirmaciones que llegan al CRM.",
-      "liveLabel": "Conexión en vivo",
+      "description": "Explora tus casas en un globo interactivo y sigue los eventos recibidos por el CRM. Los países se toman de la configuración de cada casa.",
+      "liveLabel": "Canal en vivo del CRM",
       "globeAlt": "Globo que agrupa las casas por su país principal de operación",
       "configured": "{count} país(es) configurado(s)",
       "notMapped": "{count} país(es) sin punto en el mapa",
@@ -205,11 +205,25 @@
       "countriesTitle": "Operaciones por país",
       "brandCount": "{count} casa(s)",
       "noConfiguredCountry": "Indica el país principal en la configuración de cada casa para ver la distribución. No se deduce ningún país a partir de los datos de los jugadores.",
-      "recentTitle": "Confirmaciones recientes",
+      "recentTitle": "Eventos recibidos en vivo",
       "confirmedOnly": "Solo depósitos confirmados",
       "unavailable": "Conversión no disponible",
       "waitingEvents": "Esperando nuevas confirmaciones. Esta lista solo muestra eventos recibidos mientras estás conectado; las importaciones históricas no aparecen aquí.",
-      "methodNote": "Importes sumados en la moneda base ({currency}) para el período seleccionado y la zona horaria {timezone}. El mapa usa el país principal indicado en cada casa; el flujo en vivo no incluye datos de jugadores."
+      "methodNote": "Importes sumados en la moneda base ({currency}) para el período seleccionado y la zona horaria {timezone}. El mapa usa el país principal indicado en cada casa; el flujo en vivo no incluye datos de jugadores.",
+      "statusConnecting": "Conectando con el CRM",
+      "statusConnected": "CRM conectado",
+      "statusReconnecting": "Reconectando con el CRM",
+      "statusDisconnected": "CRM desconectado",
+      "statusDemo": "Modo demo",
+      "statusHelp": "Este estado comprueba la conexión de este panel con el canal en tiempo real del CRM. No confirma la conexión de la API externa de la casa.",
+      "statusScope": "Este estado comprueba la conexión de este panel con el canal en tiempo real del CRM; no comprueba la API ni el webhook de la plataforma externa.",
+      "legendConfigured": "Casa configurada",
+      "legendSelected": "Seleccionada",
+      "dragHint": "Arrastra para girar · también funcionan las flechas",
+      "sessionOnly": "Esta sesión",
+      "eventRegistration": "Registro recibido",
+      "eventDeposit": "Depósito confirmado",
+      "configureCountry": "Configurar país de operación"
     }
   },
   "live": {
@@ -217,7 +231,9 @@
     "registered": "Nuevo registro · {brand}",
     "deposited": "Depositó · total {total} · {brand}",
     "secondsAgo": "{n}s",
-    "minutesAgo": "{n}min"
+    "minutesAgo": "{n}min",
+    "eventRegistration": "Registro recibido · {brand}",
+    "eventDeposit": "Depósito confirmado · {brand}"
   },
   "board": {
     "titleA": "Kanban de",

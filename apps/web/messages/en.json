@@ -194,8 +194,8 @@
     "operationsGlobe": {
       "eyebrow": "GLOBAL OPERATIONS",
       "title": "The pulse of your brands",
-      "description": "See confirmed deposits by country and follow new confirmations as they reach your CRM.",
-      "liveLabel": "Live connection",
+      "description": "Explore your brands on an interactive globe and follow events received by the CRM. Countries come from each brand’s settings.",
+      "liveLabel": "CRM live channel",
       "globeAlt": "Globe grouping brands by their primary operating country",
       "configured": "{count} country/countries configured",
       "notMapped": "{count} country/countries without a map pin",
@@ -205,11 +205,25 @@
       "countriesTitle": "Operations by country",
       "brandCount": "{count} brand(s)",
       "noConfiguredCountry": "Set the primary country in each brand’s settings to see the distribution. No country is inferred from player data.",
-      "recentTitle": "Recent confirmations",
+      "recentTitle": "Events received live",
       "confirmedOnly": "Confirmed deposits only",
       "unavailable": "Conversion unavailable",
       "waitingEvents": "Waiting for new confirmations. This list only shows events received while you are connected; historical imports do not appear here.",
-      "methodNote": "Values are summed in the base currency ({currency}) for the selected period and {timezone} timezone. The map uses the primary country set for each brand; the live feed contains no player data."
+      "methodNote": "Values are summed in the base currency ({currency}) for the selected period and {timezone} timezone. The map uses the primary country set for each brand; the live feed contains no player data.",
+      "statusConnecting": "Connecting to CRM",
+      "statusConnected": "CRM connected",
+      "statusReconnecting": "Reconnecting to CRM",
+      "statusDisconnected": "CRM disconnected",
+      "statusDemo": "Demo mode",
+      "statusHelp": "This status checks this dashboard’s connection to the CRM real-time channel. It does not confirm the external platform API connection.",
+      "statusScope": "This checks this dashboard’s connection to the CRM real-time channel; it does not check the external platform API or webhook.",
+      "legendConfigured": "Configured brand",
+      "legendSelected": "Selected",
+      "dragHint": "Drag to rotate · arrow keys also work",
+      "sessionOnly": "This session",
+      "eventRegistration": "Registration received",
+      "eventDeposit": "Deposit confirmed",
+      "configureCountry": "Set operating country"
     }
   },
   "live": {
@@ -217,7 +231,9 @@
     "registered": "New registration · {brand}",
     "deposited": "Deposited · total {total} · {brand}",
     "secondsAgo": "{n}s",
-    "minutesAgo": "{n}m"
+    "minutesAgo": "{n}m",
+    "eventRegistration": "Registration received · {brand}",
+    "eventDeposit": "Deposit confirmed · {brand}"
   },
   "board": {
     "titleA": "Temperature",

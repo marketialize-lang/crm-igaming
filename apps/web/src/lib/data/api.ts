@@ -82,6 +82,20 @@ function ensureSocket() {
   socket.on("crm", (msg: WsServerMessage) => handlers.forEach((h) => h(msg)));
 }
 
+const realtimeStatusHandlers = new Set<(status: "connecting" | "connected" | "reconnecting" | "disconnected") => void>();
+function emitRealtimeStatus(status: "connecting" | "connected" | "reconnecting" | "disconnected") {
+  realtimeStatusHandlers.forEach((handler) => handler(status));
+}
+let socketStatusListenersReady = false;
+function attachSocketStatusListeners() {
+  if (!socket || socketStatusListenersReady) return;
+  socketStatusListenersReady = true;
+  socket.on("connect", () => emitRealtimeStatus("connected"));
+  socket.on("disconnect", () => emitRealtimeStatus("disconnected"));
+  socket.on("connect_error", () => emitRealtimeStatus("reconnecting"));
+  socket.io.on("reconnect_attempt", () => emitRealtimeStatus("reconnecting"));
+}
+
 export const apiSource: DataSource = {
   mode: "api",
   // 2FA: sem `totp` a API responde totp_required (o login pede o codigo); codigo errado = invalid_totp.
@@ -168,5 +182,12 @@ export const apiSource: DataSource = {
     return () => {
       handlers.delete(handler);
     };
+  },
+  subscribeRealtimeStatus(handler) {
+    ensureSocket();
+    attachSocketStatusListeners();
+    realtimeStatusHandlers.add(handler);
+    handler(socket?.connected ? "connected" : "connecting");
+    return () => realtimeStatusHandlers.delete(handler);
   },
 };
