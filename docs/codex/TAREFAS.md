@@ -481,7 +481,7 @@ Atualizar somente os roteiros/guias de conexão afetados nos quatro idiomas apó
 ## Estado
 
 | Tarefa | Branch | PR | Resumo |
-| T68 | codex/t68-painel-proprietario | em preparação | Central privada com guardas por identidade, RLS, métricas comerciais auditáveis e globo por país |
+| T68 | codex/t68-painel-proprietario | [#68](https://github.com/marketialize-lang/crm-igaming/pull/68) | Central privada com guardas por identidade, RLS, métricas comerciais auditáveis e globo por país |
 |---|---|---|---|
 | T61 | codex/t61-conexao-api-guiada | [#62](https://github.com/marketialize-lang/crm-igaming/pull/62) | API de leitura guiada, amostras e monitoramento; tutoriais atualizados em quatro idiomas |
 | T1 | wip/fase-1 → main | b96de4a (feito por Claude) | CI verde: typecheck, testes com Postgres, i18n e build |
