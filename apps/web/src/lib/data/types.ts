@@ -142,6 +142,7 @@ export interface DataSource {
   updateUser(id: string, patch: Partial<Pick<UserItem, "name" | "role" | "brandIds">>): Promise<UserItem>;
   // tempo real
   subscribe(handler: (msg: WsServerMessage) => void): () => void;
+  subscribeRealtimeStatus?(handler: (status: "connecting" | "connected" | "reconnecting" | "disconnected") => void): () => void;
   // senha
   changePassword(currentPassword: string, newPassword: string): Promise<void>;
   // teste gratis e licenca

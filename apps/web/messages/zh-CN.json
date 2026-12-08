@@ -194,8 +194,8 @@
     "operationsGlobe": {
       "eyebrow": "全球运营",
       "title": "各运营品牌实时脉搏",
-      "description": "按国家查看已确认存款，并实时关注新确认事件进入 CRM。",
-      "liveLabel": "实时连接",
+      "description": "在可交互的地球仪上查看各站点，并关注 CRM 收到的事件。国家/地区来自各站点的设置。",
+      "liveLabel": "CRM 实时通道",
       "globeAlt": "按主要运营国家汇总品牌的地球仪",
       "configured": "已配置 {count} 个国家",
       "notMapped": "{count} 个国家暂未显示地图标记",
@@ -205,11 +205,25 @@
       "countriesTitle": "各国运营",
       "brandCount": "{count} 个品牌",
       "noConfiguredCountry": "请在各品牌设置中填写主要运营国家以查看分布。系统不会根据玩家数据推测国家。",
-      "recentTitle": "最近确认",
+      "recentTitle": "实时收到的事件",
       "confirmedOnly": "仅显示已确认存款",
       "unavailable": "汇率转换不可用",
       "waitingEvents": "正在等待新的确认事件。此列表只显示您在线后收到的事件；历史导入不会显示在这里。",
-      "methodNote": "金额按所选期间及 {timezone} 时区，以基础货币（{currency}）汇总。地图使用各品牌设置的主要运营国家；实时信息流不包含玩家数据。"
+      "methodNote": "金额按所选期间及 {timezone} 时区，以基础货币（{currency}）汇总。地图使用各品牌设置的主要运营国家；实时信息流不包含玩家数据。",
+      "statusConnecting": "正在连接 CRM",
+      "statusConnected": "CRM 已连接",
+      "statusReconnecting": "正在重新连接 CRM",
+      "statusDisconnected": "CRM 已断开",
+      "statusDemo": "演示模式",
+      "statusHelp": "此状态检查当前面板与 CRM 实时通道的连接，不代表外部平台 API 已连接。",
+      "statusScope": "此状态仅检查当前面板与 CRM 实时通道的连接；不会检查外部平台 API 或 Webhook。",
+      "legendConfigured": "已配置站点",
+      "legendSelected": "已选中",
+      "dragHint": "拖动旋转 · 也可使用键盘方向键",
+      "sessionOnly": "当前会话",
+      "eventRegistration": "收到注册事件",
+      "eventDeposit": "充值已确认",
+      "configureCountry": "设置运营国家/地区"
     }
   },
   "live": {
@@ -217,7 +231,9 @@
     "registered": "新注册 · {brand}",
     "deposited": "已充值 · 累计 {total} · {brand}",
     "secondsAgo": "{n}秒",
-    "minutesAgo": "{n}分"
+    "minutesAgo": "{n}分",
+    "eventRegistration": "收到注册事件 · {brand}",
+    "eventDeposit": "充值已确认 · {brand}"
   },
   "board": {
     "titleA": "会员",

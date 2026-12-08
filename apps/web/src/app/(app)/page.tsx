@@ -4,14 +4,13 @@ import { useTranslations } from "next-intl";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { Bar, BarChart, Cell, Pie, PieChart, ResponsiveContainer, Tooltip, XAxis, YAxis, CartesianGrid } from "recharts";
-import { ArrowUpRight, AlertTriangle, Clock, Flame, Hourglass, Users2, Wallet, Repeat, Radio } from "lucide-react";
+import { ArrowUpRight, AlertTriangle, Clock, Flame, Hourglass, Users2, Wallet, Repeat } from "lucide-react";
 import { TEMPERATURE_COLORS, TEMPERATURE_ICONS, type DashboardSummary } from "@crm/shared/browser";
 import { ds } from "@/lib/data";
 import { useApp } from "@/components/providers";
 import { Delta, Skeleton } from "@/components/ui";
 import { money, num, percent, duration, dateShort } from "@/lib/format";
 import { cn } from "@/lib/cn";
-import { LiveFeed } from "@/components/live-feed";
 import { HelpButton } from "@/components/help-button";
 import { AiAnalysisCard } from "@/components/ai-analyses";
 import { AskDataBox, ManagerPanel, TokenBalanceNotice } from "@/components/ai";
@@ -49,11 +48,7 @@ export default function DashboardPage() {
           <p className="page-title-sub mt-1.5 text-sm text-muted">{brand ? t("subtitleBrand", { brand: brand.name }) : t("subtitleAll")}</p>
         </div>
         <div className="flex items-center gap-2 text-xs text-muted">
-          <span className="relative flex h-2 w-2">
-            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-up opacity-75" />
-            <span className="relative inline-flex h-2 w-2 rounded-full bg-up" />
-          </span>
-          {t("live")} · {t("baseCurrency", { cur })}
+          {t("baseCurrency", { cur })}
           <HelpButton />
         </div>
       </div>
@@ -221,12 +216,6 @@ export default function DashboardPage() {
                   </div>
                 </div>
               )}
-              <div className="card p-5" data-tour="dash-live-feed">
-                <h2 className="mb-3 flex items-center gap-2 font-display text-2xl leading-none">
-                  <Radio size={18} className="text-accent" /> {t("liveFeed")}
-                </h2>
-                <LiveFeed />
-              </div>
             </div>
           </div>
         </>
