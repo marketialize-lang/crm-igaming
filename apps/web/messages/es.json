@@ -1646,7 +1646,9 @@
     "purgeTitle": "¿Borrar esta prueba?",
     "purgeText": "Todos los datos de {company} se borran ahora y no se pueden recuperar (solo queda el registro del lead). Escriba el nombre de la empresa para confirmar.",
     "empty": "Ninguna prueba aquí.",
-    "privacy": "Los datos de cada prueba están aislados por empresa. Esta pantalla muestra solo los datos de contacto del lead y números agregados."
+    "privacy": "Los datos de cada prueba están aislados por empresa. Esta pantalla muestra solo los datos de contacto del lead y números agregados.",
+    "customDays": "Duración personalizada (1–60 días)",
+    "daysRange": "Escriba un número entero del 1 al 60."
   },
   "statementLink": {
     "manageTitle": "Extracto por enlace",

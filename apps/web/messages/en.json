@@ -1646,7 +1646,9 @@
     "purgeTitle": "Delete this trial?",
     "purgeText": "All data of {company} is deleted now and cannot be recovered (only the lead record stays). Type the company name to confirm.",
     "empty": "No trials here.",
-    "privacy": "Each trial's data is isolated per company. This screen shows only lead contact details and aggregate numbers."
+    "privacy": "Each trial's data is isolated per company. This screen shows only lead contact details and aggregate numbers.",
+    "customDays": "Custom duration (1–60 days)",
+    "daysRange": "Enter a whole number from 1 to 60 days."
   },
   "statementLink": {
     "manageTitle": "Shareable statement",

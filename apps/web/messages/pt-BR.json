@@ -1646,7 +1646,9 @@
     "purgeTitle": "Apagar este teste?",
     "purgeText": "Todos os dados de {company} são apagados agora e não podem ser recuperados (fica só o registro do lead). Digite o nome da empresa para confirmar.",
     "empty": "Nenhum teste aqui.",
-    "privacy": "Os dados de cada teste ficam isolados por empresa. Esta tela mostra só os dados de contato do lead e números agregados."
+    "privacy": "Os dados de cada teste ficam isolados por empresa. Esta tela mostra só os dados de contato do lead e números agregados.",
+    "customDays": "Duração personalizada (1–60 dias)",
+    "daysRange": "Informe um número inteiro de 1 a 60 dias."
   },
   "statementLink": {
     "manageTitle": "Extrato por link",

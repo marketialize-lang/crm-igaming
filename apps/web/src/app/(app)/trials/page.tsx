@@ -122,6 +122,10 @@ function ExtendModal({ trial, onClose }: { trial: VendorTrial; onClose: () => vo
   const [error, setError] = useState<string | null>(null);
   async function submit() {
     setError(null);
+    if (!Number.isInteger(days) || days < 1 || days > 60) {
+      setError(t("daysRange"));
+      return;
+    }
     try {
       await ds.vendorExtendTrial(trial.tenantId, days);
       qc.invalidateQueries({ queryKey: ["vendor-trials"] });
@@ -141,6 +145,7 @@ function ExtendModal({ trial, onClose }: { trial: VendorTrial; onClose: () => vo
             </button>
           ))}
         </div>
+        <label className="grid gap-1 text-xs text-muted">{t("customDays")}<input className="input w-36" type="number" inputMode="numeric" min={1} max={60} step={1} value={days} onChange={(event) => setDays(event.target.value === "" ? 0 : Number(event.target.value))} /></label>
         {error && <p className="rounded-lg border border-red-500/30 bg-red-500/10 px-3 py-2 text-sm text-red-300">{error}</p>}
         <div className="flex justify-end gap-2">
           <button className="btn-ghost" onClick={onClose}>
