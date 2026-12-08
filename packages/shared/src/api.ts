@@ -62,6 +62,8 @@ export interface BrandSettings {
   timezone: string; // IANA, ex.: "America/Sao_Paulo", "Asia/Manila"
   defaultLocale: Locale;
   countries: string[]; // informativo (A1): o operador pode marcar paises da licenca
+  /** País principal da operação, usado para agrupar métricas; nunca é inferido dos jogadores. */
+  operationCountry?: string | null;
   licenseInfo?: string;
   temperatureRules: TemperatureRules;
   whiteLabel: { displayName: string; logoUrl?: string; primaryColor: string; accentColor: string };
@@ -220,6 +222,7 @@ export type WsServerMessage =
   | { type: "player.updated"; card: PlayerCard; from: Temperature | null; to: Temperature; depositConfirmed?: boolean; eventType?: string }
   | { type: "player.created"; card: PlayerCard }
   | { type: "metrics.updated"; brandId: string }
+  | { type: "deposit.confirmed"; brandId: string; occurredAt: string; amountBase: string | null }
   | { type: "event.ingested"; brandId: string; eventType: string; status: "accepted" | "duplicate" | "rejected" }
   | { type: "audit.alert"; action: string; by: string; at: string }
   | { type: "wa.inbound"; brandId: string; conversationId: string; playerId: string | null; at: string }

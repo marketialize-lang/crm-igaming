@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import { useQueryClient } from "@tanstack/react-query";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { Copy, Plus, Save, Thermometer, Palette, Globe2, Languages } from "lucide-react";
 import { TEMPERATURE_COLORS, TEMPERATURE_ICONS, validateRules, type Brand, type BrandSettings, type Locale, type TemperatureRules } from "@crm/shared/browser";
@@ -22,6 +22,7 @@ const CURRENCIES = ["USD", "BRL", "INR", "PHP", "MXN", "EUR", "USDT", "IDR", "VN
 
 function BrandSettingsPanel() {
   const t = useTranslations("settings");
+  const locale = useLocale();
   const tc = useTranslations("common");
   const tt = useTranslations("temp");
   const { brands, can, setBrandId } = useApp();
@@ -48,6 +49,11 @@ function BrandSettingsPanel() {
       return ["UTC", "America/Sao_Paulo", "Asia/Manila", "Asia/Kolkata", "America/New_York"];
     }
   }, []);
+  const operationCountries = useMemo(() => {
+    const codes = "AD,AE,AF,AG,AI,AL,AM,AO,AQ,AR,AS,AT,AU,AW,AX,AZ,BA,BB,BD,BE,BF,BG,BH,BI,BJ,BL,BM,BN,BO,BQ,BR,BS,BT,BV,BW,BY,BZ,CA,CC,CD,CF,CG,CH,CI,CK,CL,CM,CN,CO,CR,CU,CV,CW,CX,CY,CZ,DE,DJ,DK,DM,DO,DZ,EC,EE,EG,EH,ER,ES,ET,FI,FJ,FK,FM,FO,FR,GA,GB,GD,GE,GF,GG,GH,GI,GL,GM,GN,GP,GQ,GR,GS,GT,GU,GW,GY,HK,HM,HN,HR,HT,HU,ID,IE,IL,IM,IN,IO,IQ,IR,IS,IT,JE,JM,JO,JP,KE,KG,KH,KI,KM,KN,KP,KR,KW,KY,KZ,LA,LB,LC,LI,LK,LR,LS,LT,LU,LV,LY,MA,MC,MD,ME,MF,MG,MH,MK,ML,MM,MN,MO,MP,MQ,MR,MS,MT,MU,MV,MW,MX,MY,MZ,NA,NC,NE,NF,NG,NI,NL,NO,NP,NR,NU,NZ,OM,PA,PE,PF,PG,PH,PK,PL,PM,PN,PR,PS,PT,PW,PY,QA,RE,RO,RS,RU,RW,SA,SB,SC,SD,SE,SG,SH,SI,SJ,SK,SL,SM,SN,SO,SR,SS,ST,SV,SX,SY,SZ,TC,TD,TF,TG,TH,TJ,TK,TL,TM,TN,TO,TR,TT,TV,TW,TZ,UA,UG,UM,US,UY,UZ,VA,VC,VE,VG,VI,VN,VU,WF,WS,YE,YT,ZA,ZM,ZW".split(",");
+    const names = new Intl.DisplayNames([locale], { type: "region" });
+    return codes.map((code) => ({ code, name: names.of(code) ?? code })).sort((a, b) => a.name.localeCompare(b.name, locale));
+  }, [locale]);
 
   useEffect(() => {
     if (brand) {
@@ -230,6 +236,14 @@ function BrandSettingsPanel() {
                 onChange={(e) => setS({ ...s, countries: e.target.value.toUpperCase().split(/[\s,]+/).filter(Boolean) })}
                 disabled={!editable}
               />
+            </div>
+            <div>
+              <label className="label">{t("operationCountry")}</label>
+              <select className="input" value={s.operationCountry ?? ""} onChange={(e) => setS({ ...s, operationCountry: e.target.value || null })} disabled={!editable}>
+                <option value="">{t("operationCountryUnset")}</option>
+                {operationCountries.map((c) => <option key={c.code} value={c.code}>{c.name} ({c.code})</option>)}
+              </select>
+              <p className="mt-1 text-[11px] text-muted">{t("operationCountryDesc")}</p>
             </div>
             <div className="sm:col-span-2">
               <label className="label">{t("license")}</label>

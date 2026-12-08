@@ -35,7 +35,10 @@ export interface ProcessedEvent {
   eventId?: string;
   receivedAt?: Date;
   historical?: boolean;
+  confirmedDeposit?: { occurredAt: string; amountBase: string | null };
 }
+
+interface ConfirmedDepositTransition { occurredAt: string; amountBase: string | null }
 
 export interface ProcessOutcome {
   tenantId: string;
@@ -74,7 +77,7 @@ export class ProcessorService {
         const settings = brand!.settings as BrandSettingsExt;
         const ev = raw.payload as Ev;
         const { playerId, created, adopted } = await this.ensurePlayer(tx, tenantId, raw.brand_id, ev.player_id, ev.type === "cadastro", ev, settings);
-        await this.apply(tx, tenantId, raw.brand_id, playerId, adopted && ev.type === "cadastro" ? stripAdoptedClaims(ev) : ev, settings);
+        const confirmedDeposit = await this.apply(tx, tenantId, raw.brand_id, playerId, adopted && ev.type === "cadastro" ? stripAdoptedClaims(ev) : ev, settings);
         const recompute = await this.stats.recompute(tx, playerId, settings);
         await tx.execute(sql`update events_raw set status = 'processed', processed_at = now(), error = null where id = ${rawId}`);
         const fresh = raw.fresh && !raw.historical;
@@ -84,6 +87,7 @@ export class ProcessorService {
           events: [{
             type: ev.type, fresh, transactionId: (ev as any).transaction_id ?? null, occurredAt: new Date(ev.occurred_at),
             rawId: String(raw.id), eventId: raw.event_id ?? ev.event_id, receivedAt: new Date(raw.received_at), historical: !!raw.historical,
+            ...(confirmedDeposit && raw.fresh && !raw.historical ? { confirmedDeposit } : {}),
           }],
         };
       });
@@ -119,10 +123,11 @@ export class ProcessorService {
       for (const raw of pending) {
         let ev = raw.payload as Ev;
         if (adopted && ev.type === "cadastro") ev = stripAdoptedClaims(ev);
-        await this.apply(tx, tenantId, first.brand_id, playerId, ev, settings);
+        const confirmedDeposit = await this.apply(tx, tenantId, first.brand_id, playerId, ev, settings);
         events.push({
           type: ev.type, fresh: raw.fresh && !raw.historical, transactionId: (ev as any).transaction_id ?? null, occurredAt: new Date(ev.occurred_at),
           rawId: String(raw.id), eventId: raw.event_id ?? ev.event_id, receivedAt: new Date(raw.received_at), historical: !!raw.historical,
+          ...(confirmedDeposit && raw.fresh && !raw.historical ? { confirmedDeposit } : {}),
         });
       }
       const recompute = await this.stats.recompute(tx, playerId, settings);
@@ -171,7 +176,7 @@ export class ProcessorService {
     return { playerId: r!.id, created: true };
   }
 
-  private async apply(tx: Tx, tenantId: string, brandId: string, playerId: string, ev: Ev, settings: BrandSettingsExt): Promise<void> {
+  private async apply(tx: Tx, tenantId: string, brandId: string, playerId: string, ev: Ev, settings: BrandSettingsExt): Promise<ConfirmedDepositTransition | null | void> {
     const at = new Date(ev.occurred_at);
     switch (ev.type) {
       case "cadastro":
@@ -339,6 +344,13 @@ export class ProcessorService {
   }
 
   private async upsertTx(tx: Tx, tenantId: string, brandId: string, playerId: string, kind: string, status: string, rank: number, ev: Ev, at: Date) {
+    let wasConfirmed = false;
+    if (kind === "deposit" && status === "confirmado") {
+      // Serializa estados da mesma transação. Só a primeira transição para confirmado gera um pulso ao vivo.
+      await tx.execute(sql`select pg_advisory_xact_lock(hashtext(${`${brandId}:deposit:${ev.transaction_id}`}))`);
+      const prior = await one(tx, sql`select status from transactions where brand_id = ${brandId} and kind = 'deposit' and transaction_id = ${ev.transaction_id} for update`);
+      wasConfirmed = prior?.status === "confirmado";
+    }
     const amount: string | null = ev.amount ?? null;
     const currency: string | null = ev.currency ?? null;
     let amountBase: string | null = null;
@@ -366,6 +378,10 @@ export class ProcessorService {
         occurred_at = excluded.occurred_at, updated_at = now()
       where excluded.state_rank > transactions.state_rank
          or (excluded.state_rank = transactions.state_rank and excluded.occurred_at >= transactions.occurred_at)`);
+    if (kind === "deposit" && status === "confirmado" && !wasConfirmed) {
+      const saved = await one(tx, sql`select status, amount_base from transactions where brand_id = ${brandId} and kind = 'deposit' and transaction_id = ${ev.transaction_id}`);
+      if (saved?.status === "confirmado") return { occurredAt: at.toISOString(), amountBase: saved.amount_base == null ? null : String(saved.amount_base) };
+    }
     // Evento de estado "menor" que chegou atrasado: nao muda o estado, mas completa dados e o primeiro horario visto.
     await tx.execute(sql`
       update transactions set first_seen_at = least(first_seen_at, ${at}),
@@ -373,6 +389,7 @@ export class ProcessorService {
              amount_base = coalesce(amount_base, ${amountBase}::numeric),
              bonus_id = coalesce(bonus_id, ${typeof ev.bonus_id === "string" ? ev.bonus_id : null})
       where brand_id = ${brandId} and kind = ${kind} and transaction_id = ${ev.transaction_id}`);
+    return null;
   }
 
   private async applyBonus(tx: Tx, tenantId: string, brandId: string, playerId: string, ev: Ev, at: Date) {

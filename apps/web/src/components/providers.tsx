@@ -139,7 +139,8 @@ export function AppProvider({ children }: { children: ReactNode }) {
         window.dispatchEvent(new CustomEvent("crm:player", { detail: msg }));
         setLiveFeed((f) => [{ id: ++seq.current, at: Date.now(), msg }, ...f].slice(0, 30));
       }
-      if (msg.type === "metrics.updated" || msg.type === "player.updated" || msg.type === "player.created") {
+      if (msg.type === "deposit.confirmed") setLiveFeed((f) => [{ id: ++seq.current, at: Date.now(), msg }, ...f].slice(0, 30));
+      if (msg.type === "metrics.updated" || msg.type === "player.updated" || msg.type === "player.created" || msg.type === "deposit.confirmed") {
         if (!dashTimer)
           dashTimer = setTimeout(() => {
             dashTimer = null;

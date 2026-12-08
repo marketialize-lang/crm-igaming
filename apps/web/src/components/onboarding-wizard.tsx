@@ -365,7 +365,7 @@ function BrandStep({ brands, hasBrand, currency, onCreated }: { brands: { id: st
     setBusy(true);
     setErr(null);
     try {
-      const b = await ds.createBrand({ name: name.trim(), settings: { currency: cur, timezone: tz, countries: [country], defaultLocale: locale } });
+      const b = await ds.createBrand({ name: name.trim(), settings: { currency: cur, timezone: tz, countries: [country], operationCountry: country, defaultLocale: locale } });
       await onCreated(b.id);
     } catch (e) {
       setErr(e instanceof Error ? e.message : String(e));

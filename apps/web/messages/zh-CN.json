@@ -190,7 +190,27 @@
     "secondCohort": "{eligible} 位已完整观察 48 小时的会员中，有 {returned} 位完成了二充。",
     "funnelScope": "本站点所有会员；不受所选周期限制。",
     "temperatureScope": "站点所有会员的当前快照；不受所选周期限制。",
-    "noMatureSecondCohort": "本周期暂无完成 48 小时观察窗口的会员。"
+    "noMatureSecondCohort": "本周期暂无完成 48 小时观察窗口的会员。",
+    "operationsGlobe": {
+      "eyebrow": "全球运营",
+      "title": "各运营品牌实时脉搏",
+      "description": "按国家查看已确认存款，并实时关注新确认事件进入 CRM。",
+      "liveLabel": "实时连接",
+      "globeAlt": "按主要运营国家汇总品牌的地球仪",
+      "configured": "已配置 {count} 个国家",
+      "notMapped": "{count} 个国家暂未显示地图标记",
+      "periodTotal": "所选期间已确认存款",
+      "countryMarker": "{country}：期间金额 {amount}",
+      "clearSelection": "清除所选国家",
+      "countriesTitle": "各国运营",
+      "brandCount": "{count} 个品牌",
+      "noConfiguredCountry": "请在各品牌设置中填写主要运营国家以查看分布。系统不会根据玩家数据推测国家。",
+      "recentTitle": "最近确认",
+      "confirmedOnly": "仅显示已确认存款",
+      "unavailable": "汇率转换不可用",
+      "waitingEvents": "正在等待新的确认事件。此列表只显示您在线后收到的事件；历史导入不会显示在这里。",
+      "methodNote": "金额按所选期间及 {timezone} 时区，以基础货币（{currency}）汇总。地图使用各品牌设置的主要运营国家；实时信息流不包含玩家数据。"
+    }
   },
   "live": {
     "waiting": "等待站点推送事件…",
@@ -705,7 +725,10 @@
       "invitePending": "正在等待技术人员验证。",
       "inviteExpired": "邀请已过期，请重新生成。",
       "inviteLanguage": "邀请语言"
-    }
+    },
+    "operationCountry": "主要运营国家",
+    "operationCountryUnset": "请选择国家",
+    "operationCountryDesc": "用于在地球仪上汇总结果，不代表玩家所在地。"
   },
   "users": {
     "titleA": "团队与",
