@@ -69,6 +69,10 @@ type Ext = Pick<
   | "vendorExtendTrial"
   | "vendorPurgeTrial"
   | "vendorLeadsCsv"
+  | "productOwnerAccess"
+  | "productOwnerOverview"
+  | "productOwnerCreateSale"
+  | "productOwnerTransition"
 >;
 
 export interface MockCtx {
@@ -719,6 +723,18 @@ export function mockExtensions(ctx: MockCtx): Ext {
       a.href = URL.createObjectURL(blob);
       a.download = "leads-testes.csv";
       a.click();
+    },
+    async productOwnerAccess() {
+      throw new ApiRequestError(404, "not_found", "Central privada indisponível no modo de demonstração");
+    },
+    async productOwnerOverview() {
+      throw new ApiRequestError(404, "not_found", "Central privada indisponível no modo de demonstração");
+    },
+    async productOwnerCreateSale() {
+      throw new ApiRequestError(404, "not_found", "Central privada indisponível no modo de demonstração");
+    },
+    async productOwnerTransition() {
+      throw new ApiRequestError(404, "not_found", "Central privada indisponível no modo de demonstração");
     },
   };
 }

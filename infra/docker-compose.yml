@@ -53,6 +53,7 @@ x-api-env: &api-env
   DEPLOYMENT_MODE: ${DEPLOYMENT_MODE:-self_hosted}
   # Unico tenant que ve o painel "Testes gratis" (install.sh --trial cria e grava). Ver docs/OPERACAO-TRIAL.md
   TRIAL_VENDOR_TENANT_ID: ${TRIAL_VENDOR_TENANT_ID:-}
+  PRODUCT_OWNER_ADMIN_EMAIL: ${PRODUCT_OWNER_ADMIN_EMAIL:-}
   WALLET_VENDOR_TENANT_ID: ${WALLET_VENDOR_TENANT_ID:-}
   TRIAL_DAYS: ${TRIAL_DAYS:-2}
   TRIAL_RETENTION_DAYS: ${TRIAL_RETENTION_DAYS:-7}

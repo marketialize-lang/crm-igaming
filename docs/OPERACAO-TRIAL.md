@@ -74,6 +74,15 @@ Limites por tenant de teste (a API aplica; valores sugeridos): 3 casas, 5 usuár
 | Espaço em disco | alerta acima de 80%: `df -h`; os testes expirados liberam espaço no dia da exclusão |
 | Backups | diários no R2; restauração testada 1×/mês. Backups seguem a regra de ciclo de vida do R2 (≤30 dias): um tenant apagado some dos backups no máximo 30 dias depois — informe isso no termo do teste |
 
+
+## 5.1 Central privada do proprietário do produto
+
+O painel `/product-owner` é uma área administrativa separada do painel do dono de cada casa. Para habilitá-lo, defina `PRODUCT_OWNER_ADMIN_EMAIL` no `.env` da instalação que hospeda o produto com o e-mail exato da conta CAIYUAN cujo papel é `owner`; reinicie a API. Valor vazio mantém a central desligada. O servidor valida papel e e-mail em cada chamada; o menu só aparece depois que a API confirma o acesso.
+
+O painel registra números comerciais do período e fuso selecionados. Cadastros e testes só ficam disponíveis no modo `hosted_trial` com `TRIAL_VENDOR_TENANT_ID`. A conversão usa apenas testes verificados com janela completa de 30 dias e venda vinculada. País é o país comercial informado no cadastro, nunca localização dos jogadores. A receita aparece por moeda, sem conversão ou soma entre moedas.
+
+Compras não são recebidas automaticamente: o proprietário registra uma referência curta de confirmação, o valor e a moeda; em seguida marca emissão, entrega e instalação. O painel não processa pagamentos e não gera o arquivo `.lic`; siga o processo de licença já existente antes de registrar essas etapas. Não cole comprovantes bancários, dados de cartão, segredos ou credenciais. As tabelas novas são isoladas por tenant com RLS forçada e cada alteração entra na auditoria.
+
 ## 6. Tamanho do servidor e custos (estimativa — confira os preços atuais do provedor)
 
 | Testes ativos ao mesmo tempo | VPS sugerido | Faixa de preço (USD/mês) |

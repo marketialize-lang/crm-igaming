@@ -77,6 +77,8 @@ export const config = {
    * Em producao no modo hosted_trial a API nao sobe sem ele (bootstrap).
    */
   trialVendorTenantId: process.env.TRIAL_VENDOR_TENANT_ID ?? "",
+  /** Identidade global do proprietário do produto; vazio = central administrativa desligada. */
+  productOwnerAdminEmail: (process.env.PRODUCT_OWNER_ADMIN_EMAIL ?? "").trim().toLowerCase(),
   /** Carteira de creditos (modo revenda): tenant do vendedor da instancia (recarrega e configura qualquer carteira). Vazio = rotas de vendedor e recarga DESLIGADAS (falha fechada). */
   get walletVendorTenantId(): string { return process.env.WALLET_VENDOR_TENANT_ID ?? ""; },
   /** V11-2: robo de primeira resposta, por casa. Teto de contatos esqueleto novos e de respostas por hora e por dia (tambem lidos na hora, para teste). */

@@ -18,6 +18,8 @@ import {
   type JourneyTemplate,
   type LangText,
   type MessageTemplate,
+  type ProductOwnerOverview,
+  type ProductOwnerSaleAction,
   type Team,
   type TeamKind,
   type UserLite,
@@ -35,6 +37,7 @@ type F2 = Pick<
   | "listTeams" | "updateTeam" | "transferPortfolio" | "createTeam" | "setTeamMembers" | "listAgents"
   | "twoFactorSetup" | "twoFactorEnable" | "twoFactorDisable"
   | "vendorTrials" | "vendorExtendTrial" | "vendorPurgeTrial" | "vendorLeadsCsv"
+  | "productOwnerAccess" | "productOwnerOverview" | "productOwnerCreateSale" | "productOwnerTransition"
 >;
 
 const brands = () => req<Brand[]>("GET", "/brands");
@@ -383,4 +386,8 @@ export const fase2Api: F2 = {
   async vendorLeadsCsv() {
     download("/vendor/trials/leads.csv");
   },
+  productOwnerAccess: () => req("GET", "/product-owner/access"),
+  productOwnerOverview: (period) => req<ProductOwnerOverview>("GET", `/product-owner/overview?${qs(period)}`),
+  productOwnerCreateSale: (input) => req("POST", "/product-owner/sales", input),
+  productOwnerTransition: (saleId, action: ProductOwnerSaleAction) => req("PATCH", `/product-owner/sales/${saleId}`, action),
 };

@@ -193,6 +193,31 @@ export interface DataSource {
   vendorExtendTrial(tenantId: string, days: number): Promise<{ trialEndsAt: string }>;
   vendorPurgeTrial(tenantId: string): Promise<void>;
   vendorLeadsCsv(): Promise<void>;
+  productOwnerAccess(): Promise<{ enabled: true; scope: "product_owner" }>;
+  productOwnerOverview(period: { from: string; to: string; timezone: string }): Promise<ProductOwnerOverview>;
+  productOwnerCreateSale(input: { companyName: string; customerName: string; country: string; trialSignupId?: string | null }): Promise<{ id: string }>;
+  productOwnerTransition(saleId: string, action: ProductOwnerSaleAction): Promise<{ ok: true }>;
+}
+
+export interface ProductOwnerSale {
+  id: string; trialSignupId: string | null; companyName: string; customerName: string; country: string;
+  currency: string | null; amount: string | null; paymentStatus: "pending" | "confirmed";
+  paymentConfirmedAt: string | null; licenseStatus: "pending" | "issued" | "delivered" | "installed";
+  licenseIssuedAt: string | null; licenseDeliveredAt: string | null; installationConfirmedAt: string | null; createdAt: string;
+}
+export type ProductOwnerSaleAction =
+  | { action: "confirm_payment"; amount: number; currency: string; reference: string }
+  | { action: "issue_license" } | { action: "deliver_license" } | { action: "confirm_installation" };
+export interface ProductOwnerOverview {
+  selectedPeriod: { from: string; to: string; timezone: string };
+  sources: { trials: string | null; sales: string; revenue: string };
+  metrics: { leadsCreated: number | null; trialsStarted: number | null; activeTrials: number | null; salesConfirmed: number; licensesDelivered: number; conversion30d: number | null; conversionCohortSize: number; conversionCount: number };
+  revenueByCurrency: { currency: string; amount: string; count: number }[];
+  countries: { country: string; trials: number; sales: number; delivered: number }[];
+  daily: { date: string; country: string | null; trials: number; sales: number; licenses: number }[];
+  recentActivity: { id: string; kind: string; country: string | null; at: string | Date | null; company: string | null }[];
+  trialOptions: { id: string; company: string | null; country: string | null; verifiedAt: string | Date }[];
+  sales: ProductOwnerSale[]; trialSignupAvailable: boolean; trialManagementAvailable: boolean;
 }
 
 // ---------------------------------------------------------------------------

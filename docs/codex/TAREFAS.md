@@ -444,6 +444,14 @@ No desktop, alternar a navegação entre ícones e nomes completos, mantendo per
 
 O `pg_dump` com `crm_owner` falha em `action_endpoints` antes de aplicar a atualização. Fazer dump e restauração com acesso administrativo restrito ao contêiner Postgres, preservar a propriedade dos objetos e verificar o caminho de rollback em ambiente isolado. Não desativar RLS nem atualizar sem backup.
 
+## T68 — Painel privado do proprietário do CAIYUAN
+
+Central administrativa separada do painel de cada cliente, acessível somente à conta `owner` cujo e-mail normalizado corresponde a `PRODUCT_OWNER_ADMIN_EMAIL`. Variável vazia desliga o recurso em instalações distribuídas. Visão por período (dia, semana, mês e intervalo personalizado), fuso explícito, testes hospedados quando disponíveis, compras, receita separada por moeda, países do cadastro comercial, globo e trilha de entrega/instalação.
+- Sem dados de jogadores. Mostrar somente cadastros comerciais existentes, nome da empresa/cliente fornecido pelo proprietário, país, valores e marcos da licença; não importar e-mail, telefone, eventos operacionais nem credenciais do lead.
+- Não alegar integração de pagamento nem emissão automática de licença: o proprietário registra manualmente pagamento confirmado, emissão, entrega e instalação. Cada mudança fica auditada.
+- RLS forçada nas novas tabelas comerciais; endpoints repetem a allowlist e o papel, falhando fechados. Confirmar isolamento, período, fontes, coorte de conversão madura de 30 dias e moeda sem somar FX.
+- Atualizar a documentação operacional. Validar typecheck, build e i18n. PR próprio; seguir o fluxo vigente de revisão e atualização da VPS.
+
 ## T64 — Diagnóstico autônomo da operação com métricas por período
 
 Entregar a primeira etapa da consultoria de operação: o responsável importa os próprios exports sem enviar dados pessoais ao CAIYUAN e recebe uma leitura prática de depósitos, retorno, saques, bônus e jogos. A navegação deve detalhar dia, semana, mês e intervalo personalizado, com fuso explícito, comparação com período equivalente e definição/fonte de cada métrica.
@@ -473,6 +481,7 @@ Atualizar somente os roteiros/guias de conexão afetados nos quatro idiomas apó
 ## Estado
 
 | Tarefa | Branch | PR | Resumo |
+| T68 | codex/t68-painel-proprietario | em preparação | Central privada com guardas por identidade, RLS, métricas comerciais auditáveis e globo por país |
 |---|---|---|---|
 | T61 | codex/t61-conexao-api-guiada | [#62](https://github.com/marketialize-lang/crm-igaming/pull/62) | API de leitura guiada, amostras e monitoramento; tutoriais atualizados em quatro idiomas |
 | T1 | wip/fase-1 → main | b96de4a (feito por Claude) | CI verde: typecheck, testes com Postgres, i18n e build |

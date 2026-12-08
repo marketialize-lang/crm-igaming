@@ -124,6 +124,8 @@ import { NextBestActionController } from "./next-best-action/next-best-action.co
 import { NextBestActionService } from "./next-best-action/next-best-action.service.js";
 import { HouseSetupController } from "./house-setup/house-setup.controller.js";
 import { HouseSetupService } from "./house-setup/house-setup.service.js";
+import { ProductOwnerController } from "./product-owner/product-owner.controller.js";
+import { ProductOwnerService } from "./product-owner/product-owner.service.js";
 
 @Module({
   imports: [ThrottlerModule.forRoot([{ name: "default", ttl: 60_000, limit: Number(process.env.API_RATE_PER_MINUTE ?? 1200) }])],
@@ -187,6 +189,7 @@ import { HouseSetupService } from "./house-setup/house-setup.service.js";
     GamesController,
     NextBestActionController,
     HouseSetupController,
+    ProductOwnerController,
   ],
   providers: [
     AiSupervisorService,
@@ -270,6 +273,7 @@ import { HouseSetupService } from "./house-setup/house-setup.service.js";
     PocketService,
     NextBestActionService,
     HouseSetupService,
+    ProductOwnerService,
     SupportService,
     { provide: APP_GUARD, useClass: ThrottlerGuard },
     { provide: APP_GUARD, useClass: AuthGuard },
