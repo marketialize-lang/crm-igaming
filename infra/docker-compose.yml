@@ -269,6 +269,7 @@ services:
     restart: unless-stopped
     environment:
       API_INTERNAL_URL: http://api:4000
+      OWNER_CONSOLE_HOST: ${OWNER_CONSOLE_HOST:-}
     depends_on:
       api:
         condition: service_healthy
@@ -285,6 +286,7 @@ services:
     environment:
       CRM_PROXY_MODE: ${CRM_PROXY_MODE:-local}
       CRM_DOMAIN: ${CRM_DOMAIN:-}
+      OWNER_CONSOLE_HOST: ${OWNER_CONSOLE_HOST:-}
       ACME_EMAIL: ${ACME_EMAIL:-}
       LINK_ALLOWED_DOMAINS: ${LINK_ALLOWED_DOMAINS:-}
       DEPLOYMENT_MODE: ${DEPLOYMENT_MODE:-self_hosted}

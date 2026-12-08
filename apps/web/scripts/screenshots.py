@@ -30,7 +30,7 @@ NEW_PAGES = [
     ("equipes", "/teams", None),
     ("licenca", "/settings?tab=license", None),
     ("seguranca", "/settings?tab=security", None),
-    ("testes-gratis", "/trials", None),
+    ("testes-gratis", "/owner/trials", None),
 ]
 
 

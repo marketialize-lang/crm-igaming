@@ -31,6 +31,7 @@ CRM **self-hosted, white-label e vitalício** para donos de casas de apostas, ve
 ## Começar
 
 - Instalação em servidor: `docs/INSTALACAO.md` (en: `docs/en/`, 中文: `docs/zh/`)
+- Central separada do proprietário: `docs/PAINEL-PROPRIETARIO.md`
 - Atualização: `docs/ATUALIZACAO.md`
 - Conectar a casa (para o programador da plataforma): `docs/CONTRATO-DE-EVENTOS-V1.md`
 - Checklist de produção: `docs/CHECKLIST-PRODUCAO.md`

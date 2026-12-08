@@ -56,7 +56,11 @@ export class ProductOwnerService {
   async overview(user: SessionUser, rawPeriod: unknown) {
     this.assertOwner(user);
     const parsed = periodSchema.safeParse(rawPeriod);
-    if (!parsed.success) throw new ApiException(HttpStatus.BAD_REQUEST, "invalid_period", "periodo ou fuso invalido");
+    if (!parsed.success) {
+      const paths = new Set(parsed.error.issues.map((issue) => issue.path[0]));
+      const message = paths.has("timezone") ? "fuso horario invalido" : paths.has("from") || paths.has("to") ? "intervalo de datas invalido" : "periodo invalido";
+      throw new ApiException(HttpStatus.BAD_REQUEST, "invalid_period", message);
+    }
     const p = parsed.data;
     const trialsAvailable = config.deploymentMode === "hosted_trial" && !!config.trialVendorTenantId;
     const trialRows = trialsAvailable ? await this.db.rawRows<{
@@ -151,6 +155,7 @@ export class ProductOwnerService {
         if (e.kind === "license_delivered") bump(e.at, "licenses", e.country);
       }
       return {
+        refreshedAt: new Date().toISOString(),
         selectedPeriod: { from: p.from, to: p.to, timezone: p.timezone },
         sources: { trials: trialsAvailable ? "hosted_trial.signups" : null, sales: "registro_manual_do_proprietario", revenue: "pagamentos_confirmados" },
         metrics: {

@@ -209,6 +209,7 @@ export type ProductOwnerSaleAction =
   | { action: "confirm_payment"; amount: number; currency: string; reference: string }
   | { action: "issue_license" } | { action: "deliver_license" } | { action: "confirm_installation" };
 export interface ProductOwnerOverview {
+  refreshedAt: string;
   selectedPeriod: { from: string; to: string; timezone: string };
   sources: { trials: string | null; sales: string; revenue: string };
   metrics: { leadsCreated: number | null; trialsStarted: number | null; activeTrials: number | null; salesConfirmed: number; licensesDelivered: number; conversion30d: number | null; conversionCohortSize: number; conversionCount: number };

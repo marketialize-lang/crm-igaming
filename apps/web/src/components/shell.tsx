@@ -3,10 +3,10 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { createContext, useCallback, useContext, useEffect, useRef, useState, type ReactNode } from "react";
-import { Columns3, LayoutDashboard, LogOut, Plug, Search, Settings2, Users, ChevronDown, Check, Building2, MessageCircle, MessagesSquare, Gift, Workflow, Megaphone, UsersRound, FlaskConical, Star, Receipt, ListChecks, Banknote, FileBarChart, Coins, Radio, GraduationCap, Scale, ShieldCheck, Ban, Droplets, Gamepad2, BadgeDollarSign, UserCog, Landmark, LifeBuoy, RefreshCw, PanelLeftClose, PanelLeftOpen, Layers3, ChartNoAxesCombined, Menu, X, Globe2 } from "lucide-react";
+import { Columns3, LayoutDashboard, LogOut, Plug, Search, Settings2, Users, ChevronDown, Check, Building2, MessageCircle, MessagesSquare, Gift, Workflow, Megaphone, UsersRound, Star, Receipt, ListChecks, Banknote, FileBarChart, Coins, Radio, GraduationCap, Scale, ShieldCheck, Ban, Droplets, Gamepad2, BadgeDollarSign, UserCog, Landmark, LifeBuoy, RefreshCw, PanelLeftClose, PanelLeftOpen, Layers3, ChartNoAxesCombined, Menu, X } from "lucide-react";
 import { TrialBanner } from "./trial-banner";
 import { OnboardingBanner, OnboardingHost } from "./onboarding-wizard";
-import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { useQueryClient } from "@tanstack/react-query";
 import { useApp } from "./providers";
 import { LocaleSwitcher } from "./locale-switcher";
 import { Logo } from "./logo";
@@ -57,7 +57,7 @@ const NAV = [
   { href: "/users", icon: Users, key: "users" },
 ] as const;
 
-type NavItem = (typeof NAV)[number] | { href: "/trials"; icon: typeof FlaskConical; key: "trials" } | { href: "/product-owner"; icon: typeof Globe2; key: "productOwner" };
+type NavItem = (typeof NAV)[number];
 type NavKey = NavItem["key"];
 
 const NAV_GROUPS = [
@@ -66,7 +66,7 @@ const NAV_GROUPS = [
   { key: "financial", icon: Landmark, items: ["commissions", "money", "finance", "wastedBonus", "payoutRadar"] },
   { key: "analytics", icon: ChartNoAxesCombined, items: ["profit", "profitGames", "profitProof", "reports", "operationDiagnosis"] },
   { key: "management", icon: UsersRound, items: ["teams", "hr", "teamCommission"] },
-  { key: "system", icon: Settings2, items: ["integrations", "tutorials", "support", "updates", "settings", "users", "trials", "productOwner"] },
+  { key: "system", icon: Settings2, items: ["integrations", "tutorials", "support", "updates", "settings", "users"] },
 ] as const satisfies ReadonlyArray<{ key: string; icon: typeof Layers3; items: readonly NavKey[] }>;
 
 function isActive(pathname: string, href: string) {
@@ -134,10 +134,7 @@ export function Shell({ children }: { children: ReactNode }) {
   const router = useRouter();
   const qc = useQueryClient();
   const { user, setLocale, license } = useApp();
-  // "Testes gratis" so para o dono da instancia hospedada do vendedor: o menu aparece se a API liberar a rota.
-  const vendorQ = useQuery({ queryKey: ["vendor-trials"], queryFn: () => ds.vendorTrials(), enabled: user.role === "owner" && !!license && license.hosted === true, retry: false, staleTime: 5 * 60_000 });
-  const productOwnerQ = useQuery({ queryKey: ["product-owner-access"], queryFn: () => ds.productOwnerAccess(), enabled: user.role === "owner" && !USE_MOCKS, retry: false, staleTime: 5 * 60_000 });
-  const allNav: NavItem[] = [...NAV, ...(vendorQ.isSuccess ? [{ href: "/trials", icon: FlaskConical, key: "trials" } as const] : []), ...(productOwnerQ.isSuccess ? [{ href: "/product-owner", icon: Globe2, key: "productOwner" } as const] : [])];
+  const allNav: NavItem[] = [...NAV];
   // "Lucro real" mostra custos e royalties: so para quem tem a permissao (dono, admin e gestor).
   const nav = allNav.filter((i) => i.key !== "finance" || (user.permissions as string[]).includes("finance.read")).filter((i) => (i.key !== "profit" && i.key !== "profitProof" && i.key !== "profitGames" && i.key !== "wastedBonus" && i.key !== "moneyQueue" && i.key !== "freeMissions" && i.key !== "gamification") || (user.permissions as string[]).includes("profit.read"));
   const [playerId, setPlayerId] = useState<string | null>(null);

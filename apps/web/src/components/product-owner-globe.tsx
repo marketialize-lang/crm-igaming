@@ -31,8 +31,8 @@ for (const item of world.features) {
   if (code) locations.set(code, { coordinates: geoCentroid(item as never) as [number, number] });
 }
 
-export function ProductOwnerGlobe({ countries, locale, selected, onSelect }: {
-  countries: ProductOwnerOverview["countries"]; locale: Locale; selected: string | null; onSelect: (country: string | null) => void;
+export function ProductOwnerGlobe({ countries, locale, selected, onSelect, unavailable = false }: {
+  countries: ProductOwnerOverview["countries"]; locale: Locale; selected: string | null; onSelect: (country: string | null) => void; unavailable?: boolean;
 }) {
   const t = useTranslations("productOwner.globe");
   const [rotation, setRotation] = useState(0);
@@ -65,7 +65,7 @@ export function ProductOwnerGlobe({ countries, locale, selected, onSelect }: {
       <div className="pointer-events-none absolute inset-0 opacity-30" style={{ backgroundImage: "radial-gradient(1px 1px at 18% 23%,#c9e9ff 45%,transparent 100%),radial-gradient(1px 1px at 77% 19%,#c9e9ff 45%,transparent 100%),radial-gradient(1px 1px at 82% 64%,#c9e9ff 45%,transparent 100%),radial-gradient(1px 1px at 23% 73%,#c9e9ff 45%,transparent 100%),radial-gradient(1px 1px at 67% 84%,#c9e9ff 45%,transparent 100%)" }} />
       <div className="relative z-10 flex items-center justify-between gap-2 px-4 pt-4">
         <p className="text-[10px] font-semibold uppercase tracking-[.18em] text-accent">CAIYUAN · {t("title")}</p>
-        <span className="inline-flex items-center gap-1.5 rounded-full border border-up/25 bg-up/[.07] px-2.5 py-1 text-[10px] text-up"><i className="h-1.5 w-1.5 animate-pulse rounded-full bg-up" />{t("status")}</span>
+        <span className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[10px] ${unavailable ? "border-line bg-panel2 text-muted" : "border-up/25 bg-up/[.07] text-up"}`}><i className={`h-1.5 w-1.5 rounded-full ${unavailable ? "bg-muted" : "animate-pulse bg-up"}`} />{unavailable ? t("unavailable") : t("status")}</span>
       </div>
       <svg
         className={`relative z-[1] mx-auto mt-1 h-[min(78vw,430px)] w-full max-w-[600px] touch-none select-none ${dragging ? "cursor-grabbing" : "cursor-grab"}`}

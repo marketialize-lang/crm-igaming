@@ -1524,7 +1524,8 @@
       "licenses": "Licenses",
       "rank": "Countries by sales in period",
       "activityLegend": "Recorded activity",
-      "selectedLegend": "Selected country"
+      "selectedLegend": "Selected country",
+      "unavailable": "Unavailable"
     },
     "chart": {
       "title": "Daily trend",
@@ -1595,7 +1596,10 @@
       "week": "Week",
       "month": "Month"
     },
-    "refresh": "Refresh now"
+    "refresh": "Refresh now",
+    "loadErrorTitle": "Metrics could not be loaded",
+    "loadErrorHint": "Check the selected dates and time zone. The map stays visible and will fill when the query succeeds.",
+    "updatedAt": "Data queried at {time}"
   },
   "trials": {
     "titleA": "Free",
@@ -5489,5 +5493,24 @@
       "thisMonth": "This month",
       "lastMonth": "Last month"
     }
+  },
+  "ownerConsole": {
+    "brand": "Owner console",
+    "subtitle": "Private product management",
+    "navigation": "Console navigation",
+    "overview": "Overview",
+    "trials": "Hosted trials",
+    "sales": "Sales and licenses",
+    "signedInAs": "OWNER SESSION",
+    "privateAccess": "Private access verified",
+    "signOut": "Sign out",
+    "footer": "CAIYUAN · Product administration console",
+    "customerCrm": "Open customer CRM",
+    "restrictedTitle": "Access not authorized",
+    "restrictedBody": "This console is reserved for the authorized product owner account.",
+    "signIn": "Sign in",
+    "loginTitle": "Owner console",
+    "loginSubtitle": "Sign in with the authorized CAIYUAN owner account.",
+    "onlyAuthorized": "Only the authorized account can open this console."
   }
 }

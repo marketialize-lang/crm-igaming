@@ -1,10 +1,10 @@
 "use client";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
+import type { Locale } from "@crm/shared/browser";
 import { useState } from "react";
 import { CalendarPlus, Database, Download, Plug, Trash2 } from "lucide-react";
 import { ds, type VendorTrial } from "@/lib/data";
-import { useApp } from "@/components/providers";
 import { Modal, PageTitle, Skeleton } from "@/components/ui";
 import { Pill, QueryError, Stat } from "@/components/p2";
 import { dateTime, num } from "@/lib/format";
@@ -13,7 +13,8 @@ import { cn } from "@/lib/cn";
 /** Painel do vendedor (instancia de teste hospedada): quem esta testando, quem ligou a casa de verdade, estender ou apagar. */
 export default function TrialsPage() {
   const t = useTranslations("trials");
-  const { locale, chinese } = useApp();
+  const locale = useLocale() as Locale;
+  const chinese = locale === "zh-CN";
   const q = useQuery({ queryKey: ["vendor-trials"], queryFn: () => ds.vendorTrials(), retry: false });
   const [extend, setExtend] = useState<VendorTrial | null>(null);
   const [purge, setPurge] = useState<VendorTrial | null>(null);

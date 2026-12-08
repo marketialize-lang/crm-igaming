@@ -1524,7 +1524,8 @@
       "licenses": "Licenças",
       "rank": "Países por vendas no período",
       "activityLegend": "Atividade registrada",
-      "selectedLegend": "País em foco"
+      "selectedLegend": "País em foco",
+      "unavailable": "Indisponível"
     },
     "chart": {
       "title": "Evolução por dia",
@@ -1595,7 +1596,10 @@
       "week": "Semana",
       "month": "Mês"
     },
-    "refresh": "Atualizar agora"
+    "refresh": "Atualizar agora",
+    "loadErrorTitle": "Não foi possível carregar as métricas",
+    "loadErrorHint": "Confira o período e o fuso. O mapa continua visível e será preenchido quando a consulta funcionar.",
+    "updatedAt": "Dados consultados às {time}"
   },
   "trials": {
     "titleA": "Testes",
@@ -5489,5 +5493,24 @@
       "thisMonth": "Este mês",
       "lastMonth": "Mês passado"
     }
+  },
+  "ownerConsole": {
+    "brand": "Central do proprietário",
+    "subtitle": "Gestão privada do produto",
+    "navigation": "Navegação da central",
+    "overview": "Visão geral",
+    "trials": "Testes hospedados",
+    "sales": "Vendas e licenças",
+    "signedInAs": "SESSÃO DO PROPRIETÁRIO",
+    "privateAccess": "Acesso privado verificado",
+    "signOut": "Sair",
+    "footer": "CAIYUAN · Central administrativa do produto",
+    "customerCrm": "Abrir CRM do cliente",
+    "restrictedTitle": "Acesso não autorizado",
+    "restrictedBody": "Esta central está reservada à conta de proprietário autorizada do produto.",
+    "signIn": "Entrar",
+    "loginTitle": "Central do proprietário",
+    "loginSubtitle": "Entre com a conta proprietária autorizada do CAIYUAN.",
+    "onlyAuthorized": "Apenas a conta autorizada consegue abrir esta central."
   }
 }

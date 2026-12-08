@@ -221,6 +221,8 @@ Cada serviço recebe só o que o código dele lê. Depois de mudar o compose, o 
 | `PUBLIC_BASE_URL`, `BASE_CURRENCY` | api | Endereço público (links e e-mails) e moeda base |
 | `DEPLOYMENT_MODE` | api | `self_hosted` (cliente) ou `hosted_trial` (teste grátis; `install.sh --trial` grava) |
 | `TRIAL_VENDOR_TENANT_ID` | api | UUID do tenant do vendedor: único que vê "Testes grátis". Vazio ou inexistente = painel do vendedor desligado. `install.sh --trial [--vendor-tenant UUID]` grava |
+| `PRODUCT_OWNER_ADMIN_EMAIL` | api | E-mail exato da conta `owner` autorizada a abrir a central privada do produto; vazio desativa a autorização |
+| `OWNER_CONSOLE_HOST` | web, proxy | Hostname da central separada (ex.: `owner.exemplo.com`, sem protocolo). No Tunnel, também requer Public Hostname apontando para `http://proxy:80` |
 | `TRIAL_DAYS`, `TRIAL_RETENTION_DAYS`, `TRIAL_MAX_*`, `SIGNUP_PER_*` | api | Duração, retenção e limites anti-abuso do teste grátis |
 | `TRIAL_FEEDER_TOKEN` | api, trial-feeder | Token interno do alimentador de dados de exemplo (gerado pelo instalador) |
 | `TRIAL_SAMPLE_*`, `TRIAL_LIVE_PLAYERS`, `TRIAL_FEEDER_INTERVAL` | trial-feeder | Tamanho do histórico e do fluxo ao vivo dos dados de exemplo |

@@ -1524,7 +1524,8 @@
       "licenses": "许可证",
       "rank": "期间销售额国家/地区排行",
       "activityLegend": "已记录活动",
-      "selectedLegend": "选中的国家/地区"
+      "selectedLegend": "选中的国家/地区",
+      "unavailable": "暂不可用"
     },
     "chart": {
       "title": "每日趋势",
@@ -1595,7 +1596,10 @@
       "week": "周",
       "month": "月"
     },
-    "refresh": "立即刷新"
+    "refresh": "立即刷新",
+    "loadErrorTitle": "无法加载指标",
+    "loadErrorHint": "请检查所选日期和时区。地图会保持可见，查询成功后再填充数据。",
+    "updatedAt": "数据查询时间 {time}"
   },
   "trials": {
     "titleA": "免费",
@@ -5489,5 +5493,24 @@
       "thisMonth": "本月",
       "lastMonth": "上个月"
     }
+  },
+  "ownerConsole": {
+    "brand": "所有者中心",
+    "subtitle": "产品私有管理",
+    "navigation": "中心导航",
+    "overview": "总览",
+    "trials": "托管试用",
+    "sales": "销售与许可证",
+    "signedInAs": "所有者会话",
+    "privateAccess": "私有访问已验证",
+    "signOut": "退出",
+    "footer": "CAIYUAN · 产品管理中心",
+    "customerCrm": "打开客户 CRM",
+    "restrictedTitle": "未授权访问",
+    "restrictedBody": "此中心仅供经授权的产品所有者账户使用。",
+    "signIn": "登录",
+    "loginTitle": "所有者中心",
+    "loginSubtitle": "请使用 CAIYUAN 授权所有者账户登录。",
+    "onlyAuthorized": "只有授权账户可以打开此中心。"
   }
 }

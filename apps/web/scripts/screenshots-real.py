@@ -27,7 +27,7 @@ F2_PAGES = [
     ("reguas", "/journeys", None), ("reguas-editor", "/journeys", "edit"), ("reguas-prontas", "/journeys", "tab1"),
     ("campanhas", "/campaigns", None), ("campanhas-nova", "/campaigns?temperature=frio", None),
     ("conversas", "/inbox", "conv"), ("equipes", "/teams", None), ("seguranca", "/settings?tab=security", None),
-    ("testes-gratis", "/trials", None),
+    ("testes-gratis", "/owner/trials", None),
 ]
 PAGES = [("dashboard", "/"), ("kanban", "/board"), ("lista", "/board?view=list"), ("integracoes", "/integrations"), ("config", "/settings")]
 

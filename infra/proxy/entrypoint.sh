@@ -20,6 +20,18 @@ case "$MODE" in
   *) echo "[proxy] CRM_PROXY_MODE invalido: '$MODE' (use tunnel, https ou local)" >&2; exit 1 ;;
 esac
 
+# Subdomínio dedicado opcional da central do proprietário.
+OWNER_HOST="$(printf '%s' "${OWNER_CONSOLE_HOST:-}" | tr 'A-Z' 'a-z')"
+if [ -n "$OWNER_HOST" ]; then
+  case "$OWNER_HOST" in
+    *[!a-z0-9.-]* | .* | *. | *..* | -* | *-)
+      echo "[proxy] OWNER_CONSOLE_HOST invalido: use somente um hostname completo" >&2
+      exit 1 ;;
+    *.*) ;;
+    *) echo "[proxy] OWNER_CONSOLE_HOST precisa ser um dominio completo (ex.: owner.example.com)" >&2; exit 1 ;;
+  esac
+fi
+
 # X-Forwarded-For so e aceito de quem esta na frente do Caddy: o cloudflared (rede interna) no modo tunnel.
 # Nos modos https e local o cliente fala direto com o Caddy, entao nenhum cabecalho de encaminhamento vale.
 if [ "$MODE" = tunnel ]; then CRM_TRUSTED_PROXIES=private_ranges; else CRM_TRUSTED_PROXIES=127.0.0.1/32; fi
@@ -62,6 +74,14 @@ Link blocked: the destination is not an allowed domain for this installation.
 CADDY
   fi
 } > "$F"
+
+# O modo Tunnel já aceita o hostname por HTTP interno. No modo HTTPS direto, adicione o
+# segundo hostname ao Caddy e emita o certificado sem alterar o domínio do CRM do cliente.
+OWNER_SITE="$OUT/owner-site.caddy"
+: > "$OWNER_SITE"
+if [ "$MODE" = https ] && [ -n "$OWNER_HOST" ]; then
+  printf '%s {\n\trequest_header -CF-IPCountry\n\trequest_header -CF-Connecting-IP\n\timport hsts\n\timport crm_routes\n}\n' "$OWNER_HOST" > "$OWNER_SITE"
+fi
 
 if [ -n "$LIST" ]; then
   echo "[proxy] links /r/*: destinos permitidos = $(echo $LIST | tr ' ' ',')"

@@ -14,7 +14,7 @@ import { Bar, BarChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxi
 import type { Locale } from "@crm/shared/browser";
 import { ds } from "@/lib/data";
 import type { ProductOwnerOverview, ProductOwnerSale, ProductOwnerSaleAction } from "@/lib/data/types";
-import { useApp } from "@/components/providers";
+import { useOwnerSession } from "@/components/owner-console";
 import { PeriodFilter, usePeriodSelection } from "@/components/period-filter";
 import { Empty, Modal, PageTitle, Skeleton } from "@/components/ui";
 import { QueryError, Stat } from "@/components/p2";
@@ -32,7 +32,7 @@ const currencies = ["BRL", "USD", "EUR", "CNY", "PHP", "INR", "MXN", "GBP", "CAD
 export default function ProductOwnerPage() {
   const t = useTranslations("productOwner");
   const locale = useLocale() as Locale;
-  const { user } = useApp();
+  const user = useOwnerSession();
   const period = usePeriodSelection(user.timezone);
   const queryClient = useQueryClient();
   const [selectedCountry, setSelectedCountry] = useState<string | null>(null);
@@ -71,13 +71,18 @@ export default function ProductOwnerPage() {
   }
 
   if (q.isLoading) return <div className="space-y-4"><Skeleton className="h-20" /><Skeleton className="h-20" /><div className="grid gap-4 lg:grid-cols-2"><Skeleton className="h-[420px]" /><Skeleton className="h-[420px]" /></div></div>;
-  if (q.error || !d) return <div className="space-y-4"><PageTitle title={t("title")} subtitle={t("subtitle")} /><QueryError error={q.error ?? new Error(t("trialUnavailable"))} /></div>;
+  if (q.error || !d) return <div className="space-y-4">
+    <PageTitle title={t("title")} subtitle={t("subtitle")} actions={<button className="btn-ghost" onClick={() => q.refetch()} disabled={q.isFetching}><RefreshCw size={14} className={q.isFetching ? "animate-spin" : ""} />{t("refresh")}</button>} />
+    <PeriodFilter value={period.value} onPreset={period.setPreset} onFrom={period.setFrom} onTo={period.setTo} onTimezone={period.setTimezone} onGrain={period.setGrain} />
+    <div className="grid gap-4 xl:grid-cols-[minmax(0,1.15fr)_minmax(300px,.85fr)]"><section className="card space-y-3 p-4 sm:p-5"><h2 className="font-display text-xl">{t("loadErrorTitle")}</h2><QueryError error={q.error ?? new Error(t("trialUnavailable"))} /><p className="text-xs text-muted">{t("loadErrorHint")}</p></section><ProductOwnerGlobe countries={[]} locale={locale} selected={selectedCountry} onSelect={setSelectedCountry} unavailable /></div>
+  </div>;
 
   return <div className="space-y-5">
     <PageTitle title={t("title")} subtitle={t("subtitle")} actions={<>
       <span className="inline-flex items-center gap-1.5 rounded-full border border-up/30 bg-up/10 px-3 py-1.5 text-xs text-up"><ShieldCheck size={14} />{t("private")}</span>
+      <span className="hidden items-center gap-1.5 text-[11px] text-muted md:inline-flex"><i className="h-1.5 w-1.5 rounded-full bg-up" />{t("updatedAt", { time: dateTimeInZone(d.refreshedAt, locale, period.value.timezone) })}</span>
       <button className="btn-ghost" onClick={() => q.refetch()} disabled={q.isFetching}><RefreshCw size={14} className={q.isFetching ? "animate-spin" : ""} />{t("refresh")}</button>
-      {d.trialManagementAvailable && <a href="/trials" className="btn-ghost"><Users size={14} />{t("openTrials")}<ArrowUpRight size={13} /></a>}
+      {d.trialManagementAvailable && <a href="/owner/trials" className="btn-ghost"><Users size={14} />{t("openTrials")}<ArrowUpRight size={13} /></a>}
       <button className="btn-primary" onClick={() => { setNotice(null); setNewSaleOpen(true); }}><Plus size={15} />{t("sales.add")}</button>
     </>} />
 
@@ -117,7 +122,7 @@ export default function ProductOwnerPage() {
 
     {notice && <div role="status" className={`rounded-xl border px-3 py-2 text-sm ${notice.ok ? "border-up/30 bg-up/10 text-up" : "border-down/30 bg-down/10 text-down"}`}>{notice.text}</div>}
     <div className="grid gap-4 xl:grid-cols-[minmax(0,1fr)_minmax(320px,.7fr)]">
-      <section className="card p-4 sm:p-5"><div className="mb-3 flex items-center justify-between"><div><h2 className="font-display text-2xl">{t("sales.title")}</h2><p className="text-xs text-muted">{t("sales.manualNote")}</p></div><button className="btn-primary" onClick={() => setNewSaleOpen(true)}><Plus size={14} />{t("sales.add")}</button></div>
+      <section id="sales" className="card scroll-mt-24 p-4 sm:p-5"><div className="mb-3 flex items-center justify-between"><div><h2 className="font-display text-2xl">{t("sales.title")}</h2><p className="text-xs text-muted">{t("sales.manualNote")}</p></div><button className="btn-primary" onClick={() => setNewSaleOpen(true)}><Plus size={14} />{t("sales.add")}</button></div>
         {sortedSales.length ? <div className="overflow-x-auto"><table className="w-full min-w-[720px] text-left text-xs"><thead className="text-muted"><tr><th className="py-2">{t("sales.company")}</th><th>{t("sales.country")}</th><th>{t("sales.payment")}</th><th>{t("sales.license")}</th><th>{t("sales.next")}</th></tr></thead><tbody>{sortedSales.map((sale) => <tr key={sale.id} className="border-t border-line"><td className="py-3"><div className="font-medium text-white">{sale.companyName}</div><div className="text-muted">{sale.customerName} · {dateTimeInZone(sale.createdAt, locale, period.value.timezone)}</div></td><td>{countryLabel(sale.country, locale)}</td><td>{sale.paymentStatus === "confirmed" ? <span className="text-up">{t("sales.confirmed")}{sale.amount && sale.currency ? ` · ${moneyByCurrency(sale.amount, sale.currency, locale)}` : ""}</span> : <span className="text-muted">{t("sales.pending")}</span>}</td><td>{t(`sales.${sale.licenseStatus === "pending" ? "license_pending" : sale.licenseStatus}`)}</td><td>{sale.paymentStatus === "pending" ? <button className="btn-ghost px-2 py-1 text-[11px]" onClick={() => setPaymentSale(sale)}><CircleDollarSign size={13} />{t("sales.confirm")}</button> : sale.licenseStatus === "pending" ? <button className="btn-ghost px-2 py-1 text-[11px]" disabled={busySale === sale.id} onClick={() => transition(sale, { action: "issue_license" })}>{t("sales.issue")}</button> : sale.licenseStatus === "issued" ? <button className="btn-ghost px-2 py-1 text-[11px]" disabled={busySale === sale.id} onClick={() => transition(sale, { action: "deliver_license" })}>{t("sales.deliver")}</button> : sale.licenseStatus === "delivered" ? <button className="btn-ghost px-2 py-1 text-[11px]" disabled={busySale === sale.id} onClick={() => transition(sale, { action: "confirm_installation" })}>{t("sales.install")}</button> : <span className="text-muted">—</span>}</td></tr>)}</tbody></table></div> : <Empty>{t("sales.empty")}</Empty>}
       </section>
       <section className="card p-4 sm:p-5"><div className="mb-3"><h2 className="font-display text-2xl">{t("activity.title")}</h2><p className="text-xs text-muted">{rangeHint}</p></div>{activity.length ? <ol className="space-y-3">{activity.map((item) => <li key={item.id} className="flex gap-3"><span className="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-accent" /><div className="min-w-0 flex-1"><div className="text-sm">{t(`activity.${item.kind}` as never)}{item.company ? ` · ${item.company}` : ""}</div><div className="text-[11px] text-muted">{item.country ? countryLabel(item.country, locale) : t("unknownCountry")} · {item.at ? dateTimeInZone(typeof item.at === "string" ? item.at : item.at.toISOString(), locale, period.value.timezone) : "—"}</div></div></li>)}</ol> : <Empty>{t("activity.empty")}</Empty>}</section>

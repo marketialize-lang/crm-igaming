@@ -29,7 +29,16 @@ export function middleware(request: NextRequest) {
   const requestHeaders = new Headers(request.headers);
   requestHeaders.set("x-nonce", nonce);
   requestHeaders.set("Content-Security-Policy", csp);
-  const response = NextResponse.next({ request: { headers: requestHeaders } });
+  const ownerHost = process.env.OWNER_CONSOLE_HOST?.trim().toLowerCase();
+  const isOwnerHost = !!ownerHost && request.nextUrl.hostname.toLowerCase() === ownerHost;
+  let response: NextResponse;
+  if (isOwnerHost && !request.nextUrl.pathname.startsWith("/owner")) {
+    const url = request.nextUrl.clone();
+    url.pathname = `/owner${request.nextUrl.pathname === "/" ? "" : request.nextUrl.pathname}`;
+    response = NextResponse.rewrite(url, { request: { headers: requestHeaders } });
+  } else {
+    response = NextResponse.next({ request: { headers: requestHeaders } });
+  }
   response.headers.set("Content-Security-Policy", csp);
   return response;
 }
