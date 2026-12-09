@@ -60,9 +60,9 @@
 - **PT:** Você recebe o código-fonte completo e a documentação. Funciona e pode ser alterado sem nós.
 
 ### 12. 你们有客户案例吗？/ Do you have references? / Vocês têm referência de cliente?
-- **中文：** 购买前可先用示例数据试用 2 天。安装由您自己的技术人员完成，卖方通过消息提供终身产品支持。
-- **EN:** You can try the product with sample data for 2 days before buying. Your own technician installs it, and the seller provides lifetime product support by message.
-- **PT:** Antes de comprar, você pode testar por 2 dias com dados de exemplo. Seu técnico faz a instalação, e o vendedor oferece suporte vitalício ao produto por mensagem.
+- **中文：** 购买前，所有者可通过专属邀请开通评估访问权限，并单独设置期限。您可选择示例数据或连接实际业务。安装由您自己的技术人员完成，卖方通过消息提供终身产品支持。
+- **EN:** Before buying, the owner can grant evaluation access through an individual invitation with a custom duration. You can choose sample data or connect a real operation. Your own technician installs the product, and the seller provides lifetime support by message.
+- **PT:** Antes da compra, o proprietário pode liberar uma avaliação por convite individual e configurar o prazo. Você escolhe começar com dados de exemplo ou conectar uma operação real. Seu técnico faz a instalação, e o proprietário oferece suporte vitalício ao produto por mensagem.
 
 ### 13. 实施要多久？/ How long to implement? / Quanto tempo para implantar?
 - **中文：** 由您自己的技术人员按文档安装；卖方通过消息提供安装和集成方面的帮助。

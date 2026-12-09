@@ -97,7 +97,6 @@
     "submit": "Sign in",
     "invalid": "Invalid email or password.",
     "demoHint": "Demo mode: simulated data in your browser. Any email and password work.",
-    "trialCta": "No account yet? Try it free for 2 days →",
     "totp": "Verification code",
     "totpHint": "Open your authenticator app (or use a recovery code).",
     "invalidTotp": "Invalid verification code.",
@@ -783,83 +782,16 @@
   },
   "trial": {
     "daysLeft": "{days, plural, =1 {1 day left} other {# days left}}",
-    "trialText": "in your free trial.",
-    "expiredTitle": "Trial ended",
-    "expiredText": "the dashboard is read-only. Your data is still here and you can export it.",
+    "trialText": "in your evaluation.",
+    "expiredTitle": "Evaluation ended",
+    "expiredText": "the dashboard is read-only during the retention period. The customer can export their own data.",
     "seeOptions": "See options",
     "talkToSales": "Talk to sales",
     "buy": "Buy license",
     "demoTitle": "No license",
     "demoText": "this installation only shows demo data. Upload your license to use it with your brand."
   },
-  "signup": {
-    "badge": "2 days free · no card",
-    "titleA": "Watch your players",
-    "titleB": "cool down live",
-    "subtitle": "Create your account and, in minutes, follow every player from sign-up to last deposit — with the temperature board, revenue at risk and automated journeys.",
-    "benefits": {
-      "b1": "A temperature board that moves on its own, with the money in each column",
-      "b2": "Connect your site via API in minutes — or start with sample data",
-      "b3": "Dashboard in Portuguese, English, Chinese and Spanish for the whole team",
-      "b4": "After the trial, the license is lifetime: the system and the data are yours"
-    },
-    "formTitle": "Create a free account — 2 days",
-    "company": "Company (group or main brand)",
-    "name": "Your name",
-    "email": "Work email",
-    "password": "Password",
-    "passwordRule": "At least 10 characters.",
-    "country": "Main country",
-    "otherCountry": "Other country",
-    "currency": "Base currency",
-    "timezone": "Time zone",
-    "language": "Dashboard language",
-    "howStart": "How do you want to start?",
-    "mode": {
-      "sample": {
-        "title": "Sample data",
-        "text": "A demo brand with players arriving live. The fastest way to see everything in 5 minutes."
-      },
-      "connect": {
-        "title": "Connect my site",
-        "text": "Generate an API key and connect your platform. Real players start showing up right away."
-      }
-    },
-    "dataNotice": "Where your data lives: during the trial, in an isolated, encrypted space for your company only, never shared with other customers. With the full license, the system runs on YOUR server and the data never leaves it. You can export and delete everything at any time.",
-    "terms": "I agree to the terms of use and confirm my company only operates where it is licensed and with players' consent.",
-    "submit": "Create account and get the code",
-    "haveAccount": "Already have an account?",
-    "login": "Sign in",
-    "codeTitle": "Confirm your email",
-    "codeText": "We sent a 6-digit code to {email}. It is valid for 15 minutes.",
-    "codeLabel": "6-digit code",
-    "devCode": "Demo mode — your code:",
-    "verify": "Confirm and start the trial",
-    "changeEmail": "← Edit details",
-    "resend": "Resend code",
-    "resendIn": "Resend in {s}s",
-    "codeHint": "Didn't get it? Check your spam folder. We never ask for this code by phone or WhatsApp.",
-    "errors": {
-      "weak_password": "The password must have at least 10 characters.",
-      "terms": "Please accept the terms to continue.",
-      "invalid_code": "Invalid or expired code.",
-      "email_taken": "An account with this email already exists. Please sign in.",
-      "rate_limited": "Too many attempts. Please wait a moment and try again.",
-      "no_signup": "Sign-up not found. Please fill in your details again.",
-      "disposable_email": "Please use a permanent company e-mail.",
-      "signup_ip_limit": "Too many sign-ups from this address today. Try again tomorrow.",
-      "signup_email_limit": "Too many codes for this e-mail. Try again later.",
-      "signup_domain_limit": "Too many trials for this company today. Please contact sales."
-    },
-    "hostedAck": "I understand that in the hosted trial the data is stored on the vendor's server. For real player data I can run the trial on my own server. After 2 days access becomes read-only for 7 more days, then everything is deleted.",
-    "keyTitle": "Your API key",
-    "keyText": "Use these details to connect your platform. The full guide is under Integrations.",
-    "keyPublic": "Public key",
-    "keySecret": "Secret",
-    "keyWebhook": "Event endpoint",
-    "keyOnce": "The secret is shown only now. Copy it and keep it safe — if you lose it, create a new key under Integrations.",
-    "keyContinue": "Copied, go to Integrations"
-  },
+  "signup": {},
   "license": {
     "unavailable": "License information is not available right now.",
     "plan": "Plan",
@@ -924,11 +856,11 @@
     "openUpdates": "Open Updates"
   },
   "expired": {
-    "titleA": "Your trial",
+    "titleA": "Your evaluation",
     "titleB": "has ended",
     "text": "Nothing was deleted. The dashboard stays open in read-only mode: you can see every player, number and conversation, but you can't change anything or send messages until the license is active.",
     "notExpiredTitle": "Your plan is active",
-    "notExpiredText": "This page appears when the free trial ends.",
+    "notExpiredText": "This page appears when your evaluation ends.",
     "o1Title": "Read-only",
     "o1Text": "Board, dashboard and player profiles remain available.",
     "o2Title": "Export my data",
@@ -1459,7 +1391,16 @@
     "recoveryText": "Keep these 8 codes somewhere safe. Each one works once if you lose your phone. They will not be shown again.",
     "recoveryDone": "I saved them",
     "disableTitle": "Turn off two-step verification",
-    "password": "Current password",
+    "password": {
+      "title": "Change password",
+      "text": "Enter your current password to set a new one.",
+      "current": "Current password",
+      "next": "New password (10 characters minimum)",
+      "confirm": "Confirm new password",
+      "save": "Save password",
+      "changed": "Password changed.",
+      "mismatch": "The new passwords do not match."
+    },
     "codeOrRecovery": "Code or recovery code",
     "disable": "Turn off",
     "whyTitle": "Why turn it on",
@@ -1601,59 +1542,131 @@
     "loadErrorHint": "Check the selected dates and time zone. The map stays visible and will fill when the query succeeds.",
     "updatedAt": "Data queried at {time}"
   },
-  "trials": {
-    "titleA": "Free",
-    "titleB": "trials",
-    "subtitle": "Who is trying the hosted instance and who already connected a real brand — extend or delete",
-    "leadsCsv": "Export leads (CSV)",
+  "ownerTrials": {
+    "titleA": "Trials and",
+    "titleB": "invites",
+    "subtitle": "Create evaluation access and track activation.",
+    "create": "Create invite",
     "kpi": {
-      "active": "Active trials",
-      "total": "{n} in total",
-      "ending": "Ending within 2 days",
-      "endingSub": "time to talk to them",
-      "real": "Brand connected",
-      "realSub": "API key actually used",
-      "players": "Players",
-      "playersSub": "across all trials"
+      "active": "Active access",
+      "activeSub": "evaluations in progress",
+      "pending": "Pending invites",
+      "pendingSub": "waiting for activation",
+      "activated": "Activations this month",
+      "activatedSub": "invites accepted this month",
+      "connected": "Connected houses",
+      "connectedSub": "real API has sent events"
     },
     "filter": {
       "all": "All",
       "active": "Active",
-      "expired": "Ended",
-      "real": "Brand connected"
+      "pending": "Pending invites",
+      "expired": "Ended"
     },
     "col": {
-      "company": "Company",
-      "start": "Start",
-      "ends": "Ends",
+      "customer": "Company / contact",
+      "created": "Created",
+      "term": "Access period",
       "players": "Players",
       "status": "Status",
       "actions": "Actions"
     },
     "starter": {
-      "sample": "Sample data",
-      "connect": "Connected brand"
+      "sample": "Demo data",
+      "connect": "Connect a house"
     },
     "status": {
+      "pending": "Invite sent",
+      "invite_expired": "Invite expired",
       "active": "Active",
       "expired": "Ended"
     },
-    "realBadge": "brand connected",
+    "realBadge": "house connected",
     "daysLeft": "{n} day(s) left",
-    "purgeOn": "deleted on {date}",
     "extended": "+{n} extra days",
-    "extend": "Extend",
-    "extendTitle": "Extend trial · {company}",
-    "extendText": "The customer gets full access back (keys and flows re-enabled) for the chosen days.",
-    "days": "{n} days",
-    "purge": "Delete now",
-    "purgeTitle": "Delete this trial?",
-    "purgeText": "All data of {company} is deleted now and cannot be recovered (only the lead record stays). Type the company name to confirm.",
-    "empty": "No trials here.",
-    "privacy": "Each trial's data is isolated per company. This screen shows only lead contact details and aggregate numbers.",
-    "customDays": "Custom duration (1–60 days)",
-    "daysRange": "Enter a whole number from 1 to 60 days."
+    "inviteExpires": "Link valid until {date}",
+    "trialEnds": "Access until {date}",
+    "removed": "trial data removed",
+    "resend": "Resend link",
+    "adjustTerm": "Adjust period",
+    "empty": "No invites created yet.",
+    "privacy": "The console shows access email and aggregated evaluation metrics. Player data is not shown here.",
+    "messages": {
+      "created": "Invite sent with a link to set a password.",
+      "resent": "A new link was sent to {email}.",
+      "sendError": "The invite could not be sent. Check the configured email service."
+    },
+    "modal": {
+      "title": "Create trial",
+      "subtitle": "Access is tied to the customer's email address.",
+      "security": "The customer receives an activation link to set their own password. The password is never shown or sent by you. The personal link expires in 7 days and can only be used once."
+    },
+    "form": {
+      "email": "Administrator email",
+      "company": "Company / operation",
+      "companyPlaceholder": "House name",
+      "country": "Country",
+      "language": "Language",
+      "currency": "Starting currency: {currency}",
+      "duration": "Access duration",
+      "days": "{n} days",
+      "custom": "Custom",
+      "customDays": "Days (1 to 60)",
+      "startWith": "Start with"
+    },
+    "countries": {
+      "BR": "Brazil",
+      "PH": "Philippines",
+      "IN": "India",
+      "US": "United States",
+      "MX": "Mexico",
+      "OTHER": "Other"
+    },
+    "cancel": "Cancel",
+    "submit": "Create and send invite",
+    "extendTitle": "Adjust period — {company}",
+    "extendText": "The new period starts at the current expiry ({date}) or today if it has ended.",
+    "errors": {
+      "days": "Choose a period from 1 to 60 days.",
+      "mailConfig": "Configure SMTP for this installation before creating invites.",
+      "sendFailed": "The email was not sent. Check SMTP and try again.",
+      "emailInUse": "This email already has CAIYUAN access.",
+      "pending": "A valid invite already exists for this email.",
+      "generic": "Could not complete this action. Try again."
+    }
   },
+  "trialInvite": {
+    "badge": "Invite-only access",
+    "title": "Activate your access",
+    "subtitle": "Enter your name and choose a password to sign in to CAIYUAN.",
+    "missingTitle": "Invite required",
+    "missingText": "This area is opened through a personal link sent by the account administrator.",
+    "name": "Full name",
+    "password": "Create password",
+    "confirmPassword": "Confirm password",
+    "passwordRule": "Use at least 10 characters.",
+    "hostedNotice": "I understand that evaluation data is stored on this hosted CAIYUAN installation.",
+    "activate": "Activate access",
+    "login": "Go to sign in",
+    "keyTitle": "Connect your house",
+    "keyText": "Save these details to send real events to CAIYUAN.",
+    "publicKey": "Public key",
+    "secret": "Secret",
+    "webhook": "Webhook URL",
+    "keyOnce": "The secret is shown only now. Copy it and store it securely.",
+    "copyKey": "Copy connection details",
+    "copied": "Details copied",
+    "continue": "Enter CAIYUAN",
+    "errors": {
+      "mismatch": "The passwords do not match.",
+      "hostedConsent": "Confirm where evaluation data is stored.",
+      "invalid": "The invite is invalid, expired, or already used.",
+      "emailInUse": "This email is already associated with a CAIYUAN account.",
+      "generic": "Could not activate access. Try again."
+    },
+    "missing": "Invitation link is missing or invalid."
+  },
+  "trials": {},
   "statementLink": {
     "manageTitle": "Shareable statement",
     "manageHelp": "Share a read-only statement. Copy the link after generating it. A new link invalidates the previous one.",
@@ -3093,7 +3106,7 @@
       "text": "Load the license file you received. If you do not have it yet, continue in demo mode: you can explore everything and load the license later.",
       "current": "Current plan: {plan}",
       "demo": "Continue in demo mode",
-      "demoHint": "The 2-day trial is also a trial license installed on your own server."
+      "demoHint": "Evaluation access is issued by invitation, with a duration set by the owner."
     },
     "apikey": {
       "text": "The brand's platform uses this key to send signed events to this server. Give your developer the public key, the secret, the webhook URL and the event contract.",

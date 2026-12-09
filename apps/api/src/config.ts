@@ -53,7 +53,7 @@ export const config = {
   trustProxy: process.env.TRUST_PROXY ?? "loopback, linklocal, uniquelocal",
   /**
    * self_hosted (padrao): instalacao do cliente, vale a licenca da instalacao (sem licenca = modo demonstracao).
-   * hosted_trial: instancia do VENDEDOR com cadastro publico de teste gratis (multi-tenant).
+   * hosted_trial: infraestrutura hospedada de avaliação, com integrações reais desativadas.
    */
   deploymentMode: deploymentModeFromEnv(),
   /** Licenca por variavel ou arquivo (alternativa ao envio pelo painel). */
@@ -61,21 +61,15 @@ export const config = {
   licenseFile: process.env.LICENSE_FILE ?? "",
   /** Chave publica alternativa (so fora de producao: testes e ambiente do vendedor). */
   licensePublicKeyOverride: isProd ? "" : (process.env.LICENSE_PUBLIC_KEY ?? ""),
-  trialDays: Number(process.env.TRIAL_DAYS ?? 2),
   /** Dias de somente leitura + exportacao depois do fim do teste, antes da exclusao automatica. */
   trialGraceDays: Number(process.env.TRIAL_GRACE_DAYS ?? process.env.TRIAL_RETENTION_DAYS ?? 7),
   /** Segredo entre a API e o trial-feeder (rotas /internal/trial/*). Vazio = rotas desligadas. */
   trialFeederToken: process.env.TRIAL_FEEDER_TOKEN ?? "",
-  /** Teto de testes novos (verificados) por dia na instancia. */
-  trialMaxSignupsPerDay: Number(process.env.TRIAL_MAX_SIGNUPS_PER_DAY ?? 50),
   trialMaxUsers: Number(process.env.TRIAL_MAX_USERS ?? 5),
   trialMaxPlayers: Number(process.env.TRIAL_MAX_PLAYERS ?? 20_000),
   /** Teste gratis: eventos aceitos por tenant e dia (UTC). */
   trialMaxEventsPerDay: Number(process.env.TRIAL_MAX_EVENTS_PER_DAY ?? 200_000),
-  /**
-   * F3-1: o UNICO tenant que ve o painel "Testes gratis" (/vendor/trials*). Vazio = painel DESLIGADO (falha fechada).
-   * Em producao no modo hosted_trial a API nao sobe sem ele (bootstrap).
-   */
+  /** Tenant de suporte legado do modo hosted_trial; a Central do Proprietario usa PRODUCT_OWNER_ADMIN_EMAIL. */
   trialVendorTenantId: process.env.TRIAL_VENDOR_TENANT_ID ?? "",
   /** Identidade global do proprietário do produto; vazio = central administrativa desligada. */
   productOwnerAdminEmail: (process.env.PRODUCT_OWNER_ADMIN_EMAIL ?? "").trim().toLowerCase(),
@@ -98,9 +92,6 @@ export const config = {
   mailTransport: (process.env.MAIL_TRANSPORT ?? (isProd ? "smtp" : "log")) as "smtp" | "log" | "memory",
   smtpUrl: smtpUrlFromEnv(),
   mailFrom: process.env.MAIL_FROM ?? process.env.SMTP_FROM ?? "no-reply@localhost",
-  /** Limites anti-abuso do cadastro de teste. */
-  signupPerIpPerDay: Number(process.env.SIGNUP_PER_IP_PER_DAY ?? 3),
-  signupPerDomainPerDay: Number(process.env.SIGNUP_PER_DOMAIN_PER_DAY ?? 3),
 };
 
 /** F3-1/F3-10: em producao, a instancia hospedada de teste nao sobe sem o tenant do vendedor nem sem SMTP. */

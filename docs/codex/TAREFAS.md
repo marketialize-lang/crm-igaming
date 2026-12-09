@@ -446,10 +446,10 @@ O `pg_dump` com `crm_owner` falha em `action_endpoints` antes de aplicar a atual
 
 ## T68 — Painel privado do proprietário do CAIYUAN
 
-Central administrativa em hostname, login e navegação separados do CRM de cada cliente, acessível somente à conta `owner` cujo e-mail normalizado corresponde a `PRODUCT_OWNER_ADMIN_EMAIL`. `OWNER_CONSOLE_HOST` configura o domínio; no Tunnel, o Public Hostname aponta para `http://proxy:80`. Variáveis vazias desligam o recurso em instalações distribuídas. Visão por período (dia, semana, mês e intervalo personalizado), fuso explícito, testes hospedados quando disponíveis, compras, receita separada por moeda, países do cadastro comercial, globo e trilha de entrega/instalação e extensão de testes hospedados com duração definida pelo proprietário (1–60 dias).
-- Sem dados de jogadores. Mostrar somente cadastros comerciais existentes, nome da empresa/cliente fornecido pelo proprietário, país, valores e marcos da licença; não importar e-mail, telefone, eventos operacionais nem credenciais do lead.
+Central administrativa em hostname, login e navegação separados do CRM de cada cliente, acessível somente à conta `owner` cujo e-mail normalizado corresponde a `PRODUCT_OWNER_ADMIN_EMAIL`. `OWNER_CONSOLE_HOST` configura o domínio; no Tunnel, o Public Hostname aponta para `http://proxy:80`. Variáveis vazias desligam o recurso em instalações distribuídas. Visão por período (dia, semana, mês e intervalo personalizado), fuso explícito, testes por convite, compras, receita separada por moeda, países do cadastro comercial, globo e trilha de entrega/instalação. O proprietário cria convites de avaliação de 1–60 dias e escolhe os dados de exemplo ou a conexão de uma operação.
+- Sem dados de jogadores na Central. Guardar somente o e-mail informado para enviar o convite, empresa e país; não importar telefone, eventos operacionais nem credenciais do lead. A ativação usa link de uso único e o próprio convidado define a senha. A Central mostra apenas status e contagens agregadas da operação. Remover o cadastro público de teste e a exportação CSV de leads.
 - Não alegar integração de pagamento nem emissão automática de licença: o proprietário registra manualmente pagamento confirmado, emissão, entrega e instalação. Cada mudança fica auditada.
-- RLS forçada nas novas tabelas comerciais; endpoints repetem a allowlist e o papel, falhando fechados. Confirmar isolamento, período, fontes, coorte de conversão madura de 30 dias e moeda sem somar FX.
+- RLS forçada nas novas tabelas comerciais; endpoints repetem a allowlist e o papel, falhando fechados. Confirmar isolamento, período, fontes, coorte de conversão madura de 30 dias e moeda sem somar FX. Convites expiram em sete dias, são de uso único e o acesso de avaliação expira conforme o prazo individual; janitor padrão bloqueia e apaga apenas tenants criados por convite.
 - Atualizar a documentação operacional. Validar typecheck, build e i18n. PR próprio; seguir o fluxo vigente de revisão e atualização da VPS.
 
 ## T64 — Diagnóstico autônomo da operação com métricas por período
@@ -481,7 +481,7 @@ Atualizar somente os roteiros/guias de conexão afetados nos quatro idiomas apó
 ## Estado
 
 | Tarefa | Branch | PR | Resumo |
-| T68 | codex/t68-painel-proprietario | [#68](https://github.com/marketialize-lang/crm-igaming/pull/68) | Central separada por hostname e login próprio, globo, métricas comerciais auditáveis e gestão de testes hospedados |
+| T68 | codex/t68-painel-proprietario | [#68](https://github.com/marketialize-lang/crm-igaming/pull/68) | Central privada com globo e métricas; gestão de avaliação por convite, ativação segura, sem cadastro público nem exportação de leads |
 |---|---|---|---|
 | T61 | codex/t61-conexao-api-guiada | [#62](https://github.com/marketialize-lang/crm-igaming/pull/62) | API de leitura guiada, amostras e monitoramento; tutoriais atualizados em quatro idiomas |
 | T1 | wip/fase-1 → main | b96de4a (feito por Claude) | CI verde: typecheck, testes com Postgres, i18n e build |

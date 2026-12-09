@@ -59,7 +59,7 @@ Mais marcas, mais influenciadores, mais números de WhatsApp, mais atendentes em
 
 
 ### 7. Oferta
-Licença vitalícia de US$ 2.997, paga via Pix ou USDT. Todos os módulos e casas estão incluídos. O técnico do cliente faz a instalação. Suporte vitalício ao produto e atualizações futuras grátis. Teste de 2 dias com dados de exemplo antes da compra. Não há garantia de devolução. Consulte `SUPORTE-VITALICIO.md` para o escopo do suporte.
+Licença vitalícia de US$ 2.997, paga via Pix ou USDT. Todos os módulos e casas estão incluídos. O técnico do cliente faz a instalação. Suporte vitalício ao produto e atualizações futuras grátis. Antes da compra, o proprietário pode liberar uma avaliação por convite individual, com prazo configurável e escolha entre dados de exemplo ou conexão de uma operação real. Não há garantia de devolução. Consulte `SUPORTE-VITALICIO.md` para o escopo do suporte.
 
 ### 8. Suporte e atualizações
 O suporte vitalício cobre dúvidas de uso, erros do sistema, ajuda por mensagem ao técnico do cliente na instalação e atualizações. O prazo de primeira resposta em dias úteis é configurável. Desenvolvimento sob medida, operação da casa e administração do servidor não estão incluídos. O script de atualização faz backup e tenta restaurar a versão anterior quando falha.
@@ -75,7 +75,7 @@ O suporte vitalício cobre dúvidas de uso, erros do sistema, ajuda por mensagem
 
 ### 10. CTA final
 **Título:** Seus jogadores já estão esfriando. A diferença é se você vê.
-**Texto:** Teste por 2 dias com dados de exemplo. Seu técnico instala e integra a plataforma com apoio da documentação e do suporte.
+**Texto:** Solicite uma avaliação por convite individual. O proprietário define o prazo; você escolhe testar com dados de exemplo ou conectar uma operação real.
 **Botões:** Agendar demo · Pedir ambiente de teste
 **Rodapé:** Produto B2B para operadores. O cliente é responsável por operar com as licenças e autorizações exigidas em cada país.
 
@@ -132,7 +132,7 @@ More brands, more influencers, more WhatsApp numbers, more agents in more langua
 | Source code | No | Yes | **Yes** |
 
 ### 7. Packages
-Lifetime license: US$2,997, payable by Pix or USDT. All modules and brands included. The customer’s own technician installs it. Includes lifetime product support and free future updates. A 2-day trial with sample data is available before purchase. No refund guarantee.
+Lifetime license: US$2,997, payable by Pix or USDT. All modules and brands included. The customer’s own technician installs it. Includes lifetime product support and free future updates. Before purchase, the owner can grant evaluation access through an individual invitation with a configurable duration; the invitee chooses sample data or a real operation connection. No refund guarantee.
 
 ### 8. Support and updates
 Lifetime support covers questions about product use, system errors, message-based help for the customer’s technician during installation, and updates. The first-response target is configurable in business days. Custom development, operating the customer’s business, and server administration are not included. The update script backs up and attempts to restore the previous version if a step fails.
@@ -198,7 +198,7 @@ Use the first 6 from `faq-objecoes.md` (in-house platform · do you see our play
 | 源码 | 无 | 有 | **有** |
 
 ### 7. 套餐
-终身许可证：US$2,997，可通过 Pix 或 USDT 付款。所有模块和站点均包含在内。由客户自己的技术人员安装。包含终身产品支持和未来免费更新。购买前可用示例数据试用 2 天。不提供退款保证。
+终身许可证：US$2,997，可通过 Pix 或 USDT 付款。所有模块和站点均包含在内。由客户自己的技术人员安装。包含终身产品支持和未来免费更新。购买前，所有者可通过专属邀请开通评估访问权限并单独设置期限；受邀者可选择示例数据或连接实际业务。不提供退款保证。
 
 ### 8. 支持和更新
 终身支持包括现有功能使用问题、系统错误、通过消息帮助客户技术人员安装，以及更新。工作日首次回复时限可配置。定制开发、代运营和服务器管理不在范围内。更新脚本会先备份；步骤失败时会尝试恢复之前的版本。
@@ -208,7 +208,7 @@ Use the first 6 from `faq-objecoes.md` (in-house platform · do you see our play
 
 ### 10. 结尾
 **标题：** 你的会员已经在变冷。区别只在于你看不看得见。
-**正文：** 可先用示例数据试用 2 天。客户的技术人员根据文档完成安装和集成，并可联系支持。
+**正文：** 可申请专属评估邀请，期限由所有者设置。您可选择使用示例数据或连接实际业务。
 **按钮：** 预约演示 · 申请测试环境
 **页脚：** 面向运营方的 B2B 软件。客户需自行持有各地区所要求的牌照与许可。
 

@@ -97,7 +97,6 @@
     "submit": "Entrar",
     "invalid": "E-mail ou senha inválidos.",
     "demoHint": "Modo demo: dados simulados no navegador. Use qualquer e-mail e senha.",
-    "trialCta": "Ainda não tem conta? Teste grátis por 2 dias →",
     "totp": "Código de verificação",
     "totpHint": "Abra o aplicativo autenticador (ou use um código de recuperação).",
     "invalidTotp": "Código de verificação inválido.",
@@ -783,83 +782,16 @@
   },
   "trial": {
     "daysLeft": "{days, plural, =1 {Falta 1 dia} other {Faltam # dias}}",
-    "trialText": "do seu teste grátis.",
-    "expiredTitle": "Teste encerrado",
-    "expiredText": "o painel está em somente leitura. Seus dados continuam aqui e você pode exportá-los.",
+    "trialText": "na sua avaliação.",
+    "expiredTitle": "Avaliação encerrada",
+    "expiredText": "o painel está em somente leitura durante o período de retenção. Seus dados podem ser exportados pelo próprio cliente.",
     "seeOptions": "Ver opções",
     "talkToSales": "Falar com vendas",
     "buy": "Comprar licença",
     "demoTitle": "Sem licença",
     "demoText": "esta instalação mostra só dados de demonstração. Carregue a licença para usar com a sua casa."
   },
-  "signup": {
-    "badge": "2 dias grátis · sem cartão",
-    "titleA": "Veja seus jogadores",
-    "titleB": "esfriando ao vivo",
-    "subtitle": "Crie sua conta e, em minutos, acompanhe cada jogador do cadastro ao último depósito — com o Kanban de temperatura, a receita em risco e as réguas automáticas.",
-    "benefits": {
-      "b1": "Kanban por temperatura que se move sozinho, com o dinheiro de cada coluna",
-      "b2": "Conecte sua casa pela API em poucos minutos — ou comece com dados de exemplo",
-      "b3": "Painel em português, English, 中文 e espanhol para toda a equipe",
-      "b4": "Depois do teste, a licença é vitalícia: o sistema e os dados são seus"
-    },
-    "formTitle": "Criar conta grátis — 2 dias",
-    "company": "Empresa (grupo ou casa principal)",
-    "name": "Seu nome",
-    "email": "E-mail de trabalho",
-    "password": "Senha",
-    "passwordRule": "Mínimo de 10 caracteres.",
-    "country": "País principal",
-    "otherCountry": "Outro país",
-    "currency": "Moeda base",
-    "timezone": "Fuso horário",
-    "language": "Idioma do painel",
-    "howStart": "Como você quer começar?",
-    "mode": {
-      "sample": {
-        "title": "Dados de exemplo",
-        "text": "Uma casa de demonstração com jogadores chegando ao vivo. Ideal para conhecer tudo em 5 minutos."
-      },
-      "connect": {
-        "title": "Conectar minha casa",
-        "text": "Você gera a chave de API e liga a sua plataforma. Os jogadores reais começam a aparecer na hora."
-      }
-    },
-    "dataNotice": "Onde ficam os dados: no teste, numa área isolada só da sua empresa, criptografada e que não é compartilhada com outros clientes. Na licença definitiva, o sistema roda no SEU servidor e os dados nunca saem dele. Você pode exportar e apagar tudo quando quiser.",
-    "terms": "Concordo com os termos de uso e confirmo que a minha empresa opera apenas onde tem licença e com o consentimento dos jogadores.",
-    "submit": "Criar conta e receber o código",
-    "haveAccount": "Já tem conta?",
-    "login": "Entrar",
-    "codeTitle": "Confirme seu e-mail",
-    "codeText": "Enviamos um código de 6 dígitos para {email}. Ele vale por 15 minutos.",
-    "codeLabel": "Código de 6 dígitos",
-    "devCode": "Modo demonstração — seu código:",
-    "verify": "Confirmar e começar o teste",
-    "changeEmail": "← Corrigir dados",
-    "resend": "Reenviar código",
-    "resendIn": "Reenviar em {s}s",
-    "codeHint": "Não recebeu? Confira a caixa de spam. Nunca pedimos esse código por telefone ou WhatsApp.",
-    "errors": {
-      "weak_password": "A senha precisa ter pelo menos 10 caracteres.",
-      "terms": "Para continuar, aceite os termos.",
-      "invalid_code": "Código inválido ou expirado.",
-      "email_taken": "Já existe uma conta com esse e-mail. Faça login.",
-      "rate_limited": "Muitas tentativas. Aguarde um pouco e tente de novo.",
-      "no_signup": "Cadastro não encontrado. Preencha os dados de novo.",
-      "disposable_email": "Use um e-mail permanente da empresa.",
-      "signup_ip_limit": "Muitos cadastros deste endereço hoje. Tente amanhã.",
-      "signup_email_limit": "Muitos códigos para este e-mail. Tente mais tarde.",
-      "signup_domain_limit": "Muitos testes para esta empresa hoje. Fale com vendas."
-    },
-    "hostedAck": "Estou ciente de que, no teste hospedado, os dados ficam no servidor do fornecedor. Para dados reais de jogadores, posso fazer o teste no meu próprio servidor. Depois de 2 dias o acesso fica somente leitura por mais 7 dias e então tudo é apagado.",
-    "keyTitle": "Sua chave de API",
-    "keyText": "Use estes dados para ligar a sua plataforma. O guia completo está em Integrações.",
-    "keyPublic": "Chave pública",
-    "keySecret": "Segredo",
-    "keyWebhook": "Endereço para enviar os eventos",
-    "keyOnce": "O segredo aparece só agora. Copie e guarde num lugar seguro — se perder, gere uma chave nova em Integrações.",
-    "keyContinue": "Já copiei, ir para Integrações"
-  },
+  "signup": {},
   "license": {
     "unavailable": "As informações de licença não estão disponíveis agora.",
     "plan": "Plano",
@@ -924,11 +856,11 @@
     "openUpdates": "Abrir Atualizações"
   },
   "expired": {
-    "titleA": "Seu teste",
+    "titleA": "Sua avaliação",
     "titleB": "terminou",
     "text": "Nada foi apagado. O painel continua aberto em somente leitura: você vê todos os jogadores, números e conversas, mas não pode alterar nem disparar mensagens até ativar a licença.",
     "notExpiredTitle": "Seu plano está ativo",
-    "notExpiredText": "Esta página aparece quando o teste grátis termina.",
+    "notExpiredText": "Esta página aparece quando sua avaliação termina.",
     "o1Title": "Somente leitura",
     "o1Text": "Kanban, dashboard e fichas continuam disponíveis para consulta.",
     "o2Title": "Exportar meus dados",
@@ -1459,7 +1391,16 @@
     "recoveryText": "Guarde estes 8 códigos num lugar seguro. Cada um entra uma única vez se você perder o celular. Eles não aparecem de novo.",
     "recoveryDone": "Já guardei",
     "disableTitle": "Desligar a verificação em 2 etapas",
-    "password": "Senha atual",
+    "password": {
+      "title": "Alterar senha",
+      "text": "Use sua senha atual para definir uma nova.",
+      "current": "Senha atual",
+      "next": "Nova senha (mín. 10 caracteres)",
+      "confirm": "Confirmar nova senha",
+      "save": "Salvar senha",
+      "changed": "Senha alterada.",
+      "mismatch": "As senhas novas não conferem."
+    },
     "codeOrRecovery": "Código ou código de recuperação",
     "disable": "Desligar",
     "whyTitle": "Por que ligar",
@@ -1601,59 +1542,131 @@
     "loadErrorHint": "Confira o período e o fuso. O mapa continua visível e será preenchido quando a consulta funcionar.",
     "updatedAt": "Dados consultados às {time}"
   },
-  "trials": {
-    "titleA": "Testes",
-    "titleB": "grátis",
-    "subtitle": "Quem está testando na instância hospedada, quem já ligou a casa de verdade — estenda ou apague",
-    "leadsCsv": "Exportar leads (CSV)",
+  "ownerTrials": {
+    "titleA": "Testes e",
+    "titleB": "convites",
+    "subtitle": "Crie acessos de avaliação e acompanhe a ativação.",
+    "create": "Criar convite",
     "kpi": {
-      "active": "Testes ativos",
-      "total": "{n} no total",
-      "ending": "Terminam em até 2 dias",
-      "endingSub": "hora de falar com eles",
-      "real": "Ligaram a casa",
-      "realSub": "chave de API usada de verdade",
-      "players": "Jogadores",
-      "playersSub": "em todos os testes"
+      "active": "Acessos ativos",
+      "activeSub": "avaliações em andamento",
+      "pending": "Convites pendentes",
+      "pendingSub": "aguardando ativação",
+      "activated": "Ativações no mês",
+      "activatedSub": "convites aceitos neste mês",
+      "connected": "Casas conectadas",
+      "connectedSub": "API real já enviou eventos"
     },
     "filter": {
       "all": "Todos",
       "active": "Ativos",
-      "expired": "Encerrados",
-      "real": "Com casa ligada"
+      "pending": "Convites pendentes",
+      "expired": "Encerrados"
     },
     "col": {
-      "company": "Empresa",
-      "start": "Início",
-      "ends": "Termina",
+      "customer": "Empresa / contato",
+      "created": "Criado em",
+      "term": "Prazo",
       "players": "Jogadores",
-      "status": "Situação",
+      "status": "Status",
       "actions": "Ações"
     },
     "starter": {
-      "sample": "Dados de exemplo",
-      "connect": "Conectou a casa"
+      "sample": "Dados de demonstração",
+      "connect": "Conectar casa"
     },
     "status": {
+      "pending": "Convite enviado",
+      "invite_expired": "Convite expirado",
       "active": "Ativo",
       "expired": "Encerrado"
     },
-    "realBadge": "casa ligada",
+    "realBadge": "casa conectada",
     "daysLeft": "faltam {n} dia(s)",
-    "purgeOn": "apagado em {date}",
-    "extended": "+{n} dias extras",
-    "extend": "Estender",
-    "extendTitle": "Estender o teste · {company}",
-    "extendText": "O cliente volta a ter acesso completo (chaves e réguas reativadas) pelos dias escolhidos.",
-    "days": "{n} dias",
-    "purge": "Apagar agora",
-    "purgeTitle": "Apagar este teste?",
-    "purgeText": "Todos os dados de {company} são apagados agora e não podem ser recuperados (fica só o registro do lead). Digite o nome da empresa para confirmar.",
-    "empty": "Nenhum teste aqui.",
-    "privacy": "Os dados de cada teste ficam isolados por empresa. Esta tela mostra só os dados de contato do lead e números agregados.",
-    "customDays": "Duração personalizada (1–60 dias)",
-    "daysRange": "Informe um número inteiro de 1 a 60 dias."
+    "extended": "+{n} dias adicionais",
+    "inviteExpires": "Link válido até {date}",
+    "trialEnds": "Acesso até {date}",
+    "removed": "dados de teste removidos",
+    "resend": "Reenviar link",
+    "adjustTerm": "Ajustar prazo",
+    "empty": "Nenhum convite criado ainda.",
+    "privacy": "A Central mostra e-mail de acesso e métricas agregadas da avaliação. Dados de jogadores não aparecem aqui.",
+    "messages": {
+      "created": "Convite enviado com link para definir a senha.",
+      "resent": "Novo link enviado para {email}.",
+      "sendError": "Não foi possível enviar o convite. Confira o e-mail configurado."
+    },
+    "modal": {
+      "title": "Criar teste",
+      "subtitle": "O acesso fica vinculado ao e-mail do cliente.",
+      "security": "O cliente recebe um link de ativação para definir a própria senha. A senha não é exibida nem enviada por você. O link é individual, expira em 7 dias e só pode ser usado uma vez."
+    },
+    "form": {
+      "email": "E-mail do administrador",
+      "company": "Empresa / operação",
+      "companyPlaceholder": "Nome da casa",
+      "country": "País",
+      "language": "Idioma",
+      "currency": "Moeda inicial: {currency}",
+      "duration": "Duração do acesso",
+      "days": "{n} dias",
+      "custom": "Personalizado",
+      "customDays": "Dias (1 a 60)",
+      "startWith": "Começar com"
+    },
+    "countries": {
+      "BR": "Brasil",
+      "PH": "Filipinas",
+      "IN": "Índia",
+      "US": "Estados Unidos",
+      "MX": "México",
+      "OTHER": "Outro"
+    },
+    "cancel": "Cancelar",
+    "submit": "Criar e enviar convite",
+    "extendTitle": "Ajustar prazo — {company}",
+    "extendText": "O novo prazo será contado a partir do vencimento atual ({date}) ou de hoje, se já tiver encerrado.",
+    "errors": {
+      "days": "Informe um prazo entre 1 e 60 dias.",
+      "mailConfig": "Configure o envio SMTP na instalação antes de criar convites.",
+      "sendFailed": "O e-mail não foi enviado. Confira SMTP e tente novamente.",
+      "emailInUse": "Este e-mail já tem acesso ao CAIYUAN.",
+      "pending": "Já existe um convite válido para este e-mail.",
+      "generic": "Não foi possível concluir. Tente novamente."
+    }
   },
+  "trialInvite": {
+    "badge": "Acesso por convite",
+    "title": "Ative seu acesso",
+    "subtitle": "Crie seu nome de usuário e escolha uma senha para entrar no CAIYUAN.",
+    "missingTitle": "Convite necessário",
+    "missingText": "Esta área é acessada por um link individual enviado pelo administrador da conta.",
+    "name": "Nome completo",
+    "password": "Criar senha",
+    "confirmPassword": "Confirmar senha",
+    "passwordRule": "Use pelo menos 10 caracteres.",
+    "hostedNotice": "Entendo que, durante a avaliação, os dados ficam nesta instalação hospedada do CAIYUAN.",
+    "activate": "Ativar acesso",
+    "missing": "Link de convite inválido, expirado ou já utilizado.",
+    "login": "Ir para entrar",
+    "keyTitle": "Conexão da sua casa",
+    "keyText": "Guarde estes dados para enviar eventos reais ao CAIYUAN.",
+    "publicKey": "Chave pública",
+    "secret": "Segredo",
+    "webhook": "URL do webhook",
+    "keyOnce": "O segredo aparece somente agora. Copie e guarde em local seguro.",
+    "copyKey": "Copiar dados da conexão",
+    "copied": "Dados copiados",
+    "continue": "Entrar no CAIYUAN",
+    "errors": {
+      "mismatch": "As senhas não conferem.",
+      "hostedConsent": "Confirme onde os dados da avaliação ficam armazenados.",
+      "invalid": "Convite inválido, expirado ou já utilizado.",
+      "emailInUse": "Este e-mail já está associado a uma conta do CAIYUAN.",
+      "generic": "Não foi possível ativar o acesso. Tente novamente."
+    }
+  },
+  "trials": {},
   "statementLink": {
     "manageTitle": "Extrato por link",
     "manageHelp": "Compartilhe um extrato somente leitura. Copie o link após gerar. Um novo link invalida o anterior.",
@@ -3093,7 +3106,7 @@
       "text": "Carregue o arquivo de licença que você recebeu. Se ainda não tem, siga em modo demonstração: dá para conhecer tudo e carregar a licença depois.",
       "current": "Plano atual: {plan}",
       "demo": "Seguir em modo demonstração",
-      "demoHint": "O teste de 2 dias também é uma licença de teste instalada no seu servidor."
+      "demoHint": "A avaliação é liberada por convite, com prazo definido pelo proprietário."
     },
     "apikey": {
       "text": "A plataforma da casa usa esta chave para enviar eventos assinados a este servidor. Entregue ao programador a chave pública, o segredo, a URL do webhook e o contrato de eventos.",

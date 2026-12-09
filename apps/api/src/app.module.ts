@@ -40,8 +40,7 @@ import { RedirectController } from "./links/redirect.controller.js";
 import { OutboundService } from "./automation/outbound.service.js";
 import { LicenseService } from "./license/license.service.js";
 import { PlanGuard } from "./license/plan.guard.js";
-import { SignupService } from "./license/signup.service.js";
-import { InternalTrialController, LicenseController, SignupController, TrialController, VendorTrialsController } from "./license/license.controller.js";
+import { InternalTrialController, LicenseController, TrialInviteController } from "./license/license.controller.js";
 import { TrialService } from "./license/trial.service.js";
 import { MailService } from "./common/mail.service.js";
 import { BonusController, BonusService } from "./automation/bonus.service.js";
@@ -160,10 +159,8 @@ import { ProductOwnerService } from "./product-owner/product-owner.service.js";
     ClockController,
     RedirectController,
     LicenseController,
-    SignupController,
-    TrialController,
+    TrialInviteController,
     InternalTrialController,
-    VendorTrialsController,
     BonusController,
     WaController,
     BmController,
@@ -217,7 +214,6 @@ import { ProductOwnerService } from "./product-owner/product-owner.service.js";
     LinksService,
     OutboundService,
     LicenseService,
-    SignupService,
     TrialService,
     MailService,
     BonusService,

@@ -2,7 +2,7 @@
 
 > **Como o sistema funciona:** você recebe o **código-fonte** e instala no **seu próprio servidor**. Seus dados ficam com você e o **suporte é direto com o vendedor** (WhatsApp e Telegram, configurados no painel). Para você depender pouco dele, o painel traz um assistente de primeira configuração, tutoriais em vídeo e texto (menu *Tutoriais*) e um script de atualização com volta automática (`infra/update.sh`, ver [`ATUALIZACAO.md`](ATUALIZACAO.md)).
 >
-> **Teste de 2 dias** = uma **licença de teste instalada no seu servidor**, com o mesmo passo a passo abaixo; ao receber a licença definitiva você a carrega em *Configurações > Licença e atualizações*, sem reinstalar. O modo "teste grátis hospedado" (`install.sh --trial`, ver [`OPERACAO-TRIAL.md`](OPERACAO-TRIAL.md)) é **opcional e não é o modelo principal**: serve só ao vendedor que quer oferecer uma demonstração na própria infraestrutura. Quem compra não precisa dele.
+> **Avaliações de acesso** são liberadas pelo proprietário na Central do Proprietário, por convite individual. O convidado define a própria senha e recebe um prazo personalizado; não existe cadastro público com duração fixa. A avaliação hospedada pode começar com dados sintéticos ou receber uma conexão real. Nesse modo, os dados ficam no servidor da avaliação, em um tenant isolado; para produção, instale o CAIYUAN no servidor da sua empresa conforme este guia. Consulte [`OPERACAO-TRIAL.md`](OPERACAO-TRIAL.md).
 
 Tempo estimado: **30 minutos**. Você vai precisar de:
 
@@ -219,14 +219,14 @@ Cada serviço recebe só o que o código dele lê. Depois de mudar o compose, o 
 | `APP_ENCRYPTION_KEY` | api, whatsapp-gateway, meta-capi | Chave que cifra credenciais guardadas (tokens da Meta, WhatsApp) |
 | `SESSION_SECRET` | api | Assina as sessões do painel |
 | `PUBLIC_BASE_URL`, `BASE_CURRENCY` | api | Endereço público (links e e-mails) e moeda base |
-| `DEPLOYMENT_MODE` | api | `self_hosted` (cliente) ou `hosted_trial` (teste grátis; `install.sh --trial` grava) |
-| `TRIAL_VENDOR_TENANT_ID` | api | UUID do tenant do vendedor: único que vê "Testes grátis". Vazio ou inexistente = painel do vendedor desligado. `install.sh --trial [--vendor-tenant UUID]` grava |
+| `DEPLOYMENT_MODE` | api | `self_hosted` (instalação do cliente) ou `hosted_trial` (infra de avaliação hospedada, com integrações reais desativadas) |
+| `TRIAL_VENDOR_TENANT_ID` | api | Tenant reservado ao modo `hosted_trial` legado. Convites e prazos são geridos na Central do Proprietário |
 | `PRODUCT_OWNER_ADMIN_EMAIL` | api | E-mail exato da conta `owner` autorizada a abrir a central privada do produto; vazio desativa a autorização |
 | `OWNER_CONSOLE_HOST` | api, web, proxy | Hostname da central separada (ex.: `owner.exemplo.com`, sem protocolo). A API inclui essa origem na proteção CSRF. No Tunnel, também requer Public Hostname apontando para `http://proxy:80` |
-| `TRIAL_DAYS`, `TRIAL_RETENTION_DAYS`, `TRIAL_MAX_*`, `SIGNUP_PER_*` | api | Duração, retenção e limites anti-abuso do teste grátis |
+| `TRIAL_RETENTION_DAYS`, `TRIAL_MAX_USERS`, `TRIAL_MAX_PLAYERS`, `TRIAL_MAX_EVENTS_PER_DAY` | api | Carência antes da exclusão e limites de uso; o proprietário define a duração de cada convite |
 | `TRIAL_FEEDER_TOKEN` | api, trial-feeder | Token interno do alimentador de dados de exemplo (gerado pelo instalador) |
 | `TRIAL_SAMPLE_*`, `TRIAL_LIVE_PLAYERS`, `TRIAL_FEEDER_INTERVAL` | trial-feeder | Tamanho do histórico e do fluxo ao vivo dos dados de exemplo |
-| `SMTP_URL`, `MAIL_FROM` | api | Envio de e-mail (código de verificação do teste). Ex.: `smtp://usuario:senha@host:587?requireTLS=true` |
+| `SMTP_URL`, `MAIL_FROM` | api | Envio de convites e avisos de avaliação. Ex.: `smtp://usuario:senha@host:587?requireTLS=true` |
 | `LICENSE_KEY` | api | Licença da instalação (alternativa ao envio pelo painel) |
 | `RUN_WORKERS` | api | `0` quando o processador de filas roda separado (`--scale`) |
 | `DEMO_MODE`, `DEMO_CLOCK_SPEED` | api, gateway, meta-capi | Só demonstração: relógio acelerado e provedores simulados |

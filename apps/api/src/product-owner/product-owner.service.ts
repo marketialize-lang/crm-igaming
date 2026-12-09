@@ -62,16 +62,16 @@ export class ProductOwnerService {
       throw new ApiException(HttpStatus.BAD_REQUEST, "invalid_period", message);
     }
     const p = parsed.data;
-    const trialsAvailable = config.deploymentMode === "hosted_trial" && !!config.trialVendorTenantId;
+    const trialsAvailable = true;
     const trialRows = trialsAvailable ? await this.db.rawRows<{
       id: string; country: string | null; created_at: Date; verified_at: Date | null; company: string | null; trial_ends_at: Date | null;
     }>(sql`
       select s.id, s.country, s.created_at, s.verified_at, s.company, t.trial_ends_at
       from signups s left join trial_tenants() t on t.id = s.tenant_id
-      where (s.created_at >= (${p.from}::date::timestamp at time zone ${p.timezone})
+      where s.origin = 'owner_invite' and ((s.created_at >= (${p.from}::date::timestamp at time zone ${p.timezone})
           and s.created_at < ((${p.to}::date + 1)::timestamp at time zone ${p.timezone}))
          or (s.verified_at >= (${p.from}::date::timestamp at time zone ${p.timezone})
-          and s.verified_at < ((${p.to}::date + 1)::timestamp at time zone ${p.timezone}))
+          and s.verified_at < ((${p.to}::date + 1)::timestamp at time zone ${p.timezone})))
       order by s.created_at desc limit 5000`) : [];
 
     return this.db.withTenant(user.tenantId, async (tx) => {
@@ -89,7 +89,7 @@ export class ProductOwnerService {
       const trialMetrics = trialsAvailable ? await this.db.rawRows<{ leads: number; started: number }>(sql`
         select count(*) filter (where created_at >= (${p.from}::date::timestamp at time zone ${p.timezone}) and created_at < ((${p.to}::date + 1)::timestamp at time zone ${p.timezone}))::int as leads,
           count(*) filter (where verified_at >= (${p.from}::date::timestamp at time zone ${p.timezone}) and verified_at < ((${p.to}::date + 1)::timestamp at time zone ${p.timezone}))::int as started
-        from signups`) : [];
+        from signups where origin = 'owner_invite'`) : [];
       const revenue = await rows(tx, sql`
         select currency, sum(amount)::text as amount, count(*)::int as count from product_owner_sales
         where tenant_id = ${user.tenantId} and payment_status = 'confirmed'
@@ -105,7 +105,7 @@ export class ProductOwnerService {
       const cohort = trialsAvailable ? await one(tx, sql`
         with eligible as (
           select x.id, x.verified_at from signups x
-          where x.verified_at is not null and x.verified_at >= (${p.from}::date::timestamp at time zone ${p.timezone})
+          where x.origin = 'owner_invite' and x.verified_at is not null and x.verified_at >= (${p.from}::date::timestamp at time zone ${p.timezone})
             and x.verified_at < ((${p.to}::date + 1)::timestamp at time zone ${p.timezone})
             and x.verified_at <= now() - interval '30 days'
         )
@@ -122,13 +122,14 @@ export class ProductOwnerService {
           and occurred_at < ((${p.to}::date + 1)::timestamp at time zone ${p.timezone})
         group by country`);
       const activeTrials = trialsAvailable ? await this.db.rawRows<{ count: number }>(sql`
-        select count(*)::int as count from trial_tenants() where trial_ends_at > now()`): [];
+        select count(distinct s.tenant_id)::int as count from signups s join trial_tenants() t on t.id = s.tenant_id
+        where s.origin = 'owner_invite' and t.trial_ends_at > now()`): [];
       const inPeriod = (at: Date | string | null) => {
         if (!at) return false;
         const local = new Intl.DateTimeFormat("en-CA", { timeZone: p.timezone, year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date(at));
         return local >= p.from && local <= p.to;
       };
-      const trialEvents = trialRows.filter((x) => inPeriod(x.verified_at)).map((x) => ({ id: `trial-${x.id}`, kind: "trial_started", country: x.country, at: x.verified_at, company: null }));
+      const trialEvents = trialRows.filter((x) => inPeriod(x.verified_at)).map((x) => ({ id: `trial-${x.id}`, kind: "trial_started", country: x.country, at: x.verified_at, company: x.company }));
       const recent = [...trialEvents, ...ownerEvents].sort((a, b) => new Date(b.at ?? 0).getTime() - new Date(a.at ?? 0).getTime()).slice(0, 16);
       const byCountry = new Map<string, { country: string; trials: number; sales: number; delivered: number }>();
       for (const t of trialRows) if (inPeriod(t.verified_at) && t.country) {
@@ -157,7 +158,7 @@ export class ProductOwnerService {
       return {
         refreshedAt: new Date().toISOString(),
         selectedPeriod: { from: p.from, to: p.to, timezone: p.timezone },
-        sources: { trials: trialsAvailable ? "hosted_trial.signups" : null, sales: "registro_manual_do_proprietario", revenue: "pagamentos_confirmados" },
+        sources: { trials: "signups.owner_invite", sales: "registro_manual_do_proprietario", revenue: "pagamentos_confirmados" },
         metrics: {
           leadsCreated: leads, trialsStarted, activeTrials: trialsAvailable ? Number(activeTrials[0]?.count ?? 0) : null,
           salesConfirmed: Number(summary?.salesConfirmed ?? 0), licensesDelivered: Number(summary?.licensesDelivered ?? 0),
@@ -169,7 +170,7 @@ export class ProductOwnerService {
         recentActivity: recent, sales,
         trialOptions: trialRows.filter((x) => x.verified_at).map((x) => ({ id: x.id, company: x.company, country: x.country, verifiedAt: x.verified_at! })),
         trialSignupAvailable: trialsAvailable,
-        trialManagementAvailable: trialsAvailable && user.tenantId === config.trialVendorTenantId,
+        trialManagementAvailable: true,
       };
     });
   }

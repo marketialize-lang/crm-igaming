@@ -16,20 +16,15 @@ import {
   type JourneyTemplate,
   type LicenseStatus,
   type MessageTemplate,
-  type SignupInput,
   type Team,
   type TeamKind,
   type WaAccount,
   PREMIUM_MODULES,
-  type VendorTrial,
 } from "./types";
 
 type Ext = Pick<
   DataSource,
   | "changePassword"
-  | "signup"
-  | "verifySignup"
-  | "resendSignupCode"
   | "license"
   | "uploadLicense"
   | "listWaAccounts"
@@ -65,12 +60,13 @@ type Ext = Pick<
   | "twoFactorSetup"
   | "twoFactorEnable"
   | "twoFactorDisable"
-  | "vendorTrials"
-  | "vendorExtendTrial"
-  | "vendorPurgeTrial"
-  | "vendorLeadsCsv"
   | "productOwnerAccess"
   | "productOwnerOverview"
+  | "productOwnerTrials"
+  | "productOwnerCreateTrial"
+  | "productOwnerResendTrial"
+  | "productOwnerExtendTrial"
+  | "acceptProductOwnerTrialInvite"
   | "productOwnerCreateSale"
   | "productOwnerTransition"
 >;
@@ -146,7 +142,6 @@ function fakeQr(seed: string): string {
   return `data:image/svg+xml;base64,${btoa(svg)}`;
 }
 
-let pendingSignup: (SignupInput & { code: string }) | null = null;
 
 // ---------- WhatsApp, modelos, bonus ----------
 function seedWa(brands: Brand[], agents: { id: string }[]): WaAccount[] {
@@ -371,36 +366,6 @@ export function mockExtensions(ctx: MockCtx): Ext {
       if (next === current) throw new ApiRequestError(400, "same_password", "A nova senha deve ser diferente da atual");
     },
 
-    async signup(input) {
-      await wait(500);
-      if (!input.acceptTerms || !input.acknowledgeHostedData) throw new ApiRequestError(400, "terms", "Aceite os termos");
-      if (input.password.length < 10) throw new ApiRequestError(400, "weak_password", "A senha precisa ter pelo menos 10 caracteres");
-      pendingSignup = { ...input, code: String(Math.floor(100000 + Math.random() * 900000)) };
-      return { email: input.email, resendInSec: 60, devCode: pendingSignup.code, expiresInMinutes: 15 };
-    },
-    async verifySignup(input, code) {
-      const email = input.email;
-      await wait(400);
-      if (!pendingSignup || pendingSignup.email !== email || pendingSignup.code !== code.trim()) throw new ApiRequestError(400, "invalid_code", "Código inválido ou expirado");
-      const base = ctx.getMe();
-      const u: SessionUser = { ...base, name: pendingSignup.name || pendingSignup.company, email, locale: pendingSignup.locale, baseCurrency: pendingSignup.currency };
-      localStorage.setItem(PLAN_KEY, "trial");
-      localStorage.setItem(TRIAL_START_KEY, String(Date.now()));
-      ctx.setSession(u);
-      const connect = pendingSignup.dataMode === "connect";
-      pendingSignup = null;
-      const key = () => Array.from(crypto.getRandomValues(new Uint8Array(18)), (b) => "abcdefghijklmnopqrstuvwxyz0123456789"[b % 36]).join("");
-      return connect
-        ? { user: u, apiKey: { publicKey: `brk_live_${key().slice(0, 24)}`, secret: key() + key(), webhookUrl: `${window.location.origin}/api/v1/events` } }
-        : { user: u, sampleEvents: 1240 };
-    },
-    async resendSignupCode(input) {
-      const email = input.email;
-      await wait(300);
-      if (!pendingSignup || pendingSignup.email !== email) throw new ApiRequestError(400, "no_signup", "Cadastro não encontrado");
-      pendingSignup.code = String(Math.floor(100000 + Math.random() * 900000));
-      return { email, resendInSec: 60, devCode: pendingSignup.code };
-    },
     async license() {
       await wait(80);
       return licenseStatus(ctx.brands.length);
@@ -693,42 +658,26 @@ export function mockExtensions(ctx: MockCtx): Ext {
       ctx.setSession({ ...ctx.getMe(), twoFactorEnabled: false });
     },
 
-    // vendedor
-    async vendorTrials() {
-      await wait();
-      return vendor.map((v) => ({ ...v }));
-    },
-    async vendorExtendTrial(tenantId, days) {
-      await wait(200);
-      const v = vendor.find((x) => x.tenantId === tenantId);
-      if (!v) throw new ApiRequestError(404, "not_found", "Teste não encontrado");
-      const base = Math.max(Date.now(), Date.parse(v.trialEndsAt));
-      v.trialEndsAt = iso(base + days * DAY);
-      v.purgeAfter = iso(base + (days + 7) * DAY);
-      v.extendedDays += days;
-      v.status = "active";
-      v.daysLeft = Math.ceil((Date.parse(v.trialEndsAt) - Date.now()) / DAY);
-      return { trialEndsAt: v.trialEndsAt };
-    },
-    async vendorPurgeTrial(tenantId) {
-      await wait(200);
-      const i = vendor.findIndex((x) => x.tenantId === tenantId);
-      if (i >= 0) vendor.splice(i, 1);
-    },
-    async vendorLeadsCsv() {
-      const head = "email,empresa,contato,pais,idioma,inicio,criado_em";
-      const lines = vendor.map((v) => [v.email, v.company, v.contactName, v.country, v.locale, v.starter, v.createdAt].join(","));
-      const blob = new Blob(["\ufeff" + [head, ...lines].join("\n")], { type: "text/csv;charset=utf-8" });
-      const a = document.createElement("a");
-      a.href = URL.createObjectURL(blob);
-      a.download = "leads-testes.csv";
-      a.click();
-    },
     async productOwnerAccess() {
       throw new ApiRequestError(404, "not_found", "Central privada indisponível no modo de demonstração");
     },
     async productOwnerOverview() {
       throw new ApiRequestError(404, "not_found", "Central privada indisponível no modo de demonstração");
+    },
+    async productOwnerTrials() {
+      throw new ApiRequestError(404, "not_found", "Central privada indisponível no modo de demonstração");
+    },
+    async productOwnerCreateTrial() {
+      throw new ApiRequestError(404, "not_found", "Central privada indisponível no modo de demonstração");
+    },
+    async productOwnerResendTrial() {
+      throw new ApiRequestError(404, "not_found", "Central privada indisponível no modo de demonstração");
+    },
+    async productOwnerExtendTrial() {
+      throw new ApiRequestError(404, "not_found", "Central privada indisponível no modo de demonstração");
+    },
+    async acceptProductOwnerTrialInvite() {
+      throw new ApiRequestError(404, "not_found", "Convites de avaliação indisponíveis no modo de demonstração");
     },
     async productOwnerCreateSale() {
       throw new ApiRequestError(404, "not_found", "Central privada indisponível no modo de demonstração");
@@ -738,22 +687,5 @@ export function mockExtensions(ctx: MockCtx): Ext {
     },
   };
 }
-
-// Testes gratis de exemplo (painel do vendedor, so no mock).
-const vendor: VendorTrial[] = [
-  ["Golden Group", "Wei Zhang", "wei@golden.example", "PH", "zh-CN", "connect", 2, true, 18430],
-  ["Lucky Star Gaming", "Ravi Kumar", "ravi@luckystar.example", "IN", "en", "sample", 5, false, 150],
-  ["Bet Rio", "Ana Lima", "ana@betrio.example", "BR", "pt-BR", "connect", 6, true, 4210],
-  ["Manila Royal", "Joy Santos", "joy@manilaroyal.example", "PH", "en", "sample", 9, false, 150],
-  ["Dragon Asia", "Li Na", "lina@dragonasia.example", "HK", "zh-CN", "connect", 12, true, 52900],
-].map(([company, contactName, email, country, locale, starter, ago, real, players], i) => {
-  const created = Date.now() - (ago as number) * DAY;
-  const ends = created + 7 * DAY + (i === 3 ? 3 * DAY : 0);
-  return {
-    tenantId: `00000000-0000-4000-8000-00000000000${i + 1}`, company: company as string, contactName: contactName as string, email: email as string, country: country as string, locale: locale as string,
-    starter: starter as "sample" | "connect", createdAt: iso(created), trialEndsAt: iso(ends), purgeAfter: iso(ends + 7 * DAY), status: ends > Date.now() ? "active" : "expired",
-    daysLeft: Math.max(0, Math.ceil((ends - Date.now()) / DAY)), extendedDays: i === 3 ? 3 : 0, realBrandConnected: real as boolean, players: players as number,
-  };
-});
 
 export const TEMPERATURES_FOR_AUDIENCE: Temperature[] = ["novo", "pegando_fogo", "quente", "morno", "frio", "congelado"];

@@ -1,5 +1,4 @@
 "use client";
-import Link from "next/link";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
@@ -80,9 +79,6 @@ export default function LoginPage() {
           </button>
           {USE_MOCKS && <p className="text-center text-xs text-muted">{t("demoHint")}</p>}
         </form>
-        <Link href="/signup" className="mt-4 flex items-center justify-center gap-2 rounded-2xl border border-accent/40 bg-accent/10 px-4 py-3 text-sm font-semibold text-accent transition hover:bg-accent/20">
-          {t("trialCta")}
-        </Link>
       </div>
     </main>
   );
