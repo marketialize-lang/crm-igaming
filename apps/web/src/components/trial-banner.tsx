@@ -4,6 +4,7 @@ import { useTranslations } from "next-intl";
 import { Clock, Lock, MessageCircle, ShoppingCart } from "lucide-react";
 import { useApp } from "./providers";
 import { cn } from "@/lib/cn";
+import { WhatsAppIcon } from "./whatsapp-icon";
 
 /** Link de contato com vendas: WhatsApp > e-mail > pagina. */
 export function salesHref(sales: { email?: string; whatsapp?: string; url?: string } | undefined): string | null {
@@ -61,7 +62,7 @@ export function TrialBanner() {
         )}
         {contact && (
           <a href={contact} target="_blank" rel="noopener noreferrer" className="btn-ghost px-3 py-1.5 text-xs">
-            <MessageCircle size={14} /> {t("talkToSales")}
+            {license.sales.whatsapp ? <WhatsAppIcon size={14} /> : <MessageCircle size={14} />} {t("talkToSales")}
           </a>
         )}
         <Link href="/settings?tab=license" className="btn-primary px-3 py-1.5 text-xs">

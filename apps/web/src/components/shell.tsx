@@ -3,7 +3,7 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { createContext, useCallback, useContext, useEffect, useRef, useState, type ReactNode } from "react";
-import { Columns3, LayoutDashboard, LogOut, Plug, Search, Settings2, Users, ChevronDown, Check, Building2, MessageCircle, MessagesSquare, Gift, Workflow, Megaphone, UsersRound, Star, Receipt, ListChecks, Banknote, FileBarChart, Coins, Radio, GraduationCap, Scale, ShieldCheck, Ban, Droplets, Gamepad2, BadgeDollarSign, UserCog, Landmark, LifeBuoy, RefreshCw, PanelLeftClose, PanelLeftOpen, Layers3, ChartNoAxesCombined, Menu, X } from "lucide-react";
+import { Columns3, LayoutDashboard, LogOut, Plug, Search, Settings2, Users, ChevronDown, Check, Building2, MessagesSquare, Gift, Workflow, Megaphone, UsersRound, Star, Receipt, ListChecks, Banknote, FileBarChart, Coins, Radio, GraduationCap, Scale, ShieldCheck, Ban, Droplets, Gamepad2, BadgeDollarSign, UserCog, Landmark, LifeBuoy, RefreshCw, PanelLeftClose, PanelLeftOpen, Layers3, ChartNoAxesCombined, Menu, X } from "lucide-react";
 import { TrialBanner } from "./trial-banner";
 import { OnboardingBanner, OnboardingHost } from "./onboarding-wizard";
 import { useQueryClient } from "@tanstack/react-query";
@@ -15,6 +15,7 @@ import { CommandPalette } from "./command-palette";
 import { SupportButton } from "./support";
 import { ds, USE_MOCKS } from "@/lib/data";
 import { cn } from "@/lib/cn";
+import { WhatsAppIcon } from "./whatsapp-icon";
 
 const PlayerCtx = createContext<{ openPlayer: (id: string) => void }>({ openPlayer: () => undefined });
 export const usePlayerDrawer = () => useContext(PlayerCtx);
@@ -45,7 +46,7 @@ const NAV = [
   { href: "/reports", icon: FileBarChart, key: "reports" },
   { href: "/reports/diagnostico", icon: FileBarChart, key: "operationDiagnosis" },
   { href: "/team-commission", icon: Coins, key: "teamCommission" },
-  { href: "/whatsapp", icon: MessageCircle, key: "whatsapp" },
+  { href: "/whatsapp", icon: WhatsAppIcon, key: "whatsapp" },
   { href: "/teams", icon: UsersRound, key: "teams" },
   { href: "/hr", icon: UserCog, key: "hr" },
   { href: "/finance", icon: Landmark, key: "finance" },

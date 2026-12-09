@@ -10,6 +10,7 @@ import { useApp } from "./providers";
 import { salesHref } from "./trial-banner";
 import { dateTime } from "@/lib/format";
 import { cn } from "@/lib/cn";
+import { WhatsAppIcon } from "./whatsapp-icon";
 
 /** Aba Licenca (Configuracoes): plano, casas usadas/limite, modulos, validade e upload do arquivo de licenca. */
 export function LicensePanel() {
@@ -144,7 +145,7 @@ export function LicensePanel() {
             )}
             {contact && (
               <a href={contact} target="_blank" rel="noopener noreferrer" className="btn-ghost">
-                <MessageCircle size={15} /> {t("talkToSales")}
+                {license.sales.whatsapp ? <WhatsAppIcon size={15} /> : <MessageCircle size={15} />} {t("talkToSales")}
               </a>
             )}
           </div>

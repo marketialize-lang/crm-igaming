@@ -7,6 +7,7 @@ import { ds } from "@/lib/data";
 import { useApp } from "@/components/providers";
 import { salesHref } from "@/components/trial-banner";
 import { dateTime } from "@/lib/format";
+import { WhatsAppIcon } from "@/components/whatsapp-icon";
 
 /** Teste expirado: somente leitura + exportar meus dados + comprar. */
 export default function ExpiredPage() {
@@ -51,7 +52,7 @@ export default function ExpiredPage() {
           </Link>
           {contact && (
             <a href={contact} target="_blank" rel="noopener noreferrer" className="btn-ghost px-5 py-2.5">
-              <MessageCircle size={16} /> {t("talkToSales")}
+              {license?.sales.whatsapp ? <WhatsAppIcon size={16} /> : <MessageCircle size={16} />} {t("talkToSales")}
             </a>
           )}
           <button className="btn-ghost px-5 py-2.5" onClick={exportData} disabled={!canExport || exporting}>

@@ -4,10 +4,12 @@ import Link from "next/link";
 import { useQuery } from "@tanstack/react-query";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
-import { LifeBuoy, Mail, MessageCircle, Send } from "lucide-react";
+import { LifeBuoy, Mail, Send } from "lucide-react";
 import { supportApi, type SupportInfo } from "@/lib/data";
 import { Modal } from "@/components/ui";
 import { cn } from "@/lib/cn";
+import { WhatsAppIcon } from "@/components/whatsapp-icon";
+import type { ComponentType } from "react";
 
 export function useSupport() {
   return useQuery({ queryKey: ["support"], queryFn: supportApi.get, staleTime: 5 * 60_000, retry: false });
@@ -15,10 +17,10 @@ export function useSupport() {
 
 const options = (s: SupportInfo) =>
   [
-    s.whatsappUrl && { k: "whatsapp", url: s.whatsappUrl, Icon: MessageCircle },
+    s.whatsappUrl && { k: "whatsapp", url: s.whatsappUrl, Icon: WhatsAppIcon },
     s.telegramUrl && { k: "telegram", url: s.telegramUrl, Icon: Send },
     s.emailUrl && { k: "email", url: s.emailUrl, Icon: Mail },
-  ].filter(Boolean) as { k: "whatsapp" | "telegram" | "email"; url: string; Icon: typeof Mail }[];
+  ].filter(Boolean) as { k: "whatsapp" | "telegram" | "email"; url: string; Icon: ComponentType<{ size?: number; className?: string }> }[];
 
 /** Modal com os canais de contato; so o configurado aparece. */
 export function SupportModal({ open, onClose, subject }: { open: boolean; onClose: () => void; subject?: string }) {

@@ -3,9 +3,10 @@ import Link from "next/link";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
-import { ArrowLeft, Mic, Save, Send, Smartphone, Trash2 } from "lucide-react";
+import { ArrowLeft, Mic, Save, Send, Trash2 } from "lucide-react";
 import { pocketApi, type PocketAlert, type PocketChannel, type PocketConfig, type PocketLink, type PocketLinkCode } from "@/lib/data";
 import { useApp } from "@/components/providers";
+import { WhatsAppIcon } from "@/components/whatsapp-icon";
 import { PageTitle, Skeleton } from "@/components/ui";
 import { Field, Pill, QueryError, ReadOnlyNote } from "@/components/p2";
 import { cn } from "@/lib/cn";
@@ -96,7 +97,7 @@ function WhatsappCard({ c }: { c: PocketConfig }) {
   const rm = useSave(() => pocketApi.removeChannel("whatsapp"), t("removed"));
   return (
     <div className="card space-y-4 p-5" data-tour="pocket-whatsapp">
-      <h2 className="flex items-center gap-2 font-display text-2xl leading-none"><Smartphone size={18} className="text-accent" /> WhatsApp {w.configured && <Pill tone={w.enabled ? "green" : "gray"}>{t("on")}</Pill>}</h2>
+      <h2 className="flex items-center gap-2 font-display text-2xl leading-none"><WhatsAppIcon size={18} /> WhatsApp {w.configured && <Pill tone={w.enabled ? "green" : "gray"}>{t("on")}</Pill>}</h2>
       <p className="text-xs text-muted">{t("whatsappDesc")}</p>
       <div className="grid gap-3 sm:grid-cols-2">
         <Field label={t("phoneNumberId")}><input className="input font-mono text-xs" value={f.phoneNumberId} onChange={(e) => set({ phoneNumberId: e.target.value })} /></Field>

@@ -7,6 +7,7 @@ import { PageTitle } from "@/components/ui";
 import { supportApi, type SupportInfo, type SupportTicket } from "@/lib/data";
 import { dateTime } from "@/lib/format";
 import { useApp } from "@/components/providers";
+import { WhatsAppIcon } from "@/components/whatsapp-icon";
 
 export default function SupportPage() {
   const t = useTranslations("support");
@@ -63,7 +64,7 @@ export default function SupportPage() {
         <p className="mt-3 whitespace-pre-wrap text-sm text-muted">{ticket.description}</p>
         <div className="mt-3 flex flex-wrap gap-2">
           {ticket.doctorReport && <a className="btn-ghost" download={`doctor-${ticket.id}.txt`} href={`data:text/plain;charset=utf-8,${encodeURIComponent(ticket.doctorReport)}`}><Download size={14} />{t("downloadReport")}</a>}
-          {channelLinks(ticket).map(({ kind, href }) => href && <a key={kind} className="btn-ghost" href={href} target="_blank" rel="noopener noreferrer"><Send size={14} />{t(`channel.${kind}`)}</a>)}
+          {channelLinks(ticket).map(({ kind, href }) => href && <a key={kind} className="btn-ghost" href={href} target="_blank" rel="noopener noreferrer">{kind === "whatsapp" ? <WhatsAppIcon size={14} /> : <Send size={14} />}{t(`channel.${kind}`)}</a>)}
           {ticket.status === "open" && <button className="btn-ghost" onClick={() => close.mutate(ticket.id)} disabled={close.isPending}>{t("closeTicket")}</button>}
         </div>
       </article>)}</div> : <p className="text-sm text-muted">{t("noTickets")}</p>}
