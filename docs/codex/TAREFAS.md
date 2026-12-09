@@ -485,7 +485,7 @@ Atualizar somente os roteiros/guias de conexão afetados nos quatro idiomas apó
 ## Estado
 
 | Tarefa | Branch | PR | Resumo |
-| T69 | codex/t69-logo-whatsapp | em preparação | Ícone de marca do WhatsApp nos contatos e identificadores do canal |
+| T69 | codex/t69-logo-whatsapp | [#69](https://github.com/marketialize-lang/crm-igaming/pull/69) | Ícone de marca do WhatsApp nos contatos de vendas e identificadores do canal |
 | T68 | codex/t68-painel-proprietario | [#68](https://github.com/marketialize-lang/crm-igaming/pull/68) | Central privada com globo e métricas; gestão de avaliação por convite, ativação segura, sem cadastro público nem exportação de leads |
 |---|---|---|---|
 | T61 | codex/t61-conexao-api-guiada | [#62](https://github.com/marketialize-lang/crm-igaming/pull/62) | API de leitura guiada, amostras e monitoramento; tutoriais atualizados em quatro idiomas |
