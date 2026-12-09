@@ -150,6 +150,8 @@ services:
       dockerfile: infra/docker/api.Dockerfile
     restart: unless-stopped
     command: ["node", "dist/src/scripts/trial-janitor.js", "--daemon"]
+    healthcheck:
+      disable: true
     environment:
       <<: *api-env
     depends_on:
