@@ -299,10 +299,10 @@
    ],
    "highlight": "[data-tour=license-upload]",
    "narration": {
-    "pt-BR": "Na tela de licença você carrega o arquivo que recebeu. No teste de dois dias é uma licença de teste, com tudo liberado. Quando chegar a licença definitiva, é só carregar aqui de novo, sem reinstalar nada e sem perder dados.",
-    "en": "On the license screen you upload the file you received. During the two-day trial it's a trial license with everything unlocked. When the full license arrives, just upload it here again, with no reinstall and no data lost.",
-    "zh-CN": "在授权页面上传你收到的授权文件。两天试用期间用的是试用授权,所有功能都开放。拿到正式授权后,在这里重新上传就行,不用重装,数据也不会丢。",
-    "es": "En la pantalla de licencia carga el archivo que recibió. En la prueba de dos días es una licencia de prueba, con todo habilitado. Cuando llegue la licencia definitiva, solo cárguela aquí de nuevo, sin reinstalar nada y sin perder datos."
+    "pt-BR": "Na tela de licença você carrega o arquivo que recebeu. Quando chegar a licença definitiva, é só carregar aqui de novo, sem reinstalar nada e sem perder dados.",
+    "en": "On the license screen, upload the file you received. When the full license arrives, upload it here again, with no reinstall and no data lost.",
+    "zh-CN": "在授权页面上传你收到的授权文件。拿到正式授权后,在这里重新上传即可,无需重新安装,也不会丢失数据。",
+    "es": "En la pantalla de licencia, cargue el archivo que recibió. Cuando llegue la licencia definitiva, vuelva a cargarlo aquí, sin reinstalar ni perder datos."
    }
   },
   {

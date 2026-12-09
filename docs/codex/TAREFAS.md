@@ -476,6 +476,10 @@ Usar o ícone oficial do WhatsApp em “Falar com vendas” quando o destino con
 
 Remover somente o botão “Comprar licença” da faixa superior da avaliação. Manter “Falar com vendas”, os avisos da faixa e os caminhos de compra existentes nas telas de licença e avaliação encerrada.
 
+## T71 — Revisar vídeos existentes após mudanças recentes
+
+Editar somente os vídeos afetados pelas mudanças já publicadas, sem criar vídeos do zero. Retirar do tutorial de instalação a informação antiga de teste padrão de dois dias, mantendo áudio e legendas sincronizados nos quatro idiomas. No tutorial Chefe no bolso, substituir nas capturas o ícone antigo de celular pelo símbolo atual do WhatsApp. Não alterar vídeos sem divergência comprovada.
+
 ## Depois das tarefas
 
 Ao terminar cada uma, atualize a seção "Estado" no fim deste arquivo com: tarefa · branch · link do PR · resumo de uma linha. Claude revisa e faz o merge.
@@ -490,6 +494,7 @@ Atualizar somente os roteiros/guias de conexão afetados nos quatro idiomas apó
 
 | Tarefa | Branch | PR | Resumo |
 | T70 | codex/t70-remover-comprar-licenca | [#70](https://github.com/marketialize-lang/crm-igaming/pull/70) | Botão de compra removido da faixa superior; contato com vendas preservado |
+| T71 | codex/t71-editar-videos-tutoriais | [#71](https://github.com/marketialize-lang/crm-igaming/pull/71) | Vídeos existentes de instalação e Chefe no bolso atualizados em quatro idiomas; tutorial de licença conferido e mantido |
 | T69 | codex/t69-logo-whatsapp | [#69](https://github.com/marketialize-lang/crm-igaming/pull/69) | Ícone de marca do WhatsApp nos contatos de vendas e identificadores do canal |
 | T68 | codex/t68-painel-proprietario | [#68](https://github.com/marketialize-lang/crm-igaming/pull/68) | Central privada com globo e métricas; gestão de avaliação por convite, ativação segura, sem cadastro público nem exportação de leads |
 |---|---|---|---|

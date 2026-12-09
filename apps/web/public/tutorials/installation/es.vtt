@@ -137,82 +137,77 @@ Si lo cierra sin querer, está aquí en el menú de tutoriales.
 En la pantalla de licencia carga el archivo que recibió.
 
 35
-00:03:21.831 --> 00:03:26.533
-En la prueba de dos días es una licencia de prueba, con todo habilitado.
-
-36
-00:03:26.813 --> 00:03:33.988
+00:03:21.831 --> 00:03:29.006
 Cuando llegue la licencia definitiva, solo cárguela aquí de nuevo, sin reinstalar nada y sin perder datos.
 
-37
-00:03:35.417 --> 00:03:39.306
+36
+00:03:30.435 --> 00:03:34.324
 El último paso es conectar la plataforma de la casa.
 
-38
-00:03:39.586 --> 00:03:48.677
+37
+00:03:34.604 --> 00:03:43.695
 Genere la clave de API y entregue al programador de la plataforma la clave, el secreto, la dirección del webhook y el contrato de eventos.
 
-39
-00:03:48.957 --> 00:03:52.428
+38
+00:03:43.975 --> 00:03:47.446
 Hay un video solo para eso: Integración de eventos.
 
-40
-00:03:53.850 --> 00:03:57.635
+39
+00:03:48.868 --> 00:03:52.653
 Recomiendo activar el respaldo automático.
 
-41
-00:03:57.915 --> 00:04:03.348
+40
+00:03:52.933 --> 00:03:58.366
 Cree un bucket en R2 de Cloudflare y un token solo de lectura y escritura.
 
-42
-00:04:03.628 --> 00:04:13.892
+41
+00:03:58.646 --> 00:04:08.910
 Genere el par de claves del respaldo con el primer comando y guarde las tres líneas en un gestor de contraseñas, fuera del servidor: sin ellas no hay restauración.
 
-43
-00:04:14.172 --> 00:04:20.418
+42
+00:04:09.190 --> 00:04:15.436
 Ponga los datos de R2 y la clave pública en el punto env y ejecute el instalador de nuevo.
 
-44
-00:04:20.698 --> 00:04:26.027
+43
+00:04:15.716 --> 00:04:21.045
 Desde ahí, todos los días a las tres de la mañana, la base sale cifrada a R2.
 
-45
-00:04:26.307 --> 00:04:28.629
+44
+00:04:21.325 --> 00:04:23.647
 Pruebe la restauración una vez al mes.
 
-46
-00:04:30.050 --> 00:04:32.790
+45
+00:04:25.068 --> 00:04:27.808
 Cuatro comandos resuelven el día a día.
 
-47
-00:04:33.070 --> 00:04:35.473
+46
+00:04:28.088 --> 00:04:30.491
 El primero muestra si todo está en pie.
 
-48
-00:04:35.753 --> 00:04:40.049
+47
+00:04:30.771 --> 00:04:35.067
 El segundo muestra los registros de la API, para cuando algo no llega.
 
-49
-00:04:40.329 --> 00:04:47.144
+48
+00:04:35.347 --> 00:04:42.162
 El tercero actualiza a una versión nueva: hace respaldo, migra y vuelve solo a la versión anterior si algo falla.
 
-50
-00:04:47.424 --> 00:04:51.058
+49
+00:04:42.442 --> 00:04:46.076
 El cuarto detiene todo, y los datos quedan guardados.
 
-51
-00:04:52.483 --> 00:04:54.376
+50
+00:04:47.501 --> 00:04:49.394
 Tres consejos para cerrar.
 
-52
-00:04:54.656 --> 00:04:58.708
+51
+00:04:49.674 --> 00:04:53.726
 Guarde el punto env y las claves del respaldo fuera del servidor.
 
-53
-00:04:58.988 --> 00:05:04.398
+52
+00:04:54.006 --> 00:04:59.416
 Mantenga sincronizado el reloj del servidor, porque la integración depende de él.
 
-54
-00:05:04.678 --> 00:05:12.120
+53
+00:04:59.696 --> 00:05:07.138
 Y si tiene dudas en cualquier pantalla, use el botón de interrogación arriba o hable conmigo directo por WhatsApp o Telegram.
-
