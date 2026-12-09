@@ -489,7 +489,7 @@ Atualizar somente os roteiros/guias de conexão afetados nos quatro idiomas apó
 ## Estado
 
 | Tarefa | Branch | PR | Resumo |
-| T70 | codex/t70-remover-comprar-licenca | em preparação | Botão de compra removido da faixa superior; contato com vendas preservado |
+| T70 | codex/t70-remover-comprar-licenca | [#70](https://github.com/marketialize-lang/crm-igaming/pull/70) | Botão de compra removido da faixa superior; contato com vendas preservado |
 | T69 | codex/t69-logo-whatsapp | [#69](https://github.com/marketialize-lang/crm-igaming/pull/69) | Ícone de marca do WhatsApp nos contatos de vendas e identificadores do canal |
 | T68 | codex/t68-painel-proprietario | [#68](https://github.com/marketialize-lang/crm-igaming/pull/68) | Central privada com globo e métricas; gestão de avaliação por convite, ativação segura, sem cadastro público nem exportação de leads |
 |---|---|---|---|
