@@ -4,7 +4,8 @@ import Link from "next/link";
 import { useQuery } from "@tanstack/react-query";
 import { useTranslations } from "next-intl";
 import { useState, type ComponentType } from "react";
-import { AppWindow, ArrowDown, ArrowUp, Bell, GripVertical, Inbox, Mail, MessageCircle, Plus, Smartphone, X } from "lucide-react";
+import { WhatsAppIcon } from "./whatsapp-icon";
+import { AppWindow, ArrowDown, ArrowUp, Bell, GripVertical, Inbox, Mail, Plus, Smartphone, X } from "lucide-react";
 import { CHANNELS, TEMPLATE_LANGS, channelsApi, type Channel, type ChannelsReport, type LangText, type MultiChannelFields, type TemplateLang } from "@/lib/data";
 import { useApp } from "@/components/providers";
 import { Skeleton, Toggle } from "@/components/ui";
@@ -13,7 +14,7 @@ import { AiWriteButton } from "@/components/ai";
 import { money, num } from "@/lib/format";
 import { cn } from "@/lib/cn";
 
-export const CHANNEL_ICON: Record<Channel, ComponentType<{ size?: number; className?: string }>> = { webpush: Bell, email: Mail, popup: AppWindow, inbox: Inbox, sms: Smartphone, whatsapp: MessageCircle };
+export const CHANNEL_ICON: Record<Channel, ComponentType<{ size?: number; className?: string }>> = { webpush: Bell, email: Mail, popup: AppWindow, inbox: Inbox, sms: Smartphone, whatsapp: WhatsAppIcon };
 const CHANNEL_COLOR: Record<Channel, string> = { webpush: "text-sky-300", email: "text-accent", popup: "text-violet-300", inbox: "text-cyan-300", sms: "text-orange-300", whatsapp: "text-emerald-300" };
 
 export function ChannelBadge({ channel }: { channel: Channel }) {

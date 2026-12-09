@@ -468,6 +468,10 @@ Aplicar o padrão aprovado de períodos/datas às telas que a equipe usa no dia 
 - Atualizar ajuda/tutorial em pt-BR/en/zh-CN/es. Preservar guias gráficos nas pastas reservadas de Claude.
 - Validar typecheck, build e i18n. Não fazer merge nem deploy na VPS sem merge aprovado.
 
+## T69 — Identidade visual do WhatsApp nos contatos
+
+Usar o ícone oficial do WhatsApp em “Falar com vendas” quando o destino configurado for WhatsApp e nos pontos da interface que representam especificamente esse canal: suporte, histórico de chamados, navegação, canais e configuração do Chefe no bolso. Manter os ícones dos outros canais e os contatos de vendas que apontem para e-mail ou outra URL.
+
 ## Depois das tarefas
 
 Ao terminar cada uma, atualize a seção "Estado" no fim deste arquivo com: tarefa · branch · link do PR · resumo de uma linha. Claude revisa e faz o merge.
@@ -481,6 +485,7 @@ Atualizar somente os roteiros/guias de conexão afetados nos quatro idiomas apó
 ## Estado
 
 | Tarefa | Branch | PR | Resumo |
+| T69 | codex/t69-logo-whatsapp | [#69](https://github.com/marketialize-lang/crm-igaming/pull/69) | Ícone de marca do WhatsApp nos contatos de vendas e identificadores do canal |
 | T68 | codex/t68-painel-proprietario | [#68](https://github.com/marketialize-lang/crm-igaming/pull/68) | Central privada com globo e métricas; gestão de avaliação por convite, ativação segura, sem cadastro público nem exportação de leads |
 |---|---|---|---|
 | T61 | codex/t61-conexao-api-guiada | [#62](https://github.com/marketialize-lang/crm-igaming/pull/62) | API de leitura guiada, amostras e monitoramento; tutoriais atualizados em quatro idiomas |
