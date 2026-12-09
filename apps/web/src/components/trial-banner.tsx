@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import { useTranslations } from "next-intl";
-import { Clock, Lock, MessageCircle, ShoppingCart } from "lucide-react";
+import { Clock, Lock, MessageCircle } from "lucide-react";
 import { useApp } from "./providers";
 import { cn } from "@/lib/cn";
 import { WhatsAppIcon } from "./whatsapp-icon";
@@ -65,9 +65,6 @@ export function TrialBanner() {
             {license.sales.whatsapp ? <WhatsAppIcon size={14} /> : <MessageCircle size={14} />} {t("talkToSales")}
           </a>
         )}
-        <Link href="/settings?tab=license" className="btn-primary px-3 py-1.5 text-xs">
-          <ShoppingCart size={14} /> {t("buy")}
-        </Link>
       </div>
     </div>
   );
