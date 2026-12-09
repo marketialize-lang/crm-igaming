@@ -3,6 +3,8 @@ import { after, before, describe, test } from "node:test";
 import assert from "node:assert/strict";
 import { setup, login, api, type TestCtx } from "./helpers.js";
 
+// Convites criados pela central usam o modelo hospedado de trials, mesmo quando os demais testes simulam instalação própria.
+process.env.DEPLOYMENT_MODE = "hosted_trial";
 process.env.MAIL_TRANSPORT = "memory";
 process.env.PRODUCT_OWNER_ADMIN_EMAIL = "owner@a.test";
 
