@@ -35,6 +35,8 @@ x-api-env: &api-env
   APP_ENCRYPTION_KEY: ${APP_ENCRYPTION_KEY:?}
   SESSION_SECRET: ${SESSION_SECRET:?}
   PUBLIC_BASE_URL: ${PUBLIC_BASE_URL:-http://localhost:8080}
+  # A API aceita o hostname da central na protecao CSRF, sem liberar outras origens.
+  OWNER_CONSOLE_HOST: ${OWNER_CONSOLE_HOST:-}
   BASE_CURRENCY: ${BASE_CURRENCY:-USD}
   WHALES_CACHE_MS: ${WHALES_CACHE_MS:-600000}
   SUPPORT_WHATSAPP: ${SUPPORT_WHATSAPP:-}

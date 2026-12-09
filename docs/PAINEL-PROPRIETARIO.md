@@ -8,9 +8,9 @@ A central administrativa do CAIYUAN fica em um hostname próprio. A tela `/owner
 2. Defina `OWNER_CONSOLE_HOST` apenas com o hostname, por exemplo `owner.caiyuan.fun` (sem `https://` e sem caminho).
 3. Em `CRM_PROXY_MODE=tunnel`, no painel do Cloudflare Zero Trust, adicione um Public Hostname `owner.caiyuan.fun` no mesmo tunnel e aponte o serviço para `http://proxy:80`.
 4. Em `CRM_PROXY_MODE=https`, o proxy cria um site HTTPS separado para `OWNER_CONSOLE_HOST`; o DNS desse hostname precisa apontar para o servidor.
-5. Rode o atualizador normal do projeto para reconstruir o web e reiniciar o proxy. Abra `https://owner.caiyuan.fun`; em desenvolvimento local, use `http://localhost:8080/owner`.
+5. Rode o atualizador normal do projeto para reconstruir a API e o web e reiniciar os serviços. Abra `https://owner.caiyuan.fun`; em desenvolvimento local, use `http://localhost:8080/owner`.
 
-Instalações distribuídas mantêm `PRODUCT_OWNER_ADMIN_EMAIL` e `OWNER_CONSOLE_HOST` vazios por padrão. O subdomínio não substitui a autorização da API. O cookie de sessão é host-only: entrar no CRM e entrar na central são sessões independentes no navegador.
+Instalações distribuídas mantêm `PRODUCT_OWNER_ADMIN_EMAIL` e `OWNER_CONSOLE_HOST` vazios por padrão. Quando definido, `OWNER_CONSOLE_HOST` também libera somente a origem HTTPS desse host na proteção CSRF da API. O subdomínio não substitui a autorização da API. O cookie de sessão é host-only: entrar no CRM e entrar na central são sessões independentes no navegador.
 
 ## Escopo atual
 

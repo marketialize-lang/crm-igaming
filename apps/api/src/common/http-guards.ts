@@ -9,11 +9,14 @@ const AI_SCREEN_PATH = /^\/api\/v1\/ai\/analyses\/[0-9a-f-]{36}\/setup\/screen$/
 export const SITE_API_PREFIX = "/api/v1/public/";
 const MUTATING = new Set(["POST", "PUT", "PATCH", "DELETE"]);
 
-/** Origens aceitas (painel + WS_ALLOWED_ORIGINS). */
+/** Origens aceitas (painel, central do proprietario + WS_ALLOWED_ORIGINS). */
 export function allowedOrigins(): string[] {
-  const list = [new URL(config.publicBaseUrl).origin];
+  const publicUrl = new URL(config.publicBaseUrl);
+  const list = [publicUrl.origin];
+  const ownerHost = process.env.OWNER_CONSOLE_HOST?.trim();
+  if (ownerHost) list.push(new URL(`https://${ownerHost}`).origin);
   for (const o of (process.env.WS_ALLOWED_ORIGINS ?? "").split(",").map((x) => x.trim()).filter(Boolean)) list.push(new URL(o).origin);
-  return list;
+  return [...new Set(list)];
 }
 
 /**

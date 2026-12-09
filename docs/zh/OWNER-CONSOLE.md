@@ -8,9 +8,9 @@ CAIYUAN 管理中心使用独立域名，例如 `https://owner.example.com`，�
 2. 将 `OWNER_CONSOLE_HOST` 设置为纯主机名，例如 `owner.example.com`（不要填写 `https://` 或路径）。
 3. 使用 `CRM_PROXY_MODE=tunnel` 时，在现有 Cloudflare Tunnel 中添加 Public Hostname，并将服务指向 `http://proxy:80`。
 4. 使用 `CRM_PROXY_MODE=https` 时，Caddy 会服务这个额外主机名；其 DNS 记录必须指向服务器。
-5. 运行项目的常规更新程序以重建 Web 应用并重启代理。访问 `https://owner.example.com`；本地开发访问 `http://localhost:8080/owner`。
+5. 运行项目的常规更新程序以重建 API 和 Web 应用并重启相关服务。访问 `https://owner.example.com`；本地开发访问 `http://localhost:8080/owner`。
 
-分发给客户的安装默认将这两个变量留空。独立域名不能代替 API 授权。会话 Cookie 仅限当前主机，因此 CRM 和所有者中心在浏览器中使用独立会话。
+分发给客户的安装默认将这两个变量留空。设置 `OWNER_CONSOLE_HOST` 后，API 的 CSRF 保护也只会允许该主机的 HTTPS 来源。独立域名不能代替 API 授权。会话 Cookie 仅限当前主机，因此 CRM 和所有者中心在浏览器中使用独立会话。
 
 ## 当前范围
 

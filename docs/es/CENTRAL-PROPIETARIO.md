@@ -8,9 +8,9 @@ La central administrativa de CAIYUAN usa un hostname propio, por ejemplo `https:
 2. Configure `OWNER_CONSOLE_HOST` solo con el hostname, por ejemplo `owner.example.com` (sin `https://` ni ruta).
 3. Con `CRM_PROXY_MODE=tunnel`, agregue un Public Hostname al Cloudflare Tunnel existente y diríjalo a `http://proxy:80`.
 4. Con `CRM_PROXY_MODE=https`, Caddy atenderá el hostname adicional. Su DNS debe apuntar al servidor.
-5. Ejecute el actualizador normal del proyecto para reconstruir la aplicación web y reiniciar el proxy. Abra `https://owner.example.com`; en local, use `http://localhost:8080/owner`.
+5. Ejecute el actualizador normal del proyecto para reconstruir la API y la aplicación web y reiniciar los servicios. Abra `https://owner.example.com`; en local, use `http://localhost:8080/owner`.
 
-Las instalaciones distribuidas mantienen ambas variables vacías por defecto. El hostname no reemplaza la autorización de la API. La cookie de sesión es exclusiva del host, por lo que el CRM y la central usan sesiones independientes en el navegador.
+Las instalaciones distribuidas mantienen ambas variables vacías por defecto. Cuando se configura, `OWNER_CONSOLE_HOST` también permite únicamente el origen HTTPS de ese host en la protección CSRF de la API. El hostname no reemplaza la autorización de la API. La cookie de sesión es exclusiva del host, por lo que el CRM y la central usan sesiones independientes en el navegador.
 
 ## Alcance actual
 
