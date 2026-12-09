@@ -27,7 +27,7 @@ Todas rodam a partir de `apps/api` (WORKDIR da imagem):
 | `node dist/src/main.js` | API HTTP + WebSocket (`/ws`). Com `RUN_WORKERS=1` (padrão) também processa as filas no mesmo processo |
 | `node dist/src/worker.js` | **Worker dedicado**: só filas de eventos, reavaliação de temperatura e varredura. Saúde em `GET /api/v1/health` na porta `WORKER_HEALTH_PORT` (padrão `API_PORT` ou 4001). Use com a API em `RUN_WORKERS=0` |
 | `node dist/src/scripts/migrate.js` | Aplica as migrações SQL de `drizzle/` como dono (`DATABASE_OWNER_URL`) e termina |
-| `node dist/src/scripts/trial-janitor.js [--daemon]` | Teste grátis hospedado: lembretes a 24 h e 3 h do fim, expiração (revoga chaves, pausa régua, cancela fila) e exclusão após a carência. Idempotente; sai ≠ 0 se falhar. `--daemon` roda agora e a cada virada de hora UTC |
+| `node dist/src/scripts/trial-janitor.js [--daemon]` | Avaliações hospedadas criadas pela Central do Proprietário: lembretes a 24 h e 3 h do fim, expiração e exclusão após a carência configurada. Idempotente; sai ≠ 0 se falhar. `--daemon` roda agora e a cada virada de hora UTC |
 | `node dist/src/scripts/seed.js` | Recria só o tenant "Demo Group" e imprime senhas e chaves. Em produção não grava `.demo-credentials.json` (a não ser com `SEED_WRITE_FILE=1`) |
 
 **WebSocket com worker separado**: a API usa o adaptador Redis do socket.io (`@socket.io/redis-adapter`). O worker publica pelo `@socket.io/redis-emitter` e a API entrega aos navegadores; várias instâncias da API também funcionam. Com `QUEUE_INLINE=1` (testes) tudo fica local, sem Redis.
@@ -93,9 +93,8 @@ Todos seguem `docs/CONTRATOS-INTERNOS.md` §4 e os tipos de `@crm/shared`.
 | Saúde e relógio | `GET /health`, `GET /clock` |
 | 2FA (TOTP) | `POST /auth/2fa/setup` → `{secret, otpauthUrl}`, `POST /auth/2fa/enable {code}` → `{recoveryCodes[8]}`, `POST /auth/2fa/disable {password, code}`; login aceita `totp` (erros `totp_required`/`invalid_totp`) |
 | Plano e licença | `GET /plan/status` (+`trialStatus`), `GET /license/installation`, `POST /license {key}` |
-| Teste grátis | `GET /trial/notice`, `POST /trial/signup {name,email,company,country,locale,password,acceptTerms,starter?,currency?,timezone?}` (202), `POST /trial/verify {email,code}` (201 + cookie de sessão). Compatível: `/signup`, `/signup/verify` |
+| Convite de avaliação | `POST /product-owner/trials {email,company,country,locale,trialDays,starter}`; listagem agregada `GET /product-owner/trials`; reenviar `POST /product-owner/trials/:id/resend`; estender `POST /product-owner/trials/:tenantId/extend {days}`. A ativação pública, individual e de uso único é `POST /trial-invites/accept {token,name,password,acceptHostedData}` (201 + cookie de sessão). Não há cadastro público nem exportação CSV de leads. |
 | Alimentador (interno) | `GET /internal/trial/brands`, `POST /internal/trial/brands/:id/seeded` — `Authorization: Bearer TRIAL_FEEDER_TOKEN`; sem CSRF; o proxy nunca publica `/api/v1/internal/*` |
-| Vendedor | `GET /vendor/trials`, `POST /vendor/trials/:tenantId/extend {days}`, `DELETE /vendor/trials/:tenantId`, `GET /vendor/trials/leads.csv` (dono de tenant não-teste na instância hospedada) |
 | WhatsApp — números | `GET/POST /brands/:id/wa/accounts`, `PATCH/DELETE /wa/accounts/:id`, `POST /wa/accounts/:id/{accept-risk,connect,logout,templates/sync}`, `GET /wa/accounts/:id/{qr,meta-templates}`, `GET /brands/:id/wa/health?days=` |
 | WhatsApp — política | `GET/PUT /brands/:id/wa/policy` (mesmo `brandPolicyPatchSchema` do gateway) |
 | Pausar tudo | `POST /brands/:id/automation/{pause,resume}`, `POST /automation/{pause-all,resume-all}` |

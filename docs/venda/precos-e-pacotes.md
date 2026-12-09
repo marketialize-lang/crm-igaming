@@ -4,9 +4,9 @@
 
 Licença única de **US$ 2.997**, com pagamento por **Pix ou USDT**. A licença não tem validade, não limita o número de casas e inclui todos os módulos do produto. Inclui suporte vitalício ao produto e acesso gratuito a atualizações futuras.
 
-O comprador recebe o código e seu técnico de TI instala no servidor do cliente. O vendedor não faz a instalação. Há um teste de 2 dias com dados de exemplo antes da compra. Não há garantia de devolução.
+O comprador recebe o código e seu técnico de TI instala no servidor do cliente. O vendedor não faz a instalação. Antes da compra, o proprietário pode liberar uma avaliação por convite individual, com prazo configurado para cada interessado e opção de dados de exemplo ou conexão de uma operação real. Não há garantia de devolução.
 
-**Incluído:** código-fonte completo; instalação pelo técnico de TI do cliente, com guia e tutoriais em vídeo; todas as funções; 8 agentes de IA + supervisor; 100 milhões de tokens de bônus; 12 meses de atualizações; tutoriais em PT/EN/中文/ES; suporte direto no WhatsApp e no Telegram; teste de 2 dias antes da compra.
+**Incluído:** código-fonte completo; instalação pelo técnico de TI do cliente, com guia e tutoriais em vídeo; todas as funções; 8 agentes de IA + supervisor; 100 milhões de tokens de bônus; 12 meses de atualizações; tutoriais em PT/EN/中文/ES; suporte direto no WhatsApp e no Telegram; avaliação disponibilizada por convite individual, com prazo e modo de início definidos pelo proprietário.
 
 ## Suporte incluído
 

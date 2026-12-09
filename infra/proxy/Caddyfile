@@ -112,6 +112,7 @@
 }
 
 import /etc/caddy/sites/{$CRM_PROXY_MODE:local}.caddy
+import /tmp/crm-proxy/owner-site.caddy
 
 # Saude interna (healthcheck do compose). Nao publicada no host.
 :8081 {

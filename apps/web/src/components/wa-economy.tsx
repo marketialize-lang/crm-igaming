@@ -4,7 +4,7 @@ import { useTranslations } from "next-intl";
 import { useEffect, useState } from "react";
 import { AlertTriangle, Bot, Clock, Megaphone, PiggyBank, Plus, Radio, Settings2, Wallet as WalletIcon } from "lucide-react";
 import { LOCALES } from "@crm/shared/browser";
-import { costApi, ds, type CampaignCostReport, type FreeOnlySettings, type SmartOptions, type Wallet } from "@/lib/data";
+import { costApi, type CampaignCostReport, type FreeOnlySettings, type SmartOptions, type Wallet } from "@/lib/data";
 import { useApp } from "@/components/providers";
 import { Modal, Skeleton, Toggle } from "@/components/ui";
 import { Field, Pill, QueryError, Stat, useBrandFilter } from "@/components/p2";
@@ -449,11 +449,8 @@ function WindowBox({ label, sub, open, left, since, pending }: { label: string; 
 // ---------------------------------------------------------------------------
 /** Descobre se a aba Carteira deve existir: carteira propria ligada ou dono vendedor da instancia. */
 export function useWalletAccess() {
-  const { user, license } = useApp();
   const own = useQuery({ queryKey: ["wallet"], queryFn: () => costApi.wallet(), retry: false, staleTime: 60_000 });
-  const vendorQ = useQuery({ queryKey: ["vendor-trials"], queryFn: () => ds.vendorTrials(), enabled: user.role === "owner" && !!license && license.hosted === true, retry: false, staleTime: 5 * 60_000 });
-  const vendor = vendorQ.isSuccess;
-  return { show: !!own.data?.enabled || vendor, own: own.data ?? null, vendor, trials: vendorQ.data ?? [] };
+  return { show: !!own.data?.enabled, own: own.data ?? null, vendor: false, trials: [] as { tenantId: string; company: string }[] };
 }
 
 export function WalletSection({ vendor, trials }: { vendor: boolean; trials: { tenantId: string; company: string }[] }) {

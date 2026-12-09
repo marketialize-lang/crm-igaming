@@ -5,6 +5,7 @@ Español neutro para Latinoamérica. Las versiones en portugués son la fuente d
 | Documento | Para quién |
 |---|---|
 | [INSTALACION.md](INSTALACION.md) | El operador / administrador de sistemas: instalar en un VPS con Cloudflare Tunnel y respaldos en R2 |
+| [CENTRAL-PROPIETARIO.md](CENTRAL-PROPIETARIO.md) | Propietario del producto: activar la central administrativa privada y separada |
 | [ACTUALIZACION.md](ACTUALIZACION.md) | El operador / administrador de sistemas: actualizar de forma segura, con respaldo y reversión automática |
 | [CONTRATO-DE-EVENTOS-V1.md](CONTRATO-DE-EVENTOS-V1.md) | El desarrollador de la plataforma: cómo enviar registros, depósitos y demás eventos al CRM |
 | [GUIA-RAPIDA.md](GUIA-RAPIDA.md) | Todo el equipo: resumen de los módulos del panel |

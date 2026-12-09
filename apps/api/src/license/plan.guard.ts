@@ -2,7 +2,7 @@ import { CanActivate, ExecutionContext, Injectable } from "@nestjs/common";
 import { LicenseService } from "./license.service.js";
 
 /** Rotas que continuam liberadas em somente leitura (sair, trocar senha/idioma, instalar licenca nova). */
-const ALLOWED_WHEN_READ_ONLY = [/\/auth\/(login|logout|password|me|2fa\/[a-z]+)$/, /\/license$/, /\/signup(\/|$)/, /\/trial\//, /\/vendor\/trials/];
+const ALLOWED_WHEN_READ_ONLY = [/\/auth\/(login|logout|password|me|2fa\/[a-z]+)$/, /\/license$/];
 const MUTATING = new Set(["POST", "PUT", "PATCH", "DELETE"]);
 
 /**

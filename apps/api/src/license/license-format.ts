@@ -25,7 +25,7 @@ export type PremiumModule = (typeof PREMIUM_MODULES)[number];
 /** Padrao de casas por plano (a licenca pode trazer outro numero). */
 export const PLAN_MAX_BRANDS: Record<Plan, number | null> = { trial: 3, single: 1, multi5: 5, unlimited: null };
 
-/** Condicoes padrao da emissao: compra ilimitada vitalicia; teste permanece com 2 dias e 3 casas. */
+/** Condicoes de licenca; avaliações hospedadas usam prazo e limites definidos individualmente pelo proprietário. */
 export function defaultLicenseTerms(plan: Plan, issuedAt = new Date()): Pick<LicensePayload, "maxBrands" | "modules" | "expiresAt"> {
   return {
     maxBrands: PLAN_MAX_BRANDS[plan],

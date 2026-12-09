@@ -13,7 +13,7 @@ export function salesHref(sales: { email?: string; whatsapp?: string; url?: stri
   return sales.url ?? null;
 }
 
-/** Faixa no topo: contagem regressiva do teste gratis ou aviso de teste expirado (somente leitura). */
+/** Faixa no topo: contagem regressiva da avaliação ou aviso de acesso encerrado (somente leitura). */
 export function TrialBanner() {
   const t = useTranslations("trial");
   const { license } = useApp();

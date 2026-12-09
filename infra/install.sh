@@ -13,7 +13,7 @@
 #   --lang IDIOMA --admin-email E-MAIL  idioma e e-mail do administrador
 #   --demo          SO DEMONSTRACAO: relogio acelerado (DEMO_MODE=1), dados de demonstracao e simulador
 #   --whatsapp-qr   liga o plugin OPCIONAL de WhatsApp por QR Code (viola os termos do WhatsApp; leia o NOTICE)
-#   --trial         instancia de TESTE GRATIS do vendedor (perfil saas-trial; ver docs/OPERACAO-TRIAL.md)
+#   --trial         infraestrutura de avaliação hospedada (simulação protegida; ver docs/OPERACAO-TRIAL.md)
 #   --revenda       modo revenda (carteira de creditos): exige --vendor-tenant UUID e grava WALLET_VENDOR_TENANT_ID; sem --revenda a carteira fica DESLIGADA
 #   --support-whatsapp N / --support-telegram @u / --support-email E   contato de suporte do vendedor (botao "Falar com o suporte")
 #   --vendor-tenant UUID   com --trial/--revenda: tenant do vendedor (grava TRIAL_VENDOR_TENANT_ID; sem ele o painel do vendedor fica desligado)
@@ -237,9 +237,7 @@ PLUGIN_ENABLED=0
 DEPLOYMENT_MODE=self_hosted
 TRIAL_MODE=0
 TRIAL_VENDOR_TENANT_ID=
-TRIAL_DAYS=2
 TRIAL_RETENTION_DAYS=7
-TRIAL_MAX_SIGNUPS_PER_DAY=50
 # smtp://usuario:senha@host:587?requireTLS=true  ou  smtps://usuario:senha@host:465  (vazio = sem e-mail)
 SMTP_URL=
 MAIL_FROM=
@@ -364,7 +362,7 @@ if [ "$TRIAL" = 1 ]; then
   [ "$(getenv DEMO_MODE)" = 1 ] && { setenv DEMO_MODE 0; warn "Teste gratis usa o relogio REAL: DEMO_MODE desligado."; }
   [ -n "$(getenv SMTP_URL)" ] || warn "Teste gratis sem SMTP: ninguem recebe o codigo de verificacao. Preencha SMTP_URL no .env e rode de novo."
   [ "$(getenv WA_PLUGINS)" = qr ] && { setenv WA_PLUGINS ""; setenv PLUGIN_ENABLED 0; warn "Teste gratis nunca usa o plugin de QR: desligado."; }
-  ok "Instancia de TESTE GRATIS: $(getenv TRIAL_DAYS) dias, WhatsApp so simulado (veja docs/OPERACAO-TRIAL.md)"
+  ok "Infraestrutura de avaliações hospedadas configurada: WhatsApp simulado; convites e prazos são geridos na Central do Proprietário."
 fi
 
 PROFILES=()

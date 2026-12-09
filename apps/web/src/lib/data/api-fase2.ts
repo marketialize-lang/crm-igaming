@@ -1,10 +1,10 @@
 "use client";
 /**
- * Adaptador da API real (apps/api/README.md) para as telas da Fase 2, 2FA e "Testes gratis".
+ * Adaptador da API real (apps/api/README.md) para as telas da Fase 2, 2FA e Central do Proprietário.
  * A API usa nomes em portugues e recursos por casa; aqui tudo vira os formatos do painel (types.ts).
  */
 import type { Brand, Temperature } from "@crm/shared/browser";
-import { BASE, qs, req } from "./http";
+import { qs, req } from "./http";
 import {
   ApiRequestError,
   type AutomationState,
@@ -18,6 +18,10 @@ import {
   type JourneyTemplate,
   type LangText,
   type MessageTemplate,
+  type ProductOwnerOverview,
+  type ProductOwnerSaleAction,
+  type ProductOwnerTrial,
+  type ProductOwnerTrialInput,
   type Team,
   type TeamKind,
   type UserLite,
@@ -34,7 +38,8 @@ type F2 = Pick<
   | "listConversations" | "conversationMessages" | "playerConversation" | "sendMessage" | "assignConversation" | "markConversationRead"
   | "listTeams" | "updateTeam" | "transferPortfolio" | "createTeam" | "setTeamMembers" | "listAgents"
   | "twoFactorSetup" | "twoFactorEnable" | "twoFactorDisable"
-  | "vendorTrials" | "vendorExtendTrial" | "vendorPurgeTrial" | "vendorLeadsCsv"
+  | "productOwnerAccess" | "productOwnerOverview" | "productOwnerTrials" | "productOwnerCreateTrial" | "productOwnerResendTrial"
+  | "productOwnerExtendTrial" | "acceptProductOwnerTrialInvite" | "productOwnerCreateSale" | "productOwnerTransition"
 >;
 
 const brands = () => req<Brand[]>("GET", "/brands");
@@ -204,14 +209,7 @@ async function toTeam(t: ApiTeam, brandId?: string): Promise<Team> {
   return { id: t.id, kind: KIND_IN[t.kind] ?? "retention", name: t.name, routing: "round_robin", languages: t.languages ?? [], members, queue: null, convertedToday: null };
 }
 
-function download(path: string) {
-  const a = document.createElement("a");
-  a.href = BASE + path;
-  a.download = "";
-  document.body.appendChild(a);
-  a.click();
-  a.remove();
-}
+
 
 export const fase2Api: F2 = {
   // ---------- WhatsApp
@@ -374,13 +372,13 @@ export const fase2Api: F2 = {
     await req("POST", "/auth/2fa/disable", { password, code });
   },
 
-  // ---------- vendedor
-  vendorTrials: () => req("GET", "/vendor/trials"),
-  vendorExtendTrial: (tenantId, days) => req("POST", `/vendor/trials/${tenantId}/extend`, { days }),
-  async vendorPurgeTrial(tenantId) {
-    await req("DELETE", `/vendor/trials/${tenantId}`);
-  },
-  async vendorLeadsCsv() {
-    download("/vendor/trials/leads.csv");
-  },
+    productOwnerAccess: () => req("GET", "/product-owner/access"),
+  productOwnerOverview: (period) => req<ProductOwnerOverview>("GET", `/product-owner/overview?${qs(period)}`),
+  productOwnerTrials: () => req<ProductOwnerTrial[]>("GET", "/product-owner/trials"),
+  productOwnerCreateTrial: (input: ProductOwnerTrialInput) => req("POST", "/product-owner/trials", input),
+  productOwnerResendTrial: (inviteId) => req("POST", `/product-owner/trials/${inviteId}/resend`),
+  productOwnerExtendTrial: (tenantId, days) => req("POST", `/product-owner/trials/${tenantId}/extend`, { days }),
+  acceptProductOwnerTrialInvite: (input) => req("POST", "/trial-invites/accept", input),
+  productOwnerCreateSale: (input) => req("POST", "/product-owner/sales", input),
+  productOwnerTransition: (saleId, action: ProductOwnerSaleAction) => req("PATCH", `/product-owner/sales/${saleId}`, action),
 };

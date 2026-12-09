@@ -4,7 +4,7 @@
 
 > **Cómo funciona el sistema:** usted recibe el **código fuente** y lo instala en **su propio servidor**. Sus datos quedan con usted y **el soporte es directo con el vendedor** (WhatsApp y Telegram, configurados en el panel). Para que dependa poco de él, el panel trae un asistente de primera configuración, tutoriales en video y texto (menú *Tutoriales*) y un script de actualización con reversión automática (`infra/update.sh`, vea [`ACTUALIZACION.md`](ACTUALIZACION.md)).
 >
-> **Prueba de 2 días** = una **licencia de prueba instalada en su servidor**, con el mismo paso a paso de abajo; al recibir la licencia definitiva la carga en *Configuración > Licencia y actualizaciones*, sin reinstalar. El modo "prueba gratis alojada" (`install.sh --trial`, vea [`OPERACAO-TRIAL.md`](../OPERACAO-TRIAL.md)) es **opcional y no es el modelo principal**: sirve solo al vendedor que quiere ofrecer una demostración en su propia infraestructura. Quien compra no lo necesita.
+> **El acceso de evaluación** lo habilita el propietario desde la Central del Propietario mediante una invitación individual. La persona invitada crea su propia contraseña y recibe un plazo personalizado; no hay registro público con una duración fija. La evaluación alojada puede empezar con datos sintéticos o recibir una integración real. En ese modo, los datos quedan en el servidor de evaluación, dentro de un tenant aislado; para producción, instale CAIYUAN en el servidor de su empresa siguiendo esta guía. Consulte [`OPERACAO-TRIAL.md`](../OPERACAO-TRIAL.md).
 
 Tiempo estimado: **30 minutos**. Necesitará:
 

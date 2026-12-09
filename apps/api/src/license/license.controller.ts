@@ -1,4 +1,4 @@
-import { Body, Controller, Delete, Get, Headers, HttpCode, HttpStatus, Param, Post, Req, Res } from "@nestjs/common";
+import { Body, Controller, Get, Headers, HttpCode, HttpStatus, Param, Post, Req, Res } from "@nestjs/common";
 import { SkipThrottle, Throttle } from "@nestjs/throttler";
 import type { Request, Response } from "express";
 import { z } from "zod";
@@ -8,7 +8,6 @@ import { CurrentUser, Public, type AuthedRequest } from "../auth/permissions.js"
 import { ApiException, forbidden, parseBody } from "../common/http.js";
 import { DbService, one } from "../db/db.service.js";
 import { LicenseService, type Entitlement } from "./license.service.js";
-import { SignupService, signupSchema, trialSignupSchema, verifySchema, hostedTrialNotice } from "./signup.service.js";
 import { TrialService } from "./trial.service.js";
 import { AuthService } from "../auth/auth.service.js";
 import { setSessionCookie } from "../auth/auth.controller.js";
@@ -16,7 +15,6 @@ import { config } from "../config.js";
 import { appVersion } from "../common/version.js";
 
 const installSchema = z.object({ key: z.string().min(20).max(8000) });
-const extendSchema = z.object({ days: z.number().int().min(1).max(60).default(7) });
 
 @Controller()
 export class LicenseController {
@@ -47,72 +45,27 @@ export class LicenseController {
   }
 }
 
-/** Cadastro publico (formato completo). Mantido por compatibilidade; o painel novo usa /trial/*. */
-@Controller("signup")
-export class SignupController {
-  constructor(private readonly signup: SignupService, private readonly auth: AuthService) {}
-
-  /** Textos do aviso (dados no servidor do fornecedor) para o formulario. */
-  @Public()
-  @Get("notice")
-  notice() {
-    return trialNotice();
-  }
+/** Ativacao privada: o token chega no corpo da requisicao e so pode ser consumido uma vez. */
+@Controller("trial-invites")
+export class TrialInviteController {
+  constructor(private readonly trials: TrialService, private readonly auth: AuthService) {}
 
   @Public()
-  @Throttle({ default: { limit: Number(process.env.SIGNUP_RATE_PER_MINUTE ?? 5), ttl: 60_000 } })
-  @Post()
-  @HttpCode(202)
-  start(@Body() body: unknown, @Req() req: Request) {
-    return this.signup.start(parseBody(signupSchema, body), req.ip);
-  }
-
-  @Public()
-  @Throttle({ default: { limit: Number(process.env.SIGNUP_RATE_PER_MINUTE ?? 5) * 2, ttl: 60_000 } })
-  @Post("verify")
+  @Throttle({ default: { limit: 5, ttl: 60_000 } })
+  @Post("accept")
   @HttpCode(201)
-  async verify(@Body() body: unknown, @Req() req: Request, @Res({ passthrough: true }) res: Response) {
-    return verifyAndLogin(this.signup, this.auth, body, req, res);
+  async accept(@Body() body: unknown, @Req() req: Request, @Res({ passthrough: true }) res: Response) {
+    const input = parseBody(z.object({
+      token: z.string().regex(/^[A-Za-z0-9_-]{40,60}$/),
+      name: z.string().trim().min(2).max(120),
+      password: z.string().min(10).max(200),
+      acceptHostedData: z.literal(true),
+    }), body);
+    const account = await this.trials.acceptOwnerInvite(input.token, input.name, input.password, req.ip);
+    const session = await this.auth.createSession(account.tenantId, account.userId, req.ip, req.headers["user-agent"]);
+    setSessionCookie(res, session);
+    return { apiKey: account.apiKey ?? null };
   }
-}
-
-/** Teste gratis (docs/OPERACAO-TRIAL.md §8). O codigo chega por e-mail; a verificacao ja inicia a sessao. */
-@Controller("trial")
-export class TrialController {
-  constructor(private readonly signup: SignupService, private readonly auth: AuthService) {}
-
-  @Public()
-  @Get("notice")
-  notice() {
-    return trialNotice();
-  }
-
-  @Public()
-  @Throttle({ default: { limit: Number(process.env.SIGNUP_RATE_PER_MINUTE ?? 5), ttl: 60_000 } })
-  @Post("signup")
-  @HttpCode(202)
-  start(@Body() body: unknown, @Req() req: Request) {
-    return this.signup.start(parseBody(trialSignupSchema, body), req.ip);
-  }
-
-  @Public()
-  @Throttle({ default: { limit: Number(process.env.SIGNUP_RATE_PER_MINUTE ?? 5) * 2, ttl: 60_000 } })
-  @Post("verify")
-  @HttpCode(201)
-  verify(@Body() body: unknown, @Req() req: Request, @Res({ passthrough: true }) res: Response) {
-    return verifyAndLogin(this.signup, this.auth, body, req, res);
-  }
-}
-
-function trialNotice() {
-  return { enabled: config.deploymentMode === "hosted_trial", trialDays: config.trialDays, graceDays: config.trialGraceDays, notice: hostedTrialNotice() };
-}
-
-async function verifyAndLogin(signup: SignupService, auth: AuthService, body: unknown, req: Request, res: Response) {
-  const out = await signup.verify(parseBody(verifySchema, body));
-  const token = await auth.createSession(out.tenantId, out.userId, req.ip, req.headers["user-agent"]);
-  setSessionCookie(res, token);
-  return out;
 }
 
 /**
@@ -146,36 +99,5 @@ export class InternalTrialController {
     this.check(auth);
     if (!(await this.trial.markSeeded(id))) throw new ApiException(HttpStatus.NOT_FOUND, "not_found", "casa de teste nao encontrada");
     return { ok: true };
-  }
-}
-
-/** Painel do vendedor (tenant dono da instancia hospedada): testes gratis, "+7 dias", "Apagar agora", leads. */
-@Controller("vendor/trials")
-export class VendorTrialsController {
-  constructor(private readonly trial: TrialService) {}
-
-  @Get()
-  list(@CurrentUser() u: SessionUser) {
-    return this.trial.list(u);
-  }
-
-  @Get("leads.csv")
-  async leads(@Req() req: AuthedRequest, @Res() res: Response) {
-    const csv = await this.trial.leadsCsv(req.user, req.ip);
-    res.setHeader("Content-Type", "text/csv; charset=utf-8");
-    res.setHeader("Content-Disposition", `attachment; filename="leads-teste-gratis.csv"`);
-    res.send(csv);
-  }
-
-  @Post(":tenantId/extend")
-  @HttpCode(200)
-  extend(@Req() req: AuthedRequest, @Param("tenantId") tenantId: string, @Body() body: unknown) {
-    return this.trial.extend(req.user, tenantId, parseBody(extendSchema, body ?? {}).days, req.ip);
-  }
-
-  @Delete(":tenantId")
-  @HttpCode(204)
-  async purge(@Req() req: AuthedRequest, @Param("tenantId") tenantId: string): Promise<void> {
-    await this.trial.purgeNow(req.user, tenantId, req.ip);
   }
 }

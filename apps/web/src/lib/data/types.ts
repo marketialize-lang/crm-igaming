@@ -145,10 +145,7 @@ export interface DataSource {
   subscribeRealtimeStatus?(handler: (status: "connecting" | "connected" | "reconnecting" | "disconnected") => void): () => void;
   // senha
   changePassword(currentPassword: string, newPassword: string): Promise<void>;
-  // teste gratis e licenca
-  signup(input: SignupInput): Promise<SignupStarted>;
-  verifySignup(input: SignupInput, code: string): Promise<SignupVerified>;
-  resendSignupCode(input: SignupInput): Promise<SignupStarted>;
+  // licenca
   license(): Promise<LicenseStatus>;
   uploadLicense(content: string): Promise<LicenseStatus>;
   // fase 2
@@ -188,46 +185,51 @@ export interface DataSource {
   twoFactorSetup(): Promise<TwoFactorSetup>;
   twoFactorEnable(code: string): Promise<{ recoveryCodes: string[] }>;
   twoFactorDisable(password: string, code: string): Promise<void>;
-  // vendedor: testes gratis da instancia hospedada
-  vendorTrials(): Promise<VendorTrial[]>;
-  vendorExtendTrial(tenantId: string, days: number): Promise<{ trialEndsAt: string }>;
-  vendorPurgeTrial(tenantId: string): Promise<void>;
-  vendorLeadsCsv(): Promise<void>;
+  productOwnerAccess(): Promise<{ enabled: true; scope: "product_owner" }>;
+  productOwnerOverview(period: { from: string; to: string; timezone: string }): Promise<ProductOwnerOverview>;
+  productOwnerTrials(): Promise<ProductOwnerTrial[]>;
+  productOwnerCreateTrial(input: ProductOwnerTrialInput): Promise<{ id: string; status: "sent"; expiresAt: string }>;
+  productOwnerResendTrial(inviteId: string): Promise<{ status: "sent"; expiresAt: string }>;
+  productOwnerExtendTrial(tenantId: string, days: number): Promise<{ trialEndsAt: string }>;
+  acceptProductOwnerTrialInvite(input: { token: string; name: string; password: string; acceptHostedData: true }): Promise<{ apiKey: { publicKey: string; secret: string; webhookUrl: string } | null }>;
+  productOwnerCreateSale(input: { companyName: string; customerName: string; country: string; trialSignupId?: string | null }): Promise<{ id: string }>;
+  productOwnerTransition(saleId: string, action: ProductOwnerSaleAction): Promise<{ ok: true }>;
 }
 
-// ---------------------------------------------------------------------------
-// Teste gratis e licenca (endpoints do B1: POST /signup, POST /signup/verify, GET /signup/notice,
-// GET /plan/status, POST /license { key }). O adaptador em api.ts converte para os formatos abaixo.
-// ---------------------------------------------------------------------------
-export interface SignupInput {
-  company: string;
-  name: string;
-  email: string;
-  password: string;
-  country: string; // ISO-3166 alfa-2
-  currency: string;
-  timezone: string;
-  locale: Locale;
-  dataMode: "sample" | "connect"; // "dados de exemplo" ou "conectar minha casa"
-  acceptTerms: boolean;
-  /** Ciente de que, no teste hospedado, os dados ficam no servidor do fornecedor (exigido pela API). */
-  acknowledgeHostedData: boolean;
+export interface ProductOwnerSale {
+  id: string; trialSignupId: string | null; companyName: string; customerName: string; country: string;
+  currency: string | null; amount: string | null; paymentStatus: "pending" | "confirmed";
+  paymentConfirmedAt: string | null; licenseStatus: "pending" | "issued" | "delivered" | "installed";
+  licenseIssuedAt: string | null; licenseDeliveredAt: string | null; installationConfirmedAt: string | null; createdAt: string;
 }
-export interface SignupVerified {
-  user: SessionUser;
-  /** "Conectar minha casa": chave criada no cadastro (segredo mostrado uma unica vez). */
-  apiKey?: { publicKey: string; secret: string; webhookUrl: string };
-  sampleEvents?: number;
+export type ProductOwnerSaleAction =
+  | { action: "confirm_payment"; amount: number; currency: string; reference: string }
+  | { action: "issue_license" } | { action: "deliver_license" } | { action: "confirm_installation" };
+export interface ProductOwnerOverview {
+  refreshedAt: string;
+  selectedPeriod: { from: string; to: string; timezone: string };
+  sources: { trials: string | null; sales: string; revenue: string };
+  metrics: { leadsCreated: number | null; trialsStarted: number | null; activeTrials: number | null; salesConfirmed: number; licensesDelivered: number; conversion30d: number | null; conversionCohortSize: number; conversionCount: number };
+  revenueByCurrency: { currency: string; amount: string; count: number }[];
+  countries: { country: string; trials: number; sales: number; delivered: number }[];
+  daily: { date: string; country: string | null; trials: number; sales: number; licenses: number }[];
+  recentActivity: { id: string; kind: string; country: string | null; at: string | Date | null; company: string | null }[];
+  trialOptions: { id: string; company: string | null; country: string | null; verifiedAt: string | Date }[];
+  sales: ProductOwnerSale[]; trialSignupAvailable: boolean; trialManagementAvailable: boolean;
 }
-export interface SignupStarted {
-  email: string;
-  /** Segundos ate poder reenviar o codigo. */
-  resendInSec: number;
-  /** So no modo demonstracao: o codigo aparece na tela (nunca em producao). */
-  devCode?: string;
-  /** Validade do codigo em minutos. */
-  expiresInMinutes?: number;
+
+export interface ProductOwnerTrial {
+  id: string; tenantId: string | null; company: string | null; contactName: string | null; email: string;
+  country: string | null; locale: string | null; starter: "sample" | "connect" | null; createdAt: string;
+  activatedAt: string | null;
+  inviteExpiresAt: string | null; trialEndsAt: string | null;
+  status: "pending" | "invite_expired" | "active" | "expired"; daysLeft: number; trialDays: number | null;
+  extendedDays: number; realBrandConnected: boolean; players: number;
 }
+export interface ProductOwnerTrialInput {
+  email: string; company: string; country: string; locale: Locale; trialDays: number; starter: "sample" | "connect";
+}
+
 export interface LicenseModule {
   key: string;
   active: boolean;
@@ -485,23 +487,6 @@ export interface UserLite {
 export interface TwoFactorSetup {
   secret: string;
   otpauthUrl: string;
-}
-export interface VendorTrial {
-  tenantId: string;
-  company: string;
-  contactName: string | null;
-  email: string | null;
-  country: string | null;
-  locale: string | null;
-  starter: "sample" | "connect" | null;
-  createdAt: string;
-  trialEndsAt: string;
-  purgeAfter: string;
-  status: "active" | "expired";
-  daysLeft: number;
-  extendedDays: number;
-  realBrandConnected: boolean;
-  players: number;
 }
 
 export class ApiRequestError extends Error {

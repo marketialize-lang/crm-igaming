@@ -40,8 +40,7 @@ import { RedirectController } from "./links/redirect.controller.js";
 import { OutboundService } from "./automation/outbound.service.js";
 import { LicenseService } from "./license/license.service.js";
 import { PlanGuard } from "./license/plan.guard.js";
-import { SignupService } from "./license/signup.service.js";
-import { InternalTrialController, LicenseController, SignupController, TrialController, VendorTrialsController } from "./license/license.controller.js";
+import { InternalTrialController, LicenseController, TrialInviteController } from "./license/license.controller.js";
 import { TrialService } from "./license/trial.service.js";
 import { MailService } from "./common/mail.service.js";
 import { BonusController, BonusService } from "./automation/bonus.service.js";
@@ -124,6 +123,8 @@ import { NextBestActionController } from "./next-best-action/next-best-action.co
 import { NextBestActionService } from "./next-best-action/next-best-action.service.js";
 import { HouseSetupController } from "./house-setup/house-setup.controller.js";
 import { HouseSetupService } from "./house-setup/house-setup.service.js";
+import { ProductOwnerController } from "./product-owner/product-owner.controller.js";
+import { ProductOwnerService } from "./product-owner/product-owner.service.js";
 
 @Module({
   imports: [ThrottlerModule.forRoot([{ name: "default", ttl: 60_000, limit: Number(process.env.API_RATE_PER_MINUTE ?? 1200) }])],
@@ -158,10 +159,8 @@ import { HouseSetupService } from "./house-setup/house-setup.service.js";
     ClockController,
     RedirectController,
     LicenseController,
-    SignupController,
-    TrialController,
+    TrialInviteController,
     InternalTrialController,
-    VendorTrialsController,
     BonusController,
     WaController,
     BmController,
@@ -187,6 +186,7 @@ import { HouseSetupService } from "./house-setup/house-setup.service.js";
     GamesController,
     NextBestActionController,
     HouseSetupController,
+    ProductOwnerController,
   ],
   providers: [
     AiSupervisorService,
@@ -214,7 +214,6 @@ import { HouseSetupService } from "./house-setup/house-setup.service.js";
     LinksService,
     OutboundService,
     LicenseService,
-    SignupService,
     TrialService,
     MailService,
     BonusService,
@@ -270,6 +269,7 @@ import { HouseSetupService } from "./house-setup/house-setup.service.js";
     PocketService,
     NextBestActionService,
     HouseSetupService,
+    ProductOwnerService,
     SupportService,
     { provide: APP_GUARD, useClass: ThrottlerGuard },
     { provide: APP_GUARD, useClass: AuthGuard },

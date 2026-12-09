@@ -24,13 +24,14 @@ CRM **self-hosted, white-label e vitalício** para donos de casas de apostas, ve
 ## Como usar (modelo de venda)
 
 - **Instalação no servidor do próprio cliente** (VPS + Docker, ~30 min): `./infra/install.sh`. É o modelo principal.
-- **Teste de 2 dias** = uma **licença de teste instalada no servidor do cliente**; a licença definitiva é carregada depois em *Configurações > Licença e atualizações*, sem reinstalar.
-- **Teste grátis hospedado** (`install.sh --trial`, `docs/OPERACAO-TRIAL.md`) é **opcional e não é o modelo principal**: serve só ao vendedor que queira uma demonstração na própria infraestrutura.
+- **Avaliação antes da compra** é criada pelo proprietário na Central, com convite individual, prazo personalizado e escolha entre dados de exemplo ou conexão da operação.
+- Na avaliação hospedada, os dados ficam na infraestrutura da avaliação, isolados por empresa. Para produção, cada cliente instala o CAIYUAN no próprio servidor.
 - **Atualizações seguras sozinhas**: `./infra/update.sh pacote.tar.gz` (backup, migração, verificação de saúde e volta automática). Guia: `docs/ATUALIZACAO.md` (en: `docs/en/UPDATING.md`, 中文: `docs/zh/UPDATING.md`).
 
 ## Começar
 
 - Instalação em servidor: `docs/INSTALACAO.md` (en: `docs/en/`, 中文: `docs/zh/`)
+- Central separada do proprietário: `docs/PAINEL-PROPRIETARIO.md`
 - Atualização: `docs/ATUALIZACAO.md`
 - Conectar a casa (para o programador da plataforma): `docs/CONTRATO-DE-EVENTOS-V1.md`
 - Checklist de produção: `docs/CHECKLIST-PRODUCAO.md`

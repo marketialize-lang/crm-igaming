@@ -4,6 +4,7 @@
 |---|---|
 | [EVENT-CONTRACT-V1.md](EVENT-CONTRACT-V1.md) | The platform developer: how to send events to the CRM (signature, fields, examples) |
 | [INSTALLATION.md](INSTALLATION.md) | The operator / sysadmin: installing on a VPS with Cloudflare Tunnel and R2 backups |
+| [OWNER-CONSOLE.md](OWNER-CONSOLE.md) | Product owner: enable the separate private administration console |
 | [UPDATING.md](UPDATING.md) | The operator / sysadmin: safe updating, with backup and automatic rollback |
 | [BM-BROADCAST.md](BM-BROADCAST.md) | The operator: broadcast on official WhatsApp via your own BM, with templates and cost estimate |
 | [FREE-CHANNELS.md](FREE-CHANNELS.md) | The operator: email, web push and pop-up (no per-message cost) |

@@ -23,6 +23,10 @@ export function SecurityPanel() {
   const [setup, setSetup] = useState<TwoFactorSetup | null>(null);
   const [code, setCode] = useState("");
   const [password, setPassword] = useState("");
+  const [currentPassword, setCurrentPassword] = useState("");
+  const [newPassword, setNewPassword] = useState("");
+  const [confirmPassword, setConfirmPassword] = useState("");
+  const [passwordMessage, setPasswordMessage] = useState("");
   const [recovery, setRecovery] = useState<string[] | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
@@ -46,6 +50,23 @@ export function SecurityPanel() {
     {required && !enabled && <p className="rounded-xl border border-accent/50 bg-accent/10 px-4 py-3 text-sm text-[#ffd2b0]">{t("requiredBanner")}</p>}
     <div className="grid gap-5 xl:grid-cols-[1.2fr_1fr]">
       <section className="card space-y-5 p-5" data-tour="security-2fa">
+        <form className="space-y-3 rounded-2xl border border-line p-4" onSubmit={(e) => {
+          e.preventDefault();
+          if (newPassword !== confirmPassword) { setError(t("password.mismatch")); return; }
+          run(async () => {
+            await ds.changePassword(currentPassword, newPassword);
+            setCurrentPassword(""); setNewPassword(""); setConfirmPassword("");
+            setPasswordMessage(t("password.changed"));
+          });
+        }}>
+          <div><h3 className="font-semibold">{t("password.title")}</h3><p className="mt-1 text-xs text-muted">{t("password.text")}</p></div>
+          <div className="grid gap-2 sm:grid-cols-3">
+            <input className="input" type="password" autoComplete="current-password" value={currentPassword} onChange={(e) => setCurrentPassword(e.target.value)} placeholder={t("password.current")} required />
+            <input className="input" type="password" autoComplete="new-password" minLength={10} maxLength={200} value={newPassword} onChange={(e) => setNewPassword(e.target.value)} placeholder={t("password.next")} required />
+            <input className="input" type="password" autoComplete="new-password" minLength={10} maxLength={200} value={confirmPassword} onChange={(e) => setConfirmPassword(e.target.value)} placeholder={t("password.confirm")} required />
+          </div>
+          <div className="flex flex-wrap items-center gap-3"><button className="btn-ghost" disabled={busy}>{t("password.save")}</button>{passwordMessage && <span role="status" className="text-xs text-emerald-300">{passwordMessage}</span>}</div>
+        </form>
         <div className="flex items-start gap-3">
           <div className={cn("flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl", enabled ? "bg-emerald-500/15 text-emerald-300" : "bg-accent/15 text-accent")}>
             {enabled ? <ShieldCheck size={22} /> : <Smartphone size={22} />}

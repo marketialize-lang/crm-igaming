@@ -10,8 +10,7 @@
 #   --profile scale   -> processador de filas separado (para muito volume; exige RUN_WORKERS=0 no .env)
 #   --profile demo    -> simulador de casa de apostas (so para demonstracao; use com DEMO_MODE=1 no .env)
 #   --profile whatsapp-qr -> plugin OPCIONAL de WhatsApp por QR Code (licenca GPL propria; leia plugins/whatsapp-qr/NOTICE.md)
-#   --profile saas-trial  -> instancia de TESTE GRATIS do vendedor (cadastro com codigo por e-mail, expiracao em 2 dias por padrao,
-#                            dados de exemplo por casa). Ver docs/OPERACAO-TRIAL.md
+#   --profile saas-trial  -> simulador ao vivo opcional para contas de avaliação com dados de exemplo.
 #   Mais facil: ./infra/install.sh --scale / --demo / --whatsapp-qr / --trial (grava o .env e liga os perfis certos)
 #
 # Postgres e Redis NAO publicam portas: so a rede interna enxerga.
@@ -35,6 +34,8 @@ x-api-env: &api-env
   APP_ENCRYPTION_KEY: ${APP_ENCRYPTION_KEY:?}
   SESSION_SECRET: ${SESSION_SECRET:?}
   PUBLIC_BASE_URL: ${PUBLIC_BASE_URL:-http://localhost:8080}
+  # A API aceita o hostname da central na protecao CSRF, sem liberar outras origens.
+  OWNER_CONSOLE_HOST: ${OWNER_CONSOLE_HOST:-}
   BASE_CURRENCY: ${BASE_CURRENCY:-USD}
   WHALES_CACHE_MS: ${WHALES_CACHE_MS:-600000}
   SUPPORT_WHATSAPP: ${SUPPORT_WHATSAPP:-}
@@ -48,24 +49,19 @@ x-api-env: &api-env
   # Relogio acelerado SO para demonstracao (install.sh --demo liga). Nunca use em producao.
   DEMO_MODE: ${DEMO_MODE:-0}
   DEMO_CLOCK_SPEED: ${DEMO_CLOCK_SPEED:-1}
-  # self_hosted (cliente) | hosted_trial (instancia de TESTE GRATIS do vendedor). install.sh --trial grava
+  # self_hosted (instalacao do cliente) | hosted_trial (infra de avaliações hospedadas). install.sh --trial grava
   # DEPLOYMENT_MODE=hosted_trial junto com TRIAL_MODE=1 (o gateway e o meta-capi leem TRIAL_MODE).
   DEPLOYMENT_MODE: ${DEPLOYMENT_MODE:-self_hosted}
-  # Unico tenant que ve o painel "Testes gratis" (install.sh --trial cria e grava). Ver docs/OPERACAO-TRIAL.md
+  # Tenant de suporte legado do modo hosted_trial; a criação de avaliações ocorre na Central do Proprietario.
   TRIAL_VENDOR_TENANT_ID: ${TRIAL_VENDOR_TENANT_ID:-}
+  PRODUCT_OWNER_ADMIN_EMAIL: ${PRODUCT_OWNER_ADMIN_EMAIL:-}
   WALLET_VENDOR_TENANT_ID: ${WALLET_VENDOR_TENANT_ID:-}
-  TRIAL_DAYS: ${TRIAL_DAYS:-2}
   TRIAL_RETENTION_DAYS: ${TRIAL_RETENTION_DAYS:-7}
-  TRIAL_MAX_SIGNUPS_PER_DAY: ${TRIAL_MAX_SIGNUPS_PER_DAY:-50}
   TRIAL_MAX_USERS: ${TRIAL_MAX_USERS:-5}
   TRIAL_MAX_PLAYERS: ${TRIAL_MAX_PLAYERS:-20000}
   TRIAL_MAX_EVENTS_PER_DAY: ${TRIAL_MAX_EVENTS_PER_DAY:-200000}
-  SIGNUP_PER_IP_PER_DAY: ${SIGNUP_PER_IP_PER_DAY:-3}
-  SIGNUP_PER_DOMAIN_PER_DAY: ${SIGNUP_PER_DOMAIN_PER_DAY:-3}
   TRIAL_FEEDER_TOKEN: ${TRIAL_FEEDER_TOKEN:-}
-  # Link "fale conosco" dos e-mails do teste (padrao: o proprio painel)
-  TRIAL_CONTACT: ${TRIAL_CONTACT:-${PUBLIC_BASE_URL:-http://localhost:8080}}
-  # E-mail (codigo de verificacao do teste gratis e lembretes). A API le SMTP_URL e MAIL_FROM.
+  # E-mail de convite e lembretes das avaliações. A API le SMTP_URL e MAIL_FROM.
   # SMTP_URL: smtp://usuario:senha@host:587?requireTLS=true  ou  smtps://usuario:senha@host:465 (vazio = sem e-mail)
   SMTP_URL: ${SMTP_URL:-}
   MAIL_FROM: ${MAIL_FROM:-CRM <no-reply@localhost>}
@@ -143,6 +139,24 @@ services:
         condition: service_completed_successfully
       redis:
         condition: service_healthy
+    networks: [data, app]
+
+  # Expira e elimina somente avaliacao criada pela Central do Proprietario.
+  owner-trial-janitor:
+    <<: *hardening
+    image: crm-api:${CRM_VERSION:-latest}
+    build:
+      context: ..
+      dockerfile: infra/docker/api.Dockerfile
+    restart: unless-stopped
+    command: ["node", "dist/src/scripts/trial-janitor.js", "--daemon"]
+    healthcheck:
+      disable: true
+    environment:
+      <<: *api-env
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
     networks: [data, app]
 
   # Opcional (--profile scale): processador de filas separado (eventos, temperatura, agendador).
@@ -268,6 +282,7 @@ services:
     restart: unless-stopped
     environment:
       API_INTERNAL_URL: http://api:4000
+      OWNER_CONSOLE_HOST: ${OWNER_CONSOLE_HOST:-}
     depends_on:
       api:
         condition: service_healthy
@@ -284,6 +299,7 @@ services:
     environment:
       CRM_PROXY_MODE: ${CRM_PROXY_MODE:-local}
       CRM_DOMAIN: ${CRM_DOMAIN:-}
+      OWNER_CONSOLE_HOST: ${OWNER_CONSOLE_HOST:-}
       ACME_EMAIL: ${ACME_EMAIL:-}
       LINK_ALLOWED_DOMAINS: ${LINK_ALLOWED_DOMAINS:-}
       DEPLOYMENT_MODE: ${DEPLOYMENT_MODE:-self_hosted}
@@ -368,26 +384,7 @@ services:
         condition: service_healthy
     networks: [app]
 
-  # ---------------------------------------------------------------- TESTE GRATIS (--profile saas-trial)
-  # Tarefa de hora em hora: avisa quem esta perto de expirar, bloqueia quem passou de TRIAL_DAYS e APAGA os dados
-  # TRIAL_RETENTION_DAYS depois. Roda uma vez ao subir e a cada virada de hora UTC.
-  trial-janitor:
-    <<: *hardening
-    image: crm-api:${CRM_VERSION:-latest}
-    build:
-      context: ..
-      dockerfile: infra/docker/api.Dockerfile
-    profiles: [saas-trial]
-    restart: unless-stopped
-    command: ["node", "dist/src/scripts/trial-janitor.js", "--daemon"]
-    environment:
-      <<: *api-env
-    depends_on:
-      migrate:
-        condition: service_completed_successfully
-    networks: [data, app]
-
-  # Alimentador: cada casa de teste criada com "dados de exemplo" recebe ~30 dias de historico e um fluxo ao vivo.
+  # Simulador: injeta histórico e fluxo ao vivo em avaliações convidadas que escolheram dados de exemplo.
   # Fala com a API so pela rede interna (/api/v1/internal/*, bloqueado no proxy).
   trial-feeder:
     <<: *hardening

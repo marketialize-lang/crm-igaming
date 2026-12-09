@@ -1,32 +1,17 @@
 "use client";
 import { io, type Socket } from "socket.io-client";
-import type { PlayerFilters, SessionUser, Temperature, WsServerMessage } from "@crm/shared/browser";
-import { PREMIUM_MODULES, type DataSource, type LicenseStatus, type SignupInput } from "./types";
+import type { PlayerFilters, Temperature, WsServerMessage } from "@crm/shared/browser";
+import { PREMIUM_MODULES, type DataSource, type LicenseStatus } from "./types";
 
-import { BASE, qs, req, reqAlt } from "./http";
+import { BASE, qs, req } from "./http";
 import { fase2Api } from "./api-fase2";
 
-/** Contato de vendas exibido no teste (configurado no build do painel). */
+/** Contato de vendas exibido na avaliação e na tela de licença (configurado no build do painel). */
 const SALES = {
   whatsapp: process.env.NEXT_PUBLIC_SALES_WHATSAPP || undefined,
   email: process.env.NEXT_PUBLIC_SALES_EMAIL || undefined,
   url: process.env.NEXT_PUBLIC_SALES_URL || undefined,
 };
-
-const signupBody = (i: SignupInput) => ({
-  company: i.company,
-  companyName: i.company,
-  name: i.name,
-  email: i.email,
-  password: i.password,
-  country: i.country === "OTHER" ? "US" : i.country,
-  currency: i.currency,
-  timezone: i.timezone,
-  locale: i.locale,
-  starter: i.dataMode,
-  acceptTerms: i.acceptTerms,
-  acknowledgeHostedData: i.acknowledgeHostedData,
-});
 
 /** Formato devolvido por GET /plan/status (Entitlement do B1). */
 interface Entitlement {
@@ -154,19 +139,7 @@ export const apiSource: DataSource = {
 
   changePassword: (currentPassword, newPassword) => req("POST", "/auth/password", { currentPassword, newPassword }),
 
-  // teste gratis e licenca
-  async signup(input) {
-    const r = await reqAlt<{ expiresInMinutes?: number }>("POST", ["/trial/signup", "/signup"], signupBody(input));
-    return { email: input.email, resendInSec: 60, expiresInMinutes: r?.expiresInMinutes };
-  },
-  async verifySignup(input, code) {
-    const r = await reqAlt<{ apiKey?: { publicKey: string; secret: string; webhookUrl: string }; sampleEvents?: number }>("POST", ["/trial/verify", "/signup/verify"], { email: input.email, code });
-    // /trial/verify ja devolve o cookie de sessao; a rota antiga (/signup/verify) nao, entao cai no login normal.
-    const user = await req<SessionUser>("GET", "/auth/me").catch(() => req<SessionUser>("POST", "/auth/login", { email: input.email, password: input.password }));
-    return { user, apiKey: r?.apiKey, sampleEvents: r?.sampleEvents };
-  },
-  // Reenviar = pedir o cadastro de novo (a API gera outro codigo e limita a 3 por e-mail/dia).
-  resendSignupCode: (input) => apiSource.signup(input),
+  // licenca
   license: async () => toLicense(await req<Entitlement>("GET", "/plan/status")),
   async uploadLicense(content) {
     await req("POST", "/license", { key: content.trim() });

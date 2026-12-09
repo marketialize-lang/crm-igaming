@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
 
 export type PeriodPreset = "today" | "yesterday" | "last7" | "thisWeek" | "thisMonth" | "lastMonth" | "custom";
@@ -63,15 +63,19 @@ export function zonedEnd(day: string, timezone: string): string {
 }
 
 export function usePeriodSelection(defaultTimezone?: string) {
-  const [timezone, setTimezone] = useState(defaultTimezone || (typeof Intl !== "undefined" ? Intl.DateTimeFormat().resolvedOptions().timeZone : "UTC") || "UTC");
+  const [timezone, setTimezone] = useState(() => safeTimezone(defaultTimezone));
   const [preset, setPreset] = useState<PeriodPreset>("today");
   const range = useMemo(() => periodFor(preset, timezone), [preset, timezone]);
   const [customRange, setCustomRange] = useState(range);
   const [grain, setGrain] = useState<PeriodGrain>("day");
+  const appliedDefaultTimezone = useRef(defaultTimezone);
   useEffect(() => {
-    if (defaultTimezone && defaultTimezone !== timezone) {
-      setTimezone(defaultTimezone);
-      if (preset !== "custom") setCustomRange(periodFor(preset, defaultTimezone));
+    if (appliedDefaultTimezone.current === defaultTimezone) return;
+    appliedDefaultTimezone.current = defaultTimezone;
+    const normalized = safeTimezone(defaultTimezone);
+    if (normalized !== timezone) {
+      setTimezone(normalized);
+      if (preset !== "custom") setCustomRange(periodFor(preset, normalized));
     }
   }, [defaultTimezone, preset, timezone]);
   const current = preset === "custom" ? customRange : range;
@@ -93,6 +97,19 @@ export function usePeriodSelection(defaultTimezone?: string) {
     },
     setGrain,
   };
+}
+
+function safeTimezone(candidate?: string): string {
+  const isValid = (value?: string): value is string => {
+    if (!value) return false;
+    try { new Intl.DateTimeFormat("en", { timeZone: value }); return true; } catch { return false; }
+  };
+  if (isValid(candidate)) return candidate;
+  try {
+    const local = Intl.DateTimeFormat().resolvedOptions().timeZone;
+    if (isValid(local)) return local;
+  } catch { /* fallback abaixo */ }
+  return "UTC";
 }
 
 export function PeriodFilter({ value, onPreset, onFrom, onTo, onTimezone, onGrain, showGrain = true, compact = false }: {

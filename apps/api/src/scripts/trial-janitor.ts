@@ -1,7 +1,7 @@
 /**
- * Tarefa de hora em hora do teste gratis (servico `trial-janitor`, docs/OPERACAO-TRIAL.md §8). Idempotente:
- *  - lembretes a 24 h e 3 h do fim (uma vez cada), expiracao no fim de TRIAL_DAYS (revoga chaves, pausa a regua, cancela a fila),
- *  - exclusao definitiva depois de TRIAL_RETENTION_DAYS (fica so o registro minimo do lead).
+ * Tarefa de hora em hora das avaliações criadas por convite (servico `owner-trial-janitor`, docs/OPERACAO-TRIAL.md). Idempotente:
+ *  - lembretes a 24 h e 3 h do prazo individual; no fim, revoga chaves, pausa automações e cancela a fila;
+ *  - exclusão dos dados operacionais após TRIAL_RETENTION_DAYS (fica o registro comercial mínimo do convite).
  * Uso: node dist/src/scripts/trial-janitor.js            (roda uma vez; codigo de saida != 0 se falhar)
  *      node dist/src/scripts/trial-janitor.js --daemon   (roda agora e a cada virada de hora UTC)
  */
@@ -14,7 +14,6 @@ import { CryptoService } from "../common/crypto.service.js";
 import { MailService } from "../common/mail.service.js";
 import { AuditService } from "../audit/audit.service.js";
 import { TrialService, type JanitorSummary } from "../license/trial.service.js";
-import { config } from "../config.js";
 
 @Module({ providers: [DbService, CryptoService, MailService, AuditService, TrialService] })
 class JanitorModule {}
@@ -34,10 +33,6 @@ function msUntilNextRun(now = Date.now()): number {
 }
 
 async function main() {
-  if (config.deploymentMode !== "hosted_trial") {
-    console.log("trial-janitor: DEPLOYMENT_MODE nao e hosted_trial; nada a fazer");
-    return;
-  }
   const once = async () => {
     const s = await runJanitorOnce();
     console.log(`trial-janitor: ${JSON.stringify(s)}`);
