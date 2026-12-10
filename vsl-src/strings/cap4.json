@@ -144,22 +144,22 @@
   "es": "soporte directo conmigo"
  },
  "SEVL": {
-  "pt": "dias de teste",
-  "en": "days of trial",
-  "zh": "天试用",
-  "es": "días de prueba"
+  "pt": "acesso por convite",
+  "en": "access by invitation",
+  "zh": "邀请试用权限",
+  "es": "acceso por invitación"
  },
  "DOCCAP": {
-  "pt": "Diagnóstico gratuito",
-  "en": "Free diagnosis",
-  "zh": "免费诊断",
-  "es": "Diagnóstico gratuito"
+  "pt": "Diagnóstico no CAIYUAN",
+  "en": "Diagnosis in CAIYUAN",
+  "zh": "在财源中生成诊断",
+  "es": "Diagnóstico en CAIYUAN"
  },
  "DOCT": {
-  "pt": "30 dias de dados da sua casa",
-  "en": "30 days of your house's data",
-  "zh": "你平台 30 天的数据",
-  "es": "30 días de datos de tu casa"
+  "pt": "Dia · semana · mês · período personalizado",
+  "en": "Day · week · month · custom period",
+  "zh": "按天 · 周 · 月 · 自定义周期",
+  "es": "Día · semana · mes · período personalizado"
  },
  "DR1": {
   "pt": "Bônus que não mudam nada",

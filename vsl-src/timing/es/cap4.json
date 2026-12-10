@@ -1,5 +1,5 @@
 {
- "duration": 88.162,
+ "duration": 93.609,
  "paragraphs": [
   {
    "start": 0.3,
@@ -65,19 +65,19 @@
    "start": 55.649,
    "sentences": [
     {
-     "text": "Para empezar, pruebas dos días, y después de la compra tienes soporte de por vida y actualizaciones gratis.",
+     "text": "Escríbeme para recibir tu acceso de evaluación personalizado. La licencia incluye soporte de por vida y actualizaciones gratis.",
      "start": 55.649,
-     "end": 62.543
+     "end": 64.769
     },
     {
-     "text": "Con treinta días de datos de tu casa, te entrego un diagnóstico de dónde se está escapando el dinero.",
-     "start": 62.923,
-     "end": 69.146
+     "text": "Genera el diagnóstico en CAIYUAN con tus datos, por día, semana, mes o período personalizado.",
+     "start": 65.149,
+     "end": 72.061
     },
     {
      "text": "Y con la compra recibes cien millones de tokens de bono, para que los agentes trabajen desde el primer día.",
-     "start": 69.526,
-     "end": 76.515
+     "start": 74.972,
+     "end": 81.961
     }
    ]
   },
@@ -86,13 +86,13 @@
    "sentences": [
     {
      "text": "Cada mes sin ver esto es dinero que no vuelve.",
-     "start": 77.175,
-     "end": 79.779
+     "start": 82.621,
+     "end": 85.225
     },
     {
      "text": "Haz clic en el botón debajo del video, habla conmigo, y vamos a descubrir cuánto deja tu casa sobre la mesa.",
-     "start": 80.159,
-     "end": 87.502
+     "start": 85.605,
+     "end": 92.948
     }
    ]
   }

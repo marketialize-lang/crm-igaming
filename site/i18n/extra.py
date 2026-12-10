@@ -40,6 +40,13 @@ EXTRA.update({
  'lucro real': ('real profit', '真实利润', 'ganancia real'), 'Dia ': ('Day ', '第 ', 'Día '), ' de ': (' of ', ' 天 / 共 ', ' de '), 'agora': ('now', '刚刚', 'ahora'),
 })
 
+EXTRA.update({
+    'Acesso de avaliação por convite · diagnóstico no seu CAIYUAN': (
+        'Evaluation access by invitation · diagnosis in your CAIYUAN',
+        '通过邀请获得评估权限 · 在您的财源中生成诊断',
+        'Acceso de evaluación por invitación · diagnóstico en tu CAIYUAN'),
+})
+
 # Convite para testar sem pedir que o interessado envie uma exportação ao vendedor.
 EXTRA.update({
     'Me chama para solicitar um convite de avaliação e testar o CAIYUAN com dados de exemplo ou conectar sua operação, pelo prazo definido para sua necessidade. Sem compromisso.': (
