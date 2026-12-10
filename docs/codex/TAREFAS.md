@@ -504,7 +504,7 @@ Incorporar as orientações do pacote `caiyuan-codex-pack.zip` sem alterar códi
 
 | Tarefa | Branch | PR | Resumo |
 |---|---|---|---|
-| T75 | codex/t75-caiyuan-workflow-pack | [#75](https://github.com/marketialize-lang/crm-igaming/pull/75) | Regras do pacote reconciliadas com o repositório; guia real de vídeos/VSL e pendências comerciais/jurídicas registrados; CI pendente |
+| T75 | codex/t75-caiyuan-workflow-pack | [#75](https://github.com/marketialize-lang/crm-igaming/pull/75) | Regras reconciliadas; guia real de vídeos/VSL; divergências e pendências registradas; CI #434 verde no commit b352069a |
 | T70 | codex/t70-remover-comprar-licenca | [#70](https://github.com/marketialize-lang/crm-igaming/pull/70) | Botão de compra removido da faixa superior; contato com vendas preservado |
 | T71 | codex/t71-editar-videos-tutoriais | [#71](https://github.com/marketialize-lang/crm-igaming/pull/71) | Vídeos existentes de instalação e Chefe no bolso atualizados em quatro idiomas; tutorial de licença conferido e mantido |
 | T72 | codex/t72-vsl-trial-diagnosis | [#72](https://github.com/marketialize-lang/crm-igaming/pull/72) | VSL editada em quatro idiomas: convite individual, diagnóstico próprio por período, WhatsApp oficial e áudio/legendas sincronizados |
