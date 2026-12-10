@@ -1,16 +1,12 @@
-# Ordens de serviço para o Codex — CAIYUAN 财源
+# Tarefas — CAIYUAN 财源
 
-> Emitidas por Claude (coordenação do projeto) em 30/11/2026.
-> Repositório: `marketialize-lang/crm-igaming` (privado). Branch base: `main`.
-> **Atualização 30/11 10:55:** T1, T2, T4 e T5 foram feitas por Claude. Resta para o Codex a **T3** (revisão independente).
+Registro versionado das tarefas do repositório `marketialize-lang/crm-igaming`. A lista começou como ordens de serviço coordenadas pelo Claude em 30/11/2026; a atribuição histórica e os estados antigos não indicam quem está trabalhando atualmente. Rafael pode encaminhar tarefas diretamente. Consulte `AGENTS.md`, `BACKLOG.md` e `REGRAS-DE-OURO.md` para o fluxo vigente.
 
-> Como pedir ao Codex: "Leia `TAREFAS-CODEX.md` e execute a tarefa T1" (uma tarefa por vez, ou T1, T2 e T3 em paralelo).
-
-## Regras para todas as tarefas
+## Regras gerais
 
 1. Trabalhe sempre num branch novo saído do `main` mais recente: `codex/t<N>-<assunto>`. Abra um Pull Request para `main`. **Nunca** faça push direto no `main`.
-2. **Não mexa** nestas pastas, que estão em uso por Claude agora: `apps/web/public/tutorials/**`, `scripts/tutorials/**`, `vsl-src/**`, `site/vsl/**`. Só leitura, quando a tarefa pedir.
-3. Antes de abrir o PR, rode o que a tarefa pede e cole o resultado (resumo) na descrição do PR. Descrição do PR em português do Brasil.
+2. Preserve as pastas reservadas descritas em `AGENTS.md`. Leia materiais reservados quando necessário; altere-os somente se a tarefa atual autorizar expressamente.
+3. Antes de abrir o PR, rode as verificações aplicáveis e resuma seus resultados na descrição do PR. Descrição do PR em português do Brasil.
 4. Não invente número, preço, cliente nem resultado em texto de produto. Na dúvida sobre tradução ou regra de negócio, **marque a dúvida no relatório** em vez de adivinhar.
 5. Sem segredos no código ou nos logs. Sem contratar serviço pago.
 6. Idiomas do produto: `pt-BR`, `en`, `zh-CN`, `es`. Glossário de termos: `docs/GLOSSARIO.md`.
@@ -486,11 +482,13 @@ Editar somente os vídeos afetados pelas mudanças já publicadas, sem criar ví
 
 ## Depois das tarefas
 
-Ao terminar cada uma, atualize a seção "Estado" no fim deste arquivo com: tarefa · branch · link do PR · resumo de uma linha. Claude revisa e faz o merge.
+Ao terminar cada uma, atualize a seção "Estado" no fim deste arquivo com: tarefa · branch · link do PR · resumo de uma linha. O PR fica aberto para revisão e não deve ser mesclado automaticamente.
 
 ## T72 — Atualizar VSL após avaliação personalizada e diagnóstico por período
 
-Editar somente trechos existentes da VSL nos quatro idiomas. Remover a promessa de teste fixo de dois dias; explicar que o acesso de avaliação é individual e liberado por convite. Mostrar que o cliente gera no CAIYUAN o diagnóstico da própria operação por dia, semana, mês ou período personalizado, sem enviar seus dados ao vendedor. Atualizar a cena visual do diagnóstico e usar o símbolo oficial do WhatsApp nos pontos visuais correspondentes. Preservar capítulos, preço, licença, nove agentes e restante da narração se não houver divergência comprovada; sincronizar áudio, legendas, animações e durações do player.
+Editar somente trechos existentes da VSL nos quatro idiomas. Remover a promessa de teste fixo de dois dias; explicar que o acesso de avaliação é individual e liberado por convite. Mostrar que o cliente gera no CAIYUAN o diagnóstico da própria operação por dia, semana, mês ou período personalizado, sem enviar seus dados ao vendedor. Atualizar a cena visual do diagnóstico e usar o símbolo oficial do WhatsApp nos pontos visuais correspondentes. Preservar capítulos, preço, licença e restante da narração se não houver divergência comprovada; sincronizar áudio, legendas, animações e durações do player.
+
+**Nota T75:** a divergência sobre a alegação de nove agentes foi comprovada depois desta tarefa; não reutilizar essa afirmação da VSL como entrega validada até resolver o item de oferta em `BACKLOG.md`.
 
 ## T61 — Conexão guiada por API de leitura
 
@@ -498,16 +496,21 @@ Dar ao dono uma forma de consultar dados reais da API da própria casa na instal
 
 Atualizar somente os roteiros/guias de conexão afetados nos quatro idiomas após validar o fluxo. Testar segurança SSRF, isolamento por tenant, contrato de eventos, licença e deduplicação; não usar banco de produção nem dados de cliente. PR próprio para `main`, CI verde e estado registrado abaixo.
 
+## T75 — Integrar e validar o pacote de trabalho CAIYUAN
+
+Incorporar as orientações do pacote `caiyuan-codex-pack.zip` sem alterar código, site publicado, vídeos ou serviços da VPS. Conferir cada regra contra o repositório, remover afirmações não comprovadas, documentar o fluxo real de tutorial/VSL, corrigir divergências internas comerciais evidentes, registrar pendências que exigem decisão do dono ou revisão jurídica, e submeter o diff a QA. Abrir PR próprio para `main`; não fazer merge nesta tarefa.
+
 ## Estado
 
 | Tarefa | Branch | PR | Resumo |
+|---|---|---|---|
+| T75 | codex/t75-caiyuan-workflow-pack | [#75](https://github.com/marketialize-lang/crm-igaming/pull/75) | Regras reconciliadas; guia real de vídeos/VSL; divergências e pendências registradas; CI #434 verde no commit b352069a |
 | T70 | codex/t70-remover-comprar-licenca | [#70](https://github.com/marketialize-lang/crm-igaming/pull/70) | Botão de compra removido da faixa superior; contato com vendas preservado |
 | T71 | codex/t71-editar-videos-tutoriais | [#71](https://github.com/marketialize-lang/crm-igaming/pull/71) | Vídeos existentes de instalação e Chefe no bolso atualizados em quatro idiomas; tutorial de licença conferido e mantido |
 | T72 | codex/t72-vsl-trial-diagnosis | [#72](https://github.com/marketialize-lang/crm-igaming/pull/72) | VSL editada em quatro idiomas: convite individual, diagnóstico próprio por período, WhatsApp oficial e áudio/legendas sincronizados |
-| T73 | codex/t73-convite-manual-sem-smtp | [#73](https://github.com/marketialize-lang/crm-igaming/pull/73) | Link de ativação copiável como fallback ao SMTP; typecheck da API/web e i18n aprovados; CI bloqueado por falha alheia em `fase2.test.ts` |
+| T73 | codex/t73-convite-manual-sem-smtp | [#73](https://github.com/marketialize-lang/crm-igaming/pull/73) | Link de ativação copiável como fallback ao SMTP; typecheck/API/web e i18n aprovados; CI #427 falhou em `fase2.test.ts`, mas o #428 do PR e o #429 de `main` passaram sem reproduzir a falha |
 | T69 | codex/t69-logo-whatsapp | [#69](https://github.com/marketialize-lang/crm-igaming/pull/69) | Ícone de marca do WhatsApp nos contatos de vendas e identificadores do canal |
 | T68 | codex/t68-painel-proprietario | [#68](https://github.com/marketialize-lang/crm-igaming/pull/68) | Central privada com globo e métricas; gestão de avaliação por convite, ativação segura, sem cadastro público nem exportação de leads |
-|---|---|---|---|
 | T61 | codex/t61-conexao-api-guiada | [#62](https://github.com/marketialize-lang/crm-igaming/pull/62) | API de leitura guiada, amostras e monitoramento; tutoriais atualizados em quatro idiomas |
 | T1 | wip/fase-1 → main | b96de4a (feito por Claude) | CI verde: typecheck, testes com Postgres, i18n e build |
 | T2 | wip/fase-1 → main | b96de4a (feito por Claude) | Contrato em espanhol + sync-docs com es |

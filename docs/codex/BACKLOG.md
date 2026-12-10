@@ -1,16 +1,20 @@
 # Backlog — coisas a implementar
 
-Registro do que foi identificado e ainda não foi feito. Claude e Codex escrevem aqui; Claude prioriza e transforma em tarefa em `TAREFAS.md`.
+Registro de achados ainda não concluídos. Rafael define prioridades; Codex e Claude podem registrar itens e detalhar tarefas em `TAREFAS.md`, conforme o trabalho autorizado no momento.
 
 Formato: `- [ ] (gravidade) o que é · onde · por que importa · origem`
 
 ## Aberto
 
-- [ ] (média) Investigar falha da suíte em `fase2.test.ts`: o cenário de segundo depósito espera `rep.offered >= 1`, mas a execução de CI #427 retornou zero; falha fora do fluxo de convites T73 · `apps/api/test/fase2.test.ts` · CI do PR #73 ficou vermelho e a causa precisa ser triada separadamente · descoberta durante T73
+- [ ] (alta) Resolver a divergência de oferta dos agentes de IA: a página atual anuncia 9 agentes e supervisor, `docs/venda/precos-e-pacotes.md` era 8 agentes, e a integração do agente de Gamificação continua pendente; inventariar cada agente entregue e alinhar página, VSL, contrato e materiais antes de novas vendas · `site/index.html`, `docs/venda/`, `apps/api/src/ai/ai-workflows.ts` · evitar alegar como entregue uma função ainda não integrada · auditoria do pacote de workflow CAIYUAN, 10/12/2026
+
+- [ ] (decisão jurídica) Revisar com advogado a política de publicidade da licença de CRM em mercados de apostas, inclusive Brasil; não tratar a MP 1.394/2026 como parecer sobre a venda do CRM nem afirmar que o site tem bloqueio geográfico · `site/`, `docs/venda/CONTRATO-LICENCA.md` · alcance jurídico da promoção do software e implementação de restrição por país não foram confirmados · auditoria do pacote de workflow CAIYUAN, 10/12/2026
+
+- [ ] (média) Acompanhar falha intermitente da suíte em `fase2.test.ts`: cenário de segundo depósito esperava `rep.offered >= 1`, mas CI #427 retornou zero; os runs seguintes do PR #73 (#428) e de `main` (#429) passaram sem reproduzir · `apps/api/test/fase2.test.ts` · só investigar se voltar a ocorrer · ocorrência histórica de T73, atualizada em 10/12/2026
 
 - [ ] (alta) Backup opcional para R2 ainda usa `crm_owner` no `pg_dump` e falha em tabelas com `FORCE ROW LEVEL SECURITY`; definir credencial de backup com acesso completo e escopo controlado, sem expor a senha do superusuário ao contêiner de backup · `infra/backup/backup.sh`, `infra/docker-compose.yml` · backups agendados podem não conter cópia válida · diagnóstico do atualizador T56
 
-- [ ] (média) Conectar o agente de Gamificação aos endpoints públicos de leitura de torneios, níveis e catálogo quando a API da T35 estiver no `main`; hoje o rascunho só consulta missões pela API existente e não publica nem altera mecânicas · `apps/api/src/ai/ai-workflows.ts` · completar o contexto de sugestões sem acesso direto às tabelas de gamificação · T36/T35
+- [ ] (média) Conectar o agente de Gamificação aos endpoints públicos de leitura de torneios, níveis e catálogo quando a API da T35 estiver no `main`; hoje o rascunho só consulta missões pela API existente e não publica nem altera mecânicas · `apps/api/src/ai/ai-workflows.ts` · completar o contexto de sugestões sem acesso direto às tabelas de gamificação · T36/T35; também afeta a alegação de 9 agentes da página, ver pendência alta acima
 
 - [ ] (média) Automatizar a ingestão de conciliações por API/webhook dos provedores de pagamento · `apps/api/src/finance/finance-recon.service.ts` · a T33 processa arquivos CSV enviados pelo usuário e não conecta contas externas nem agenda sincronizações · T33
 
