@@ -504,7 +504,7 @@ Atualizar somente os roteiros/guias de conexão afetados nos quatro idiomas apó
 | T70 | codex/t70-remover-comprar-licenca | [#70](https://github.com/marketialize-lang/crm-igaming/pull/70) | Botão de compra removido da faixa superior; contato com vendas preservado |
 | T71 | codex/t71-editar-videos-tutoriais | [#71](https://github.com/marketialize-lang/crm-igaming/pull/71) | Vídeos existentes de instalação e Chefe no bolso atualizados em quatro idiomas; tutorial de licença conferido e mantido |
 | T72 | codex/t72-vsl-trial-diagnosis | [#72](https://github.com/marketialize-lang/crm-igaming/pull/72) | VSL editada em quatro idiomas: convite individual, diagnóstico próprio por período, WhatsApp oficial e áudio/legendas sincronizados |
-| T73 | codex/t73-convite-manual-sem-smtp | [#73](https://github.com/marketialize-lang/crm-igaming/pull/73) | Link de ativação copiável como fallback ao SMTP; typecheck da API/web e i18n aprovados; CI em andamento |
+| T73 | codex/t73-convite-manual-sem-smtp | [#73](https://github.com/marketialize-lang/crm-igaming/pull/73) | Link de ativação copiável como fallback ao SMTP; typecheck da API/web e i18n aprovados; CI bloqueado por falha alheia em `fase2.test.ts` |
 | T69 | codex/t69-logo-whatsapp | [#69](https://github.com/marketialize-lang/crm-igaming/pull/69) | Ícone de marca do WhatsApp nos contatos de vendas e identificadores do canal |
 | T68 | codex/t68-painel-proprietario | [#68](https://github.com/marketialize-lang/crm-igaming/pull/68) | Central privada com globo e métricas; gestão de avaliação por convite, ativação segura, sem cadastro público nem exportação de leads |
 |---|---|---|---|
