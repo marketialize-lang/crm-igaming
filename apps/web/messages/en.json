@@ -1592,14 +1592,15 @@
     "empty": "No invites created yet.",
     "privacy": "The console shows access email and aggregated evaluation metrics. Player data is not shown here.",
     "messages": {
-      "created": "Invite sent with a link to set a password.",
-      "resent": "A new link was sent to {email}.",
-      "sendError": "The invite could not be sent. Check the configured email service."
+      "created": "Invite emailed with a link to set a password.",
+      "resent": "A new link was emailed to {email}.",
+      "sendError": "Could not generate the activation link. Try again.",
+      "manualReady": "Invite created for {email}. Copy the link and send it directly to the recipient."
     },
     "modal": {
       "title": "Create trial",
       "subtitle": "Access is tied to the customer's email address.",
-      "security": "The customer receives an activation link to set their own password. The password is never shown or sent by you. The personal link expires in 7 days and can only be used once."
+      "security": "If automatic email delivery is available, CAIYUAN sends the link by email. Otherwise, you can copy it and forward it directly. The customer sets their own password. The personal link expires in 7 days and can only be used once."
     },
     "form": {
       "email": "Administrator email",
@@ -1623,16 +1624,23 @@
       "OTHER": "Other"
     },
     "cancel": "Cancel",
-    "submit": "Create and send invite",
+    "submit": "Create invite",
     "extendTitle": "Adjust period — {company}",
     "extendText": "The new period starts at the current expiry ({date}) or today if it has ended.",
     "errors": {
       "days": "Choose a period from 1 to 60 days.",
-      "mailConfig": "Configure SMTP for this installation before creating invites.",
-      "sendFailed": "The email was not sent. Check SMTP and try again.",
       "emailInUse": "This email already has CAIYUAN access.",
       "pending": "A valid invite already exists for this email.",
-      "generic": "Could not complete this action. Try again."
+      "generic": "Could not complete this action. Try again.",
+      "mailConfig": "This server does not have the updated manual-link flow yet. Update the system before creating invites.",
+      "sendFailed": "The email was not sent. Update the system to use a manual link or check SMTP."
+    },
+    "manual": {
+      "title": "Invite ready to share",
+      "description": "Automatic email delivery is not configured. The invite for {email} has been created. Copy the link below and send it directly to the recipient.",
+      "linkLabel": "Personal activation link",
+      "security": "This link lets the recipient create a password and activate access. Send it only to the intended recipient. Do not post it publicly or forward it to anyone else. It expires in 7 days and can only be used once.",
+      "copy": "Copy activation link"
     }
   },
   "trialInvite": {

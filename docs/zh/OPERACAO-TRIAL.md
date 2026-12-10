@@ -5,7 +5,7 @@
 已移除公开注册和固定期限的公开试用。只有通过身份验证的产品所有者可以在所有者中心创建和管理评估。
 
 1. 在**评估与邀请**中填写电子邮件、公司、国家/地区、语言、1–60 天期限和初始数据模式。
-2. CAIYUAN 发送专属邮件链接。链接 7 天后过期，且只能使用一次。
+2. 如果 SMTP 可用，CAIYUAN 会通过邮件发送专属链接；否则，所有者中心会显示可复制的链接，供你直接发送给指定受邀人。链接 7 天后过期，且只能使用一次。
 3. 受邀者打开链接、填写姓名并自行创建密码。密码不会发送给所有者。
 4. **示例数据**会创建合成事件以供体验面板。**连接实际业务**会创建一把仅显示一次的集成密钥，由受邀者连接自己的平台。
 
@@ -15,7 +15,7 @@
 
 ## 配置
 
-在 `.env` 中设置 `PRODUCT_OWNER_ADMIN_EMAIL`、`OWNER_CONSOLE_HOST`、`PUBLIC_BASE_URL`、`MAIL_TRANSPORT=smtp`、`SMTP_URL` 和 `MAIL_FROM`。`PUBLIC_BASE_URL` 必须是受邀者激活账户的 HTTPS 地址。发送首份邀请前必须先确认 SMTP 可用；邀请链接不会写入日志。
+在 `.env` 中设置 `PRODUCT_OWNER_ADMIN_EMAIL`、`OWNER_CONSOLE_HOST` 和 `PUBLIC_BASE_URL`。`PUBLIC_BASE_URL` 必须是受邀者激活账户的 HTTPS 地址。若要自动发送邮件，还需配置 `MAIL_TRANSPORT=smtp`、`SMTP_URL` 和 `MAIL_FROM`。未配置 SMTP 时，可在所有者中心复制链接并通过私密渠道发送。Token 不会写入日志、数据库或邀请列表。
 
 `owner-trial-janitor` 会随 Compose 启动。它发送提醒、在期限结束时限制租户访问，并在保留期结束后删除租户（`TRIAL_GRACE_DAYS`，默认七天）。该服务只处理邀请创建的租户，不会删除客户安装中的评估数据。
 
@@ -32,4 +32,4 @@ docker compose -f infra/docker-compose.yml --env-file .env ps owner-trial-janito
 docker compose -f infra/docker-compose.yml --env-file .env logs --since 1h owner-trial-janitor
 ```
 
-服务应处于运行状态且没有迁移错误。不要将密码、邀请链接或集成密钥复制到所有者中心。
+服务应处于运行状态且没有迁移错误。创建或重新发送邀请后，所有者只能看到一次激活链接。请只发送给指定邮箱，不要保存到 CRM 备注或公开发布。密码和集成密钥也不得记录在所有者中心。

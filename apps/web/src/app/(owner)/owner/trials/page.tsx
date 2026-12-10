@@ -5,7 +5,7 @@ import type { Locale } from "@crm/shared/browser";
 import { useState } from "react";
 import { CalendarPlus, Database, Mail, Plug, UserPlus } from "lucide-react";
 import { ApiRequestError, ds, type ProductOwnerTrial } from "@/lib/data";
-import { Modal, PageTitle, Skeleton } from "@/components/ui";
+import { CopyButton, Modal, PageTitle, Skeleton } from "@/components/ui";
 import { Pill, QueryError, Stat } from "@/components/p2";
 import { dateTime, num } from "@/lib/format";
 import { cn } from "@/lib/cn";
@@ -19,6 +19,7 @@ export default function TrialsPage() {
   const q = useQuery({ queryKey: ["product-owner-trials"], queryFn: () => ds.productOwnerTrials(), retry: false });
   const [filter, setFilter] = useState<Filter>("all");
   const [creating, setCreating] = useState(false);
+  const [manualInvite, setManualInvite] = useState<{ email: string; activationUrl: string } | null>(null);
   const [extend, setExtend] = useState<ProductOwnerTrial | null>(null);
   const [busyId, setBusyId] = useState("");
   const [notice, setNotice] = useState("");
@@ -33,8 +34,9 @@ export default function TrialsPage() {
   async function resend(item: ProductOwnerTrial) {
     setBusyId(item.id); setNotice("");
     try {
-      await ds.productOwnerResendTrial(item.id);
-      setNotice(t("messages.resent", { email: item.email }));
+      const result = await ds.productOwnerResendTrial(item.id);
+      if (result.status === "manual" && result.activationUrl) setManualInvite({ email: item.email, activationUrl: result.activationUrl });
+      setNotice(result.status === "sent" ? t("messages.resent", { email: item.email }) : t("messages.manualReady", { email: item.email }));
       await queryClient.invalidateQueries({ queryKey: ["product-owner-trials"] });
     } catch { setNotice(t("messages.sendError")); }
     finally { setBusyId(""); }
@@ -91,13 +93,16 @@ export default function TrialsPage() {
         </div>
       )}
       <p className="mt-3 text-[11px] text-muted">{t("privacy")}</p>
-      {creating && <CreateInviteModal locale={locale} onClose={() => setCreating(false)} onCreated={async () => { setCreating(false); setNotice(t("messages.created")); await queryClient.invalidateQueries({ queryKey: ["product-owner-trials"] }); }} />}
+      {creating && <CreateInviteModal locale={locale} onClose={() => setCreating(false)} onCreated={async (result) => { setCreating(false); if (result.status === "manual" && result.activationUrl) { setManualInvite({ email: result.email, activationUrl: result.activationUrl }); setNotice(t("messages.manualReady", { email: result.email })); } else setNotice(t("messages.created")); await queryClient.invalidateQueries({ queryKey: ["product-owner-trials"] }); }} />}
+      {manualInvite && <ManualInviteModal invite={manualInvite} onClose={() => setManualInvite(null)} />}
       {extend && <ExtendModal trial={extend} locale={locale} onClose={() => setExtend(null)} />}
     </div>
   );
 }
 
-function CreateInviteModal({ locale, onClose, onCreated }: { locale: Locale; onClose: () => void; onCreated: () => Promise<void> }) {
+type OwnerInviteResult = { id: string; status: "sent" | "manual"; expiresAt: string; activationUrl?: string };
+
+function CreateInviteModal({ locale, onClose, onCreated }: { locale: Locale; onClose: () => void; onCreated: (result: OwnerInviteResult & { email: string }) => Promise<void> }) {
   const t = useTranslations("ownerTrials");
   const [email, setEmail] = useState(""); const [company, setCompany] = useState("");
   const [country, setCountry] = useState("BR"); const [language, setLanguage] = useState<Locale>(locale);
@@ -108,7 +113,7 @@ function CreateInviteModal({ locale, onClose, onCreated }: { locale: Locale; onC
     event.preventDefault(); setError("");
     if (!Number.isInteger(days) || days < 1 || days > 60) return setError(t("errors.days"));
     setBusy(true);
-    try { await ds.productOwnerCreateTrial({ email, company, country, locale: language, trialDays: days, starter }); await onCreated(); }
+    try { const result = await ds.productOwnerCreateTrial({ email, company, country, locale: language, trialDays: days, starter }); await onCreated({ ...result, email }); }
     catch (e) {
       const code = e instanceof ApiRequestError ? e.code : "";
       setError(code === "invite_mail_unavailable" ? t("errors.mailConfig") : code === "invite_send_failed" ? t("errors.sendFailed") : code === "invite_email_in_use" ? t("errors.emailInUse") : code === "invite_already_pending" ? t("errors.pending") : t("errors.generic"));
@@ -130,6 +135,18 @@ function CreateInviteModal({ locale, onClose, onCreated }: { locale: Locale; onC
       {error && <p role="alert" className="rounded-lg border border-red-500/30 bg-red-500/10 px-3 py-2 text-sm text-red-300">{error}</p>}
       <div className="flex justify-end gap-2 pt-1"><button className="btn-ghost" type="button" onClick={onClose}>{t("cancel")}</button><button className="btn-primary" type="submit" disabled={busy}><Mail size={14} />{busy ? "…" : t("submit")}</button></div>
     </form>
+  </Modal>;
+}
+
+function ManualInviteModal({ invite, onClose }: { invite: { email: string; activationUrl: string }; onClose: () => void }) {
+  const t = useTranslations("ownerTrials");
+  return <Modal open onClose={onClose} title={t("manual.title")}>
+    <div className="space-y-3">
+      <p className="text-sm leading-relaxed text-muted">{t("manual.description", { email: invite.email })}</p>
+      <label className="grid gap-1.5 text-xs text-muted">{t("manual.linkLabel")}<input className="input font-mono text-xs" readOnly value={invite.activationUrl} onFocus={(event) => event.currentTarget.select()} /></label>
+      <p className="text-xs leading-relaxed text-muted">{t("manual.security")}</p>
+      <div className="flex justify-end gap-2"><CopyButton text={invite.activationUrl} label={t("manual.copy")} /><button className="btn-primary" onClick={onClose}>{t("cancel")}</button></div>
+    </div>
   </Modal>;
 }
 

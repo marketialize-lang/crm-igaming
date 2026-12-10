@@ -6,6 +6,8 @@ Formato: `- [ ] (gravidade) o que é · onde · por que importa · origem`
 
 ## Aberto
 
+- [ ] (média) Investigar falha da suíte em `fase2.test.ts`: o cenário de segundo depósito espera `rep.offered >= 1`, mas a execução de CI #427 retornou zero; falha fora do fluxo de convites T73 · `apps/api/test/fase2.test.ts` · CI do PR #73 ficou vermelho e a causa precisa ser triada separadamente · descoberta durante T73
+
 - [ ] (alta) Backup opcional para R2 ainda usa `crm_owner` no `pg_dump` e falha em tabelas com `FORCE ROW LEVEL SECURITY`; definir credencial de backup com acesso completo e escopo controlado, sem expor a senha do superusuário ao contêiner de backup · `infra/backup/backup.sh`, `infra/docker-compose.yml` · backups agendados podem não conter cópia válida · diagnóstico do atualizador T56
 
 - [ ] (média) Conectar o agente de Gamificação aos endpoints públicos de leitura de torneios, níveis e catálogo quando a API da T35 estiver no `main`; hoje o rascunho só consulta missões pela API existente e não publica nem altera mecânicas · `apps/api/src/ai/ai-workflows.ts` · completar o contexto de sugestões sem acesso direto às tabelas de gamificação · T36/T35

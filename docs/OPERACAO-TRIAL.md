@@ -5,7 +5,7 @@
 O cadastro aberto e o teste público com prazo fixo foram removidos. Só o proprietário autenticado na Central do Proprietário pode criar e acompanhar avaliações.
 
 1. Em **Testes e convites**, crie o convite com e-mail, empresa, país, idioma, prazo de 1 a 60 dias e modo inicial.
-2. O CAIYUAN envia um link individual por e-mail. Ele expira em 7 dias e só pode ser usado uma vez.
+2. Se o SMTP estiver disponível, o CAIYUAN envia o link individual por e-mail. Se não estiver, a Central mostra o link para você copiar e enviar diretamente ao destinatário. O link expira em 7 dias e só pode ser usado uma vez.
 3. A pessoa abre o link, informa o nome e cria a própria senha. A senha nunca é enviada ao proprietário.
 4. Em **Dados de exemplo**, a conta recebe eventos sintéticos para explorar o painel. Em **Conectar operação**, recebe uma chave de integração exibida uma única vez para ligar a própria plataforma.
 
@@ -15,7 +15,7 @@ Na avaliação hospedada, os dados ficam no servidor desta instalação e em um 
 
 ## Configuração
 
-Configure `PRODUCT_OWNER_ADMIN_EMAIL`, `OWNER_CONSOLE_HOST`, `PUBLIC_BASE_URL`, `MAIL_TRANSPORT=smtp`, `SMTP_URL` e `MAIL_FROM` no `.env`. `PUBLIC_BASE_URL` deve ser o endereço HTTPS do painel onde o convidado ativará a conta. O SMTP precisa funcionar antes de enviar o primeiro convite; o link não é escrito em logs.
+Configure `PRODUCT_OWNER_ADMIN_EMAIL`, `OWNER_CONSOLE_HOST` e `PUBLIC_BASE_URL` no `.env`. `PUBLIC_BASE_URL` deve ser o endereço HTTPS do painel onde o convidado ativará a conta. Para envio automático por e-mail, configure também `MAIL_TRANSPORT=smtp`, `SMTP_URL` e `MAIL_FROM`. Sem SMTP, a Central permite copiar o link e enviá-lo por um canal privado. O token não é gravado em logs, banco ou listagem de convites.
 
 O `owner-trial-janitor` inicia junto com o Compose. Ele envia lembretes, bloqueia o tenant no fim do prazo e o apaga após o período de retenção configurado (`TRIAL_RETENTION_DAYS`, padrão de sete dias). Essa rotina filtra tenants criados por convite e não apaga avaliações de instalações de clientes. A rotina legada de limpeza do worker está restrita a contas antigas criadas pelo cadastro público.
 
@@ -32,4 +32,4 @@ docker compose -f infra/docker-compose.yml --env-file .env ps owner-trial-janito
 docker compose -f infra/docker-compose.yml --env-file .env logs --since 1h owner-trial-janitor
 ```
 
-O serviço deve estar em execução e sem erros de migração. Nunca copie senha, link de convite ou segredo da chave de integração para o painel do proprietário.
+O serviço deve estar em execução e sem erros de migração. O link de ativação é exibido ao proprietário uma única vez após a criação ou o reenvio. Compartilhe-o somente com o e-mail informado; não o salve nas notas do CRM nem o publique. Senhas e segredos de integração também não devem ser registrados na Central.
