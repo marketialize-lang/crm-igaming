@@ -5,7 +5,7 @@
 Se eliminaron el registro abierto y las pruebas públicas con plazo fijo. Solo el propietario autenticado en la Central del Propietario puede crear y administrar evaluaciones.
 
 1. En **Pruebas e invitaciones**, crea la invitación con e-mail, empresa, país, idioma, plazo de 1 a 60 días y modo inicial.
-2. CAIYUAN envía un enlace individual por e-mail. Vence en 7 días y solo se puede usar una vez.
+2. Si SMTP está disponible, CAIYUAN envía el enlace individual por correo. Si no, la Central muestra un enlace para copiar y enviar directamente a la persona destinataria. Vence en 7 días y solo se puede usar una vez.
 3. La persona abre el enlace, informa su nombre y crea su propia contraseña. La contraseña nunca se envía al propietario.
 4. **Datos de ejemplo** provisiona eventos sintéticos para explorar el panel. **Conectar operación** provisiona una clave de integración, visible una sola vez, para conectar la plataforma de la persona invitada.
 
@@ -15,7 +15,7 @@ En una evaluación alojada, los datos se guardan en el servidor de esta instalac
 
 ## Configuración
 
-Configure `PRODUCT_OWNER_ADMIN_EMAIL`, `OWNER_CONSOLE_HOST`, `PUBLIC_BASE_URL`, `MAIL_TRANSPORT=smtp`, `SMTP_URL` y `MAIL_FROM` en `.env`. `PUBLIC_BASE_URL` debe ser la dirección HTTPS donde la persona invitada activará su cuenta. SMTP debe funcionar antes de enviar la primera invitación; los enlaces no se escriben en logs.
+Configure `PRODUCT_OWNER_ADMIN_EMAIL`, `OWNER_CONSOLE_HOST` y `PUBLIC_BASE_URL` en `.env`. `PUBLIC_BASE_URL` debe ser la dirección HTTPS donde la persona invitada activará su cuenta. Para el envío automático por correo, configure también `MAIL_TRANSPORT=smtp`, `SMTP_URL` y `MAIL_FROM`. Sin SMTP, la Central permite copiar el enlace y enviarlo por un canal privado. El token no se guarda en logs, la base de datos ni el listado de invitaciones.
 
 `owner-trial-janitor` inicia junto con Compose. Envía recordatorios, bloquea el tenant al terminar el plazo y lo elimina tras el período de retención (`TRIAL_GRACE_DAYS`, siete días de forma predeterminada). Filtra los tenants creados mediante invitación y no elimina evaluaciones de instalaciones de clientes.
 
@@ -32,4 +32,4 @@ docker compose -f infra/docker-compose.yml --env-file .env ps owner-trial-janito
 docker compose -f infra/docker-compose.yml --env-file .env logs --since 1h owner-trial-janitor
 ```
 
-El servicio debe estar activo y sin errores de migración. Nunca copie contraseñas, enlaces de invitación o secretos de integración en la Central del Propietario.
+El servicio debe estar activo y sin errores de migración. El enlace de activación se muestra al propietario una sola vez después de crear o reenviar la invitación. Compártalo solo con el destinatario indicado; no lo guarde en notas del CRM ni lo publique. Tampoco registre contraseñas ni secretos de integración en la Central.

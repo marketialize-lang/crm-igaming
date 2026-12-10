@@ -1592,14 +1592,15 @@
     "empty": "Todavía no hay invitaciones.",
     "privacy": "La central muestra el correo de acceso y métricas agregadas. Aquí no se muestran datos de jugadores.",
     "messages": {
-      "created": "Invitación enviada con un enlace para crear la contraseña.",
+      "created": "Invitación enviada por correo con el enlace para crear la contraseña.",
       "resent": "Se envió un nuevo enlace a {email}.",
-      "sendError": "No se pudo enviar la invitación. Revise el servicio de correo configurado."
+      "sendError": "No se pudo generar el enlace de activación. Inténtalo de nuevo.",
+      "manualReady": "Invitación creada para {email}. Copia el enlace y envíaselo directamente."
     },
     "modal": {
       "title": "Crear prueba",
       "subtitle": "El acceso queda vinculado al correo del cliente.",
-      "security": "El cliente recibe un enlace de activación para crear su propia contraseña. Usted no verá ni enviará la contraseña. El enlace personal vence en 7 días y solo se puede usar una vez."
+      "security": "Si el envío automático está disponible, CAIYUAN enviará el enlace por correo. De lo contrario, podrás copiarlo y enviarlo directamente. El cliente crea su propia contraseña. El enlace personal vence en 7 días y solo puede usarse una vez."
     },
     "form": {
       "email": "Correo del administrador",
@@ -1623,16 +1624,23 @@
       "OTHER": "Otro"
     },
     "cancel": "Cancelar",
-    "submit": "Crear y enviar invitación",
+    "submit": "Crear invitación",
     "extendTitle": "Ajustar plazo — {company}",
     "extendText": "El nuevo plazo empieza en la fecha actual de vencimiento ({date}) o hoy si ya terminó.",
     "errors": {
       "days": "Elija un plazo de 1 a 60 días.",
-      "mailConfig": "Configure SMTP en esta instalación antes de crear invitaciones.",
-      "sendFailed": "No se envió el correo. Revise SMTP e inténtelo de nuevo.",
       "emailInUse": "Este correo ya tiene acceso a CAIYUAN.",
       "pending": "Ya existe una invitación válida para este correo.",
-      "generic": "No se pudo completar. Inténtelo de nuevo."
+      "generic": "No se pudo completar. Inténtelo de nuevo.",
+      "mailConfig": "Este servidor aún no tiene el flujo actualizado para compartir enlaces manualmente. Actualiza el sistema antes de crear invitaciones.",
+      "sendFailed": "No se envió el correo. Actualiza el sistema para usar un enlace manual o revisa SMTP."
+    },
+    "manual": {
+      "title": "Invitación lista para compartir",
+      "description": "El envío automático de correo no está configurado. La invitación de {email} ya está creada. Copia el enlace y envíaselo directamente al destinatario.",
+      "linkLabel": "Enlace personal de activación",
+      "security": "Este enlace permite crear una contraseña y activar el acceso. Envíalo solo al destinatario previsto. No lo publiques ni lo reenvíes a otras personas. Vence en 7 días y solo puede usarse una vez.",
+      "copy": "Copiar enlace de activación"
     }
   },
   "trialInvite": {

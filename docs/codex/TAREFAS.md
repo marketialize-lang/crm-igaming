@@ -452,6 +452,10 @@ Central administrativa em hostname, login e navegação separados do CRM de cada
 - RLS forçada nas novas tabelas comerciais; endpoints repetem a allowlist e o papel, falhando fechados. Confirmar isolamento, período, fontes, coorte de conversão madura de 30 dias e moeda sem somar FX. Convites expiram em sete dias, são de uso único e o acesso de avaliação expira conforme o prazo individual; janitor padrão bloqueia e apaga apenas tenants criados por convite.
 - Atualizar a documentação operacional. Validar typecheck, build e i18n. PR próprio; seguir o fluxo vigente de revisão e atualização da VPS.
 
+## T73 — Criar avaliação mesmo sem SMTP
+
+Permitir que o proprietário autorizado gere um convite de teste quando o SMTP estiver ausente ou indisponível. Nesse caso, retornar o link individual de ativação uma única vez, mostrar uma tela de cópia na Central e permitir envio manual ao e-mail informado. Não registrar o token em banco, logs ou listagens; manter expiração de sete dias, uso único e proteção de proprietário. Quando o envio SMTP funcionar, manter o fluxo atual. Aplicar o mesmo fallback ao reenvio. Traduzir estados e instruções nos quatro idiomas. Validar ativação e reuso do link nos dois caminhos.
+
 ## T64 — Diagnóstico autônomo da operação com métricas por período
 
 Entregar a primeira etapa da consultoria de operação: o responsável importa os próprios exports sem enviar dados pessoais ao CAIYUAN e recebe uma leitura prática de depósitos, retorno, saques, bônus e jogos. A navegação deve detalhar dia, semana, mês e intervalo personalizado, com fuso explícito, comparação com período equivalente e definição/fonte de cada métrica.
@@ -500,6 +504,7 @@ Atualizar somente os roteiros/guias de conexão afetados nos quatro idiomas apó
 | T70 | codex/t70-remover-comprar-licenca | [#70](https://github.com/marketialize-lang/crm-igaming/pull/70) | Botão de compra removido da faixa superior; contato com vendas preservado |
 | T71 | codex/t71-editar-videos-tutoriais | [#71](https://github.com/marketialize-lang/crm-igaming/pull/71) | Vídeos existentes de instalação e Chefe no bolso atualizados em quatro idiomas; tutorial de licença conferido e mantido |
 | T72 | codex/t72-vsl-trial-diagnosis | [#72](https://github.com/marketialize-lang/crm-igaming/pull/72) | VSL editada em quatro idiomas: convite individual, diagnóstico próprio por período, WhatsApp oficial e áudio/legendas sincronizados |
+| T73 | codex/t73-convite-manual-sem-smtp | — | Link de ativação copiável como fallback ao SMTP; API/web typecheck e i18n aprovados; CI pendente |
 | T69 | codex/t69-logo-whatsapp | [#69](https://github.com/marketialize-lang/crm-igaming/pull/69) | Ícone de marca do WhatsApp nos contatos de vendas e identificadores do canal |
 | T68 | codex/t68-painel-proprietario | [#68](https://github.com/marketialize-lang/crm-igaming/pull/68) | Central privada com globo e métricas; gestão de avaliação por convite, ativação segura, sem cadastro público nem exportação de leads |
 |---|---|---|---|

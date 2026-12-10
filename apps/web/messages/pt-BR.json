@@ -1592,14 +1592,15 @@
     "empty": "Nenhum convite criado ainda.",
     "privacy": "A Central mostra e-mail de acesso e métricas agregadas da avaliação. Dados de jogadores não aparecem aqui.",
     "messages": {
-      "created": "Convite enviado com link para definir a senha.",
-      "resent": "Novo link enviado para {email}.",
-      "sendError": "Não foi possível enviar o convite. Confira o e-mail configurado."
+      "created": "Convite enviado por e-mail com o link para definir a senha.",
+      "resent": "Um novo link foi enviado para {email}.",
+      "sendError": "Não foi possível gerar o link de ativação. Tente novamente.",
+      "manualReady": "Convite criado para {email}. Copie o link e envie diretamente ao destinatário."
     },
     "modal": {
       "title": "Criar teste",
       "subtitle": "O acesso fica vinculado ao e-mail do cliente.",
-      "security": "O cliente recebe um link de ativação para definir a própria senha. A senha não é exibida nem enviada por você. O link é individual, expira em 7 dias e só pode ser usado uma vez."
+      "security": "Se o envio automático estiver disponível, o CAIYUAN envia o link por e-mail. Caso contrário, você poderá copiá-lo e encaminhá-lo diretamente. O cliente define a própria senha. O link é de uso único e expira em 7 dias."
     },
     "form": {
       "email": "E-mail do administrador",
@@ -1623,16 +1624,23 @@
       "OTHER": "Outro"
     },
     "cancel": "Cancelar",
-    "submit": "Criar e enviar convite",
+    "submit": "Criar convite",
     "extendTitle": "Ajustar prazo — {company}",
     "extendText": "O novo prazo será contado a partir do vencimento atual ({date}) ou de hoje, se já tiver encerrado.",
     "errors": {
       "days": "Informe um prazo entre 1 e 60 dias.",
-      "mailConfig": "Configure o envio SMTP na instalação antes de criar convites.",
-      "sendFailed": "O e-mail não foi enviado. Confira SMTP e tente novamente.",
       "emailInUse": "Este e-mail já tem acesso ao CAIYUAN.",
       "pending": "Já existe um convite válido para este e-mail.",
-      "generic": "Não foi possível concluir. Tente novamente."
+      "generic": "Não foi possível concluir. Tente novamente.",
+      "mailConfig": "Este servidor ainda não tem o fluxo de link manual atualizado. Atualize o sistema antes de criar convites.",
+      "sendFailed": "O e-mail não foi enviado. Atualize o sistema para usar o link manual ou confira o SMTP."
+    },
+    "manual": {
+      "title": "Convite pronto para envio",
+      "description": "O envio automático não está configurado. O convite de {email} foi criado. Copie o link abaixo e envie diretamente ao destinatário.",
+      "linkLabel": "Link individual de ativação",
+      "security": "Este link permite criar a senha e ativar o acesso. Envie somente ao destinatário, não publique e não encaminhe a outras pessoas. Ele expira em 7 dias e só pode ser usado uma vez.",
+      "copy": "Copiar link de ativação"
     }
   },
   "trialInvite": {

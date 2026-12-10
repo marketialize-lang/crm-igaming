@@ -203,11 +203,11 @@ export class TrialService {
     }
   }
 
-  private assertInviteMailReady(): void {
+  private inviteMailReady(): boolean {
     // O link de ativacao nunca pode ser gravado em logs do servidor.
-    if (config.mailTransport === "log" || (config.isProd && config.mailTransport !== "smtp") || (config.mailTransport === "smtp" && !config.smtpUrl)) {
-      throw new ApiException(HttpStatus.SERVICE_UNAVAILABLE, "invite_mail_unavailable", "Configure o envio SMTP antes de criar convites.");
-    }
+    return config.mailTransport !== "log"
+      && !(config.isProd && config.mailTransport !== "smtp")
+      && !(config.mailTransport === "smtp" && !config.smtpUrl);
   }
 
   private inviteMessage(locale: Locale, company: string, link: string): { subject: string; text: string } {
@@ -230,9 +230,8 @@ export class TrialService {
     }
   }
 
-  async createOwnerInvite(user: SessionUser, input: CreateOwnerTrialInvite, ip?: string): Promise<{ id: string; status: "sent"; expiresAt: string }> {
+  async createOwnerInvite(user: SessionUser, input: CreateOwnerTrialInvite, ip?: string): Promise<{ id: string; status: "sent" | "manual"; expiresAt: string; activationUrl?: string }> {
     this.assertProductOwner(user);
-    this.assertInviteMailReady();
     if (!Number.isInteger(input.trialDays) || input.trialDays < 1 || input.trialDays > 60) {
       throw new ApiException(HttpStatus.BAD_REQUEST, "trial_days_invalid", "A duração precisa estar entre 1 e 60 dias.");
     }
@@ -253,43 +252,50 @@ export class TrialService {
       starter: input.starter, trialDays: input.trialDays,
     };
     const token = randomBytes(32).toString("base64url");
+    const activationUrl = this.inviteLink(token);
     const expiresAt = new Date(Date.now() + 7 * DAY);
     const [invite] = await this.db.rawRows<{ id: string }>(sql`
       insert into signups (email, email_domain, ip, data_enc, code_hash, attempts, expires_at, company, country, locale, starter, origin, trial_days)
       values (${email}, ${domain}, ${ip ?? null}, ${this.crypto.encrypt(JSON.stringify(data))}, ${CryptoService.sha256(token)}, 0,
               ${expiresAt}, ${data.companyName}, ${data.country}, ${data.locale}, ${data.starter}, 'owner_invite', ${data.trialDays})
       returning id`);
-    try {
-      await this.mail.send({ to: email, ...this.inviteMessage(data.locale, data.companyName, this.inviteLink(token)) });
-    } catch {
-      await this.db.db.execute(sql`update signups set expires_at = now(), code_hash = 'send_failed' where id = ${invite!.id}`);
-      this.log.warn(`Nao foi possivel enviar convite de teste ${invite!.id}`);
-      throw new ApiException(HttpStatus.SERVICE_UNAVAILABLE, "invite_send_failed", "O convite não foi enviado. Confira a configuração de e-mail e tente novamente.");
+    let status: "sent" | "manual" = "manual";
+    if (this.inviteMailReady()) {
+      try {
+        await this.mail.send({ to: email, ...this.inviteMessage(data.locale, data.companyName, activationUrl) });
+        status = "sent";
+      } catch {
+        // Preserve o convite: o proprietário ainda pode entregar o link por um canal privado.
+        this.log.warn(`Nao foi possivel enviar convite de teste ${invite!.id}; link disponivel para entrega manual`);
+      }
     }
     await this.db.withTenant(user.tenantId, (tx) => this.audit.log(tx, user.tenantId, user, "product_owner.trial_invite_created", { type: "signup", id: invite!.id }, {
-      company: data.companyName, emailHash: createHash("sha256").update(email).digest("hex"), country: data.country, trialDays: data.trialDays,
+      company: data.companyName, emailHash: createHash("sha256").update(email).digest("hex"), country: data.country, trialDays: data.trialDays, delivery: status,
     }, ip));
-    return { id: invite!.id, status: "sent", expiresAt: expiresAt.toISOString() };
+    return { id: invite!.id, status, expiresAt: expiresAt.toISOString(), ...(status === "manual" ? { activationUrl } : {}) };
   }
 
-  async resendOwnerInvite(user: SessionUser, inviteId: string, ip?: string): Promise<{ status: "sent"; expiresAt: string }> {
+  async resendOwnerInvite(user: SessionUser, inviteId: string, ip?: string): Promise<{ status: "sent" | "manual"; expiresAt: string; activationUrl?: string }> {
     this.assertProductOwner(user);
-    this.assertInviteMailReady();
     const token = randomBytes(32).toString("base64url");
+    const activationUrl = this.inviteLink(token);
     const expiresAt = new Date(Date.now() + 7 * DAY);
     const [invite] = await this.db.rawRows<{ id: string; email: string; data_enc: string }>(sql`
       update signups set code_hash = ${CryptoService.sha256(token)}, attempts = 0, expires_at = ${expiresAt}
       where id = ${inviteId} and origin = 'owner_invite' and verified_at is null returning id, email, data_enc`);
     if (!invite) throw new ApiException(HttpStatus.NOT_FOUND, "invite_not_found", "Convite não encontrado ou já ativado.");
     const data = JSON.parse(this.crypto.decrypt(invite.data_enc)) as OwnerInviteData;
-    try {
-      await this.mail.send({ to: invite.email, ...this.inviteMessage(data.locale, data.companyName, this.inviteLink(token)) });
-    } catch {
-      await this.db.db.execute(sql`update signups set expires_at = now(), code_hash = 'send_failed' where id = ${invite.id} and verified_at is null`);
-      throw new ApiException(HttpStatus.SERVICE_UNAVAILABLE, "invite_send_failed", "O convite não foi enviado. Confira a configuração de e-mail e tente novamente.");
+    let status: "sent" | "manual" = "manual";
+    if (this.inviteMailReady()) {
+      try {
+        await this.mail.send({ to: invite.email, ...this.inviteMessage(data.locale, data.companyName, activationUrl) });
+        status = "sent";
+      } catch {
+        this.log.warn(`Nao foi possivel reenviar convite de teste ${invite.id}; link disponivel para entrega manual`);
+      }
     }
-    await this.db.withTenant(user.tenantId, (tx) => this.audit.log(tx, user.tenantId, user, "product_owner.trial_invite_resent", { type: "signup", id: invite.id }, {}, ip));
-    return { status: "sent", expiresAt: expiresAt.toISOString() };
+    await this.db.withTenant(user.tenantId, (tx) => this.audit.log(tx, user.tenantId, user, "product_owner.trial_invite_resent", { type: "signup", id: invite.id }, { delivery: status }, ip));
+    return { status, expiresAt: expiresAt.toISOString(), ...(status === "manual" ? { activationUrl } : {}) };
   }
 
   async ownerInvites(user: SessionUser, now = new Date()): Promise<OwnerTrialInvite[]> {
