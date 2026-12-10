@@ -1,3 +1,6 @@
+Warning: truncated output (original token count: 20052)
+Total output lines: 605
+
 # Tarefas — CAIYUAN 财源
 
 Registro versionado das tarefas do repositório `marketialize-lang/crm-igaming`. A lista começou como ordens de serviço coordenadas pelo Claude em 30/11/2026; a atribuição histórica e os estados antigos não indicam quem está trabalhando atualmente. Rafael pode encaminhar tarefas diretamente. Consulte `AGENTS.md`, `BACKLOG.md` e `REGRAS-DE-OURO.md` para o fluxo vigente.
@@ -285,138 +288,7 @@ Fila do gerente VIP por casa: pendências de atendimento e de pagamento dos joga
 
 ## T31 — Criativos rastreáveis por casa e canal (diferencial 9)
 Na biblioteca de imagens: versão, idioma, formato, modelo/custo de geração, quem aprovou e quando. Checagem antes do uso (logo/cores da casa, texto proibido: ganho garantido, menores, promessa de dinheiro). Só a versão aprovada aparece para escolher em campanha; histórico de versões com restaurar. Feche também o item do BACKLOG de mídia aprovada no cabeçalho dos modelos WhatsApp/BM se couber. Roteiro `creative-versions`.
-
-## T32 — Pendências do BACKLOG (média/baixa) · **feita por Claude em 01/12, Codex não precisa fazer**
-- Detecção de dados pessoais em texto livre antes da análise de conversas (`rg-guard.ts`): endereços, telefones em formatos asiáticos, nomes de terceiros quando possível; testes nos 4 idiomas.
-- Traduzir `docs/CANAIS-GRATIS.md` para espanhol (`docs/es/`) e apontar o assistente para ele.
-- Extrato do influenciador: oferecer PDF além do CSV (ou registrar por que não).
-- Medir/limitar o custo da prévia pública de comissão em casas grandes (cache curto por link).
-
-Cada tarefa: PR próprio, CI verde, 4 idiomas, roteiro de tutorial quando for função nova, Estado e BACKLOG atualizados.
-
-# Rodada 7 — últimos diferenciais (01/12/2026)
-
-Rodada 6 concluída e no `main`. Faltam os diferenciais 8 e 10 da T19 (`docs/pesquisa/CONCORRENTES-2026-11.md`). Mesmas regras: nada pago, nada de chave real, jogo responsável sempre por cima, nunca usar perda/salário do jogador como critério.
-
-## T33 — Conciliação de pagamentos com os arquivos dos provedores (diferencial 8)
-Em Financeiro › Conciliação: importar CSV/extrato do provedor de pagamento por casa (mapeamento de colunas salvo por provedor: id da transação, data, valor, moeda, taxa, status). Parear com `transactions` do CRM (id externo, depois valor+data±tolerância) e sinalizar: sem par no CRM, sem par no extrato, duplicata, diferença de valor, taxa diferente da cadastrada em custos, diferença cambial, repasse pendente. O financeiro marca cada divergência como resolvida (com nota) — auditado. Reaproveite a conciliação e os custos que já existem; não duplique. Arquivo só processado em memória/servidor do cliente, sem envio externo. Testes com CSV de exemplo (pt/en, vírgula e ponto decimal). Roteiro `payment-reconciliation`. Migração com o próximo número livre (hoje 0038).
-
-## T34 — Missões grátis com orçamento e elegibilidade (diferencial 10)
-Missões simples e gratuitas por casa (completar segurança da conta, confirmar e-mail/telefone, ler uma orientação de jogo responsável, primeiro depósito confirmado quando permitido pela regra da casa). Cada missão: público elegível, período, recompensa (bônus existente), orçamento total e por jogador, limite de concessões, grupo de controle. Progresso visível para o jogador pelo SDK do site; concessão idempotente com detecção de concessão repetida; autoexcluído/risco nunca recebe. Painel com conclusão × controle, orçamento gasto e concessões bloqueadas. Torneios ficam fora (registrar no BACKLOG). Roteiro `free-missions`.
-
-Cada tarefa: PR próprio, CI verde, 4 idiomas, Estado e BACKLOG atualizados.
-
-# Rodada 8 — gamificação completa e agentes treinados (01/12/2026)
-
-Rodada 7 concluída (T33 e T34 no `main`). Referência de mercado: Fast Track Rewards (https://www.fasttrack.ai/pt-br/rewards) descreve desafios (logins consecutivos, aposte e ganhe, deposite e ganhe, vitórias consecutivas, multiplicadores, total de giros), torneios com ranking ao vivo e multimarca, roletas com elegibilidade, progressão em níveis com pontos e missões, moedas virtuais com loja e bônus gamificados. A página deles **não** mostra controles de jogo responsável: aqui isso é obrigatório e é diferencial. Mesmas regras de sempre: nada pago, nada de chave real, jogo responsável por cima de tudo, nunca usar perda/salário do jogador como critério, nunca premiar perda ("perca X e ganhe").
-
-## T35 — Gamificação completa (estende as missões da T34, não duplica)
-- **Desafios**: tipos logins consecutivos, aposte e ganhe, deposite e ganhe (desligado por padrão, com aviso), vitórias consecutivas, total de giros, completar segurança da conta. Meta, prazo, prêmio (bônus/rodadas existentes ou moedas), progresso em tempo real a cada evento.
-- **Níveis e pontos**: progressão por pontos com níveis configuráveis por casa (nome, ícone, benefícios), pontos que expiram (configurável), histórico auditável.
-- **Moeda da casa e loja**: ganhar, gastar e, se a casa ligar, presentear; loja com itens (bônus existentes, rodadas, brindes não monetários), estoque e teto por jogador.
-- **Torneios e ranking**: ranking ao vivo por pontuação de giros/apostas/multiplicador, faixas de prêmio, vagas, multimarca opcional; anti-fraude (contas ligadas pelo mesmo aparelho/documento não pontuam juntas).
-- **Roleta**: prêmios com pesos e probabilidade exibida ao jogador, elegibilidade e limite por dia.
-- **Widgets do SDK do site**: barra de progresso, desafios do dia, ranking, roleta e loja, nos 4 idiomas, com token assinado (mesmo padrão da T34).
-- **Controles**: orçamento total e por jogador em cada mecânica; grupo de controle; resultado em lucro real na Prova de lucro; autoexcluído, risco de dano, pausa de jogo responsável e limite de depósito ativo **nunca entram** e somem do ranking; limite diário de tempo/participação configurável; nada que estimule correr atrás de perda.
-- Painel "Gamificação" com tudo isso, 4 idiomas, migração com o próximo número livre (hoje 0040), RLS (ENABLE + FORCE + tenant_isolation). Roteiro `gamification.json` + entrada no `catalog.json`.
-
-## T36 — Agentes de IA treinados de verdade (a casa só coloca os tokens)
-- Para cada um dos 8 agentes de fábrica (e um 9º novo, **Gamificação**, que sugere desafios/torneios e calcula o custo com o orçamento): manual de trabalho completo (objetivo, o que pode e o que não pode, quando passar para humano, formato de saída), **exemplos de entrada e saída nos 4 idiomas** (no mínimo 6 por agente) e regras da casa preenchíveis (tom, nome da marca, horários, política de saque/bônus).
-- **Base de conhecimento pronta**: gerar artigos aprovados a partir dos docs e tutoriais do produto (para o agente de Configuração) e ampliar as respostas-modelo do Suporte (depósito, saque, verificação, bônus, rodadas, missões/níveis, jogo responsável, limites, autoexclusão), 4 idiomas, entrando como "para revisar".
-- **Avaliação automática**: conjunto de casos de teste por agente (respostas esperadas, proibições: prometer ganho, pedir senha/cartão, incentivar jogo de risco, inventar número) rodando no CI com provedor simulado, e uma tela "Saúde dos agentes" mostrando aprovação nos testes e última verificação.
-- Tutorial `ai-agents-trained.json` + entrada no `catalog.json`. Atualizar `docs/IA.md`.
-
-Cada tarefa: PR próprio, CI verde, 4 idiomas, Estado e BACKLOG atualizados. As duas rodam em paralelo: T35 não mexe em `apps/api/src/ai/**`; T36 não mexe em missões/gamificação (só lê, para o agente de Gamificação, via API pública do serviço).
-
-## Rodada 9 — nova oferta (01/12, 14h): licença única de US$ 2.997, Pix ou USDT, o técnico do cliente instala, suporte vitalício e atualizações grátis
-
-Decisão do dono: **sem garantia de devolução, sem instalação feita pelo vendedor, sem renovação e sem 15%**. O comprador paga uma vez, recebe o código, o técnico de TI dele instala seguindo os vídeos, e tem suporte vitalício e atualizações futuras grátis. As três tarefas abaixo rodam em paralelo e não mexem nos mesmos arquivos.
-
-## T37 — Instalação por qualquer técnico, em qualquer sistema, com vídeo para cada um
-- `infra/install.sh` vira instalador guiado de um comando (perguntas: domínio, modo Tunnel/HTTPS/local, idioma, e-mail do admin), idempotente, com checagem prévia (CPU, RAM, disco, portas, Docker) e mensagem clara em 4 idiomas para cada falha. Ao final mostra a URL, o usuário admin e o próximo passo.
-- Suporte testado a: **Ubuntu 22/24, Debian 12, Rocky/Alma 9, Amazon Linux 2023, 宝塔面板 (aaPanel/BT Panel, muito usado por operadores chineses), Windows Server 2022 e Windows 11 com WSL2 + Docker Desktop, macOS (só para teste)**. Para cada um: seção em `docs/INSTALACAO.md` (e en/zh/es) com comandos exatos, prints em texto do que aparece e "se der erro X, faça Y".
-- `scripts/doctor.sh` (e `doctor.ps1` para Windows): diagnóstico pós-instalação que testa banco, Redis, filas, recebimento de evento de teste, HTTPS e licença, e imprime um relatório para mandar ao suporte (sem segredos).
-- Tutoriais em vídeo (roteiros JSON + entradas no `catalog.json`, mesmo padrão dos atuais): `install-ubuntu`, `install-baota`, `install-windows`, `install-cloud` (AWS/Aliyun/Tencent/Hetzner, criando a VPS), `connect-platform` (ligar a plataforma da casa e ver o primeiro evento) e `update-and-backup`. Precisam mostrar os comandos na tela do terminal e funcionar para quem nunca viu o sistema.
-- Remover de docs e textos do produto qualquer promessa de "instalação feita pelo vendedor" ou "instalação com você".
-
-## T38 — Do GGR ao lucro líquido, com relatórios enviados pelos agentes (nível Fast Track ou acima)
-- Tela **"Do GGR ao lucro"** (cascata/waterfall) por casa, país, canal de aquisição, provedor de jogo, afiliado e período: GGR → bônus → **NGR** → imposto do país → taxa de pagamento por método → royalty do provedor → comissão de afiliado/influenciador → chargebacks → custo de envio por canal (WhatsApp, SMS, e-mail, push) → custo de IA → custo de equipe (folha) → **lucro líquido**. Cada barra clicável mostra a consulta e os lançamentos de origem. Reusar `money/`, `finance/`, `profit/`, `uplift/`; não duplicar cálculo, criar uma função única `netProfitWaterfall()` e fazer as telas existentes usarem ela.
-- Comparação com período anterior e com meta; alerta quando um custo sobe acima do normal (ex.: taxa de pagamento ou bônus/GGR).
-- **Relatórios enviados pelos agentes**: diário, semanal e mensal, por Telegram, WhatsApp (onde autorizado) e e-mail, em 4 idiomas, com a cascata, os 3 maiores ganhos e perdas, o que cada agente e automação fez no período e o resultado medido (lucro incremental da Prova de lucro), e os números verificados pelo `verify-numbers`. Configurável por usuário (quem recebe o quê). Botão "baixar PDF/CSV".
-- Testes com dados conhecidos verificando cada degrau da cascata. Tutorial `ngr-waterfall.json` + catálogo. Atualizar `docs/FINANCEIRO.md`.
-
-## T39 — Licença vitalícia de verdade e suporte vitalício dentro do produto
-- Licença: emissão padrão **sem data de validade e sem limite de casas** (`expiresAt=null`, `maxBrands=null`), todos os módulos; a licença de teste de 2 dias continua igual. Remover do produto, dos docs (pt/en/zh/es) e do site qualquer menção a renovação, 15%, cobrança por casa, por jogador ou por mês.
-- Tela **Suporte** no painel: abrir chamado para o vendedor (assunto, descrição, anexar o relatório do `doctor`), histórico, status, canais configuráveis pelo vendedor (Telegram, WhatsApp, e-mail). Sem enviar dados de jogador.
-- Tela **Atualizações**: canal de atualização gratuito, novidades da versão nos 4 idiomas, botão que roda o `update.sh` com volta automática (já existe; só deixar visível e explicado). Texto: "Atualizações futuras grátis, para sempre."
-- `docs/venda/SUPORTE-VITALICIO.md` (4 idiomas): o que o suporte cobre (dúvidas de uso, erros do sistema, ajuda ao técnico na instalação por mensagem, atualizações) e o que não cobre (desenvolvimento sob medida, operar a casa pelo cliente, servidor e contas de terceiros). Prazo de primeira resposta em dias úteis, configurável.
-- Testes da licença sem validade e sem limite de casas.
-
-Cada tarefa: PR próprio, CI verde, 4 idiomas, Estado e BACKLOG atualizados. Migrações: próximo número livre depois das que existirem em main.
-
-## Rodada 10 — fila do Chefe de obra (plugin CAIYUAN Dev Team)
-
-Fila para o Chefe de obra puxar quando T35 a T39 estiverem em PR. Uma tarefa por vez por sessão, PR próprio, CI verde, 4 idiomas, Estado e BACKLOG atualizados. Não começar uma tarefa que já tenha branch `codex/tNN-*` aberta.
-
-## T40 — Conciliação de pagamentos por API e webhook
-- Item do BACKLOG (média): além dos arquivos da T33, receber as liquidações por webhook assinado e por consulta periódica à API dos provedores (adaptadores com contrato comum; implementar um genérico configurável por JSON e deixar os específicos como exemplo). Mesma tela e mesmas divergências da T33. Testes com assinatura inválida, repetição e fora de ordem.
-
-## T41 — Fila VIP com ofertas auditadas e tutorial
-- Itens do BACKLOG: qualquer oferta iniciada pela fila VIP passa pelo fluxo de aprovação auditado, com nova conferência de consentimento, jogo responsável e limite; registrar `vip-service-queue` no `catalog.json` e gerar o roteiro do tutorial.
-
-## T42 — Próxima melhor ação por jogador
-- No perfil do jogador e na fila do dia: uma recomendação de ação (mensagem, oferta, ligação VIP, nada) com o lucro incremental esperado vindo da Prova de lucro e dos grupos de controle, o motivo em linguagem simples e o custo. Nunca recomenda nada para autoexcluído ou em risco; "não fazer nada" é opção válida quando o incremental é negativo. Botão que manda para aprovação. Testes e tutorial `next-best-action.json`.
-
-## T43 — Caixa de mensagens do jogador no site
-- Widget do SDK: caixa de entrada no site da casa com as mensagens e ofertas do jogador (lidas/não lidas, expiração), nos 4 idiomas, token assinado, respeitando consentimento e jogo responsável. Canal novo "inbox" nas réguas, com custo zero e medição na Prova de lucro. Tutorial `player-inbox.json`.
-
-## T44 — Imagens da biblioteca nos modelos de WhatsApp/BM
-- Item do BACKLOG (baixa): usar as imagens versionadas da T31 no cabeçalho de mídia dos modelos WhatsApp/BM, com rastreio por casa e canal.
-
-## Rodada 11 — revisão final antes de vender (01/12, 22h45)
-
-Pedido do dono: deixar tudo corrigido. Uma tarefa por PR, CI verde, sem mexer em `site/index.html` (a página é do Claude; traduções da página ficam em `site/i18n/extra.py`).
-
-## T45 — Revisão de código das tarefas T35 a T44 (qa-revisor + backend + frontend)
-- Ler o diff de cada uma (PRs #31 a #43 no histórico do main) procurando: RLS faltando ou errada, consulta sem `brand_id`/tenant, rota sem permissão, segredo ou dado pessoal em log, falta de teste para caminho de erro, condição de corrida, jogo responsável (autoexcluído ou em risco recebendo oferta, missão, torneio, roleta ou mensagem; algo que premie perda), número inventado em tela ou relatório, texto sem tradução nos 4 idiomas, tela quebrada no celular.
-- Corrigir tudo o que achar, com teste para cada correção. Registrar em `docs/codex/REVISAO-T35-T44.md` o que foi encontrado e corrigido.
-
-## T46 — Revisão das traduções (docs-tutoriais)
-- Revisar `site/i18n/extra.py` (en, zh, es da página de vendas) e `apps/web/messages/*.json`: chinês simplificado natural para dono de casa de apostas chinês (termos do setor: 平台, 会员, 充值, 提现, 代理, 返水, 流水), espanhol neutro da América Latina, inglês de negócios. Corrigir frases literais, termos inconsistentes, chaves faltando e textos em português dentro de outro idioma. Em `extra.py`, não usar apóstrofo em textos que vão dentro de JavaScript. Rodar `python3 site/i18n/build.py` e conferir que nada ficou sem tradução.
-
-## T47 — Contrato de licença e termos (docs-tutoriais)
-- `docs/venda/CONTRATO-LICENCA.md` em pt/en/zh/es: licença vitalícia do código-fonte, uso em casas ilimitadas, permissão para modificar, proibição de revender o CAIYUAN como produto próprio, suporte vitalício com o escopo de `SUPORTE-VITALICIO.md`, atualizações grátis, sem garantia de resultado financeiro, responsabilidade do comprador pela licença de jogo e pelas leis do país onde opera (incluindo a proibição no Brasil pela MP 1.394/2026), proteção de dados, pagamento único por Pix ou USDT, sem reembolso após a entrega do código. Marcar no topo: "Modelo para revisão de advogado".
-
-## T48 — Dados de demonstração sem Brasil (instalacao-devops)
-- Em `apps/api/src/scripts/seed*.ts`, `scripts/tutorials/demo-*.py`, `demo-up.sh`, `capture.py` e `scripts/qa/v1-ui.py`: trocar a casa "Casa Brasil" por "Casa Colômbia" (moeda COP, fuso America/Bogota, bancos e métodos de pagamento colombianos, nomes de jogadores latino-americanos), mantendo as outras casas de exemplo. Nenhum BRL, PIX, Itaú, CPF ou CEP nos dados de exemplo. Ajustar os testes que dependem desses nomes. Não regravar vídeos (o Claude regrava).
-
-## Rodada 12 — instalação testada antes da VPS real (02/12)
-
-## T49 — Teste de ponta a ponta do instalador
-- Num container Ubuntu 24.04 limpo (Docker dentro do ambiente, ou o próprio ambiente se não houver Docker), rodar `infra/install.sh` no modo local, sem domínio, como faria um técnico seguindo `docs/INSTALACAO.md`.
-- Depois rodar `scripts/doctor.sh` e mandar um evento de teste (cadastro e depósito) pelo contrato de eventos. Conferir que o jogador aparece no painel (por API).
-- Corrigir tudo o que falhar no instalador, no doctor e na documentação, com o passo exato que travou. Registrar em `docs/codex/TESTE-INSTALADOR.md` o que foi rodado, o tempo total e o que foi corrigido.
-- Rodar `infra/update.sh` em seguida e confirmar que a volta automática funciona se a atualização falhar de propósito.
-- PR próprio `codex/t49-teste-instalador`, CI verde. Seja econômico: sem refatorações fora do necessário.
-
-## Rodada 13 — ligar uma casa nova sem programador (03/12) — ordem: T52, T53, T50, T51
-
-Problema real (programador parceiro do dono): ligar cada casa pelo contrato de eventos assinado exige programador, e operadores chineses lançam casa nova toda semana. Objetivo: **a 2ª casa da mesma plataforma liga em minutos, sem código**, sem tirar nenhuma função. Todos os caminhos abaixo alimentam o MESMO fluxo de eventos de hoje (mesma deduplicação, mesmos testes, mesmo lucro real). O webhook assinado continua sendo o caminho mais completo.
-
-## T50 — Postback S2S e conector de banco somente leitura
-- **Postback (URL com parâmetros):** o painel gera, por casa, URLs prontas para cadastro, depósito, saque, aposta e bônus, no formato que as plataformas e sistemas de afiliados já aceitam (`https://crm/.../pb/<token>?event=deposit&uid={user_id}&amount={amount}&currency={currency}&ts={time}`). Token por casa, assinatura opcional, lista de IPs opcional, deduplicação por id da transação, mapeamento dos nomes de parâmetro na tela. O dono só cola as URLs no admin da plataforma.
-- **Conector de banco somente leitura (MySQL, PostgreSQL, SQL Server):** a casa informa host, usuário só-leitura e tabelas; tela de mapeamento (tabela/coluna → campo do CRM) com prévia de 20 linhas; sincronização incremental a cada 1 minuto por coluna de id/data; senha guardada cifrada; consulta sempre com limite e tempo máximo. Teste de conexão e de mapeamento antes de ativar.
-- Testes de cada caminho (duplicado, fora de ordem, moeda, fuso), docs em 4 idiomas e tutoriais `connect-postback.json` e `connect-database.json`.
-
-## T51 — Modelos de integração e importação por planilha
-- **Modelo por plataforma:** ao ligar a 1ª casa de uma plataforma, salvar o modelo (método, mapeamento de campos, nomes de parâmetro, moedas). Casa nova: "Usar o modelo da plataforma X" → só falta a chave/URL dela. Exportar/importar modelo em arquivo para repassar entre instalações.
-- **Assistente "Ligar casa nova"** em 3 passos: escolher método (modelo pronto, postback, banco, webhook, planilha), colar credenciais, ver o primeiro evento chegar (reusar "Validar minha integração").
-- **Importação por planilha (CSV/Excel)** de jogadores, depósitos e saques, manual ou buscando de uma URL agendada, com mapeamento de colunas e relatório de linhas recusadas.
-- **Kit do programador:** exemplos prontos de envio do contrato de eventos em PHP, Java, Node, Python e Go, com assinatura, na pasta `docs/integracao/exemplos/`.
-- Testes, docs em 4 idiomas, tutoriais `new-house-wizard.json` e `import-spreadsheet.json`.
-
-## T52 — Conexão à prova de leigo: pixel, planilha com IA e assistente que vê a tela (prioridade máxima da Rodada 13)
-Regra do dono: tem que funcionar para quem NÃO tem programador e não sabe qual plataforma usa. Fazer na ordem:
+…5052 tokens truncated… na ordem:
 - **Planilha com IA (o piso universal, funciona com qualquer plataforma do mundo):** o dono exporta o relatório que o admin da plataforma já tem (jogadores, depósitos, saques), em CSV/Excel, cabeçalhos em qualquer idioma (chinês, português, inglês, espanhol), e arrasta no painel. O agente de Configuração usa os tokens da casa para reconhecer sozinho as colunas (id, telefone, valor, moeda, data, status) e mostra a prévia para confirmar com 1 clique. O mapeamento fica salvo: nas próximas vezes é só arrastar. Também aceita buscar o arquivo de uma URL ou pasta agendada. Sem tokens de IA, cai para mapeamento manual com sugestões por nome de coluna.
 - **Pixel CAIYUAN:** um código de uma linha para colar "no mesmo lugar onde você cola o Pixel do Facebook". Captura visita, cadastro, login e depósito no navegador, com regras por endereço da página e um "modo gravar": o dono abre o próprio site, faz um cadastro e um depósito de teste, e o sistema aprende sozinho onde estão os dados. Deixar claro na tela o que o pixel não garante (depósito confirmado no servidor) e sugerir postback ou planilha para fechar o valor.
 - **Assistente de conexão que vê a tela:** no assistente "Ligar casa nova", o dono pode mandar print do admin da plataforma, e o agente de Configuração diz, no idioma dele, onde clicar para exportar o relatório ou onde fica o campo de postback. Nunca pede senha da plataforma.
@@ -508,7 +380,7 @@ Revisar código, dependências, segurança, RLS/escopo por casa, ingestão/PII, 
 
 | Tarefa | Branch | PR | Resumo |
 |---|---|---|---|
-| T76 | codex/t76-auditoria-geral | a abrir | Auditoria geral: defeitos corrigidos em PII de eventos, escopo/concorrência da fila, diagnóstico e backup R2; typecheck/build/pacotes validados; API 543/544 com um ECONNRESET transitório aprovado ao repetir; 1 advisory moderado de glob pendente |
+| T76 | codex/t76-auditoria-geral | [#76](https://github.com/marketialize-lang/crm-igaming/pull/76) | Auditoria geral: defeitos corrigidos em PII de eventos, escopo/concorrência da fila, diagnóstico e backup R2; typecheck/build/pacotes validados; API 543/544 com um ECONNRESET transitório aprovado ao repetir; 1 advisory moderado de glob pendente |
 | T75 | codex/t75-caiyuan-workflow-pack | [#75](https://github.com/marketialize-lang/crm-igaming/pull/75) | Regras reconciliadas; guia real de vídeos/VSL; divergências e pendências registradas; CI #434 verde no commit b352069a |
 | T70 | codex/t70-remover-comprar-licenca | [#70](https://github.com/marketialize-lang/crm-igaming/pull/70) | Botão de compra removido da faixa superior; contato com vendas preservado |
 | T71 | codex/t71-editar-videos-tutoriais | [#71](https://github.com/marketialize-lang/crm-igaming/pull/71) | Vídeos existentes de instalação e Chefe no bolso atualizados em quatro idiomas; tutorial de licença conferido e mantido |
