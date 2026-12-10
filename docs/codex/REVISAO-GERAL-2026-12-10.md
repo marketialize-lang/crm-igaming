@@ -5,7 +5,7 @@
 - Revisado o checkout `marketialize-lang/crm-igaming`, iniciado limpo em `main` no commit `567a18c`.
 - A execução oficial do CI da `main` para esse commit (#429) concluiu com sucesso: dependências, build dos pacotes compartilhados, tipagem, testes com PostgreSQL, verificação de variáveis, i18n e build web.
 - Nesta revisão local passaram `pnpm --filter './packages/*' build`, `pnpm -r typecheck`, `node apps/web/scripts/check-i18n.mjs`, `node scripts/check-env.mjs` e `git diff --check`.
-- A tentativa de rodar a suíte API local exigia um PostgreSQL temporário. O contêiner de teste desapareceu após uma reinicialização do Docker local e a execução ficou inconclusiva. Não foi usado nem alterado o PostgreSQL de desenvolvimento/produção. A validação da suíte da branch ficará a cargo do CI em ambiente isolado.
+- A tentativa de rodar a suíte API local exigia um PostgreSQL temporário. O contêiner de teste desapareceu após uma reinicialização do Docker local e a execução local ficou inconclusiva. Não foi usado nem alterado o PostgreSQL de desenvolvimento/produção. No CI isolado do PR #74, o commit `709ac2b` passou em testes com PostgreSQL, tipagem, i18n, variáveis de ambiente e build web.
 - O endpoint público `https://owner.caiyuan.fun/owner/trials` respondeu HTTP 200 com cabeçalhos de segurança. Isso só confirma a rota e os cabeçalhos; não confirma login nem navegação autenticada.
 
 ## Corrigido nesta revisão
