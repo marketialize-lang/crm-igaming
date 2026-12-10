@@ -23,7 +23,7 @@ export const freeOnlySchema = z.object({
   ttlDays: z.number().int().min(1).max(60),
 }).partial();
 
-const botTexts = z.record(z.enum(LOCALES), z.string().trim().min(1).max(1000)).default({});
+const botTexts = z.partialRecord(z.enum(LOCALES), z.string().trim().min(1).max(1000)).default({});
 export const botSchema = z.object({ enabled: z.boolean(), texts: botTexts }).partial();
 
 /** Textos padrao do robo (aceita {nome}). Livre de atendimento, sem oferta. */

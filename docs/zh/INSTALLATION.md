@@ -55,7 +55,7 @@ cd crm
 ## 第 4 步 —— 安装
 
 ```bash
-./infra/install.sh --tunnel 在这里粘贴TOKEN
+./infra/install.sh --tunnel 在这里粘贴TOKEN --host crm.yourbrand.com
 ```
 
 安装脚本会：
@@ -84,18 +84,27 @@ cd crm
 
 1. 在 Cloudflare：**R2** → **Create bucket**（例如 `crm-backups`）。
 2. **R2** → **Manage R2 API Tokens** → 创建一个只对这个 bucket 有 **Object Read & Write** 权限的 token。记下 **Access Key ID**、**Secret Access Key** 和 **endpoint**（`https://<账号ID>.r2.cloudflarestorage.com`）。
-3. 编辑 `.env`，填入：
+3. 生成 age 密钥对：
+
+```bash
+docker compose -f infra/docker-compose.yml --env-file .env --profile backup run --rm backup keygen
+```
+
+将私钥保存在服务器之外，并把输出的公钥 `age1...` 记下来。
+
+4. 编辑 `.env`，填入：
 
 ```
 R2_BUCKET=crm-backups
 R2_ENDPOINT=https://<账号ID>.r2.cloudflarestorage.com
 R2_ACCESS_KEY_ID=...
 R2_SECRET_ACCESS_KEY=...
+BACKUP_AGE_RECIPIENT=age1...   (公钥)
 ```
 
-4. 再执行一次 `./infra/install.sh`（检测到 R2 配置后会自动开启备份）。
+5. 再执行一次 `./infra/install.sh`（检测到 R2 和 age 公钥配置后会自动开启备份）。
 
-每天 UTC 3:00 自动备份，备份文件用 `.env` 里的 `BACKUP_PASSPHRASE` **加密后**才离开服务器，超过 30 天的自动删除。**`BACKUP_PASSPHRASE` 一定要另存到服务器以外：丢了就无法恢复。**
+备份每天 UTC 3:00 运行，文件离开服务器前会使用 `age` 加密。服务器只保存公钥（`BACKUP_AGE_RECIPIENT`）；私钥请保存在服务器之外。请在 R2 中配置生命周期规则来保留或删除旧对象；CRM 默认不会删除旧备份。
 
 立即备份一次：
 
@@ -106,8 +115,10 @@ docker compose -f infra/docker-compose.yml --env-file .env --profile backup run 
 恢复（会覆盖当前数据）：
 
 ```bash
-docker compose -f infra/docker-compose.yml --env-file .env --profile backup run --rm backup restore crm/2026-11-18T030000Z.dump.enc
+docker compose -f infra/docker-compose.yml --env-file .env --profile backup run --rm backup restore crm/2026-11-18T030000Z.dump.age
 ```
+
+恢复前，请临时将私钥放到 `infra/backup/keys/age.key`，完成后立即从服务器删除。每月运行 `backup verify` 检查对象能否解密并读取。恢复会替换当前数据库；除非确认要覆盖数据，否则请只在独立环境测试。
 
 ---
 

@@ -1,3 +1,14 @@
 packages:
   - "apps/*"
   - "packages/*"
+allowBuilds:
+  '@parcel/watcher': set this to true or false
+  '@swc/core': set this to true or false
+  msgpackr-extract: set this to true or false
+overrides:
+  postcss: 8.5.23
+  engine.io: 6.6.13
+  ws: 8.23.0
+  unzipper: 0.12.4
+  uuid: 11.1.1
+  zod: 4.6.6

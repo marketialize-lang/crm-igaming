@@ -217,6 +217,7 @@ R2_ENDPOINT=
 R2_ACCESS_KEY_ID=
 R2_SECRET_ACCESS_KEY=
 BACKUP_AGE_RECIPIENT=
+BACKUP_DB_PASSWORD=
 BACKUP_HOUR=3
 BACKUP_PRUNE=0
 BACKUP_RETENTION_DAYS=30
@@ -248,6 +249,7 @@ else
   # Instalacoes antigas: superusuario separado
   [ -n "$(getenv POSTGRES_SUPERUSER_PASSWORD)" ] || { setenv POSTGRES_SUPERUSER_PASSWORD "$(getenv OWNER_DB_PASSWORD)"; warn "Instalacao antiga: o banco ja existente mantem crm_owner como superusuario. Para separar, veja docs/INSTALACAO.md (secao Seguranca)."; }
 fi
+chmod 600 "$ENV_FILE"
 # Contato de suporte do vendedor (opcional; o dono pode editar depois no painel)
 [ -z "$SUPPORT_WA" ] || setenv SUPPORT_WHATSAPP "$SUPPORT_WA"
 [ -z "$SUPPORT_TG" ] || setenv SUPPORT_TELEGRAM "$SUPPORT_TG"
@@ -372,8 +374,15 @@ PROFILES=()
 [ "$(getenv SCALE)" = 1 ] && PROFILES+=(--profile scale)
 [ "$(getenv DEMO_MODE)" = 1 ] && PROFILES+=(--profile demo)
 if [ -n "$(getenv R2_BUCKET)" ]; then
+  ensure_secret BACKUP_DB_PASSWORD "$(randpw 32)"
   if [ -n "$(getenv BACKUP_AGE_RECIPIENT)" ]; then PROFILES+=(--profile backup)
   else warn "R2 configurado, mas sem BACKUP_AGE_RECIPIENT: backup NAO ligado. Gere a chave: docker compose -f infra/docker-compose.yml --env-file .env --profile backup run --rm backup keygen"; fi
+fi
+
+if [ -n "$(getenv BACKUP_DB_PASSWORD)" ]; then
+  say "Preparando o usuario de backup isolado (somente leitura, ignora RLS para copiar o banco completo)"
+  "${COMPOSE[@]}" up -d --wait postgres
+  "${COMPOSE[@]}" exec -T postgres sh /docker-entrypoint-initdb.d/02-backup-role.sh
 fi
 
 say "Construindo e subindo (a primeira vez demora alguns minutos)"

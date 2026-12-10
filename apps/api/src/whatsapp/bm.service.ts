@@ -44,7 +44,7 @@ export const bmTemplateCreateSchema = z.object({
   aiMediaId: z.string().uuid().optional(),
   footer: z.string().trim().max(60).optional(),
   /** Exemplo por variavel (a Meta exige). */
-  examples: z.record(z.enum(BM_VARIABLES), z.string().max(100)).optional(),
+  examples: z.partialRecord(z.enum(BM_VARIABLES), z.string().max(100)).optional(),
   buttons: z.array(z.discriminatedUnion("type", [
     z.object({ type: z.literal("QUICK_REPLY"), text: z.string().trim().min(1).max(25) }),
     z.object({ type: z.literal("URL"), text: z.string().trim().min(1).max(25), url: z.string().url().max(2000), example: z.string().max(2000).optional() }),

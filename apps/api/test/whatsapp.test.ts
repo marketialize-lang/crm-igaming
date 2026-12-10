@@ -102,7 +102,7 @@ describe("whatsapp (lado API)", () => {
     assert.equal(r.status, 200);
     const c = bus.controls.at(-1) as any;
     assert.equal(c.type, "brand.policy");
-    assert.deepEqual(c.policy, { quietStartHour: 23, dailyCapPerPerson: 3 });
+    assert.deepEqual(c.policy, { quietStartHour: 23, quietEndHour: 8, quietHoursAction: "defer", dailyCapPerPerson: 3, extraOptOutKeywords: [], extraOptInKeywords: [], requireAgeVerified: false, pauseMarketingOnRestriction: true });
     const b = (await api(ctx.url, owner, `/brands`)).body.find((x: any) => x.id === brand.id);
     assert.deepEqual(b.settings.automation.quietHours, { start: 23, end: 8 });
   });

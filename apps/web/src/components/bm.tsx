@@ -1,5 +1,5 @@
 "use client";
-import { ForecastPanel, DeliveredView } from "@/components/forecast";
+import { ForecastPanel } from "@/components/forecast";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useTranslations } from "next-intl";
 import { useEffect, useMemo, useState } from "react";

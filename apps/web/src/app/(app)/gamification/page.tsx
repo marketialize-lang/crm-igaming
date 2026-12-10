@@ -33,7 +33,7 @@ export default function GamificationPage(){
   const toggle=useMutation({mutationFn:({id,active}:{id:string;active:boolean})=>req("PATCH",`/gamification/${id}`,{active}),onSuccess:()=>qc.invalidateQueries({queryKey:["gamification"]})});
   const settle=useMutation({mutationFn:(id:string)=>req("POST",`/gamification/${id}/settle`,{}),onSuccess:()=>{qc.invalidateQueries({queryKey:["gamification-history"]});qc.invalidateQueries({queryKey:["gamification-proof"]});}});
   const list=q.data??[];const manage=(user.permissions as string[]).includes("profit.manage");
-  const controls=useMemo(()=>list.reduce((s,x)=>s+x.controls,0),[list]);
+  const controls=useMemo(()=>q.data?.reduce((s,x)=>s+x.controls,0)??0,[q.data]);
   function submit(form:FormData){
     let config:Record<string,unknown>;try{config=JSON.parse(String(form.get("config")??"{}"));}catch{create.reset();return;}
     const title=Object.fromEntries(locales.map(l=>[l,String(form.get(`title-${l}`)??"").trim()]));

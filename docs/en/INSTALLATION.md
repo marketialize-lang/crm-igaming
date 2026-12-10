@@ -55,7 +55,7 @@ cd crm
 ## Step 4 — Install
 
 ```bash
-./infra/install.sh --tunnel PASTE_THE_TOKEN_HERE
+./infra/install.sh --tunnel PASTE_THE_TOKEN_HERE --host crm.yourbrand.com
 ```
 
 The installer:
@@ -95,7 +95,15 @@ R2_SECRET_ACCESS_KEY=...
 
 4. Run `./infra/install.sh` again (it enables backups automatically when R2 is configured).
 
-Backups run every day at 03:00 UTC, leave the server **already encrypted** with the `BACKUP_PASSPHRASE` from `.env`, and copies older than 30 days are deleted. **Keep `BACKUP_PASSPHRASE` off the server: without it, nothing can be restored.**
+Backups run every day at 03:00 UTC and are encrypted with `age` before leaving the server. The server stores only the public key (`BACKUP_AGE_RECIPIENT`); keep the private key outside the server. Set an R2 lifecycle rule for retention; the CRM does not delete old objects by default.
+
+Generate the age key pair:
+
+```bash
+docker compose -f infra/docker-compose.yml --env-file .env --profile backup run --rm backup keygen
+```
+
+Store the private key outside the server, then set `BACKUP_AGE_RECIPIENT` in `.env` to the public `age1...` key, along with the R2 settings above.
 
 Back up now:
 
@@ -106,8 +114,10 @@ docker compose -f infra/docker-compose.yml --env-file .env --profile backup run 
 Restore (replaces current data):
 
 ```bash
-docker compose -f infra/docker-compose.yml --env-file .env --profile backup run --rm backup restore crm/2026-11-18T030000Z.dump.enc
+docker compose -f infra/docker-compose.yml --env-file .env --profile backup run --rm backup restore crm/2026-11-18T030000Z.dump.age
 ```
+
+Before verifying or restoring, temporarily place the private key at `infra/backup/keys/age.key`, then remove it from the server immediately after use. Run `backup verify` monthly to check that a stored object can be decrypted and inspected. Restore replaces the current database; test it only in a separate environment unless replacement is intended.
 
 ---
 

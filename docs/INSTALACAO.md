@@ -242,6 +242,7 @@ Cada serviço recebe só o que o código dele lê. Depois de mudar o compose, o 
 | `TUNNEL_TOKEN` | cloudflared | Token do Cloudflare Tunnel |
 | `R2_*`, `BACKUP_*` | backup | Backup diário cifrado no Cloudflare R2 |
 | `POSTGRES_SUPERUSER_PASSWORD`, `OWNER_DB_PASSWORD`, `APP_DB_PASSWORD`, `REDIS_PASSWORD` | postgres, redis | Senhas geradas pelo instalador |
+| `BACKUP_DB_PASSWORD` | postgres, backup | Senha aleatória do papel exclusivo de backup (somente leitura, bypass RLS); só é criada quando o R2 é configurado |
 
 ---
 

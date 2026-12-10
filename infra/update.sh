@@ -49,12 +49,25 @@ warn() { printf '\033[1;31m! %s\033[0m\n' "$(m "$@")"; }
 die()  { printf '\033[1;31m✖ %s\033[0m\n' "$(m "$@")" >&2; exit "${DIE_CODE:-2}"; }
 
 getenv() { grep "^$1=" "$ENV_FILE" 2>/dev/null | head -n1 | cut -d= -f2- || true; }
+setenv() {
+  local key="$1" value="$2"
+  if grep -q "^${key}=" "$ENV_FILE" 2>/dev/null; then
+    sed -i "s|^${key}=.*|${key}=${value}|" "$ENV_FILE"
+  else
+    printf '%s=%s\n' "$key" "$value" >> "$ENV_FILE"
+  fi
+}
 version_of() { sed -n 's/.*"version": *"\([^"]*\)".*/\1/p' "$1/apps/api/package.json" 2>/dev/null | head -n1; }
 TS="$(date -u +%Y%m%d-%H%M%S)"
 CHANGED=""          # 1 depois que o codigo/banco comecaram a ser alterados (a partir daqui, falha = desfazer)
 OLD_VERSION=""; NEW_VERSION=""; DUMP=""; SNAP=""; OLD_SHA=""; OLD_REF=""; STAGE=""
 
 [ -f "$ENV_FILE" ] || die "Arquivo .env nao encontrado: rode primeiro ./infra/install.sh" "No .env file: run ./infra/install.sh first" "未找到 .env:请先运行 ./infra/install.sh"
+if [ -n "$(getenv R2_BUCKET)" ] && [ -z "$(getenv BACKUP_DB_PASSWORD)" ]; then
+  command -v openssl >/dev/null || die "openssl nao encontrado para gerar senha do backup." "openssl is required to generate the backup password." "生成备份密码需要 openssl。"
+  setenv BACKUP_DB_PASSWORD "$(openssl rand -hex 32)"
+fi
+chmod 600 "$ENV_FILE"
 command -v docker >/dev/null || die "Docker nao encontrado." "Docker not found." "未找到 Docker。"
 docker compose version >/dev/null 2>&1 || die "Docker Compose v2 nao encontrado." "Docker Compose v2 not found." "未找到 Docker Compose v2。"
 command -v tar >/dev/null || die "tar nao encontrado." "tar not found." "未找到 tar。"
@@ -255,6 +268,12 @@ say "Construindo (alguns minutos)" "Building (a few minutes)" "正在构建(需�
 compose build || fail "A construcao falhou." "The build failed." "构建失败。"
 say "Migrando o banco (valida o checksum das migracoes ja aplicadas)" "Migrating the database (validates checksums of applied migrations)" "正在迁移数据库(校验已应用迁移的校验和)"
 compose run --rm migrate || fail "A migracao falhou." "The migration failed." "迁移失败。"
+
+if [ -n "$(getenv BACKUP_DB_PASSWORD)" ]; then
+  say "Preparando o papel de backup (somente leitura, bypass RLS)" "Preparing the backup role (read-only, RLS bypass)" "正在准备备份角色(只读,绕过 RLS)"
+  compose up -d --wait postgres || fail "Nao foi possivel atualizar o servico Postgres." "Could not update the Postgres service." "无法更新 Postgres 服务。"
+  compose exec -T postgres sh /docker-entrypoint-initdb.d/02-backup-role.sh || fail "Nao foi possivel preparar o papel de backup." "Could not prepare the backup role." "无法准备备份角色。"
+fi
 
 # ---------------------------------------------------------------- 5) reiniciar e 6) saude
 say "Reiniciando" "Restarting" "正在重启"

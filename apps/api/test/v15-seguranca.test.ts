@@ -496,7 +496,8 @@ describe("V15-18: detector de dados pessoais do diagnostico", () => {
     assert.equal(piiValueReason("1500.75", false), null);
   });
   test("o PDF nao sobe o Chromium com --no-sandbox por padrao", async () => {
-    const src = (await import("node:fs")).readFileSync(new URL("../../src/scripts/diagnostico.ts", import.meta.url).pathname.replace("/dist/", "/").replace("/test/", "/"), "utf8").toString();
+    const { fileURLToPath } = await import("node:url");
+    const src = (await import("node:fs")).readFileSync(fileURLToPath(new URL("../../src/scripts/diagnostico.ts", import.meta.url)), "utf8");
     assert.ok(/DIAGNOSTICO_CHROME_NO_SANDBOX/.test(src) && !/\["--headless", "--disable-gpu", "--no-sandbox"/.test(src));
   });
 });

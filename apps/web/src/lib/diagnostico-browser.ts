@@ -207,9 +207,19 @@ export async function readDiagnosticFiles(files: File[], fallbackCurrency = "", 
     if (unknown) throw new Error(`Não reconheci o status “${unknown.status}” em deposits.csv. Padronize os valores para confirmed, pending, failed ou traduções equivalentes.`);
   } else for (const row of deposits) row.status = "confirmed";
   if (!currencies.size && !/^[A-Z]{3}$/.test(fallbackCurrency.trim().toUpperCase())) throw new Error("Não encontrei o código da moeda em deposits.csv. Informe o código ISO de 3 letras, por exemplo BRL ou USD, antes de importar.");
+  const reportCurrency = [...currencies][0] ?? fallbackCurrency.trim().toUpperCase();
+  for (const table of ["withdrawals", "bonuses", "bets"] as const) {
+    const tableCurrencies = new Set((tables.get(table) ?? []).map((row) => row.currency?.trim().toUpperCase()).filter(Boolean));
+    if ([...tableCurrencies].some((currency) => !/^[A-Z]{3}$/.test(currency))) {
+      throw new Error(`${table}.csv contém uma moeda inválida. Use um código ISO de três letras, como BRL ou USD.`);
+    }
+    if (tableCurrencies.size > 1 || (tableCurrencies.size === 1 && !tableCurrencies.has(reportCurrency))) {
+      throw new Error(`${table}.csv usa uma moeda diferente dos depósitos (${reportCurrency}). Converta os valores ou gere relatórios separados por moeda.`);
+    }
+  }
   return {
     players: tables.get("players") ?? [], deposits, withdrawals: tables.get("withdrawals") ?? [], bonuses: tables.get("bonuses") ?? [], bets: tables.get("bets") ?? [], costs: tables.get("costs") ?? [],
-    currency: [...currencies][0] ?? fallbackCurrency.trim().toUpperCase(), currencyProvided: currencies.size > 0,
+    currency: reportCurrency, currencyProvided: currencies.size > 0,
     depositStatusAssumedConfirmed: !hasDepositStatus,
     coverage: Object.fromEntries(KEYS.map((k) => [k, tables.get(k)?.length ?? 0])) as Record<TableKey, number>,
   };
@@ -278,7 +288,11 @@ export function analyzePeriod(ds: BrowserDataset, from: string, to: string, time
   const inRange = (v: string | undefined) => { const day = dateKey(v, timezone); return !!day && day >= from && day <= to; };
   const deposits = ds.deposits.filter((x) => inRange(x.at) && confirmed(x.status));
   const withdrawals = ds.withdrawals.filter((x) => inRange(x.requested_at));
-  const paid = withdrawals.filter((x) => ["pago", "paid", "success", "successful", "complete", "completed", "approved", "settled"].includes(normalizeStatus(x.status)));
+  const isPaid = (x: Row) => ["pago", "paid", "success", "successful", "complete", "completed", "approved", "settled"].includes(normalizeStatus(x.status));
+  // Saques pagos pertencem ao período em que o dinheiro saiu, não ao período
+  // em que foram solicitados. Solicitações pendentes/recusadas continuam pela
+  // data de solicitação, que é quando entram na fila operacional.
+  const paid = ds.withdrawals.filter((x) => isPaid(x) && inRange(x.paid_at || x.requested_at));
   const pending = withdrawals.filter((x) => !x.status || ["solicitado", "requested", "pending", "pendente", "processing", "in_progress"].includes(normalizeStatus(x.status)));
   const bonuses = ds.bonuses.filter((x) => inRange(x.at));
   const bets = ds.bets.filter((x) => inRange(x.date));
@@ -332,12 +346,15 @@ export function analyzePeriod(ds: BrowserDataset, from: string, to: string, time
   const netRevenue = ds.coverage.bets && ds.coverage.bonuses && costComplete ? ggr - bonusTotal - depositTotal * (fee! / 100) - Math.max(0, ggr) * (tax! / 100) - royaltyTotal : null;
   const methodGroups = groupBy(deposits, (x) => x.method?.trim() || "—");
   const methods = [...methodGroups].map(([k, items]) => ({ key: k, count: items.length, users: new Set(items.map((x) => x.player_id)).size, amount: sum(items.map((x) => num(x.amount) ?? 0)), average: mean(items.map((x) => num(x.amount) ?? 0)) })).sort((a, b) => b.amount - a.amount);
-  const withdrawalMethods = [...groupBy(withdrawals, (x) => x.method?.trim() || "—")].map(([key, items]) => {
-    const paidRows = items.filter((x) => ["pago", "paid", "success", "successful", "complete", "completed", "approved", "settled"].includes(normalizeStatus(x.status)));
-    const pendingRows = items.filter((x) => !x.status || ["solicitado", "requested", "pending", "pendente", "processing", "in_progress"].includes(normalizeStatus(x.status)));
-    const rejectedRows = items.filter((x) => ["recusado", "refused", "rejected", "denied", "cancelado", "cancelled", "canceled"].includes(normalizeStatus(x.status)));
+  const withdrawalMethodKeys = new Set([...withdrawals, ...paid].map((x) => x.method?.trim() || "—"));
+  const withdrawalMethods = [...withdrawalMethodKeys].map((key) => {
+    const all = ds.withdrawals.filter((x) => (x.method?.trim() || "—") === key);
+    const requests = all.filter((x) => inRange(x.requested_at));
+    const paidRows = all.filter((x) => isPaid(x) && inRange(x.paid_at || x.requested_at));
+    const pendingRows = requests.filter((x) => !x.status || ["solicitado", "requested", "pending", "pendente", "processing", "in_progress"].includes(normalizeStatus(x.status)));
+    const rejectedRows = requests.filter((x) => ["recusado", "refused", "rejected", "denied", "cancelado", "cancelled", "canceled"].includes(normalizeStatus(x.status)));
     const times = paidRows.flatMap((w) => { const a = dateOf(w.requested_at)?.getTime(), b = dateOf(w.paid_at)?.getTime(); return a && b && b >= a ? [(b - a) / 3_600_000] : []; });
-    return { key, requests: items.length, paid: paidRows.length, pending: pendingRows.length, rejected: rejectedRows.length, amount: sum(paidRows.map((x) => num(x.amount) ?? 0)), averageHours: mean(times) };
+    return { key, requests: requests.length, paid: paidRows.length, pending: pendingRows.length, rejected: rejectedRows.length, amount: sum(paidRows.map((x) => num(x.amount) ?? 0)), averageHours: mean(times) };
   }).sort((a, b) => b.requests - a.requests);
   const registeredPlayers = ds.players.filter((x) => inRange(x.registered_at));
   const infoByPlayer = new Map(ds.players.map((x) => [x.player_id, x]));

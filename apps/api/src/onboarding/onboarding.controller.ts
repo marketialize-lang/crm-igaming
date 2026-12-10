@@ -22,7 +22,7 @@ interface Stored {
 }
 
 const putSchema = z.object({
-  steps: z.record(z.enum(ONBOARDING_STEPS), z.enum(["done", "skipped", "pending"])).optional(),
+  steps: z.partialRecord(z.enum(ONBOARDING_STEPS), z.enum(["done", "skipped", "pending"])).optional(),
   current: z.enum(ONBOARDING_STEPS).optional(),
   company: z.object({ name: z.string().trim().min(1).max(120), baseCurrency: z.string().regex(/^[A-Z0-9]{3,10}$/) }).optional(),
   /** true conclui o assistente; false o reabre (ex.: pela pagina Tutoriais). */

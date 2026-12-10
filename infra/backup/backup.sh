@@ -1,4 +1,4 @@
-#!/bin/sh
+#!/bin/bash
 # Backup do Postgres para o Cloudflare R2, criptografado com age (criptografia autenticada).
 #
 #   backup.sh keygen              gera um par de chaves: a PUBLICA vai no .env (BACKUP_AGE_RECIPIENT),
@@ -12,7 +12,7 @@
 # O servidor so tem a chave publica: quem invadir o servidor nao consegue ler backups antigos.
 # Recomendado: credencial do R2 SEM permissao de apagar + regra de ciclo de vida no bucket para a retencao
 # (assim um invasor nao apaga os backups). Teste a restauracao uma vez por mes com "verify".
-set -eu
+set -Eeuo pipefail
 
 cmd="${1:-loop}"
 
@@ -24,7 +24,7 @@ if [ "$cmd" = keygen ]; then
   exit 0
 fi
 
-: "${PGHOST:=postgres}" "${PGUSER:=crm_owner}" "${PGDATABASE:=crm}"
+: "${PGHOST:=postgres}" "${PGUSER:=crm_backup}" "${PGDATABASE:=crm}"
 : "${R2_BUCKET:?defina R2_BUCKET}"
 : "${BACKUP_HOUR:=3}" "${BACKUP_RETENTION_DAYS:=30}" "${BACKUP_PREFIX:=crm}" "${BACKUP_PRUNE:=0}"
 export PGHOST PGUSER PGDATABASE
@@ -64,7 +64,12 @@ case "$cmd" in
     need_identity
     obj="${2:-${BACKUP_PREFIX}/$(latest)}"
     echo "[verify] conferindo ${obj}"
-    n=$(rclone cat "r2:${R2_BUCKET}/${obj}" | age -d -i "$IDENTITY" | pg_restore --list | grep -c ';' || true)
+    tmp=$(mktemp)
+    listing="${tmp}.list"
+    trap 'rm -f "$tmp" "$listing"' EXIT
+    rclone cat "r2:${R2_BUCKET}/${obj}" | age -d -i "$IDENTITY" > "$tmp"
+    pg_restore --list "$tmp" > "$listing"
+    n=$(grep -c ';' "$listing" || true)
     [ "$n" -gt 0 ] && echo "[verify] OK: backup legivel, ${n} itens no indice" || { echo "[verify] FALHOU"; exit 1; }
     ;;
   restore)
