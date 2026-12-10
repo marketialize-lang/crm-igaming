@@ -34,14 +34,14 @@ Números marcados como exemplo são ilustrativos e aparecem com o selo "valores 
 18. Tudo isso vira uma fila de dinheiro, com as ações em ordem de valor e quanto cada uma deve render. Você aprova com um clique.
 19. Ou pelo celular. Todo dia o relatório chega no seu Telegram ou WhatsApp, em português, inglês ou chinês. Você responde um código e está aprovado.
 20. E a operação inteira fica no mesmo lugar. Cada funcionário bate o ponto no painel, e as horas, o salário e a comissão de cada um saem calculados. O financeiro fecha o mês com contas a pagar, fluxo de caixa e o resultado de cada casa.
-21. E você ainda ganha oito agentes de inteligência artificial trabalhando para a sua casa. Um responde o suporte, outro ajuda o atendente, outro escreve e traduz as campanhas, outro cria as imagens dos bônus, e outro vigia depósitos, saques e filas. Você cria quantos agentes quiser, cada um com limite de gasto, e nada chega ao jogador sem a sua aprovação.
+21. E você ainda ganha nove agentes de inteligência artificial trabalhando para a sua casa. Um responde o suporte, outro ajuda o atendente, outro escreve e traduz as campanhas, outro cria as imagens dos bônus, e outro vigia depósitos, saques e filas. Você cria quantos agentes quiser, cada um com limite de gasto, e nada chega ao jogador sem a sua aprovação.
 
 ## Parte 4 · Como você começa (~67 s)
 
 22. E o CAIYUAN é seu. A licença vitalícia inclui todos os módulos e casas. Seu técnico instala no próprio servidor, onde os dados permanecem sob seu controle.
 23. O técnico do cliente instala e integra a plataforma seguindo os guias. O suporte vitalício ajuda por mensagem com dúvidas de uso, erros do sistema e instalação. Atualizações futuras são gratuitas e aplicadas pelo script seguro.
 24. O painel funciona em português, inglês, chinês e espanhol. Cada função tem vídeo tutorial nos quatro idiomas. E o suporte é comigo, direto, no WhatsApp e no Telegram.
-25. Para começar, você testa por dois dias. Com trinta dias de dados da sua casa, eu te entrego um diagnóstico de onde o dinheiro está escapando. E na compra você ganha cem milhões de tokens de bônus, para os agentes trabalharem desde o primeiro dia.
+25. Fale comigo para receber seu acesso de avaliação personalizado. A licença inclui suporte vitalício e atualizações grátis. Você gera o diagnóstico no CAIYUAN com seus dados, por dia, semana, mês ou período personalizado. E na compra você ganha cem milhões de tokens de bônus, para os agentes trabalharem desde o primeiro dia.
 26. Cada mês sem enxergar isso é dinheiro que não volta. Clica no botão abaixo do vídeo, fala comigo, e vamos descobrir quanto a sua casa está deixando na mesa.
 
 Cenas novas da v2.1: parte 3, último parágrafo (8 agentes de IA, "crie quantos quiser", limite de gasto, só age com aprovação) e parte 4 (100 milhões de tokens de bônus na compra). Transições com luz atravessando a tela e whoosh sutil; voz com tratamento mais firme e próximo. Cenas da v2: parte 1, parágrafo 6 (sua casa × concorrente que mede lucro; "Um CRM comum": conta depósitos ✓, dispara mensagens ✓, lucro real de cada ação ?) e parte 3, parágrafo 9 (ponto de hoje com horas, salários e comissões; fechamento do mês com contas a pagar, fluxo de caixa e resultado da casa).
@@ -61,4 +61,4 @@ Cenas novas da v2.1: parte 3, último parágrafo (8 agentes de IA, "crie quantos
 | 13–16 | Os motores um a um: bônus riscado, rodadas x dinheiro, radar do GCash, ranking reordenando, selo do jogo do criador |
 | 17–18 | Fila de dinheiro com "Aprovar" clicado; celular com 日报 e código |
 | 19–21 | Cartão da licença, servidor com cadeado, os 4 idiomas, ícones de suporte |
-| 22–23 | Linha do tempo teste → diagnóstico; CTA com WhatsApp e Telegram |
+| 22–23 | Convite individual para avaliação → diagnóstico no CAIYUAN por dia, semana, mês ou período personalizado; os dados permanecem com o cliente; CTA com ícones de marca do WhatsApp e Telegram |

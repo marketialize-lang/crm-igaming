@@ -484,6 +484,10 @@ Editar somente os vídeos afetados pelas mudanças já publicadas, sem criar ví
 
 Ao terminar cada uma, atualize a seção "Estado" no fim deste arquivo com: tarefa · branch · link do PR · resumo de uma linha. Claude revisa e faz o merge.
 
+## T72 — Atualizar VSL após avaliação personalizada e diagnóstico por período
+
+Editar somente trechos existentes da VSL nos quatro idiomas. Remover a promessa de teste fixo de dois dias; explicar que o acesso de avaliação é individual e liberado por convite. Mostrar que o cliente gera no CAIYUAN o diagnóstico da própria operação por dia, semana, mês ou período personalizado, sem enviar seus dados ao vendedor. Atualizar a cena visual do diagnóstico e usar o símbolo oficial do WhatsApp nos pontos visuais correspondentes. Preservar capítulos, preço, licença, nove agentes e restante da narração se não houver divergência comprovada; sincronizar áudio, legendas, animações e durações do player.
+
 ## T61 — Conexão guiada por API de leitura
 
 Dar ao dono uma forma de consultar dados reais da API da própria casa na instalação CAIYUAN dele: importar perfil CAIYUAN/OpenAPI JSON ou configurar rotas GET, autenticação de leitura, mapeamento de eventos e período com fuso; testar amostras; acompanhar paginação, duplicidades e rejeições; e opcionalmente continuar a sincronização depois do intervalo. Segredos e dados permanecem na instalação. A trial hospedada pelo fornecedor não consulta APIs de clientes. Manter o webhook assinado como alternativa para APIs incompatíveis.
@@ -495,6 +499,7 @@ Atualizar somente os roteiros/guias de conexão afetados nos quatro idiomas apó
 | Tarefa | Branch | PR | Resumo |
 | T70 | codex/t70-remover-comprar-licenca | [#70](https://github.com/marketialize-lang/crm-igaming/pull/70) | Botão de compra removido da faixa superior; contato com vendas preservado |
 | T71 | codex/t71-editar-videos-tutoriais | [#71](https://github.com/marketialize-lang/crm-igaming/pull/71) | Vídeos existentes de instalação e Chefe no bolso atualizados em quatro idiomas; tutorial de licença conferido e mantido |
+| T72 | codex/t72-vsl-trial-diagnosis | [#72](https://github.com/marketialize-lang/crm-igaming/pull/72) | VSL editada em quatro idiomas: convite individual, diagnóstico próprio por período, WhatsApp oficial e áudio/legendas sincronizados |
 | T69 | codex/t69-logo-whatsapp | [#69](https://github.com/marketialize-lang/crm-igaming/pull/69) | Ícone de marca do WhatsApp nos contatos de vendas e identificadores do canal |
 | T68 | codex/t68-painel-proprietario | [#68](https://github.com/marketialize-lang/crm-igaming/pull/68) | Central privada com globo e métricas; gestão de avaliação por convite, ativação segura, sem cadastro público nem exportação de leads |
 |---|---|---|---|
