@@ -6,7 +6,9 @@ Formato: `- [ ] (gravidade) o que é · onde · por que importa · origem`
 
 ## Aberto
 
-- [ ] (média) Investigar falha da suíte em `fase2.test.ts`: o cenário de segundo depósito espera `rep.offered >= 1`, mas a execução de CI #427 retornou zero; falha fora do fluxo de convites T73 · `apps/api/test/fase2.test.ts` · CI do PR #73 ficou vermelho e a causa precisa ser triada separadamente · descoberta durante T73
+- [ ] (média) Investigar eventual intermitência em `fase2.test.ts`: uma execução do CI #427 retornou `rep.offered = 0` no cenário de segundo depósito; a execução completa da `main` no CI #429 passou, sem reproduzir a falha · `apps/api/test/fase2.test.ts` · acompanhar as próximas execuções e corrigir se voltar a ocorrer · descoberta durante T73; estado verificado em 2026-12-10
+
+- [ ] (alta) Atualizar o Zod 3 para uma versão corrigida sem quebrar os contratos e defaults atuais. O audit aponta esgotamento de memória ao validar arrays inválidos muito grandes; a correção está somente no Zod >=4.6.6 e não há release corrigida de Zod 3 · `apps/api`, `packages/shared` e schemas consumidores · limitar arrays recebidos e planejar migração Zod 4 com testes de compatibilidade e CI verde antes de publicar · auditoria geral T74, GHSA-mrhx-c7xc-m3w5
 
 - [ ] (alta) Backup opcional para R2 ainda usa `crm_owner` no `pg_dump` e falha em tabelas com `FORCE ROW LEVEL SECURITY`; definir credencial de backup com acesso completo e escopo controlado, sem expor a senha do superusuário ao contêiner de backup · `infra/backup/backup.sh`, `infra/docker-compose.yml` · backups agendados podem não conter cópia válida · diagnóstico do atualizador T56
 

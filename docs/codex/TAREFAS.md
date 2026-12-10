@@ -456,6 +456,10 @@ Central administrativa em hostname, login e navegação separados do CRM de cada
 
 Permitir que o proprietário autorizado gere um convite de teste quando o SMTP estiver ausente ou indisponível. Nesse caso, retornar o link individual de ativação uma única vez, mostrar uma tela de cópia na Central e permitir envio manual ao e-mail informado. Não registrar o token em banco, logs ou listagens; manter expiração de sete dias, uso único e proteção de proprietário. Quando o envio SMTP funcionar, manter o fluxo atual. Aplicar o mesmo fallback ao reenvio. Traduzir estados e instruções nos quatro idiomas. Validar ativação e reuso do link nos dois caminhos.
 
+## T74 — Auditoria geral de qualidade e dependências
+
+Fazer revisão geral da `main`: estado do CI, tipagem, traduções, variáveis de ambiente, dependências e pendências registradas. Corrigir vulnerabilidades com atualizações compatíveis. Não fazer upgrade major se a suíte de compatibilidade não passar. Registrar findings restantes no BACKLOG com severidade, alcance, mitigação e próximo passo; atualizar estados de tarefas que ficaram desatualizados. Diferenciar verificação local, CI, instalação e fluxo autenticado em produção. Não declarar o sistema “100%” enquanto houver achados altos ou verificações pendentes.
+
 ## T64 — Diagnóstico autônomo da operação com métricas por período
 
 Entregar a primeira etapa da consultoria de operação: o responsável importa os próprios exports sem enviar dados pessoais ao CAIYUAN e recebe uma leitura prática de depósitos, retorno, saques, bônus e jogos. A navegação deve detalhar dia, semana, mês e intervalo personalizado, com fuso explícito, comparação com período equivalente e definição/fonte de cada métrica.
@@ -504,7 +508,8 @@ Atualizar somente os roteiros/guias de conexão afetados nos quatro idiomas apó
 | T70 | codex/t70-remover-comprar-licenca | [#70](https://github.com/marketialize-lang/crm-igaming/pull/70) | Botão de compra removido da faixa superior; contato com vendas preservado |
 | T71 | codex/t71-editar-videos-tutoriais | [#71](https://github.com/marketialize-lang/crm-igaming/pull/71) | Vídeos existentes de instalação e Chefe no bolso atualizados em quatro idiomas; tutorial de licença conferido e mantido |
 | T72 | codex/t72-vsl-trial-diagnosis | [#72](https://github.com/marketialize-lang/crm-igaming/pull/72) | VSL editada em quatro idiomas: convite individual, diagnóstico próprio por período, WhatsApp oficial e áudio/legendas sincronizados |
-| T73 | codex/t73-convite-manual-sem-smtp | [#73](https://github.com/marketialize-lang/crm-igaming/pull/73) | Link de ativação copiável como fallback ao SMTP; typecheck da API/web e i18n aprovados; CI bloqueado por falha alheia em `fase2.test.ts` |
+| T73 | codex/t73-convite-manual-sem-smtp | [#73](https://github.com/marketialize-lang/crm-igaming/pull/73) | Link de ativação copiável como fallback ao SMTP; CI #429 passou em `567a18c`; investigar possível intermitência antiga de `fase2.test.ts` permanece no BACKLOG |
+| T74 | codex/t74-auditoria-geral | PR pendente | Dependências atualizadas sem major incompatível; revisão em `docs/codex/REVISAO-GERAL-2026-12-10.md`; vulnerabilidade alta de Zod e falha de backup R2 registrados como pendências |
 | T69 | codex/t69-logo-whatsapp | [#69](https://github.com/marketialize-lang/crm-igaming/pull/69) | Ícone de marca do WhatsApp nos contatos de vendas e identificadores do canal |
 | T68 | codex/t68-painel-proprietario | [#68](https://github.com/marketialize-lang/crm-igaming/pull/68) | Central privada com globo e métricas; gestão de avaliação por convite, ativação segura, sem cadastro público nem exportação de leads |
 |---|---|---|---|
