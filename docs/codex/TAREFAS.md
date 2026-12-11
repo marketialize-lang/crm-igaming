@@ -504,10 +504,24 @@ Incorporar as orientações do pacote `caiyuan-codex-pack.zip` sem alterar códi
 
 Revisar código, dependências, segurança, RLS/escopo por casa, ingestão/PII, finanças, build, instalação/backup, documentação operacional e testes. Corrigir defeitos reproduzíveis com regressões; validar typecheck, suíte API com Postgres, demais pacotes, build web, i18n, env/compose e auditoria de dependências. Registrar pendências reais em BACKLOG, abrir PR próprio e não fazer merge nem deploy na VPS sem aprovação.
 
+## T77 — Remover aviso de armazenamento da ativação por convite
+
+**Pedido do Rafael:** não exibir na tela de ativação o aviso de que os dados ficam nesta instalação hospedada.
+
+**Fazer:**
+- Remover o checkbox e as mensagens `hostedNotice`/`hostedConsent` da ativação nos quatro idiomas (`pt-BR`, `en`, `zh-CN`, `es`).
+- Remover o requisito `acceptHostedData` do formulário, do tipo do cliente, da validação da API e do contrato documentado do endpoint. A ativação continua exigindo convite válido, nome, senha com os limites atuais e token de uso único.
+- Atualizar o teste de ativação para provar que o endpoint funciona sem `acceptHostedData`; manter as regressões de senha, convite e uso único.
+
+**Fora do escopo:** textos de privacidade em documentação e páginas de venda não mudam; a solicitação cobre o aviso desta tela.
+
+**Pronto quando:** teste direcionado, typecheck, verificação i18n e CI passam; prévia aprovada preservada; Estado atualizado. Abrir PR para `main`, sem mesclar ou publicar na VPS.
+
 ## Estado
 
 | Tarefa | Branch | PR | Resumo |
 |---|---|---|---|
+| T77 | codex/t77-remover-aviso-ativacao | [#77](https://github.com/marketialize-lang/crm-igaming/pull/77) | Removidos aviso/checkbox e requisito de aceite no endpoint; validação do convite e uso único preservados; quatro idiomas alinhados; typecheck, i18n e CI #467 verdes. PR aberto; VPS ainda não atualizada. |
 | T76 | codex/t76-auditoria-geral | [#76](https://github.com/marketialize-lang/crm-igaming/pull/76) | Auditoria ampla com achados corrigidos e regressões. Removeu o argumento inseguro `--tunnel TOKEN`, atualizou exemplos e oito vídeos existentes de instalação/instalação em nuvem nos quatro idiomas; regressão do instalador 3/3 e suíte API 557/557. Build Compose limpo reproduziu e corrigiu o erro por ausência de `patches/`; todos os serviços base/demo passaram em `docker compose --parallel 1 ... build`, e a CI #464 agora repete esse build. CI #464 passou completa: typecheck, testes, variáveis, i18n, Next (66 páginas) e Docker. Vídeos mantêm duração/áudio, H.264/AAC, 1920×1080, abaixo de 25 MiB e quadros revisados. Não houve deploy na VPS; pendências restantes no BACKLOG são decisões comerciais/jurídicas, dependências de operadores/provedores ou lacunas de cobertura. Auditoria não prova inexistência de todo defeito futuro. |
 | T75 | codex/t75-caiyuan-workflow-pack | [#75](https://github.com/marketialize-lang/crm-igaming/pull/75) | Regras reconciliadas; guia real de vídeos/VSL; divergências e pendências registradas; CI #434 verde no commit b352069a |
 | T70 | codex/t70-remover-comprar-licenca | [#70](https://github.com/marketialize-lang/crm-igaming/pull/70) | Botão de compra removido da faixa superior; contato com vendas preservado |

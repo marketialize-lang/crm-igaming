@@ -70,7 +70,7 @@ describe("avaliações por convite", () => {
     const activation = await fetch(`${ctx.url}/trial-invites/accept`, {
       method: "POST",
       headers: { "content-type": "application/json", "x-crm-request": "1" },
-      body: JSON.stringify({ token, name: "Pessoa Teste", password: "senha-segura-dez-123", acceptHostedData: true }),
+      body: JSON.stringify({ token, name: "Pessoa Teste", password: "senha-segura-dez-123" }),
     });
     const activationBody = await activation.text();
     assert.equal(activation.status, 201, activationBody);
@@ -97,7 +97,7 @@ describe("avaliações por convite", () => {
     const reused = await fetch(`${ctx.url}/trial-invites/accept`, {
       method: "POST",
       headers: { "content-type": "application/json", "x-crm-request": "1" },
-      body: JSON.stringify({ token, name: "Pessoa Teste", password: "senha-segura-dez-123", acceptHostedData: true }),
+      body: JSON.stringify({ token, name: "Pessoa Teste", password: "senha-segura-dez-123" }),
     });
     assert.equal(reused.status, 400, "token já consumido não pode ser reutilizado");
   });

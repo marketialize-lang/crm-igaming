@@ -19,7 +19,6 @@ export default function InviteActivationPage() {
   const [name, setName] = useState("");
   const [password, setPassword] = useState("");
   const [confirm, setConfirm] = useState("");
-  const [acceptHostedData, setAcceptHostedData] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const [apiKey, setApiKey] = useState<{ publicKey: string; secret: string; webhookUrl: string } | null>(null);
@@ -36,10 +35,9 @@ export default function InviteActivationPage() {
     event.preventDefault();
     setError("");
     if (password !== confirm) return setError(t("errors.mismatch"));
-    if (!acceptHostedData) return setError(t("errors.hostedConsent"));
     setBusy(true);
     try {
-      const result = await ds.acceptProductOwnerTrialInvite({ token, name, password, acceptHostedData: true });
+      const result = await ds.acceptProductOwnerTrialInvite({ token, name, password });
       await qc.invalidateQueries();
       if (result.apiKey) setApiKey(result.apiKey);
       else router.replace("/");
@@ -89,12 +87,8 @@ export default function InviteActivationPage() {
             <label className="grid gap-1.5 text-sm"><span className="label">{t("name")}</span><input className="input" autoComplete="name" value={name} onChange={(e) => setName(e.target.value)} minLength={2} maxLength={120} required /></label>
             <label className="grid gap-1.5 text-sm"><span className="label">{t("password")}</span><input className="input" type="password" autoComplete="new-password" value={password} onChange={(e) => setPassword(e.target.value)} minLength={10} maxLength={200} required /><span className="text-xs text-muted">{t("passwordRule")}</span></label>
             <label className="grid gap-1.5 text-sm"><span className="label">{t("confirmPassword")}</span><input className="input" type="password" autoComplete="new-password" value={confirm} onChange={(e) => setConfirm(e.target.value)} minLength={10} maxLength={200} required /></label>
-            <label className="flex items-start gap-2 rounded-xl border border-line bg-bg p-3 text-xs leading-relaxed text-muted">
-              <input className="mt-0.5 accent-accent" type="checkbox" checked={acceptHostedData} onChange={(e) => setAcceptHostedData(e.target.checked)} />
-              <span>{t("hostedNotice")}</span>
-            </label>
             {error && <p role="alert" className="rounded-lg border border-red-500/30 bg-red-500/10 px-3 py-2 text-sm text-red-300">{error}</p>}
-            <button className="btn-primary flex w-full justify-center" type="submit" disabled={busy || !token || !acceptHostedData}>
+            <button className="btn-primary flex w-full justify-center" type="submit" disabled={busy || !token}>
               <KeyRound size={15} />{busy ? "…" : t("activate")}
             </button>
           </form>

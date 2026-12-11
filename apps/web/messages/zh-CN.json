@@ -1653,7 +1653,6 @@
     "password": "设置密码",
     "confirmPassword": "确认密码",
     "passwordRule": "至少使用 10 个字符。",
-    "hostedNotice": "我了解，评估期间的数据存储在此 CAIYUAN 托管实例中。",
     "activate": "激活访问",
     "login": "前往登录",
     "keyTitle": "连接您的站点",
@@ -1667,7 +1666,6 @@
     "continue": "进入 CAIYUAN",
     "errors": {
       "mismatch": "两次密码不一致。",
-      "hostedConsent": "请确认评估数据的存储位置。",
       "invalid": "邀请无效、已过期或已使用。",
       "emailInUse": "此邮箱已关联 CAIYUAN 账户。",
       "generic": "无法激活访问权限，请重试。"

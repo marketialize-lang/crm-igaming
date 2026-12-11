@@ -191,7 +191,7 @@ export interface DataSource {
   productOwnerCreateTrial(input: ProductOwnerTrialInput): Promise<{ id: string; status: "sent" | "manual"; expiresAt: string; activationUrl?: string }>;
   productOwnerResendTrial(inviteId: string): Promise<{ status: "sent" | "manual"; expiresAt: string; activationUrl?: string }>;
   productOwnerExtendTrial(tenantId: string, days: number): Promise<{ trialEndsAt: string }>;
-  acceptProductOwnerTrialInvite(input: { token: string; name: string; password: string; acceptHostedData: true }): Promise<{ apiKey: { publicKey: string; secret: string; webhookUrl: string } | null }>;
+  acceptProductOwnerTrialInvite(input: { token: string; name: string; password: string }): Promise<{ apiKey: { publicKey: string; secret: string; webhookUrl: string } | null }>;
   productOwnerCreateSale(input: { companyName: string; customerName: string; country: string; trialSignupId?: string | null }): Promise<{ id: string }>;
   productOwnerTransition(saleId: string, action: ProductOwnerSaleAction): Promise<{ ok: true }>;
 }

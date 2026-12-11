@@ -1653,7 +1653,6 @@
     "password": "Crear contraseña",
     "confirmPassword": "Confirmar contraseña",
     "passwordRule": "Use al menos 10 caracteres.",
-    "hostedNotice": "Entiendo que, durante la evaluación, los datos se almacenan en esta instalación alojada de CAIYUAN.",
     "activate": "Activar acceso",
     "login": "Ir al inicio de sesión",
     "keyTitle": "Conexión de su casa",
@@ -1667,7 +1666,6 @@
     "continue": "Entrar en CAIYUAN",
     "errors": {
       "mismatch": "Las contraseñas no coinciden.",
-      "hostedConsent": "Confirme dónde se almacenan los datos de evaluación.",
       "invalid": "La invitación no es válida, venció o ya se utilizó.",
       "emailInUse": "Este correo ya está asociado a una cuenta de CAIYUAN.",
       "generic": "No se pudo activar el acceso. Inténtelo de nuevo."
