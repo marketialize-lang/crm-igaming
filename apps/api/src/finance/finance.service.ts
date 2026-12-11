@@ -133,8 +133,16 @@ export class FinanceService {
   async closedPeriods(tx: Tx): Promise<Set<string>> {
     return new Set((await rows(tx, sql`select period from fin_periods`)).map((r) => r.period as string));
   }
-  async assertOpen(tx: Tx, d: string): Promise<void> {
-    if ((await this.closedPeriods(tx)).has(periodOf(d))) throw new ApiException(HttpStatus.CONFLICT, "period_closed", `periodo ${periodOf(d)} fechado: reabra com justificativa para alterar`);
+  private async lockPeriod(tx: Tx, tenantId: string, period: string): Promise<void> {
+    await tx.execute(sql`select finance_lock_period(${tenantId}::uuid, ${period})`);
+  }
+  private async periodIsOpen(tx: Tx, tenantId: string, period: string): Promise<boolean> {
+    await this.lockPeriod(tx, tenantId, period);
+    return !(await one(tx, sql`select 1 from fin_periods where period = ${period}`));
+  }
+  async assertOpen(tx: Tx, tenantId: string, d: string): Promise<void> {
+    const period = periodOf(d);
+    if (!(await this.periodIsOpen(tx, tenantId, period))) throw new ApiException(HttpStatus.CONFLICT, "period_closed", `periodo ${period} fechado: reabra com justificativa para alterar`);
   }
 
   getConfig(user: SessionUser) {
@@ -304,7 +312,7 @@ export class FinanceService {
       const ids: string[] = [];
       for (let i = 0; i < n; i++) {
         const cd = n > 1 ? dues[i]! : comp;
-        await this.assertOpen(tx, cd);
+        await this.assertOpen(tx, user.tenantId, cd);
         const rate = await this.rate(tx, base, currency, cd);
         const r = await one(tx, sql`insert into fin_entries (tenant_id, direction, description, category_id, cost_center_id, account_id, party_id, brand_id, country, currency, amount, fx_rate, amount_base,
             competence_date, due_date, group_id, installment_no, installments_total, attachment_url, notes, created_by)
@@ -332,7 +340,7 @@ export class FinanceService {
       const comp = e.comp_s as string;
       const identity = b.categoryId !== undefined || b.amount !== undefined || b.costCenterId !== undefined || b.brandId !== undefined || b.country !== undefined
         || b.dueDate !== undefined || b.partyId !== undefined || b.accountId !== undefined || b.description !== undefined || b.attachmentUrl !== undefined; // V15-9: campos contabeis tambem
-      if (identity) await this.assertOpen(tx, comp);
+      if (identity) await this.assertOpen(tx, user.tenantId, comp);
       if (e.source && (b.amount !== undefined || b.categoryId !== undefined || b.brandId !== undefined || b.country !== undefined)) throw badRequest("lancamento automatico: so e possivel mudar centro de custo, parte e observacao (valor e categoria seguem a origem)");
       if (b.amount !== undefined && toCents(e.paid_amount) > 0) throw badRequest("lancamento com baixa nao pode mudar o valor: estorne a baixa antes");
       if (b.categoryId && !(await one(tx, sql`select 1 from fin_categories where id = ${b.categoryId}`))) throw badRequest("categoria invalida");
@@ -355,7 +363,7 @@ export class FinanceService {
     return this.db.withTenant(user.tenantId, async (tx) => {
       const e = await this.loadEntry(tx, entryId);
       if (toCents(e.paid_amount) > 0) throw badRequest("lancamento com baixa: estorne as baixas antes de cancelar");
-      await this.assertOpen(tx, e.comp_s);
+      await this.assertOpen(tx, user.tenantId, e.comp_s);
       await tx.execute(sql`update fin_entries set status = 'canceled', notes = coalesce(${reason ?? null}, notes), updated_at = now() where id = ${entryId}`);
       await this.audit.log(tx, user.tenantId, user, "finance.entry.cancel", { type: "fin_entry", id: entryId }, { reason: reason ?? null, source: e.source }, ip);
       return { ok: true };
@@ -376,7 +384,7 @@ export class FinanceService {
     const amountC = b.amount !== undefined ? toCents(b.amount) : remaining;
     if (amountC <= 0 || amountC > remaining) throw badRequest("valor da baixa maior que o saldo em aberto");
     const paidOn = b.paidOn ?? this.today();
-    await this.assertOpen(tx, paidOn);
+    await this.assertOpen(tx, tid, paidOn);
     const accountId = b.accountId ?? e.account_id ?? null;
     const base = await this.baseCurrency(tx, tid);
     const rate = await this.rate(tx, base, e.currency, paidOn);
@@ -404,7 +412,7 @@ export class FinanceService {
     return this.db.withTenant(user.tenantId, async (tx) => {
       const s = await one(tx, sql`select *, to_char(paid_on,'YYYY-MM-DD') as paid_s from fin_settlements where id = ${settlementId} and voided_at is null for update`);
       if (!s) throw notFound("baixa");
-      await this.assertOpen(tx, s.paid_s);
+      await this.assertOpen(tx, user.tenantId, s.paid_s);
       await tx.execute(sql`update fin_settlements set voided_at = now() where id = ${settlementId}`);
       await tx.execute(sql`update fin_bank_lines set status = 'pending', settlement_id = null where settlement_id = ${settlementId}`);
       await this.refreshPaid(tx, s.entry_id);
@@ -424,11 +432,19 @@ export class FinanceService {
     const base = await this.baseCurrency(tx, tenantId);
     const today = this.today();
     const horizon = addDays(today, cfg.horizonDays);
-    const closed = await this.closedPeriods(tx);
     const recs = await rows(tx, sql`select *, amount::text as amount, to_char(start_date,'YYYY-MM-DD') as start_s, to_char(end_date,'YYYY-MM-DD') as end_s from fin_recurrences where active ${recurrenceId ? sql`and id = ${recurrenceId}` : sql``}`);
+    const occurrences = recs.map((r) => ({
+      recurrence: r,
+      dates: recurrenceDates({ frequency: r.frequency, intervalN: r.interval_n, startDate: r.start_s, endDate: r.end_s }, r.start_s, horizon),
+    }));
+    // Adquire todos os locks em ordem estavel para evitar deadlocks quando um job
+    // gera ocorrencias em varios meses enquanto outro fecha algum deles.
+    const periods = [...new Set(occurrences.flatMap((x) => x.dates.map(periodOf)))].sort();
+    for (const period of periods) await this.lockPeriod(tx, tenantId, period);
+    const closed = await this.closedPeriods(tx);
     let n = 0;
-    for (const r of recs) {
-      for (const d of recurrenceDates({ frequency: r.frequency, intervalN: r.interval_n, startDate: r.start_s, endDate: r.end_s }, r.start_s, horizon)) {
+    for (const { recurrence: r, dates } of occurrences) {
+      for (const d of dates) {
         if (closed.has(periodOf(d))) continue;
         const rate = await this.rate(tx, base, r.currency, d);
         const ins = await one(tx, sql`insert into fin_entries (tenant_id, direction, description, category_id, cost_center_id, account_id, party_id, brand_id, country, currency, amount, fx_rate, amount_base,
@@ -486,6 +502,7 @@ export class FinanceService {
   closePeriod(user: SessionUser, period: string, ip?: string) {
     return this.db.withTenant(user.tenantId, async (tx) => {
       if (!PERIOD.test(period)) throw badRequest("periodo invalido (AAAA-MM)");
+      await this.lockPeriod(tx, user.tenantId, period);
       if (lastDayOf(period) >= this.today()) throw badRequest("so e possivel fechar meses ja encerrados");
       const ins = await one(tx, sql`insert into fin_periods (tenant_id, period, closed_by) values (${user.tenantId}, ${period}, ${user.id}) on conflict do nothing returning period`);
       if (!ins) throw new ApiException(HttpStatus.CONFLICT, "already_closed", "periodo ja fechado");
@@ -496,6 +513,8 @@ export class FinanceService {
   }
   reopenPeriod(user: SessionUser, period: string, reason: string, ip?: string) {
     return this.db.withTenant(user.tenantId, async (tx) => {
+      if (!PERIOD.test(period)) throw badRequest("periodo invalido (AAAA-MM)");
+      await this.lockPeriod(tx, user.tenantId, period);
       if (reason.trim().length < 5) throw badRequest("informe o motivo da reabertura (min. 5 caracteres)");
       if (!(await one(tx, sql`select 1 from fin_periods where period = ${period}`))) throw notFound("periodo fechado");
       // V15-9: o evento de reabertura vai ANTES e na mesma transacao: o banco (trigger) so deixa apagar o fechamento com ele.
@@ -512,7 +531,7 @@ export class FinanceService {
   }
   putBudgets(user: SessionUser, b: z.infer<typeof budgetSchema>, ip?: string) {
     return this.db.withTenant(user.tenantId, async (tx) => {
-      await this.assertOpen(tx, `${b.period}-01`);
+      await this.assertOpen(tx, user.tenantId, `${b.period}-01`);
       for (const it of b.items) {
         if (it.amountBase === 0) {
           await tx.execute(sql`delete from fin_budgets where period = ${b.period} and category_id = ${it.categoryId} and cost_center_id is not distinct from ${it.costCenterId ?? null}`);

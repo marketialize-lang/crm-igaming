@@ -154,7 +154,13 @@ docker compose -f infra/docker-compose.yml --env-file .env --profile backup run 
 rm infra/backup/keys/age.key
 ```
 
-Outros comandos: `once` (backup agora), `list` (lista os backups), `restore crm/2026-11-18T030000Z.dump.age` (substitui os dados atuais; também exige a chave privada em `infra/backup/keys/age.key`).
+Outros comandos: `once` (backup agora) e `list` (lista os backups). A restauração usa um serviço descartável com o papel `crm_owner`, separado do serviço diário de leitura:
+
+```bash
+docker compose -f infra/docker-compose.yml --env-file .env --profile backup-restore run --build --rm backup-restore restore crm/AAAA-MM-DDTHHMMSSZ.dump.age
+```
+
+Ela substitui os objetos correspondentes no banco e exige a chave privada em `infra/backup/keys/age.key`. Mantenha a aplicação parada e confira o nome do arquivo antes de executar.
 
 ---
 

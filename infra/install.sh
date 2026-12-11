@@ -139,6 +139,10 @@ msg() {
     en:openssl) echo "Failed: openssl is required to generate secrets.";;
     zh-CN:openssl) echo "检查失败：生成密钥需要 openssl。";;
     es:openssl) echo "Error: se necesita openssl para generar secretos.";;
+    pt-BR:r2_incomplete) echo "Configuração R2 incompleta: backup diário não será ativado. Preencha bucket, endpoint, access key, secret key e chave pública age.";;
+    en:r2_incomplete) echo "R2 configuration is incomplete: daily backups will stay disabled. Set the bucket, endpoint, access key, secret key, and age public key.";;
+    zh-CN:r2_incomplete) echo "R2 配置不完整：每日备份将保持关闭。请填写存储桶、端点、访问密钥、密钥和 age 公钥。";;
+    es:r2_incomplete) echo "La configuración de R2 está incompleta: las copias diarias seguirán desactivadas. Complete bucket, endpoint, access key, secret key y clave pública de age.";;
     pt-BR:need_tty) echo "Use --local, --tunnel --host HOST (com TUNNEL_TOKEN no ambiente) ou --domain HOST --email E-MAIL sem terminal.";;
     pt-BR:email) echo "E-mail do administrador inválido. Use --admin-email nome@empresa.com.";;
     en:email) echo "Invalid administrator email. Use --admin-email name@example.com.";;
@@ -341,10 +345,16 @@ case "$MODE" in
     [ -n "$EMAIL" ] || die "$(msg https_email)"
     setenv CRM_DOMAIN "$DOMAIN"; setenv ACME_EMAIL "$EMAIL"; setenv PUBLIC_BASE_URL "https://$DOMAIN"
     setenv HTTP_BIND 0.0.0.0; setenv HTTP_PORT 80; setenv HTTPS_BIND 0.0.0.0; setenv HTTPS_PORT 443
+    # A previously configured Tunnel must not keep running after switching modes.
+    setenv TUNNEL_TOKEN ""
+    "${COMPOSE[@]}" --profile tunnel stop cloudflared >/dev/null 2>&1 || true
     ;;
   local)
     setenv HTTP_BIND 127.0.0.1; setenv HTTPS_BIND 127.0.0.1; setenv HTTP_PORT 8080; setenv HTTPS_PORT 8443
     setenv PUBLIC_BASE_URL "http://localhost:8080"
+    # Keep a stale token from re-enabling public ingress on a later update.
+    setenv TUNNEL_TOKEN ""
+    "${COMPOSE[@]}" --profile tunnel stop cloudflared >/dev/null 2>&1 || true
     warn "Modo LOCAL: so para testes. O painel fica em 127.0.0.1:8080 (acesse por tunel SSH). Nao use com dados reais."
     ;;
   *) die "modo desconhecido: $MODE" ;;
@@ -402,18 +412,29 @@ if [ "$TRIAL" = 1 ]; then
 fi
 
 PROFILES=()
+BACKUP_PROFILE_ENABLED=0
 [ "$MODE" = tunnel ] && PROFILES+=(--profile tunnel)
 [ "$(getenv WA_PLUGINS)" = qr ] && [ "$(getenv PLUGIN_ENABLED)" = 1 ] && PROFILES+=(--profile whatsapp-qr)
 [ "$(getenv TRIAL_MODE)" = 1 ] && PROFILES+=(--profile saas-trial)
 [ "$(getenv SCALE)" = 1 ] && PROFILES+=(--profile scale)
 [ "$(getenv DEMO_MODE)" = 1 ] && PROFILES+=(--profile demo)
-if [ -n "$(getenv R2_BUCKET)" ]; then
-  ensure_secret BACKUP_DB_PASSWORD "$(randpw 32)"
-  if [ -n "$(getenv BACKUP_AGE_RECIPIENT)" ]; then PROFILES+=(--profile backup)
-  else warn "R2 configurado, mas sem BACKUP_AGE_RECIPIENT: backup NAO ligado. Gere a chave: docker compose -f infra/docker-compose.yml --env-file .env --profile backup run --rm backup keygen"; fi
+R2_CONFIGURED="$(getenv R2_BUCKET)$(getenv R2_ENDPOINT)$(getenv R2_ACCESS_KEY_ID)$(getenv R2_SECRET_ACCESS_KEY)$(getenv BACKUP_AGE_RECIPIENT)"
+if [ -n "$R2_CONFIGURED" ]; then
+  if [ -n "$(getenv R2_BUCKET)" ] && [ -n "$(getenv R2_ENDPOINT)" ] && \
+     [ -n "$(getenv R2_ACCESS_KEY_ID)" ] && [ -n "$(getenv R2_SECRET_ACCESS_KEY)" ] && \
+     [ -n "$(getenv BACKUP_AGE_RECIPIENT)" ]; then
+    ensure_secret BACKUP_DB_PASSWORD "$(randpw 32)"
+    PROFILES+=(--profile backup)
+    BACKUP_PROFILE_ENABLED=1
+  else
+    warn "$(msg r2_incomplete)"
+    # If an older install left the profile running, stop it rather than leave
+    # a restart loop with incomplete R2 credentials.
+    "${COMPOSE[@]}" --profile backup stop backup >/dev/null 2>&1 || true
+  fi
 fi
 
-if [ -n "$(getenv BACKUP_DB_PASSWORD)" ]; then
+if [ "$BACKUP_PROFILE_ENABLED" = 1 ] && [ -n "$(getenv BACKUP_DB_PASSWORD)" ]; then
   say "Preparando o usuario de backup isolado (somente leitura, ignora RLS para copiar o banco completo)"
   "${COMPOSE[@]}" up -d --wait postgres
   "${COMPOSE[@]}" exec -T postgres sh /docker-entrypoint-initdb.d/02-backup-role.sh

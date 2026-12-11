@@ -77,6 +77,15 @@ tar -xzf backups/code-AAAAMMDD-HHMMSS-vX.Y.Z.tar.gz        # devolve o código a
 ./infra/install.sh                                           # reconstrói e sobe
 ```
 
+Para restaurar um backup criptografado do R2, use o serviço descartável de recuperação. O serviço diário continua usando o papel somente leitura `crm_backup`; a senha de `crm_owner` só é fornecida ao container durante esta execução:
+
+```bash
+docker compose -f infra/docker-compose.yml --env-file .env up -d --wait postgres redis
+docker compose -f infra/docker-compose.yml --env-file .env --profile backup-restore run --build --rm backup-restore restore crm/AAAA-MM-DDTHHMMSSZ.dump.age
+```
+
+O restore substitui os objetos correspondentes no banco. Mantenha a aplicação parada e confirme o arquivo antes de executar.
+
 ## Boas práticas
 
 - Copie a pasta `backups/` para **fora do servidor** (ou use o backup diário no Cloudflare R2, ver `INSTALACAO.md`). Backup só no mesmo servidor não protege contra perda do servidor.

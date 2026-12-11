@@ -77,6 +77,15 @@ tar -xzf backups/code-YYYYMMDD-HHMMSS-vX.Y.Z.tar.gz        # 恢复之前的代�
 ./infra/install.sh                                           # 重新构建并启动
 ```
 
+恢复 R2 加密备份时，请使用一次性恢复服务。日常备份服务仍使用只读角色 `crm_backup`；`crm_owner` 密码仅在本次临时容器运行期间提供：
+
+```bash
+docker compose -f infra/docker-compose.yml --env-file .env up -d --wait postgres redis
+docker compose -f infra/docker-compose.yml --env-file .env --profile backup-restore run --build --rm backup-restore restore crm/YYYY-MM-DDTHHMMSSZ.dump.age
+```
+
+此操作会替换数据库中对应的对象。执行前请保持应用停止，并确认备份文件名无误。
+
 ## 最佳实践
 
 - 把 `backups/` 文件夹复制到**服务器之外**(或使用 Cloudflare R2 每日备份,见 `INSTALLATION.md`)。只存在同一台服务器上的备份,无法在服务器丢失时保护您。

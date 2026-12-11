@@ -124,10 +124,10 @@ docker compose -f infra/docker-compose.yml --env-file .env --profile backup run 
 Restore (replaces current data):
 
 ```bash
-docker compose -f infra/docker-compose.yml --env-file .env --profile backup run --rm backup restore crm/2026-11-18T030000Z.dump.age
+docker compose -f infra/docker-compose.yml --env-file .env --profile backup-restore run --build --rm backup-restore restore crm/YYYY-MM-DDTHHMMSSZ.dump.age
 ```
 
-Before verifying or restoring, temporarily place the private key at `infra/backup/keys/age.key`, then remove it from the server immediately after use. Run `backup verify` monthly to check that a stored object can be decrypted and inspected. Restore replaces the current database; test it only in a separate environment unless replacement is intended.
+Before verifying or restoring, temporarily place the private key at `infra/backup/keys/age.key`, then remove it from the server immediately after use. Run `backup verify` monthly to check that a stored object can be decrypted and inspected. The daily backup container remains read-only; restore runs in a one-shot container with the `crm_owner` role. It replaces matching database objects, so keep the application stopped and verify the object name first.
 
 ---
 

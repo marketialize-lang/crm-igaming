@@ -125,10 +125,10 @@ docker compose -f infra/docker-compose.yml --env-file .env --profile backup run 
 恢复（会覆盖当前数据）：
 
 ```bash
-docker compose -f infra/docker-compose.yml --env-file .env --profile backup run --rm backup restore crm/2026-11-18T030000Z.dump.age
+docker compose -f infra/docker-compose.yml --env-file .env --profile backup-restore run --build --rm backup-restore restore crm/YYYY-MM-DDTHHMMSSZ.dump.age
 ```
 
-恢复前，请临时将私钥放到 `infra/backup/keys/age.key`，完成后立即从服务器删除。每月运行 `backup verify` 检查对象能否解密并读取。恢复会替换当前数据库；除非确认要覆盖数据，否则请只在独立环境测试。
+验证或恢复前，请临时将私钥放到 `infra/backup/keys/age.key`，完成后立即从服务器删除。每月运行 `backup verify` 检查对象能否解密并读取。日常备份容器仍为只读；恢复会在一次性容器中使用 `crm_owner` 角色，并替换对应的数据库对象。请先停止应用并核对备份文件名。
 
 ---
 

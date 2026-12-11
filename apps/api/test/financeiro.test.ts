@@ -414,6 +414,102 @@ describe("lancamentos automaticos", () => {
 });
 
 describe("periodo fechado, fluxo de caixa e conciliacao", () => {
+  test("fechamento e lancamentos concorrentes usam o mesmo lock transacional por tenant/mes", async () => {
+    const { default: pg } = await import("pg");
+    const tenantB = ctx.b.tenantId;
+    const qB = (query: string, params: unknown[] = []) => ownerQuery(tenantB, query, params);
+    const ownerId = (await qB(`select id from users where role = 'owner' limit 1`))[0].id as string;
+    const categoryId = (await qB(`select id from fin_categories where code = '3.99' limit 1`))[0].id as string;
+    const writerFirstPeriod = "1901-01";
+    const writerFirst = new pg.Client({ connectionString: process.env.DATABASE_OWNER_URL });
+    await writerFirst.connect();
+    try {
+      await writerFirst.query("begin");
+      await writerFirst.query("select set_config('app.tenant_id', $1, true)", [tenantB]);
+      await writerFirst.query("select finance_lock_period($1::uuid, $2)", [tenantB, writerFirstPeriod]);
+      const closing = api(ctx.url, ownerB, `/finance/periods/${writerFirstPeriod}/close`, json({}));
+      await new Promise((resolve) => setTimeout(resolve, 80));
+      await writerFirst.query(`insert into fin_entries (tenant_id, direction, description, category_id, currency, amount, fx_rate, amount_base, competence_date)
+        values ($1, 'out', 'concorrencia writer first', $2, 'USD', 1, 1, 1, '1901-01-10')`, [tenantB, categoryId]);
+      await writerFirst.query("commit");
+      assert.equal((await closing).status, 200, "fechamento espera o escritor terminar sob o mesmo lock");
+      assert.equal((await qB(`select count(*)::int as n from fin_entries where description = 'concorrencia writer first'`))[0].n, 1);
+    } catch (error) {
+      await writerFirst.query("rollback").catch(() => undefined);
+      throw error;
+    } finally {
+      await writerFirst.end();
+    }
+
+    const closeFirstPeriod = "1902-02";
+    const closer = new pg.Client({ connectionString: process.env.DATABASE_OWNER_URL });
+    await closer.connect();
+    try {
+      await closer.query("begin");
+      await closer.query("select set_config('app.tenant_id', $1, true)", [tenantB]);
+      await closer.query("select finance_lock_period($1::uuid, $2)", [tenantB, closeFirstPeriod]);
+      await closer.query("insert into fin_periods (tenant_id, period, closed_by) values ($1, $2, $3)", [tenantB, closeFirstPeriod, ownerId]);
+      const writing = api(ctx.url, ownerB, "/finance/entries", json({
+        direction: "out", description: "concorrencia close first", categoryId, amount: 1, competenceDate: "1902-02-10",
+      }));
+      await new Promise((resolve) => setTimeout(resolve, 80));
+      await closer.query("commit");
+      const result = await writing;
+      assert.equal(result.status, 409, JSON.stringify(result.body));
+      assert.equal(result.body.error.code, "period_closed");
+      assert.equal((await qB(`select count(*)::int as n from fin_entries where description = 'concorrencia close first'`))[0].n, 0);
+    } catch (error) {
+      await closer.query("rollback").catch(() => undefined);
+      throw error;
+    } finally {
+      await closer.end();
+    }
+  });
+
+  test("duas linhas concorrentes nao podem conciliar a mesma baixa", async () => {
+    const { default: pg } = await import("pg");
+    const today = new Date().toISOString().slice(0, 10);
+    const accountId = (await api(ctx.url, owner, "/finance/accounts", json({ name: "Conta corrida conciliacao", currency: "USD", openingDate: today }))).body.id as string;
+    const entry = await api(ctx.url, owner, "/finance/entries", json({
+      direction: "out", description: "baixa para concorrencia", categoryId: cat("other"), currency: "USD", amount: 42, competenceDate: today, dueDate: today,
+    }));
+    assert.equal(entry.status, 201, JSON.stringify(entry.body));
+    const settlement = await api(ctx.url, owner, `/finance/entries/${entry.body.ids[0]}/settle`, json({ amount: 42, paidOn: today, accountId }));
+    assert.equal(settlement.status, 200, JSON.stringify(settlement.body));
+    const descriptions = ["conciliacao concorrente A", "conciliacao concorrente B"];
+    const imported = await api(ctx.url, owner, "/finance/recon/import", json({ accountId, lines: descriptions.map((description) => ({ date: today, description, amount: -42 })) }));
+    assert.equal(imported.status, 200, JSON.stringify(imported.body));
+    const lines = await q(`select id, description from fin_bank_lines where account_id = $1 and description = any($2::text[]) order by description`, [accountId, descriptions]);
+    assert.equal(lines.length, 2);
+
+    const blocker = new pg.Client({ connectionString: process.env.DATABASE_OWNER_URL });
+    await blocker.connect();
+    let firstDone = false, secondDone = false;
+    try {
+      await blocker.query("begin");
+      await blocker.query("select set_config('app.tenant_id', $1, true)", [T()]);
+      await blocker.query("select id from fin_settlements where id = $1 for update", [settlement.body.settlementId]);
+      const first = api(ctx.url, owner, `/finance/recon/lines/${lines[0]!.id}/match`, json({ settlementId: settlement.body.settlementId }))
+        .finally(() => { firstDone = true; });
+      const second = api(ctx.url, owner, `/finance/recon/lines/${lines[1]!.id}/match`, json({ settlementId: settlement.body.settlementId }))
+        .finally(() => { secondDone = true; });
+      await new Promise((resolve) => setTimeout(resolve, 100));
+      assert.equal(firstDone, false, "a primeira requisicao aguarda o lock da baixa");
+      assert.equal(secondDone, false, "a segunda requisicao aguarda o lock da baixa");
+      await blocker.query("commit");
+      const results = await Promise.all([first, second]);
+      assert.deepEqual(results.map((r) => r.status).sort(), [200, 400]);
+    } catch (error) {
+      await blocker.query("rollback").catch(() => undefined);
+      throw error;
+    } finally {
+      await blocker.end();
+    }
+    assert.equal((await q(`select count(*)::int as n from fin_bank_lines where settlement_id = $1 and status = 'matched'`, [settlement.body.settlementId]))[0].n, 1);
+    await assert.rejects(() => q(`insert into fin_bank_lines (tenant_id, account_id, line_date, description, amount, hash, status, settlement_id)
+      values ($1, $2, $3::date, 'terceira linha duplicada', -42, 'duplicate-settlement-test', 'matched', $4)`, [T(), accountId, today, settlement.body.settlementId]), /fin_bank_lines_one_matched_per_settlement_uq/);
+  });
+
   test("fechar mes: bloqueia novo lancamento, edicao, cancelamento, sincronizacao e SQL direto; reabrir exige motivo e e auditado", async () => {
     const brand = ctx.a.brands[0]!.id;
     assert.equal((await api(ctx.url, owner, "/finance/periods/2099-01/close", json({}))).status, 400, "mes futuro nao fecha");

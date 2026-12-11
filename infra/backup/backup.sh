@@ -7,7 +7,7 @@
 #   backup.sh once                um backup agora
 #   backup.sh list                lista os backups no R2
 #   backup.sh verify [arquivo]    baixa, decifra e confere o backup (padrao: o mais recente). Exige /keys/age.key
-#   backup.sh restore <arquivo>   restaura (SUBSTITUI os dados atuais). Exige /keys/age.key
+#   backup.sh restore <arquivo>   restaura (SUBSTITUI os dados atuais). Use apenas o perfil backup-restore; exige /keys/age.key
 #
 # O servidor so tem a chave publica: quem invadir o servidor nao consegue ler backups antigos.
 # Recomendado: credencial do R2 SEM permissao de apagar + regra de ciclo de vida no bucket para a retencao
@@ -81,7 +81,7 @@ case "$cmd" in
     need_identity
     obj="${2:?informe o arquivo, ex.: crm/2026-11-18T030000Z.dump.age}"
     echo "[restore] restaurando ${obj} em ${PGDATABASE} (dados atuais serao substituidos)"
-    rclone cat "r2:${R2_BUCKET}/${obj}" | age -d -i "$IDENTITY" | pg_restore --clean --if-exists --no-owner -d "${PGDATABASE}"
+    rclone cat "r2:${R2_BUCKET}/${obj}" | age -d -i "$IDENTITY" | pg_restore --exit-on-error --clean --if-exists --no-owner -d "${PGDATABASE}"
     ;;
   loop)
     : "${BACKUP_AGE_RECIPIENT:?defina BACKUP_AGE_RECIPIENT (rode: backup.sh keygen)}"

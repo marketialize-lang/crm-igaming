@@ -52,7 +52,7 @@ export async function setup(opts: { keepControlMin?: boolean } = {}): Promise<Te
   if (!opts.keepControlMin) {
     for (const t of [a.tenantId, b.tenantId]) await ownerQuery(t, `insert into uplift_settings (tenant_id, min_control_pct) values ($1, 0) on conflict (tenant_id) do update set min_control_pct = 0`, [t]);
   }
-  const app = await createApp({ logger: false });
+  const app = await createApp({ logger: process.env.CRM_TEST_LOG === "1" });
   await app.listen(0, "127.0.0.1");
   const addr = app.getHttpServer().address() as { port: number };
   const url = `http://127.0.0.1:${addr.port}/api/v1`;

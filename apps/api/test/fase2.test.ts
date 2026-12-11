@@ -131,7 +131,9 @@ describe("fase 2", () => {
   });
 
   test("2o deposito: agradece no 1o, oferta com bonus em 48h se nao voltou (oferta registrada no catalogo)", async () => {
-    await fromLibrary("segundo_deposito", { bonusId });
+    const journeyId = await fromLibrary("segundo_deposito", { bonusId });
+    const [version] = await ownerQuery(ctx.a.tenantId, `select definition from journey_versions where journey_id = $1`, [journeyId]);
+    assert.equal(version.definition.steps[3].bonusId, bonusId, JSON.stringify(version.definition));
     const p = await newPlayer({}, ago(60));
     await sendEvents(ctx.url, brand, { event_id: uid(), type: "deposito", occurred_at: ago(1), player_id: p.external_id, transaction_id: uid("t"), amount: "40.00", currency: "BRL" });
     let m = (await msgsOf(p.id)).filter((x) => x.source_type === "journey");
@@ -140,6 +142,7 @@ describe("fase 2", () => {
     m = (await msgsOf(p.id)).filter((x) => x.source_type === "journey");
     const offer = m.find((x) => /segundo depósito/.test(x.body));
     assert.ok(offer);
+    assert.equal(offer.bonus_id, bonusId, JSON.stringify({ bonusId: offer.bonus_id, status: offer.status, suppression_reason: offer.suppression_reason }));
     assert.match(offer.body, /150% ate R\$ 300/);
     const rep = (await api(ctx.url, owner, `/brands/${brand.id}/bonuses/report`)).body.find((x: any) => x.bonusId === bonusId);
     assert.ok(rep.offered >= 1);

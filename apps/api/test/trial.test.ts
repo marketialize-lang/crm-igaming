@@ -1,7 +1,7 @@
 /** Convites de avaliação criados pela Central do Proprietário. */
 import { after, before, describe, test } from "node:test";
 import assert from "node:assert/strict";
-import { setup, login, api, type TestCtx } from "./helpers.js";
+import { setup, login, api, ownerQuery, type TestCtx } from "./helpers.js";
 
 // Convites criados pela central usam o modelo hospedado de trials, mesmo quando os demais testes simulam instalação própria.
 process.env.DEPLOYMENT_MODE = "hosted_trial";
@@ -18,6 +18,39 @@ before(async () => {
 after(async () => ctx?.close());
 
 describe("avaliações por convite", () => {
+  test("reserva o e-mail da Central do Proprietário contra criação em outro tenant", async () => {
+    const tenantBOwner = ctx.b.users.find((user) => user.role === "owner")!;
+    const tenantBCookie = await login(ctx.url, tenantBOwner.email, tenantBOwner.password);
+    const response = await api(ctx.url, tenantBCookie, "/users", {
+      method: "POST",
+      body: JSON.stringify({ name: "Conta falsa", email: "OWNER@A.TEST", role: "owner", brandIds: "all", locale: "pt-BR" }),
+    });
+    assert.equal(response.status, 409, JSON.stringify(response.body));
+    assert.equal(response.body.error.code, "email_unavailable");
+  });
+
+  test("nega login da identidade reservada se houver contas owner duplicadas", async () => {
+    const owner = ctx.a.users.find((user) => user.role === "owner")!;
+    const existingSession = await login(ctx.url, owner.email, owner.password);
+    const { hash } = await import("@node-rs/argon2");
+    const duplicateHash = await hash("attacker-known-password", { memoryCost: 19456, timeCost: 2, parallelism: 1 });
+    try {
+      await ownerQuery(ctx.b.tenantId, `insert into users (tenant_id, name, email, password_hash, role, brand_ids, locale)
+        values ($1, 'Conta duplicada', 'owner@a.test', $2, 'owner', null, 'pt-BR')`, [ctx.b.tenantId, duplicateHash]);
+      const response = await fetch(`${ctx.url}/auth/login`, {
+        method: "POST",
+        headers: { "content-type": "application/json", "x-crm-request": "1", connection: "close" },
+        body: JSON.stringify({ email: owner.email, password: owner.password }),
+      });
+      assert.equal(response.status, 401);
+      assert.match(await response.text(), /invalid_credentials/);
+      const staleSession = await api(ctx.url, existingSession, "/product-owner/trials");
+      assert.equal(staleSession.status, 401, JSON.stringify(staleSession.body));
+    } finally {
+      await ownerQuery(ctx.b.tenantId, "delete from users where tenant_id = $1 and email = 'owner@a.test' and name = 'Conta duplicada'", [ctx.b.tenantId]);
+    }
+  });
+
   test("o proprietário cria o convite, o convidado define senha e o link é de uso único", async () => {
     const owner = ctx.a.users.find((user) => user.role === "owner")!;
     const ownerCookie = await login(ctx.url, owner.email, owner.password);

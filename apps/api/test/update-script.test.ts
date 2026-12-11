@@ -27,7 +27,9 @@ case "$a" in
   *"pg_dump"*) echo "DUMPDATA"; exit 0 ;;
   *"pg_restore --list"*) cat >/dev/null; exit 0 ;;
   *"pg_restore"*) cat >/dev/null; echo "RESTORED" >> "$STUB_LOG"; exit 0 ;;
-  *"select name from _migrations"*) printf '%s\\n' $STUB_APPLIED; exit 0 ;;
+  *"select name from _migrations"*)
+    [ "$STUB_MIGRATION_QUERY_FAIL" = 1 ] && exit 37
+    printf '%s\\n' $STUB_APPLIED; exit 0 ;;
   *"wget"*)
     v=$(sed -n 's/.*"version": *"\\([^"]*\\)".*/\\1/p' "$CRM_ROOT/apps/api/package.json" | head -1)
     if [ "$v" = 2.0.0 ] && [ "$STUB_NEW_UNHEALTHY" = 1 ]; then exit 1; fi
@@ -109,7 +111,8 @@ describe("infra/update.sh", () => {
     assert.equal(version(root), "1.0.0");
     assert.ok(existsSync(join(root, "apps/api/src/old.ts")));
     assert.ok(!existsSync(join(root, "apps/api/src/new.ts")));
-    assert.ok(!existsSync(join(root, "apps/api/drizzle/0002_b.sql")) || readFileSync(join(root, "apps/api/drizzle/0001_a.sql"), "utf8") === "select 1;\n");
+    assert.ok(!existsSync(join(root, "apps/api/drizzle/0002_b.sql")), "rollback must remove package migrations absent from the saved code snapshot");
+    assert.equal(readFileSync(join(root, "apps/api/drizzle/0001_a.sql"), "utf8"), "select 1;\n");
     assert.match(r.log, /drop schema public cascade/);
     assert.match(r.log, /RESTORED/);
     assert.match(r.out, /Rolled back/);
@@ -146,6 +149,33 @@ describe("infra/update.sh", () => {
     assert.equal(r.status, 2, r.out);
     assert.equal(version(root), "1.0.0");
     assert.equal(backups(root).filter((n) => n.endsWith(".dump")).length, 0);
+  });
+
+  test("interrompe sem alterar nada quando nao consegue consultar migracoes aplicadas", () => {
+    const root = mkRoot();
+    const r = run(root, [mkPackage(), "--yes"], { STUB_MIGRATION_QUERY_FAIL: "1" });
+    assert.equal(r.status, 2, r.out);
+    assert.match(r.out, /Could not read applied migrations/i);
+    assert.equal(version(root), "1.0.0");
+    assert.equal(backups(root).length, 0, "falha na checagem acontece antes dos backups e da mutacao");
+    assert.doesNotMatch(r.log, /pg_dump|run --rm migrate|up -d/);
+  });
+
+  test("modo local nao ativa Tunnel por causa de um token antigo no .env", () => {
+    const root = mkRoot();
+    writeFileSync(join(root, ".env"), "OWNER_DB_PASSWORD=secret\nCRM_PROXY_MODE=local\nTUNNEL_TOKEN=stale-token\n");
+    const r = run(root, [mkPackage(), "--yes"]);
+    assert.equal(r.status, 0, r.out);
+    assert.match(r.log, /--profile tunnel stop cloudflared/);
+    assert.doesNotMatch(r.log, /--profile tunnel (?:up|run)/);
+  });
+
+  test("modo tunnel mantem o perfil quando ha token configurado", () => {
+    const root = mkRoot();
+    writeFileSync(join(root, ".env"), "OWNER_DB_PASSWORD=secret\nCRM_PROXY_MODE=tunnel\nTUNNEL_TOKEN=token\n");
+    const r = run(root, [mkPackage(), "--yes"]);
+    assert.equal(r.status, 0, r.out);
+    assert.match(r.log, /--profile tunnel/);
   });
 
   test("recusa pacote com caminho inseguro e hash errado", () => {

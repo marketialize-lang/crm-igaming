@@ -75,7 +75,12 @@ CHANGED=""          # 1 depois que o codigo/banco comecaram a ser alterados (a p
 OLD_VERSION=""; NEW_VERSION=""; DUMP=""; SNAP=""; OLD_SHA=""; OLD_REF=""; STAGE=""
 
 [ -f "$ENV_FILE" ] || die "Arquivo .env nao encontrado: rode primeiro ./infra/install.sh" "No .env file: run ./infra/install.sh first" "未找到 .env:请先运行 ./infra/install.sh"
-if [ -n "$(getenv R2_BUCKET)" ] && [ -z "$(getenv BACKUP_DB_PASSWORD)" ]; then
+backup_config_complete() {
+  [ -n "$(getenv R2_BUCKET)" ] && [ -n "$(getenv R2_ENDPOINT)" ] && \
+    [ -n "$(getenv R2_ACCESS_KEY_ID)" ] && [ -n "$(getenv R2_SECRET_ACCESS_KEY)" ] && \
+    [ -n "$(getenv BACKUP_AGE_RECIPIENT)" ]
+}
+if backup_config_complete && [ -z "$(getenv BACKUP_DB_PASSWORD)" ]; then
   command -v openssl >/dev/null || die "openssl nao encontrado para gerar senha do backup." "openssl is required to generate the backup password." "生成备份密码需要 openssl。"
   setenv BACKUP_DB_PASSWORD "$(openssl rand -hex 32)"
 fi
@@ -86,12 +91,26 @@ command -v tar >/dev/null || die "tar nao encontrado." "tar not found." "未找�
 
 # mesmos perfis do install.sh
 PROFILES=()
-[ "$(getenv TUNNEL_TOKEN)" != "" ] && PROFILES+=(--profile tunnel)
+TUNNEL_MODE="$(getenv CRM_PROXY_MODE)"
+if { [ "$TUNNEL_MODE" = tunnel ] || [ -z "$TUNNEL_MODE" ]; } && [ -n "$(getenv TUNNEL_TOKEN)" ]; then
+  PROFILES+=(--profile tunnel)
+else
+  # `compose up` without a profile does not stop an already-running service.
+  # Explicitly stop the old Tunnel when this installation is local/HTTPS.
+  docker compose -f "$ROOT/infra/docker-compose.yml" --env-file "$ENV_FILE" --profile tunnel stop cloudflared >/dev/null 2>&1 || true
+fi
 [ "$(getenv WA_PLUGINS)" = qr ] && [ "$(getenv PLUGIN_ENABLED)" = 1 ] && PROFILES+=(--profile whatsapp-qr)
 [ "$(getenv TRIAL_MODE)" = 1 ] && PROFILES+=(--profile saas-trial)
 [ "$(getenv SCALE)" = 1 ] && PROFILES+=(--profile scale)
 [ "$(getenv DEMO_MODE)" = 1 ] && PROFILES+=(--profile demo)
-[ -n "$(getenv R2_BUCKET)" ] && [ -n "$(getenv BACKUP_AGE_RECIPIENT)" ] && PROFILES+=(--profile backup)
+BACKUP_PROFILE_ENABLED=0
+if backup_config_complete; then
+  PROFILES+=(--profile backup)
+  BACKUP_PROFILE_ENABLED=1
+elif [ -n "$(getenv R2_BUCKET)$(getenv R2_ENDPOINT)$(getenv R2_ACCESS_KEY_ID)$(getenv R2_SECRET_ACCESS_KEY)$(getenv BACKUP_AGE_RECIPIENT)" ]; then
+  warn "Configuracao R2 incompleta; backup diario desativado nesta atualizacao." "R2 configuration is incomplete; daily backup disabled for this update." "R2 配置不完整；本次更新将停用每日备份。"
+  docker compose -f "$ROOT/infra/docker-compose.yml" --env-file "$ENV_FILE" --profile backup stop backup >/dev/null 2>&1 || true
+fi
 
 compose() { "${COMPOSE[@]}" ${PROFILES[@]+"${PROFILES[@]}"} "$@"; }
 
@@ -116,7 +135,14 @@ restore_code() {
     if [ -n "$OLD_REF" ]; then git checkout -q -f "$OLD_REF" && git reset -q --hard "$OLD_SHA"
     else git checkout -q -f --detach "$OLD_SHA"; fi
   elif [ -n "$SNAP" ] && [ -f "$SNAP" ]; then
-    # apaga so o que o pacote novo trouxe nas pastas de codigo e devolve a copia anterior
+    # Pacotes podem introduzir migrações que não existiam no snapshot. Remova
+    # esses arquivos antes de restaurar; o migrador executa todo SQL presente
+    # que não esteja registrado no banco restaurado.
+    local f rel
+    while IFS= read -r -d '' f; do
+      rel="${f#"$ROOT"/}"
+      if ! tar -tzf "$SNAP" | grep -Fqx "./$rel"; then rm -f -- "$f"; fi
+    done < <(find "$ROOT/apps/api/drizzle" -maxdepth 1 -type f -name '*.sql' -print0 2>/dev/null)
     local d; for d in apps/*/src packages/*/src plugins/*/src; do [ -d "$d" ] && rm -rf "$d"; done
     tar -xzf "$SNAP" -C "$ROOT"
   fi
@@ -217,7 +243,7 @@ fi
 # migracoes do banco que o pacote nao conhece = pacote mais antigo que o banco (downgrade): recusa
 check_not_older() { # check_not_older <pasta com apps/api/drizzle>
   local applied n
-  applied="$(pg_exec psql -U crm_owner -d crm -Atc "select name from _migrations where name like '%.sql' order by name" 2>/dev/null || true)"
+  applied="$(pg_exec psql -U crm_owner -d crm -Atc "select name from _migrations where name like '%.sql' order by name" 2>/dev/null)" || return 2
   while IFS= read -r n; do
     [ -z "$n" ] && continue
     [ -f "$1/apps/api/drizzle/$n" ] || return 1
@@ -227,7 +253,11 @@ check_not_older() { # check_not_older <pasta com apps/api/drizzle>
 
 say "Versao instalada: v${OLD_VERSION:-?}${NEW_VERSION:+  ->  pacote: v$NEW_VERSION}" "Installed version: v${OLD_VERSION:-?}${NEW_VERSION:+  ->  package: v$NEW_VERSION}" "当前版本:v${OLD_VERSION:-?}${NEW_VERSION:+  ->  更新包:v$NEW_VERSION}"
 if [ -z "$GIT" ]; then
-  check_not_older "$SRC" || die "O pacote e mais antigo que o banco instalado (faltam migracoes). Recusado." "The package is older than the installed database (missing migrations). Refused." "更新包比已安装的数据库旧(缺少迁移),已拒绝。"
+  if check_not_older "$SRC"; then :; else
+    check_rc=$?
+    [ "$check_rc" -eq 2 ] && die "Nao foi possivel consultar as migracoes aplicadas; atualizacao interrompida sem alterar dados." "Could not read applied migrations; update stopped without changing data." "无法读取已应用的迁移；更新已停止，未更改数据。"
+    die "O pacote e mais antigo que o banco instalado (faltam migracoes). Recusado." "The package is older than the installed database (missing migrations). Refused." "更新包比已安装的数据库旧(缺少迁移),已拒绝。"
+  fi
 fi
 if [ -n "$DRY" ]; then ok "Simulacao concluida: nada foi alterado." "Dry run finished: nothing was changed." "试运行完成:未做任何更改。"; exit 0; fi
 if [ -z "$YES" ]; then
@@ -272,7 +302,11 @@ if [ -n "$GIT" ]; then
     git pull --ff-only -q
   fi
   NEW_VERSION="$(version_of "$ROOT")"
-  if ! check_not_older "$ROOT"; then fail "A versao escolhida e mais antiga que o banco (faltam migracoes)." "The chosen version is older than the database (missing migrations)." "所选版本比数据库旧(缺少迁移)。"; fi
+  if check_not_older "$ROOT"; then :; else
+    check_rc=$?
+    [ "$check_rc" -eq 2 ] && fail "Nao foi possivel consultar as migracoes aplicadas; atualizacao interrompida." "Could not read applied migrations; update stopped." "无法读取已应用的迁移；更新已停止。"
+    fail "A versao escolhida e mais antiga que o banco (faltam migracoes)." "The chosen version is older than the database (missing migrations)." "所选版本比数据库旧(缺少迁移)。"
+  fi
 else
   for d in apps/*/src packages/*/src plugins/*/src; do
     [ -d "$d" ] && [ -d "$SRC/$d" ] && rm -rf "$d"
