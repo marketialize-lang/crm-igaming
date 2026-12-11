@@ -6,6 +6,8 @@ Formato: `- [ ] (gravidade) o que é · onde · por que importa · origem`
 
 ## Aberto
 
+- [ ] (média) Planejar migração das dependências sem suporte/manutenção: ESLint 9.39.5, Recharts 2.15.4, `cron-parser` 4.9.0, `lodash.isequal` 4.5.0 e `node-abort-controller` 3.1.1; verificar cada cadeia de dependência e os guias de migração antes de atualizar, sem trocar majors às cegas · `apps/web/package.json`, lockfile e dependências transitivas · não há advisory de segurança ativo no audit; build e testes atuais passam · varredura de manutenção T76, 11/12/2026
+
 - [ ] (alta) Resolver a divergência de oferta dos agentes de IA: a página atual anuncia 9 agentes e supervisor, `docs/venda/precos-e-pacotes.md` era 8 agentes, e a integração do agente de Gamificação continua pendente; inventariar cada agente entregue e alinhar página, VSL, contrato e materiais antes de novas vendas · `site/index.html`, `docs/venda/`, `apps/api/src/ai/ai-workflows.ts` · evitar alegar como entregue uma função ainda não integrada · auditoria do pacote de workflow CAIYUAN, 10/12/2026
 
 - [ ] (decisão jurídica) Revisar com advogado a política de publicidade da licença de CRM em mercados de apostas, inclusive Brasil; não tratar a MP 1.394/2026 como parecer sobre a venda do CRM nem afirmar que o site tem bloqueio geográfico · `site/`, `docs/venda/CONTRATO-LICENCA.md` · alcance jurídico da promoção do software e implementação de restrição por país não foram confirmados · auditoria do pacote de workflow CAIYUAN, 10/12/2026
