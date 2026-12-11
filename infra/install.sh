@@ -41,14 +41,9 @@ TRIAL=""
 VENDOR_TENANT=""
 SUPPORT_WA=""; SUPPORT_TG=""; SUPPORT_MAIL=""
 RESELLER=""
-LEGACY_TUNNEL_ARG=""
 while [ $# -gt 0 ]; do
   case "$1" in
-    --tunnel)
-      MODE=tunnel
-      # Compatibilidade temporaria: exemplos gravados em tutoriais antigos ainda passam o token como argumento.
-      if [ $# -gt 1 ] && [[ "$2" != -* ]]; then TUNNEL="$2"; LEGACY_TUNNEL_ARG=1; shift; fi
-      ;;
+    --tunnel) MODE=tunnel ;;
     --host) HOST="${2:?informe o hostname publico do tunel}"; shift ;;
     --domain) DOMAIN="${2:?informe o dominio}"; MODE=https; shift ;;
     --email) EMAIL="${2:?informe o e-mail}"; shift ;;
@@ -152,10 +147,6 @@ msg() {
     en:tunnel_token) echo "Tunnel mode requires the Cloudflare access token.";;
     zh-CN:tunnel_token) echo "Tunnel 模式需要 Cloudflare 访问 token。";;
     es:tunnel_token) echo "El modo Tunnel requiere el token de acceso de Cloudflare.";;
-    pt-BR:tunnel_legacy) echo "Passar o token como argumento está obsoleto e pode expô-lo na lista de processos. Use o prompt oculto do instalador.";;
-    en:tunnel_legacy) echo "Passing the token as an argument is deprecated and may expose it in the process list. Use the installer's hidden prompt.";;
-    zh-CN:tunnel_legacy) echo "将令牌作为参数传递已弃用，可能会在进程列表中暴露。请使用安装程序的隐藏输入提示。";;
-    es:tunnel_legacy) echo "Pasar el token como argumento está obsoleto y puede exponerlo en la lista de procesos. Use el aviso de entrada oculta del instalador.";;
     pt-BR:tunnel_host) echo "Informe o hostname público do Tunnel, por exemplo crm.empresa.com.";;
     en:tunnel_host) echo "Enter the public Tunnel hostname, for example crm.example.com.";;
     zh-CN:tunnel_host) echo "请输入 Tunnel 公共主机名，例如 crm.example.com。";;
@@ -182,7 +173,6 @@ msg() {
     *) echo "$1";;
   esac
 }
-[ -z "$LEGACY_TUNNEL_ARG" ] || warn "$(msg tunnel_legacy)"
 preflight() {
   local os=unknown cpu=1 ram=0 disk=0
   if [ -r /etc/os-release ]; then . /etc/os-release; os="${ID:-unknown} ${VERSION_ID:-}"; fi

@@ -419,7 +419,7 @@
 "Instala no seu servidor",
 "Um servidor Linux simples e uma conta grátis na Cloudflare. O passo a passo leva cerca de 30 minutos e não abre nenhuma porta do servidor.",
 "curl -fsSL https://get.docker.com | sh",
-"./infra/install.sh --tunnel SEU_TOKEN --host crm.suacasa.com ✓ painel no ar com HTTPS",
+"./infra/install.sh --tunnel --host crm.suacasa.com # o instalador pede o token sem exibi-lo ✓ painel no ar com HTTPS",
 "Dia 1 · 30 minutos",
 "Conecta os eventos da casa",
 "A plataforma da casa envia cadastro, depósito, saque e aposta para o CAIYUAN. O contrato de eventos e o SDK do site já vêm prontos, com exemplos, para o técnico da plataforma.",

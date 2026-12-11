@@ -142,25 +142,29 @@
      "# Zero Trust → Networks → Tunnels → Create a tunnel → Cloudflared",
      "# copie só o token",
      "# Public Hostname: crm.suacasa.com → HTTP proxy:80",
-     "$ ./infra/install.sh --tunnel <TOKEN> --host crm.suacasa.com"
+     "$ ./infra/install.sh --tunnel --host crm.suacasa.com",
+     "# o instalador pede o token sem exibi-lo"
     ],
     "en": [
      "# Zero Trust → Networks → Tunnels → Create a tunnel → Cloudflared",
      "# copy only the token",
      "# Public Hostname: crm.yourhouse.com → HTTP proxy:80",
-     "$ ./infra/install.sh --tunnel <TOKEN> --host crm.yourhouse.com"
+     "$ ./infra/install.sh --tunnel --host crm.yourhouse.com",
+     "# the installer asks for the token without displaying it"
     ],
     "zh-CN": [
      "# Zero Trust → Networks → Tunnels → Create a tunnel → Cloudflared",
      "# 只复制 token",
      "# Public Hostname:crm.你的域名 → HTTP proxy:80",
-     "$ ./infra/install.sh --tunnel <TOKEN> --host crm.yourdomain.com"
+     "$ ./infra/install.sh --tunnel --host crm.yourdomain.com",
+     "# 安装程序会隐藏输入 token"
     ],
     "es": [
      "# Zero Trust → Networks → Tunnels → Create a tunnel → Cloudflared",
      "# copie solo el token",
      "# Public Hostname: crm.sucasa.com → HTTP proxy:80",
-     "$ ./infra/install.sh --tunnel <TOKEN> --host crm.sucasa.com"
+     "$ ./infra/install.sh --tunnel --host crm.sucasa.com",
+     "# el instalador solicita el token sin mostrarlo"
     ]
    },
    "narration": {

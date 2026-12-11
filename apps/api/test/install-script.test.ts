@@ -8,6 +8,40 @@ import { spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 
 const INSTALL = fileURLToPath(new URL("../../../../infra/install.sh", import.meta.url));
+const ROOT = fileURLToPath(new URL("../../../../", import.meta.url));
+
+test("rejects tunnel tokens passed as command-line arguments without echoing them", () => {
+  const root = mkdtempSync(join(tmpdir(), "crm-install-token-"));
+  const infra = join(root, "infra");
+  mkdirSync(infra, { recursive: true });
+  const script = join(infra, "install.sh");
+  writeFileSync(script, readFileSync(INSTALL));
+  const secret = "test-tunnel-secret-must-not-appear";
+  const result = spawnSync("bash", [script, "--tunnel", secret, "--host", "crm.example.test"], {
+    cwd: root,
+    encoding: "utf8",
+    timeout: 5_000,
+  });
+  assert.equal(result.status, 2, `${result.stdout}\n${result.stderr}`);
+  assert.match(result.stdout, /opcao desconhecida/i);
+  assert.doesNotMatch(`${result.stdout}\n${result.stderr}`, new RegExp(secret));
+});
+
+test("active install examples never put a Cloudflare token in argv", () => {
+  const examples = [
+    readFileSync(join(ROOT, "scripts/tutorials/scripts/install-cloud.json"), "utf8"),
+    readFileSync(join(ROOT, "scripts/tutorials/scripts/installation.json"), "utf8"),
+    readFileSync(join(ROOT, "docs/INSTALACAO.md"), "utf8"),
+    readFileSync(join(ROOT, "apps/web/src/lib/tutorials/guides.ts"), "utf8"),
+    readFileSync(join(ROOT, "site/i18n/source.json"), "utf8"),
+    readFileSync(join(ROOT, "site/i18n/tr_c.py"), "utf8"),
+    readFileSync(join(ROOT, "site/index.html"), "utf8"),
+    readFileSync(join(ROOT, "site/en/index.html"), "utf8"),
+    readFileSync(join(ROOT, "site/zh/index.html"), "utf8"),
+    readFileSync(join(ROOT, "site/es/index.html"), "utf8"),
+  ].join("\n");
+  assert.doesNotMatch(examples, /--tunnel\s+(?:TOKEN|<TOKEN>|SEU_TOKEN|YOUR_TOKEN|TU_TOKEN)\b/i);
+});
 
 test("mudar uma instalacao de Tunnel para local limpa o token e para a entrada publica", () => {
   const root = mkdtempSync(join(tmpdir(), "crm-install-local-"));
