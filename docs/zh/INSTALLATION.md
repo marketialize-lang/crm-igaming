@@ -55,7 +55,17 @@ cd crm
 ## 第 4 步 —— 安装
 
 ```bash
-./infra/install.sh --tunnel 在这里粘贴TOKEN --host crm.yourbrand.com
+./infra/install.sh --tunnel --host crm.yourbrand.com
+# 安装程序会在不回显的情况下提示输入令牌。非交互运行时，请通过环境变量提供 TUNNEL_TOKEN。
+```
+
+如需避免令牌进入终端历史记录，可在输入时关闭回显，并且只导出变量名：
+
+```bash
+read -r -s -p "Cloudflare Tunnel 令牌：" TUNNEL_TOKEN; printf '\n'
+export TUNNEL_TOKEN
+./infra/install.sh --tunnel --host crm.yourbrand.com
+unset TUNNEL_TOKEN
 ```
 
 安装脚本会：
@@ -179,7 +189,7 @@ docker compose -f infra/docker-compose.yml --env-file .env --profile demo run --
 
 `infra/install.sh` 会引导您选择访问方式（Cloudflare Tunnel、直接 HTTPS 或仅用于测试的本地模式）、域名/主机名、语言和管理员邮箱。启动前会检查 CPU、内存、可用磁盘、Docker、Compose v2、OpenSSL 和端口冲突。最低要求：2 vCPU、4 GB 内存、40 GB 可用空间。首次运行会创建管理员；初始密码只在终端显示一次，首次登录后必须修改。重复运行会保留现有密钥和账号。
 
-请使用提供给客户的源代码包（或获授权的 Git 地址），并在包的根目录运行安装程序。非交互示例：`./infra/install.sh --local --lang zh-CN --admin-email admin@example.com`（本地模式仅供测试）。生产环境请使用 `--tunnel TOKEN --host crm.example.com` 或 `--domain crm.example.com --email it@example.com`。
+请使用提供给客户的源代码包（或获授权的 Git 地址），并在包的根目录运行安装程序。非交互示例：`./infra/install.sh --local --lang zh-CN --admin-email admin@example.com`（本地模式仅供测试）。生产环境请使用 `./infra/install.sh --tunnel --host crm.example.com`（通过环境变量提供 `TUNNEL_TOKEN`）或 `--domain crm.example.com --email it@example.com`。请勿将令牌作为命令行参数传递。
 
 ### Ubuntu Server 22.04/24.04 与 Debian 12
 

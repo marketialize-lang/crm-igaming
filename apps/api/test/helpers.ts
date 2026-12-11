@@ -60,7 +60,7 @@ export async function setup(opts: { keepControlMin?: boolean } = {}): Promise<Te
 }
 
 export async function login(url: string, email: string, password: string): Promise<string> {
-  const r = await fetch(`${url}/auth/login`, { method: "POST", headers: { "content-type": "application/json", "x-crm-request": "1" }, body: JSON.stringify({ email, password }) });
+  const r = await fetch(`${url}/auth/login`, { method: "POST", headers: { "content-type": "application/json", "x-crm-request": "1", connection: "close" }, body: JSON.stringify({ email, password }) });
   if (r.status !== 200) throw new Error(`login falhou: ${r.status} ${await r.text()}`);
   const c = r.headers.get("set-cookie")!;
   return c.split(";")[0]!;
@@ -69,7 +69,8 @@ export async function login(url: string, email: string, password: string): Promi
 export async function api(url: string, cookie: string, path: string, init: RequestInit = {}) {
   const r = await fetch(`${url}${path}`, {
     ...init,
-    headers: { "content-type": "application/json", "x-crm-request": "1", cookie, ...(init.headers ?? {}) },
+    // Close loopback connections between tests; reusing a stale keep-alive socket can raise ECONNRESET.
+    headers: { "content-type": "application/json", "x-crm-request": "1", cookie, connection: "close", ...(init.headers ?? {}) },
   });
   const text = await r.text();
   let body: any = text;

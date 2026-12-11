@@ -65,7 +65,10 @@ export async function loadTaste(tx: Tx, playerId: string, now: Date): Promise<Pl
 }
 
 export async function recommendFor(tx: Tx, brandId: string, playerId: string, limit = 5, now: Date = clockNow()): Promise<{ policy: BrandPolicy; games: RankedGame[] }> {
-  const [policy, cands, taste] = await Promise.all([loadPolicy(tx, brandId), loadCandidates(tx, brandId, now), loadTaste(tx, playerId, now)]);
+  // Queries inside a transaction share one pg Client; execute them sequentially.
+  const policy = await loadPolicy(tx, brandId);
+  const cands = await loadCandidates(tx, brandId, now);
+  const taste = await loadTaste(tx, playerId, now);
   return { policy, games: rankGames(cands, taste, { prioritizeNoRoyalty: policy.prioritizeNoRoyalty, rtpTolerancePp: policy.rtpTolerancePp }, limit) };
 }
 
@@ -90,7 +93,9 @@ export class GamesService {
     const g = await this.profit.games(user, q);
     const policies = await this.db.withTenant(user.tenantId, async (tx) => {
       const bs = (await rows(tx, sql`select id, name from brands order by created_at`)).filter((b) => allowedBrand(user, b.id) && (!q.brandId || q.brandId === b.id));
-      return Promise.all(bs.map(async (b) => ({ brandId: b.id as string, name: b.name as string, ...(await loadPolicy(tx, b.id)) })));
+      const policies = [];
+      for (const b of bs) policies.push({ brandId: b.id as string, name: b.name as string, ...(await loadPolicy(tx, b.id)) });
+      return policies;
     });
     const cat = await this.db.withTenant(user.tenantId, (tx) => rows(tx, sql`select game_id, category from cost_games`));
     const catMap = new Map(cat.map((c) => [c.game_id, c.category as string | null]));

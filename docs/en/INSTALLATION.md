@@ -55,7 +55,17 @@ cd crm
 ## Step 4 — Install
 
 ```bash
-./infra/install.sh --tunnel PASTE_THE_TOKEN_HERE --host crm.yourbrand.com
+./infra/install.sh --tunnel --host crm.yourbrand.com
+# The installer prompts for the token without echoing it. For non-interactive runs, provide TUNNEL_TOKEN in the environment.
+```
+
+To keep the token out of terminal history, you can also enter it without echo and export only the variable name:
+
+```bash
+read -r -s -p "Cloudflare Tunnel token: " TUNNEL_TOKEN; printf '\n'
+export TUNNEL_TOKEN
+./infra/install.sh --tunnel --host crm.yourbrand.com
+unset TUNNEL_TOKEN
 ```
 
 The installer:
@@ -178,7 +188,7 @@ docker compose -f infra/docker-compose.yml --env-file .env --profile demo run --
 
 `infra/install.sh` guides you through access mode (Cloudflare Tunnel, direct HTTPS, or local testing), domain/hostname, language, and administrator email. Before starting it checks CPU, memory, free disk, Docker, Compose v2, OpenSSL, and port conflicts. Minimum: 2 vCPU, 4 GB RAM, and 40 GB free. The first run creates the administrator; the initial password appears once in the terminal and must be changed at first login. Reruns preserve secrets and existing accounts.
 
-Use the source package supplied to the customer (or the authorized Git URL). Run the installer from the package root. Noninteractive example: `./infra/install.sh --local --lang en --admin-email admin@example.com` (local is testing only). For production use `--tunnel TOKEN --host crm.example.com` or `--domain crm.example.com --email it@example.com`.
+Use the source package supplied to the customer (or the authorized Git URL). Run the installer from the package root. Noninteractive example: `./infra/install.sh --local --lang en --admin-email admin@example.com` (local is testing only). For production use `./infra/install.sh --tunnel --host crm.example.com` (provide `TUNNEL_TOKEN` in the environment) or `--domain crm.example.com --email it@example.com`. Never pass the token as a command-line argument.
 
 ### Ubuntu Server 22.04/24.04 and Debian 12
 

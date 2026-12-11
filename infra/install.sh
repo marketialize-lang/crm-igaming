@@ -2,7 +2,7 @@
 # Instalador do CRM — roda num servidor Linux com Docker.
 #
 # Escolha UM modo de acesso (o painel nunca fica em HTTP aberto na internet):
-#   ./infra/install.sh --tunnel TOKEN --host crm.suacasa.com   RECOMENDADO: Cloudflare Tunnel (HTTPS + protecao DDoS,
+#   ./infra/install.sh --tunnel --host crm.suacasa.com          RECOMENDADO: Cloudflare Tunnel (HTTPS + protecao DDoS,
 #                                                              nenhuma porta aberta no servidor)
 #   ./infra/install.sh --domain crm.suacasa.com --email voce@suacasa.com
 #                                                              HTTPS direto com certificado automatico (abre 80 e 443)
@@ -28,6 +28,7 @@ COMPOSE=(docker compose -f "$ROOT/infra/docker-compose.yml" --env-file "$ENV_FIL
 
 MODE=""
 TUNNEL=""
+export -n TUNNEL 2>/dev/null || true
 HOST=""
 DOMAIN=""
 EMAIL=""
@@ -40,9 +41,14 @@ TRIAL=""
 VENDOR_TENANT=""
 SUPPORT_WA=""; SUPPORT_TG=""; SUPPORT_MAIL=""
 RESELLER=""
+LEGACY_TUNNEL_ARG=""
 while [ $# -gt 0 ]; do
   case "$1" in
-    --tunnel) TUNNEL="${2:?informe o token}"; MODE=tunnel; shift ;;
+    --tunnel)
+      MODE=tunnel
+      # Compatibilidade temporaria: exemplos gravados em tutoriais antigos ainda passam o token como argumento.
+      if [ $# -gt 1 ] && [[ "$2" != -* ]]; then TUNNEL="$2"; LEGACY_TUNNEL_ARG=1; shift; fi
+      ;;
     --host) HOST="${2:?informe o hostname publico do tunel}"; shift ;;
     --domain) DOMAIN="${2:?informe o dominio}"; MODE=https; shift ;;
     --email) EMAIL="${2:?informe o e-mail}"; shift ;;
@@ -60,10 +66,14 @@ while [ $# -gt 0 ]; do
     --vendor-tenant) VENDOR_TENANT="${2:?informe o UUID do tenant do vendedor}"; shift ;;
     --seed-demo) DEMO=1 ;; # compatibilidade: dados de demonstracao so existem no modo demonstracao
     -h|--help) sed -n '2,20p' "$0"; exit 0 ;;
-    *) echo "opcao desconhecida: $1 (use --help)"; exit 2 ;;
+    *) echo "opcao desconhecida (use --help)"; exit 2 ;;
   esac
   shift
 done
+if [ -n "${TUNNEL_TOKEN:-}" ]; then
+  [ -n "$TUNNEL" ] || TUNNEL="$TUNNEL_TOKEN"
+  unset TUNNEL_TOKEN
+fi
 
 say() { printf '\033[1;33m▶ %s\033[0m\n' "$*"; }
 ok()  { printf '\033[1;32m✔ %s\033[0m\n' "$*"; }
@@ -74,11 +84,24 @@ rand() { openssl rand -base64 "$1" | tr -d '\n'; }
 randpw() { openssl rand -hex "$1"; }
 getenv() { grep "^$1=" "$ENV_FILE" 2>/dev/null | head -n1 | cut -d= -f2- || true; }
 setenv() { # setenv CHAVE VALOR  (cria ou substitui no .env)
-  if grep -q "^$1=" "$ENV_FILE"; then
-    local tmp; tmp="$(mktemp)"; awk -v k="$1" -v v="$2" 'BEGIN{FS=OFS="="} $1==k{$0=k"="v} {print}' "$ENV_FILE" > "$tmp" && cat "$tmp" > "$ENV_FILE" && rm -f "$tmp"
+  local key="$1" value_file tmp
+  value_file="$(mktemp)" || return 1
+  tmp="$(mktemp "${ENV_FILE}.tmp.XXXXXX")" || { rm -f "$value_file"; return 1; }
+  if ! printf '%s' "$2" > "$value_file"; then rm -f "$value_file" "$tmp"; return 1; fi
+  if grep -q "^${key}=" "$ENV_FILE"; then
+    if ! awk -F= -v k="$key" -v vf="$value_file" 'BEGIN { getline v < vf } $1==k { $0=k"="v } { print }' "$ENV_FILE" > "$tmp"; then rm -f "$value_file" "$tmp"; return 1; fi
   else
-    echo "$1=$2" >> "$ENV_FILE"
+    if ! cat "$ENV_FILE" > "$tmp"; then rm -f "$value_file" "$tmp"; return 1; fi
+    if [ -s "$ENV_FILE" ]; then
+      last_char="$(tail -c 1 "$ENV_FILE" || true)"
+      [ -z "$last_char" ] || printf '\n' >> "$tmp"
+    fi
+    printf '%s=' "$key" >> "$tmp"
+    if ! cat "$value_file" >> "$tmp"; then rm -f "$value_file" "$tmp"; return 1; fi
+    printf '\n' >> "$tmp"
   fi
+  if ! chmod 600 "$tmp" || ! mv -f "$tmp" "$ENV_FILE"; then rm -f "$value_file" "$tmp"; return 1; fi
+  rm -f "$value_file"
 }
 is_ip_or_local() { [[ "$1" =~ ^[0-9.]+$ || "$1" =~ ^\[?[0-9a-fA-F:]+\]?$ || "$1" == localhost* ]]; }
 
@@ -116,7 +139,7 @@ msg() {
     en:openssl) echo "Failed: openssl is required to generate secrets.";;
     zh-CN:openssl) echo "检查失败：生成密钥需要 openssl。";;
     es:openssl) echo "Error: se necesita openssl para generar secretos.";;
-    pt-BR:need_tty) echo "Use --local, --tunnel TOKEN --host HOST ou --domain HOST --email E-MAIL em execução sem terminal.";;
+    pt-BR:need_tty) echo "Use --local, --tunnel --host HOST (com TUNNEL_TOKEN no ambiente) ou --domain HOST --email E-MAIL sem terminal.";;
     pt-BR:email) echo "E-mail do administrador inválido. Use --admin-email nome@empresa.com.";;
     en:email) echo "Invalid administrator email. Use --admin-email name@example.com.";;
     zh-CN:email) echo "管理员邮箱无效。请使用 --admin-email name@example.com。";;
@@ -125,6 +148,10 @@ msg() {
     en:tunnel_token) echo "Tunnel mode requires the Cloudflare access token.";;
     zh-CN:tunnel_token) echo "Tunnel 模式需要 Cloudflare 访问 token。";;
     es:tunnel_token) echo "El modo Tunnel requiere el token de acceso de Cloudflare.";;
+    pt-BR:tunnel_legacy) echo "Passar o token como argumento está obsoleto e pode expô-lo na lista de processos. Use o prompt oculto do instalador.";;
+    en:tunnel_legacy) echo "Passing the token as an argument is deprecated and may expose it in the process list. Use the installer's hidden prompt.";;
+    zh-CN:tunnel_legacy) echo "将令牌作为参数传递已弃用，可能会在进程列表中暴露。请使用安装程序的隐藏输入提示。";;
+    es:tunnel_legacy) echo "Pasar el token como argumento está obsoleto y puede exponerlo en la lista de procesos. Use el aviso de entrada oculta del instalador.";;
     pt-BR:tunnel_host) echo "Informe o hostname público do Tunnel, por exemplo crm.empresa.com.";;
     en:tunnel_host) echo "Enter the public Tunnel hostname, for example crm.example.com.";;
     zh-CN:tunnel_host) echo "请输入 Tunnel 公共主机名，例如 crm.example.com。";;
@@ -145,12 +172,13 @@ msg() {
     en:port) echo "Port $2 is already in use. Free it or choose Tunnel/local; on aaPanel use Tunnel to keep Nginx running.";;
     zh-CN:port) echo "端口 $2 已被占用。请释放端口或选择 Tunnel/local；aaPanel 建议使用 Tunnel 并保留 Nginx。";;
     es:port) echo "El puerto $2 ya está ocupado. Libérelo o elija Tunnel/local; en aaPanel use Tunnel para mantener Nginx activo.";;
-    en:need_tty) echo "Use --local, --tunnel TOKEN --host HOST or --domain HOST --email EMAIL when running without a terminal.";;
-    zh-CN:need_tty) echo "无交互终端时请使用 --local、--tunnel TOKEN --host HOST 或 --domain HOST --email EMAIL。";;
-    es:need_tty) echo "Sin terminal interactivo, use --local, --tunnel TOKEN --host HOST o --domain HOST --email EMAIL.";;
+    en:need_tty) echo "Use --local, --tunnel --host HOST (with TUNNEL_TOKEN in the environment) or --domain HOST --email EMAIL without a terminal.";;
+    zh-CN:need_tty) echo "无交互终端时请使用 --local、--tunnel --host HOST（并在环境变量 TUNNEL_TOKEN 中提供令牌）或 --domain HOST --email EMAIL。";;
+    es:need_tty) echo "Sin terminal interactivo, use --local, --tunnel --host HOST (con TUNNEL_TOKEN en el entorno) o --domain HOST --email EMAIL.";;
     *) echo "$1";;
   esac
 }
+[ -z "$LEGACY_TUNNEL_ARG" ] || warn "$(msg tunnel_legacy)"
 preflight() {
   local os=unknown cpu=1 ram=0 disk=0
   if [ -r /etc/os-release ]; then . /etc/os-release; os="${ID:-unknown} ${VERSION_ID:-}"; fi
@@ -273,13 +301,13 @@ setenv BOOTSTRAP_ADMIN_EMAIL "$ADMIN_EMAIL"
 setenv INSTALL_LANGUAGE "$LANGUAGE"
 
 [ -n "$MODE" ] || MODE="$(getenv CRM_PROXY_MODE)"
-if [ -z "$MODE" ] && [ -n "$(getenv TUNNEL_TOKEN)" ]; then MODE=tunnel; fi
+if [ -z "$MODE" ] && { [ -n "$TUNNEL" ] || [ -n "$(getenv TUNNEL_TOKEN)" ]; }; then MODE=tunnel; fi
 if [ -z "$MODE" ]; then
   if [ -t 0 ]; then
     echo "$(msg choose_mode)"
     read -r -p "Escolha [1]: " opt || true
     case "${opt:-1}" in
-      1) MODE=tunnel; read -r -p "Cloudflare Tunnel token: " TUNNEL; read -r -p "Public hostname configured in the Tunnel (e.g. crm.example.com): " HOST ;;
+      1) MODE=tunnel; read -r -p "Public hostname configured in the Tunnel (e.g. crm.example.com): " HOST ;;
       2) MODE=https; read -r -p "Domain (e.g. crm.example.com): " DOMAIN; read -r -p "Email for certificate notices: " EMAIL ;;
       3) MODE=local ;;
       *) die "opcao invalida" ;;
@@ -291,8 +319,14 @@ fi
 
 case "$MODE" in
   tunnel)
-    [ -n "$TUNNEL" ] && setenv TUNNEL_TOKEN "$TUNNEL"
-    [ -n "$(getenv TUNNEL_TOKEN)" ] || die "$(msg tunnel_token)"
+    TUNNEL="${TUNNEL:-$(getenv TUNNEL_TOKEN)}"
+    if [ -z "$TUNNEL" ] && [ -t 0 ]; then
+      read -r -s -p "Cloudflare Tunnel token: " TUNNEL
+      printf '\n'
+    fi
+    [ -n "$TUNNEL" ] || die "$(msg tunnel_token)"
+    setenv TUNNEL_TOKEN "$TUNNEL"
+    unset TUNNEL
     [ -n "$HOST" ] && setenv PUBLIC_BASE_URL "https://${HOST#https://}"
     [ -n "$(getenv PUBLIC_BASE_URL)" ] || die "$(msg tunnel_host)"
     # So o tunel entra: nada publicado na internet.

@@ -14,7 +14,7 @@
 
 ## 2. 访问方式(三选一)
 
-- [ ] **推荐:** `./infra/install.sh --tunnel <TOKEN> --host crm.yourdomain.com`。后台只通过 Cloudflare 访问(HTTPS、防 DDoS、防火墙),本地代理只监听 `127.0.0.1`。
+- [ ] **推荐:** `./infra/install.sh --tunnel --host crm.yourdomain.com`。安装程序会在不回显的情况下提示输入令牌；请勿将令牌作为参数传递。后台只通过 Cloudflare 访问(HTTPS、防 DDoS、防火墙),本地代理只监听 `127.0.0.1`。
 - [ ] 备选:`--domain crm.yourdomain.com --email you@yourdomain.com`(直连 HTTPS,开放 80/443)。后台绝不能走 HTTP。
 - [ ] `--local` 和 `--demo` **仅供测试**,不要放真实数据。演示模式会加速系统时钟。
 - [ ] Cloudflare 侧开启 **WAF**、**Bot Fight Mode**,条件允许的话给内部团队加一层 **Cloudflare Access**(进后台前再验证一次)。

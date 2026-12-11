@@ -65,7 +65,17 @@ El panel **nunca** queda en HTTP abierto en internet. Elija un modo:
 5. Guarde e instale:
 
 ```bash
-./infra/install.sh --tunnel PEGUE_EL_TOKEN_AQUI --host crm.sucasa.com
+./infra/install.sh --tunnel --host crm.sucasa.com
+# El instalador solicita el token sin mostrarlo. Para ejecuciones sin terminal, proporcione TUNNEL_TOKEN en el entorno.
+```
+
+Para que el token no quede en el historial del terminal, puede escribirlo sin mostrarlo y exportar solo el nombre de la variable:
+
+```bash
+read -r -s -p "Token de Cloudflare Tunnel: " TUNNEL_TOKEN; printf '\n'
+export TUNNEL_TOKEN
+./infra/install.sh --tunnel --host crm.sucasa.com
+unset TUNNEL_TOKEN
 ```
 
 ### Opción B — HTTPS directo en su dominio
@@ -220,7 +230,7 @@ La lista completa de variables (variable → servicio → para qué sirve) está
 
 `infra/install.sh` pregunta el modo de acceso (Cloudflare Tunnel, HTTPS directo o local para pruebas), dominio/hostname, idioma y correo del administrador. Antes de iniciar comprueba CPU, memoria, espacio libre, Docker, Compose v2, OpenSSL y conflictos de puertos. Mínimo: 2 vCPU, 4 GB de RAM y 40 GB libres. La primera ejecución crea el administrador; la contraseña inicial aparece una sola vez en el terminal y debe cambiarse al iniciar sesión. Las repeticiones conservan secretos y cuentas existentes.
 
-Use el paquete fuente entregado al cliente (o la URL Git autorizada). Ejecute el instalador desde la raíz del paquete. Ejemplo sin interacción: `./infra/install.sh --local --lang es --admin-email admin@example.com` (local solo para pruebas). En producción use `--tunnel TOKEN --host crm.example.com` o `--domain crm.example.com --email it@example.com`.
+Use el paquete fuente entregado al cliente (o la URL Git autorizada). Ejecute el instalador desde la raíz del paquete. Ejemplo sin interacción: `./infra/install.sh --local --lang es --admin-email admin@example.com` (local solo para pruebas). En producción use `./infra/install.sh --tunnel --host crm.example.com` (proporcione `TUNNEL_TOKEN` en el entorno) o `--domain crm.example.com --email it@example.com`. Nunca pase el token como argumento de línea de comandos.
 
 ### Ubuntu Server 22.04/24.04 y Debian 12
 

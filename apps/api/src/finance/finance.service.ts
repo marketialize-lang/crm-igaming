@@ -158,12 +158,11 @@ export class FinanceService {
   async lists(user: SessionUser) {
     return this.db.withTenant(user.tenantId, async (tx) => {
       await this.ensureDefaults(tx, user.tenantId);
-      const [categories, costCenters, accounts, parties] = await Promise.all([
-        rows(tx, sql`select id, code, name, names, kind, system_key, active, sort from fin_categories order by sort, code`),
-        rows(tx, sql`select c.id, c.name, c.kind, c.brand_id, c.country, c.active, b.name as brand_name from fin_cost_centers c left join brands b on b.id = c.brand_id order by c.name`),
-        rows(tx, sql`select id, name, kind, currency, opening_balance::text as opening_balance, to_char(opening_date, 'YYYY-MM-DD') as opening_date, brand_id, active from fin_accounts order by name`),
-        rows(tx, sql`select id, name, kind, document, note, active from fin_parties order by name`),
-      ]);
+      // All queries use the same transaction client; pg queues concurrent client.query calls.
+      const categories = await rows(tx, sql`select id, code, name, names, kind, system_key, active, sort from fin_categories order by sort, code`);
+      const costCenters = await rows(tx, sql`select c.id, c.name, c.kind, c.brand_id, c.country, c.active, b.name as brand_name from fin_cost_centers c left join brands b on b.id = c.brand_id order by c.name`);
+      const accounts = await rows(tx, sql`select id, name, kind, currency, opening_balance::text as opening_balance, to_char(opening_date, 'YYYY-MM-DD') as opening_date, brand_id, active from fin_accounts order by name`);
+      const parties = await rows(tx, sql`select id, name, kind, document, note, active from fin_parties order by name`);
       return {
         categories: categories.map((c) => ({ id: c.id, code: c.code, name: c.name, names: c.names, kind: c.kind, systemKey: c.system_key, active: c.active, sort: c.sort })),
         costCenters: costCenters.map((c) => ({ id: c.id, name: c.name, kind: c.kind, brandId: c.brand_id, brandName: c.brand_name, country: c.country, active: c.active })),

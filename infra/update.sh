@@ -50,12 +50,24 @@ die()  { printf '\033[1;31m✖ %s\033[0m\n' "$(m "$@")" >&2; exit "${DIE_CODE:-2
 
 getenv() { grep "^$1=" "$ENV_FILE" 2>/dev/null | head -n1 | cut -d= -f2- || true; }
 setenv() {
-  local key="$1" value="$2"
+  local key="$1" value_file tmp
+  value_file="$(mktemp)" || return 1
+  tmp="$(mktemp "${ENV_FILE}.tmp.XXXXXX")" || { rm -f "$value_file"; return 1; }
+  if ! printf '%s' "$2" > "$value_file"; then rm -f "$value_file" "$tmp"; return 1; fi
   if grep -q "^${key}=" "$ENV_FILE" 2>/dev/null; then
-    sed -i "s|^${key}=.*|${key}=${value}|" "$ENV_FILE"
+    if ! awk -F= -v k="$key" -v vf="$value_file" 'BEGIN { getline v < vf } $1==k { $0=k"="v } { print }' "$ENV_FILE" > "$tmp"; then rm -f "$value_file" "$tmp"; return 1; fi
   else
-    printf '%s=%s\n' "$key" "$value" >> "$ENV_FILE"
+    if ! cat "$ENV_FILE" > "$tmp"; then rm -f "$value_file" "$tmp"; return 1; fi
+    if [ -s "$ENV_FILE" ]; then
+      last_char="$(tail -c 1 "$ENV_FILE" || true)"
+      [ -z "$last_char" ] || printf '\n' >> "$tmp"
+    fi
+    printf '%s=' "$key" >> "$tmp"
+    if ! cat "$value_file" >> "$tmp"; then rm -f "$value_file" "$tmp"; return 1; fi
+    printf '\n' >> "$tmp"
   fi
+  if ! chmod 600 "$tmp" || ! mv -f "$tmp" "$ENV_FILE"; then rm -f "$value_file" "$tmp"; return 1; fi
+  rm -f "$value_file"
 }
 version_of() { sed -n 's/.*"version": *"\([^"]*\)".*/\1/p' "$1/apps/api/package.json" 2>/dev/null | head -n1; }
 TS="$(date -u +%Y%m%d-%H%M%S)"

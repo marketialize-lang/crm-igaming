@@ -14,7 +14,7 @@
 
 ## 2. Modo de acesso (escolha um)
 
-- [ ] **Recomendado:** `./infra/install.sh --tunnel <TOKEN> --host crm.suacasa.com`. O painel só sai pela Cloudflare (HTTPS, proteção DDoS e firewall); o proxy local fica preso em `127.0.0.1`.
+- [ ] **Recomendado:** `./infra/install.sh --tunnel --host crm.suacasa.com`. O instalador solicita o token sem exibi-lo; não o passe como argumento. O painel só sai pela Cloudflare (HTTPS, proteção DDoS e firewall); o proxy local fica preso em `127.0.0.1`.
 - [ ] Alternativa: `--domain crm.suacasa.com --email voce@suacasa.com` (HTTPS direto, abre 80/443). Nunca publique o painel em HTTP.
 - [ ] `--local` e `--demo` são **só para teste**: nunca use com dados reais. O modo demonstração acelera o relógio do sistema.
 - [ ] Na Cloudflare: ative **WAF**, **Bot Fight Mode** e, se possível, **Cloudflare Access** (login extra antes do painel) para a equipe interna.

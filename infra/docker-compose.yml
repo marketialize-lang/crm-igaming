@@ -328,7 +328,7 @@ services:
   # Cloudflare Tunnel: no painel da Cloudflare, aponte o hostname publico para http://proxy:80
   cloudflared:
     <<: *hardening
-    image: cloudflare/cloudflared:latest
+    image: cloudflare/cloudflared:2026.12.0
     profiles: [tunnel]
     restart: unless-stopped
     command: ["tunnel", "--no-autoupdate", "run"]

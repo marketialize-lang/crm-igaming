@@ -138,20 +138,34 @@ export class NextBestActionService {
   }
 
   private async selectAvailableChannel(tx: Tx,p: Row,channels: string[]): Promise<string | null> {
-    const available = await Promise.all(channels.map(async (ch) => {
-      if (ch === "whatsapp") return !!(await one(tx,sql`select 1 from players p where p.id=${p.id} and p.phone_hash is not null and p.marketing_consent->>'whatsapp'='true' and p.opted_out_at is null and not exists(select 1 from contact_opt_outs co where co.phone_hash=p.phone_hash and co.opted_out) and not exists(select 1 from channel_opt_outs co where co.player_id=p.id and co.channel='whatsapp')`));
-      if (ch === "email") return !!(await one(tx,sql`select 1 from players p where p.id=${p.id} and p.email_enc is not null and p.marketing_consent->>'email'='true' and not exists(select 1 from channel_opt_outs co where co.player_id=p.id and co.channel='email')`));
+    const available: boolean[] = [];
+    for (const ch of channels) {
+      if (ch === "whatsapp") {
+        available.push(!!(await one(tx,sql`select 1 from players p where p.id=${p.id} and p.phone_hash is not null and p.marketing_consent->>'whatsapp'='true' and p.opted_out_at is null and not exists(select 1 from contact_opt_outs co where co.phone_hash=p.phone_hash and co.opted_out) and not exists(select 1 from channel_opt_outs co where co.player_id=p.id and co.channel='whatsapp')`)));
+        continue;
+      }
+      if (ch === "email") {
+        available.push(!!(await one(tx,sql`select 1 from players p where p.id=${p.id} and p.email_enc is not null and p.marketing_consent->>'email'='true' and not exists(select 1 from channel_opt_outs co where co.player_id=p.id and co.channel='email')`)));
+        continue;
+      }
       if (ch === "sms") {
         const hasConsent = !!(await one(tx,sql`select 1 from players p where p.id=${p.id} and p.phone_enc is not null and p.marketing_consent->>'sms'='true' and not exists(select 1 from sms_blocklist sb where sb.brand_id=p.brand_id and sb.phone_hash=p.phone_hash) and not exists(select 1 from channel_opt_outs co where co.player_id=p.id and co.channel='sms')`));
-        if (!hasConsent) return false;
+        if (!hasConsent) { available.push(false); continue; }
         const cfg = await one(tx,sql`select sms from brand_channels where brand_id=${p.brand_id}`);
-        if (!this.sms.usable((cfg?.sms ?? {}) as SmsCfg)) return false;
-        return hasValidSmsRate(await this.sms.rates(tx,p.brand_id),p.country);
+        if (!this.sms.usable((cfg?.sms ?? {}) as SmsCfg)) { available.push(false); continue; }
+        available.push(hasValidSmsRate(await this.sms.rates(tx,p.brand_id),p.country));
+        continue;
       }
-      if (ch === "webpush") return !!(await one(tx,sql`select 1 from push_subscriptions ps where ps.player_id=${p.id} and not exists(select 1 from channel_opt_outs co where co.player_id=ps.player_id and co.channel='webpush')`));
-      if (ch === "popup") return !!(await one(tx,sql`select 1 from player_site_presence sp where sp.player_id=${p.id} and sp.last_seen_at>now()-interval '30 days' and not exists(select 1 from channel_opt_outs co where co.player_id=sp.player_id and co.channel='popup')`));
-      return false;
-    }));
+      if (ch === "webpush") {
+        available.push(!!(await one(tx,sql`select 1 from push_subscriptions ps where ps.player_id=${p.id} and not exists(select 1 from channel_opt_outs co where co.player_id=ps.player_id and co.channel='webpush')`)));
+        continue;
+      }
+      if (ch === "popup") {
+        available.push(!!(await one(tx,sql`select 1 from player_site_presence sp where sp.player_id=${p.id} and sp.last_seen_at>now()-interval '30 days' and not exists(select 1 from channel_opt_outs co where co.player_id=sp.player_id and co.channel='popup')`)));
+        continue;
+      }
+      available.push(false);
+    }
     return channels[available.findIndex(Boolean)] ?? null;
   }
 
