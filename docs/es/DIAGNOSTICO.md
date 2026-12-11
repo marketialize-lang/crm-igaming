@@ -23,7 +23,7 @@ El informe muestra solo agregados y rechaza encabezados o valores que parezcan c
 | `bets.csv` | `game_id`, `stake`, `payout`, `player_id`, `date`, `provider`, `bets_count` |
 | `costs.csv` | `type`, `key`, `value` |
 
-Las fechas deben estar en ISO 8601. Los importes deben ser números sin símbolos de moneda y usar la misma moneda. Si el archivo no incluye `currency`, indique el código ISO al importar.
+En la importación visual, las fechas pueden usar `YYYY-MM-DD`; las marcas de tiempo deben incluir `Z` o un offset explícito, por ejemplo `2026-10-10T19:57:21-03:00`. Se rechazan fechas inexistentes y marcas de tiempo sin zona horaria para evitar cambios de día. Los importes deben ser números sin símbolos de moneda y usar la misma moneda. Si el archivo no incluye `currency`, indique el código ISO al importar.
 
 ## Informe por terminal
 

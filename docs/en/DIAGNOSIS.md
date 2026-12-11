@@ -36,7 +36,7 @@ The export is **pseudonymized**: `player_id` is a hash/UUID, never a phone, e-ma
 | `bets.csv` (per game/provider) | **game_id**, **stake**, **payout**, player_id, date, provider, bets_count |
 | `costs.csv` | **type**, **key**, **value** |
 
-ISO 8601 dates; decimal point; one currency. `costs.csv` accepts `royalty_pct` (key = provider), `creator_provider` (key = royalty-free provider), `payment_fee_pct` and `tax_pct` (key `*`), `channel_balance` (key = method/channel, value = balance), `sla_hours` and `license_cost_month` (key `*`). Without `bets.csv` or `costs.csv` the report skips the sections that need them and says so.
+For visual import, dates may use `YYYY-MM-DD`; timestamps must include `Z` or an explicit offset, for example `2026-10-10T19:57:21-03:00`. Impossible calendar dates and timestamps without a timezone are rejected to prevent events shifting between days. Use decimal points and one currency. `costs.csv` accepts `royalty_pct` (key = provider), `creator_provider` (key = royalty-free provider), `payment_fee_pct` and `tax_pct` (key `*`), `channel_balance` (key = method/channel, value = balance), `sla_hours` and `license_cost_month` (key `*`). Without `bets.csv` or `costs.csv` the report skips the sections that need them and says so.
 
 ## What the report computes
 1. **Money at risk**: average ticket × expected deposits in 30 days × risk factor (0 on the player's rhythm, 1 at 3× the interval), capped at what the player deposited in the period; whales = top 5%.

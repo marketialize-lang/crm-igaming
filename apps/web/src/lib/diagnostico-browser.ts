@@ -6,11 +6,21 @@ export type BrowserDataset = {
   players: Row[]; deposits: Row[]; withdrawals: Row[]; bonuses: Row[]; bets: Row[]; costs: Row[];
   currency: string; currencyProvided: boolean; depositStatusAssumedConfirmed: boolean; coverage: Record<TableKey, number>;
 };
+export type DiagnosticImportCode =
+  | "invalidJsonTableList" | "invalidJsonRow" | "piiColumn" | "piiValue" | "missingFields" | "emptyField" | "invalidDate" | "invalidNumber" | "negativeNumber"
+  | "invalidJson" | "invalidJsonTables" | "invalidZip" | "zipTooManyFiles" | "zip64Unsupported" | "zipIndexInvalid" | "zipStructureInvalid" | "zipEncrypted" | "zipMethodUnsupported" | "zipExpandedTooLarge"
+  | "noFiles" | "importTooLarge" | "duplicateTable" | "fileExpandedTooLarge" | "unknownJsonTable" | "unknownTransactionTypes" | "unknownFileTable"
+  | "missingDeposits" | "multipleDepositCurrencies" | "invalidCurrency" | "emptyDeposits" | "depositStatusRequired" | "emptyDepositStatus" | "unknownDepositStatus" | "currencyRequired" | "invalidTableCurrency" | "mixedTableCurrency"
+  | "betsDateRequired" | "paidAtRequired" | "timezoneRequired";
+export class DiagnosticImportError extends Error {
+  constructor(readonly code: DiagnosticImportCode, readonly params: Record<string, string | number> = {}) { super(code); this.name = "DiagnosticImportError"; }
+}
+function importError(code: DiagnosticImportCode, params: Record<string, string | number> = {}): never { throw new DiagnosticImportError(code, params); }
 
 const KEYS: TableKey[] = ["players", "deposits", "withdrawals", "bonuses", "bets", "costs"];
 const REQUIRED: Record<TableKey, string[]> = {
   players: ["player_id"], deposits: ["player_id", "at", "amount"], withdrawals: ["player_id", "requested_at", "amount"],
-  bonuses: ["player_id", "at", "amount"], bets: ["game_id", "stake", "payout"], costs: ["type", "key", "value"],
+  bonuses: ["player_id", "at", "amount"], bets: ["game_id", "stake", "payout", "date"], costs: ["type", "key", "value"],
 };
 const ALIASES: Record<string, string[]> = {
   player_id: ["player_id", "playerid", "user_id", "userid", "member_id", "memberid", "account_id", "external_player_id", "customer_id", "cliente_id", "player", "user"],
@@ -28,8 +38,37 @@ const PII_HEADER = /(^|_)(name|nome|email|mail|phone|telefone|celular|whatsapp|c
 const EMAIL = /[^\s@,;]+@[^\s@,;]+\.[A-Za-z]{2,}/;
 const PHONE = /^\+?[\d\s().-]{10,20}$/;
 const CPF = /\b\d{3}\.\d{3}\.\d{3}-\d{2}\b|(?<!\d)\d{11}(?!\d)/;
+const PAID_STATUSES = new Set(["pago", "paid", "success", "successful", "complete", "completed", "approved", "settled"]);
 
 function key(s: string) { return s.trim().replace(/^\uFEFF/, "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[\s-]+/g, "_"); }
+function validCalendarDate(year: string, month: string, day: string) {
+  const date = new Date(0);
+  date.setUTCHours(0, 0, 0, 0);
+  date.setUTCFullYear(Number(year), Number(month) - 1, Number(day));
+  return date.toISOString().slice(0, 10) === `${year}-${month}-${day}`;
+}
+function validClock(hour: string, minute: string, second = "00") {
+  return Number(hour) <= 23 && Number(minute) <= 59 && Number(second) <= 59;
+}
+function temporalValueStatus(value: string): "valid" | "invalid" | "timezoneRequired" {
+  const text = value.trim();
+  const dateOnly = /^(\d{4})-(\d{2})-(\d{2})$/.exec(text);
+  if (dateOnly) return validCalendarDate(dateOnly[1]!, dateOnly[2]!, dateOnly[3]!) ? "valid" : "invalid";
+
+  const localDateTime = /^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})(?::(\d{2})(?:\.\d{1,9})?)?$/.exec(text);
+  if (localDateTime) {
+    const [, year, month, day, hour, minute, second = "00"] = localDateTime;
+    return validCalendarDate(year!, month!, day!) && validClock(hour!, minute!, second!) ? "timezoneRequired" : "invalid";
+  }
+
+  const zonedDateTime = /^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})(?::(\d{2})(?:\.\d{1,9})?)?(Z|([+-])(\d{2}):(\d{2}))$/.exec(text);
+  if (!zonedDateTime) return "invalid";
+  const [, year, month, day, hour, minute, second = "00", zone, , offsetHour, offsetMinute] = zonedDateTime;
+  if (!validCalendarDate(year!, month!, day!) || !validClock(hour!, minute!, second!)) return "invalid";
+  if (zone !== "Z" && (Number(offsetHour) > 14 || Number(offsetMinute) > 59 || (Number(offsetHour) === 14 && Number(offsetMinute) !== 0))) return "invalid";
+  return Number.isFinite(Date.parse(text)) ? "valid" : "invalid";
+}
+const isPaidStatus = (value: string | undefined) => PAID_STATUSES.has((value ?? "").trim().toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, ""));
 function rowsFromCsv(text: string): Row[] {
   const src = text.replace(/^\uFEFF/, "");
   const first = src.split(/\r?\n/, 1)[0] ?? "";
@@ -49,9 +88,9 @@ function rowsFromCsv(text: string): Row[] {
   return matrix.map((cells) => Object.fromEntries(headers.map((h, i) => [h, (cells[i] ?? "").trim()])));
 }
 function canonicalRows(input: unknown): Row[] {
-  if (!Array.isArray(input)) throw new Error("JSON inválido: cada tabela deve ser uma lista de objetos.");
+  if (!Array.isArray(input)) importError("invalidJsonTableList");
   return input.map((item) => {
-    if (!item || typeof item !== "object" || Array.isArray(item)) throw new Error("JSON inválido: linha não é um objeto.");
+    if (!item || typeof item !== "object" || Array.isArray(item)) importError("invalidJsonRow");
     return Object.fromEntries(Object.entries(item as Record<string, unknown>).map(([k, v]) => [key(k), v == null ? "" : String(v)]));
   });
 }
@@ -78,8 +117,9 @@ function normalizeRows(table: TableKey, rows: Row[]): Row[] {
     if (table === "bonuses") result.kind = r.kind ?? r.bonus_type ?? r.type ?? result.kind ?? "";
     if (table === "costs") result.type = r.type ?? r.cost_type ?? result.type ?? "";
     if (table === "bets" && !result.game_id) result.game_id = r.game ?? r.title_id ?? "unknown";
+    if (table === "bets") result.date = r.date ?? r.at ?? r.datetime ?? r.occurred_at ?? r.time ?? r.transaction_date ?? "";
     for (const h of Object.keys(r)) {
-      if (PII_HEADER.test(h) && !["player_id", "paid_at", "game_id"].includes(h)) throw new Error(`Arquivo recusado: a coluna “${h}” parece conter dado pessoal. Remova nomes, contatos, documentos e endereços antes de importar.`);
+      if (PII_HEADER.test(h) && !["player_id", "paid_at", "game_id"].includes(h)) importError("piiColumn", { table, column: h });
     }
     return result;
   });
@@ -87,73 +127,83 @@ function normalizeRows(table: TableKey, rows: Row[]): Row[] {
 function validateRows(table: TableKey, rows: Row[]) {
   const required = REQUIRED[table];
   const missing = required.filter((f) => rows.length > 0 && !(f in rows[0]!));
-  if (missing.length) throw new Error(`${table}.csv: não encontrei os campos ${missing.join(", ")}. Baixe o modelo e mapeie os campos do seu export.`);
+  if (table === "bets" && missing.includes("date")) importError("betsDateRequired", { table, line: 2 });
+  if (missing.length) importError("missingFields", { table, fields: missing.join(", ") });
   const dateFields = table === "players" ? ["registered_at"] : table === "withdrawals" ? ["requested_at", "paid_at"] : table === "bets" ? ["date"] : ["at"];
   const numericFields = table === "deposits" || table === "withdrawals" || table === "bonuses" ? ["amount"] : table === "bets" ? ["stake", "payout", "bets_count"] : table === "costs" ? ["value"] : [];
   for (const [index, r] of rows.entries()) {
-    for (const field of required) if (!r[field]?.trim()) throw new Error(`${table}.csv, linha ${index + 2}: o campo ${field} está vazio.`);
-    for (const field of dateFields) if (r[field]?.trim() && !/^\d{4}-\d{2}-\d{2}$/.test(r[field]!) && !Number.isFinite(Date.parse(r[field]!))) throw new Error(`${table}.csv, linha ${index + 2}: data inválida em ${field}. Use ISO 8601.`);
+    for (const field of required) if (!r[field]?.trim()) {
+      if (table === "bets" && field === "date") importError("betsDateRequired", { table, line: index + 2 });
+      importError("emptyField", { table, line: index + 2, field });
+    }
+    for (const field of dateFields) if (r[field]?.trim()) {
+      const status = temporalValueStatus(r[field]!);
+      if (status === "timezoneRequired") importError("timezoneRequired", { table, line: index + 2, field });
+      if (status === "invalid") importError("invalidDate", { table, line: index + 2, field });
+    }
+    if (table === "withdrawals" && isPaidStatus(r.status) && !r.paid_at?.trim()) importError("paidAtRequired", { table, line: index + 2 });
     for (const field of numericFields) if (r[field]?.trim()) {
       const parsed = parseNumber(r[field]!);
-      if (parsed === null) throw new Error(`${table}.csv, linha ${index + 2}: ${field} não é número. Use um valor simples sem símbolo de moeda.`);
-      if (parsed < 0) throw new Error(`${table}.csv, linha ${index + 2}: ${field} não pode ser negativo. Confira a exportação.`);
+      if (parsed === null) importError("invalidNumber", { table, line: index + 2, field });
+      if (parsed < 0) importError("negativeNumber", { table, line: index + 2, field });
     }
     for (const [column, v] of Object.entries(r)) {
-    const digits = v.replace(/\D/g, "");
     const likelyName = column === "player_id" && /^\p{L}+(?:\s+\p{L}+)+$/u.test(v.trim());
-    if (EMAIL.test(v) || CPF.test(v) || (/^\+\d/.test(v) && PHONE.test(v)) || likelyName || (column === "player_id" && /^\d{10,15}$/.test(digits))) throw new Error(`Arquivo recusado: encontrei um valor com aparência de dado pessoal em ${table}.csv. Os dados ficam no navegador; remova essa coluna ou valor e tente novamente.`);
+    if (EMAIL.test(v) || CPF.test(v) || (/^\+\d/.test(v) && PHONE.test(v)) || likelyName || (column === "player_id" && /^\d{10,15}$/.test(v.trim()))) importError("piiValue", { table, line: index + 2, field: column });
     }
   }
 }
 function parseJsonBundle(text: string, filename: string) {
-  const parsed = JSON.parse(text) as Record<string, unknown>;
-  if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) throw new Error(`${filename}: o JSON precisa conter tabelas nomeadas.`);
+  let parsed: unknown;
+  try { parsed = JSON.parse(text); } catch { importError("invalidJson", { file: filename }); }
+  if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) importError("invalidJsonTables", { file: filename });
   const tables = new Map<TableKey, Row[]>();
   const keyed = new Map(Object.entries(parsed).map(([name, value]) => [key(name), value]));
   for (const table of KEYS) if (keyed.has(table)) tables.set(table, canonicalRows(keyed.get(table)));
-  if (!tables.size) throw new Error(`${filename}: não encontrei players, deposits, withdrawals, bonuses, bets ou costs.`);
+  if (!tables.size) importError("unknownJsonTable", { file: filename });
   return tables;
 }
 function checkZipBounds(bytes: Uint8Array) {
   const view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
   let end = -1;
   for (let i = Math.max(0, bytes.length - 65_557); i <= bytes.length - 22; i++) if (view.getUint32(i, true) === 0x06054b50) end = i;
-  if (end < 0) throw new Error("ZIP inválido ou incompleto.");
+  if (end < 0) importError("invalidZip");
   const count = view.getUint16(end + 10, true), centralSize = view.getUint32(end + 12, true), centralOffset = view.getUint32(end + 16, true);
-  if (count > 100) throw new Error("O ZIP tem mais de 100 arquivos. Separe o export em grupos menores.");
-  if (count === 0xffff || centralSize === 0xffffffff || centralOffset === 0xffffffff) throw new Error("ZIP64 não é aceito nesta versão. Divida o export em arquivos menores.");
-  if (centralOffset + centralSize > end || centralOffset + centralSize > bytes.length) throw new Error("Índice central do ZIP inválido.");
+  if (count > 100) importError("zipTooManyFiles", { limit: 100 });
+  if (count === 0xffff || centralSize === 0xffffffff || centralOffset === 0xffffffff) importError("zip64Unsupported");
+  if (centralOffset + centralSize > end || centralOffset + centralSize > bytes.length) importError("zipIndexInvalid");
   let pos = centralOffset, unpacked = 0;
   for (let i = 0; i < count; i++) {
-    if (pos + 46 > bytes.length || view.getUint32(pos, true) !== 0x02014b50) throw new Error("Estrutura do ZIP inválida.");
+    if (pos + 46 > bytes.length || view.getUint32(pos, true) !== 0x02014b50) importError("zipStructureInvalid");
     const flags = view.getUint16(pos + 8, true), method = view.getUint16(pos + 10, true);
     const size = view.getUint32(pos + 24, true), nameLength = view.getUint16(pos + 28, true), extraLength = view.getUint16(pos + 30, true), commentLength = view.getUint16(pos + 32, true);
-    if (flags & 1) throw new Error("ZIP protegido por senha não pode ser lido.");
-    if (method !== 0 && method !== 8) throw new Error("O ZIP usa um método de compressão não suportado.");
-    if (size === 0xffffffff) throw new Error("ZIP64 não é aceito nesta versão. Divida o export em arquivos menores.");
+    if (flags & 1) importError("zipEncrypted");
+    if (method !== 0 && method !== 8) importError("zipMethodUnsupported");
+    if (size === 0xffffffff) importError("zip64Unsupported");
     unpacked += size;
-    if (unpacked > 250 * 1024 * 1024) throw new Error("ZIP descompactado acima do limite de 250 MB.");
+    if (unpacked > 250 * 1024 * 1024) importError("zipExpandedTooLarge", { limit: 250 });
     pos += 46 + nameLength + extraLength + commentLength;
   }
 }
 
 export async function readDiagnosticFiles(files: File[], fallbackCurrency = "", depositsAreConfirmed = false): Promise<BrowserDataset> {
-  if (!files.length) throw new Error("Escolha um ZIP, CSV ou JSON para começar.");
+  if (!files.length) importError("noFiles");
   const total = files.reduce((sum, f) => sum + f.size, 0);
-  if (total > 150 * 1024 * 1024) throw new Error("O limite desta prévia é 150 MB por importação. Separe o período em arquivos menores.");
+  if (total > 150 * 1024 * 1024) importError("importTooLarge", { limit: 150 });
   const tables = new Map<TableKey, Row[]>();
   const setTable = (table: TableKey, rows: Row[]) => {
-    if (tables.has(table)) throw new Error(`Mais de uma fonte para ${table}. Envie só um arquivo por tipo de dado.`);
+    if (tables.has(table)) importError("duplicateTable", { table });
     tables.set(table, rows);
   };
   async function accept(name: string, bytes: Uint8Array) {
-    if (bytes.byteLength > 150 * 1024 * 1024) throw new Error("Arquivo descompactado acima do limite de 150 MB.");
+    if (bytes.byteLength > 150 * 1024 * 1024) importError("fileExpandedTooLarge", { limit: 150 });
     const content = strFromU8(bytes);
     if (name.toLowerCase().endsWith(".json")) {
-      const parsed: unknown = JSON.parse(content);
+      let parsed: unknown;
+      try { parsed = JSON.parse(content); } catch { importError("invalidJson", { file: name }); }
       if (Array.isArray(parsed)) {
         const table = detectTable(name, parsed[0] && typeof parsed[0] === "object" ? Object.keys(parsed[0] as object).map(key) : []);
-        if (!table) throw new Error(`${name}: informe a tabela no nome do arquivo, por exemplo deposits.json.`);
+        if (!table) importError("unknownJsonTable", { file: name });
         setTable(table, normalizeRows(table, canonicalRows(parsed)));
       } else for (const [table, rows] of parseJsonBundle(content, name)) setTable(table, normalizeRows(table, rows));
       return;
@@ -168,7 +218,7 @@ export async function readDiagnosticFiles(files: File[], fallbackCurrency = "", 
         if (/deposit|top.?up|recharge|recarga|deposito/.test(kind)) deposits.push(row);
         else if (/withdraw|cash.?out|payout|saque|retiro/.test(kind)) withdrawals.push(row);
       }
-      if (!deposits.length && !withdrawals.length) throw new Error(`${name}: não identifiquei tipos de transação como depósito ou saque.`);
+      if (!deposits.length && !withdrawals.length) importError("unknownTransactionTypes", { file: name });
       if (deposits.length) setTable("deposits", normalizeRows("deposits", deposits));
       if (withdrawals.length) {
         const mapped = withdrawals.map((r) => ({ ...r, requested_at: r.requested_at ?? r.created_at ?? r.at ?? r.date }));
@@ -177,44 +227,45 @@ export async function readDiagnosticFiles(files: File[], fallbackCurrency = "", 
       return;
     }
     const table = detectTable(name, raw[0] ? Object.keys(raw[0]) : []);
-    if (!table) throw new Error(`${name}: não consegui identificar a tabela. Use um nome como deposits.csv ou o modelo CAIYUAN.`);
+    if (!table) importError("unknownFileTable", { file: name });
     setTable(table, normalizeRows(table, raw));
   }
   for (const file of files) {
     if (file.name.toLowerCase().endsWith(".zip")) {
       const zipped = new Uint8Array(await file.arrayBuffer());
       checkZipBounds(zipped);
-      const archive = unzipSync(zipped);
+      let archive: ReturnType<typeof unzipSync>;
+      try { archive = unzipSync(zipped); } catch { importError("invalidZip"); }
       const entries = Object.entries(archive).filter(([name]) => !name.endsWith("/") && !name.split("/").some((part) => part.startsWith(".")));
-      if (entries.length > 100) throw new Error("O ZIP tem mais de 100 arquivos. Separe o export em grupos menores.");
+      if (entries.length > 100) importError("zipTooManyFiles", { limit: 100 });
       let unpacked = 0;
-      for (const [name, bytes] of entries) { unpacked += bytes.byteLength; if (unpacked > 250 * 1024 * 1024) throw new Error("ZIP descompactado acima do limite de 250 MB."); await accept(name, bytes); }
+      for (const [name, bytes] of entries) { unpacked += bytes.byteLength; if (unpacked > 250 * 1024 * 1024) importError("zipExpandedTooLarge", { limit: 250 }); await accept(name, bytes); }
     } else await accept(file.name, new Uint8Array(await file.arrayBuffer()));
   }
-  if (!tables.has("deposits")) throw new Error("Inclua o arquivo de depósitos confirmados (deposits.csv). Ele é obrigatório para começar.");
+  if (!tables.has("deposits")) importError("missingDeposits");
   for (const [table, rows] of tables) validateRows(table, rows);
   const deposits = tables.get("deposits") ?? [];
   const currencies = new Set(deposits.map((r) => r.currency?.trim().toUpperCase()).filter(Boolean));
-  if (currencies.size > 1) throw new Error("Há mais de uma moeda nos depósitos. Gere um relatório separado para cada moeda.");
-  if ([...currencies].some((c) => !/^[A-Z]{3}$/.test(c))) throw new Error("A moeda do export deve usar um código ISO de três letras, como BRL ou USD.");
-  if (!deposits.length) throw new Error("deposits.csv não contém registros. Exporte ao menos uma transação confirmada no período.");
+  if (currencies.size > 1) importError("multipleDepositCurrencies");
+  if ([...currencies].some((c) => !/^[A-Z]{3}$/.test(c))) importError("invalidCurrency");
+  if (!deposits.length) importError("emptyDeposits");
   const hasDepositStatus = "status" in deposits[0]!;
-  if (!hasDepositStatus && !depositsAreConfirmed) throw new Error("O export não tem coluna de status. Inclua status ou marque que este arquivo contém somente depósitos já confirmados.");
+  if (!hasDepositStatus && !depositsAreConfirmed) importError("depositStatusRequired");
   const knownDepositStatuses = new Set(["confirmado", "confirmed", "paid", "success", "successful", "complete", "completed", "approved", "settled", "ok", "pending", "pendente", "requested", "solicitado", "processing", "in_progress", "failed", "falhou", "rejected", "recusado", "cancelled", "canceled", "cancelado", "refunded", "estornado"]);
   if (hasDepositStatus) {
-    if (deposits.some((row) => !row.status?.trim())) throw new Error("Há depósitos sem status. Complete o status de cada linha ou exporte novamente com os estados das transações.");
+    if (deposits.some((row) => !row.status?.trim())) importError("emptyDepositStatus");
     const unknown = deposits.find((row) => row.status?.trim() && !knownDepositStatuses.has(normalizeStatus(row.status)));
-    if (unknown) throw new Error(`Não reconheci o status “${unknown.status}” em deposits.csv. Padronize os valores para confirmed, pending, failed ou traduções equivalentes.`);
+    if (unknown) importError("unknownDepositStatus", { status: unknown.status ?? "" });
   } else for (const row of deposits) row.status = "confirmed";
-  if (!currencies.size && !/^[A-Z]{3}$/.test(fallbackCurrency.trim().toUpperCase())) throw new Error("Não encontrei o código da moeda em deposits.csv. Informe o código ISO de 3 letras, por exemplo BRL ou USD, antes de importar.");
+  if (!currencies.size && !/^[A-Z]{3}$/.test(fallbackCurrency.trim().toUpperCase())) importError("currencyRequired");
   const reportCurrency = [...currencies][0] ?? fallbackCurrency.trim().toUpperCase();
   for (const table of ["withdrawals", "bonuses", "bets"] as const) {
     const tableCurrencies = new Set((tables.get(table) ?? []).map((row) => row.currency?.trim().toUpperCase()).filter(Boolean));
     if ([...tableCurrencies].some((currency) => !/^[A-Z]{3}$/.test(currency))) {
-      throw new Error(`${table}.csv contém uma moeda inválida. Use um código ISO de três letras, como BRL ou USD.`);
+      importError("invalidTableCurrency", { table });
     }
     if (tableCurrencies.size > 1 || (tableCurrencies.size === 1 && !tableCurrencies.has(reportCurrency))) {
-      throw new Error(`${table}.csv usa uma moeda diferente dos depósitos (${reportCurrency}). Converta os valores ou gere relatórios separados por moeda.`);
+      importError("mixedTableCurrency", { table, currency: reportCurrency });
     }
   }
   return {
@@ -244,16 +295,31 @@ export type Analysis = {
   };
   coverage: BrowserDataset["coverage"]; currency: string; from: string; to: string; timezone: string; notes: string[];
 };
-const dateOf = (value: string | undefined) => { const d = new Date(value ?? ""); return Number.isFinite(d.getTime()) ? d : null; };
+const dateOf = (value: string | undefined, timezone: string) => {
+  if (value && /^\d{4}-\d{2}-\d{2}$/.test(value)) return zonedStartOfDay(value, timezone);
+  const d = new Date(value ?? ""); return Number.isFinite(d.getTime()) ? d : null;
+};
 const normalizeStatus = (value: string | undefined) => (value ?? "").trim().toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
 function localDate(d: Date, timezone: string) {
   const parts = new Intl.DateTimeFormat("en-CA", { timeZone: timezone, year: "numeric", month: "2-digit", day: "2-digit" }).formatToParts(d);
   const p = Object.fromEntries(parts.map((x) => [x.type, x.value])); return `${p.year}-${p.month}-${p.day}`;
 }
 function dateKey(value: string | undefined, timezone: string) {
-  if (value && /^\d{4}-\d{2}-\d{2}$/.test(value.slice(0, 10))) return value.slice(0, 10);
-  const d = dateOf(value);
+  if (value && /^\d{4}-\d{2}-\d{2}$/.test(value)) return value;
+  const d = dateOf(value, timezone);
   return d ? localDate(d, timezone) : null;
+}
+function zonedStartOfDay(day: string, timezone: string) {
+  const [year, month, date] = day.split("-").map(Number);
+  const desired = Date.UTC(year!, month! - 1, date!);
+  let stamp = desired;
+  for (let i = 0; i < 3; i++) {
+    const parts = new Intl.DateTimeFormat("en-CA", { timeZone: timezone, year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", second: "2-digit", hourCycle: "h23" }).formatToParts(new Date(stamp));
+    const p = Object.fromEntries(parts.map((x) => [x.type, Number(x.value)]));
+    const rendered = Date.UTC(p.year!, p.month! - 1, p.day!, p.hour!, p.minute!, p.second!);
+    stamp += desired - rendered;
+  }
+  return new Date(stamp);
 }
 function zonedEndOfDay(day: string, timezone: string) {
   const [year, month, date] = day.split("-").map(Number);
@@ -288,28 +354,28 @@ export function analyzePeriod(ds: BrowserDataset, from: string, to: string, time
   const inRange = (v: string | undefined) => { const day = dateKey(v, timezone); return !!day && day >= from && day <= to; };
   const deposits = ds.deposits.filter((x) => inRange(x.at) && confirmed(x.status));
   const withdrawals = ds.withdrawals.filter((x) => inRange(x.requested_at));
-  const isPaid = (x: Row) => ["pago", "paid", "success", "successful", "complete", "completed", "approved", "settled"].includes(normalizeStatus(x.status));
+  const isPaid = (x: Row) => isPaidStatus(x.status);
   // Saques pagos pertencem ao período em que o dinheiro saiu, não ao período
   // em que foram solicitados. Solicitações pendentes/recusadas continuam pela
   // data de solicitação, que é quando entram na fila operacional.
-  const paid = ds.withdrawals.filter((x) => isPaid(x) && inRange(x.paid_at || x.requested_at));
+  const paid = ds.withdrawals.filter((x) => isPaid(x) && inRange(x.paid_at));
   const pending = withdrawals.filter((x) => !x.status || ["solicitado", "requested", "pending", "pendente", "processing", "in_progress"].includes(normalizeStatus(x.status)));
   const bonuses = ds.bonuses.filter((x) => inRange(x.at));
   const bets = ds.bets.filter((x) => inRange(x.date));
   const players = ds.players.filter((x) => inRange(x.registered_at));
-  const byPlayer = groupBy(ds.deposits.filter((x) => confirmed(x.status) && dateOf(x.at)), (x) => x.player_id);
+  const byPlayer = groupBy(ds.deposits.filter((x) => confirmed(x.status) && dateOf(x.at, timezone)), (x) => x.player_id);
   const firstDeposit = new Map<string, Date>();
-  for (const [id, rows] of byPlayer) { const d = rows.map((x) => dateOf(x.at)!).sort((a, b) => a.getTime() - b.getTime())[0]; if (d) firstDeposit.set(id, d); }
+  for (const [id, rows] of byPlayer) { const d = rows.map((x) => dateOf(x.at, timezone)!).sort((a, b) => a.getTime() - b.getTime())[0]; if (d) firstDeposit.set(id, d); }
   const inPeriodFirst = [...firstDeposit].filter(([, d]) => { const day = localDate(d, timezone); return day >= from && day <= to; });
   const endInstant = zonedEndOfDay(to, timezone);
   const returnDays = [1, 7, 30].map((day) => {
     const eligible = inPeriodFirst.filter(([, d]) => d.getTime() + day * 86_400_000 <= endInstant.getTime());
-    const returned = eligible.filter(([id, d]) => (byPlayer.get(id) ?? []).some((x) => { const t = dateOf(x.at)?.getTime() ?? 0; return t > d.getTime() && t <= d.getTime() + day * 86_400_000; }));
+    const returned = eligible.filter(([id, d]) => (byPlayer.get(id) ?? []).some((x) => { const t = dateOf(x.at, timezone)?.getTime() ?? 0; return t > d.getTime() && t <= d.getTime() + day * 86_400_000; }));
     return { day, eligible: eligible.length, returned: returned.length, rate: eligible.length ? returned.length / eligible.length * 100 : null };
   });
   const activityEnd = endInstant.getTime();
   const recencyBins = [{ label: "0–7", lo: 0, hi: 7 }, { label: "8–30", lo: 8, hi: 30 }, { label: "31–60", lo: 31, hi: 60 }, { label: "61–90", lo: 61, hi: 90 }, { label: ">90", lo: 91, hi: Infinity }];
-  const recencyValues = [...byPlayer.values()].flatMap((rows) => { const past = rows.map((x) => dateOf(x.at)?.getTime() ?? 0).filter((t) => t > 0 && t <= activityEnd); return past.length ? [Math.floor((activityEnd - Math.max(...past)) / 86_400_000)] : []; });
+  const recencyValues = [...byPlayer.values()].flatMap((rows) => { const past = rows.map((x) => dateOf(x.at, timezone)?.getTime() ?? 0).filter((t) => t > 0 && t <= activityEnd); return past.length ? [Math.floor((activityEnd - Math.max(...past)) / 86_400_000)] : []; });
   const recency = recencyBins.map((bin) => ({ label: bin.label, count: recencyValues.filter((days) => days >= bin.lo && days <= bin.hi).length }));
   const buckets = new Map<string, PeriodSummary>();
   const start = new Date(`${from}T12:00:00Z`), stop = new Date(`${to}T12:00:00Z`);
@@ -321,11 +387,11 @@ export function analyzePeriod(ds: BrowserDataset, from: string, to: string, time
   const seen = new Map<string, Set<string>>();
   for (const d of deposits) { const date = dateKey(d.at, timezone), r = date ? rowFor(date) : undefined; if (!r) continue; const amount = num(d.amount) ?? 0; r.deposits += amount; r.depositCount++; const ids = seen.get(r.key) ?? new Set<string>(); ids.add(d.player_id); seen.set(r.key, ids); }
   for (const [k, ids] of seen) { const r = buckets.get(k); if (r) r.depositors = ids.size; }
-  for (const p of players) { const d = dateOf(p.registered_at); if (d) { const r = rowFor(localDate(d, timezone)); if (r) r.registrations++; } }
+  for (const p of players) { const d = dateOf(p.registered_at, timezone); if (d) { const r = rowFor(localDate(d, timezone)); if (r) r.registrations++; } }
   for (const [, d] of inPeriodFirst) { const r = rowFor(localDate(d, timezone)); if (r) r.ftd++; }
-  for (const w of paid) { const d = dateOf(w.paid_at || w.requested_at); if (d) { const r = rowFor(localDate(d, timezone)); if (r) r.withdrawalsPaid += num(w.amount) ?? 0; } }
-  for (const w of pending) { const d = dateOf(w.requested_at); if (d) { const r = rowFor(localDate(d, timezone)); if (r) r.pendingWithdrawal += num(w.amount) ?? 0; } }
-  for (const b of bonuses) { const d = dateOf(b.at); if (d) { const r = rowFor(localDate(d, timezone)); if (r) r.bonus += num(b.amount) ?? 0; } }
+  for (const w of paid) { const d = dateOf(w.paid_at, timezone); if (d) { const r = rowFor(localDate(d, timezone)); if (r) r.withdrawalsPaid += num(w.amount) ?? 0; } }
+  for (const w of pending) { const d = dateOf(w.requested_at, timezone); if (d) { const r = rowFor(localDate(d, timezone)); if (r) r.pendingWithdrawal += num(w.amount) ?? 0; } }
+  for (const b of bonuses) { const d = dateOf(b.at, timezone); if (d) { const r = rowFor(localDate(d, timezone)); if (r) r.bonus += num(b.amount) ?? 0; } }
   for (const b of bets) { const day = dateKey(b.date, timezone); if (day) { const r = rowFor(day); if (r) { r.stake += num(b.stake) ?? 0; r.payout += num(b.payout) ?? 0; r.ggr += (num(b.stake) ?? 0) - (num(b.payout) ?? 0); } } }
   const rows = [...buckets.values()].map((r) => Object.fromEntries(Object.entries(r).map(([k, v]) => [k, typeof v === "number" ? Math.round(v * 100) / 100 : v])) as unknown as PeriodSummary);
   const total = (field: keyof PeriodSummary) => sum(rows.map((r) => typeof r[field] === "number" ? r[field] as number : 0));
@@ -350,10 +416,10 @@ export function analyzePeriod(ds: BrowserDataset, from: string, to: string, time
   const withdrawalMethods = [...withdrawalMethodKeys].map((key) => {
     const all = ds.withdrawals.filter((x) => (x.method?.trim() || "—") === key);
     const requests = all.filter((x) => inRange(x.requested_at));
-    const paidRows = all.filter((x) => isPaid(x) && inRange(x.paid_at || x.requested_at));
+    const paidRows = all.filter((x) => isPaid(x) && inRange(x.paid_at));
     const pendingRows = requests.filter((x) => !x.status || ["solicitado", "requested", "pending", "pendente", "processing", "in_progress"].includes(normalizeStatus(x.status)));
     const rejectedRows = requests.filter((x) => ["recusado", "refused", "rejected", "denied", "cancelado", "cancelled", "canceled"].includes(normalizeStatus(x.status)));
-    const times = paidRows.flatMap((w) => { const a = dateOf(w.requested_at)?.getTime(), b = dateOf(w.paid_at)?.getTime(); return a && b && b >= a ? [(b - a) / 3_600_000] : []; });
+    const times = paidRows.flatMap((w) => { const a = dateOf(w.requested_at, timezone)?.getTime(), b = dateOf(w.paid_at, timezone)?.getTime(); return a && b && b >= a ? [(b - a) / 3_600_000] : []; });
     return { key, requests: requests.length, paid: paidRows.length, pending: pendingRows.length, rejected: rejectedRows.length, amount: sum(paidRows.map((x) => num(x.amount) ?? 0)), averageHours: mean(times) };
   }).sort((a, b) => b.requests - a.requests);
   const registeredPlayers = ds.players.filter((x) => inRange(x.registered_at));
@@ -373,11 +439,11 @@ export function analyzePeriod(ds: BrowserDataset, from: string, to: string, time
     return { key, bets: sum(items.map((x) => num(x.bets_count) ?? 0)) || items.length, stake: amount, payout: payoutTotal, ggr: amount - payoutTotal, rtp: amount ? payoutTotal / amount * 100 : null };
   }).sort((a, b) => b.ggr - a.ggr).slice(0, 30);
   const campaigns = [...groupBy(bonuses, (x) => x.campaign?.trim() || x.kind?.trim() || "—")].map(([key, items]) => ({ key, grants: items.length, players: new Set(items.map((x) => x.player_id)).size, amount: sum(items.map((x) => num(x.amount) ?? 0)) })).sort((a, b) => b.amount - a.amount);
-  const paymentHours = paid.flatMap((w) => { const requested = dateOf(w.requested_at)?.getTime(), completed = dateOf(w.paid_at)?.getTime(); return requested && completed && completed >= requested ? [(completed - requested) / 3_600_000] : []; });
+  const paymentHours = paid.flatMap((w) => { const requested = dateOf(w.requested_at, timezone)?.getTime(), completed = dateOf(w.paid_at, timezone)?.getTime(); return requested && completed && completed >= requested ? [(completed - requested) / 3_600_000] : []; });
   const refusedCount = withdrawals.filter((x) => ["recusado", "refused", "rejected", "denied", "cancelado", "cancelled", "canceled"].includes(normalizeStatus(x.status))).length;
-  const oldestPendingHours = pending.flatMap((w) => { const requested = dateOf(w.requested_at)?.getTime(); return requested && requested <= activityEnd ? [(activityEnd - requested) / 3_600_000] : []; }).sort((a, b) => b - a)[0] ?? null;
+  const oldestPendingHours = pending.flatMap((w) => { const requested = dateOf(w.requested_at, timezone)?.getTime(); return requested && requested <= activityEnd ? [(activityEnd - requested) / 3_600_000] : []; }).sort((a, b) => b - a)[0] ?? null;
   const intervals: number[] = [];
-  for (const list of byPlayer.values()) { const ts = list.filter((x) => inRange(x.at)).map((x) => dateOf(x.at)?.getTime()).filter((x): x is number => !!x).sort((a, b) => a - b); for (let i = 1; i < ts.length; i++) intervals.push((ts[i]! - ts[i - 1]!) / 86_400_000); }
+  for (const list of byPlayer.values()) { const ts = list.filter((x) => inRange(x.at)).map((x) => dateOf(x.at, timezone)?.getTime()).filter((x): x is number => !!x).sort((a, b) => a - b); for (let i = 1; i < ts.length; i++) intervals.push((ts[i]! - ts[i - 1]!) / 86_400_000); }
   const s: PeriodSummary = { key: `${from} — ${to}`, deposits: depositTotal, depositCount, depositors: new Set(deposits.map((x) => x.player_id)).size, registrations: total("registrations"), ftd: inPeriodFirst.length, withdrawalsPaid: total("withdrawalsPaid"), bonus: bonusTotal, stake, payout, ggr, pendingWithdrawal: total("pendingWithdrawal") };
   const days = Math.max(1, Math.round((new Date(`${to}T12:00:00Z`).getTime() - new Date(`${from}T12:00:00Z`).getTime()) / 86_400_000) + 1);
   const notes: string[] = [];

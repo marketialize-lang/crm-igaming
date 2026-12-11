@@ -5,7 +5,7 @@ import { Download, FileBarChart, FileCheck2, FileText, LockKeyhole, Printer, Ref
 import { useTranslations } from "next-intl";
 import { PageTitle } from "@/components/ui";
 import { useApp } from "@/components/providers";
-import { analyzePeriod, readDiagnosticFiles, templateCsv, type BrowserDataset, type Grain, type TableKey } from "@/lib/diagnostico-browser";
+import { analyzePeriod, DiagnosticImportError, readDiagnosticFiles, templateCsv, type BrowserDataset, type Grain, type TableKey } from "@/lib/diagnostico-browser";
 
 const TABLES: TableKey[] = ["players", "deposits", "withdrawals", "bonuses", "bets", "costs"];
 const ZONES = ["UTC", "America/Sao_Paulo", "America/Mexico_City", "Asia/Manila", "Asia/Kolkata"];
@@ -69,7 +69,10 @@ export default function OperationDiagnosisPage() {
       const end = days.at(-1) ?? dateInZone(timezone);
       const endDate = new Date(`${end}T12:00:00Z`); endDate.setUTCDate(endDate.getUTCDate() - 29);
       setFrom(endDate.toISOString().slice(0, 10)); setTo(end); setPeriodPreset("last30");
-    } catch (e) { setError(e instanceof Error ? e.message : t("errors.generic")); }
+    } catch (e) {
+      if (e instanceof DiagnosticImportError) setError(t(`errors.import.${e.code}`, e.params as never));
+      else setError(t("errors.generic"));
+    }
     finally { setBusy(false); }
   }
   function onDrop(e: DragEvent<HTMLDivElement>) { e.preventDefault(); setDragging(false); void importFiles(e.dataTransfer.files); }

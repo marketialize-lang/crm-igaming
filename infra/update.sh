@@ -136,9 +136,15 @@ rollback() { # rollback [codigo de saida em caso de sucesso: 1 = atualizacao fal
     pg_admin_exec psql -h 127.0.0.1 -U postgres -d crm -v ON_ERROR_STOP=1 -c "drop schema public cascade; create schema public authorization crm_owner;" >/dev/null || rc=1
     pg_admin_exec pg_restore -h 127.0.0.1 -U postgres -d crm --exit-on-error < "$DUMP" >/dev/null || rc=1
   else
-    warn "Sem backup do banco para restaurar (--no-backup?)." "No database backup to restore (--no-backup?)." "没有可恢复的数据库备份(是否使用了 --no-backup?)。"
+    warn "Sem backup do banco para restaurar (--no-backup?). O codigo pode voltar, mas o schema e os dados podem continuar no estado novo." "No database backup to restore (--no-backup?). Code may be restored, but the schema and data may remain in the new state." "没有可恢复的数据库备份(是否使用了 --no-backup?)。代码可以恢复,但 schema 和数据可能仍处于新版本状态。"
   fi
   compose up -d --build >/dev/null 2>&1 || rc=1
+  if [ -z "$DUMP" ] || [ ! -s "$DUMP" ]; then
+    if [ "$rc" = 0 ] && wait_health; then
+      DIE_CODE=3 die "O codigo anterior foi restaurado e o serviço responde, mas nenhum backup do banco existia. O schema/dados podem permanecer no estado novo; verifique ou restaure o banco manualmente." "Previous code was restored and the service responds, but no database backup existed. The schema/data may remain in the new state; verify or restore the database manually." "已恢复旧代码且服务有响应,但没有数据库备份。schema/数据可能仍处于新版本状态;请手动检查或恢复数据库。"
+    fi
+    DIE_CODE=3 die "O codigo anterior foi restaurado, mas nenhum backup do banco existia e a saude nao foi confirmada. O schema/dados podem permanecer no estado novo; verifique ou restaure o banco manualmente." "Previous code was restored, but no database backup existed and health was not confirmed. The schema/data may remain in the new state; verify or restore the database manually." "已恢复旧代码,但没有数据库备份且未确认服务健康。schema/数据可能仍处于新版本状态;请手动检查或恢复数据库。"
+  fi
   if [ "$rc" = 0 ] && wait_health; then
     ok "Voltamos para a versao anterior (v${OLD_VERSION:-?}) e o sistema esta no ar. Seus dados estao como no backup." \
        "Rolled back to the previous version (v${OLD_VERSION:-?}); the system is up. Your data is as in the backup." \

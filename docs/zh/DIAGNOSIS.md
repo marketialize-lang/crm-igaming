@@ -36,7 +36,7 @@ pnpm diagnostico --in docs/exemplos/diagnostico                     # 示例导�
 | `bets.csv`(按游戏/供应商) | **game_id**, **stake**, **payout**, player_id, date, provider, bets_count |
 | `costs.csv` | **type**, **key**, **value** |
 
-日期用 ISO 8601;小数点用 `.`;所有金额同一币种。`costs.csv` 支持 `royalty_pct`(key = 供应商)、`creator_provider`(key = 免版税供应商)、`payment_fee_pct` 与 `tax_pct`(key `*`)、`channel_balance`(key = 方式/通道,value = 余额)、`sla_hours` 与 `license_cost_month`(key `*`)。缺少 `bets.csv` 或 `costs.csv` 时,报告会跳过相关章节并提示。
+可视化导入接受 `YYYY-MM-DD` 日期;时间戳必须带 `Z` 或明确的时差偏移,例如 `2026-10-10T19:57:21-03:00`。不存在的日历日期和不带时区的时间戳会被拒绝,以避免事件被错误地归到其他日期。金额使用小数点 `.` 且保持同一币种。`costs.csv` 支持 `royalty_pct`(key = 供应商)、`creator_provider`(key = 免版税供应商)、`payment_fee_pct` 与 `tax_pct`(key `*`)、`channel_balance`(key = 方式/通道,value = 余额)、`sla_hours` 与 `license_cost_month`(key `*`)。缺少 `bets.csv` 或 `costs.csv` 时,报告会跳过相关章节并提示。
 
 ## 报告内容
 1. **风险资金**:平均单笔 × 30 天预期充值 × 风险系数(符合节奏为 0,达到间隔 3 倍为 1),上限为该会员在区间内的充值额;大户 = 前 5%。

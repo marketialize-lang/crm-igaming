@@ -14,7 +14,16 @@ echo "$*" >> "$STUB_LOG"
 a="$*"
 case "$a" in
   "compose version"*) exit 0 ;;
-  *"run --rm migrate"*) [ "$STUB_MIGRATE_FAIL" = 1 ] && exit 1; exit 0 ;;
+  *" build"*)
+    if [ "$STUB_BUILD_FAIL_ONCE" = 1 ] && [ ! -e "$STUB_BUILD_FAILED" ]; then
+      : > "$STUB_BUILD_FAILED"
+      exit 1
+    fi
+    exit 0 ;;
+  *"run --rm migrate"*)
+    [ "$STUB_MIGRATE_FAIL" = 1 ] && exit 1
+    [ -z "$STUB_MIGRATE_MARKER" ] || : > "$STUB_MIGRATE_MARKER"
+    exit 0 ;;
   *"pg_dump"*) echo "DUMPDATA"; exit 0 ;;
   *"pg_restore --list"*) cat >/dev/null; exit 0 ;;
   *"pg_restore"*) cat >/dev/null; echo "RESTORED" >> "$STUB_LOG"; exit 0 ;;
@@ -66,7 +75,7 @@ function run(root: string, args: string[], env: Record<string, string> = {}) {
   writeFileSync(log, "");
   const r = spawnSync("bash", [join(root, "infra/update.sh"), ...args], {
     encoding: "utf8",
-    env: { ...process.env, PATH: `${bin}:${process.env.PATH}`, CRM_ROOT: root, STUB_LOG: log, STUB_APPLIED: "0001_a.sql", UPDATE_HEALTH_SLEEP: "0", UPDATE_HEALTH_TRIES: "2", UPDATE_LANG: "en", ...env },
+    env: { ...process.env, PATH: `${bin}:${process.env.PATH}`, CRM_ROOT: root, STUB_LOG: log, STUB_BUILD_FAILED: join(root, "build.failed"), STUB_MIGRATE_MARKER: join(root, "migration-applied.marker"), STUB_APPLIED: "0001_a.sql", UPDATE_HEALTH_SLEEP: "0", UPDATE_HEALTH_TRIES: "2", UPDATE_LANG: "en", ...env },
   });
   return { status: r.status, out: r.stdout + r.stderr, log: readFileSync(log, "utf8") };
 }
@@ -112,6 +121,23 @@ describe("infra/update.sh", () => {
     assert.equal(r.status, 1, r.out);
     assert.equal(version(root), "1.0.0");
     assert.match(r.log, /RESTORED/);
+  });
+
+  test("--no-backup: falha de health apos migrar restaura codigo, mas deixa claro que schema/dados podem continuar novos", () => {
+    const root = mkRoot();
+    const r = run(root, [mkPackage(), "--yes", "--no-backup"], { STUB_NEW_UNHEALTHY: "1", UPDATE_HEALTH_TRIES: "1" });
+    assert.equal(r.status, 3, r.out);
+    assert.equal(version(root), "1.0.0", "o codigo anterior deve voltar quando possivel");
+    assert.ok(existsSync(join(root, "apps/api/src/old.ts")));
+    assert.ok(!existsSync(join(root, "apps/api/src/new.ts")));
+    assert.ok(existsSync(join(root, "migration-applied.marker")), "o stub confirma que a migracao executou antes da falha de health");
+    assert.ok(r.log.indexOf("run --rm migrate") < r.log.indexOf("wget"), "health falha somente depois da migracao");
+    assert.ok(!r.log.includes("pg_dump"), "--no-backup nao cria dump");
+    assert.ok(!r.log.includes("pg_restore") && !r.log.includes("drop schema public cascade"), "sem dump nao ha restauracao do banco");
+    assert.equal(backups(root).filter((n) => n.endsWith(".dump")).length, 0);
+    assert.match(r.out, /no database backup existed/i);
+    assert.match(r.out, /schema\/data may remain in the new state/i);
+    assert.doesNotMatch(r.out, /Your data is as in the backup|data are as in the backup/i);
   });
 
   test("recusa pacote mais antigo que o banco (migracao desconhecida) sem alterar nada", () => {

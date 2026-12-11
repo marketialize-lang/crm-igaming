@@ -49,7 +49,12 @@ do_backup() {
   : "${BACKUP_AGE_RECIPIENT:?defina BACKUP_AGE_RECIPIENT (rode: backup.sh keygen)}"
   name="${BACKUP_PREFIX}/$(date -u +%Y-%m-%dT%H%M%SZ).dump.age"
   echo "[backup] $(date -u) iniciando -> r2:${R2_BUCKET}/${name}"
-  pg_dump --format=custom --no-owner | age -r "$BACKUP_AGE_RECIPIENT" | rclone rcat "r2:${R2_BUCKET}/${name}"
+  # Handle failure explicitly: errexit is disabled inside functions invoked
+  # from an `if`/`||` context, so relying on set -e here can print false success.
+  if ! pg_dump --format=custom --no-owner | age -r "$BACKUP_AGE_RECIPIENT" | rclone rcat "r2:${R2_BUCKET}/${name}"; then
+    echo "[backup] FALHOU — pg_dump, age ou envio ao R2 retornou erro" >&2
+    return 1
+  fi
   echo "[backup] concluido"
   if [ "$BACKUP_PRUNE" = 1 ]; then
     echo "[backup] apagando backups com mais de ${BACKUP_RETENTION_DAYS} dias"
