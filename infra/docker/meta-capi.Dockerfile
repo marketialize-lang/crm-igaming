@@ -11,6 +11,7 @@ WORKDIR /repo
 
 FROM base AS deps
 COPY pnpm-lock.yaml pnpm-workspace.yaml package.json ./
+COPY patches ./patches
 COPY packages/shared/package.json packages/shared/
 COPY apps/meta-capi/package.json apps/meta-capi/
 RUN --mount=type=cache,id=pnpm-store,target=/pnpm/store \
@@ -24,6 +25,7 @@ RUN pnpm --filter @crm/shared build && pnpm --filter @crm/meta-capi build
 
 FROM base AS prod-deps
 COPY pnpm-lock.yaml pnpm-workspace.yaml package.json ./
+COPY patches ./patches
 COPY packages/shared/package.json packages/shared/
 COPY apps/meta-capi/package.json apps/meta-capi/
 RUN --mount=type=cache,id=pnpm-store,target=/pnpm/store \

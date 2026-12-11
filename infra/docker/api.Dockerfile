@@ -12,6 +12,7 @@ WORKDIR /repo
 # 1) Dependencias completas (com dev) so do que a API precisa
 FROM base AS deps
 COPY pnpm-lock.yaml pnpm-workspace.yaml package.json ./
+COPY patches ./patches
 COPY packages/shared/package.json packages/shared/
 COPY packages/commission/package.json packages/commission/
 COPY apps/api/package.json apps/api/
@@ -29,6 +30,7 @@ RUN pnpm --filter @crm/shared build && pnpm --filter @crm/commission build && pn
 # 3) Dependencias de producao (sem dev)
 FROM base AS prod-deps
 COPY pnpm-lock.yaml pnpm-workspace.yaml package.json ./
+COPY patches ./patches
 COPY packages/shared/package.json packages/shared/
 COPY packages/commission/package.json packages/commission/
 COPY apps/api/package.json apps/api/
