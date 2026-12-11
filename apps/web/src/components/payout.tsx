@@ -4,7 +4,7 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useTranslations } from "next-intl";
 import { useEffect, useState } from "react";
 import { Area, CartesianGrid, ComposedChart, Line, ReferenceLine, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
-import { payoutApi, type PayoutChannel, type PayoutChannelInput, type PayoutRadar, type PayoutSettings } from "@/lib/data";
+import { payoutApi, type PayoutChannel, type PayoutRadar, type PayoutSettings } from "@/lib/data";
 import { Empty, Modal, Skeleton, Toggle } from "./ui";
 import { Field, Pill, QueryError, type Tone } from "./p2";
 import { useErrText, useFmt, useHas } from "./money-common";

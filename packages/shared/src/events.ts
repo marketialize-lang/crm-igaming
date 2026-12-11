@@ -67,7 +67,7 @@ const envelope = {
   occurred_at: isoDateTime,
   player_id: z.string().min(1).max(128),
   schema_version: z.literal(1).optional(),
-  extra: z.record(z.unknown()).optional(),
+  extra: z.record(z.string(), z.unknown()).optional(),
 };
 
 const playerProfile = {
@@ -207,7 +207,7 @@ export const saldoCanalSchema = z
     occurred_at: isoDateTime,
     player_id: z.string().max(128).default("_canal"),
     schema_version: z.literal(1).optional(),
-    extra: z.record(z.unknown()).optional(),
+    extra: z.record(z.string(), z.unknown()).optional(),
     type: z.literal("saldo_canal"),
     channel: z.string().min(1).max(80),
     balance: decimalString,
@@ -244,8 +244,8 @@ export type CrmEvent = z.infer<typeof crmEventSchema>;
 
 /** Corpo aceito: um evento solto ou { events: [...] } com ate 500. Validacao por evento e feita depois. */
 export const ingestBodySchema = z.union([
-  z.object({ events: z.array(z.record(z.unknown())).min(1).max(MAX_BATCH_SIZE) }),
-  z.record(z.unknown()),
+  z.object({ events: z.array(z.record(z.string(), z.unknown())).min(1).max(MAX_BATCH_SIZE) }),
+  z.record(z.string(), z.unknown()),
 ]);
 
 export type IngestStatus = "accepted" | "duplicate" | "rejected";

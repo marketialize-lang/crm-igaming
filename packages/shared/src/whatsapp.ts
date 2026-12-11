@@ -176,7 +176,7 @@ export const accountConfigSchema = z.object({
 }).superRefine((a, ctx) => {
   const kind = a.provider.startsWith("plugin:") ? "plugin" : (a.provider as "cloud" | "simulated");
   const cap = DAILY_LIMIT_CAP[kind];
-  if (a.dailyLimit > cap) ctx.addIssue({ code: z.ZodIssueCode.too_big, maximum: cap, type: "number", inclusive: true, path: ["dailyLimit"], message: `limite diario maximo para ${kind}: ${cap}` });
+  if (a.dailyLimit > cap) ctx.addIssue({ code: z.ZodIssueCode.custom, path: ["dailyLimit"], message: `limite diario maximo para ${kind}: ${cap}` });
   if (a.provider === "cloud" && !a.cloud) ctx.addIssue({ code: z.ZodIssueCode.custom, path: ["cloud"], message: "conta cloud exige phoneNumberId, wabaId e accessTokenEnc" });
 });
 export type AccountConfig = z.infer<typeof accountConfigSchema>;
@@ -267,7 +267,7 @@ const bmTemplateCreateCommandBaseSchema = z.object({
   name: z.string().regex(/^[a-z0-9_]{1,512}$/),
   language: z.enum(BM_TEMPLATE_LANGUAGES),
   category: z.enum(BM_TEMPLATE_CATEGORIES),
-  components: z.array(z.record(z.unknown())).min(1).max(8),
+  components: z.array(z.record(z.string(), z.unknown())).min(1).max(8),
   /** PNG aprovado enviado apenas pelo Redis interno para o gateway gerar header_handle temporário da Meta. */
   mediaAsset: z.object({ assetId: z.string().uuid(), pngBase64: z.string().min(4).max(734_000).regex(/^(?:[A-Za-z0-9+/]{4})*(?:[A-Za-z0-9+/]{2}==|[A-Za-z0-9+/]{3}=)?$/) }).optional(),
 });

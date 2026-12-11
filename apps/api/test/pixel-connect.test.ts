@@ -1,11 +1,12 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { hashExternalKey } from "../src/integrations/external-event-keys.service.js";
 import { api, login, ownerQuery, setup } from "./helpers.js";
 
 test("pixel guarda visita e depósito sem confirmação; fonte confiável confirma e usa o mesmo evento v1", async (t) => {
   const ctx = await setup();
   t.after(() => ctx.close());
+  // Import only after helpers set test DB/inline queue env; this module also imports config.
+  const { hashExternalKey } = await import("../src/integrations/external-event-keys.service.js");
   const owner = ctx.a.users.find((u) => u.role === "owner")!;
   const cookie = await login(ctx.url, owner.email, owner.password);
   const brandId = ctx.a.brands[0]!.id;

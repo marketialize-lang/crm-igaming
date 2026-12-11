@@ -83,6 +83,9 @@ export class UsersService {
   async create(user: SessionUser, b: z.infer<typeof createSchema>, ip?: string): Promise<UserView & { temporaryPassword: string }> {
     if (b.role === "owner" && user.role !== "owner") throw forbidden("so o dono pode criar outro dono");
     if (!canGrant(user, b.brandIds)) throw forbidden(b.brandIds === "all" ? "so o dono concede acesso a todas as casas" : "voce so pode conceder casas a que tem acesso");
+    if (config.productOwnerAdminEmail && b.email.trim().toLowerCase() === config.productOwnerAdminEmail) {
+      throw new ApiException(HttpStatus.CONFLICT, "email_unavailable", "nao foi possivel usar este e-mail nesta empresa");
+    }
     const temp = randomBytes(12).toString("base64url");
     const hash = await hashPassword(temp);
     return this.db.withTenant(user.tenantId, async (tx) => {

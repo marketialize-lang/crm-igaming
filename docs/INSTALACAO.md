@@ -63,7 +63,17 @@ O painel **nunca** fica em HTTP aberto na internet. Escolha um modo:
 5. Salve e instale:
 
 ```bash
-./infra/install.sh --tunnel COLE_O_TOKEN_AQUI --host crm.suacasa.com
+./infra/install.sh --tunnel --host crm.suacasa.com
+# O instalador pede o token sem exibi-lo na tela. Sem terminal, forneça TUNNEL_TOKEN pelo ambiente.
+```
+
+Para deixar o token fora do histórico do terminal, também é possível digitá-lo sem eco e exportar somente o nome da variável:
+
+```bash
+read -r -s -p "Token do Cloudflare Tunnel: " TUNNEL_TOKEN; printf '\n'
+export TUNNEL_TOKEN
+./infra/install.sh --tunnel --host crm.suacasa.com
+unset TUNNEL_TOKEN
 ```
 
 ### Opção B — HTTPS direto no seu domínio
@@ -144,7 +154,13 @@ docker compose -f infra/docker-compose.yml --env-file .env --profile backup run 
 rm infra/backup/keys/age.key
 ```
 
-Outros comandos: `once` (backup agora), `list` (lista os backups), `restore crm/2026-11-18T030000Z.dump.age` (substitui os dados atuais; também exige a chave privada em `infra/backup/keys/age.key`).
+Outros comandos: `once` (backup agora) e `list` (lista os backups). A restauração usa um serviço descartável com o papel `crm_owner`, separado do serviço diário de leitura:
+
+```bash
+docker compose -f infra/docker-compose.yml --env-file .env --profile backup-restore run --build --rm backup-restore restore crm/AAAA-MM-DDTHHMMSSZ.dump.age
+```
+
+Ela substitui os objetos correspondentes no banco e exige a chave privada em `infra/backup/keys/age.key`. Mantenha a aplicação parada e confira o nome do arquivo antes de executar.
 
 ---
 
@@ -242,6 +258,7 @@ Cada serviço recebe só o que o código dele lê. Depois de mudar o compose, o 
 | `TUNNEL_TOKEN` | cloudflared | Token do Cloudflare Tunnel |
 | `R2_*`, `BACKUP_*` | backup | Backup diário cifrado no Cloudflare R2 |
 | `POSTGRES_SUPERUSER_PASSWORD`, `OWNER_DB_PASSWORD`, `APP_DB_PASSWORD`, `REDIS_PASSWORD` | postgres, redis | Senhas geradas pelo instalador |
+| `BACKUP_DB_PASSWORD` | postgres, backup | Senha aleatória do papel exclusivo de backup (somente leitura, bypass RLS); só é criada quando o R2 é configurado |
 
 ---
 
@@ -249,7 +266,7 @@ Cada serviço recebe só o que o código dele lê. Depois de mudar o compose, o 
 
 O `infra/install.sh` pergunta modo de acesso (Cloudflare Tunnel, HTTPS direto ou local para teste), domínio/hostname, idioma e e-mail do administrador. Ele verifica CPU, memória, espaço em disco, Docker, Compose v2, OpenSSL e conflito de portas antes de iniciar. Requer 2 vCPU, 4 GB RAM e 40 GB livres. A primeira execução cria o administrador; a senha inicial aparece uma única vez no terminal e deve ser trocada no primeiro acesso. Reexecutar preserva os segredos e contas existentes.
 
-Use o pacote de código entregue ao cliente (ou o endereço Git autorizado para a instalação). Execute o instalador na raiz do pacote. Para uma sessão sem interação, passe as opções explicitamente, por exemplo `./infra/install.sh --local --lang pt-BR --admin-email admin@empresa.com` (local é apenas teste); para produção escolha `--tunnel TOKEN --host crm.empresa.com` ou `--domain crm.empresa.com --email ti@empresa.com`.
+Use o pacote de código entregue ao cliente (ou o endereço Git autorizado para a instalação). Execute o instalador na raiz do pacote. Para uma sessão sem interação, passe as opções explicitamente, por exemplo `./infra/install.sh --local --lang pt-BR --admin-email admin@empresa.com` (local é apenas teste); para produção escolha `./infra/install.sh --tunnel --host crm.empresa.com` (forneça `TUNNEL_TOKEN` pelo ambiente) ou `--domain crm.empresa.com --email ti@empresa.com`. Nunca passe o token como argumento de linha de comando.
 
 ### Ubuntu Server 22.04/24.04 e Debian 12
 

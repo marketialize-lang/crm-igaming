@@ -40,7 +40,7 @@ export const campaignMultiChannelFields = {
   ...multiChannelFields,
   channels: channelsSchema.refine((channels) => !channels.includes("inbox"), "inbox so pode ser usado em reguas").optional(),
 };
-export function refineChannels(v: { channels?: string[]; freeOnly?: boolean; emailTemplateId?: string | null }, ctx: z.RefinementCtx) {
+export function refineChannels(v: { channels?: string[]; freeOnly?: boolean; emailTemplateId?: string | null }, ctx: Pick<z.RefinementCtx, "addIssue">) {
   if (v.freeOnly && v.channels && !v.channels.some((c) => c !== "whatsapp" && c !== "sms")) {
     ctx.addIssue({ code: z.ZodIssueCode.custom, path: ["channels"], message: "somente canais gratis: inclua e-mail, webpush ou popup" });
   }
@@ -101,7 +101,10 @@ export const journeyDefinitionSchema = z
       if (st.type === "condicao" && st.check.type === "lucro_real_30d" && st.check.min === undefined && st.check.max === undefined) {
         ctx.addIssue({ code: z.ZodIssueCode.custom, path: ["steps", i, "check"], message: "lucro_real_30d: informe min e/ou max" });
       }
-      if (st.type === "mensagem") refineChannels(st, { ...ctx, addIssue: (x) => ctx.addIssue({ ...x, path: ["steps", i, ...(x.path ?? [])] }) } as z.RefinementCtx);
+      if (st.type === "mensagem") refineChannels(st, { addIssue: (x) => {
+        const issue = typeof x === "string" ? { message: x, path: [] as PropertyKey[] } : x;
+        ctx.addIssue({ code: z.ZodIssueCode.custom, path: ["steps", i, ...(issue.path ?? [])], message: issue.message ?? "Canal invalido" });
+      } });
     });
     if (d.trigger.type === "deposito_iniciado") {
       const msgs = d.steps.filter((s) => s.type === "mensagem");

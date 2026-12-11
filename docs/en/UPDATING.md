@@ -77,6 +77,15 @@ tar -xzf backups/code-YYYYMMDD-HHMMSS-vX.Y.Z.tar.gz        # puts the previous c
 ./infra/install.sh                                           # rebuilds and starts
 ```
 
+To restore an encrypted R2 backup, use the one-shot recovery service. The scheduled backup service keeps using the read-only `crm_backup` role; the `crm_owner` password is supplied only to this command's temporary container:
+
+```bash
+docker compose -f infra/docker-compose.yml --env-file .env up -d --wait postgres redis
+docker compose -f infra/docker-compose.yml --env-file .env --profile backup-restore run --build --rm backup-restore restore crm/YYYY-MM-DDTHHMMSSZ.dump.age
+```
+
+This replaces matching database objects. Keep the application stopped and verify the object name before running it.
+
 ## Good practice
 
 - Copy the `backups/` folder **off the server** (or use the daily Cloudflare R2 backup, see `INSTALLATION.md`). A backup on the same server does not protect you if you lose the server.

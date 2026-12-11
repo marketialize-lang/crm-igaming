@@ -8,7 +8,7 @@ export const apiRouteSchema = z.object({
   name: z.string().trim().min(1).max(80),
   path: z.string().min(1).max(1000).refine((s) => s.startsWith("/") && !s.startsWith("//") && !/[\\#{}?]/.test(s)),
   type: z.enum(EVENT_TYPES), rowsPath: path.default(""),
-  rules: mappingRulesSchema.default([]), constants: z.record(z.union([z.string().max(200), z.boolean(), z.number()])).default({}),
+  rules: mappingRulesSchema.default([]), constants: z.record(z.string(), z.union([z.string().max(200), z.boolean(), z.number()])).default({}),
   sinceParam: z.string().regex(/^[\w.-]{1,80}$/).optional(), untilParam: z.string().regex(/^[\w.-]{1,80}$/).optional(),
   dateFormat: z.enum(["iso", "unix_seconds", "unix_milliseconds"]).default("iso"),
   pageParam: z.string().regex(/^[\w.-]{1,80}$/).optional(), pageSizeParam: z.string().regex(/^[\w.-]{1,80}$/).optional(),

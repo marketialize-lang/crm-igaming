@@ -1,0 +1,13 @@
+diff --git a/file.js b/file.js
+index 98496886400acde52b68bc9f9c587e93ed90187d..8b91c4b2af5c2e76f26e610cbb823cbee1d32d3d 100644
+--- a/file.js
++++ b/file.js
+@@ -62,7 +62,7 @@ file.expand = function(...args) {
+   // Return all matching filepaths.
+   var matches = processPatterns(patterns, function(pattern) {
+     // Find all matching files for this pattern.
+-    return glob.sync(pattern, options);
++    return (glob.globSync || glob.sync)(pattern, options);
+   });
+   // Filter result set?
+   if (options.filter) {

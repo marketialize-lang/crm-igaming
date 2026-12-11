@@ -48,6 +48,8 @@ test("safeJobId remove ':'", () => {
 const url = process.env.REDIS_URL ?? "redis://localhost:6379";
 async function redisAvailable(): Promise<boolean> {
   const r = new Redis(url, { lazyConnect: true, maxRetriesPerRequest: 1, retryStrategy: () => null });
+  // Expected when the optional integration-test Redis is absent in CI.
+  r.on("error", () => {});
   try {
     await r.connect();
     return (await r.ping()) === "PONG";

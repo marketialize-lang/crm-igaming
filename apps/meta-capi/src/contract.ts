@@ -64,7 +64,7 @@ export const pixelConfigSchema = z.object({
   frescorMinutos: z.number().int().min(1).max(7 * 24 * 60).default(120),
   /** URL do site da casa: event_source_url quando o evento nao traz extra.page_url. */
   websiteUrl: z.string().url().optional(),
-  eventMap: eventMapSchema.default({}),
+  eventMap: eventMapSchema.prefault({}),
   simulated: z.object({ failRate: z.number().min(0).max(1).optional(), latencyMs: z.number().int().min(0).max(10_000).optional(), seed: z.number().int().optional() }).optional(),
   updatedAt: iso.optional(),
 });
@@ -137,7 +137,7 @@ export const capiSendRequestSchema = z
     user: capiUserSchema.optional(),
     /** `user` criptografado (JSON) com a chave do CRM. Tem precedencia sobre `user`. */
     userEnc: z.string().optional(),
-    flags: capiFlagsSchema.default({}),
+    flags: capiFlagsSchema.prefault({}),
     /** Botao "Enviar evento de teste": sai com o test_event_code da casa. */
     teste: z.boolean().default(false),
     /** "Reenviar" do log: permite tentar de novo um evento que terminou em erro (nunca um ja enviado). */

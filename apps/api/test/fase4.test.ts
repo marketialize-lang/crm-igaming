@@ -121,6 +121,44 @@ describe("1. fila do dia", () => {
     assert.equal((await api(ctx.url, agent, `/queue/items/${emptyItem.id}/outcome`, { method: "POST", body: JSON.stringify({ status: "depositou" }) })).status, 409);
     const q2 = await api(ctx.url, agent, `/queue`);
     assert.equal(q2.body.treated, 1);
+
+    // A visao gerencial deve respeitar o escopo de casas do gerente, inclusive
+    // quando isso significa mostrar zero filas.
+    const { hashPassword } = await import("../src/auth/auth.service.js");
+    const managerEmail = `manager-${uid()}@a.test`;
+    const managerPassword = "manager-test-password";
+    await ownerQuery(T(), `insert into users (tenant_id, name, email, password_hash, role, brand_ids, locale)
+      values ($1, 'Gerente sem casas', $2, $3, 'manager', ARRAY[]::uuid[], 'pt-BR')`, [T(), managerEmail, await hashPassword(managerPassword)]);
+    const manager = await login(ctx.url, managerEmail, managerPassword);
+    const scoped = await api(ctx.url, manager, `/queue/overview?day=${q.body.day}`);
+    assert.equal(scoped.status, 200, JSON.stringify(scoped.body));
+    assert.equal(scoped.body.agents.reduce((n: number, row: any) => n + row.total, 0), 0);
+    assert.equal(scoped.body.untreated, 0);
+    assert.equal(scoped.body.unassignedDepositors, 0);
+    const limitedEmail = `manager-limited-${uid()}@a.test`;
+    await ownerQuery(T(), `insert into users (tenant_id, name, email, password_hash, role, brand_ids, locale)
+      values ($1, 'Gerente de uma casa', $2, $3, 'manager', ARRAY[$4::uuid], 'pt-BR')`, [T(), limitedEmail, await hashPassword(managerPassword), brand.id]);
+    const limitedManager = await login(ctx.url, limitedEmail, managerPassword);
+    const limitedOverview = await api(ctx.url, limitedManager, `/queue/overview?day=${q.body.day}`);
+    assert.equal(limitedOverview.status, 200, JSON.stringify(limitedOverview.body));
+    assert.ok(limitedOverview.body.agents.some((row: any) => row.total > 0));
+  });
+
+  test("duas conclusoes concorrentes nao atribuem o mesmo deposito duas vezes", async () => {
+    const p = await newPlayer({ assign: true });
+    await deposit(p, "100.00", ago(300));
+    await deposit(p, "110.00", ago(3));
+    await deposit(p, "120.00", ago(2));
+    const items = await Promise.all([0, 1].map(async (daysAgo) => {
+      const [row] = await ownerQuery(T(), `insert into queue_items (tenant_id, brand_id, player_id, user_id, day, section, reason_code, created_at)
+        values ($1, $2, $3, $4, current_date - (30 + $5::int), 3, 'teste_concorrencia', now() - interval '1 day') returning id`, [T(), brand.id, p.id, agentId, daysAgo]);
+      return row.id as string;
+    }));
+    const outcomes = await Promise.all(items.map((id) => api(ctx.url, agent, `/queue/items/${id}/outcome`, { method: "POST", body: JSON.stringify({ status: "depositou" }) })));
+    assert.deepEqual(outcomes.map((x) => x.status), [200, 200], JSON.stringify(outcomes.map((x) => x.body)));
+    const attributed = outcomes.map((x) => x.body.attributedTransactionId);
+    assert.ok(attributed[0] && attributed[1]);
+    assert.notEqual(attributed[0], attributed[1]);
   });
 });
 

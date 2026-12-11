@@ -55,7 +55,17 @@ cd crm
 ## 第 4 步 —— 安装
 
 ```bash
-./infra/install.sh --tunnel 在这里粘贴TOKEN
+./infra/install.sh --tunnel --host crm.yourbrand.com
+# 安装程序会在不回显的情况下提示输入令牌。非交互运行时，请通过环境变量提供 TUNNEL_TOKEN。
+```
+
+如需避免令牌进入终端历史记录，可在输入时关闭回显，并且只导出变量名：
+
+```bash
+read -r -s -p "Cloudflare Tunnel 令牌：" TUNNEL_TOKEN; printf '\n'
+export TUNNEL_TOKEN
+./infra/install.sh --tunnel --host crm.yourbrand.com
+unset TUNNEL_TOKEN
 ```
 
 安装脚本会：
@@ -84,18 +94,27 @@ cd crm
 
 1. 在 Cloudflare：**R2** → **Create bucket**（例如 `crm-backups`）。
 2. **R2** → **Manage R2 API Tokens** → 创建一个只对这个 bucket 有 **Object Read & Write** 权限的 token。记下 **Access Key ID**、**Secret Access Key** 和 **endpoint**（`https://<账号ID>.r2.cloudflarestorage.com`）。
-3. 编辑 `.env`，填入：
+3. 生成 age 密钥对：
+
+```bash
+docker compose -f infra/docker-compose.yml --env-file .env --profile backup run --rm backup keygen
+```
+
+将私钥保存在服务器之外，并把输出的公钥 `age1...` 记下来。
+
+4. 编辑 `.env`，填入：
 
 ```
 R2_BUCKET=crm-backups
 R2_ENDPOINT=https://<账号ID>.r2.cloudflarestorage.com
 R2_ACCESS_KEY_ID=...
 R2_SECRET_ACCESS_KEY=...
+BACKUP_AGE_RECIPIENT=age1...   (公钥)
 ```
 
-4. 再执行一次 `./infra/install.sh`（检测到 R2 配置后会自动开启备份）。
+5. 再执行一次 `./infra/install.sh`（检测到 R2 和 age 公钥配置后会自动开启备份）。
 
-每天 UTC 3:00 自动备份，备份文件用 `.env` 里的 `BACKUP_PASSPHRASE` **加密后**才离开服务器，超过 30 天的自动删除。**`BACKUP_PASSPHRASE` 一定要另存到服务器以外：丢了就无法恢复。**
+备份每天 UTC 3:00 运行，文件离开服务器前会使用 `age` 加密。服务器只保存公钥（`BACKUP_AGE_RECIPIENT`）；私钥请保存在服务器之外。请在 R2 中配置生命周期规则来保留或删除旧对象；CRM 默认不会删除旧备份。
 
 立即备份一次：
 
@@ -106,8 +125,10 @@ docker compose -f infra/docker-compose.yml --env-file .env --profile backup run 
 恢复（会覆盖当前数据）：
 
 ```bash
-docker compose -f infra/docker-compose.yml --env-file .env --profile backup run --rm backup restore crm/2026-11-18T030000Z.dump.enc
+docker compose -f infra/docker-compose.yml --env-file .env --profile backup-restore run --build --rm backup-restore restore crm/YYYY-MM-DDTHHMMSSZ.dump.age
 ```
+
+验证或恢复前，请临时将私钥放到 `infra/backup/keys/age.key`，完成后立即从服务器删除。每月运行 `backup verify` 检查对象能否解密并读取。日常备份容器仍为只读；恢复会在一次性容器中使用 `crm_owner` 角色，并替换对应的数据库对象。请先停止应用并核对备份文件名。
 
 ---
 
@@ -168,7 +189,7 @@ docker compose -f infra/docker-compose.yml --env-file .env --profile demo run --
 
 `infra/install.sh` 会引导您选择访问方式（Cloudflare Tunnel、直接 HTTPS 或仅用于测试的本地模式）、域名/主机名、语言和管理员邮箱。启动前会检查 CPU、内存、可用磁盘、Docker、Compose v2、OpenSSL 和端口冲突。最低要求：2 vCPU、4 GB 内存、40 GB 可用空间。首次运行会创建管理员；初始密码只在终端显示一次，首次登录后必须修改。重复运行会保留现有密钥和账号。
 
-请使用提供给客户的源代码包（或获授权的 Git 地址），并在包的根目录运行安装程序。非交互示例：`./infra/install.sh --local --lang zh-CN --admin-email admin@example.com`（本地模式仅供测试）。生产环境请使用 `--tunnel TOKEN --host crm.example.com` 或 `--domain crm.example.com --email it@example.com`。
+请使用提供给客户的源代码包（或获授权的 Git 地址），并在包的根目录运行安装程序。非交互示例：`./infra/install.sh --local --lang zh-CN --admin-email admin@example.com`（本地模式仅供测试）。生产环境请使用 `./infra/install.sh --tunnel --host crm.example.com`（通过环境变量提供 `TUNNEL_TOKEN`）或 `--domain crm.example.com --email it@example.com`。请勿将令牌作为命令行参数传递。
 
 ### Ubuntu Server 22.04/24.04 与 Debian 12
 

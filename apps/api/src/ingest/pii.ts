@@ -22,8 +22,15 @@ const ENVELOPE = ["event_id", "type", "occurred_at", "player_id", "schema_versio
 const EXTRA_KNOWN = ["birth_date"];
 
 function knownKeys(type: unknown): Set<string> {
-  const opt = typeof type === "string" ? (crmEventSchema as any).optionsMap?.get(type) : undefined;
-  const shape = opt?.shape ? Object.keys(opt.shape) : [];
+  if (typeof type !== "string") return new Set([...ENVELOPE, ...EXTRA_KNOWN]);
+  const schema = crmEventSchema as any;
+  // Zod 3 exposes `optionsMap`; Zod 4 exposes the union alternatives as `options`.
+  // Keep contract fields recognizable so PII fields are encrypted individually and
+  // preserved for downstream processing instead of being buried in `_extra_enc`.
+  const option = schema.optionsMap?.get(type) ?? schema.options?.find((candidate: any) =>
+    (candidate.shape?.type?.value ?? candidate._zod?.def?.shape?.type?.value) === type,
+  );
+  const shape = option?.shape ? Object.keys(option.shape) : [];
   return new Set([...ENVELOPE, ...shape, ...EXTRA_KNOWN]);
 }
 

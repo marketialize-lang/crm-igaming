@@ -112,9 +112,14 @@ export class FinanceReconService {
     if (l.status === "matched") throw badRequest("linha ja conciliada");
     let settlementId = b.settlementId ?? null;
     if (settlementId) {
-      const s = await one(tx, sql`select id from fin_settlements where id = ${settlementId} and account_id = ${l.account_id} and voided_at is null
-        and not exists (select 1 from fin_bank_lines x where x.settlement_id = fin_settlements.id and x.status = 'matched')`);
+      // A baixa e o mutex da conciliacao: duas linhas distintas podem estar
+      // bloqueadas em paralelo, mas so uma pode reservar esta baixa.
+      const s = await one(tx, sql`select id from fin_settlements where id = ${settlementId} and account_id = ${l.account_id} and voided_at is null for update`);
       if (!s) throw badRequest("baixa invalida ou ja conciliada");
+      // Consulta separada para obter um snapshot novo caso este FOR UPDATE tenha
+      // esperado outra conciliacao confirmar e commitar.
+      const linked = await one(tx, sql`select 1 from fin_bank_lines where settlement_id = ${settlementId} and status = 'matched' limit 1`);
+      if (linked) throw badRequest("baixa invalida ou ja conciliada");
     } else {
       const e = await one(tx, sql`select direction, currency from fin_entries where id = ${b.entryId!}`);
       if (!e) throw notFound("lancamento");

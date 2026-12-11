@@ -12,6 +12,7 @@ WORKDIR /repo
 
 FROM base AS deps
 COPY pnpm-lock.yaml pnpm-workspace.yaml package.json ./
+COPY patches ./patches
 COPY packages/shared/package.json packages/shared/
 COPY apps/whatsapp-gateway/package.json apps/whatsapp-gateway/
 RUN --mount=type=cache,id=pnpm-store,target=/pnpm/store \
@@ -25,6 +26,7 @@ RUN pnpm --filter @crm/shared build && pnpm --filter @crm/whatsapp-gateway build
 
 FROM base AS prod-deps
 COPY pnpm-lock.yaml pnpm-workspace.yaml package.json ./
+COPY patches ./patches
 COPY packages/shared/package.json packages/shared/
 COPY apps/whatsapp-gateway/package.json apps/whatsapp-gateway/
 RUN --mount=type=cache,id=pnpm-store,target=/pnpm/store \

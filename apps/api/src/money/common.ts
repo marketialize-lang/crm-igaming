@@ -57,7 +57,9 @@ export function addDaysStr(day: string, n: number): string {
 export async function userTimezone(tx: Tx, userId: string): Promise<string> {
   const u = await one(tx, sql`select timezone, brand_ids from users where id = ${userId}`);
   if (u?.timezone) return u.timezone;
-  const b = await one(tx, sql`select settings->>'timezone' as tz from brands where ${u?.brand_ids ? sql`id = any(${u.brand_ids}::uuid[])` : sql`true`} order by created_at limit 1`);
+  const brandIds = u?.brand_ids as string[] | null | undefined;
+  const brandScope = brandIds == null ? sql`true` : brandIds.length ? sql`id = any(${arr(brandIds)}::uuid[])` : sql`false`;
+  const b = await one(tx, sql`select settings->>'timezone' as tz from brands where ${brandScope} order by created_at limit 1`);
   return b?.tz || "UTC";
 }
 

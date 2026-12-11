@@ -49,24 +49,68 @@ warn() { printf '\033[1;31m! %s\033[0m\n' "$(m "$@")"; }
 die()  { printf '\033[1;31m✖ %s\033[0m\n' "$(m "$@")" >&2; exit "${DIE_CODE:-2}"; }
 
 getenv() { grep "^$1=" "$ENV_FILE" 2>/dev/null | head -n1 | cut -d= -f2- || true; }
+setenv() {
+  local key="$1" value_file tmp
+  value_file="$(mktemp)" || return 1
+  tmp="$(mktemp "${ENV_FILE}.tmp.XXXXXX")" || { rm -f "$value_file"; return 1; }
+  if ! printf '%s' "$2" > "$value_file"; then rm -f "$value_file" "$tmp"; return 1; fi
+  if grep -q "^${key}=" "$ENV_FILE" 2>/dev/null; then
+    if ! awk -F= -v k="$key" -v vf="$value_file" 'BEGIN { getline v < vf } $1==k { $0=k"="v } { print }' "$ENV_FILE" > "$tmp"; then rm -f "$value_file" "$tmp"; return 1; fi
+  else
+    if ! cat "$ENV_FILE" > "$tmp"; then rm -f "$value_file" "$tmp"; return 1; fi
+    if [ -s "$ENV_FILE" ]; then
+      last_char="$(tail -c 1 "$ENV_FILE" || true)"
+      [ -z "$last_char" ] || printf '\n' >> "$tmp"
+    fi
+    printf '%s=' "$key" >> "$tmp"
+    if ! cat "$value_file" >> "$tmp"; then rm -f "$value_file" "$tmp"; return 1; fi
+    printf '\n' >> "$tmp"
+  fi
+  if ! chmod 600 "$tmp" || ! mv -f "$tmp" "$ENV_FILE"; then rm -f "$value_file" "$tmp"; return 1; fi
+  rm -f "$value_file"
+}
 version_of() { sed -n 's/.*"version": *"\([^"]*\)".*/\1/p' "$1/apps/api/package.json" 2>/dev/null | head -n1; }
 TS="$(date -u +%Y%m%d-%H%M%S)"
 CHANGED=""          # 1 depois que o codigo/banco comecaram a ser alterados (a partir daqui, falha = desfazer)
 OLD_VERSION=""; NEW_VERSION=""; DUMP=""; SNAP=""; OLD_SHA=""; OLD_REF=""; STAGE=""
 
 [ -f "$ENV_FILE" ] || die "Arquivo .env nao encontrado: rode primeiro ./infra/install.sh" "No .env file: run ./infra/install.sh first" "未找到 .env:请先运行 ./infra/install.sh"
+backup_config_complete() {
+  [ -n "$(getenv R2_BUCKET)" ] && [ -n "$(getenv R2_ENDPOINT)" ] && \
+    [ -n "$(getenv R2_ACCESS_KEY_ID)" ] && [ -n "$(getenv R2_SECRET_ACCESS_KEY)" ] && \
+    [ -n "$(getenv BACKUP_AGE_RECIPIENT)" ]
+}
+if backup_config_complete && [ -z "$(getenv BACKUP_DB_PASSWORD)" ]; then
+  command -v openssl >/dev/null || die "openssl nao encontrado para gerar senha do backup." "openssl is required to generate the backup password." "生成备份密码需要 openssl。"
+  setenv BACKUP_DB_PASSWORD "$(openssl rand -hex 32)"
+fi
+chmod 600 "$ENV_FILE"
 command -v docker >/dev/null || die "Docker nao encontrado." "Docker not found." "未找到 Docker。"
 docker compose version >/dev/null 2>&1 || die "Docker Compose v2 nao encontrado." "Docker Compose v2 not found." "未找到 Docker Compose v2。"
 command -v tar >/dev/null || die "tar nao encontrado." "tar not found." "未找到 tar。"
 
 # mesmos perfis do install.sh
 PROFILES=()
-[ "$(getenv TUNNEL_TOKEN)" != "" ] && PROFILES+=(--profile tunnel)
+TUNNEL_MODE="$(getenv CRM_PROXY_MODE)"
+if { [ "$TUNNEL_MODE" = tunnel ] || [ -z "$TUNNEL_MODE" ]; } && [ -n "$(getenv TUNNEL_TOKEN)" ]; then
+  PROFILES+=(--profile tunnel)
+else
+  # `compose up` without a profile does not stop an already-running service.
+  # Explicitly stop the old Tunnel when this installation is local/HTTPS.
+  docker compose -f "$ROOT/infra/docker-compose.yml" --env-file "$ENV_FILE" --profile tunnel stop cloudflared >/dev/null 2>&1 || true
+fi
 [ "$(getenv WA_PLUGINS)" = qr ] && [ "$(getenv PLUGIN_ENABLED)" = 1 ] && PROFILES+=(--profile whatsapp-qr)
 [ "$(getenv TRIAL_MODE)" = 1 ] && PROFILES+=(--profile saas-trial)
 [ "$(getenv SCALE)" = 1 ] && PROFILES+=(--profile scale)
 [ "$(getenv DEMO_MODE)" = 1 ] && PROFILES+=(--profile demo)
-[ -n "$(getenv R2_BUCKET)" ] && [ -n "$(getenv BACKUP_AGE_RECIPIENT)" ] && PROFILES+=(--profile backup)
+BACKUP_PROFILE_ENABLED=0
+if backup_config_complete; then
+  PROFILES+=(--profile backup)
+  BACKUP_PROFILE_ENABLED=1
+elif [ -n "$(getenv R2_BUCKET)$(getenv R2_ENDPOINT)$(getenv R2_ACCESS_KEY_ID)$(getenv R2_SECRET_ACCESS_KEY)$(getenv BACKUP_AGE_RECIPIENT)" ]; then
+  warn "Configuracao R2 incompleta; backup diario desativado nesta atualizacao." "R2 configuration is incomplete; daily backup disabled for this update." "R2 配置不完整；本次更新将停用每日备份。"
+  docker compose -f "$ROOT/infra/docker-compose.yml" --env-file "$ENV_FILE" --profile backup stop backup >/dev/null 2>&1 || true
+fi
 
 compose() { "${COMPOSE[@]}" ${PROFILES[@]+"${PROFILES[@]}"} "$@"; }
 
@@ -91,7 +135,14 @@ restore_code() {
     if [ -n "$OLD_REF" ]; then git checkout -q -f "$OLD_REF" && git reset -q --hard "$OLD_SHA"
     else git checkout -q -f --detach "$OLD_SHA"; fi
   elif [ -n "$SNAP" ] && [ -f "$SNAP" ]; then
-    # apaga so o que o pacote novo trouxe nas pastas de codigo e devolve a copia anterior
+    # Pacotes podem introduzir migrações que não existiam no snapshot. Remova
+    # esses arquivos antes de restaurar; o migrador executa todo SQL presente
+    # que não esteja registrado no banco restaurado.
+    local f rel
+    while IFS= read -r -d '' f; do
+      rel="${f#"$ROOT"/}"
+      if ! tar -tzf "$SNAP" | grep -Fqx "./$rel"; then rm -f -- "$f"; fi
+    done < <(find "$ROOT/apps/api/drizzle" -maxdepth 1 -type f -name '*.sql' -print0 2>/dev/null)
     local d; for d in apps/*/src packages/*/src plugins/*/src; do [ -d "$d" ] && rm -rf "$d"; done
     tar -xzf "$SNAP" -C "$ROOT"
   fi
@@ -111,9 +162,15 @@ rollback() { # rollback [codigo de saida em caso de sucesso: 1 = atualizacao fal
     pg_admin_exec psql -h 127.0.0.1 -U postgres -d crm -v ON_ERROR_STOP=1 -c "drop schema public cascade; create schema public authorization crm_owner;" >/dev/null || rc=1
     pg_admin_exec pg_restore -h 127.0.0.1 -U postgres -d crm --exit-on-error < "$DUMP" >/dev/null || rc=1
   else
-    warn "Sem backup do banco para restaurar (--no-backup?)." "No database backup to restore (--no-backup?)." "没有可恢复的数据库备份(是否使用了 --no-backup?)。"
+    warn "Sem backup do banco para restaurar (--no-backup?). O codigo pode voltar, mas o schema e os dados podem continuar no estado novo." "No database backup to restore (--no-backup?). Code may be restored, but the schema and data may remain in the new state." "没有可恢复的数据库备份(是否使用了 --no-backup?)。代码可以恢复,但 schema 和数据可能仍处于新版本状态。"
   fi
   compose up -d --build >/dev/null 2>&1 || rc=1
+  if [ -z "$DUMP" ] || [ ! -s "$DUMP" ]; then
+    if [ "$rc" = 0 ] && wait_health; then
+      DIE_CODE=3 die "O codigo anterior foi restaurado e o serviço responde, mas nenhum backup do banco existia. O schema/dados podem permanecer no estado novo; verifique ou restaure o banco manualmente." "Previous code was restored and the service responds, but no database backup existed. The schema/data may remain in the new state; verify or restore the database manually." "已恢复旧代码且服务有响应,但没有数据库备份。schema/数据可能仍处于新版本状态;请手动检查或恢复数据库。"
+    fi
+    DIE_CODE=3 die "O codigo anterior foi restaurado, mas nenhum backup do banco existia e a saude nao foi confirmada. O schema/dados podem permanecer no estado novo; verifique ou restaure o banco manualmente." "Previous code was restored, but no database backup existed and health was not confirmed. The schema/data may remain in the new state; verify or restore the database manually." "已恢复旧代码,但没有数据库备份且未确认服务健康。schema/数据可能仍处于新版本状态;请手动检查或恢复数据库。"
+  fi
   if [ "$rc" = 0 ] && wait_health; then
     ok "Voltamos para a versao anterior (v${OLD_VERSION:-?}) e o sistema esta no ar. Seus dados estao como no backup." \
        "Rolled back to the previous version (v${OLD_VERSION:-?}); the system is up. Your data is as in the backup." \
@@ -186,7 +243,7 @@ fi
 # migracoes do banco que o pacote nao conhece = pacote mais antigo que o banco (downgrade): recusa
 check_not_older() { # check_not_older <pasta com apps/api/drizzle>
   local applied n
-  applied="$(pg_exec psql -U crm_owner -d crm -Atc "select name from _migrations where name like '%.sql' order by name" 2>/dev/null || true)"
+  applied="$(pg_exec psql -U crm_owner -d crm -Atc "select name from _migrations where name like '%.sql' order by name" 2>/dev/null)" || return 2
   while IFS= read -r n; do
     [ -z "$n" ] && continue
     [ -f "$1/apps/api/drizzle/$n" ] || return 1
@@ -196,7 +253,11 @@ check_not_older() { # check_not_older <pasta com apps/api/drizzle>
 
 say "Versao instalada: v${OLD_VERSION:-?}${NEW_VERSION:+  ->  pacote: v$NEW_VERSION}" "Installed version: v${OLD_VERSION:-?}${NEW_VERSION:+  ->  package: v$NEW_VERSION}" "当前版本:v${OLD_VERSION:-?}${NEW_VERSION:+  ->  更新包:v$NEW_VERSION}"
 if [ -z "$GIT" ]; then
-  check_not_older "$SRC" || die "O pacote e mais antigo que o banco instalado (faltam migracoes). Recusado." "The package is older than the installed database (missing migrations). Refused." "更新包比已安装的数据库旧(缺少迁移),已拒绝。"
+  if check_not_older "$SRC"; then :; else
+    check_rc=$?
+    [ "$check_rc" -eq 2 ] && die "Nao foi possivel consultar as migracoes aplicadas; atualizacao interrompida sem alterar dados." "Could not read applied migrations; update stopped without changing data." "无法读取已应用的迁移；更新已停止，未更改数据。"
+    die "O pacote e mais antigo que o banco instalado (faltam migracoes). Recusado." "The package is older than the installed database (missing migrations). Refused." "更新包比已安装的数据库旧(缺少迁移),已拒绝。"
+  fi
 fi
 if [ -n "$DRY" ]; then ok "Simulacao concluida: nada foi alterado." "Dry run finished: nothing was changed." "试运行完成:未做任何更改。"; exit 0; fi
 if [ -z "$YES" ]; then
@@ -241,7 +302,11 @@ if [ -n "$GIT" ]; then
     git pull --ff-only -q
   fi
   NEW_VERSION="$(version_of "$ROOT")"
-  if ! check_not_older "$ROOT"; then fail "A versao escolhida e mais antiga que o banco (faltam migracoes)." "The chosen version is older than the database (missing migrations)." "所选版本比数据库旧(缺少迁移)。"; fi
+  if check_not_older "$ROOT"; then :; else
+    check_rc=$?
+    [ "$check_rc" -eq 2 ] && fail "Nao foi possivel consultar as migracoes aplicadas; atualizacao interrompida." "Could not read applied migrations; update stopped." "无法读取已应用的迁移；更新已停止。"
+    fail "A versao escolhida e mais antiga que o banco (faltam migracoes)." "The chosen version is older than the database (missing migrations)." "所选版本比数据库旧(缺少迁移)。"
+  fi
 else
   for d in apps/*/src packages/*/src plugins/*/src; do
     [ -d "$d" ] && [ -d "$SRC/$d" ] && rm -rf "$d"
@@ -255,6 +320,12 @@ say "Construindo (alguns minutos)" "Building (a few minutes)" "正在构建(需�
 compose build || fail "A construcao falhou." "The build failed." "构建失败。"
 say "Migrando o banco (valida o checksum das migracoes ja aplicadas)" "Migrating the database (validates checksums of applied migrations)" "正在迁移数据库(校验已应用迁移的校验和)"
 compose run --rm migrate || fail "A migracao falhou." "The migration failed." "迁移失败。"
+
+if [ -n "$(getenv BACKUP_DB_PASSWORD)" ]; then
+  say "Preparando o papel de backup (somente leitura, bypass RLS)" "Preparing the backup role (read-only, RLS bypass)" "正在准备备份角色(只读,绕过 RLS)"
+  compose up -d --wait postgres || fail "Nao foi possivel atualizar o servico Postgres." "Could not update the Postgres service." "无法更新 Postgres 服务。"
+  compose exec -T postgres sh /docker-entrypoint-initdb.d/02-backup-role.sh || fail "Nao foi possivel preparar o papel de backup." "Could not prepare the backup role." "无法准备备份角色。"
+fi
 
 # ---------------------------------------------------------------- 5) reiniciar e 6) saude
 say "Reiniciando" "Restarting" "正在重启"

@@ -36,7 +36,7 @@ O export é **pseudonimizado**: `player_id` é um hash/UUID, nunca telefone, e-m
 | `bets.csv` (por jogo/provedor) | **game_id**, **stake**, **payout**, player_id, date, provider, bets_count |
 | `costs.csv` | **type**, **key**, **value** |
 
-Datas em ISO 8601; valores com ponto decimal, todos na mesma moeda. `costs.csv` aceita `royalty_pct` (key = provedor), `creator_provider` (key = provedor sem royalty), `payment_fee_pct` e `tax_pct` (key `*`), `channel_balance` (key = método/canal, valor = saldo), `sla_hours` e `license_cost_month` (key `*`). Sem `bets.csv` ou `costs.csv` o relatório omite as seções que dependem deles e avisa.
+Na importação visual, datas podem usar `YYYY-MM-DD`; timestamps devem trazer `Z` ou offset explícito, por exemplo `2026-10-10T19:57:21-03:00`. Datas de calendário inexistentes e timestamps sem fuso são recusados para não deslocar eventos entre dias. Valores com ponto decimal e todos na mesma moeda. `costs.csv` aceita `royalty_pct` (key = provedor), `creator_provider` (key = provedor sem royalty), `payment_fee_pct` e `tax_pct` (key `*`), `channel_balance` (key = método/canal, valor = saldo), `sla_hours` e `license_cost_month` (key `*`). Sem `bets.csv` ou `costs.csv` o relatório omite as seções que dependem deles e avisa.
 
 ## O que o relatório calcula
 1. **Dinheiro em risco**: ticket médio × depósitos esperados em 30 dias × fator de risco (0 no ritmo do jogador, 1 com 3× o intervalo), limitado ao que o jogador depositou no período; baleias = top 5%.

@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useTranslations } from "next-intl";
 import { PageTitle } from "@/components/ui";
@@ -22,7 +22,7 @@ export default function PaymentExceptionsPage() {
   useEffect(() => { if (settings.data) setHours(settings.data.withdrawalHours); }, [settings.data]);
   const save = useMutation({ mutationFn: (args: { item: PaymentException; body: { status?: string; owner?: string | null; resolution?: string | null } }) => paymentExceptionsApi.update(args.item, args.body), onSuccess: () => { setMessage(t("saved")); qc.invalidateQueries({ queryKey: ["payment-exceptions"] }); }, onError: () => setMessage(t("error")) });
   const sla = useMutation({ mutationFn: () => brandId ? paymentExceptionsApi.putSettings(brandId, hours) : Promise.reject(), onSuccess: () => setMessage(t("slaSaved")), onError: () => setMessage(t("error")) });
-  const unique = useMemo(() => (values: (string | null)[]) => [...new Set(values.filter((x): x is string => !!x))].sort(), [q.data]);
+  const unique = (values: (string | null)[]) => [...new Set(values.filter((x): x is string => !!x))].sort();
   const fmtDate = (s: string) => new Intl.DateTimeFormat(locale, { dateStyle: "short", timeStyle: "short" }).format(new Date(s));
   const open = (item: PaymentException) => save.mutate({ item, body: { status: "in_progress", owner: user.name || user.email || user.id } });
   const resolve = (item: PaymentException) => { const note = window.prompt(t("resolutionPrompt")); if (note?.trim()) save.mutate({ item, body: { status: "resolved", resolution: note.trim() } }); };

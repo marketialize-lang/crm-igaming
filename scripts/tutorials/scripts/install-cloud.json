@@ -61,28 +61,32 @@
           "sudo apt-get update && sudo apt-get install -y openssh-server curl",
           "ssh usuario@IP_DA_VPS",
           "# Cloudflare Tunnel: nenhum inbound necessário",
-          "./infra/install.sh --tunnel TOKEN --host crm.seudominio.com --admin-email admin@empresa.com"
+          "./infra/install.sh --tunnel --host crm.seudominio.com --admin-email admin@empresa.com",
+          "# o instalador pede o token sem exibi-lo"
         ],
         "en": [
           "# on the VPS",
           "sudo apt-get update && sudo apt-get install -y openssh-server curl",
           "ssh user@VPS_IP",
           "# Cloudflare Tunnel: no inbound ports required",
-          "./infra/install.sh --tunnel TOKEN --host crm.example.com --admin-email admin@example.com"
+          "./infra/install.sh --tunnel --host crm.example.com --admin-email admin@example.com",
+          "# the installer asks for the token without displaying it"
         ],
         "zh-CN": [
           "# 在 VPS 上",
           "sudo apt-get update && sudo apt-get install -y openssh-server curl",
           "ssh 用户名@VPS_IP",
           "# Cloudflare Tunnel：无需开放入站端口",
-          "./infra/install.sh --tunnel TOKEN --host crm.example.com --admin-email admin@example.com"
+          "./infra/install.sh --tunnel --host crm.example.com --admin-email admin@example.com",
+          "# 安装程序会隐藏输入 token"
         ],
         "es": [
           "# en la VPS",
           "sudo apt-get update && sudo apt-get install -y openssh-server curl",
           "ssh usuario@IP_DE_VPS",
           "# Cloudflare Tunnel: no requiere puertos de entrada",
-          "./infra/install.sh --tunnel TOKEN --host crm.sudominio.com --admin-email admin@example.com"
+          "./infra/install.sh --tunnel --host crm.sudominio.com --admin-email admin@example.com",
+          "# el instalador solicita el token sin mostrarlo"
         ]
       },
       "narration": {

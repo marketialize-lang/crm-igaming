@@ -315,10 +315,11 @@ export class DailyQueueService {
     if (!can(user, "teams.manage")) throw forbidden("permissao necessaria: teams.manage");
     return this.db.withTenant(user.tenantId, async (tx) => {
       const day = q.day ?? localDay(clockNow(), await userTimezone(tx, user.id));
+      const brandCond = user.brandIds === "all" ? sql`true` : sql`q.brand_id = any(${arr(user.brandIds)}::uuid[])`;
       const r = await rows(tx, sql`
         select u.id, u.name, u.role, count(q.id)::int as total, count(q.id) filter (where q.status = 'aberto')::int as open,
                count(q.id) filter (where q.status = 'depositou')::int as deposited, count(q.id) filter (where q.section = 7)::int as care
-        from users u left join queue_items q on q.user_id = u.id and q.day = ${day}::date
+        from users u left join queue_items q on q.user_id = u.id and q.day = ${day}::date and ${brandCond}
         where u.active group by u.id order by u.name`);
       const unassigned = await one(tx, sql`
         select count(*)::int as n from players p where p.assignee_id is null and p.deposit_count > 0 and not p.self_excluded
@@ -348,6 +349,9 @@ export class DailyQueueService {
       let txId: string | null = null;
       if (b.status === "depositou") {
         const dayStart = new Date(new Date(it.created_at).getTime() - 12 * 3_600_000);
+        // Serializa a atribuição por jogador/casa. Sem isso, duas conclusões
+        // concorrentes podem selecionar e creditar o mesmo depósito.
+        await tx.execute(sql`select pg_advisory_xact_lock(hashtextextended(${`${it.brand_id}:${it.player_id}`}, 0))`);
         const dep = await one(tx, sql`
           select transaction_id from transactions where player_id = ${it.player_id} and kind = 'deposit' and status = 'confirmado'
             and occurred_at >= ${dayStart} and occurred_at <= ${now}

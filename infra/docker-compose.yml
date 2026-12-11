@@ -7,6 +7,7 @@
 # Perfis opcionais:
 #   --profile tunnel  -> Cloudflare Tunnel (dominio com HTTPS e protecao DDoS, sem abrir portas)
 #   --profile backup  -> backup diario criptografado no Cloudflare R2
+#   --profile backup-restore -> restauração R2 sob demanda com credencial do dono do banco
 #   --profile scale   -> processador de filas separado (para muito volume; exige RUN_WORKERS=0 no .env)
 #   --profile demo    -> simulador de casa de apostas (so para demonstracao; use com DEMO_MODE=1 no .env)
 #   --profile whatsapp-qr -> plugin OPCIONAL de WhatsApp por QR Code (licenca GPL propria; leia plugins/whatsapp-qr/NOTICE.md)
@@ -77,6 +78,7 @@ services:
       POSTGRES_DB: crm
       OWNER_DB_PASSWORD: ${OWNER_DB_PASSWORD:?}
       APP_DB_PASSWORD: ${APP_DB_PASSWORD:?}
+      BACKUP_DB_PASSWORD: ${BACKUP_DB_PASSWORD:-}
       TZ: UTC
     volumes:
       - pgdata:/var/lib/postgresql/data
@@ -327,7 +329,7 @@ services:
   # Cloudflare Tunnel: no painel da Cloudflare, aponte o hostname publico para http://proxy:80
   cloudflared:
     <<: *hardening
-    image: cloudflare/cloudflared:latest
+    image: cloudflare/cloudflared:2026.12.0
     profiles: [tunnel]
     restart: unless-stopped
     command: ["tunnel", "--no-autoupdate", "run"]
@@ -347,8 +349,8 @@ services:
     restart: unless-stopped
     environment:
       PGHOST: postgres
-      PGUSER: crm_owner
-      PGPASSWORD: ${OWNER_DB_PASSWORD:?}
+      PGUSER: crm_backup
+      PGPASSWORD: ${BACKUP_DB_PASSWORD:-}
       PGDATABASE: crm
       R2_BUCKET: ${R2_BUCKET:-}
       R2_ENDPOINT: ${R2_ENDPOINT:-}
@@ -362,6 +364,33 @@ services:
       BACKUP_RETENTION_DAYS: ${BACKUP_RETENTION_DAYS:-30}
     volumes:
       # So para restaurar/verificar: coloque a chave privada em infra/backup/keys/age.key (nunca deixe la depois).
+      - ./backup/keys:/keys:ro
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks: [data, app]
+
+  # Operação de recuperação explícita: o serviço persistente acima continua
+  # com o papel somente leitura; credencial crm_owner só entra neste container
+  # sob demanda e ele não possui política de reinício.
+  backup-restore:
+    build:
+      context: ./backup
+    image: crm-backup:${CRM_VERSION:-latest}
+    <<: *hardening
+    profiles: [backup-restore]
+    restart: "no"
+    environment:
+      PGHOST: postgres
+      PGUSER: crm_owner
+      PGPASSWORD: ${OWNER_DB_PASSWORD:?}
+      PGDATABASE: crm
+      R2_BUCKET: ${R2_BUCKET:-}
+      R2_ENDPOINT: ${R2_ENDPOINT:-}
+      R2_ACCESS_KEY_ID: ${R2_ACCESS_KEY_ID:-}
+      R2_SECRET_ACCESS_KEY: ${R2_SECRET_ACCESS_KEY:-}
+      BACKUP_AGE_RECIPIENT: ${BACKUP_AGE_RECIPIENT:-}
+    volumes:
       - ./backup/keys:/keys:ro
     depends_on:
       postgres:

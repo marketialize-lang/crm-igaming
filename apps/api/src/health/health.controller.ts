@@ -1,6 +1,7 @@
-import { Controller, Get } from "@nestjs/common";
+import { Controller, Get, Res } from "@nestjs/common";
 import { SkipThrottle } from "@nestjs/throttler";
 import { sql } from "drizzle-orm";
+import type { Response } from "express";
 import { DbService } from "../db/db.service.js";
 import { QueueService } from "../queue/queue.service.js";
 import { Public } from "../auth/permissions.js";
@@ -14,10 +15,12 @@ export class HealthController {
   @Public()
   @SkipThrottle()
   @Get()
-  async health() {
+  async health(@Res({ passthrough: true }) response: Response) {
     const db = await this.db.rawRows(sql`select 1 as ok`).then(() => true).catch(() => false);
-    const redis = await this.queue.ping();
-    return { ok: db && redis, db, redis, version: appVersion(), clock: clockInfo() };
+    const redis = await this.queue.ping().catch(() => false);
+    const ok = db && redis;
+    response.status(ok ? 200 : 503);
+    return { ok, db, redis, version: appVersion(), clock: clockInfo() };
   }
 }
 

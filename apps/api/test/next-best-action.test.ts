@@ -1,11 +1,12 @@
 import { describe, test } from "node:test";
 import assert from "node:assert/strict";
+// Initialize the test DB URLs before any API module imports config.ts.
+import { api, login, ownerQuery, sendEvents, setup, uid } from "./helpers.js";
 import { allActiveChannelCostsKnown, chooseNextBestAction, convertChannelCostsToBase, hasValidSmsRate, validSmsCostRecord } from "../src/next-best-action/next-best-action.service.js";
 import { sql } from "drizzle-orm";
 import { PgDialect } from "drizzle-orm/pg-core";
 import { campaignWhere } from "../src/forecast/audience.js";
 import { campaignFiltersSchema } from "../src/automation/campaigns.service.js";
-import { api, login, ownerQuery, sendEvents, setup, uid } from "./helpers.js";
 
 const today = "2026-12-01";
 const proof = (overrides: Record<string, unknown> = {}) => ({

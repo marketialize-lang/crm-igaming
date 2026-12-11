@@ -6,6 +6,7 @@ ENV PNPM_HOME=/pnpm PATH=/pnpm:$PATH CI=1
 RUN corepack enable && corepack prepare pnpm@10.28.0 --activate
 WORKDIR /repo
 COPY pnpm-lock.yaml pnpm-workspace.yaml package.json tsconfig.base.json ./
+COPY patches ./patches
 COPY packages/shared packages/shared
 COPY apps/simulator apps/simulator
 RUN --mount=type=cache,id=pnpm-store,target=/pnpm/store \

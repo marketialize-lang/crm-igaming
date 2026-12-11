@@ -1,4 +1,4 @@
-#!/bin/sh
+#!/bin/bash
 # Backup do Postgres para o Cloudflare R2, criptografado com age (criptografia autenticada).
 #
 #   backup.sh keygen              gera um par de chaves: a PUBLICA vai no .env (BACKUP_AGE_RECIPIENT),
@@ -7,12 +7,12 @@
 #   backup.sh once                um backup agora
 #   backup.sh list                lista os backups no R2
 #   backup.sh verify [arquivo]    baixa, decifra e confere o backup (padrao: o mais recente). Exige /keys/age.key
-#   backup.sh restore <arquivo>   restaura (SUBSTITUI os dados atuais). Exige /keys/age.key
+#   backup.sh restore <arquivo>   restaura (SUBSTITUI os dados atuais). Use apenas o perfil backup-restore; exige /keys/age.key
 #
 # O servidor so tem a chave publica: quem invadir o servidor nao consegue ler backups antigos.
 # Recomendado: credencial do R2 SEM permissao de apagar + regra de ciclo de vida no bucket para a retencao
 # (assim um invasor nao apaga os backups). Teste a restauracao uma vez por mes com "verify".
-set -eu
+set -Eeuo pipefail
 
 cmd="${1:-loop}"
 
@@ -24,7 +24,7 @@ if [ "$cmd" = keygen ]; then
   exit 0
 fi
 
-: "${PGHOST:=postgres}" "${PGUSER:=crm_owner}" "${PGDATABASE:=crm}"
+: "${PGHOST:=postgres}" "${PGUSER:=crm_backup}" "${PGDATABASE:=crm}"
 : "${R2_BUCKET:?defina R2_BUCKET}"
 : "${BACKUP_HOUR:=3}" "${BACKUP_RETENTION_DAYS:=30}" "${BACKUP_PREFIX:=crm}" "${BACKUP_PRUNE:=0}"
 export PGHOST PGUSER PGDATABASE
@@ -49,7 +49,12 @@ do_backup() {
   : "${BACKUP_AGE_RECIPIENT:?defina BACKUP_AGE_RECIPIENT (rode: backup.sh keygen)}"
   name="${BACKUP_PREFIX}/$(date -u +%Y-%m-%dT%H%M%SZ).dump.age"
   echo "[backup] $(date -u) iniciando -> r2:${R2_BUCKET}/${name}"
-  pg_dump --format=custom --no-owner | age -r "$BACKUP_AGE_RECIPIENT" | rclone rcat "r2:${R2_BUCKET}/${name}"
+  # Handle failure explicitly: errexit is disabled inside functions invoked
+  # from an `if`/`||` context, so relying on set -e here can print false success.
+  if ! pg_dump --format=custom --no-owner | age -r "$BACKUP_AGE_RECIPIENT" | rclone rcat "r2:${R2_BUCKET}/${name}"; then
+    echo "[backup] FALHOU — pg_dump, age ou envio ao R2 retornou erro" >&2
+    return 1
+  fi
   echo "[backup] concluido"
   if [ "$BACKUP_PRUNE" = 1 ]; then
     echo "[backup] apagando backups com mais de ${BACKUP_RETENTION_DAYS} dias"
@@ -64,14 +69,19 @@ case "$cmd" in
     need_identity
     obj="${2:-${BACKUP_PREFIX}/$(latest)}"
     echo "[verify] conferindo ${obj}"
-    n=$(rclone cat "r2:${R2_BUCKET}/${obj}" | age -d -i "$IDENTITY" | pg_restore --list | grep -c ';' || true)
+    tmp=$(mktemp)
+    listing="${tmp}.list"
+    trap 'rm -f "$tmp" "$listing"' EXIT
+    rclone cat "r2:${R2_BUCKET}/${obj}" | age -d -i "$IDENTITY" > "$tmp"
+    pg_restore --list "$tmp" > "$listing"
+    n=$(grep -c ';' "$listing" || true)
     [ "$n" -gt 0 ] && echo "[verify] OK: backup legivel, ${n} itens no indice" || { echo "[verify] FALHOU"; exit 1; }
     ;;
   restore)
     need_identity
     obj="${2:?informe o arquivo, ex.: crm/2026-11-18T030000Z.dump.age}"
     echo "[restore] restaurando ${obj} em ${PGDATABASE} (dados atuais serao substituidos)"
-    rclone cat "r2:${R2_BUCKET}/${obj}" | age -d -i "$IDENTITY" | pg_restore --clean --if-exists --no-owner -d "${PGDATABASE}"
+    rclone cat "r2:${R2_BUCKET}/${obj}" | age -d -i "$IDENTITY" | pg_restore --exit-on-error --clean --if-exists --no-owner -d "${PGDATABASE}"
     ;;
   loop)
     : "${BACKUP_AGE_RECIPIENT:?defina BACKUP_AGE_RECIPIENT (rode: backup.sh keygen)}"

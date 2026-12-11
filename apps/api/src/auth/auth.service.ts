@@ -39,11 +39,17 @@ export class AuthService {
     const cands = await this.db.rawRows<{ id: string; tenant_id: string; password_hash: string; active: boolean }>(
       sql`select * from auth_users_by_email(${email})`,
     );
+    // A identidade da Central do Proprietário é reservada à conta global configurada.
+    // Se algum registro duplicado tiver sido criado por uma versão antiga, falhe
+    // fechado: não permita escolher entre contas de tenants pelo conhecimento da senha.
+    const reservedOwnerEmail = !!config.productOwnerAdminEmail
+      && email.trim().toLowerCase() === config.productOwnerAdminEmail;
+    const ambiguousOwnerIdentity = reservedOwnerEmail && cands.length !== 1;
     let u: (typeof cands)[number] | undefined;
     // Sempre verifica ao menos um hash (mesmo inexistente) para nao vazar por tempo de resposta.
     for (const c of cands.length ? cands : [{ id: "", tenant_id: "", password_hash: DUMMY_HASH, active: false }]) {
       const match = await verify(c.password_hash, password).catch(() => false);
-      if (match && c.active && !u) u = c;
+      if (match && c.active && !u && !ambiguousOwnerIdentity) u = c;
     }
     const ok = !!u;
     if (!u || !u.active || !ok) {
@@ -220,6 +226,11 @@ export class AuthService {
       if (Date.now() - new Date(s.last_seen_at).getTime() > 60_000) await tx.execute(sql`update sessions set last_seen_at = now() where id = ${s.session_id}`);
       return this.loadUser(tx, s.user_id);
     });
+    if (config.productOwnerAdminEmail && user.role === "owner"
+      && user.email.trim().toLowerCase() === config.productOwnerAdminEmail) {
+      const principals = await this.db.rawRows<{ id: string }>(sql`select id from auth_users_by_email(${config.productOwnerAdminEmail})`);
+      if (principals.length !== 1 || principals[0]?.id !== user.id) return null;
+    }
     return { user, sessionId: s.session_id };
   }
 

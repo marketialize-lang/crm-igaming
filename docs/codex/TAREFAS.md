@@ -500,10 +500,15 @@ Atualizar somente os roteiros/guias de conexão afetados nos quatro idiomas apó
 
 Incorporar as orientações do pacote `caiyuan-codex-pack.zip` sem alterar código, site publicado, vídeos ou serviços da VPS. Conferir cada regra contra o repositório, remover afirmações não comprovadas, documentar o fluxo real de tutorial/VSL, corrigir divergências internas comerciais evidentes, registrar pendências que exigem decisão do dono ou revisão jurídica, e submeter o diff a QA. Abrir PR próprio para `main`; não fazer merge nesta tarefa.
 
+## T76 — Auditoria geral de erros do CAIYUAN
+
+Revisar código, dependências, segurança, RLS/escopo por casa, ingestão/PII, finanças, build, instalação/backup, documentação operacional e testes. Corrigir defeitos reproduzíveis com regressões; validar typecheck, suíte API com Postgres, demais pacotes, build web, i18n, env/compose e auditoria de dependências. Registrar pendências reais em BACKLOG, abrir PR próprio e não fazer merge nem deploy na VPS sem aprovação.
+
 ## Estado
 
 | Tarefa | Branch | PR | Resumo |
 |---|---|---|---|
+| T76 | codex/t76-auditoria-geral | [#76](https://github.com/marketialize-lang/crm-igaming/pull/76) | Auditoria ampla com achados corrigidos e regressões. Removeu o argumento inseguro `--tunnel TOKEN`, atualizou exemplos e oito vídeos existentes de instalação/instalação em nuvem nos quatro idiomas; regressão do instalador 3/3 e suíte API 557/557. Build Compose limpo reproduziu e corrigiu o erro por ausência de `patches/`; todos os serviços base/demo passaram em `docker compose --parallel 1 ... build`, e a CI #464 agora repete esse build. CI #464 passou completa: typecheck, testes, variáveis, i18n, Next (66 páginas) e Docker. Vídeos mantêm duração/áudio, H.264/AAC, 1920×1080, abaixo de 25 MiB e quadros revisados. Não houve deploy na VPS; pendências restantes no BACKLOG são decisões comerciais/jurídicas, dependências de operadores/provedores ou lacunas de cobertura. Auditoria não prova inexistência de todo defeito futuro. |
 | T75 | codex/t75-caiyuan-workflow-pack | [#75](https://github.com/marketialize-lang/crm-igaming/pull/75) | Regras reconciliadas; guia real de vídeos/VSL; divergências e pendências registradas; CI #434 verde no commit b352069a |
 | T70 | codex/t70-remover-comprar-licenca | [#70](https://github.com/marketialize-lang/crm-igaming/pull/70) | Botão de compra removido da faixa superior; contato com vendas preservado |
 | T71 | codex/t71-editar-videos-tutoriais | [#71](https://github.com/marketialize-lang/crm-igaming/pull/71) | Vídeos existentes de instalação e Chefe no bolso atualizados em quatro idiomas; tutorial de licença conferido e mantido |

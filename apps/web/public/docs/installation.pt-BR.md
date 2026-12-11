@@ -2,7 +2,7 @@
 
 > **Como o sistema funciona:** você recebe o **código-fonte** e instala no **seu próprio servidor**. Seus dados ficam com você e o **suporte é direto com o vendedor** (WhatsApp e Telegram, configurados no painel). Para você depender pouco dele, o painel traz um assistente de primeira configuração, tutoriais em vídeo e texto (menu *Tutoriais*) e um script de atualização com volta automática (`infra/update.sh`, ver [`ATUALIZACAO.md`](ATUALIZACAO.md)).
 >
-> **Avaliação antes da compra** é liberada pelo proprietário do CAIYUAN por convite individual, com prazo personalizado e dados de exemplo ou conexão da própria operação. Na avaliação hospedada, os dados ficam no servidor da avaliação, isolados por empresa; para produção, instale o CAIYUAN no servidor da sua empresa seguindo este guia. Consulte [`OPERACAO-TRIAL.md`](OPERACAO-TRIAL.md).
+> **Avaliações de acesso** são liberadas pelo proprietário na Central do Proprietário, por convite individual. O convidado define a própria senha e recebe um prazo personalizado; não existe cadastro público com duração fixa. A avaliação hospedada pode começar com dados sintéticos ou receber uma conexão real. Nesse modo, os dados ficam no servidor da avaliação, em um tenant isolado; para produção, instale o CAIYUAN no servidor da sua empresa conforme este guia. Consulte [`OPERACAO-TRIAL.md`](OPERACAO-TRIAL.md).
 
 Tempo estimado: **30 minutos**. Você vai precisar de:
 
@@ -63,7 +63,17 @@ O painel **nunca** fica em HTTP aberto na internet. Escolha um modo:
 5. Salve e instale:
 
 ```bash
-./infra/install.sh --tunnel COLE_O_TOKEN_AQUI --host crm.suacasa.com
+./infra/install.sh --tunnel --host crm.suacasa.com
+# O instalador pede o token sem exibi-lo na tela. Sem terminal, forneça TUNNEL_TOKEN pelo ambiente.
+```
+
+Para deixar o token fora do histórico do terminal, também é possível digitá-lo sem eco e exportar somente o nome da variável:
+
+```bash
+read -r -s -p "Token do Cloudflare Tunnel: " TUNNEL_TOKEN; printf '\n'
+export TUNNEL_TOKEN
+./infra/install.sh --tunnel --host crm.suacasa.com
+unset TUNNEL_TOKEN
 ```
 
 ### Opção B — HTTPS direto no seu domínio
@@ -219,8 +229,10 @@ Cada serviço recebe só o que o código dele lê. Depois de mudar o compose, o 
 | `APP_ENCRYPTION_KEY` | api, whatsapp-gateway, meta-capi | Chave que cifra credenciais guardadas (tokens da Meta, WhatsApp) |
 | `SESSION_SECRET` | api | Assina as sessões do painel |
 | `PUBLIC_BASE_URL`, `BASE_CURRENCY` | api | Endereço público (links e e-mails) e moeda base |
-| `DEPLOYMENT_MODE` | api | `self_hosted` (instalação do cliente) ou `hosted_trial` (infra de avaliação hospedada) |
-| `TRIAL_VENDOR_TENANT_ID` | api | Tenant reservado ao modo `hosted_trial` legado; convites e prazos são geridos na Central do Proprietário |
+| `DEPLOYMENT_MODE` | api | `self_hosted` (instalação do cliente) ou `hosted_trial` (infra de avaliação hospedada, com integrações reais desativadas) |
+| `TRIAL_VENDOR_TENANT_ID` | api | Tenant reservado ao modo `hosted_trial` legado. Convites e prazos são geridos na Central do Proprietário |
+| `PRODUCT_OWNER_ADMIN_EMAIL` | api | E-mail exato da conta `owner` autorizada a abrir a central privada do produto; vazio desativa a autorização |
+| `OWNER_CONSOLE_HOST` | api, web, proxy | Hostname da central separada (ex.: `owner.exemplo.com`, sem protocolo). A API inclui essa origem na proteção CSRF. No Tunnel, também requer Public Hostname apontando para `http://proxy:80` |
 | `TRIAL_RETENTION_DAYS`, `TRIAL_MAX_USERS`, `TRIAL_MAX_PLAYERS`, `TRIAL_MAX_EVENTS_PER_DAY` | api | Carência antes da exclusão e limites de uso; o proprietário define a duração de cada convite |
 | `TRIAL_FEEDER_TOKEN` | api, trial-feeder | Token interno do alimentador de dados de exemplo (gerado pelo instalador) |
 | `TRIAL_SAMPLE_*`, `TRIAL_LIVE_PLAYERS`, `TRIAL_FEEDER_INTERVAL` | trial-feeder | Tamanho do histórico e do fluxo ao vivo dos dados de exemplo |
@@ -229,6 +241,7 @@ Cada serviço recebe só o que o código dele lê. Depois de mudar o compose, o 
 | `RUN_WORKERS` | api | `0` quando o processador de filas roda separado (`--scale`) |
 | `DEMO_MODE`, `DEMO_CLOCK_SPEED` | api, gateway, meta-capi | Só demonstração: relógio acelerado e provedores simulados |
 | `TRIAL_MODE` | whatsapp-gateway, meta-capi | `1` = só provedor simulado (nada sai para WhatsApp/Meta na instância do vendedor) |
+| `META_APP_ID` | whatsapp-gateway | ID público do app da Meta; opcional, usado no upload de amostra de imagem para modelos BM. Sem ele, esse upload falha fechado; envio normal continua disponível |
 | `META_APP_SECRET`, `META_VERIFY_TOKEN` | whatsapp-gateway | Assinatura e verificação do webhook da Meta |
 | `GATEWAY_INTERNAL_TOKEN` | whatsapp-gateway | Autentica a chamada interna da API ao gateway |
 | `WA_ENABLE_SIMULATED`, `WA_PLUGINS`, `WA_PLUGIN_QR_SECRET` | whatsapp-gateway | Provedor simulado e plugin opcional de QR Code |
@@ -239,3 +252,133 @@ Cada serviço recebe só o que o código dele lê. Depois de mudar o compose, o 
 | `TUNNEL_TOKEN` | cloudflared | Token do Cloudflare Tunnel |
 | `R2_*`, `BACKUP_*` | backup | Backup diário cifrado no Cloudflare R2 |
 | `POSTGRES_SUPERUSER_PASSWORD`, `OWNER_DB_PASSWORD`, `APP_DB_PASSWORD`, `REDIS_PASSWORD` | postgres, redis | Senhas geradas pelo instalador |
+| `BACKUP_DB_PASSWORD` | postgres, backup | Senha aleatória do papel exclusivo de backup (somente leitura, bypass RLS); só é criada quando o R2 é configurado |
+
+---
+
+## Instalação guiada por sistema operacional
+
+O `infra/install.sh` pergunta modo de acesso (Cloudflare Tunnel, HTTPS direto ou local para teste), domínio/hostname, idioma e e-mail do administrador. Ele verifica CPU, memória, espaço em disco, Docker, Compose v2, OpenSSL e conflito de portas antes de iniciar. Requer 2 vCPU, 4 GB RAM e 40 GB livres. A primeira execução cria o administrador; a senha inicial aparece uma única vez no terminal e deve ser trocada no primeiro acesso. Reexecutar preserva os segredos e contas existentes.
+
+Use o pacote de código entregue ao cliente (ou o endereço Git autorizado para a instalação). Execute o instalador na raiz do pacote. Para uma sessão sem interação, passe as opções explicitamente, por exemplo `./infra/install.sh --local --lang pt-BR --admin-email admin@empresa.com` (local é apenas teste); para produção escolha `./infra/install.sh --tunnel --host crm.empresa.com` (forneça `TUNNEL_TOKEN` pelo ambiente) ou `--domain crm.empresa.com --email ti@empresa.com`. Nunca passe o token como argumento de linha de comando.
+
+### Ubuntu Server 22.04/24.04 e Debian 12
+
+```bash
+sudo apt-get update
+sudo apt-get install -y ca-certificates curl git openssl
+curl -fsSL https://get.docker.com | sudo sh
+sudo usermod -aG docker "$USER"
+# saia e entre novamente por SSH; extraia o pacote e acesse sua pasta
+cd crm
+./infra/install.sh --lang pt-BR --admin-email admin@empresa.com
+```
+
+Escolha Tunnel para não abrir portas, ou HTTPS direto após apontar o DNS e liberar TCP 80/443. Saída esperada: `Preflight: 2 vCPU · 4 GB RAM · 40 GB livres`, `✔ Docker, Compose v2 e OpenSSL encontrados`, `✔ Sistema no ar`, `✔ Pronto!`, URL, e-mail admin e senha inicial. Erros comuns: `permission denied ... /var/run/docker.sock` → encerre e abra o SSH novamente após `usermod`; `docker: 'compose' is not a docker command` → instale/atualize Docker Engine e o plugin Compose v2; `A porta 80/443 já está em uso` → escolha Tunnel ou pare o serviço que ocupa a porta; `Failed: at least 4 GB RAM` → aumente a memória da VPS.
+
+### Rocky Linux 9 e AlmaLinux 9
+
+```bash
+sudo dnf install -y dnf-plugins-core curl git openssl
+sudo dnf config-manager --add-repo https://download.docker.com/linux/rhel/docker-ce.repo
+sudo dnf install -y docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin
+sudo systemctl enable --now docker
+sudo usermod -aG docker "$USER"
+# reconecte por SSH, extraia o pacote e entre nele
+cd crm
+./infra/install.sh --lang pt-BR --admin-email admin@empresa.com
+```
+
+No firewall do provedor/servidor, permita SSH e, apenas para HTTPS direto, TCP 80/443. Saída esperada é o mesmo `Preflight` e `Pronto!` de Ubuntu. Erros: `No match for argument: docker-ce` → confira que o repositório RHEL foi adicionado e tente `sudo dnf makecache`; `Unit docker.service not found` → instale `docker-ce` e `containerd.io`; `permission denied` → reconecte após `usermod` ou execute com um usuário do grupo Docker.
+
+### Amazon Linux 2023
+
+```bash
+sudo dnf update -y
+sudo dnf install -y docker git openssl
+sudo systemctl enable --now docker
+sudo usermod -aG docker "$USER"
+# reconecte por SSH, extraia o pacote e entre nele
+cd crm
+./infra/install.sh --lang pt-BR --admin-email admin@empresa.com
+```
+
+Use Security Group com SSH restrito ao IP do técnico. Para HTTPS direto, acrescente TCP 80/443; com Tunnel não é preciso publicar portas. Saída esperada: Docker ativo, `Preflight` aprovado e URL final. Erros: `docker: command not found` → `sudo dnf install -y docker`; `permission denied` → reconecte ao SSH depois de `usermod`; falta de `docker compose` → atualize o pacote Docker do Amazon Linux 2023 e confira `docker compose version`.
+
+### 宝塔面板 (aaPanel / BT Panel)
+
+O caminho recomendado mantém Nginx do aaPanel intacto e usa Tunnel, evitando conflito em 80/443. No painel, abra **App Store → Docker Manager**, instale/ative Docker Engine e confirme `docker compose version` no terminal SSH como root. Extraia o pacote em `/opt/crm` e rode:
+
+```bash
+cd /opt/crm
+chmod +x infra/install.sh scripts/doctor.sh
+./infra/install.sh --lang zh-CN --admin-email admin@example.com
+```
+
+Escolha Cloudflare Tunnel, crie o hostname público e encaminhe-o para `HTTP proxy:80` no serviço `cloudflared` do Compose. Não crie uma regra de proxy reverso para as portas 80/443 do CRM e não pare o Nginx do painel. Saída esperada: `aaPanel detected`/sistema detectado, preflight aprovado e URL `https://crm.seudominio.com`. `address already in use` → selecione Tunnel; `Docker Compose v2 unavailable` → atualize Docker Manager e verifique `docker compose version`; painel mostra 502 → confira Tunnel saudável e destino `proxy:80`.
+
+### Windows 11 com WSL2 e Docker Desktop
+
+No PowerShell como administrador:
+
+```powershell
+wsl --install -d Ubuntu-24.04
+```
+
+Reinicie se solicitado, conclua a criação do usuário Ubuntu e instale Docker Desktop. Em **Settings → Resources → WSL Integration**, ative Ubuntu-24.04. Abra o Ubuntu (WSL), coloque/extraia o pacote no filesystem Linux (por exemplo `~/crm`) e execute no terminal Linux, não no PowerShell:
+
+```bash
+cd ~/crm
+./infra/install.sh --local --lang pt-BR --admin-email admin@empresa.com
+./scripts/doctor.sh
+```
+
+Abra `http://localhost:8080` no Windows. Esse modo é para teste; não use dados reais nessa configuração. Saída esperada: `Docker, Compose v2 e OpenSSL encontrados` e `Pronto!`. `docker: command not found` → habilite a integração WSL no Docker Desktop e reinicie-o; `Cannot connect to the Docker daemon` → abra Docker Desktop e aguarde ficar pronto; `wsl --install` falha → atualize o Windows e habilite o recurso Plataforma de Máquina Virtual.
+
+### Windows Server 2022 com WSL2
+
+Docker Desktop não é suportado oficialmente no Windows Server. Use uma distribuição Ubuntu no WSL2 e instale Docker Engine **dentro da distribuição**. Em PowerShell elevado, habilite WSL2 conforme a política da empresa e instale a distribuição. No Ubuntu WSL:
+
+```bash
+sudo apt-get update
+sudo apt-get install -y ca-certificates curl openssl
+curl -fsSL https://get.docker.com | sudo sh
+sudo service docker start
+sudo usermod -aG docker "$USER"
+# feche e reabra Ubuntu WSL; extraia o pacote em ~/crm
+cd ~/crm
+./infra/install.sh --local --lang pt-BR --admin-email admin@empresa.com
+./scripts/doctor.sh
+```
+
+Abra `http://localhost:8080` no navegador do Windows; é ambiente de teste. `wsl --status` sem versão 2 → defina WSL2 como padrão e converta a distribuição; `Cannot connect to Docker daemon` → no WSL, rode `sudo service docker start`; `docker compose` ausente → atualize Docker Engine pelo script oficial. Para produção, prefira Linux Server suportado.
+
+### macOS (somente teste)
+
+Instale e abra Docker Desktop para Mac, aguarde o estado **Engine running** e extraia o pacote numa pasta local. No Terminal:
+
+```bash
+cd crm
+./infra/install.sh --local --lang pt-BR --admin-email admin@empresa.com
+./scripts/doctor.sh
+```
+
+Acesse `http://localhost:8080`. macOS serve para avaliação local, não como servidor de produção. `Cannot connect to the Docker daemon` → abra Docker Desktop; `no space left on device` → libere pelo menos 40 GB e limpe imagens sem uso; `port is already allocated` → feche o processo que usa 8080 e tente novamente.
+
+### Diagnóstico pós-instalação
+
+Em Linux, macOS e WSL2 execute `./scripts/doctor.sh`; no PowerShell, use `./scripts/doctor.ps1` dentro da pasta do pacote. Exemplo de tela:
+
+```text
+PASS  PostgreSQL aceita conexões
+PASS  Redis responde PONG
+PASS  API e proxy respondem ao health check
+PASS  Endpoint de eventos recebeu o probe de teste e validou a requisição
+PASS  HTTPS válido e serviço público acessível
+Resumo: 6 PASS, 0 AVISO, 0 FALHA
+Relatório sem segredos: /tmp/crm-doctor-....txt
+```
+
+O probe de evento sem assinatura deve ser recusado (401/403); isso confirma que o endpoint foi alcançado e está validando a proteção. Para confirmar um evento real de teste, siga [`CONTRATO-DE-EVENTOS-V1.md`](CONTRATO-DE-EVENTOS-V1.md) e use Integrações → validar integração. O relatório não contém `.env`, senhas, tokens nem chaves; envie somente o relatório ao suporte. Se PostgreSQL ou Redis falhar, confira `docker compose -f infra/docker-compose.yml --env-file .env ps` e os logs do serviço afetado. Se o HTTPS falhar, confira DNS, Tunnel/certificado e firewall. Se a licença aparecer sem validade, carregue a licença em **Configurações → Licença**.
+
+Tutoriais: `install-ubuntu`, `install-baota`, `install-windows`, `install-cloud`, `connect-platform` e `update-and-backup` no menu **Tutoriais** (vídeos e legendas são publicados separadamente; os roteiros já estão disponíveis).
