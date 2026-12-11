@@ -1653,7 +1653,6 @@
     "password": "Create password",
     "confirmPassword": "Confirm password",
     "passwordRule": "Use at least 10 characters.",
-    "hostedNotice": "I understand that evaluation data is stored on this hosted CAIYUAN installation.",
     "activate": "Activate access",
     "login": "Go to sign in",
     "keyTitle": "Connect your house",
@@ -1667,7 +1666,6 @@
     "continue": "Enter CAIYUAN",
     "errors": {
       "mismatch": "The passwords do not match.",
-      "hostedConsent": "Confirm where evaluation data is stored.",
       "invalid": "The invite is invalid, expired, or already used.",
       "emailInUse": "This email is already associated with a CAIYUAN account.",
       "generic": "Could not activate access. Try again."

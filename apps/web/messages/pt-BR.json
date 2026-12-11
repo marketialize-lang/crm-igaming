@@ -1653,7 +1653,6 @@
     "password": "Criar senha",
     "confirmPassword": "Confirmar senha",
     "passwordRule": "Use pelo menos 10 caracteres.",
-    "hostedNotice": "Entendo que, durante a avaliação, os dados ficam nesta instalação hospedada do CAIYUAN.",
     "activate": "Ativar acesso",
     "missing": "Link de convite inválido, expirado ou já utilizado.",
     "login": "Ir para entrar",
@@ -1668,7 +1667,6 @@
     "continue": "Entrar no CAIYUAN",
     "errors": {
       "mismatch": "As senhas não conferem.",
-      "hostedConsent": "Confirme onde os dados da avaliação ficam armazenados.",
       "invalid": "Convite inválido, expirado ou já utilizado.",
       "emailInUse": "Este e-mail já está associado a uma conta do CAIYUAN.",
       "generic": "Não foi possível ativar o acesso. Tente novamente."

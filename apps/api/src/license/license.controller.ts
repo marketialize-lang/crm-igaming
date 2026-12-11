@@ -59,7 +59,6 @@ export class TrialInviteController {
       token: z.string().regex(/^[A-Za-z0-9_-]{40,60}$/),
       name: z.string().trim().min(2).max(120),
       password: z.string().min(10).max(200),
-      acceptHostedData: z.literal(true),
     }), body);
     const account = await this.trials.acceptOwnerInvite(input.token, input.name, input.password, req.ip);
     const session = await this.auth.createSession(account.tenantId, account.userId, req.ip, req.headers["user-agent"]);
