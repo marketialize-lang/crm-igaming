@@ -508,7 +508,7 @@ Revisar código, dependências, segurança, RLS/escopo por casa, ingestão/PII, 
 
 | Tarefa | Branch | PR | Resumo |
 |---|---|---|---|
-| T76 | codex/t76-auditoria-geral | [#76](https://github.com/marketialize-lang/crm-igaming/pull/76) | Auditoria geral: correções em PII de eventos, escopo/concorrência da fila, diagnóstico, backup R2 e advisory transitivo de glob; CI anterior verde, revalidação completa pendente após as correções de dependência |
+| T76 | codex/t76-auditoria-geral | [#76](https://github.com/marketialize-lang/crm-igaming/pull/76) | Auditoria geral: correções em PII de eventos, escopo/concorrência da fila, diagnóstico, backup R2 e advisories em `glob`, `minimatch` e `cross-spawn`; audit completo/prod, typecheck, lint, build web e gateway 57/57 verdes. API 543/544 no run local; única falha foi `ECONNRESET` no fetch de teste, que passou isolado. CI #441 verde no commit anterior; aguardar CI do commit final |
 | T75 | codex/t75-caiyuan-workflow-pack | [#75](https://github.com/marketialize-lang/crm-igaming/pull/75) | Regras reconciliadas; guia real de vídeos/VSL; divergências e pendências registradas; CI #434 verde no commit b352069a |
 | T70 | codex/t70-remover-comprar-licenca | [#70](https://github.com/marketialize-lang/crm-igaming/pull/70) | Botão de compra removido da faixa superior; contato com vendas preservado |
 | T71 | codex/t71-editar-videos-tutoriais | [#71](https://github.com/marketialize-lang/crm-igaming/pull/71) | Vídeos existentes de instalação e Chefe no bolso atualizados em quatro idiomas; tutorial de licença conferido e mantido |
