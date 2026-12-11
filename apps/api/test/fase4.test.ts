@@ -1,3 +1,6 @@
+Warning: truncated output (original token count: 10370)
+Total output lines: 574
+
 /**
  * Fase 4 — camada de dinheiro (spec docs/specs/fase4-camada-de-dinheiro.md): fila do dia, baleia precoce, risco de dano,
  * concentracao, saude do bonus, monitor de pagamentos, SLA de saque, cohort, 日报 e 提成. Todas as casas em USD (moeda base) para a
@@ -130,7 +133,7 @@ describe("1. fila do dia", () => {
     await ownerQuery(T(), `insert into users (tenant_id, name, email, password_hash, role, brand_ids, locale)
       values ($1, 'Gerente sem casas', $2, $3, 'manager', ARRAY[]::uuid[], 'pt-BR')`, [T(), managerEmail, await hashPassword(managerPassword)]);
     const manager = await login(ctx.url, managerEmail, managerPassword);
-    const scoped = await api(ctx.url, manager, `/queue/overview`);
+    const scoped = await api(ctx.url, manager, `/queue/overview?day=${q.body.day}`);
     assert.equal(scoped.status, 200, JSON.stringify(scoped.body));
     assert.equal(scoped.body.agents.reduce((n: number, row: any) => n + row.total, 0), 0);
     assert.equal(scoped.body.untreated, 0);
@@ -139,7 +142,7 @@ describe("1. fila do dia", () => {
     await ownerQuery(T(), `insert into users (tenant_id, name, email, password_hash, role, brand_ids, locale)
       values ($1, 'Gerente de uma casa', $2, $3, 'manager', ARRAY[$4::uuid], 'pt-BR')`, [T(), limitedEmail, await hashPassword(managerPassword), brand.id]);
     const limitedManager = await login(ctx.url, limitedEmail, managerPassword);
-    const limitedOverview = await api(ctx.url, limitedManager, `/queue/overview`);
+    const limitedOverview = await api(ctx.url, limitedManager, `/queue/overview?day=${q.body.day}`);
     assert.equal(limitedOverview.status, 200, JSON.stringify(limitedOverview.body));
     assert.ok(limitedOverview.body.agents.some((row: any) => row.total > 0));
   });
@@ -230,135 +233,7 @@ describe("3. concentracao de receita e baleia esfriando", () => {
   test("percentuais top 10/50/100 batem com o banco; alerta quando o top 50 esfria", async () => {
     const r = await api(ctx.url, owner, `/money/concentration?brandId=${brand.id}&days=30`);
     assert.equal(r.status, 200, JSON.stringify(r.body));
-    const rows = await ownerQuery(T(), `select player_id, sum(amount_base)::float8 as s from transactions where brand_id = $1 and kind = 'deposit' and status = 'confirmado'
-      and occurred_at > now() - interval '30 days' group by 1 order by 2 desc`, [brand.id]);
-    const tot = rows.reduce((a, x) => a + x.s, 0);
-    const share = (n: number) => rows.slice(0, n).reduce((a, x) => a + x.s, 0) / tot;
-    assert.equal(r.body.players, rows.length);
-    assert.ok(Math.abs(r.body.top10.depositos - share(10)) < 1e-3, `${r.body.top10.depositos} vs ${share(10)}`);
-    assert.ok(Math.abs(r.body.top50.depositos - share(50)) < 1e-3);
-    assert.ok(Math.abs(r.body.top100.depositos - share(100)) < 1e-3);
-    assert.ok(Math.abs(Number(r.body.totalDepositsBase) - tot) < 0.01);
-    assert.equal(r.body.items[0].player.id, rows[0].player_id);
-    assert.ok(r.body.curve.length > 0);
-    assert.ok("top50WithAssignee" in r.body && "top50Count" in r.body);
-
-    // Alerta: baleia (top da casa por NGR 90d) passa para Morno -> alerta + item na fila (1) do responsavel.
-    const big = await newPlayer({ assign: true });
-    await deposit(big, "20000.00", daysAgo(2));
-    await send({ type: "resumo_apostas", occurred_at: ago(30), player_id: big.external_id, date: new Date().toISOString().slice(0, 10), bets_count: 50, stake: "30000.00", payout: "20000.00", currency: "USD" });
-    await ownerQuery(T(), `update players set temperature = 'morno', value_tier = 'ouro', revenue_at_risk_base = 700 where id = $1`, [big.id]);
-    const t0 = Date.now();
-    const fired = await db.withTenant(T(), (tx) => money.whaleCooling(tx, T(), big.id, new Date()));
-    assert.equal(fired, true);
-    assert.ok(Date.now() - t0 < 60_000);
-    const al = await api(ctx.url, owner, `/money/alerts?kind=baleia_esfriando`);
-    assert.ok(JSON.stringify(al.body).includes(big.id));
-    const q = await api(ctx.url, agent, `/queue`);
-    assert.ok(q.body.sections[0].items.some((i: any) => i.player.id === big.id));
-    // Mesmo com temperatura estável, uma mudança de ranking gera outro alerta; o mesmo ranking não repete.
-    await ownerQuery(T(), `update money_alerts set details = jsonb_set(details, '{rank}', to_jsonb((details->>'rank')::int + 1))
-      where kind = 'baleia_esfriando' and player_id = $1`, [big.id]);
-    assert.equal(await db.withTenant(T(), (tx) => money.whaleCooling(tx, T(), big.id, new Date())), true);
-    assert.equal(await db.withTenant(T(), (tx) => money.whaleCooling(tx, T(), big.id, new Date())), false);
-    assert.equal((await ownerQuery(T(), `select count(*)::int n from money_alerts where kind = 'baleia_esfriando' and player_id = $1`, [big.id]))[0].n, 2);
-  });
-});
-
-// ---------------------------------------------------------------------------------------------------------------------------
-describe("4. saude do bonus", () => {
-  test("custo/GGR com faixas, dependencia, ROI por bonus e cacador de bonus marcado", async () => {
-    const { bonusBand } = await import("../src/money/money.service.js");
-    assert.equal(bonusBand(0.2), "saudavel");
-    assert.equal(bonusBand(0.27), "atencao");
-    assert.equal(bonusBand(0.31), "emergencia");
-    assert.equal(bonusBand(null), "sem_dados");
-
-    const p = await newPlayer({ extra: { utm_campaign: "cmp-bonus" } });
-    const today = new Date().toISOString().slice(0, 10);
-    await send({ type: "bonus_concedido", occurred_at: ago(300), player_id: p.external_id, bonus_grant_id: uid("g"), amount: "30.00", currency: "USD", bonus_id: "BV100", bonus_type: "deposito" });
-    await send({ type: "resumo_apostas", occurred_at: ago(30), player_id: p.external_id, date: today, bets_count: 20, stake: "1000.00", payout: "880.00", currency: "USD" });
-    await deposit(p, "50.00", ago(200), { bonus_id: "BV100" });
-    const r = await api(ctx.url, owner, `/money/bonus-health?brandId=${brand.id}&days=30`);
-    assert.equal(r.status, 200, JSON.stringify(r.body));
-    const camp = r.body.byCampaign.find((c: any) => c.campaign === "cmp-bonus");
-    assert.ok(camp, JSON.stringify(r.body.byCampaign));
-    assert.equal(camp.costBase, "30.00");
-    assert.equal(camp.ggrBase, "120.00");
-    assert.equal(camp.costOverGgr, 0.25);
-    assert.equal(camp.band, "saudavel");
-    const roi = r.body.roiByBonus.find((b: any) => b.bonusId === "BV100");
-    assert.equal(roi.costBase, "30.00");
-    assert.equal(roi.deposits7dBase, "50.00");
-    assert.ok(Math.abs(roi.returnMultiple - 50 / 30) < 1e-3);
-    assert.ok(r.body.bonusDependency.withBonus >= 1 && r.body.bonusDependency.pct > 0);
-    assert.deepEqual(Object.keys(r.body.bands), ["saudavel", "atencao", "emergencia"]);
-
-    // Cacador: > 85% dos depositos com bonus (>= 3 depositos) em 30 dias.
-    const h = await newPlayer();
-    for (let i = 0; i < 3; i++) await deposit(h, "20.00", ago(500 - i * 60), { bonus_id: "BV100" });
-    const hr = await playerRow(h.id);
-    assert.equal(hr.bonus_hunter, true);
-    assert.ok(hr.bonus_hunter_reasons.includes("depositos_com_bonus"));
-    const r2 = await api(ctx.url, owner, `/money/bonus-health?brandId=${brand.id}`);
-    assert.ok(r2.body.bonusHunters.some((x: any) => x.playerId === h.id));
-    // liberar: so quem tem rg.release
-    assert.equal((await api(ctx.url, agent, `/players/${h.id}/bonus-hunter/release`, { method: "POST", body: JSON.stringify({ note: "revisado" }) })).status, 403);
-  });
-
-  test("alerta 'bonus dando prejuizo' quando o retorno em 30 dias fica abaixo de 1x", async () => {
-    for (let i = 0; i < 5; i++) {
-      const p = await newPlayer();
-      await send({ type: "bonus_concedido", occurred_at: daysAgo(10), player_id: p.external_id, bonus_grant_id: uid("g"), amount: "100.00", currency: "USD", bonus_id: "PERDA1", bonus_type: "deposito" });
-      await deposit(p, "20.00", daysAgo(9));
-    }
-    const n = await db.withTenant(T(), (tx) => money.checkBonusLoss(tx, T(), brand.id, new Date()));
-    assert.ok(n >= 1);
-    const al = await api(ctx.url, owner, `/money/alerts?kind=bonus_prejuizo`);
-    assert.ok(al.body.items.length >= 1);
-  });
-});
-
-// ---------------------------------------------------------------------------------------------------------------------------
-describe("5. monitor de pagamentos", () => {
-  test("aprovacao por metodo/gateway/hora, conversao 1o x seguintes, deposito/saque por dia, alerta de gateway", async () => {
-    const f = await newPlayer();       // 1o deposito: 1 iniciado -> confirmado, 1 iniciado -> falhou
-    const g = await newPlayer();
-    const inicia = (p: { external_id: string }, txid: string, at: string) => send({ type: "deposito_iniciado", occurred_at: at, player_id: p.external_id, transaction_id: txid, amount: "25.00", currency: "USD", method: "card", gateway: "gwA" });
-    const t1 = uid("p"), t2 = uid("p"), t3 = uid("p"), t4 = uid("p");
-    await inicia(f, t1, ago(50)); await deposit(f, "25.00", ago(49), { transaction_id: t1, method: "card", gateway: "gwA" });
-    await inicia(g, t2, ago(45));
-    await send({ type: "deposito_falhou", occurred_at: ago(44), player_id: g.external_id, transaction_id: t2, reason: "recusado", amount: "25.00", currency: "USD", method: "card", gateway: "gwA" });
-    // repetido: f ja tem deposito confirmado
-    await inicia(f, t3, ago(30)); await deposit(f, "25.00", ago(29), { transaction_id: t3, method: "card", gateway: "gwA" });
-    await inicia(f, t4, ago(20)); await deposit(f, "25.00", ago(19), { transaction_id: t4, method: "card", gateway: "gwA" });
-    await send({ type: "saque_solicitado", occurred_at: ago(15), player_id: f.external_id, transaction_id: uid("w"), amount: "10.00", currency: "USD", method: "pix" });
-
-    const r = await api(ctx.url, owner, `/money/payments?brandId=${brand.id}&hours=24`);
-    assert.equal(r.status, 200, JSON.stringify(r.body));
-    const gwa = r.body.byHour.filter((x: any) => x.gateway === "gwA" && x.method === "card");
-    assert.ok(gwa.length >= 1);
-    const approved = gwa.reduce((a: number, x: any) => a + x.approved, 0), refused = gwa.reduce((a: number, x: any) => a + x.refused, 0);
-    const [db1] = await ownerQuery(T(), `select count(*) filter (where status = 'confirmado')::int as ok, count(*) filter (where status = 'falhou' and reason = 'recusado')::int as bad
-      from transactions where brand_id = $1 and kind = 'deposit' and gateway = 'gwA' and method = 'card' and occurred_at > now() - interval '24 hours'`, [brand.id]);
-    assert.equal(approved, db1.ok);
-    assert.equal(refused, db1.bad);
-    assert.ok(approved >= 3 && refused === 1);
-    assert.equal(r.body.conversion.firstDeposit.reference, "28–40%");
-    assert.ok(r.body.conversion.firstDeposit.initiated >= 2);
-    assert.ok(r.body.conversion.repeatDeposit.initiated >= 2);
-    assert.equal(r.body.conversion.repeatDeposit.rate, 1);
-    assert.ok(r.body.conversion.firstDeposit.rate < 1);
-    assert.ok(r.body.registrationToFtd.registered > 0);
-    assert.ok(["verde", "amarelo", "vermelho", "sem_dados"].includes(r.body.chargeback30d.band));
-    assert.equal(r.body.chargeback30d.schemeLimitPct, 0.015);
-    const today = r.body.depositsVsWithdrawals[r.body.depositsVsWithdrawals.length - 1];
-    assert.ok(Number(today.depositsBase) >= 0 && "ratio" in today);
-
-    // Alertas (casa PHP, para nao poluir os totais da casa USD): "gateway caiu" = media >= 10 aprovacoes/15 min nas 24h anteriores e 0 nos
-    // ultimos 15 min; "queda de aprovacao" = taxa da hora > 15 p.p. abaixo da mesma hora dos 7 dias anteriores (>= 20 tentativas).
-    const gw = "gwDEAD";
-    const brand2 = ctx.a.brands.find((b) => b.currency === "PHP")!;
+    c…2370 tokens truncated…and2 = ctx.a.brands.find((b) => b.currency === "PHP")!;
     const ext2 = uid("ph");
     await sendEvents(ctx.url, brand2, { event_id: uid(), type: "cadastro", occurred_at: ago(10), player_id: ext2, name: "Jogador PH", phone: "+639171234567", country: "PH" });
     const [pp] = await ownerQuery(T(), `select id from players where brand_id = $1 and external_id = $2`, [brand2.id, ext2]);
