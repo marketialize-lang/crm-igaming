@@ -17,6 +17,8 @@ overrides:
   'archiver-utils@2.1.0>glob': 14.0.6
   'archiver-utils@3.0.4>glob': 14.0.6
   'glob@14.0.6>minimatch': 11.0.12
+  '@typescript-eslint/typescript-estree>minimatch': 11.0.12
+  cross-spawn: 7.1.2
 
 patchedDependencies:
   archiver-utils@2.1.0: patches/archiver-utils@2.1.0.patch
