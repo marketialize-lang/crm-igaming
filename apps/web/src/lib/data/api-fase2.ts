@@ -4,7 +4,7 @@
  * A API usa nomes em portugues e recursos por casa; aqui tudo vira os formatos do painel (types.ts).
  */
 import type { Brand, Temperature } from "@crm/shared/browser";
-import { qs, req } from "./http";
+import { appendQuery, qs, req } from "./http";
 import {
   ApiRequestError,
   type AutomationState,
@@ -373,7 +373,7 @@ export const fase2Api: F2 = {
   },
 
     productOwnerAccess: () => req("GET", "/product-owner/access"),
-  productOwnerOverview: (period) => req<ProductOwnerOverview>("GET", `/product-owner/overview?${qs(period)}`),
+  productOwnerOverview: (period) => req<ProductOwnerOverview>("GET", appendQuery("/product-owner/overview", period)),
   productOwnerTrials: () => req<ProductOwnerTrial[]>("GET", "/product-owner/trials"),
   productOwnerCreateTrial: (input: ProductOwnerTrialInput) => req("POST", "/product-owner/trials", input),
   productOwnerResendTrial: (inviteId) => req("POST", `/product-owner/trials/${inviteId}/resend`),
