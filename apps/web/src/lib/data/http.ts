@@ -1,20 +1,9 @@
 "use client";
 /** Cliente HTTP do painel: mesma origem (rewrites /api), cookie de sessao, protecao CSRF nas mutacoes. */
 import { ApiRequestError } from "./types";
+export { appendQuery, qs } from "./query";
 
 export const BASE = "/api/v1";
-
-export function qs(params: Record<string, unknown>): string {
-  const sp = new URLSearchParams();
-  for (const [k, v] of Object.entries(params)) {
-    if (v === undefined || v === null || v === "") continue;
-    if (Array.isArray(v)) {
-      if (v.length) sp.set(k, v.join(","));
-    } else sp.set(k, String(v));
-  }
-  const s = sp.toString();
-  return s ? `?${s}` : "";
-}
 
 export async function req<T>(method: string, path: string, body?: unknown): Promise<T> {
   const mutation = method !== "GET" && method !== "HEAD";

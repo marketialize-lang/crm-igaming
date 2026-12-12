@@ -504,10 +504,20 @@ Incorporar as orientações do pacote `caiyuan-codex-pack.zip` sem alterar códi
 
 Revisar código, dependências, segurança, RLS/escopo por casa, ingestão/PII, finanças, build, instalação/backup, documentação operacional e testes. Corrigir defeitos reproduzíveis com regressões; validar typecheck, suíte API com Postgres, demais pacotes, build web, i18n, env/compose e auditoria de dependências. Registrar pendências reais em BACKLOG, abrir PR próprio e não fazer merge nem deploy na VPS sem aprovação.
 
+## T78 — Corrigir consulta das métricas da Central do Proprietário
+
+O painel chama `GET /product-owner/overview` usando `qs()`, que já inclui `?`. Remover o separador duplicado que impede a API de receber `from`, `to` e `timezone`; manter o formato comum de query string para as demais telas.
+- Incluir regressão que parseie a URL resultante e confirme os três parâmetros, inclusive um período de um único dia e fuso com `/`.
+- Não inventar atividade quando a consulta funciona e não há registros; o globo só mostra os países e eventos que a API retorna.
+- Sem mudança visual ou alteração no contrato da API. Rodar testes web, typecheck, i18n e build web quando houver espaço suficiente. Abrir PR próprio; não mesclar nem publicar na VPS sem a integração aprovada.
+
+**Pronto quando:** a chamada não contém `??`, os parâmetros são lidos pela API, a regressão passa e o Estado registra branch/PR/verificações.
+
 ## Estado
 
 | Tarefa | Branch | PR | Resumo |
 |---|---|---|---|
+| T78 | codex/t78-owner-metrics | [#78](https://github.com/marketialize-lang/crm-igaming/pull/78) | Corrigida a composição da URL e adicionada regressão de período; testes web, typecheck, i18n e lint passaram. Build local pendente por espaço insuficiente; CI #78 em execução. Sem merge ou deploy. |
 | T76 | codex/t76-auditoria-geral | [#76](https://github.com/marketialize-lang/crm-igaming/pull/76) | Auditoria ampla com achados corrigidos e regressões. Removeu o argumento inseguro `--tunnel TOKEN`, atualizou exemplos e oito vídeos existentes de instalação/instalação em nuvem nos quatro idiomas; regressão do instalador 3/3 e suíte API 557/557. Build Compose limpo reproduziu e corrigiu o erro por ausência de `patches/`; todos os serviços base/demo passaram em `docker compose --parallel 1 ... build`, e a CI #464 agora repete esse build. CI #464 passou completa: typecheck, testes, variáveis, i18n, Next (66 páginas) e Docker. Vídeos mantêm duração/áudio, H.264/AAC, 1920×1080, abaixo de 25 MiB e quadros revisados. Não houve deploy na VPS; pendências restantes no BACKLOG são decisões comerciais/jurídicas, dependências de operadores/provedores ou lacunas de cobertura. Auditoria não prova inexistência de todo defeito futuro. |
 | T75 | codex/t75-caiyuan-workflow-pack | [#75](https://github.com/marketialize-lang/crm-igaming/pull/75) | Regras reconciliadas; guia real de vídeos/VSL; divergências e pendências registradas; CI #434 verde no commit b352069a |
 | T70 | codex/t70-remover-comprar-licenca | [#70](https://github.com/marketialize-lang/crm-igaming/pull/70) | Botão de compra removido da faixa superior; contato com vendas preservado |
