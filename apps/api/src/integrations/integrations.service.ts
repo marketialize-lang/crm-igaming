@@ -2,7 +2,7 @@ import { Injectable } from "@nestjs/common";
 import { arr } from "../db/db.service.js";
 import { sql } from "drizzle-orm";
 import { randomBytes } from "node:crypto";
-import type { ApiKeyCreated, ApiKeySummary, Paginated, SessionUser } from "@crm/shared";
+import type { ApiKeyCreated, ApiKeySummary, ConnectionTestResult, Paginated, SessionUser } from "@crm/shared";
 import { DbService, one, rows } from "../db/db.service.js";
 import { CryptoService } from "../common/crypto.service.js";
 import { AuditService } from "../audit/audit.service.js";
@@ -107,12 +107,13 @@ export class IntegrationsService {
   }
 
   /** Teste de conexao: aplica mapeamento + valida o contrato. NAO grava nada. */
-  async connectionTest(user: SessionUser, brandId: string, sample: unknown, rulesOverride?: MappingRule[]) {
+  async connectionTest(user: SessionUser, brandId: string, sample: unknown, rulesOverride?: MappingRule[]): Promise<ConnectionTestResult> {
     const { rules } = rulesOverride ? { rules: rulesOverride } : await this.getMapping(user, brandId);
     const list: unknown[] =
       sample && typeof sample === "object" && !Array.isArray(sample) && Array.isArray((sample as { events?: unknown }).events)
         ? (sample as { events: unknown[] }).events
         : Array.isArray(sample) ? sample : [sample];
+    if (list.length === 0) return { ok: false, rulesApplied: rules.length, results: [] };
     const results = list.slice(0, 500).map((item) => {
       if (!item || typeof item !== "object" || Array.isArray(item)) return { ok: false, mapped: item, reason: "evento deve ser um objeto" };
       const mapped = applyMapping(item as Record<string, unknown>, rules);

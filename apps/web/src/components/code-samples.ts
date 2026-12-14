@@ -122,12 +122,12 @@ func SendEvents(body []byte) (*http.Response, error) {
 }
 
 export const SAMPLE_EVENT = {
-  event_id: "dep-551902",
+  event_id: "sample-deposit-001",
   type: "deposito",
   occurred_at: "2026-11-18T14:21:13-03:00",
-  user_id: "u_88213",
-  transaction_id: "tx_551902",
-  amount_cents: 15000,
+  player_id: "sample-player-001",
+  transaction_id: "sample-transaction-001",
+  amount: "150.00",
   currency: "BRL",
   method: "pix",
 };

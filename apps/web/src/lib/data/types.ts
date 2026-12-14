@@ -5,6 +5,7 @@ import type {
   BoardResponse,
   Brand,
   BrandSettings,
+  ConnectionTestResult,
   DashboardSummary,
   IngestStatus,
   Locale,
@@ -23,12 +24,6 @@ export interface FieldMappingRule {
   to: string;
   transform?: "cents_to_decimal" | "unix_to_iso" | "lowercase" | "status_map";
   map?: Record<string, string>;
-}
-
-export interface ConnectionTestResult {
-  ok: boolean;
-  mapped: Record<string, unknown>;
-  errors: { path: string; message: string }[];
 }
 
 export interface IntegrationValidationResult {

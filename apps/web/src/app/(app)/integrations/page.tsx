@@ -358,7 +358,7 @@ function ConnectionTest({ brandId }: { brandId: string }) {
       try {
         sample = JSON.parse(text);
       } catch {
-        return { ok: false, mapped: {}, errors: [{ path: "$", message: t("invalidJson") }] };
+        return { ok: false, rulesApplied: 0, results: [{ ok: false, mapped: {}, reason: t("invalidJson") }] };
       }
       return ds.connectionTest(brandId, sample);
     },
@@ -371,18 +371,23 @@ function ConnectionTest({ brandId }: { brandId: string }) {
       <button className="btn-primary mt-3" onClick={() => test.mutate()} disabled={test.isPending}>
         <Play size={14} /> {t("runTest")}
       </button>
+      {test.error && <p role="alert" className="mt-3 rounded-xl bg-down/10 px-3 py-2 text-sm text-down">{t("testError")}</p>}
       {test.data && (
         <div className="mt-3 space-y-2">
           <p className={cn("flex items-center gap-2 rounded-xl px-3 py-2 text-sm", test.data.ok ? "bg-up/10 text-up" : "bg-down/10 text-down")}>
             {test.data.ok ? <CheckCircle2 size={16} /> : <XCircle size={16} />}
             {test.data.ok ? t("testOk") : t("testFail")}
           </p>
-          {test.data.errors.map((e, i) => (
-            <div key={i} className="rounded-lg bg-panel2 px-3 py-1.5 font-mono text-xs">
-              <span className="text-down">{e.path}</span>: {e.message}
-            </div>
+          <p className="text-xs text-muted">{t("rulesApplied")}: {test.data.rulesApplied}</p>
+          {test.data.results.length === 0 ? <p role="status" className="rounded-lg bg-panel2 px-3 py-2 text-sm text-muted">{t("emptyTestResult")}</p> : test.data.results.map((result, i) => (
+            <section key={i} className="space-y-2 rounded-xl border border-line bg-panel2 p-3" aria-label={t("eventResult", { number: i + 1 })}>
+              <h3 className="text-sm font-medium">{t("eventResult", { number: i + 1 })}{result.type ? ` · ${result.type}` : ""}</h3>
+              <p className={cn("text-sm", result.ok ? "text-up" : "text-down")}>{result.ok ? t("testOk") : t("testFail")}</p>
+              {result.reason && <p className="break-words text-xs text-muted"><span className="font-medium">{t("reason")}:</span> {result.reason}</p>}
+              {result.details != null && <div><p className="text-xs font-medium text-muted">{t("details")}</p><pre className="mt-1 max-h-36 overflow-auto rounded-lg border border-line bg-black/30 p-2 text-[11px] text-[#cfd2d8]">{JSON.stringify(result.details, null, 2)}</pre></div>}
+              <div><p className="text-xs font-medium text-muted">{t("mappedData")}</p><pre className="mt-1 max-h-48 overflow-auto rounded-lg border border-line bg-black/30 p-2 text-[11px] text-[#cfd2d8]">{JSON.stringify(result.mapped, null, 2)}</pre></div>
+            </section>
           ))}
-          <pre className="max-h-48 overflow-auto rounded-xl border border-line bg-black/40 p-3 text-[11px] text-[#cfd2d8]">{JSON.stringify(test.data.mapped, null, 2)}</pre>
         </div>
       )}
     </div>
