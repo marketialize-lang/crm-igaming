@@ -6,7 +6,9 @@
  */
 import {
   BOARD_ORDER,
+  crmEventSchema,
   DEFAULT_TEMPERATURE_RULES,
+  TIME_RULES,
   computeTemperature,
   maskPhone,
   nextTemperatureChangeAt,
@@ -864,27 +866,41 @@ export const mockSource: DataSource = {
   async connectionTest(brandId, sample) {
     await wait(300);
     const rules = mappings[brandId] ?? [];
-    const errors: { path: string; message: string }[] = [];
-    if (!sample || typeof sample !== "object") return { ok: false, mapped: {}, errors: [{ path: "$", message: "JSON inválido" }] };
-    const src = sample as Record<string, unknown>;
-    const mapped: Record<string, unknown> = { ...src };
-    for (const r of rules) {
-      if (r.from in src) {
-        let v = src[r.from];
-        if (r.transform === "cents_to_decimal" && typeof v === "number") v = (v / 100).toFixed(2);
-        if (r.transform === "unix_to_iso" && typeof v === "number") v = new Date(v * 1000).toISOString();
-        if (r.transform === "lowercase" && typeof v === "string") v = v.toLowerCase();
-        if (r.transform === "status_map" && r.map && typeof v === "string") v = r.map[v] ?? v;
-        delete mapped[r.from];
-        mapped[r.to] = v;
+    const list: unknown[] =
+      sample && typeof sample === "object" && !Array.isArray(sample) && Array.isArray((sample as { events?: unknown }).events)
+        ? (sample as { events: unknown[] }).events
+        : Array.isArray(sample) ? sample : [sample];
+    const results = list.slice(0, 500).map((item) => {
+      if (!item || typeof item !== "object" || Array.isArray(item)) return { ok: false, mapped: item, reason: "evento deve ser um objeto" };
+      const src = item as Record<string, unknown>;
+      const mapped: Record<string, unknown> = { ...src };
+      for (const r of rules) {
+        if (r.from in src) {
+          let v = src[r.from];
+          if (r.transform === "cents_to_decimal" && typeof v === "number") v = (v / 100).toFixed(2);
+          if (r.transform === "unix_to_iso" && typeof v === "number") v = new Date(v * 1000).toISOString();
+          if (r.transform === "lowercase" && typeof v === "string") v = v.toLowerCase();
+          if (r.transform === "status_map" && r.map && typeof v === "string") v = r.map[v] ?? v;
+          delete mapped[r.from];
+          mapped[r.to] = v;
+        }
       }
-    }
-    for (const f of ["event_id", "type", "occurred_at", "player_id"]) if (!(f in mapped)) errors.push({ path: f, message: "obrigatório" });
-    if (mapped.type === "deposito") {
-      for (const f of ["transaction_id", "amount", "currency"]) if (!(f in mapped)) errors.push({ path: f, message: "obrigatório" });
-      if ("amount" in mapped && typeof mapped.amount !== "string") errors.push({ path: "amount", message: "valor deve ser string decimal, ex.: \"150.00\"" });
-    }
-    return { ok: errors.length === 0, mapped, errors };
+      const parsed = crmEventSchema.safeParse(mapped);
+      if (!parsed.success) {
+        const issue = parsed.error.issues[0];
+        return { ok: false, mapped, reason: `invalid_payload: ${issue?.path.join(".") || "evento"}: ${issue?.message ?? "invalido"}`, details: parsed.error.issues.slice(0, 10) };
+      }
+      const ageMs = Date.now() - new Date(parsed.data.occurred_at).getTime();
+      if (ageMs < -TIME_RULES.maxFutureSkewMinutes * 60_000) return { ok: false, mapped: parsed.data, reason: "occurred_at_in_future" };
+      return {
+        ok: true,
+        mapped: parsed.data,
+        type: parsed.data.type,
+        historical: ageMs > TIME_RULES.historicalAfterDays * 86_400_000,
+        fresh: ageMs <= 120 * 60_000,
+      };
+    });
+    return { ok: results.length > 0 && results.every((result) => result.ok), rulesApplied: rules.length, results };
   },
   async validateIntegration(brandId) {
     await wait(300);

@@ -1,5 +1,6 @@
 import { after, before, describe, test } from "node:test";
 import assert from "node:assert/strict";
+import { sql } from "drizzle-orm";
 import { setup, login, api, sendEvents, ago, daysAgo, uid, type TestCtx } from "./helpers.js";
 
 let ctx: TestCtx;
@@ -168,9 +169,47 @@ describe("ingestao assinada", () => {
     const t = await api(ctx.url, cookie, `/brands/${brandId}/connection-test`, { method: "POST", body: JSON.stringify({ sample }) });
     assert.equal(t.status, 201);
     assert.equal(t.body.ok, true);
+    assert.equal(t.body.rulesApplied, rules.length);
+    assert.equal(t.body.results.length, 1);
+    assert.equal(t.body.results[0].ok, true);
     assert.equal(t.body.results[0].mapped.amount, "123.45");
     assert.equal(t.body.results[0].type, "deposito");
+    assert.equal(t.body.results[0].fresh, true);
+    assert.equal(t.body.results[0].historical, false);
     assert.equal(await playerByExt(sample.player_id), undefined, "teste de conexao nao grava");
+    const { DbService } = await import("../src/db/db.service.js");
+    const db = ctx.app.get(DbService);
+    const storedSingleEvent = await db.withTenant(ctx.a.tenantId, (tx) => tx.execute(sql`
+      select event_id from events_raw where brand_id = ${brandId} and event_id = ${sample.event_id}
+    `));
+    assert.equal(storedSingleEvent.rows.length, 0, "teste de conexao nao grava evento");
+
+    const validBatchItem = { ...sample, event_id: uid(), transaction_id: "t2" };
+    const invalidBatchItem = { ...sample, event_id: uid(), transaction_id: "t3", amount_cents: "valor-invalido" };
+    const batch = await api(ctx.url, cookie, `/brands/${brandId}/connection-test`, {
+      method: "POST", body: JSON.stringify({ sample: [validBatchItem, invalidBatchItem] }),
+    });
+    assert.equal(batch.status, 201);
+    assert.equal(batch.body.ok, false);
+    assert.equal(batch.body.results.length, 2);
+    assert.equal(batch.body.results[0].ok, true);
+    assert.equal(batch.body.results[0].type, "deposito");
+    assert.equal(batch.body.results[1].ok, false);
+    assert.match(batch.body.results[1].reason, /invalid_payload/);
+    assert.equal(await playerByExt(validBatchItem.player_id), undefined, "lote de teste nao grava jogadores");
+    const storedBatchEvents = await db.withTenant(ctx.a.tenantId, (tx) => tx.execute(sql`
+      select event_id from events_raw
+      where brand_id = ${brandId} and event_id in (${validBatchItem.event_id}, ${invalidBatchItem.event_id})
+    `));
+    assert.equal(storedBatchEvents.rows.length, 0, "teste de lote nao grava eventos");
+
+    const empty = await api(ctx.url, cookie, `/brands/${brandId}/connection-test`, {
+      method: "POST", body: JSON.stringify({ sample: [] }),
+    });
+    assert.equal(empty.status, 201);
+    assert.equal(empty.body.ok, false, "lote vazio nunca e sucesso");
+    assert.equal(empty.body.results.length, 0);
+
     const sent = await sendEvents(ctx.url, key, sample);
     assert.equal(sent.body.results[0].status, "accepted");
     const card = await playerByExt(sample.player_id);

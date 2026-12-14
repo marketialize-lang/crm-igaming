@@ -90,6 +90,24 @@ export interface ApiKeySummary {
   revokedAt: string | null;
   allowedIps: string[];
 }
+
+export interface ConnectionTestItemResult {
+  ok: boolean;
+  /** Payload after field mapping. For malformed non-object samples, this can be any JSON value. */
+  mapped: unknown;
+  type?: string;
+  reason?: string;
+  details?: unknown;
+  historical?: boolean;
+  fresh?: boolean;
+}
+
+export interface ConnectionTestResult {
+  ok: boolean;
+  rulesApplied: number;
+  /** One result per input event, up to the API batch limit. Empty input has no results and is never successful. */
+  results: ConnectionTestItemResult[];
+}
 /** Retornado UMA unica vez na criacao. O segredo nunca mais e mostrado. */
 export interface ApiKeyCreated extends ApiKeySummary {
   secret: string;

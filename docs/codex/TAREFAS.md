@@ -513,10 +513,21 @@ O painel chama `GET /product-owner/overview` usando `qs()`, que já inclui `?`. 
 
 **Pronto quando:** a chamada não contém `??`, os parâmetros são lidos pela API, a regressão passa e o Estado registra branch/PR/verificações.
 
+## T79 — Corrigir o teste de amostra da conexão de eventos
+
+Alinhar o resultado exibido pelo botão **Testar conexão** ao contrato atual da API (`ok`, `rulesApplied`, `results[]`), preservando o suporte a evento único e lote. Mostrar por evento se seria aceito, o tipo, o motivo/detalhes de rejeição e o payload mapeado; uma lista vazia nunca pode ser indicada como sucesso. Atualizar o mock para reproduzir o contrato da API e corrigir o exemplo pré-carregado para um depósito válido sem regras de mapeamento.
+- Manter a verificação sem persistência e não alterar o webhook/evento v1.
+- Incluir regressões de API para evento válido, lote misto e amostra vazia; validar que o teste não grava jogador/evento. Cobrir o formato de resultado consumido pela tela e a validade do exemplo.
+- Localizar os novos estados/rótulos em `pt-BR`, `en`, `zh-CN` e `es`.
+- Rodar testes focados de API/web, `pnpm -r typecheck`, `check-i18n` e build web quando houver espaço.
+
+**Pronto quando:** o botão não derruba a tela, resultado singleton/lote é renderizado sem erro, o exemplo válido passa sem mapping, lista vazia é recusada e nenhuma execução de teste grava dados.
+
 ## Estado
 
 | Tarefa | Branch | PR | Resumo |
 |---|---|---|---|
+| T79 | codex/t79-teste-conexao | [#79](https://github.com/marketialize-lang/crm-igaming/pull/79) | Implementação concluída: contrato tipado alinhado entre API/UI/mock, exemplo v1 válido e estável na hydration, resultados singleton/lote/erro visíveis em 4 idiomas, empty batch recusado. Validação visual no mock local; API 9/9 em PostgreSQL descartável, sem gravação de jogadores/eventos; web 15/15, `pnpm -r typecheck`, i18n e `git diff --check` passaram. Revisão QA final sem achados P0–P2. Build Next não executado por apenas 1,2 GB livres; CI #475 passou no commit de implementação. Sem merge ou deploy. |
 | T78 | codex/t78-owner-metrics | [#78](https://github.com/marketialize-lang/crm-igaming/pull/78) | Corrigida a composição da URL e adicionada regressão de período; testes web, typecheck, i18n e lint passaram. Build local pendente por espaço insuficiente; CI #78 em execução. Sem merge ou deploy. |
 | T76 | codex/t76-auditoria-geral | [#76](https://github.com/marketialize-lang/crm-igaming/pull/76) | Auditoria ampla com achados corrigidos e regressões. Removeu o argumento inseguro `--tunnel TOKEN`, atualizou exemplos e oito vídeos existentes de instalação/instalação em nuvem nos quatro idiomas; regressão do instalador 3/3 e suíte API 557/557. Build Compose limpo reproduziu e corrigiu o erro por ausência de `patches/`; todos os serviços base/demo passaram em `docker compose --parallel 1 ... build`, e a CI #464 agora repete esse build. CI #464 passou completa: typecheck, testes, variáveis, i18n, Next (66 páginas) e Docker. Vídeos mantêm duração/áudio, H.264/AAC, 1920×1080, abaixo de 25 MiB e quadros revisados. Não houve deploy na VPS; pendências restantes no BACKLOG são decisões comerciais/jurídicas, dependências de operadores/provedores ou lacunas de cobertura. Auditoria não prova inexistência de todo defeito futuro. |
 | T75 | codex/t75-caiyuan-workflow-pack | [#75](https://github.com/marketialize-lang/crm-igaming/pull/75) | Regras reconciliadas; guia real de vídeos/VSL; divergências e pendências registradas; CI #434 verde no commit b352069a |
