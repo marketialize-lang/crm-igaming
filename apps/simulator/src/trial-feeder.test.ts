@@ -44,6 +44,7 @@ function fakeApi(brands: TrialBrand[]) {
 test("pais da casa: suportado, por moeda ou BR", () => {
   assert.equal(pickCountry("PH", "PHP"), "PH");
   assert.equal(pickCountry("ZZ", "PHP"), "PH");
+  assert.equal(pickCountry(null, "USD"), "US", "país de simulação pode seguir moeda quando localização não foi informada");
   assert.equal(pickCountry("ZZ", "XXX"), "BR");
   assert.equal(seedFor("x"), seedFor("x"));
 });
@@ -57,8 +58,29 @@ test("casa nova: carrega historico assinado com a chave dela e avisa a API", asy
   assert.ok(sent.length > 0 && sent.every((c) => c.sigOk), "lotes assinados com a chave da casa");
   const events = sent.flatMap((c) => c.events ?? []);
   assert.ok(events.some((e) => e.type === "cadastro") && events.some((e) => e.type === "deposito"));
+  assert.ok(events.some((e) => e.country === "PH"), "país informado aparece nos eventos de exemplo");
   assert.ok(events.every((e) => e.currency === undefined || e.currency === "PHP"));
   assert.ok(api.calls.some((c) => c.path.endsWith("/seeded") && c.auth === `Bearer ${"t".repeat(40)}`));
+});
+
+test("país não informado nunca é atribuído aos eventos iniciais nem ao vivo", async () => {
+  let now = NOW;
+  const b = brand({ country: null, currency: "USD" });
+  const api = fakeApi([b]);
+  const f = new TrialFeeder({ apiBase: "http://api:4000", token: "t".repeat(40), samplePlayers: 20, seedDays: 10, livePlayers: 40, fetchImpl: api.fetchImpl, now: () => now });
+  await f.tick();
+  const seeded = api.calls.filter((c) => c.path === "/api/v1/events").flatMap((c) => c.events ?? []);
+  assert.ok(seeded.length > 0);
+  assert.ok(seeded.every((event) => !("country" in event)), "histórico não recebe país de fallback da moeda");
+
+  b.seeded = true;
+  now += 2 * 86400_000;
+  await f.tick(); // inicializa a janela de eventos ao vivo
+  now += 86400_000;
+  const live = await f.tick();
+  assert.ok(live.live > 0);
+  const all = api.calls.filter((c) => c.path === "/api/v1/events").flatMap((c) => c.events ?? []);
+  assert.ok(all.every((event) => !("country" in event)), "fluxo ao vivo também preserva país desconhecido");
 });
 
 test("casa ja carregada: fluxo ao vivo so com eventos cujo horario chegou; expirada para", async () => {

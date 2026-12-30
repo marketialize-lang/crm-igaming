@@ -102,6 +102,43 @@ describe("avaliações por convite", () => {
     assert.equal(reused.status, 400, "token já consumido não pode ser reutilizado");
   });
 
+  test("Outro aceita convite de 7 dias sem inventar país e mantém USD/UTC ao ativar", async () => {
+    const owner = ctx.a.users.find((user) => user.role === "owner")!;
+    const ownerCookie = await login(ctx.url, owner.email, owner.password);
+    const email = "pais-desconhecido@empresa.example";
+    const result = await api(ctx.url, ownerCookie, "/product-owner/trials", {
+      method: "POST",
+      body: JSON.stringify({ email, company: "Operação sem país informado", country: "OTHER", locale: "en", trialDays: 7, starter: "sample" }),
+    });
+    assert.equal(result.status, 201, JSON.stringify(result.body));
+    assert.equal(result.body.status, "sent");
+
+    const list = await api(ctx.url, ownerCookie, "/product-owner/trials");
+    const invite = list.body.find((item: { email: string }) => item.email === email);
+    assert.ok(invite);
+    assert.equal(invite.country, null, "país desconhecido fica sem atribuição fictícia");
+    assert.equal(invite.trialDays, 7);
+
+    const message = [...Mail.outbox].reverse().find((item) => item.to === email);
+    const token = message?.text.match(/\/signup#([A-Za-z0-9_-]{40,60})/)?.[1];
+    assert.ok(token);
+    const activation = await fetch(`${ctx.url}/trial-invites/accept`, {
+      method: "POST",
+      headers: { "content-type": "application/json", "x-crm-request": "1" },
+      body: JSON.stringify({ token, name: "Pessoa Teste", password: "senha-segura-dez-123", acceptHostedData: true }),
+    });
+    assert.equal(activation.status, 201, await activation.text());
+    const inviteeCookie = activation.headers.get("set-cookie")?.split(";")[0];
+    assert.ok(inviteeCookie);
+    const brands = await api(ctx.url, inviteeCookie!, "/brands");
+    assert.equal(brands.status, 200, JSON.stringify(brands.body));
+    const createdBrand = brands.body.find((item: { name: string }) => item.name === "Operação sem país informado");
+    assert.ok(createdBrand, JSON.stringify(brands.body));
+    assert.equal(createdBrand.settings.currency, "USD");
+    assert.equal(createdBrand.settings.timezone, "UTC");
+    assert.deepEqual(createdBrand.settings.countries, []);
+  });
+
   test("não há cadastro público nem exportação de leads; a central exige a conta proprietária autorizada", async () => {
     for (const [method, path] of [
       ["GET", "/signup/notice"], ["POST", "/signup"], ["POST", "/trial/signup"],

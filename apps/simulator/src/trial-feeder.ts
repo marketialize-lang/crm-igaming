@@ -15,7 +15,7 @@
  */
 import { createHash } from "node:crypto";
 import { COUNTRIES } from "./countries.js";
-import { generate, toWire, type SimResult } from "./generator.js";
+import { generate, toWire, type SimEvent, type SimResult } from "./generator.js";
 import { clockNow, fetchClock, localClock, type ApiClock } from "./clock.js";
 import { sendAll, sendBatch, type SenderOptions } from "./sender.js";
 import { DAY } from "./time.js";
@@ -23,7 +23,7 @@ import { DAY } from "./time.js";
 export interface TrialBrand {
   brandId: string;
   tenantId: string;
-  country: string;
+  country: string | null;
   currency: string;
   timezone: string;
   seeded: boolean;
@@ -56,11 +56,21 @@ export function seedFor(brandId: string, salt = ""): number {
 }
 
 /** Pais do simulador mais proximo da casa (pais nao suportado -> mesmo moeda, senao BR). */
-export function pickCountry(country: string, currency: string): string {
+export function pickCountry(country: string | null, currency: string): string {
   const c = country?.toUpperCase();
   if (c && COUNTRIES[c]) return c;
   const byCurrency = Object.entries(COUNTRIES).find(([, p]) => p.currency === currency);
   return byCurrency ? byCurrency[0] : "BR";
+}
+
+/** País usado só para escolher moeda/formato na simulação não deve virar atribuição real no evento. */
+function wireEvents(events: SimEvent[], country: string | null): Record<string, unknown>[] {
+  return events.map((event) => {
+    const wire = toWire(event);
+    if (country) return wire;
+    const { country: _simulatedCountry, ...unattributed } = wire;
+    return unattributed;
+  });
 }
 
 export class TrialFeeder {
@@ -107,7 +117,7 @@ export class TrialFeeder {
       influencers: 4,
       idPrefix: `ex-${b.brandId.slice(0, 8)}`,
     });
-    const stats = await sendAll(sim.events.map(toWire), this.sender(b));
+    const stats = await sendAll(wireEvents(sim.events, b.country), this.sender(b));
     const res = await this.http(this.url(`/api/v1/internal/trial/brands/${encodeURIComponent(b.brandId)}/seeded`), {
       method: "POST",
       headers: { authorization: `Bearer ${this.o.token}`, "content-type": "application/json" },
@@ -145,9 +155,9 @@ export class TrialFeeder {
   async pump(b: TrialBrand): Promise<number> {
     const st = this.liveFor(b);
     const now = this.now();
-    const batch: Record<string, unknown>[] = [];
-    while (st.idx < st.sim.events.length && st.sim.events[st.idx]!._t <= now && batch.length < 500) batch.push(toWire(st.sim.events[st.idx++]!));
-    if (batch.length) await sendBatch(batch, this.sender(b));
+    const batch: SimEvent[] = [];
+    while (st.idx < st.sim.events.length && st.sim.events[st.idx]!._t <= now && batch.length < 500) batch.push(st.sim.events[st.idx++]!);
+    if (batch.length) await sendBatch(wireEvents(batch, b.country), this.sender(b));
     return batch.length;
   }
 

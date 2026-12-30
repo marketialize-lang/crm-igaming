@@ -10,7 +10,9 @@ import { LOCALES } from "@crm/shared";
 const ownerTrialInviteSchema = z.object({
   email: z.string().trim().toLowerCase().email().max(254),
   company: z.string().trim().min(2).max(120),
-  country: z.string().length(2).transform((v) => v.toUpperCase()).refine((v) => /^[A-Z]{2}$/.test(v)),
+  country: z.string().trim().transform((v) => v.toUpperCase())
+    .refine((v) => v === "OTHER" || /^[A-Z]{2}$/.test(v))
+    .transform((v) => v === "OTHER" ? null : v),
   locale: z.enum(LOCALES),
   trialDays: z.number().int().min(1).max(60),
   starter: z.enum(["sample", "connect"]),
