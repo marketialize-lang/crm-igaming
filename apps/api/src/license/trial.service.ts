@@ -27,7 +27,7 @@ interface TrialTenant { id: string; name: string; trial_ends_at: Date; purge_aft
 export interface FeederBrand {
   brandId: string;
   tenantId: string;
-  country: string;
+  country: string | null;
   currency: string;
   timezone: string;
   seeded: boolean;
@@ -59,7 +59,7 @@ export interface OwnerTrialInvite {
 export interface CreateOwnerTrialInvite {
   email: string;
   company: string;
-  country: string;
+  country: string | null;
   locale: Locale;
   trialDays: number;
   starter: "sample" | "connect";
@@ -69,7 +69,7 @@ interface OwnerInviteData {
   companyName: string;
   name?: string;
   email: string;
-  country: string;
+  country: string | null;
   currency: string;
   timezone: string;
   locale: Locale;
@@ -120,7 +120,7 @@ export class TrialService {
       for (const b of list) {
         out.push({
           brandId: b.id, tenantId: t.id,
-          country: b.settings?.countries?.[0] ?? "US", currency: b.settings?.currency ?? "USD", timezone: b.settings?.timezone ?? "UTC",
+          country: b.settings?.countries?.[0] ?? null, currency: b.settings?.currency ?? "USD", timezone: b.settings?.timezone ?? "UTC",
           seeded: !!b.sample_seeded, expiresAt: t.trial_ends_at.toISOString(),
           ingest: { publicKey: b.public_key, secret: this.crypto.decrypt(b.secret_enc) },
         });
@@ -245,7 +245,7 @@ export class TrialService {
         and verified_at is null and expires_at > now() limit 1`);
     if (duplicate) throw new ApiException(HttpStatus.CONFLICT, "invite_already_pending", "Já existe um convite válido para este e-mail.");
 
-    const defaults = COUNTRY_DEFAULTS[input.country] ?? { currency: "USD", timezone: "UTC" };
+    const defaults = (input.country ? COUNTRY_DEFAULTS[input.country] : undefined) ?? { currency: "USD", timezone: "UTC" };
     const data: OwnerInviteData = {
       companyName: input.company.trim(), email, country: input.country,
       currency: defaults.currency, timezone: defaults.timezone, locale: input.locale,
@@ -385,7 +385,7 @@ export class TrialService {
         };
         const brands = this.moduleRef.get(BrandsService, { strict: false });
         const brand = await brands.createTx(tx, owner, invite.companyName, {
-          currency: invite.currency, timezone: invite.timezone, defaultLocale: invite.locale, countries: [invite.country],
+          currency: invite.currency, timezone: invite.timezone, defaultLocale: invite.locale, countries: invite.country ? [invite.country] : [],
           chineseMetricsMode: invite.locale === "zh-CN",
         });
         await this.audit.log(tx, tenantId!, owner, "trial.owner_invite_accepted", { type: "tenant", id: tenantId! }, {

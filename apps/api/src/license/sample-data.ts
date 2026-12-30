@@ -19,9 +19,9 @@ const PHONE_PREFIX: Record<string, string> = { BR: "+5511900", PH: "+639990", IN
 
 const pick = <T>(a: readonly T[]): T => a[randomInt(a.length)]!;
 
-export function buildSampleEvents(opts: { players: number; currency: string; country: string; now: Date }): Record<string, unknown>[] {
+export function buildSampleEvents(opts: { players: number; currency: string; country: string | null; now: Date }): Record<string, unknown>[] {
   const out: Record<string, unknown>[] = [];
-  const prefix = PHONE_PREFIX[opts.country] ?? "+1555010";
+  const prefix = PHONE_PREFIX[opts.country ?? ""] ?? "+1555010";
   const base = opts.currency === "USD" || opts.currency === "USDT" ? 20 : opts.currency === "BRL" ? 50 : opts.currency === "PHP" ? 500 : opts.currency === "INR" ? 800 : 30;
   for (let i = 0; i < opts.players; i++) {
     const pid = `exemplo-${i + 1}`;
@@ -33,7 +33,7 @@ export function buildSampleEvents(opts: { players: number; currency: string; cou
       player_id: pid,
       name: `${pick(FIRST)} ${pick(LAST)}`,
       phone: `${prefix}${String(randomInt(1000, 9999))}`,
-      country: opts.country,
+      ...(opts.country ? { country: opts.country } : {}),
       currency: opts.currency,
       marketing_consent: { whatsapp: true },
       ...pick(SOURCES),
